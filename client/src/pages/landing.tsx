@@ -7,7 +7,7 @@ import { HeroSection } from "@/components/hero-section";
 import { StatsSection } from "@/components/stats-section";
 import { ProblemSection } from "@/components/problem-section";
 import { LiveChatPreview } from "@/components/live-chat-preview";
-import { ResultsShowcase } from "@/components/results-showcase";
+
 import { DemoInterface } from "@/components/demo-interface";
 import { ConversionMetrics } from "@/components/conversion-metrics";
 import { BenefitsSection } from "@/components/benefits-section";
@@ -53,7 +53,7 @@ export default function Landing() {
       <StatsSection />
       <ProblemSection />
       <LiveChatPreview />
-      <ResultsShowcase />
+
       
       <div ref={demoRef}>
         <DemoInterface />
