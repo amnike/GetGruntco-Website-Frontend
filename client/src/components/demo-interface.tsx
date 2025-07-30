@@ -153,79 +153,7 @@ export function DemoInterface() {
               </div>
             </Card>
 
-            {/* Outbound Section */}
-            <Card className="p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
-                  <ArrowUp className="text-white w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold">{t("outbound-title")}</h3>
-                  <p className="text-gray-600 text-sm">{t("outbound-desc")}</p>
-                </div>
-              </div>
 
-              {/* Outbound Form */}
-              <form onSubmit={startOutboundDemo} className="space-y-4 mb-4">
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <Label htmlFor="demo-name" className="text-sm">{t("name-label")}</Label>
-                    <Input
-                      id="demo-name"
-                      type="text"
-                      value={formData.name}
-                      onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                      placeholder="Your name"
-                      className="text-sm"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="demo-phone" className="text-sm">{t("phone-label")}</Label>
-                    <Input
-                      id="demo-phone"
-                      type="tel"
-                      value={formData.phone}
-                      onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                      placeholder="+1 (555) 123-4567"
-                      className="text-sm"
-                    />
-                  </div>
-                </div>
-              </form>
-              
-              <div className="space-y-3">
-                {outboundScenarioOptions.map((option) => (
-                  <Button
-                    key={option.id}
-                    variant="outline"
-                    className="w-full text-left justify-start p-4 h-auto hover:shadow-md transition-all duration-200"
-                    onClick={() => {
-                      if (!formData.name || !formData.phone) {
-                        alert("Please fill in your name and phone number first");
-                        return;
-                      }
-                      setDemoPath("outbound");
-                      setFormData(prev => ({ ...prev, scenario: option.id }));
-                      const scenario = outboundScenarios?.find((s: DemoScenario) => s.scenario === option.id);
-                      if (scenario) {
-                        setMessages([]);
-                        const personalizedResponses = scenario.agentResponses.map((response: string) => 
-                          response.replace("[name]", formData.name)
-                        );
-                        const userResponse = "It's been bothering me a bit, especially when I eat";
-                        personalizedResponses.splice(2, 0, userResponse);
-                        simulateTyping(personalizedResponses);
-                      }
-                    }}
-                  >
-                    <div>
-                      <div className="font-semibold mb-1">{t(option.titleKey as any)}</div>
-                      <div className="text-gray-600 text-sm">Click to see how we follow up with past patients</div>
-                    </div>
-                  </Button>
-                ))}
-              </div>
-            </Card>
           </div>
 
           {/* Right Side - Chat Interface */}
