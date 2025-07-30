@@ -1,63 +1,52 @@
 import { useLanguage } from "@/hooks/use-language";
-import { Card } from "@/components/ui/card";
-import { Star } from "lucide-react";
 
 export function TestimonialsSection() {
   const { t } = useLanguage();
 
-  const testimonials = [
+  const videoTestimonials = [
     {
-      textKey: "testimonial-1-text" as const,
-      nameKey: "testimonial-1-name" as const,
-      titleKey: "testimonial-1-title" as const,
-      avatar: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150",
+      url: "https://ik.imagekit.io/bf59kgqj8/vid1.mp4/ik-video.mp4?updatedAt=1743084550497",
+      title: "Dr. Sarah Ahmed - Dubai Dental Clinic"
     },
     {
-      textKey: "testimonial-2-text" as const,
-      nameKey: "testimonial-2-name" as const,
-      titleKey: "testimonial-2-title" as const,
-      avatar: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150",
+      url: "https://ik.imagekit.io/bf59kgqj8/Testimonial%20video%20rev2.mp4",
+      title: "Dr. Michael Chen - Practice Manager"
     },
     {
-      textKey: "testimonial-3-text" as const,
-      nameKey: "testimonial-3-name" as const,
-      titleKey: "testimonial-3-title" as const,
-      avatar: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150",
+      url: "https://ik.imagekit.io/bf59kgqj8/Dr%20Harper%20from%20willow%20creek%20dental.mp4",
+      title: "Dr. Harper - Willow Creek Dental"
     },
+    {
+      url: "https://ik.imagekit.io/bf59kgqj8/Dr.%20Walker%20Testimonial%20(online-video-cutter.com).mp4",
+      title: "Dr. Walker - Dental Specialist"
+    }
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-br from-primary to-primary-dark text-white">
+    <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            {t("testimonials-title")}
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+            See what experts are saying about this platform.
           </h2>
         </div>
         
-        <div className="grid md:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <Card key={index} className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border-0">
-              <div className="flex items-center mb-4">
-                <div className="flex text-yellow-400">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-current" />
-                  ))}
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {videoTestimonials.map((video, index) => (
+            <div key={index} className="relative rounded-lg overflow-hidden shadow-lg bg-black">
+              <video
+                className="w-full h-64 object-cover"
+                controls
+                preload="metadata"
+                poster=""
+              >
+                <source src={video.url} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                <p className="text-white text-sm font-medium">{video.title}</p>
               </div>
-              <p className="mb-4 text-blue-100">{t(testimonial.textKey)}</p>
-              <div className="flex items-center">
-                <img 
-                  src={testimonial.avatar} 
-                  alt={t(testimonial.nameKey)} 
-                  className="w-12 h-12 rounded-full mr-4"
-                />
-                <div>
-                  <div className="font-semibold">{t(testimonial.nameKey)}</div>
-                  <div className="text-blue-200 text-sm">{t(testimonial.titleKey)}</div>
-                </div>
-              </div>
-            </Card>
+            </div>
           ))}
         </div>
       </div>
