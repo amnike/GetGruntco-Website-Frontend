@@ -227,31 +227,33 @@ export function DemoInterface() {
                 </div>
 
                 <form className="space-y-4 mb-6">
-                  <div>
-                    <label htmlFor="demo-name" className="block text-sm font-medium text-gray-700 mb-1">
-                      {t("name-label")}
-                    </label>
-                    <input
-                      id="demo-name"
-                      type="text"
-                      value={formData.name}
-                      onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                      placeholder={t("name-label")}
-                      className="w-full px-3 py-2 border rounded-md text-sm"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="demo-phone" className="block text-sm font-medium text-gray-700 mb-1">
-                      {t("phone-label")}
-                    </label>
-                    <input
-                      id="demo-phone"
-                      type="tel"
-                      value={formData.phone}
-                      onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                      placeholder="+1 (555) 123-4567"
-                      className="w-full px-3 py-2 border rounded-md text-sm"
-                    />
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label htmlFor="demo-name" className="block text-sm font-medium text-gray-700 mb-1">
+                        {t("name-label")}
+                      </label>
+                      <input
+                        id="demo-name"
+                        type="text"
+                        value={formData.name}
+                        onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                        placeholder={t("name-label")}
+                        className="w-full px-3 py-2 border rounded-md text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="demo-phone" className="block text-sm font-medium text-gray-700 mb-1">
+                        {t("phone-label")}
+                      </label>
+                      <input
+                        id="demo-phone"
+                        type="tel"
+                        value={formData.phone}
+                        onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+                        placeholder="+1 (555) 123-4567"
+                        className="w-full px-3 py-2 border rounded-md text-sm"
+                      />
+                    </div>
                   </div>
                 </form>
                 
