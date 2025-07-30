@@ -2,7 +2,7 @@ export const translations = {
   en: {
     brand: 'DentalAgent AI',
     'cta-header': 'Get Free Demo',
-    'hero-title': 'Increase Treatment Acceptance by 300% with AI WhatsApp Agent',
+    'hero-title': 'Sell More Treatments with AI',
     'hero-subtitle': 'Automatically convert inquiries into booked appointments and reactivate dormant patients with our intelligent WhatsApp agent for dental clinics',
     'trust-1': '500+ Dental Clinics',
     'trust-2': '4.9/5 Rating',
@@ -132,7 +132,7 @@ export const translations = {
   ar: {
     brand: 'DentalAgent AI',
     'cta-header': 'احصل على عرض مجاني',
-    'hero-title': 'زيادة قبول العلاج بنسبة 300% مع وكيل واتساب الذكي',
+    'hero-title': 'بيع المزيد من العلاجات باستخدام الذكاء الاصطناعي',
     'hero-subtitle': 'حول الاستفسارات تلقائياً إلى مواعيد محجوزة وأعد تنشيط المرضى الخاملين مع وكيل واتساب الذكي الخاص بعيادات الأسنان',
     'trust-1': '500+ عيادة أسنان',
     'trust-2': 'تقييم 4.9/5',
