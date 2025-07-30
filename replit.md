@@ -2,7 +2,13 @@
 
 ## Overview
 
-This is a full-stack web application for a dental practice AI agent demo platform. The application allows users to experience conversational AI scenarios for dental services, including both inbound inquiries and outbound marketing campaigns. It features a React frontend with TypeScript, an Express.js backend, and uses Drizzle ORM with PostgreSQL for data management.
+This is a full-stack web application for a dental practice AI agent demo platform. The application allows users to experience conversational AI scenarios for dental services, including both inbound inquiries and outbound marketing campaigns. It features a React frontend with TypeScript, an Express.js backend, and uses Drizzle ORM with PostgreSQL for persistent data storage.
+
+## Recent Changes (January 30, 2025)
+- ✓ Added PostgreSQL database integration with Neon Database
+- ✓ Replaced in-memory storage with DatabaseStorage class
+- ✓ Applied database schema with demo scenarios and leads tables
+- ✓ Maintained all existing functionality with persistent data storage
 
 ## User Preferences
 
@@ -28,10 +34,10 @@ Preferred communication style: Simple, everyday language.
 - **Development**: tsx for TypeScript execution in development
 
 ### Data Storage Solutions
-- **Database**: PostgreSQL (configured for Neon Database)
+- **Database**: PostgreSQL (active with Neon Database connection)
 - **ORM**: Drizzle ORM with automatic migrations
 - **Schema Location**: Shared schema definitions in `/shared/schema.ts`
-- **Fallback Storage**: In-memory storage implementation for development
+- **Storage Implementation**: DatabaseStorage class using PostgreSQL for persistent data
 
 ## Key Components
 

@@ -1,5 +1,6 @@
-import { type User, type InsertUser, type DemoScenario, type InsertDemoScenario, type Lead, type InsertLead } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { type User, type InsertUser, type DemoScenario, type InsertDemoScenario, type Lead, type InsertLead, users, demoScenarios, leads } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
@@ -11,19 +12,20 @@ export interface IStorage {
   getLeads(): Promise<Lead[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private demoScenarios: Map<string, DemoScenario>;
-  private leads: Map<string, Lead>;
 
+
+export class DatabaseStorage implements IStorage {
   constructor() {
-    this.users = new Map();
-    this.demoScenarios = new Map();
-    this.leads = new Map();
     this.initializeDemoScenarios();
   }
 
-  private initializeDemoScenarios() {
+  private async initializeDemoScenarios() {
+    // Check if scenarios already exist
+    const existingScenarios = await db.select().from(demoScenarios).limit(1);
+    if (existingScenarios.length > 0) {
+      return; // Already initialized
+    }
+
     const scenarios: InsertDemoScenario[] = [
       {
         type: "inbound",
@@ -93,73 +95,53 @@ export class MemStorage implements IStorage {
       }
     ];
 
-    scenarios.forEach(scenario => {
-      const id = randomUUID();
-      this.demoScenarios.set(id, {
-        ...scenario,
-        userMessage: scenario.userMessage || null,
-        id,
-        createdAt: new Date(),
-      });
-    });
+    await db.insert(demoScenarios).values(scenarios);
   }
 
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
     return user;
   }
 
   async getDemoScenarios(type?: string): Promise<DemoScenario[]> {
-    const scenarios = Array.from(this.demoScenarios.values());
     if (type) {
-      return scenarios.filter(scenario => scenario.type === type);
+      return await db.select().from(demoScenarios).where(eq(demoScenarios.type, type));
     }
-    return scenarios;
+    return await db.select().from(demoScenarios);
   }
 
   async createDemoScenario(insertScenario: InsertDemoScenario): Promise<DemoScenario> {
-    const id = randomUUID();
-    const scenario: DemoScenario = {
-      ...insertScenario,
-      userMessage: insertScenario.userMessage || null,
-      id,
-      createdAt: new Date(),
-    };
-    this.demoScenarios.set(id, scenario);
+    const [scenario] = await db
+      .insert(demoScenarios)
+      .values(insertScenario)
+      .returning();
     return scenario;
   }
 
   async createLead(insertLead: InsertLead): Promise<Lead> {
-    const id = randomUUID();
-    const lead: Lead = {
-      ...insertLead,
-      email: insertLead.email || null,
-      phone: insertLead.phone || null,
-      demoType: insertLead.demoType || null,
-      scenario: insertLead.scenario || null,
-      language: insertLead.language || "en",
-      id,
-      createdAt: new Date(),
-    };
-    this.leads.set(id, lead);
+    const [lead] = await db
+      .insert(leads)
+      .values(insertLead)
+      .returning();
     return lead;
   }
 
   async getLeads(): Promise<Lead[]> {
-    return Array.from(this.leads.values());
+    return await db.select().from(leads);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
