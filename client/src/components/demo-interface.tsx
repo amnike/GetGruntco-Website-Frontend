@@ -101,8 +101,7 @@ export function DemoInterface() {
 
   const outboundScenarioOptions = [
     { id: "crown-followup", titleKey: "outbound-scenario-1" },
-    { id: "cleaning-reminder", titleKey: "outbound-scenario-2" },
-    { id: "treatment-plan", titleKey: "outbound-scenario-3" },
+    { id: "root-canal-followup", titleKey: "outbound-scenario-2" },
   ];
 
   return (
