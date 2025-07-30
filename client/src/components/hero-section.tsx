@@ -40,7 +40,7 @@ export function HeroSection({ onScrollToDemo }: HeroSectionProps) {
             <Button
               onClick={onScrollToDemo}
               size="lg"
-              className="bg-primary text-white px-8 py-4 font-semibold text-lg hover:bg-blue-700 transition-colors duration-200 shadow-lg"
+              className="bg-primary text-white px-8 py-4 font-semibold text-lg hover:bg-primary-dark transition-colors duration-200 shadow-lg"
             >
               {t("cta-primary")}
             </Button>

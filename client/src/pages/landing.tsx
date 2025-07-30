@@ -41,7 +41,7 @@ export default function Landing() {
             </div>
             <Button 
               onClick={scrollToDemo}
-              className="bg-accent text-white hover:bg-orange-600"
+              className="bg-primary text-white hover:bg-primary-dark"
             >
               {t("cta-header")}
             </Button>
@@ -66,28 +66,28 @@ export default function Landing() {
       <FAQSection />
 
       {/* Final CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-accent to-orange-600 text-white">
+      <section className="py-20 bg-gradient-to-br from-primary to-primary-dark text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
             {t("final-cta-title")}
           </h2>
-          <p className="text-xl mb-8 text-orange-100">
+          <p className="text-xl mb-8 text-green-100">
             {t("final-cta-subtitle")}
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Button className="bg-white text-accent px-8 py-4 font-semibold text-lg hover:bg-gray-100 shadow-lg">
+            <Button className="bg-white text-primary px-8 py-4 font-semibold text-lg hover:bg-gray-100 shadow-lg">
               {t("final-cta-primary")}
             </Button>
             <Button 
               variant="outline"
-              className="border-2 border-white text-white px-8 py-4 font-semibold text-lg hover:bg-white hover:text-accent"
+              className="border-2 border-white text-white px-8 py-4 font-semibold text-lg hover:bg-white hover:text-primary"
             >
               {t("final-cta-secondary")}
             </Button>
           </div>
           
-          <div className="flex justify-center items-center space-x-8 text-orange-200 flex-wrap gap-4">
+          <div className="flex justify-center items-center space-x-8 text-green-200 flex-wrap gap-4">
             <div className="flex items-center space-x-2">
               <span>✓</span>
               <span>{t("final-guarantee-1")}</span>

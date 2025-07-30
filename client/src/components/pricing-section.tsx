@@ -86,7 +86,7 @@ export function PricingSection() {
                 <ul className="text-left space-y-3 mb-8">
                   {plan.features.map((feature, featureIndex) => (
                     <li key={featureIndex} className="flex items-center">
-                      <Check className="text-secondary mr-3 w-4 h-4" />
+                      <Check className="text-primary mr-3 w-4 h-4" />
                       <span>{t(feature)}</span>
                     </li>
                   ))}
@@ -97,7 +97,7 @@ export function PricingSection() {
                     plan.variant === 'default' 
                       ? 'bg-primary text-white hover:bg-primary-dark' 
                       : plan.titleKey === 'plan-enterprise-title'
-                      ? 'bg-accent text-white hover:bg-orange-600'
+                      ? 'bg-primary text-white hover:bg-primary-dark'
                       : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
                   }`}
                 >

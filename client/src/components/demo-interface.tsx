@@ -279,7 +279,7 @@ export function DemoInterface() {
                     <p className="text-sm text-gray-600 mb-3">
                       This is a demo conversation. In reality, patients can continue the conversation naturally.
                     </p>
-                    <Button onClick={resetDemo} variant="outline" size="sm">
+                    <Button onClick={resetDemo} variant="outline" size="sm" className="border-primary text-primary hover:bg-primary hover:text-white">
                       Try Another Scenario
                     </Button>
                   </div>
