@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { MessageSquare } from "lucide-react";
-import { LanguageSwitcher } from "@/components/language-switcher";
+
 import { HeroSection } from "@/components/hero-section";
 import { StatsSection } from "@/components/stats-section";
 import { ProblemSection } from "@/components/problem-section";
@@ -18,7 +18,7 @@ import { FAQSection } from "@/components/faq-section";
 import { Footer } from "@/components/footer";
 
 export default function Landing() {
-  const { t } = useLanguage();
+  const { t, language, setLanguage } = useLanguage();
   const demoRef = useRef<HTMLDivElement>(null);
 
   const scrollToDemo = () => {
@@ -27,7 +27,6 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen w-full">
-      <LanguageSwitcher />
 
       {/* Header */}
       <header className="bg-white shadow-sm sticky top-0 z-40">
@@ -39,12 +38,29 @@ export default function Landing() {
               </div>
               <span className="text-xl font-bold text-gray-900">{t("brand")}</span>
             </div>
-            <Button 
-              onClick={scrollToDemo}
-              className="bg-primary text-white hover:bg-primary-dark"
-            >
-              {t("cta-header")}
-            </Button>
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-2 text-sm font-medium">
+                <button
+                  onClick={() => setLanguage('en')}
+                  className={`px-2 py-1 ${language === 'en' ? 'text-primary font-bold' : 'text-gray-600 hover:text-gray-900'}`}
+                >
+                  EN
+                </button>
+                <span className="text-gray-400">|</span>
+                <button
+                  onClick={() => setLanguage('ar')}
+                  className={`px-2 py-1 ${language === 'ar' ? 'text-primary font-bold' : 'text-gray-600 hover:text-gray-900'}`}
+                >
+                  AR
+                </button>
+              </div>
+              <Button 
+                onClick={scrollToDemo}
+                className="bg-primary text-white hover:bg-primary-dark"
+              >
+                {t("cta-header")}
+              </Button>
+            </div>
           </div>
         </div>
       </header>
