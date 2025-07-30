@@ -10,18 +10,18 @@ export function HeroSection({ onScrollToDemo }: HeroSectionProps) {
   const { t } = useLanguage();
 
   return (
-    <section className="bg-gradient-to-br from-primary to-primary-dark text-white py-20">
+    <section className="bg-white py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-gray-900">
             {t("hero-title")}
           </h1>
-          <p className="text-xl md:text-2xl mb-8 text-blue-100">
+          <p className="text-xl md:text-2xl mb-8 text-gray-600">
             {t("hero-subtitle")}
           </p>
           
           {/* Trust Indicators */}
-          <div className="flex flex-wrap justify-center items-center gap-8 mb-10 text-blue-100">
+          <div className="flex flex-wrap justify-center items-center gap-8 mb-10 text-gray-600">
             <div className="flex items-center space-x-2">
               <MessageSquare className="text-secondary w-5 h-5" />
               <span>{t("trust-1")}</span>
@@ -40,14 +40,14 @@ export function HeroSection({ onScrollToDemo }: HeroSectionProps) {
             <Button
               onClick={onScrollToDemo}
               size="lg"
-              className="bg-accent text-white px-8 py-4 font-semibold text-lg hover:bg-orange-600 transition-colors duration-200 shadow-lg"
+              className="bg-primary text-white px-8 py-4 font-semibold text-lg hover:bg-blue-700 transition-colors duration-200 shadow-lg"
             >
               {t("cta-primary")}
             </Button>
             <Button
-              variant="secondary"
+              variant="outline"
               size="lg"
-              className="bg-white text-primary px-8 py-4 font-semibold text-lg hover:bg-gray-50 transition-colors duration-200 shadow-lg"
+              className="border-2 border-primary text-primary px-8 py-4 font-semibold text-lg hover:bg-primary hover:text-white transition-colors duration-200 shadow-lg"
             >
               {t("cta-secondary")}
             </Button>
