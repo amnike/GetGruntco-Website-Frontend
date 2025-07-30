@@ -1,6 +1,7 @@
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { MessageSquare, Star, Shield } from "lucide-react";
+import { ConsultationModal } from "@/components/consultation-modal";
 
 interface HeroSectionProps {
   onScrollToDemo: () => void;
@@ -44,13 +45,15 @@ export function HeroSection({ onScrollToDemo }: HeroSectionProps) {
             >
               {t("cta-primary")}
             </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="border-2 border-green-500 text-green-500 px-8 py-4 font-semibold text-lg hover:bg-green-500 hover:text-white transition-colors duration-200 shadow-lg"
-            >
-              {t("cta-secondary")}
-            </Button>
+            <ConsultationModal>
+              <Button
+                variant="outline"
+                size="lg"
+                className="border-2 border-green-500 text-green-500 px-8 py-4 font-semibold text-lg hover:bg-green-500 hover:text-white transition-colors duration-200 shadow-lg"
+              >
+                {t("cta-secondary")}
+              </Button>
+            </ConsultationModal>
           </div>
         </div>
       </div>

@@ -16,6 +16,7 @@ import { PricingSection } from "@/components/pricing-section";
 import { FAQSection } from "@/components/faq-section";
 
 import { Footer } from "@/components/footer";
+import { ConsultationModal } from "@/components/consultation-modal";
 
 export default function Landing() {
   const { t, language, setLanguage } = useLanguage();
@@ -95,12 +96,14 @@ export default function Landing() {
             <Button className="bg-white text-primary px-8 py-4 font-semibold text-lg hover:bg-gray-100 shadow-lg">
               {t("final-cta-primary")}
             </Button>
-            <Button 
-              variant="outline"
-              className="border-2 border-white text-blue-500 px-8 py-4 font-semibold text-lg hover:bg-white hover:text-primary"
-            >
-              {t("final-cta-secondary")}
-            </Button>
+            <ConsultationModal>
+              <Button 
+                variant="outline"
+                className="border-2 border-white text-blue-500 px-8 py-4 font-semibold text-lg hover:bg-white hover:text-primary"
+              >
+                {t("final-cta-secondary")}
+              </Button>
+            </ConsultationModal>
           </div>
           
           <div className="flex justify-center items-center space-x-8 text-green-200 flex-wrap gap-4">
