@@ -1,0 +1,337 @@
+import { useState, useEffect, useRef } from "react";
+import { useLanguage } from "@/hooks/use-language";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ArrowDown, ArrowUp, Bot } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import type { DemoScenario } from "@shared/schema";
+
+interface Message {
+  text: string;
+  sender: "user" | "agent";
+}
+
+export function DemoInterface() {
+  const { t } = useLanguage();
+  const [demoPath, setDemoPath] = useState<"inbound" | "outbound" | null>(null);
+  const [selectedScenario, setSelectedScenario] = useState<string>("");
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [isTyping, setIsTyping] = useState(false);
+  const [formData, setFormData] = useState({ name: "", phone: "", scenario: "" });
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const { data: inboundScenarios } = useQuery({
+    queryKey: ["/api/demo-scenarios", { type: "inbound" }],
+    enabled: demoPath === "inbound",
+  });
+
+  const { data: outboundScenarios } = useQuery({
+    queryKey: ["/api/demo-scenarios", { type: "outbound" }],
+    enabled: demoPath === "outbound",
+  });
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const addMessage = (text: string, sender: "user" | "agent") => {
+    setMessages(prev => [...prev, { text, sender }]);
+  };
+
+  const simulateTyping = async (responses: string[], userMessage?: string) => {
+    if (userMessage) {
+      setTimeout(() => addMessage(userMessage, "user"), 500);
+    }
+
+    for (let i = 0; i < responses.length; i++) {
+      setIsTyping(true);
+      setTimeout(() => {
+        setIsTyping(false);
+        addMessage(responses[i], "agent");
+      }, 1500 + (i * 2000));
+    }
+  };
+
+  const startInboundDemo = (scenarioId: string) => {
+    const scenario = inboundScenarios?.find((s: DemoScenario) => s.scenario === scenarioId);
+    if (!scenario) return;
+
+    setMessages([]);
+    setSelectedScenario(scenarioId);
+    simulateTyping(scenario.agentResponses, scenario.userMessage || "");
+  };
+
+  const startOutboundDemo = (e: React.FormEvent) => {
+    e.preventDefault();
+    const scenario = outboundScenarios?.find((s: DemoScenario) => s.scenario === formData.scenario);
+    if (!scenario) return;
+
+    setMessages([]);
+    const personalizedResponses = scenario.agentResponses.map(response => 
+      response.replace("[name]", formData.name)
+    );
+    
+    // Add a simulated user response for outbound
+    const userResponse = "It's been bothering me a bit, especially when I eat";
+    personalizedResponses.splice(2, 0, userResponse); // Insert after second agent message
+    
+    simulateTyping(personalizedResponses);
+  };
+
+  const resetDemo = () => {
+    setDemoPath(null);
+    setSelectedScenario("");
+    setMessages([]);
+    setFormData({ name: "", phone: "", scenario: "" });
+  };
+
+  const inboundScenarioOptions = [
+    { id: "implant-cost", titleKey: "scenario-1-title", descKey: "scenario-1-desc" },
+    { id: "teeth-whitening", titleKey: "scenario-2-title", descKey: "scenario-2-desc" },
+    { id: "emergency", titleKey: "scenario-3-title", descKey: "scenario-3-desc" },
+  ];
+
+  const outboundScenarioOptions = [
+    { id: "crown-followup", titleKey: "outbound-scenario-1" },
+    { id: "cleaning-reminder", titleKey: "outbound-scenario-2" },
+    { id: "treatment-plan", titleKey: "outbound-scenario-3" },
+  ];
+
+  return (
+    <section id="demo-section" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+            {t("demo-title")}
+          </h2>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            {t("demo-subtitle")}
+          </p>
+        </div>
+
+        {!demoPath ? (
+          /* Demo Path Selection */
+          <div className="flex flex-col md:flex-row gap-6 mb-12 max-w-4xl mx-auto">
+            <div className="flex-1">
+              <Card 
+                className="p-6 cursor-pointer transition-all duration-200 hover:shadow-xl"
+                onClick={() => setDemoPath("inbound")}
+              >
+                <div className="text-center">
+                  <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                    <ArrowDown className="text-white w-8 h-8" />
+                  </div>
+                  <h3 className="text-xl font-semibold mb-3">{t("inbound-title")}</h3>
+                  <p className="text-gray-600 mb-4">{t("inbound-desc")}</p>
+                  <Button className="bg-secondary text-white hover:bg-secondary-dark">
+                    {t("try-inbound")}
+                  </Button>
+                </div>
+              </Card>
+            </div>
+            
+            <div className="flex-1">
+              <Card 
+                className="p-6 cursor-pointer transition-all duration-200 hover:shadow-xl"
+                onClick={() => setDemoPath("outbound")}
+              >
+                <div className="text-center">
+                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                    <ArrowUp className="text-white w-8 h-8" />
+                  </div>
+                  <h3 className="text-xl font-semibold mb-3">{t("outbound-title")}</h3>
+                  <p className="text-gray-600 mb-4">{t("outbound-desc")}</p>
+                  <Button className="bg-primary text-white hover:bg-primary-dark">
+                    {t("try-outbound")}
+                  </Button>
+                </div>
+              </Card>
+            </div>
+          </div>
+        ) : (
+          <>
+            {/* Demo Interface */}
+            {messages.length > 0 && (
+              <div className="max-w-md mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden mb-8">
+                {/* WhatsApp Header */}
+                <div className="bg-green-600 text-white p-4 flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                    <Bot className="text-white w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="font-semibold">{t("agent-name")}</div>
+                    <div className="text-sm text-green-100">{t("agent-status")}</div>
+                  </div>
+                </div>
+
+                {/* Chat Messages */}
+                <div className="h-96 overflow-y-auto p-4 bg-gray-50">
+                  {messages.map((message, index) => (
+                    <div 
+                      key={index}
+                      className={`flex ${message.sender === "user" ? "justify-end" : "justify-start"} mb-3`}
+                    >
+                      <div className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
+                        message.sender === "user" 
+                          ? "bg-green-500 text-white" 
+                          : "bg-white border border-gray-200 text-gray-800"
+                      }`}>
+                        {message.text}
+                      </div>
+                    </div>
+                  ))}
+                  {isTyping && (
+                    <div className="flex justify-start mb-3">
+                      <div className="bg-white border border-gray-200 text-gray-800 px-4 py-2 rounded-lg">
+                        <div className="typing-indicator">
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  <div ref={messagesEndRef} />
+                </div>
+
+                {/* Demo Controls */}
+                <div className="p-4 bg-white border-t">
+                  <div className="text-center">
+                    <p className="text-sm text-gray-600 mb-3">
+                      This is a demo conversation. In reality, patients can continue the conversation naturally.
+                    </p>
+                    <Button onClick={resetDemo} variant="outline" size="sm">
+                      Try Another Scenario
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Scenario Selection for Inbound */}
+            {demoPath === "inbound" && messages.length === 0 && (
+              <div className="max-w-2xl mx-auto">
+                <h3 className="text-xl font-semibold text-center mb-6">{t("select-scenario")}</h3>
+                <div className="grid gap-4">
+                  {inboundScenarioOptions.map((option) => (
+                    <Button
+                      key={option.id}
+                      variant="outline"
+                      className="p-4 h-auto text-left justify-start hover:shadow-lg transition-all duration-200"
+                      onClick={() => startInboundDemo(option.id)}
+                    >
+                      <div>
+                        <div className="font-semibold text-primary mb-1">{t(option.titleKey as any)}</div>
+                        <div className="text-gray-600 text-sm">{t(option.descKey as any)}</div>
+                      </div>
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Outbound Demo Form */}
+            {demoPath === "outbound" && messages.length === 0 && (
+              <div className="max-w-md mx-auto">
+                <Card className="p-6">
+                  <h3 className="text-xl font-semibold text-center mb-6">{t("outbound-form-title")}</h3>
+                  <form onSubmit={startOutboundDemo} className="space-y-4">
+                    <div>
+                      <Label htmlFor="demo-name">{t("name-label")}</Label>
+                      <Input
+                        id="demo-name"
+                        type="text"
+                        value={formData.name}
+                        onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                        placeholder="Enter your name"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="demo-phone">{t("phone-label")}</Label>
+                      <Input
+                        id="demo-phone"
+                        type="tel"
+                        value={formData.phone}
+                        onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+                        placeholder="+1 (555) 123-4567"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="outbound-scenario">{t("scenario-label")}</Label>
+                      <Select 
+                        value={formData.scenario} 
+                        onValueChange={(value) => setFormData(prev => ({ ...prev, scenario: value }))}
+                        required
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a scenario" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {outboundScenarioOptions.map((option) => (
+                            <SelectItem key={option.id} value={option.id}>
+                              {t(option.titleKey as any)}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <Button type="submit" className="w-full bg-primary text-white hover:bg-primary-dark">
+                      {t("start-outbound-demo")}
+                    </Button>
+                  </form>
+                </Card>
+              </div>
+            )}
+
+            {messages.length === 0 && (
+              <div className="text-center mt-8">
+                <Button onClick={resetDemo} variant="ghost">
+                  ← Back to Demo Selection
+                </Button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+
+      <style jsx>{`
+        .typing-indicator {
+          display: flex;
+          align-items: center;
+          gap: 3px;
+        }
+        .typing-indicator span {
+          height: 8px;
+          width: 8px;
+          background-color: #9ca3af;
+          border-radius: 50%;
+          animation: typing 1.4s linear infinite;
+        }
+        .typing-indicator span:nth-child(2) {
+          animation-delay: 0.2s;
+        }
+        .typing-indicator span:nth-child(3) {
+          animation-delay: 0.4s;
+        }
+        @keyframes typing {
+          0%, 60%, 100% {
+            transform: translateY(0);
+          }
+          30% {
+            transform: translateY(-10px);
+          }
+        }
+      `}</style>
+    </section>
+  );
+}

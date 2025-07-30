@@ -1,0 +1,103 @@
+import { useRef } from "react";
+import { useLanguage } from "@/hooks/use-language";
+import { Button } from "@/components/ui/button";
+import { MessageSquare } from "lucide-react";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { HeroSection } from "@/components/hero-section";
+import { StatsSection } from "@/components/stats-section";
+import { ProblemSection } from "@/components/problem-section";
+import { DemoInterface } from "@/components/demo-interface";
+import { BenefitsSection } from "@/components/benefits-section";
+import { TestimonialsSection } from "@/components/testimonials-section";
+import { PricingSection } from "@/components/pricing-section";
+import { FAQSection } from "@/components/faq-section";
+import { Footer } from "@/components/footer";
+
+export default function Landing() {
+  const { t } = useLanguage();
+  const demoRef = useRef<HTMLDivElement>(null);
+
+  const scrollToDemo = () => {
+    demoRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <div className="min-h-screen w-full">
+      <LanguageSwitcher />
+
+      {/* Header */}
+      <header className="bg-white shadow-sm sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center py-4">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                <MessageSquare className="text-white w-6 h-6" />
+              </div>
+              <span className="text-xl font-bold text-gray-900">{t("brand")}</span>
+            </div>
+            <Button 
+              onClick={scrollToDemo}
+              className="bg-accent text-white hover:bg-orange-600"
+            >
+              {t("cta-header")}
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <HeroSection onScrollToDemo={scrollToDemo} />
+      <StatsSection />
+      <ProblemSection />
+      
+      <div ref={demoRef}>
+        <DemoInterface />
+      </div>
+      
+      <BenefitsSection />
+      <TestimonialsSection />
+      <PricingSection />
+      <FAQSection />
+
+      {/* Final CTA Section */}
+      <section className="py-20 bg-gradient-to-br from-accent to-orange-600 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            {t("final-cta-title")}
+          </h2>
+          <p className="text-xl mb-8 text-orange-100">
+            {t("final-cta-subtitle")}
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+            <Button className="bg-white text-accent px-8 py-4 font-semibold text-lg hover:bg-gray-100 shadow-lg">
+              {t("final-cta-primary")}
+            </Button>
+            <Button 
+              variant="outline"
+              className="border-2 border-white text-white px-8 py-4 font-semibold text-lg hover:bg-white hover:text-accent"
+            >
+              {t("final-cta-secondary")}
+            </Button>
+          </div>
+          
+          <div className="flex justify-center items-center space-x-8 text-orange-200 flex-wrap gap-4">
+            <div className="flex items-center space-x-2">
+              <span>✓</span>
+              <span>{t("final-guarantee-1")}</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <span>✓</span>
+              <span>{t("final-guarantee-2")}</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <span>✓</span>
+              <span>{t("final-guarantee-3")}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}

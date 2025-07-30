@@ -1,0 +1,110 @@
+# replit.md
+
+## Overview
+
+This is a full-stack web application for a dental practice AI agent demo platform. The application allows users to experience conversational AI scenarios for dental services, including both inbound inquiries and outbound marketing campaigns. It features a React frontend with TypeScript, an Express.js backend, and uses Drizzle ORM with PostgreSQL for data management.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Build Tool**: Vite for development and building
+- **UI Library**: shadcn/ui components built on Radix UI primitives
+- **Styling**: Tailwind CSS with custom CSS variables for theming
+- **State Management**: TanStack React Query for server state
+- **Routing**: Wouter for lightweight client-side routing
+- **Internationalization**: Custom language context supporting English and Arabic with RTL support
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js framework
+- **Language**: TypeScript with ES modules
+- **API Style**: RESTful API endpoints
+- **Database ORM**: Drizzle ORM for type-safe database operations
+- **Build Tool**: esbuild for production bundling
+- **Development**: tsx for TypeScript execution in development
+
+### Data Storage Solutions
+- **Database**: PostgreSQL (configured for Neon Database)
+- **ORM**: Drizzle ORM with automatic migrations
+- **Schema Location**: Shared schema definitions in `/shared/schema.ts`
+- **Fallback Storage**: In-memory storage implementation for development
+
+## Key Components
+
+### Database Schema
+The application uses three main tables:
+- **users**: User authentication and management
+- **demo_scenarios**: Predefined conversation scenarios for dental services
+- **leads**: Customer lead information captured from demo interactions
+
+### API Endpoints
+- `GET /api/demo-scenarios` - Retrieve demo scenarios by type
+- `POST /api/demo-scenarios` - Create new demo scenarios
+- `POST /api/leads` - Create new leads from demo interactions
+- `GET /api/leads` - Retrieve lead information
+
+### Frontend Features
+- **Landing Page**: Multi-section marketing page with hero, benefits, testimonials, pricing, and FAQ
+- **Demo Interface**: Interactive chat simulation for inbound and outbound scenarios
+- **Language Support**: English and Arabic with automatic RTL layout switching
+- **Responsive Design**: Mobile-first approach with Tailwind CSS
+
+### UI Components
+- Comprehensive component library using shadcn/ui
+- Custom components for demo interface, language switching, and marketing sections
+- Consistent design system with CSS custom properties for theming
+
+## Data Flow
+
+1. **Demo Scenarios**: Pre-populated scenarios are loaded from the database or memory storage
+2. **User Interaction**: Users select demo type (inbound/outbound) and specific scenarios
+3. **Chat Simulation**: Frontend simulates typing and conversation flow based on scenario data
+4. **Lead Capture**: User information is collected and sent to the backend
+5. **Data Persistence**: Leads are stored in the database for follow-up
+
+## External Dependencies
+
+### Frontend Dependencies
+- **UI Framework**: React with TypeScript support
+- **Component Libraries**: Radix UI primitives for accessible components
+- **Styling**: Tailwind CSS, class-variance-authority for component variants
+- **Data Fetching**: TanStack React Query for server state management
+- **Form Handling**: React Hook Form with Zod validation
+- **Icons**: Lucide React icon library
+
+### Backend Dependencies
+- **Web Framework**: Express.js for API server
+- **Database**: Neon Database (PostgreSQL) with connection pooling
+- **ORM**: Drizzle ORM with Zod schema validation
+- **Development Tools**: tsx for TypeScript execution, esbuild for building
+
+### Development Tools
+- **Build System**: Vite for frontend, esbuild for backend
+- **Type Checking**: TypeScript with strict configuration
+- **Linting/Formatting**: Configured for TypeScript and React
+- **Database Migrations**: Drizzle Kit for schema management
+
+## Deployment Strategy
+
+### Development Mode
+- Frontend served by Vite dev server with HMR
+- Backend runs with tsx for TypeScript execution
+- Database migrations applied with `npm run db:push`
+
+### Production Build
+- Frontend built to static assets in `dist/public`
+- Backend bundled with esbuild to `dist/index.js`
+- Static files served by Express in production
+- Environment variables required: `DATABASE_URL`, `NODE_ENV`
+
+### Environment Configuration
+- **Development**: Uses Vite dev server with proxy to backend
+- **Production**: Single server serves both API and static files
+- **Database**: PostgreSQL connection via environment variable
+- **Port**: Configurable via environment or defaults to appropriate ports
+
+The application is designed to be deployed on platforms that support Node.js applications with PostgreSQL databases, such as Railway, Vercel, or similar PaaS providers.
