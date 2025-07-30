@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Clock, X } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { Clock, X, ChevronLeft, ChevronRight, CalendarIcon, User, Mail, Phone, Building } from "lucide-react";
 
 interface ConsultationFormData {
   name: string;
@@ -16,9 +17,12 @@ interface ConsultationFormData {
   time: string;
 }
 
+type Step = 'contact' | 'schedule';
+
 export function ConsultationModal({ children }: { children: React.ReactNode }) {
   const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
+  const [currentStep, setCurrentStep] = useState<Step>('contact');
   const [formData, setFormData] = useState<ConsultationFormData>({
     name: "",
     email: "",
@@ -48,11 +52,42 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isFormValid()) return;
+    
     // Here you would typically send the form data to your backend
     console.log("Consultation form submitted:", formData);
     alert("Thank you! We'll send you a calendar invite shortly.");
+    resetModal();
+  };
+
+  const isContactStepValid = () => {
+    return formData.name && formData.email && formData.phone && 
+           formData.practiceName && formData.interest;
+  };
+
+  const isScheduleStepValid = () => {
+    return formData.date && formData.time;
+  };
+
+  const isFormValid = () => {
+    return isContactStepValid() && isScheduleStepValid();
+  };
+
+  const handleNextStep = () => {
+    if (currentStep === 'contact' && isContactStepValid()) {
+      setCurrentStep('schedule');
+    }
+  };
+
+  const handlePrevStep = () => {
+    if (currentStep === 'schedule') {
+      setCurrentStep('contact');
+    }
+  };
+
+  const resetModal = () => {
     setIsOpen(false);
-    // Reset form
+    setCurrentStep('contact');
     setFormData({
       name: "",
       email: "",
@@ -64,12 +99,6 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
     });
   };
 
-  const isFormValid = () => {
-    return formData.name && formData.email && formData.phone && 
-           formData.practiceName && formData.interest && 
-           formData.date && formData.time;
-  };
-
   return (
     <>
       <div onClick={() => setIsOpen(true)}>
@@ -77,147 +106,238 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
       </div>
       
       {isOpen && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-[500px] max-h-[90vh] overflow-y-auto">
-            <div className="flex justify-between items-center p-6 border-b">
-              <h2 className="text-xl font-semibold">
-                Schedule Your Free Consultation
-              </h2>
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-[600px] max-h-[90vh] overflow-hidden">
+            {/* Header */}
+            <div className="bg-gradient-to-r from-green-500 to-green-600 p-6 text-white relative">
               <button
-                onClick={() => setIsOpen(false)}
-                className="p-1 hover:bg-gray-100 rounded"
+                onClick={resetModal}
+                className="absolute top-4 right-4 p-2 hover:bg-white/20 rounded-full transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
+              <h2 className="text-2xl font-bold mb-2">
+                Schedule Your Free Consultation
+              </h2>
+              <p className="text-green-100">
+                {currentStep === 'contact' ? 'Tell us about your practice' : 'Pick your preferred time'}
+              </p>
+              
+              {/* Step Indicator */}
+              <div className="flex items-center mt-4 space-x-4">
+                <div className={`flex items-center space-x-2 ${currentStep === 'contact' ? 'text-white' : 'text-green-200'}`}>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
+                    currentStep === 'contact' ? 'bg-white text-green-600' : 'bg-green-400 text-white'
+                  }`}>
+                    1
+                  </div>
+                  <span className="font-medium">Contact Info</span>
+                </div>
+                <ChevronRight className="h-4 w-4 text-green-200" />
+                <div className={`flex items-center space-x-2 ${currentStep === 'schedule' ? 'text-white' : 'text-green-300'}`}>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
+                    currentStep === 'schedule' ? 'bg-white text-green-600' : 'bg-green-400/50 text-green-200'
+                  }`}>
+                    2
+                  </div>
+                  <span className="font-medium">Schedule</span>
+                </div>
+              </div>
             </div>
             
-            <div className="p-6">
+            <div className="p-6 overflow-y-auto max-h-[60vh]">
         
-        <form onSubmit={handleSubmit} className="space-y-4 mt-4">
-          {/* Name */}
-          <div>
-            <Label htmlFor="name">Full Name *</Label>
-            <Input
-              id="name"
-              type="text"
-              value={formData.name}
-              onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-              placeholder="Enter your full name"
-              required
-            />
-          </div>
+        <form onSubmit={handleSubmit}>
+          {/* Step 1: Contact Information */}
+          {currentStep === 'contact' && (
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Name */}
+                <div>
+                  <Label htmlFor="name" className="flex items-center gap-2 text-gray-700 font-medium">
+                    <User className="h-4 w-4 text-green-600" />
+                    Full Name *
+                  </Label>
+                  <Input
+                    id="name"
+                    type="text"
+                    value={formData.name}
+                    onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                    placeholder="Dr. John Smith"
+                    className="mt-1 border-gray-300 focus:border-green-500 focus:ring-green-500"
+                    required
+                  />
+                </div>
 
-          {/* Email */}
-          <div>
-            <Label htmlFor="email">Email Address *</Label>
-            <Input
-              id="email"
-              type="email"
-              value={formData.email}
-              onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-              placeholder="Enter your email address"
-              required
-            />
-          </div>
+                {/* Email */}
+                <div>
+                  <Label htmlFor="email" className="flex items-center gap-2 text-gray-700 font-medium">
+                    <Mail className="h-4 w-4 text-green-600" />
+                    Email Address *
+                  </Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                    placeholder="john@dentalclinic.com"
+                    className="mt-1 border-gray-300 focus:border-green-500 focus:ring-green-500"
+                    required
+                  />
+                </div>
+              </div>
 
-          {/* Phone */}
-          <div>
-            <Label htmlFor="phone">Phone Number *</Label>
-            <Input
-              id="phone"
-              type="tel"
-              value={formData.phone}
-              onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-              placeholder="+1 (555) 123-4567"
-              required
-            />
-          </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Phone */}
+                <div>
+                  <Label htmlFor="phone" className="flex items-center gap-2 text-gray-700 font-medium">
+                    <Phone className="h-4 w-4 text-green-600" />
+                    Phone Number *
+                  </Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+                    placeholder="+1 (555) 123-4567"
+                    className="mt-1 border-gray-300 focus:border-green-500 focus:ring-green-500"
+                    required
+                  />
+                </div>
 
-          {/* Practice Name */}
-          <div>
-            <Label htmlFor="practice">Practice Name *</Label>
-            <Input
-              id="practice"
-              type="text"
-              value={formData.practiceName}
-              onChange={(e) => setFormData(prev => ({ ...prev, practiceName: e.target.value }))}
-              placeholder="Enter your dental practice name"
-              required
-            />
-          </div>
+                {/* Practice Name */}
+                <div>
+                  <Label htmlFor="practice" className="flex items-center gap-2 text-gray-700 font-medium">
+                    <Building className="h-4 w-4 text-green-600" />
+                    Practice Name *
+                  </Label>
+                  <Input
+                    id="practice"
+                    type="text"
+                    value={formData.practiceName}
+                    onChange={(e) => setFormData(prev => ({ ...prev, practiceName: e.target.value }))}
+                    placeholder="Smith Dental Clinic"
+                    className="mt-1 border-gray-300 focus:border-green-500 focus:ring-green-500"
+                    required
+                  />
+                </div>
+              </div>
 
-          {/* Interest */}
-          <div>
-            <Label htmlFor="interest">What are you most interested in? *</Label>
-            <Select value={formData.interest} onValueChange={(value) => setFormData(prev => ({ ...prev, interest: value }))}>
-              <SelectTrigger>
-                <SelectValue placeholder="Select your primary interest" />
-              </SelectTrigger>
-              <SelectContent>
-                {interestOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+              {/* Interest */}
+              <div>
+                <Label htmlFor="interest" className="text-gray-700 font-medium">
+                  What are you most interested in? *
+                </Label>
+                <Select value={formData.interest} onValueChange={(value) => setFormData(prev => ({ ...prev, interest: value }))}>
+                  <SelectTrigger className="mt-1 border-gray-300 focus:border-green-500 focus:ring-green-500">
+                    <SelectValue placeholder="Select your primary interest" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {interestOptions.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          )}
 
-          {/* Date Selection */}
-          <div>
-            <Label>Preferred Date *</Label>
-            <Input
-              type="date"
-              value={formData.date ? formData.date.toISOString().split('T')[0] : ''}
-              onChange={(e) => setFormData(prev => ({ 
-                ...prev, 
-                date: e.target.value ? new Date(e.target.value) : undefined 
-              }))}
-              min={new Date().toISOString().split('T')[0]}
-              className="w-full"
-              required
-            />
-          </div>
+          {/* Step 2: Schedule */}
+          {currentStep === 'schedule' && (
+            <div className="space-y-6">
+              {/* Date Selection with Calendar */}
+              <div>
+                <Label className="flex items-center gap-2 text-gray-700 font-medium mb-3">
+                  <CalendarIcon className="h-4 w-4 text-green-600" />
+                  Select Date *
+                </Label>
+                <div className="border border-gray-200 rounded-lg p-4">
+                  <Calendar
+                    mode="single"
+                    selected={formData.date}
+                    onSelect={(date) => setFormData(prev => ({ ...prev, date }))}
+                    disabled={(date) => date < new Date() || date.getDay() === 0 || date.getDay() === 6}
+                    className="rounded-md"
+                  />
+                </div>
+              </div>
 
-          {/* Time Selection */}
-          <div>
-            <Label>Preferred Time *</Label>
-            <Select value={formData.time} onValueChange={(value) => setFormData(prev => ({ ...prev, time: value }))}>
-              <SelectTrigger>
-                <SelectValue placeholder="Select a time slot" />
-              </SelectTrigger>
-              <SelectContent>
-                {timeSlots.map((time) => (
-                  <SelectItem key={time} value={time}>
-                    <div className="flex items-center">
-                      <Clock className="mr-2 h-4 w-4" />
-                      {time}
-                    </div>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Submit Button */}
-          <div className="flex gap-3 pt-4">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setIsOpen(false)}
-              className="flex-1"
-            >
-              Cancel
-            </Button>
-            <Button
-              type="submit"
-              disabled={!isFormValid()}
-              className="flex-1 bg-primary text-white hover:bg-primary-dark"
-            >
-              Schedule Consultation
-            </Button>
-          </div>
+              {/* Time Selection */}
+              {formData.date && (
+                <div>
+                  <Label className="flex items-center gap-2 text-gray-700 font-medium mb-3">
+                    <Clock className="h-4 w-4 text-green-600" />
+                    Select Time *
+                  </Label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {timeSlots.map((time) => (
+                      <button
+                        key={time}
+                        type="button"
+                        onClick={() => setFormData(prev => ({ ...prev, time }))}
+                        className={`p-3 text-sm rounded-lg border transition-colors ${
+                          formData.time === time
+                            ? 'bg-green-500 text-white border-green-500'
+                            : 'border-gray-300 hover:border-green-500 hover:bg-green-50'
+                        }`}
+                      >
+                        {time}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </form>
+            </div>
+            
+            {/* Footer with Navigation */}
+            <div className="border-t border-gray-200 p-6 bg-gray-50">
+              <div className="flex justify-between">
+                {currentStep === 'contact' ? (
+                  <>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={resetModal}
+                      className="px-6"
+                    >
+                      Cancel
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={handleNextStep}
+                      disabled={!isContactStepValid()}
+                      className="px-6 bg-green-500 hover:bg-green-600 text-white"
+                    >
+                      Next: Pick Time
+                      <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={handlePrevStep}
+                      className="px-6"
+                    >
+                      <ChevronLeft className="mr-2 h-4 w-4" />
+                      Back
+                    </Button>
+                    <Button
+                      type="submit"
+                      disabled={!isScheduleStepValid()}
+                      className="px-6 bg-green-500 hover:bg-green-600 text-white"
+                    >
+                      Schedule Consultation
+                    </Button>
+                  </>
+                )}
+              </div>
             </div>
           </div>
         </div>
