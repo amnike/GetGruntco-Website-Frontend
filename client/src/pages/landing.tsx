@@ -9,7 +9,7 @@ import { ProblemSection } from "@/components/problem-section";
 import { LiveChatPreview } from "@/components/live-chat-preview";
 
 import { DemoInterface } from "@/components/demo-interface";
-import { ConversionMetrics } from "@/components/conversion-metrics";
+
 import { BenefitsSection } from "@/components/benefits-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
 import { PricingSection } from "@/components/pricing-section";
@@ -59,7 +59,7 @@ export default function Landing() {
         <DemoInterface />
       </div>
       
-      <ConversionMetrics />
+
       <BenefitsSection />
       <TestimonialsSection />
       <PricingSection />
