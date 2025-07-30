@@ -81,7 +81,7 @@ export default function Landing() {
             </Button>
             <Button 
               variant="outline"
-              className="border-2 border-white text-white px-8 py-4 font-semibold text-lg hover:bg-white hover:text-primary"
+              className="border-2 border-white text-blue-500 px-8 py-4 font-semibold text-lg hover:bg-white hover:text-primary"
             >
               {t("final-cta-secondary")}
             </Button>
