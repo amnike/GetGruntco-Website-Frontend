@@ -14,7 +14,7 @@ import { BenefitsSection } from "@/components/benefits-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
 import { PricingSection } from "@/components/pricing-section";
 import { FAQSection } from "@/components/faq-section";
-import { LiveNotificationFeed } from "@/components/live-notification-feed";
+
 import { Footer } from "@/components/footer";
 
 export default function Landing() {
@@ -105,7 +105,6 @@ export default function Landing() {
       </section>
 
       <Footer />
-      <LiveNotificationFeed />
     </div>
   );
 }
