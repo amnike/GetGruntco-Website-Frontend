@@ -117,50 +117,121 @@ export function DemoInterface() {
           </p>
         </div>
 
-        {!demoPath ? (
-          /* Demo Path Selection */
-          <div className="flex flex-col md:flex-row gap-6 mb-12 max-w-4xl mx-auto">
-            <div className="flex-1">
-              <Card 
-                className="p-6 cursor-pointer transition-all duration-200 hover:shadow-xl"
-                onClick={() => setDemoPath("inbound")}
-              >
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
-                    <ArrowDown className="text-white w-8 h-8" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3">{t("inbound-title")}</h3>
-                  <p className="text-gray-600 mb-4">{t("inbound-desc")}</p>
-                  <Button className="bg-secondary text-white hover:bg-secondary-dark">
-                    {t("try-inbound")}
-                  </Button>
+        {/* Side-by-side Demo Layout */}
+        <div className="grid lg:grid-cols-2 gap-8">
+          {/* Left Side - Scenario Options */}
+          <div className="space-y-6">
+            {/* Inbound Section */}
+            <Card className="p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
+                  <ArrowDown className="text-white w-6 h-6" />
                 </div>
-              </Card>
-            </div>
-            
-            <div className="flex-1">
-              <Card 
-                className="p-6 cursor-pointer transition-all duration-200 hover:shadow-xl"
-                onClick={() => setDemoPath("outbound")}
-              >
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                    <ArrowUp className="text-white w-8 h-8" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3">{t("outbound-title")}</h3>
-                  <p className="text-gray-600 mb-4">{t("outbound-desc")}</p>
-                  <Button className="bg-primary text-white hover:bg-primary-dark">
-                    {t("try-outbound")}
-                  </Button>
+                <div>
+                  <h3 className="text-xl font-semibold">{t("inbound-title")}</h3>
+                  <p className="text-gray-600 text-sm">{t("inbound-desc")}</p>
                 </div>
-              </Card>
-            </div>
+              </div>
+              
+              <div className="space-y-3">
+                {inboundScenarioOptions.map((option) => (
+                  <Button
+                    key={option.id}
+                    variant={selectedScenario === option.id ? "default" : "outline"}
+                    className="w-full text-left justify-start p-4 h-auto hover:shadow-md transition-all duration-200"
+                    onClick={() => {
+                      setDemoPath("inbound");
+                      startInboundDemo(option.id);
+                    }}
+                  >
+                    <div>
+                      <div className="font-semibold mb-1">{t(option.titleKey as any)}</div>
+                      <div className="text-gray-600 text-sm">{t(option.descKey as any)}</div>
+                    </div>
+                  </Button>
+                ))}
+              </div>
+            </Card>
+
+            {/* Outbound Section */}
+            <Card className="p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                  <ArrowUp className="text-white w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold">{t("outbound-title")}</h3>
+                  <p className="text-gray-600 text-sm">{t("outbound-desc")}</p>
+                </div>
+              </div>
+
+              {/* Outbound Form */}
+              <form onSubmit={startOutboundDemo} className="space-y-4 mb-4">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <Label htmlFor="demo-name" className="text-sm">{t("name-label")}</Label>
+                    <Input
+                      id="demo-name"
+                      type="text"
+                      value={formData.name}
+                      onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                      placeholder="Your name"
+                      className="text-sm"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="demo-phone" className="text-sm">{t("phone-label")}</Label>
+                    <Input
+                      id="demo-phone"
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+                      placeholder="+1 (555) 123-4567"
+                      className="text-sm"
+                    />
+                  </div>
+                </div>
+              </form>
+              
+              <div className="space-y-3">
+                {outboundScenarioOptions.map((option) => (
+                  <Button
+                    key={option.id}
+                    variant="outline"
+                    className="w-full text-left justify-start p-4 h-auto hover:shadow-md transition-all duration-200"
+                    onClick={() => {
+                      if (!formData.name || !formData.phone) {
+                        alert("Please fill in your name and phone number first");
+                        return;
+                      }
+                      setDemoPath("outbound");
+                      setFormData(prev => ({ ...prev, scenario: option.id }));
+                      const scenario = outboundScenarios?.find((s: DemoScenario) => s.scenario === option.id);
+                      if (scenario) {
+                        setMessages([]);
+                        const personalizedResponses = scenario.agentResponses.map((response: string) => 
+                          response.replace("[name]", formData.name)
+                        );
+                        const userResponse = "It's been bothering me a bit, especially when I eat";
+                        personalizedResponses.splice(2, 0, userResponse);
+                        simulateTyping(personalizedResponses);
+                      }
+                    }}
+                  >
+                    <div>
+                      <div className="font-semibold mb-1">{t(option.titleKey as any)}</div>
+                      <div className="text-gray-600 text-sm">Click to see how we follow up with past patients</div>
+                    </div>
+                  </Button>
+                ))}
+              </div>
+            </Card>
           </div>
-        ) : (
-          <>
-            {/* Demo Interface */}
-            {messages.length > 0 && (
-              <div className="max-w-md mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden mb-8">
+
+          {/* Right Side - Chat Interface */}
+          <div className="lg:sticky lg:top-8">
+            {messages.length > 0 ? (
+              <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
                 {/* WhatsApp Header */}
                 <div className="bg-green-600 text-white p-4 flex items-center space-x-3">
                   <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
@@ -214,94 +285,24 @@ export function DemoInterface() {
                   </div>
                 </div>
               </div>
-            )}
-
-            {/* Scenario Selection for Inbound */}
-            {demoPath === "inbound" && messages.length === 0 && (
-              <div className="max-w-2xl mx-auto">
-                <h3 className="text-xl font-semibold text-center mb-6">{t("select-scenario")}</h3>
-                <div className="grid gap-4">
-                  {inboundScenarioOptions.map((option) => (
-                    <Button
-                      key={option.id}
-                      variant="outline"
-                      className="p-4 h-auto text-left justify-start hover:shadow-lg transition-all duration-200"
-                      onClick={() => startInboundDemo(option.id)}
-                    >
-                      <div>
-                        <div className="font-semibold text-primary mb-1">{t(option.titleKey as any)}</div>
-                        <div className="text-gray-600 text-sm">{t(option.descKey as any)}</div>
-                      </div>
-                    </Button>
-                  ))}
+            ) : (
+              /* Placeholder when no demo is running */
+              <Card className="p-8 h-96 flex items-center justify-center bg-gradient-to-br from-green-50 to-blue-50">
+                <div className="text-center">
+                  <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Bot className="text-green-600 w-10 h-10" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                    {t("demo-placeholder-title")}
+                  </h3>
+                  <p className="text-gray-600">
+                    {t("demo-placeholder-desc")}
+                  </p>
                 </div>
-              </div>
+              </Card>
             )}
-
-            {/* Outbound Demo Form */}
-            {demoPath === "outbound" && messages.length === 0 && (
-              <div className="max-w-md mx-auto">
-                <Card className="p-6">
-                  <h3 className="text-xl font-semibold text-center mb-6">{t("outbound-form-title")}</h3>
-                  <form onSubmit={startOutboundDemo} className="space-y-4">
-                    <div>
-                      <Label htmlFor="demo-name">{t("name-label")}</Label>
-                      <Input
-                        id="demo-name"
-                        type="text"
-                        value={formData.name}
-                        onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                        placeholder="Enter your name"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="demo-phone">{t("phone-label")}</Label>
-                      <Input
-                        id="demo-phone"
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                        placeholder="+1 (555) 123-4567"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="outbound-scenario">{t("scenario-label")}</Label>
-                      <Select 
-                        value={formData.scenario} 
-                        onValueChange={(value) => setFormData(prev => ({ ...prev, scenario: value }))}
-                        required
-                      >
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select a scenario" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {outboundScenarioOptions.map((option) => (
-                            <SelectItem key={option.id} value={option.id}>
-                              {t(option.titleKey as any)}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <Button type="submit" className="w-full bg-primary text-white hover:bg-primary-dark">
-                      {t("start-outbound-demo")}
-                    </Button>
-                  </form>
-                </Card>
-              </div>
-            )}
-
-            {messages.length === 0 && (
-              <div className="text-center mt-8">
-                <Button onClick={resetDemo} variant="ghost">
-                  ← Back to Demo Selection
-                </Button>
-              </div>
-            )}
-          </>
-        )}
+          </div>
+        </div>
       </div>
 
       <style>{`
