@@ -6,11 +6,15 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { HeroSection } from "@/components/hero-section";
 import { StatsSection } from "@/components/stats-section";
 import { ProblemSection } from "@/components/problem-section";
+import { LiveChatPreview } from "@/components/live-chat-preview";
+import { ResultsShowcase } from "@/components/results-showcase";
 import { DemoInterface } from "@/components/demo-interface";
+import { ConversionMetrics } from "@/components/conversion-metrics";
 import { BenefitsSection } from "@/components/benefits-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
 import { PricingSection } from "@/components/pricing-section";
 import { FAQSection } from "@/components/faq-section";
+import { LiveNotificationFeed } from "@/components/live-notification-feed";
 import { Footer } from "@/components/footer";
 
 export default function Landing() {
@@ -48,11 +52,14 @@ export default function Landing() {
       <HeroSection onScrollToDemo={scrollToDemo} />
       <StatsSection />
       <ProblemSection />
+      <LiveChatPreview />
+      <ResultsShowcase />
       
       <div ref={demoRef}>
         <DemoInterface />
       </div>
       
+      <ConversionMetrics />
       <BenefitsSection />
       <TestimonialsSection />
       <PricingSection />
@@ -98,6 +105,7 @@ export default function Landing() {
       </section>
 
       <Footer />
+      <LiveNotificationFeed />
     </div>
   );
 }

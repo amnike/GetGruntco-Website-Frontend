@@ -97,6 +97,7 @@ export class MemStorage implements IStorage {
       const id = randomUUID();
       this.demoScenarios.set(id, {
         ...scenario,
+        userMessage: scenario.userMessage || null,
         id,
         createdAt: new Date(),
       });
@@ -132,6 +133,7 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const scenario: DemoScenario = {
       ...insertScenario,
+      userMessage: insertScenario.userMessage || null,
       id,
       createdAt: new Date(),
     };
@@ -143,6 +145,11 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const lead: Lead = {
       ...insertLead,
+      email: insertLead.email || null,
+      phone: insertLead.phone || null,
+      demoType: insertLead.demoType || null,
+      scenario: insertLead.scenario || null,
+      language: insertLead.language || "en",
       id,
       createdAt: new Date(),
     };

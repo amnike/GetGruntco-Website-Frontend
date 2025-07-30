@@ -24,12 +24,12 @@ export function DemoInterface() {
   const [formData, setFormData] = useState({ name: "", phone: "", scenario: "" });
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const { data: inboundScenarios } = useQuery({
+  const { data: inboundScenarios = [] } = useQuery({
     queryKey: ["/api/demo-scenarios", { type: "inbound" }],
     enabled: demoPath === "inbound",
   });
 
-  const { data: outboundScenarios } = useQuery({
+  const { data: outboundScenarios = [] } = useQuery({
     queryKey: ["/api/demo-scenarios", { type: "outbound" }],
     enabled: demoPath === "outbound",
   });
@@ -75,7 +75,7 @@ export function DemoInterface() {
     if (!scenario) return;
 
     setMessages([]);
-    const personalizedResponses = scenario.agentResponses.map(response => 
+    const personalizedResponses = scenario.agentResponses.map((response: string) => 
       response.replace("[name]", formData.name)
     );
     
@@ -304,7 +304,7 @@ export function DemoInterface() {
         )}
       </div>
 
-      <style jsx>{`
+      <style>{`
         .typing-indicator {
           display: flex;
           align-items: center;
