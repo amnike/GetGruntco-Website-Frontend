@@ -17,7 +17,7 @@ interface ConsultationFormData {
   time: string;
 }
 
-type Step = 'contact' | 'schedule';
+type Step = 'contact' | 'date' | 'time';
 
 export function ConsultationModal({ children }: { children: React.ReactNode }) {
   const { t } = useLanguage();
@@ -65,22 +65,30 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
            formData.practiceName && formData.interest;
   };
 
-  const isScheduleStepValid = () => {
-    return formData.date && formData.time;
+  const isDateStepValid = () => {
+    return formData.date;
+  };
+
+  const isTimeStepValid = () => {
+    return formData.time;
   };
 
   const isFormValid = () => {
-    return isContactStepValid() && isScheduleStepValid();
+    return isContactStepValid() && isDateStepValid() && isTimeStepValid();
   };
 
   const handleNextStep = () => {
     if (currentStep === 'contact' && isContactStepValid()) {
-      setCurrentStep('schedule');
+      setCurrentStep('date');
+    } else if (currentStep === 'date' && isDateStepValid()) {
+      setCurrentStep('time');
     }
   };
 
   const handlePrevStep = () => {
-    if (currentStep === 'schedule') {
+    if (currentStep === 'time') {
+      setCurrentStep('date');
+    } else if (currentStep === 'date') {
       setCurrentStep('contact');
     }
   };
@@ -120,27 +128,37 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
                 Schedule Your Free Consultation
               </h2>
               <p className="text-green-100">
-                {currentStep === 'contact' ? 'Tell us about your practice' : 'Pick your preferred time'}
+                {currentStep === 'contact' ? 'Tell us about your practice' : 
+                 currentStep === 'date' ? 'Pick your preferred date' : 'Select your time slot'}
               </p>
               
               {/* Step Indicator */}
-              <div className="flex items-center mt-4 space-x-4">
+              <div className="flex items-center mt-4 space-x-2">
                 <div className={`flex items-center space-x-2 ${currentStep === 'contact' ? 'text-white' : 'text-green-200'}`}>
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
                     currentStep === 'contact' ? 'bg-white text-green-600' : 'bg-green-400 text-white'
                   }`}>
                     1
                   </div>
-                  <span className="font-medium">Contact Info</span>
+                  <span className="font-medium hidden sm:inline">Contact Info</span>
                 </div>
-                <ChevronRight className="h-4 w-4 text-green-200" />
-                <div className={`flex items-center space-x-2 ${currentStep === 'schedule' ? 'text-white' : 'text-green-300'}`}>
+                <ChevronRight className="h-3 w-3 text-green-200" />
+                <div className={`flex items-center space-x-2 ${currentStep === 'date' ? 'text-white' : 'text-green-300'}`}>
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
-                    currentStep === 'schedule' ? 'bg-white text-green-600' : 'bg-green-400/50 text-green-200'
+                    currentStep === 'date' ? 'bg-white text-green-600' : 'bg-green-400/50 text-green-200'
                   }`}>
                     2
                   </div>
-                  <span className="font-medium">Schedule</span>
+                  <span className="font-medium hidden sm:inline">Select Date</span>
+                </div>
+                <ChevronRight className="h-3 w-3 text-green-200" />
+                <div className={`flex items-center space-x-2 ${currentStep === 'time' ? 'text-white' : 'text-green-300'}`}>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold ${
+                    currentStep === 'time' ? 'bg-white text-green-600' : 'bg-green-400/50 text-green-200'
+                  }`}>
+                    3
+                  </div>
+                  <span className="font-medium hidden sm:inline">Select Time</span>
                 </div>
               </div>
             </div>
@@ -244,10 +262,9 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
             </div>
           )}
 
-          {/* Step 2: Schedule */}
-          {currentStep === 'schedule' && (
+          {/* Step 2: Date Selection */}
+          {currentStep === 'date' && (
             <div className="space-y-6">
-              {/* Date Selection with Calendar */}
               <div>
                 <Label className="flex items-center gap-2 text-gray-700 font-medium mb-3">
                   <CalendarIcon className="h-4 w-4 text-green-600" />
@@ -263,32 +280,34 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
                   />
                 </div>
               </div>
+            </div>
+          )}
 
-              {/* Time Selection */}
-              {formData.date && (
-                <div>
-                  <Label className="flex items-center gap-2 text-gray-700 font-medium mb-3">
-                    <Clock className="h-4 w-4 text-green-600" />
-                    Select Time *
-                  </Label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {timeSlots.map((time) => (
-                      <button
-                        key={time}
-                        type="button"
-                        onClick={() => setFormData(prev => ({ ...prev, time }))}
-                        className={`p-3 text-sm rounded-lg border transition-colors ${
-                          formData.time === time
-                            ? 'bg-green-500 text-white border-green-500'
-                            : 'border-gray-300 hover:border-green-500 hover:bg-green-50 text-gray-700 hover:text-gray-900'
-                        }`}
-                      >
-                        {time}
-                      </button>
-                    ))}
-                  </div>
+          {/* Step 3: Time Selection */}
+          {currentStep === 'time' && (
+            <div className="space-y-6">
+              <div>
+                <Label className="flex items-center gap-2 text-gray-700 font-medium mb-3">
+                  <Clock className="h-4 w-4 text-green-600" />
+                  Select Time *
+                </Label>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {timeSlots.map((time) => (
+                    <button
+                      key={time}
+                      type="button"
+                      onClick={() => setFormData(prev => ({ ...prev, time }))}
+                      className={`p-3 text-sm rounded-lg border transition-colors ${
+                        formData.time === time
+                          ? 'bg-green-500 text-white border-green-500'
+                          : 'border-gray-300 hover:border-green-500 hover:bg-green-50 text-gray-700 hover:text-gray-900'
+                      }`}
+                    >
+                      {time}
+                    </button>
+                  ))}
                 </div>
-              )}
+              </div>
             </div>
           )}
         </form>
@@ -313,6 +332,27 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
                       disabled={!isContactStepValid()}
                       className="px-6 bg-green-500 hover:bg-green-600 text-white"
                     >
+                      Next: Pick Date
+                      <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </>
+                ) : currentStep === 'date' ? (
+                  <>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={handlePrevStep}
+                      className="px-6"
+                    >
+                      <ChevronLeft className="mr-2 h-4 w-4" />
+                      Back
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={handleNextStep}
+                      disabled={!isDateStepValid()}
+                      className="px-6 bg-green-500 hover:bg-green-600 text-white"
+                    >
                       Next: Pick Time
                       <ChevronRight className="ml-2 h-4 w-4" />
                     </Button>
@@ -330,7 +370,7 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
                     </Button>
                     <Button
                       type="submit"
-                      disabled={!isScheduleStepValid()}
+                      disabled={!isTimeStepValid()}
                       className="px-6 bg-green-500 hover:bg-green-600 text-white"
                     >
                       Schedule Consultation
