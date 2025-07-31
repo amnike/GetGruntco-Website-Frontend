@@ -280,7 +280,7 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
                         className={`p-3 text-sm rounded-lg border transition-colors ${
                           formData.time === time
                             ? 'bg-green-500 text-white border-green-500'
-                            : 'border-gray-300 hover:border-green-500 hover:bg-green-50'
+                            : 'border-gray-300 hover:border-green-500 hover:bg-green-50 text-gray-700 hover:text-gray-900'
                         }`}
                       >
                         {time}
