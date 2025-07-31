@@ -163,7 +163,7 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
               </div>
             </div>
             
-            <div className="p-6 overflow-y-auto max-h-[60vh]">
+            <div className="p-6 overflow-y-auto" style={{ maxHeight: 'calc(90vh - 200px)' }}>
         
         <form onSubmit={handleSubmit}>
           {/* Step 1: Contact Information */}
