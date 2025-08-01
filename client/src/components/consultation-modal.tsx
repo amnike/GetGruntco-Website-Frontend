@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar } from "@/components/ui/calendar";
-import { Clock, X, ChevronLeft, ChevronRight, CalendarIcon, User, Mail, Phone, Building } from "lucide-react";
+import { Clock, X, ChevronLeft, ChevronRight, CalendarIcon, User, Mail, Phone, Building, CheckCircle } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import type { InsertConsultation } from "@shared/schema";
@@ -20,7 +20,7 @@ interface ConsultationFormData {
   time: string;
 }
 
-type Step = 'contact' | 'date' | 'time';
+type Step = 'contact' | 'date' | 'time' | 'success';
 
 export function ConsultationModal({ children }: { children: React.ReactNode }) {
   const { t } = useLanguage();
@@ -70,8 +70,7 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
       return response.json();
     },
     onSuccess: () => {
-      alert("Thank you! We'll send you a calendar invite shortly. You'll also receive an email confirmation.");
-      resetModal();
+      setCurrentStep('success');
     },
     onError: (error) => {
       console.error("Failed to submit consultation:", error);
@@ -81,11 +80,8 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
 
   const handleSubmit = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    console.log("Submit clicked, formData:", formData);
-    console.log("Is form valid?", isFormValid());
     
     if (!isFormValid()) {
-      console.log("Form validation failed");
       return;
     }
     
@@ -99,7 +95,6 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
       preferredTime: formData.time,
     };
     
-    console.log("Submitting consultation data:", consultationData);
     createConsultationMutation.mutate(consultationData);
   };
 
@@ -148,6 +143,10 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
       date: undefined,
       time: ""
     });
+  };
+
+  const handleCloseSuccess = () => {
+    resetModal();
   };
 
   return (
@@ -353,6 +352,34 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
               </div>
             </div>
           )}
+
+          {/* Step 4: Success Screen */}
+          {currentStep === 'success' && (
+            <div className="text-center space-y-6 py-8">
+              <div className="flex justify-center">
+                <CheckCircle className="h-16 w-16 text-green-500" />
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                  Consultation Scheduled!
+                </h3>
+                <p className="text-gray-600">
+                  Thank you! We'll send you a calendar invite shortly.
+                </p>
+                <p className="text-gray-600">
+                  You'll also receive an email confirmation.
+                </p>
+              </div>
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                <h4 className="font-semibold text-green-800 mb-2">What's Next?</h4>
+                <ul className="text-sm text-green-700 space-y-1">
+                  <li>• Check your email for confirmation details</li>
+                  <li>• Add the meeting to your calendar</li>
+                  <li>• Prepare any questions about your dental practice</li>
+                </ul>
+              </div>
+            </div>
+          )}
         </form>
             </div>
             
@@ -400,7 +427,7 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
                       <ChevronRight className="ml-2 h-4 w-4" />
                     </Button>
                   </>
-                ) : (
+                ) : currentStep === 'time' ? (
                   <>
                     <Button
                       type="button"
@@ -418,6 +445,17 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
                       className="px-6 bg-green-500 hover:bg-green-600 text-white"
                     >
                       {createConsultationMutation.isPending ? "Scheduling..." : "Schedule Consultation"}
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <div></div>
+                    <Button
+                      type="button"
+                      onClick={handleCloseSuccess}
+                      className="px-8 bg-green-500 hover:bg-green-600 text-white"
+                    >
+                      Close
                     </Button>
                   </>
                 )}
