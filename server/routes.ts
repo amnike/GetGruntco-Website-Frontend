@@ -98,7 +98,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const consultation = await storage.createConsultation(consultationData);
       
-      // Send email notification
+      // Send email notifications
       if (process.env.SENDGRID_API_KEY) {
         try {
           const zoomSection = consultation.zoomJoinUrl ? `
@@ -111,9 +111,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
             </div>
           ` : '<p style="color: #dc3545;"><em>Note: Zoom meeting could not be created automatically. Please schedule manually.</em></p>';
 
-          const msg = {
+          // Email to admin (nick@getgrunt.co)
+          const adminMsg = {
             to: 'nick@getgrunt.co',
-            from: 'notifications@getgrunt.co', // This should be verified in SendGrid
+            from: 'notifications@getgrunt.co',
             subject: 'New Consultation Booking - Dental AI Agent Demo',
             html: `
               <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -137,10 +138,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
               </div>
             `,
           };
-          
-          await sgMail.send(msg);
+
+          // Email confirmation to client
+          const clientMsg = {
+            to: consultation.email,
+            from: 'notifications@getgrunt.co',
+            subject: 'Consultation Confirmed - Dental AI Agent Demo',
+            html: `
+              <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <h2 style="color: #28a745;">✅ Your Consultation is Confirmed!</h2>
+                
+                <p>Hi ${consultation.name},</p>
+                <p>Thank you for scheduling a consultation with us! We're excited to discuss how our AI agent can help grow your dental practice.</p>
+                
+                <h3 style="color: #333;">📅 Meeting Details</h3>
+                <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                  <p><strong>Date:</strong> ${consultation.preferredDate}</p>
+                  <p><strong>Time:</strong> ${consultation.preferredTime}</p>
+                  <p><strong>Duration:</strong> 30 minutes</p>
+                  <p><strong>Focus Area:</strong> ${consultation.interest}</p>
+                </div>
+                
+                ${zoomSection}
+                
+                <h3 style="color: #333;">📋 What to Expect</h3>
+                <ul style="line-height: 1.6;">
+                  <li>Demo of our WhatsApp AI agent in action</li>
+                  <li>Discussion of your practice's specific needs</li>
+                  <li>Customized strategy for patient engagement</li>
+                  <li>Q&A session about implementation</li>
+                </ul>
+                
+                <h3 style="color: #333;">📞 Questions?</h3>
+                <p>If you need to reschedule or have any questions, please reply to this email or call us.</p>
+                
+                <hr style="margin: 30px 0;">
+                <p style="color: #666; font-size: 12px;">
+                  This confirmation was sent to ${consultation.email}<br>
+                  Booked for: ${consultation.practiceName}
+                </p>
+              </div>
+            `,
+          };
+
+          // Send both emails
+          await Promise.all([
+            sgMail.send(adminMsg),
+            sgMail.send(clientMsg)
+          ]);
         } catch (emailError) {
-          console.error('Failed to send email notification:', emailError);
+          console.error('Failed to send email notifications:', emailError);
           // Don't fail the request if email fails
         }
       }
