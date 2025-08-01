@@ -145,7 +145,7 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(leads);
   }
 
-  async createConsultation(insertConsultation: InsertConsultation): Promise<Consultation> {
+  async createConsultation(insertConsultation: InsertConsultation & { zoomMeetingId?: string; zoomJoinUrl?: string; zoomStartUrl?: string; zoomPassword?: string }): Promise<Consultation> {
     const [consultation] = await db
       .insert(consultations)
       .values(insertConsultation)

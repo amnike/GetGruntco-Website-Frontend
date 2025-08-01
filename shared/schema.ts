@@ -38,6 +38,10 @@ export const consultations = pgTable("consultations", {
   interest: text("interest").notNull(),
   preferredDate: text("preferred_date").notNull(),
   preferredTime: text("preferred_time").notNull(),
+  zoomMeetingId: text("zoom_meeting_id"),
+  zoomJoinUrl: text("zoom_join_url"),
+  zoomStartUrl: text("zoom_start_url"),
+  zoomPassword: text("zoom_password"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
