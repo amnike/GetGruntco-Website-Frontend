@@ -79,9 +79,15 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
     },
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!isFormValid()) return;
+  const handleSubmit = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    console.log("Submit clicked, formData:", formData);
+    console.log("Is form valid?", isFormValid());
+    
+    if (!isFormValid()) {
+      console.log("Form validation failed");
+      return;
+    }
     
     const consultationData: InsertConsultation = {
       name: formData.name,
@@ -93,6 +99,7 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
       preferredTime: formData.time,
     };
     
+    console.log("Submitting consultation data:", consultationData);
     createConsultationMutation.mutate(consultationData);
   };
 
@@ -405,7 +412,8 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
                       Back
                     </Button>
                     <Button
-                      type="submit"
+                      type="button"
+                      onClick={handleSubmit}
                       disabled={!isTimeStepValid() || createConsultationMutation.isPending}
                       className="px-6 bg-green-500 hover:bg-green-600 text-white"
                     >
