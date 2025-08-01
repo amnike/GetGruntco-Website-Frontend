@@ -6,6 +6,9 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar } from "@/components/ui/calendar";
 import { Clock, X, ChevronLeft, ChevronRight, CalendarIcon, User, Mail, Phone, Building } from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import type { InsertConsultation } from "@shared/schema";
 
 interface ConsultationFormData {
   name: string;
@@ -50,14 +53,47 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
     { value: "general-consultation", label: "General consultation" }
   ];
 
+  const createConsultationMutation = useMutation({
+    mutationFn: async (data: InsertConsultation) => {
+      const response = await fetch("/api/consultations", {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to submit consultation');
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      alert("Thank you! We'll send you a calendar invite shortly. You'll also receive an email confirmation.");
+      resetModal();
+    },
+    onError: (error) => {
+      console.error("Failed to submit consultation:", error);
+      alert("There was an error submitting your request. Please try again.");
+    },
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!isFormValid()) return;
     
-    // Here you would typically send the form data to your backend
-    console.log("Consultation form submitted:", formData);
-    alert("Thank you! We'll send you a calendar invite shortly.");
-    resetModal();
+    const consultationData: InsertConsultation = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      practiceName: formData.practiceName,
+      interest: formData.interest,
+      preferredDate: formData.date?.toLocaleDateString() || "",
+      preferredTime: formData.time,
+    };
+    
+    createConsultationMutation.mutate(consultationData);
   };
 
   const isContactStepValid = () => {
@@ -370,10 +406,10 @@ export function ConsultationModal({ children }: { children: React.ReactNode }) {
                     </Button>
                     <Button
                       type="submit"
-                      disabled={!isTimeStepValid()}
+                      disabled={!isTimeStepValid() || createConsultationMutation.isPending}
                       className="px-6 bg-green-500 hover:bg-green-600 text-white"
                     >
-                      Schedule Consultation
+                      {createConsultationMutation.isPending ? "Scheduling..." : "Schedule Consultation"}
                     </Button>
                   </>
                 )}

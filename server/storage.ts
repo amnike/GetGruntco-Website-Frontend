@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type DemoScenario, type InsertDemoScenario, type Lead, type InsertLead, users, demoScenarios, leads } from "@shared/schema";
+import { type User, type InsertUser, type DemoScenario, type InsertDemoScenario, type Lead, type InsertLead, type Consultation, type InsertConsultation, users, demoScenarios, leads, consultations } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
@@ -10,6 +10,8 @@ export interface IStorage {
   createDemoScenario(scenario: InsertDemoScenario): Promise<DemoScenario>;
   createLead(lead: InsertLead): Promise<Lead>;
   getLeads(): Promise<Lead[]>;
+  createConsultation(consultation: InsertConsultation): Promise<Consultation>;
+  getConsultations(): Promise<Consultation[]>;
 }
 
 
@@ -141,6 +143,18 @@ export class DatabaseStorage implements IStorage {
 
   async getLeads(): Promise<Lead[]> {
     return await db.select().from(leads);
+  }
+
+  async createConsultation(insertConsultation: InsertConsultation): Promise<Consultation> {
+    const [consultation] = await db
+      .insert(consultations)
+      .values(insertConsultation)
+      .returning();
+    return consultation;
+  }
+
+  async getConsultations(): Promise<Consultation[]> {
+    return await db.select().from(consultations);
   }
 }
 
