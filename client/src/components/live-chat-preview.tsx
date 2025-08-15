@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLanguage } from "@/hooks/use-language";
 import { Card } from "@/components/ui/card";
 import { Bot, User } from "lucide-react";
@@ -13,6 +13,7 @@ export function LiveChatPreview() {
   const { t } = useLanguage();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [currentMessageIndex, setCurrentMessageIndex] = useState(0);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const liveConversation: ChatMessage[] = [
     {
@@ -91,6 +92,14 @@ export function LiveChatPreview() {
       timestamp: "2:40 PM"
     }
   ];
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -181,6 +190,7 @@ export function LiveChatPreview() {
                   </div>
                 </div>
               ))}
+              <div ref={messagesEndRef} />
             </div>
 
             {/* Live Indicator */}
