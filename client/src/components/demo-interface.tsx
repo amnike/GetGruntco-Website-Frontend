@@ -46,7 +46,7 @@ export function DemoInterface() {
     setMessages(prev => [...prev, { text, sender }]);
   };
 
-  const simulateTyping = async (responses: string[], userMessage?: string) => {
+  const simulateTyping = async (responses: string[], userMessage?: string, scenarioId?: string) => {
     if (userMessage) {
       setTimeout(() => addMessage(userMessage, "user"), 500);
     }
@@ -55,10 +55,14 @@ export function DemoInterface() {
       setIsTyping(true);
       setTimeout(() => {
         setIsTyping(false);
-        // Determine if this should be a user or agent message based on position
-        // For implant scenario: odd indices are user, even indices are agent
-        const isUserMessage = i % 2 === 1;
-        addMessage(responses[i], isUserMessage ? "user" : "agent");
+        // For implant-cost scenario, use alternating pattern
+        if (scenarioId === 'implant-cost') {
+          const isUserMessage = i % 2 === 1;
+          addMessage(responses[i], isUserMessage ? "user" : "agent");
+        } else {
+          // For other scenarios, all are agent messages
+          addMessage(responses[i], "agent");
+        }
       }, 1500 + (i * 2000));
     }
   };
@@ -69,14 +73,7 @@ export function DemoInterface() {
 
     setMessages([]);
     setSelectedScenario(scenarioId);
-    
-    // For implant-cost scenario, use alternating pattern
-    if (scenarioId === 'implant-cost') {
-      simulateTyping(scenario.agentResponses, scenario.userMessage || "");
-    } else {
-      // For other scenarios, use original logic (all agent messages)
-      simulateTyping(scenario.agentResponses, scenario.userMessage || "");
-    }
+    simulateTyping(scenario.agentResponses, scenario.userMessage || "", scenarioId);
   };
 
   const startOutboundDemo = (e: React.FormEvent) => {
