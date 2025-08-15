@@ -16,44 +16,79 @@ export function LiveChatPreview() {
 
   const liveConversation: ChatMessage[] = [
     {
-      text: "Hi! I'm interested in dental implants. How much do they cost?",
+      text: "Hi, Do you guys do dental implant? Can you give me a price range?",
       sender: "patient",
       timestamp: "2:34 PM"
     },
     {
-      text: "Hello! Thanks for your interest in dental implants! 😊 They're an excellent long-term solution. Our implant treatment ranges from $1,200-$2,500 depending on your specific needs.",
+      text: "Of course 👍 Just so I can give you the right info, are we talking about replacing one tooth or a few?",
       sender: "agent",
       timestamp: "2:34 PM"
     },
     {
-      text: "That includes everything - the implant, abutment, and crown. We also offer flexible payment plans starting at just $99/month.",
-      sender: "agent",
-      timestamp: "2:35 PM"
-    },
-    {
-      text: "Wow, that's more affordable than I expected! What's the success rate?",
+      text: "Just one front tooth.",
       sender: "patient",
       timestamp: "2:35 PM"
     },
     {
-      text: "Great question! Our implants have a 98% success rate with proper care. Dr. Smith has placed over 2,000 successful implants.",
+      text: "Gotcha! For a complete implant — including the implant itself, the abutment, and the crown — it's usually around $4,500.",
+      sender: "agent",
+      timestamp: "2:35 PM"
+    },
+    {
+      text: "That also covers all follow-up visits and adjustments while you're healing.",
+      sender: "agent",
+      timestamp: "2:35 PM"
+    },
+    {
+      text: "Hmm… that's more than I was expecting.",
+      sender: "patient",
+      timestamp: "2:36 PM"
+    },
+    {
+      text: "I understand — a lot of people feel that way at first. A well-placed implant can last 20–30 years or more, which works out to less than $200 a year for a tooth that looks and feels natural.",
       sender: "agent",
       timestamp: "2:36 PM"
     },
     {
-      text: "Would you like to schedule a FREE consultation this week? I can check our availability right now! 📅",
+      text: "Cheaper options like partials or bridges can seem tempting, but they usually need replacing every 5–7 years and can damage the teeth they attach to.",
       sender: "agent",
-      timestamp: "2:36 PM"
+      timestamp: "2:37 PM"
     },
     {
-      text: "Yes! What times do you have available?",
+      text: "Yeah, I've heard that. I'm still thinking…",
       sender: "patient",
       timestamp: "2:37 PM"
     },
     {
-      text: "Perfect! I have these slots available: Tomorrow at 10 AM, 2 PM, or 4 PM. Friday at 9 AM or 3 PM. Which works best for you?",
+      text: "Oh, by the way — most insurance will cover part of the cost. For the portion that's not covered, we have payment plans so you can spread it out instead of paying all at once.",
       sender: "agent",
-      timestamp: "2:37 PM"
+      timestamp: "2:38 PM"
+    },
+    {
+      text: "That's good to know.",
+      sender: "patient",
+      timestamp: "2:38 PM"
+    },
+    {
+      text: "Why don't we start with a complimentary consultation and scan? We can check your bone health, see exactly what your insurance covers, and give you a clear breakdown of any out-of-pocket cost with payment options.",
+      sender: "agent",
+      timestamp: "2:39 PM"
+    },
+    {
+      text: "I've got Wednesday at 3 PM or Friday morning at 10 AM — which works better for you?",
+      sender: "agent",
+      timestamp: "2:39 PM"
+    },
+    {
+      text: "Let's do Friday morning.",
+      sender: "patient",
+      timestamp: "2:40 PM"
+    },
+    {
+      text: "Perfect ✅ You're all set for Friday at 10 AM. I'll send you a quick pre-visit form so we can make the most of your time here.",
+      sender: "agent",
+      timestamp: "2:40 PM"
     }
   ];
 
