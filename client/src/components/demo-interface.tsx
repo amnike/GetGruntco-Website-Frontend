@@ -55,7 +55,10 @@ export function DemoInterface() {
       setIsTyping(true);
       setTimeout(() => {
         setIsTyping(false);
-        addMessage(responses[i], "agent");
+        // Determine if this should be a user or agent message based on position
+        // For implant scenario: odd indices are user, even indices are agent
+        const isUserMessage = i % 2 === 1;
+        addMessage(responses[i], isUserMessage ? "user" : "agent");
       }, 1500 + (i * 2000));
     }
   };
@@ -66,7 +69,14 @@ export function DemoInterface() {
 
     setMessages([]);
     setSelectedScenario(scenarioId);
-    simulateTyping(scenario.agentResponses, scenario.userMessage || "");
+    
+    // For implant-cost scenario, use alternating pattern
+    if (scenarioId === 'implant-cost') {
+      simulateTyping(scenario.agentResponses, scenario.userMessage || "");
+    } else {
+      // For other scenarios, use original logic (all agent messages)
+      simulateTyping(scenario.agentResponses, scenario.userMessage || "");
+    }
   };
 
   const startOutboundDemo = (e: React.FormEvent) => {
