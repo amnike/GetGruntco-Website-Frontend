@@ -123,10 +123,8 @@ export function DemoInterface() {
           </p>
         </div>
 
-        {/* Side-by-side Demo Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-          {/* Left Side - Demo Options */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+        {/* Demo Cards Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-6xl mx-auto">
             {/* Inbound Section */}
             <Card className="p-4 lg:p-6">
               <div className="flex items-center gap-3 mb-4">
@@ -238,11 +236,12 @@ export function DemoInterface() {
               </Card>
             )}
 
-          </div>
+        </div>
 
-          {/* Right Side - Chat Interface */}
-          <div className="lg:sticky lg:top-8">
-            {messages.length > 0 ? (
+        {/* Chat Interface - When Message Active */}
+        {messages.length > 0 && (
+          <div className="mt-8 max-w-4xl mx-auto">
+            <div className="lg:sticky lg:top-8">
               <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
                 {/* WhatsApp Header */}
                 <div className="bg-green-600 text-white p-4 flex items-center space-x-3">
@@ -297,12 +296,9 @@ export function DemoInterface() {
                   </div>
                 </div>
               </div>
-            ) : (
-              /* Empty state - no container */
-              <div></div>
-            )}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <style>{`
