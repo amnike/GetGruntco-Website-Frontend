@@ -5,6 +5,14 @@ import { insertLeadSchema, insertDemoScenarioSchema, insertConsultationSchema, i
 import { z } from "zod";
 import sgMail from "@sendgrid/mail";
 import { zoomService } from "./zoom";
+import Stripe from "stripe";
+
+if (!process.env.STRIPE_SECRET_KEY) {
+  throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
+}
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+  apiVersion: "2024-06-20",
+});
 
 // Initialize SendGrid
 if (process.env.SENDGRID_API_KEY) {
@@ -235,6 +243,102 @@ export async function registerRoutes(app: Express): Promise<Server> {
       } else {
         res.status(500).json({ message: "Failed to create pricing plan" });
       }
+    }
+  });
+
+  // Stripe payment intent creation for checkout
+  app.post("/api/create-payment-intent", async (req, res) => {
+    try {
+      const { amount, currency = 'usd', customer_info } = req.body;
+      
+      if (!amount || amount < 0.50) {
+        return res.status(400).json({ 
+          error: 'Invalid amount. Minimum amount is $0.50' 
+        });
+      }
+
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: Math.round(amount * 100), // Convert to cents
+        currency,
+        metadata: {
+          customer_name: customer_info?.name || '',
+          customer_email: customer_info?.email || '',
+          business_name: customer_info?.business_name || '',
+          plan: customer_info?.plan || '',
+        },
+        automatic_payment_methods: {
+          enabled: true,
+        },
+      });
+
+      res.json({ 
+        clientSecret: paymentIntent.client_secret,
+        paymentIntentId: paymentIntent.id
+      });
+    } catch (error: any) {
+      console.error('Stripe payment intent error:', error);
+      res.status(500).json({ 
+        error: 'Failed to create payment intent: ' + error.message 
+      });
+    }
+  });
+
+  // Confirm payment and save customer data
+  app.post("/api/confirm-payment", async (req, res) => {
+    try {
+      const { paymentIntentId, customerData } = req.body;
+      
+      if (!paymentIntentId) {
+        return res.status(400).json({ error: 'Payment intent ID is required' });
+      }
+
+      // Retrieve payment intent to verify it was successful
+      const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
+      
+      if (paymentIntent.status !== 'succeeded') {
+        return res.status(400).json({ 
+          error: 'Payment not completed successfully' 
+        });
+      }
+
+      // Create lead with customer data
+      if (customerData) {
+        try {
+          const leadData = {
+            name: customerData.firstName + ' ' + customerData.lastName,
+            email: customerData.email,
+            phone: customerData.phone,
+            businessName: customerData.businessName,
+            businessType: customerData.businessType,
+            numberOfLocations: customerData.numberOfLocations,
+            monthlyPatients: customerData.monthlyPatients,
+            country: customerData.country,
+            source: 'stripe_checkout',
+            notes: `Payment completed. Stripe Payment Intent: ${paymentIntentId}`
+          };
+          
+          const validatedData = insertLeadSchema.parse(leadData);
+          await storage.createLead(validatedData);
+        } catch (leadError) {
+          console.error('Error saving customer data:', leadError);
+          // Don't fail the response if lead creation fails
+        }
+      }
+
+      res.json({ 
+        success: true,
+        paymentIntent: {
+          id: paymentIntent.id,
+          amount: paymentIntent.amount,
+          currency: paymentIntent.currency,
+          status: paymentIntent.status
+        }
+      });
+    } catch (error: any) {
+      console.error('Payment confirmation error:', error);
+      res.status(500).json({ 
+        error: 'Failed to confirm payment: ' + error.message 
+      });
     }
   });
 

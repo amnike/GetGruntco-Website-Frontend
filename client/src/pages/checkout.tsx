@@ -10,6 +10,16 @@ import { Separator } from "@/components/ui/separator";
 import { CheckCircle, Clock, Shield, CreditCard, Building, User, Phone, Mail, MapPin } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import type { PricingPlan } from "@shared/schema";
+import { loadStripe } from '@stripe/stripe-js';
+import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+
+// Initialize Stripe
+if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
+  throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
+}
+const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 
 interface FormData {
   // Personal Information
@@ -35,10 +45,83 @@ interface FormData {
   country: string;
 }
 
+// Stripe Payment Form Component
+function PaymentForm({ 
+  onPaymentSuccess, 
+  customerData, 
+  amount 
+}: { 
+  onPaymentSuccess: (paymentIntent: any) => void;
+  customerData: FormData;
+  amount: number;
+}) {
+  const stripe = useStripe();
+  const elements = useElements();
+  const { toast } = useToast();
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!stripe || !elements) {
+      return;
+    }
+
+    setIsProcessing(true);
+
+    try {
+      const { error } = await stripe.confirmPayment({
+        elements,
+        redirect: 'if_required',
+      });
+
+      if (error) {
+        toast({
+          title: "Payment Failed",
+          description: error.message,
+          variant: "destructive",
+        });
+        setIsProcessing(false);
+      } else {
+        // Payment succeeded
+        onPaymentSuccess({ status: 'succeeded' });
+        toast({
+          title: "Payment Successful!",
+          description: "Welcome to your 7-day free trial. You'll receive setup instructions shortly.",
+        });
+        setIsProcessing(false);
+      }
+    } catch (error: any) {
+      toast({
+        title: "Payment Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+      setIsProcessing(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <PaymentElement />
+      <Button 
+        type="submit" 
+        disabled={!stripe || isProcessing}
+        className="w-full bg-green-600 hover:bg-green-700"
+      >
+        {isProcessing ? "Processing..." : `Complete Payment - $${amount}`}
+      </Button>
+    </form>
+  );
+}
+
 export default function Checkout() {
   const { t } = useLanguage();
   const [currentStep, setCurrentStep] = useState(1);
   const [errors, setErrors] = useState<string[]>([]);
+  const [clientSecret, setClientSecret] = useState("");
+  const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const { toast } = useToast();
   
   // Get plan from URL params, default to Professional plan
   const urlParams = new URLSearchParams(window.location.search);
@@ -53,6 +136,49 @@ export default function Checkout() {
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
   }, []);
+
+  // Create payment intent when reaching payment step
+  useEffect(() => {
+    if (currentStep === 3 && !clientSecret && !paymentSuccess) {
+      createPaymentIntent();
+    }
+  }, [currentStep]);
+
+  const createPaymentIntent = async () => {
+    try {
+      const response = await apiRequest("POST", "/api/create-payment-intent", {
+        amount: setupFeeDiscounted,
+        customer_info: {
+          name: `${formData.firstName} ${formData.lastName}`,
+          email: formData.email,
+          business_name: formData.businessName,
+          plan: selectedPlan
+        }
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setClientSecret(data.clientSecret);
+      } else {
+        toast({
+          title: "Payment Setup Error",
+          description: "Failed to initialize payment. Please try again.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Payment Setup Error", 
+        description: "Failed to initialize payment. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handlePaymentSuccess = (paymentIntent: any) => {
+    setPaymentSuccess(true);
+    // Could redirect to success page here
+  };
 
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
@@ -262,13 +388,12 @@ export default function Checkout() {
   };
 
   const handleSubmit = () => {
-    const stepErrors = getStepErrors(3);
+    // This function is no longer used for step 3 (payment)
+    // Payment is handled by the PaymentForm component
+    const stepErrors = getStepErrors(currentStep);
     
     if (stepErrors.length === 0) {
       setErrors([]);
-      // Handle form submission
-      console.log("Form submitted:", formData);
-      alert('Order submitted successfully!');
     } else {
       setErrors(stepErrors);
     }
@@ -500,118 +625,50 @@ export default function Checkout() {
                 {/* Step 3: Payment Information */}
                 {currentStep === 3 && (
                   <>
-                    <div>
-                      <Label htmlFor="cardNumber">Card Number *</Label>
-                      <div className="relative">
-                        <CreditCard className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
-                        <Input
-                          id="cardNumber"
-                          className="pl-10"
-                          value={formData.cardNumber}
-                          onChange={(e) => updateFormData('cardNumber', e.target.value)}
-                          placeholder="1234 5678 9012 3456"
-                        />
+                    {paymentSuccess ? (
+                      <div className="text-center py-8">
+                        <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
+                        <h3 className="text-xl font-semibold text-green-700 mb-2">Payment Successful!</h3>
+                        <p className="text-gray-600">Welcome to your 7-day free trial. You'll receive setup instructions shortly.</p>
                       </div>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <Label htmlFor="expiryDate">Expiry Date *</Label>
-                        <Input
-                          id="expiryDate"
-                          value={formData.expiryDate}
-                          onChange={(e) => updateFormData('expiryDate', e.target.value)}
-                          placeholder="MM/YY"
+                    ) : clientSecret ? (
+                      <Elements stripe={stripePromise} options={{ clientSecret }}>
+                        <PaymentForm 
+                          onPaymentSuccess={handlePaymentSuccess}
+                          customerData={formData}
+                          amount={setupFeeDiscounted}
                         />
+                      </Elements>
+                    ) : (
+                      <div className="text-center py-8">
+                        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4"></div>
+                        <p className="text-gray-600">Setting up secure payment...</p>
                       </div>
-                      <div>
-                        <Label htmlFor="cvv">CVV *</Label>
-                        <Input
-                          id="cvv"
-                          value={formData.cvv}
-                          onChange={(e) => updateFormData('cvv', e.target.value)}
-                          placeholder="123"
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <Label htmlFor="billingAddress">Billing Address *</Label>
-                      <div className="relative">
-                        <MapPin className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
-                        <Input
-                          id="billingAddress"
-                          className="pl-10"
-                          value={formData.billingAddress}
-                          onChange={(e) => updateFormData('billingAddress', e.target.value)}
-                          placeholder="123 Main Street"
-                        />
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <Label htmlFor="city">City *</Label>
-                        <Input
-                          id="city"
-                          value={formData.city}
-                          onChange={(e) => updateFormData('city', e.target.value)}
-                          placeholder="New York"
-                        />
-                      </div>
-                      <div>
-                        <Label htmlFor="postalCode">Postal Code *</Label>
-                        <Input
-                          id="postalCode"
-                          value={formData.postalCode}
-                          onChange={(e) => updateFormData('postalCode', e.target.value)}
-                          placeholder="10001"
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <Label htmlFor="country">Country *</Label>
-                      <Select onValueChange={(value) => updateFormData('country', value)} value={formData.country}>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select country" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="us">United States</SelectItem>
-                          <SelectItem value="ca">Canada</SelectItem>
-                          <SelectItem value="uk">United Kingdom</SelectItem>
-                          <SelectItem value="au">Australia</SelectItem>
-                          <SelectItem value="de">Germany</SelectItem>
-                          <SelectItem value="fr">France</SelectItem>
-                          <SelectItem value="other">Other</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
+                    )}
                   </>
                 )}
 
                 {/* Navigation Buttons */}
-                <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-0 pt-6">
-                  <Button
-                    variant="outline"
-                    onClick={prevStep}
-                    disabled={currentStep === 1}
-                    className="w-full sm:w-auto"
-                  >
-                    Previous
-                  </Button>
-                  {currentStep < 3 ? (
-                    <Button 
-                      onClick={nextStep} 
+                {currentStep !== 3 || paymentSuccess ? (
+                  <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-0 pt-6">
+                    <Button
+                      variant="outline"
+                      onClick={prevStep}
+                      disabled={currentStep === 1 || paymentSuccess}
                       className="w-full sm:w-auto"
                     >
-                      Continue
+                      Previous
                     </Button>
-                  ) : (
-                    <Button 
-                      onClick={handleSubmit} 
-                      className="bg-green-600 hover:bg-green-700 w-full sm:w-auto"
-                    >
-                      Complete Order
-                    </Button>
-                  )}
-                </div>
+                    {currentStep < 3 && (
+                      <Button 
+                        onClick={nextStep} 
+                        className="w-full sm:w-auto"
+                      >
+                        Continue
+                      </Button>
+                    )}
+                  </div>
+                ) : null}
               </CardContent>
             </Card>
           </div>
