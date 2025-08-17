@@ -166,14 +166,14 @@ export default function Landing() {
           {/* Call to Action */}
           <div className="text-center mt-8 sm:mt-12 px-4 sm:px-0">
             <p className="text-base sm:text-lg text-gray-600 mb-4 sm:mb-6">
-              Ready to capture patients wherever they reach out?
+{t("ready-to-capture")}
             </p>
             <Button 
               onClick={scrollToDemo} 
               size="lg" 
               className="bg-primary hover:bg-primary/90 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200"
             >
-              See It In Action Below ↓
+{t("see-action-below")}
             </Button>
           </div>
         </div>

@@ -84,21 +84,21 @@ export default function ROICalculator() {
                 <div className="space-y-4 text-gray-600 dark:text-gray-300">
                   <div className="flex items-center gap-3">
                     <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                    <span>One treatment sold = Agent paid for</span>
+                    <span>{t("one-treatment-sold")}</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                    <span>Two treatments = 201% ROI achieved</span>
+                    <span>{t("two-treatments-roi")}</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                    <span>Every additional sale = Pure profit</span>
+                    <span>{t("additional-sale")}</span>
                   </div>
                 </div>
                 
                 <div className="pt-4">
                   <p className="text-sm text-gray-500 dark:text-gray-400 italic">
-                    * Based on average dental treatment pricing
+{t("based-average-pricing")}
                   </p>
                 </div>
               </div>

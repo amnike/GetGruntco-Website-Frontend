@@ -179,7 +179,15 @@ export const translations = {
     'value-4500': '$4,500',
     'value-1200': '$1,200',
     'booking-in-progress': '⏳ Booking in progress...',
-    'booking-confirmed': '✅ Appointment Confirmed!'
+    'booking-confirmed': '✅ Appointment Confirmed!',
+    'ready-to-capture': 'Ready to capture patients wherever they reach out?',
+    'see-action-below': 'See It In Action Below ↓',
+    'click-followup': 'Click to see how we follow up with past patients',
+    'one-treatment-sold': 'One treatment sold = Agent paid for',
+    'two-treatments-roi': 'Two treatments = 201% ROI achieved', 
+    'additional-sale': 'Every additional sale = Pure profit',
+    'based-average-pricing': '* Based on average dental treatment pricing',
+    'agent-responding': 'Responding now..'
   },
   ar: {
     brand: 'DentalAgent AI',
@@ -361,7 +369,15 @@ export const translations = {
     'value-4500': '4,500 دولار',
     'value-1200': '1,200 دولار',
     'booking-in-progress': '⏳ جاري الحجز...',
-    'booking-confirmed': '✅ تم تأكيد الموعد!'
+    'booking-confirmed': '✅ تم تأكيد الموعد!',
+    'ready-to-capture': 'مستعد لالتقاط المرضى أينما يتواصلون معك؟',
+    'see-action-below': 'شاهد كيف يعمل أدناه ↓',
+    'click-followup': 'انقر لترى كيف نتابع مع المرضى السابقين',
+    'one-treatment-sold': 'علاج واحد مباع = الوكيل مدفوع التكلفة',
+    'two-treatments-roi': 'علاجان = 201% عائد استثمار محقق',
+    'additional-sale': 'كل مبيعة إضافية = ربح خالص',
+    'based-average-pricing': '* بناءً على متوسط أسعار العلاج السني',
+    'agent-responding': 'يجيب الآن..'
   }
 };
 

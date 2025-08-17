@@ -228,7 +228,7 @@ export function DemoInterface() {
                     >
                       <div className="w-full overflow-hidden">
                         <div className="font-semibold mb-1 text-sm sm:text-base leading-tight break-words">{t(option.titleKey as any)}</div>
-                        <div className="text-gray-600 text-xs sm:text-sm leading-tight break-words whitespace-normal">Click to see how we follow up with past patients</div>
+                        <div className="text-gray-600 text-xs sm:text-sm leading-tight break-words whitespace-normal">{t("click-followup")}</div>
                       </div>
                     </Button>
                   ))}

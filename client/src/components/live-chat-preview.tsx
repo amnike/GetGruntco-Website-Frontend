@@ -245,10 +245,10 @@ export function LiveChatPreview() {
                 <Bot className="text-white w-6 h-6" />
               </div>
               <div>
-                <div className="font-semibold">Dental Assistant AI</div>
+                <div className="font-semibold">{t("agent-name")}</div>
                 <div className="text-sm text-green-100 flex items-center">
                   <div className="w-2 h-2 bg-green-300 rounded-full mr-2 animate-pulse"></div>
-                  Responding now...
+{t("agent-responding")}
                 </div>
               </div>
             </div>
