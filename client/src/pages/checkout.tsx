@@ -384,54 +384,6 @@ export default function Checkout() {
 
           {/* Right Side - Pricing */}
           <div className="space-y-6">
-            {/* Plan Selection */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Select Your Plan</CardTitle>
-                <CardDescription>Choose the plan that fits your practice</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  {plans.map((plan) => (
-                    <div
-                      key={plan.id}
-                      className={`p-4 border rounded-lg cursor-pointer transition-colors ${
-                        selectedPlan === plan.titleKey
-                          ? 'border-primary bg-primary/5'
-                          : 'border-gray-200 hover:border-gray-300'
-                      }`}
-                      onClick={() => setSelectedPlan(plan.titleKey)}
-                    >
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <h4 className="font-semibold">{t(plan.titleKey as any)}</h4>
-                            {plan.popular && <Badge variant="secondary">Popular</Badge>}
-                          </div>
-                          {plan.contactForPricing ? (
-                            <p className="text-sm text-gray-600">Contact for pricing</p>
-                          ) : (
-                            <p className="text-sm text-gray-600">
-                              ${plan.price}{plan.periodKey && ` ${t(plan.periodKey as any)}`}
-                            </p>
-                          )}
-                        </div>
-                        <div className={`w-4 h-4 rounded-full border-2 ${
-                          selectedPlan === plan.titleKey
-                            ? 'border-primary bg-primary'
-                            : 'border-gray-300'
-                        }`}>
-                          {selectedPlan === plan.titleKey && (
-                            <div className="w-2 h-2 bg-white rounded-full mx-auto mt-0.5"></div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
             <Card className="sticky top-4">
               <CardHeader>
                 <CardTitle>Order Summary</CardTitle>
