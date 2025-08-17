@@ -626,24 +626,32 @@ export default function Checkout() {
                     {/* Accepted Payment Methods */}
                     <div className="mb-6">
                       <Label className="text-sm font-medium text-gray-700">Accepted Payment Methods</Label>
-                      <div className="flex items-center justify-start space-x-2 mt-2 p-3 bg-gray-50 rounded-lg">
+                      <div className="flex items-center justify-start space-x-3 mt-2 p-3 bg-gray-50 rounded-lg">
                         {/* Visa */}
-                        <div className="w-8 h-5 bg-blue-600 rounded text-white flex items-center justify-center text-xs font-bold">
-                          VISA
-                        </div>
+                        <svg width="32" height="20" viewBox="0 0 32 20" className="rounded border bg-white">
+                          <rect width="32" height="20" fill="white"/>
+                          <text x="16" y="12" textAnchor="middle" className="text-xs font-bold fill-blue-700">VISA</text>
+                        </svg>
                         {/* Mastercard */}
-                        <div className="w-8 h-5 bg-red-500 rounded text-white flex items-center justify-center text-xs font-bold">
-                          MC
-                        </div>
+                        <svg width="32" height="20" viewBox="0 0 32 20" className="rounded border bg-white">
+                          <rect width="32" height="20" fill="white"/>
+                          <circle cx="11" cy="10" r="6" fill="#eb001b"/>
+                          <circle cx="21" cy="10" r="6" fill="#f79e1b"/>
+                          <path d="M16 4c1.66 0 3.2.67 4.32 1.76A7.99 7.99 0 0 0 16 16a7.99 7.99 0 0 0-4.32-10.24A7.96 7.96 0 0 1 16 4z" fill="#ff5f00"/>
+                        </svg>
                         {/* American Express */}
-                        <div className="w-8 h-5 bg-blue-500 rounded text-white flex items-center justify-center text-xs font-bold">
-                          AMEX
-                        </div>
+                        <svg width="32" height="20" viewBox="0 0 32 20" className="rounded border bg-white">
+                          <rect width="32" height="20" fill="white"/>
+                          <rect x="1" y="3" width="30" height="14" rx="2" fill="#006fcf"/>
+                          <text x="16" y="11" textAnchor="middle" className="text-xs font-bold fill-white">AMEX</text>
+                        </svg>
                         {/* Discover */}
-                        <div className="w-8 h-5 bg-orange-500 rounded text-white flex items-center justify-center text-xs font-bold">
-                          DISC
-                        </div>
-                        <span className="text-xs text-gray-500 ml-2">& more</span>
+                        <svg width="32" height="20" viewBox="0 0 32 20" className="rounded border bg-white">
+                          <rect width="32" height="20" fill="white"/>
+                          <rect x="1" y="3" width="30" height="14" rx="2" fill="#ff6000"/>
+                          <text x="16" y="11" textAnchor="middle" className="text-xs font-bold fill-white">DISC</text>
+                        </svg>
+                        <span className="text-xs text-gray-500">& more</span>
                       </div>
                     </div>
                     {paymentSuccess ? (

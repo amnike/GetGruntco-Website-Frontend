@@ -24,7 +24,8 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Enhanced setup FAQ to include clinic system integration and patient data analysis for training
 - ✓ Updated problem statement to reflect reality: patients don't show up/cancel vs choosing cheaper alternatives
 - ✓ Updated dormant patients problem to focus on database utilization vs appointment booking rates
-- ✓ Added FAQ about voice message capabilities - AI can listen to and respond with voice notes
+- ✓ Added FAQ about voice message capabilities - AI can listen to and respond with voice notes  
+- ✓ Added proper payment method logos (Visa, Mastercard, AMEX, Discover) to checkout page for customer trust
 
 ## User Preferences
 
