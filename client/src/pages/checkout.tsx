@@ -625,12 +625,12 @@ export default function Checkout() {
                   <>
                     {/* Accepted Payment Methods */}
                     <div className="mb-6">
-                      <Label className="text-sm font-medium text-gray-700">Accepted Payment Methods</Label>
-                      <div className="mt-2 p-3 bg-gray-50 rounded-lg">
+                      <div className="p-3 bg-gray-50 rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <span className="text-sm font-medium text-gray-700">Accepted Payment Methods</span>
                         <img 
                           src="https://www.americanexpress.com/content/dam/amex/us/merchant/supplies-uplift/product/images/4_Card_color_horizontal.png" 
-                          width="180" 
-                          height="39" 
+                          width="140" 
+                          height="30" 
                           alt="American Express Accepted Here" 
                           className="max-w-full h-auto object-contain"
                         />
