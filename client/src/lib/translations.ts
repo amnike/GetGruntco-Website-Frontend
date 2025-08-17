@@ -18,7 +18,7 @@ export const translations = {
     'problem-1-title': 'Slow Response Times',
     'problem-1-desc': 'Patients message after hours and you lose them to competitors who respond faster',
     'problem-2-title': 'Low Treatment Acceptance',
-    'problem-2-desc': 'Patients don\'t understand the value of treatments and choose cheaper alternatives',
+    'problem-2-desc': 'Patients don\'t understand the value of treatments and just don\'t show up or cancel',
     'problem-3-title': 'Dormant Patients',
     'problem-3-desc': 'Thousands of patients need treatment but never book appointments',
     'demo-title': 'Test It Yourself!',
