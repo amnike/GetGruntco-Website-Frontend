@@ -33,6 +33,8 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Kept navbar layout LTR for both languages - only content text changes to Arabic
 - ✓ Fixed chat bubbles and icons to stay LTR layout while only text inside changes to RTL for Arabic
 - ✓ Updated contact information from Dubai office to USA office with new address and phone number
+- ✓ Changed copyright to "© 2025 DentalSales AI by Grunt. All rights reserved." for both languages
+- ✓ Fixed footer logo and copyright to stay LTR in both English and Arabic versions
 
 ## User Preferences
 

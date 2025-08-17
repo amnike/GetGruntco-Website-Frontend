@@ -45,7 +45,7 @@ export function Footer({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-4 gap-8">
           <div>
-            <div className="flex items-center space-x-3 mb-4">
+            <div className="flex items-center space-x-3 mb-4" dir="ltr">
               <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                 <MessageSquare className="text-white w-5 h-5" />
               </div>
@@ -128,7 +128,7 @@ export function Footer({
         </div>
         
         <div className="border-t border-gray-600 mt-12 pt-8 text-center text-gray-400">
-          <p>{t("footer-copyright")}</p>
+          <p dir="ltr">{t("footer-copyright")}</p>
         </div>
       </div>
     </footer>
