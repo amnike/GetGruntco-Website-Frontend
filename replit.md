@@ -30,6 +30,7 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Added Dr. Harper (Willow Creek Dental) and Dr. Walker (Dental Specialist) testimonials before Dr. Cathy
 - ✓ Added video thumbnails to prevent blank screens on mobile - fast loading with immediate visual feedback
 - ✓ Fixed logo to keep brand text consistent across both English and Arabic versions
+- ✓ Kept navbar layout LTR for both languages - only content text changes to Arabic
 
 ## User Preferences
 
