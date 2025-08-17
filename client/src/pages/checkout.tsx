@@ -101,7 +101,14 @@ function PaymentForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <PaymentElement />
+      <PaymentElement 
+        options={{
+          wallets: {
+            applePay: 'auto',
+            googlePay: 'auto'
+          }
+        }}
+      />
       <Button 
         type="submit" 
         disabled={!stripe || isProcessing}
@@ -643,7 +650,13 @@ export default function Checkout() {
                         <p className="text-gray-600">Welcome to your 7-day free trial. You'll receive setup instructions shortly.</p>
                       </div>
                     ) : clientSecret ? (
-                      <Elements stripe={stripePromise} options={{ clientSecret }}>
+                      <Elements stripe={stripePromise} options={{ 
+                        clientSecret,
+                        appearance: {
+                          theme: 'stripe'
+                        },
+                        loader: 'auto'
+                      }}>
                         <PaymentForm 
                           onPaymentSuccess={handlePaymentSuccess}
                           customerData={formData}
