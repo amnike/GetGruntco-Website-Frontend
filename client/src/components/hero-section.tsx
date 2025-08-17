@@ -2,6 +2,7 @@ import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { MessageSquare, Star, Shield } from "lucide-react";
 import { ConsultationModal } from "@/components/consultation-modal";
+import { useLocation } from "wouter";
 
 interface HeroSectionProps {
   onScrollToDemo: () => void;
@@ -9,6 +10,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ onScrollToDemo }: HeroSectionProps) {
   const { t } = useLanguage();
+  const [, navigate] = useLocation();
 
   return (
     <section className="bg-white py-20">
@@ -39,21 +41,20 @@ export function HeroSection({ onScrollToDemo }: HeroSectionProps) {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
-              onClick={onScrollToDemo}
+              onClick={() => navigate('/checkout')}
               size="lg"
-              className="bg-green-500 text-white px-8 py-4 font-semibold text-lg hover:bg-green-600 transition-colors duration-200 shadow-lg"
+              className="bg-primary text-white px-8 py-4 font-semibold text-lg hover:bg-primary-dark transition-colors duration-200 shadow-lg"
+            >
+              Start Free Trial
+            </Button>
+            <Button
+              onClick={onScrollToDemo}
+              variant="outline"
+              size="lg"
+              className="border-2 border-primary text-primary px-8 py-4 font-semibold text-lg hover:bg-primary hover:text-white transition-colors duration-200 shadow-lg"
             >
               {t("cta-primary")}
             </Button>
-            <ConsultationModal>
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-2 border-green-500 text-green-500 px-8 py-4 font-semibold text-lg hover:bg-green-500 hover:text-white transition-colors duration-200 shadow-lg"
-              >
-                {t("cta-secondary")}
-              </Button>
-            </ConsultationModal>
           </div>
         </div>
       </div>

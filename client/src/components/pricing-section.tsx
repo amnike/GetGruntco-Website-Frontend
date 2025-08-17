@@ -3,9 +3,11 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Check } from "lucide-react";
+import { useLocation } from "wouter";
 
 export function PricingSection() {
   const { t } = useLanguage();
+  const [, navigate] = useLocation();
 
   const plans = [
     {
@@ -123,6 +125,7 @@ export function PricingSection() {
                 </ul>
                 <Button 
                   variant={plan.variant}
+                  onClick={() => navigate('/checkout')}
                   className={`w-full py-3 font-semibold transition-colors duration-200 ${
                     plan.variant === 'default' 
                       ? 'bg-primary text-white hover:bg-primary-dark' 
