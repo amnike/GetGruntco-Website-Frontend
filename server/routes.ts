@@ -410,7 +410,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           try {
             const emailContent = {
               to: customerData.email,
-              from: 'sales@getgrunt.co', // Sales team sender
+              from: 'Grunt AI <sales@getgrunt.co>', // Grunt AI sender
               subject: 'Sales AI Agent - Getting Started',
               html: `
                 <h2>Thank you for your purchase!</h2>
@@ -503,7 +503,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const emailContent = {
         to: to,
-        from: 'sales@getgrunt.co', // Sales team sender
+        from: 'Grunt AI <sales@getgrunt.co>', // Grunt AI sender
         subject: 'Sales AI Agent - Getting Started (TEST EMAIL)',
         html: `
           <div style="color: red; font-weight: bold; padding: 10px; border: 2px solid red; margin-bottom: 20px;">
