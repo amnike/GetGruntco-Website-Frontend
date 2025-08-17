@@ -1,5 +1,6 @@
 import { useLanguage } from "@/hooks/use-language";
 import { MessageSquare } from "lucide-react";
+import { ConsultationModal } from "@/components/consultation-modal";
 
 export function Footer() {
   const { t } = useLanguage();
@@ -46,12 +47,20 @@ export function Footer() {
               <ul className="space-y-2 text-gray-400">
                 {section.links.map((link, linkIndex) => (
                   <li key={linkIndex}>
-                    <a 
-                      href={link.href} 
-                      className="hover:text-white transition-colors duration-200"
-                    >
-                      {t(link.textKey)}
-                    </a>
+                    {link.textKey === 'footer-contact' ? (
+                      <ConsultationModal>
+                        <button className="hover:text-white transition-colors duration-200 text-left">
+                          {t(link.textKey)}
+                        </button>
+                      </ConsultationModal>
+                    ) : (
+                      <a 
+                        href={link.href} 
+                        className="hover:text-white transition-colors duration-200"
+                      >
+                        {t(link.textKey)}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
