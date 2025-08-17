@@ -410,7 +410,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           try {
             const emailContent = {
               to: customerData.email,
-              from: 'support@dentalaiagent.com', // Replace with your verified sender email
+              from: 'noreply@replit.app', // Using Replit domain for test
               subject: 'Welcome to WhatsApp AI Agent - Next Steps',
               html: `
                 <h2>Thank you for your purchase!</h2>
@@ -488,6 +488,93 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error('Payment confirmation error:', error);
       res.status(500).json({ 
         error: 'Failed to confirm payment: ' + error.message 
+      });
+    }
+  });
+
+  // Test email endpoint
+  app.post("/api/test-email", async (req, res) => {
+    try {
+      const { to, customerData, paymentAmount, subscription, planName } = req.body;
+      
+      if (!process.env.SENDGRID_API_KEY) {
+        return res.status(500).json({ error: 'SendGrid not configured' });
+      }
+
+      const emailContent = {
+        to: to,
+        from: 'noreply@replit.app', // Using Replit domain for test
+        subject: 'Welcome to WhatsApp AI Agent - Next Steps (TEST EMAIL)',
+        html: `
+          <div style="color: red; font-weight: bold; padding: 10px; border: 2px solid red; margin-bottom: 20px;">
+            ⚠️ THIS IS A TEST EMAIL ⚠️
+          </div>
+          
+          <h2>Thank you for your purchase!</h2>
+          <p>Dear ${customerData.firstName},</p>
+          
+          <p>Welcome to WhatsApp AI Agent! Your payment has been successfully processed and your account setup is in progress.</p>
+          
+          <h3>What happens next:</h3>
+          <ul>
+            <li><strong>Customer Service Contact:</strong> A customer service representative will contact you within the next few hours to assist with your setup.</li>
+            <li><strong>Dashboard Access:</strong> You will receive instructions in a separate email on how to login to your user dashboard.</li>
+          </ul>
+          
+          <h3>Please have the following ready when our agent contacts you:</h3>
+          <ul>
+            <li><strong>Phone Number:</strong> The number you want to use for the messaging platform</li>
+            <li><strong>Integrations:</strong> Information about any existing systems you'd like to connect:
+              <ul>
+                <li>Customer service portal</li>
+                <li>Practice management system</li>
+                <li>Any other business tools you use</li>
+              </ul>
+            </li>
+          </ul>
+          
+          <p><strong>Contact Information:</strong> Our customer service representative will reach out to the phone number you provided: ${customerData.phone}</p>
+          
+          ${subscription ? `
+          <h3>Subscription Details:</h3>
+          <ul>
+            <li>Setup Fee: $${(paymentAmount / 100).toFixed(2)} (charged today)</li>
+            <li>Monthly Billing: Starts ${new Date((subscription.trial_end || 0) * 1000).toLocaleDateString()}</li>
+            <li>Subscription ID: ${subscription.id}</li>
+          </ul>
+          ` : `
+          <h3>Payment Details:</h3>
+          <ul>
+            <li>Setup Fee: $${(paymentAmount / 100).toFixed(2)} (charged today)</li>
+            <li>Plan: ${planName}</li>
+          </ul>
+          `}
+          
+          <p>If you have any questions before our representative contacts you, please don't hesitate to reach out.</p>
+          
+          <p>Best regards,<br>
+          WhatsApp AI Agent Team</p>
+        `
+      };
+      
+      await sgMail.send(emailContent);
+      console.log('Test email sent to:', to);
+      
+      res.json({ success: true, message: 'Test email sent successfully' });
+    } catch (error: any) {
+      console.error('Error sending test email:', error);
+      
+      // Provide more specific error information
+      let errorMessage = 'Failed to send test email: ';
+      if (error.code === 403) {
+        errorMessage += 'SendGrid API key lacks permission or sender email not verified. Please verify your sender domain in SendGrid dashboard.';
+      } else {
+        errorMessage += error.message;
+      }
+      
+      res.status(500).json({ 
+        error: errorMessage,
+        details: error.response?.body || 'No additional details available'
       });
     }
   });
