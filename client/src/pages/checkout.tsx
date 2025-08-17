@@ -451,7 +451,7 @@ export default function Checkout() {
                     </div>
                     <div>
                       <Label htmlFor="businessType">Business Type *</Label>
-                      <Select onValueChange={(value) => updateFormData('businessType', value)}>
+                      <Select onValueChange={(value) => updateFormData('businessType', value)} value={formData.businessType}>
                         <SelectTrigger>
                           <SelectValue placeholder="Select business type" />
                         </SelectTrigger>
@@ -468,7 +468,7 @@ export default function Checkout() {
                     </div>
                     <div>
                       <Label htmlFor="numberOfLocations">Number of Locations *</Label>
-                      <Select onValueChange={(value) => updateFormData('numberOfLocations', value)}>
+                      <Select onValueChange={(value) => updateFormData('numberOfLocations', value)} value={formData.numberOfLocations}>
                         <SelectTrigger>
                           <SelectValue placeholder="Select number of locations" />
                         </SelectTrigger>
@@ -482,7 +482,7 @@ export default function Checkout() {
                     </div>
                     <div>
                       <Label htmlFor="monthlyPatients">Monthly Patients *</Label>
-                      <Select onValueChange={(value) => updateFormData('monthlyPatients', value)}>
+                      <Select onValueChange={(value) => updateFormData('monthlyPatients', value)} value={formData.monthlyPatients}>
                         <SelectTrigger>
                           <SelectValue placeholder="Average monthly patients" />
                         </SelectTrigger>
@@ -569,7 +569,7 @@ export default function Checkout() {
                     </div>
                     <div>
                       <Label htmlFor="country">Country *</Label>
-                      <Select onValueChange={(value) => updateFormData('country', value)}>
+                      <Select onValueChange={(value) => updateFormData('country', value)} value={formData.country}>
                         <SelectTrigger>
                           <SelectValue placeholder="Select country" />
                         </SelectTrigger>
