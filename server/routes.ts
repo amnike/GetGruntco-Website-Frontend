@@ -632,7 +632,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             
             <p><strong>Nick</strong> 🙋‍♂️<br>
             <em>Co-Founder, Grunt AI</em><br>
-            <span style="color: #6b7280;">P.S. Follow us on social media for daily tips and success stories! 📱</span></p>
+            <span style="color: #6b7280;">P.S. Feel free to connect with me on <a href="https://www.linkedin.com/in/amnike" style="color: #0066cc; text-decoration: none;">LinkedIn</a> - I love hearing directly from our customers! 🤝</span></p>
             
             <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
               <p style="color: #6b7280; font-size: 14px;">
