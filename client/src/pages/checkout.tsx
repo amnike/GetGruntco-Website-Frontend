@@ -623,6 +623,29 @@ export default function Checkout() {
                 {/* Step 3: Payment Information */}
                 {currentStep === 3 && (
                   <>
+                    {/* Accepted Payment Methods */}
+                    <div className="mb-6">
+                      <Label className="text-sm font-medium text-gray-700">Accepted Payment Methods</Label>
+                      <div className="flex items-center justify-start space-x-2 mt-2 p-3 bg-gray-50 rounded-lg">
+                        {/* Visa */}
+                        <div className="w-8 h-5 bg-blue-600 rounded text-white flex items-center justify-center text-xs font-bold">
+                          VISA
+                        </div>
+                        {/* Mastercard */}
+                        <div className="w-8 h-5 bg-red-500 rounded text-white flex items-center justify-center text-xs font-bold">
+                          MC
+                        </div>
+                        {/* American Express */}
+                        <div className="w-8 h-5 bg-blue-500 rounded text-white flex items-center justify-center text-xs font-bold">
+                          AMEX
+                        </div>
+                        {/* Discover */}
+                        <div className="w-8 h-5 bg-orange-500 rounded text-white flex items-center justify-center text-xs font-bold">
+                          DISC
+                        </div>
+                        <span className="text-xs text-gray-500 ml-2">& more</span>
+                      </div>
+                    </div>
                     {paymentSuccess ? (
                       <div className="text-center py-8">
                         <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
