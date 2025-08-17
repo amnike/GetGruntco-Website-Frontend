@@ -298,12 +298,8 @@ export function DemoInterface() {
                 </div>
               </div>
             ) : (
-              /* Empty state - no placeholder content */
-              <Card className="p-4 sm:p-6 lg:p-8">
-                <div className="py-8">
-                  {/* Empty - user will select scenario */}
-                </div>
-              </Card>
+              /* Empty state - no container */
+              <div></div>
             )}
           </div>
         </div>
