@@ -10,7 +10,8 @@ export function PricingSection() {
   const plans = [
     {
       titleKey: "plan-starter-title" as const,
-      price: "$297",
+      price: "$99",
+      originalPrice: "$199",
       periodKey: "plan-starter-period" as const,
       features: [
         "plan-starter-feature-1" as const,
@@ -23,7 +24,8 @@ export function PricingSection() {
     },
     {
       titleKey: "plan-pro-title" as const,
-      price: "$497",
+      price: "$199",
+      originalPrice: "$399",
       periodKey: "plan-pro-period" as const,
       features: [
         "plan-pro-feature-1" as const,
@@ -38,7 +40,8 @@ export function PricingSection() {
     },
     {
       titleKey: "plan-enterprise-title" as const,
-      price: "$997",
+      price: null,
+      originalPrice: null,
       periodKey: "plan-enterprise-period" as const,
       features: [
         "plan-enterprise-feature-1" as const,
@@ -49,6 +52,7 @@ export function PricingSection() {
       ],
       ctaKey: "plan-enterprise-cta" as const,
       variant: "secondary" as const,
+      contactForPricing: true,
     },
   ];
 
@@ -56,6 +60,10 @@ export function PricingSection() {
     <section className="py-20 bg-gray-light">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-medium mb-4">
+            <span className="animate-pulse">🔥</span>
+            {t("limited-time-badge")}
+          </div>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
             {t("pricing-title")}
           </h2>
@@ -81,8 +89,22 @@ export function PricingSection() {
               )}
               <div className="text-center">
                 <h3 className="text-xl font-semibold mb-4">{t(plan.titleKey)}</h3>
-                <div className="text-4xl font-bold text-primary mb-2">{plan.price}</div>
-                <div className="text-gray-600 mb-6">{t(plan.periodKey)}</div>
+                {plan.contactForPricing ? (
+                  <div className="text-2xl font-bold text-gray-900 mb-6">
+                    {t("contact-for-pricing")}
+                  </div>
+                ) : (
+                  <>
+                    <div className="flex items-center justify-center gap-3 mb-2">
+                      <span className="text-4xl font-bold text-primary">{plan.price}</span>
+                      <span className="text-xl text-gray-500 line-through">{plan.originalPrice}</span>
+                    </div>
+                    <div className="text-gray-600 mb-6 text-center">
+                      <span className="text-sm">{t("was-price")} {plan.originalPrice} - </span>
+                      <span>{t(plan.periodKey)}</span>
+                    </div>
+                  </>
+                )}
                 <ul className="text-left space-y-3 mb-8">
                   {plan.features.map((feature, featureIndex) => (
                     <li key={featureIndex} className="flex items-center">
