@@ -15,11 +15,9 @@ import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
-// Initialize Stripe
-if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
-  throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
-}
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+// Force test mode - hardcoded test key
+const STRIPE_TEST_KEY = 'pk_test_51NDfwUGgCF8MPFKMQrUOgnFzw3puGXTBvuLH7omxbRbiV2ylQCEbUkNtvt1DhSY8Z1P6HOHYiNKwfpvA5x8lmiFP00jcnpAVtb';
+const stripePromise = loadStripe(STRIPE_TEST_KEY);
 
 interface FormData {
   // Personal Information
