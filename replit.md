@@ -20,6 +20,7 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Added proper navigation links: Enterprise plan now opens consultation modal
 - ✓ Fixed "Start Your Free Trial" button to scroll to pricing section
 - ✓ Added FAQ navigation functionality in footer links
+- ✓ Added new FAQ question explaining difference between AI agent and WhatsApp Business API
 
 ## User Preferences
 
