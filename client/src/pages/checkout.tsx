@@ -395,7 +395,7 @@ export default function Checkout() {
           </div>
 
           {/* Right Side - Pricing */}
-          <div className="space-y-4 sm:space-y-6 order-first lg:order-last">
+          <div className="space-y-4 sm:space-y-6">
             <Card className="lg:sticky lg:top-4">
               <CardHeader className="pb-4 sm:pb-6">
                 <CardTitle className="text-lg sm:text-xl">Order Summary</CardTitle>
