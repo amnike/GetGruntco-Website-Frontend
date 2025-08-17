@@ -15,6 +15,7 @@ export function LiveChatPreview() {
   const [currentMessageIndex, setCurrentMessageIndex] = useState(0);
   const [showCalendar, setShowCalendar] = useState(false);
   const [bookingComplete, setBookingComplete] = useState(false);
+  const [showAppointmentNotification, setShowAppointmentNotification] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const liveConversation: ChatMessage[] = [
@@ -121,11 +122,16 @@ export function LiveChatPreview() {
             setTimeout(() => {
               setBookingComplete(true);
               setTimeout(() => {
-                // Reset everything after showing booking completion
-                setMessages([]);
-                setCurrentMessageIndex(0);
-                setShowCalendar(false);
-                setBookingComplete(false);
+                // Show appointment notification to clinic
+                setShowAppointmentNotification(true);
+                setTimeout(() => {
+                  // Reset everything after showing notification
+                  setMessages([]);
+                  setCurrentMessageIndex(0);
+                  setShowCalendar(false);
+                  setBookingComplete(false);
+                  setShowAppointmentNotification(false);
+                }, 3000);
               }, 2000);
             }, 3000);
           }, 1000);
@@ -166,7 +172,7 @@ export function LiveChatPreview() {
 
             {/* Chat Messages */}
             <div className="h-96 overflow-y-auto p-4 bg-gray-50">
-              {messages.length === 0 && !showCalendar && (
+              {messages.length === 0 && !showCalendar && !showAppointmentNotification && (
                 <div className="text-center text-gray-500 mt-20">
                   <p>Waiting for new conversation...</p>
                   <div className="mt-4 animate-pulse">
@@ -175,7 +181,7 @@ export function LiveChatPreview() {
                 </div>
               )}
               
-              {!showCalendar && messages.map((message, index) => (
+              {!showCalendar && !showAppointmentNotification && messages.map((message, index) => (
                 <div 
                   key={index}
                   className={`flex ${message.sender === "patient" ? "justify-end" : "justify-start"} mb-3 animate-fade-in`}
@@ -209,8 +215,53 @@ export function LiveChatPreview() {
                 </div>
               ))}
 
+              {/* Appointment Notification for Clinic */}
+              {showAppointmentNotification && (
+                <div className="animate-fade-in">
+                  <div className="bg-green-50 border-2 border-green-200 rounded-lg p-6">
+                    <div className="text-center mb-4">
+                      <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <div className="text-2xl">📅</div>
+                      </div>
+                      <h3 className="text-xl font-bold text-green-800">New Appointment Booked!</h3>
+                      <p className="text-sm text-green-600">Your AI agent just converted a lead</p>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 space-y-3">
+                      <div className="flex justify-between items-center border-b pb-2">
+                        <span className="font-semibold text-gray-700">Patient:</span>
+                        <span className="text-gray-900">New Patient</span>
+                      </div>
+                      <div className="flex justify-between items-center border-b pb-2">
+                        <span className="font-semibold text-gray-700">Service:</span>
+                        <span className="text-gray-900">Dental Implant Consultation</span>
+                      </div>
+                      <div className="flex justify-between items-center border-b pb-2">
+                        <span className="font-semibold text-gray-700">Date:</span>
+                        <span className="text-gray-900">Friday, Jan 10th</span>
+                      </div>
+                      <div className="flex justify-between items-center border-b pb-2">
+                        <span className="font-semibold text-gray-700">Time:</span>
+                        <span className="text-gray-900">10:00 AM</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="font-semibold text-gray-700">Estimated Value:</span>
+                        <span className="text-green-600 font-bold">$4,500</span>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-4 text-center">
+                      <div className="inline-flex items-center space-x-2 bg-green-100 rounded-full px-4 py-2">
+                        <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                        <span className="text-sm font-medium text-green-700">Automatically added to your calendar</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Calendar Booking Animation */}
-              {showCalendar && (
+              {showCalendar && !showAppointmentNotification && (
                 <div className="animate-fade-in">
                   <div className="text-center mb-4">
                     <div className="text-lg font-semibold text-gray-800">📅 Booking Appointment...</div>
