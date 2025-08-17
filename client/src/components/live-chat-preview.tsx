@@ -16,6 +16,7 @@ export function LiveChatPreview() {
   const [showCalendar, setShowCalendar] = useState(false);
   const [bookingComplete, setBookingComplete] = useState(false);
   const [showAppointmentNotification, setShowAppointmentNotification] = useState(false);
+  const [activeTab, setActiveTab] = useState<'inbound' | 'outbound'>('inbound');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const liveConversation: ChatMessage[] = [
@@ -96,6 +97,68 @@ export function LiveChatPreview() {
     }
   ];
 
+  const outboundConversation: ChatMessage[] = [
+    {
+      text: "Hi Sarah! This is Dr. Miller's office. How are you feeling after your cleaning last month?",
+      sender: "agent",
+      timestamp: "3:15 PM"
+    },
+    {
+      text: "Hi! I'm doing well, thank you for checking in.",
+      sender: "patient",
+      timestamp: "3:15 PM"
+    },
+    {
+      text: "That's great to hear! I wanted to follow up on the treatment plan we discussed - the crown for your upper molar. Dr. Miller mentioned it's important to address soon.",
+      sender: "agent",
+      timestamp: "3:16 PM"
+    },
+    {
+      text: "Yes, I remember. I've been thinking about it but the cost is concerning me.",
+      sender: "patient",
+      timestamp: "3:16 PM"
+    },
+    {
+      text: "I completely understand your concern. The crown is $1,200, but I have good news - your insurance will cover 50% of that, bringing your out-of-pocket to just $600.",
+      sender: "agent",
+      timestamp: "3:17 PM"
+    },
+    {
+      text: "That's better than I thought, but still a lot at once.",
+      sender: "patient",
+      timestamp: "3:17 PM"
+    },
+    {
+      text: "We offer payment plans starting at just $75/month with no interest for 12 months. Plus, delaying could lead to more expensive root canal treatment if the tooth gets worse.",
+      sender: "agent",
+      timestamp: "3:18 PM"
+    },
+    {
+      text: "That payment plan sounds manageable. What's the next step?",
+      sender: "patient",
+      timestamp: "3:18 PM"
+    },
+    {
+      text: "Perfect! I can schedule your crown appointment right now. We have availability this Thursday at 2 PM or next Monday at 10 AM - which works better for you?",
+      sender: "agent",
+      timestamp: "3:19 PM"
+    },
+    {
+      text: "Let's do Thursday at 2 PM.",
+      sender: "patient",
+      timestamp: "3:19 PM"
+    },
+    {
+      text: "Excellent! ✅ You're scheduled for Thursday at 2 PM for your crown procedure. I'll send you the payment plan details and pre-appointment instructions.",
+      sender: "agent",
+      timestamp: "3:20 PM"
+    }
+  ];
+
+  const getCurrentConversation = () => {
+    return activeTab === 'inbound' ? liveConversation : outboundConversation;
+  };
+
   const scrollToBottom = () => {
     if (messagesEndRef.current) {
       const chatContainer = messagesEndRef.current.parentElement;
@@ -110,13 +173,14 @@ export function LiveChatPreview() {
   }, [messages]);
 
   useEffect(() => {
+    const conversation = getCurrentConversation();
     const interval = setInterval(() => {
-      if (currentMessageIndex < liveConversation.length) {
-        setMessages(prev => [...prev, liveConversation[currentMessageIndex]]);
+      if (currentMessageIndex < conversation.length) {
+        setMessages(prev => [...prev, conversation[currentMessageIndex]]);
         setCurrentMessageIndex(prev => prev + 1);
         
         // Show calendar when reaching the booking message (last message)
-        if (currentMessageIndex === liveConversation.length - 1) {
+        if (currentMessageIndex === conversation.length - 1) {
           setTimeout(() => {
             setShowCalendar(true);
             setTimeout(() => {
@@ -140,7 +204,16 @@ export function LiveChatPreview() {
     }, 2500);
 
     return () => clearInterval(interval);
-  }, [currentMessageIndex]);
+  }, [currentMessageIndex, activeTab]);
+
+  // Reset when tab changes
+  useEffect(() => {
+    setMessages([]);
+    setCurrentMessageIndex(0);
+    setShowCalendar(false);
+    setBookingComplete(false);
+    setShowAppointmentNotification(false);
+  }, [activeTab]);
 
   return (
     <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
@@ -230,23 +303,23 @@ export function LiveChatPreview() {
                     <div className="bg-white rounded-lg p-4 space-y-3">
                       <div className="flex justify-between items-center border-b pb-2">
                         <span className="font-semibold text-gray-700">Patient:</span>
-                        <span className="text-gray-900">New Patient</span>
+                        <span className="text-gray-900">{activeTab === 'inbound' ? 'New Patient' : 'Sarah Johnson'}</span>
                       </div>
                       <div className="flex justify-between items-center border-b pb-2">
                         <span className="font-semibold text-gray-700">Service:</span>
-                        <span className="text-gray-900">Dental Implant Consultation</span>
+                        <span className="text-gray-900">{activeTab === 'inbound' ? 'Dental Implant Consultation' : 'Crown Procedure'}</span>
                       </div>
                       <div className="flex justify-between items-center border-b pb-2">
                         <span className="font-semibold text-gray-700">Date:</span>
-                        <span className="text-gray-900">Friday, Jan 10th</span>
+                        <span className="text-gray-900">{activeTab === 'inbound' ? 'Friday, Jan 10th' : 'Thursday, Jan 9th'}</span>
                       </div>
                       <div className="flex justify-between items-center border-b pb-2">
                         <span className="font-semibold text-gray-700">Time:</span>
-                        <span className="text-gray-900">10:00 AM</span>
+                        <span className="text-gray-900">{activeTab === 'inbound' ? '10:00 AM' : '2:00 PM'}</span>
                       </div>
                       <div className="flex justify-between items-center">
                         <span className="font-semibold text-gray-700">Estimated Value:</span>
-                        <span className="text-green-600 font-bold">$4,500</span>
+                        <span className="text-green-600 font-bold">{activeTab === 'inbound' ? '$4,500' : '$1,200'}</span>
                       </div>
                     </div>
                     
@@ -327,12 +400,41 @@ export function LiveChatPreview() {
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Live Indicator */}
+            {/* Live Indicator with Tabs */}
             <div className="p-4 bg-white border-t">
+              {/* Tabs */}
+              <div className="flex justify-center mb-3">
+                <div className="inline-flex bg-gray-100 rounded-lg p-1">
+                  <button
+                    onClick={() => setActiveTab('inbound')}
+                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                      activeTab === 'inbound'
+                        ? 'bg-white text-blue-600 shadow-sm'
+                        : 'text-gray-600 hover:text-gray-900'
+                    }`}
+                  >
+                    Inbound
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('outbound')}
+                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                      activeTab === 'outbound'
+                        ? 'bg-white text-blue-600 shadow-sm'
+                        : 'text-gray-600 hover:text-gray-900'
+                    }`}
+                  >
+                    Outbound
+                  </button>
+                </div>
+              </div>
+              
+              {/* Live Status */}
               <div className="flex items-center justify-center space-x-2">
                 <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
                 <span className="text-sm font-semibold text-red-600">LIVE</span>
-                <span className="text-sm text-gray-600">- Real conversation in progress</span>
+                <span className="text-sm text-gray-600">
+                  - {activeTab === 'inbound' ? 'New patient inquiry' : 'Follow-up with existing patient'}
+                </span>
               </div>
             </div>
           </Card>
