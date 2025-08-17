@@ -462,7 +462,7 @@ export function LiveChatPreview() {
               <div className="flex items-center justify-center space-x-1 sm:space-x-2">
                 <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
                 <span className="text-xs sm:text-sm font-semibold text-red-600">SCENARIO</span>
-                <span className="text-xs sm:text-sm text-gray-600 hidden sm:inline">
+                <span className="text-xs sm:text-sm text-gray-600">
                   - {activeTab === 'inbound' ? 'New service inquiry' : 'Follow-up with existing patient'}
                 </span>
               </div>
