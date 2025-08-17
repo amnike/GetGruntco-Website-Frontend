@@ -38,6 +38,7 @@ interface FormData {
 export default function Checkout() {
   const { t } = useLanguage();
   const [currentStep, setCurrentStep] = useState(1);
+  const [errors, setErrors] = useState<string[]>([]);
   
   // Get plan from URL params, default to Professional plan
   const urlParams = new URLSearchParams(window.location.search);
@@ -67,6 +68,10 @@ export default function Checkout() {
 
   const updateFormData = (field: keyof FormData, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
+    // Clear errors when user starts typing
+    if (errors.length > 0) {
+      setErrors([]);
+    }
   };
 
   const validateEmail = (email: string): boolean => {
@@ -171,11 +176,77 @@ export default function Checkout() {
     return 'Please fill in all required fields correctly';
   };
 
+  const getStepErrors = (step: number): string[] => {
+    const stepErrors: string[] = [];
+    
+    switch (step) {
+      case 1:
+        if (!formData.firstName?.trim() || formData.firstName.trim().length < 2) {
+          stepErrors.push('First name must be at least 2 characters');
+        }
+        if (!formData.lastName?.trim() || formData.lastName.trim().length < 2) {
+          stepErrors.push('Last name must be at least 2 characters');
+        }
+        if (!validateEmail(formData.email)) {
+          stepErrors.push('Please enter a valid email address');
+        }
+        if (!validatePhone(formData.phone)) {
+          stepErrors.push('Please enter a valid phone number (at least 10 digits)');
+        }
+        break;
+      case 2:
+        if (!formData.businessName?.trim() || formData.businessName.trim().length < 2) {
+          stepErrors.push('Business name must be at least 2 characters');
+        }
+        if (!formData.businessType) {
+          stepErrors.push('Please select a business type');
+        }
+        if (!formData.numberOfLocations) {
+          stepErrors.push('Please select number of locations');
+        }
+        if (!formData.monthlyPatients) {
+          stepErrors.push('Please select monthly patient range');
+        }
+        break;
+      case 3:
+        if (!formData.cardholderName?.trim() || formData.cardholderName.trim().length < 2) {
+          stepErrors.push('Cardholder name must be at least 2 characters');
+        }
+        if (!validateCardNumber(formData.cardNumber)) {
+          stepErrors.push('Please enter a valid card number (13-19 digits)');
+        }
+        if (!validateExpiryDate(formData.expiryDate)) {
+          stepErrors.push('Please enter a valid expiry date (MM/YY) that is not expired');
+        }
+        if (!validateCVV(formData.cvv)) {
+          stepErrors.push('Please enter a valid CVV (3-4 digits)');
+        }
+        if (!formData.billingAddress?.trim() || formData.billingAddress.trim().length < 5) {
+          stepErrors.push('Billing address must be at least 5 characters');
+        }
+        if (!formData.city?.trim() || formData.city.trim().length < 2) {
+          stepErrors.push('City must be at least 2 characters');
+        }
+        if (!validatePostalCode(formData.postalCode)) {
+          stepErrors.push('Please enter a valid postal code');
+        }
+        if (!formData.country) {
+          stepErrors.push('Please select a country');
+        }
+        break;
+    }
+    
+    return stepErrors;
+  };
+
   const nextStep = () => {
-    if (validateStep(currentStep)) {
+    const stepErrors = getStepErrors(currentStep);
+    
+    if (stepErrors.length === 0) {
+      setErrors([]);
       if (currentStep < 3) setCurrentStep(currentStep + 1);
     } else {
-      alert(getValidationMessage(currentStep));
+      setErrors(stepErrors);
     }
   };
 
@@ -184,12 +255,15 @@ export default function Checkout() {
   };
 
   const handleSubmit = () => {
-    if (validateStep(3)) {
+    const stepErrors = getStepErrors(3);
+    
+    if (stepErrors.length === 0) {
+      setErrors([]);
       // Handle form submission
       console.log("Form submitted:", formData);
       alert('Order submitted successfully!');
     } else {
-      alert(getValidationMessage(3));
+      setErrors(stepErrors);
     }
   };
 
@@ -279,6 +353,29 @@ export default function Checkout() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4 px-4 sm:px-6">
+                {/* Error Messages */}
+                {errors.length > 0 && (
+                  <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+                    <div className="flex items-start">
+                      <div className="flex-shrink-0">
+                        <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <div className="ml-3">
+                        <h3 className="text-sm font-medium text-red-800">Please correct the following errors:</h3>
+                        <div className="mt-2 text-sm text-red-700">
+                          <ul className="list-disc space-y-1 pl-5">
+                            {errors.map((error, index) => (
+                              <li key={index}>{error}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 {/* Step 1: Personal Information */}
                 {currentStep === 1 && (
                   <>
