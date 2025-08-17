@@ -8,13 +8,15 @@ interface FooterProps {
   onScrollToPricing: () => void;
   onScrollToDemo: () => void;
   onScrollToTestimonials: () => void;
+  onScrollToFAQ: () => void;
 }
 
 export function Footer({ 
   onScrollToIntegrations, 
   onScrollToPricing, 
   onScrollToDemo, 
-  onScrollToTestimonials 
+  onScrollToTestimonials,
+  onScrollToFAQ
 }: FooterProps) {
   const { t } = useLanguage();
 
@@ -58,58 +60,59 @@ export function Footer({
             <div key={index}>
               <h4 className="font-semibold mb-4">{t(section.titleKey)}</h4>
               <ul className="space-y-2 text-gray-400">
-                {section.links.map((link, linkIndex) => (
-                  <li key={linkIndex}>
-                    {link.textKey === 'footer-contact' ? (
-                      <ConsultationModal>
-                        <button className="hover:text-white transition-colors duration-200 text-left">
+                {section.links.map((link, linkIndex) => {
+                  const handleLinkClick = () => {
+                    switch (link.textKey) {
+                      case 'footer-features':
+                        onScrollToIntegrations();
+                        break;
+                      case 'footer-pricing':
+                        onScrollToPricing();
+                        break;
+                      case 'footer-demo':
+                        onScrollToDemo();
+                        break;
+                      case 'footer-integrations':
+                        onScrollToTestimonials();
+                        break;
+                      case 'footer-help':
+                        onScrollToFAQ();
+                        break;
+                    }
+                  };
+
+                  return (
+                    <li key={linkIndex}>
+                      {link.textKey === 'footer-contact' ? (
+                        <ConsultationModal>
+                          <button className="hover:text-white transition-colors duration-200 text-left">
+                            {t(link.textKey)}
+                          </button>
+                        </ConsultationModal>
+                      ) : link.textKey === 'footer-status' ? (
+                        <StatusModal>
+                          <button className="hover:text-white transition-colors duration-200 text-left">
+                            {t(link.textKey)}
+                          </button>
+                        </StatusModal>
+                      ) : ['footer-features', 'footer-pricing', 'footer-demo', 'footer-integrations', 'footer-help'].includes(link.textKey) ? (
+                        <button 
+                          onClick={handleLinkClick}
+                          className="hover:text-white transition-colors duration-200 text-left"
+                        >
                           {t(link.textKey)}
                         </button>
-                      </ConsultationModal>
-                    ) : link.textKey === 'footer-status' ? (
-                      <StatusModal>
-                        <button className="hover:text-white transition-colors duration-200 text-left">
+                      ) : (
+                        <a 
+                          href={link.href} 
+                          className="hover:text-white transition-colors duration-200"
+                        >
                           {t(link.textKey)}
-                        </button>
-                      </StatusModal>
-                    ) : link.textKey === 'footer-features' ? (
-                      <button 
-                        onClick={onScrollToIntegrations}
-                        className="hover:text-white transition-colors duration-200 text-left"
-                      >
-                        {t(link.textKey)}
-                      </button>
-                    ) : link.textKey === 'footer-pricing' ? (
-                      <button 
-                        onClick={onScrollToPricing}
-                        className="hover:text-white transition-colors duration-200 text-left"
-                      >
-                        {t(link.textKey)}
-                      </button>
-                    ) : link.textKey === 'footer-demo' ? (
-                      <button 
-                        onClick={onScrollToDemo}
-                        className="hover:text-white transition-colors duration-200 text-left"
-                      >
-                        {t(link.textKey)}
-                      </button>
-                    ) : link.textKey === 'footer-integrations' ? (
-                      <button 
-                        onClick={onScrollToTestimonials}
-                        className="hover:text-white transition-colors duration-200 text-left"
-                      >
-                        {t(link.textKey)}
-                      </button>
-                    ) : (
-                      <a 
-                        href={link.href} 
-                        className="hover:text-white transition-colors duration-200"
-                      >
-                        {t(link.textKey)}
-                      </a>
-                    )}
-                  </li>
-                ))}
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

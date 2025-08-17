@@ -14,6 +14,12 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Automatic monthly billing starts 7 days after initial payment
 - ✓ Real Stripe Elements integration for secure payment processing
 - ✓ Customer and subscription data saved to database upon payment
+- ✓ Updated content: trial period changed from 30-day to 7-day
+- ✓ Updated copyright year to 2025 in footer
+- ✓ Updated final guarantee text from "No setup fees" to "Money-back guarantee"
+- ✓ Added proper navigation links: Enterprise plan now opens consultation modal
+- ✓ Fixed "Start Your Free Trial" button to scroll to pricing section
+- ✓ Added FAQ navigation functionality in footer links
 
 ## User Preferences
 

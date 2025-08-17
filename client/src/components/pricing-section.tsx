@@ -6,6 +6,7 @@ import { Check } from "lucide-react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import type { PricingPlan } from "@shared/schema";
+import { ConsultationModal } from "@/components/consultation-modal";
 
 export function PricingSection() {
   const { t } = useLanguage();
@@ -106,19 +107,28 @@ export function PricingSection() {
                     </li>
                   ))}
                 </ul>
-                <Button 
-                  variant={plan.variant as any}
-                  onClick={() => navigate(`/checkout?plan=${plan.titleKey}`)}
-                  className={`w-full py-3 font-semibold transition-colors duration-200 ${
-                    plan.variant === 'default' 
-                      ? 'bg-primary text-white hover:bg-primary-dark' 
-                      : plan.titleKey === 'plan-enterprise-title'
-                      ? 'bg-primary text-white hover:bg-primary-dark'
-                      : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
-                  }`}
-                >
-                  {t(plan.ctaKey as any)}
-                </Button>
+                {plan.titleKey === 'plan-enterprise-title' ? (
+                  <ConsultationModal>
+                    <Button 
+                      variant="default"
+                      className="w-full py-3 font-semibold transition-colors duration-200 bg-primary text-white hover:bg-primary-dark"
+                    >
+                      {t(plan.ctaKey as any)}
+                    </Button>
+                  </ConsultationModal>
+                ) : (
+                  <Button 
+                    variant={plan.variant as any}
+                    onClick={() => navigate(`/checkout?plan=${plan.titleKey}`)}
+                    className={`w-full py-3 font-semibold transition-colors duration-200 ${
+                      plan.variant === 'default' 
+                        ? 'bg-primary text-white hover:bg-primary-dark' 
+                        : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
+                    }`}
+                  >
+                    {t(plan.ctaKey as any)}
+                  </Button>
+                )}
               </div>
             </Card>
           ))}

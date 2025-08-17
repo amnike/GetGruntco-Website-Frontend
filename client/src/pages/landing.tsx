@@ -42,6 +42,11 @@ export default function Landing() {
     testimonialsRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const scrollToFAQ = () => {
+    const faqSection = document.getElementById('faq-section');
+    faqSection?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div className="min-h-screen w-full overflow-x-hidden">
 
@@ -207,7 +212,9 @@ export default function Landing() {
         <PricingSection />
       </div>
       <ROICalculator />
-      <FAQSection />
+      <div id="faq-section">
+        <FAQSection />
+      </div>
 
       {/* Final CTA Section */}
       <section className="py-20 bg-primary text-white">
@@ -220,7 +227,10 @@ export default function Landing() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Button className="bg-white text-primary px-8 py-4 font-semibold text-lg hover:bg-gray-100 shadow-lg">
+            <Button 
+              onClick={scrollToPricing}
+              className="bg-white text-primary px-8 py-4 font-semibold text-lg hover:bg-gray-100 shadow-lg"
+            >
               {t("final-cta-primary")}
             </Button>
             <ConsultationModal>
@@ -255,6 +265,7 @@ export default function Landing() {
         onScrollToPricing={scrollToPricing}
         onScrollToDemo={scrollToDemo}
         onScrollToTestimonials={scrollToTestimonials}
+        onScrollToFAQ={scrollToFAQ}
       />
     </div>
   );
