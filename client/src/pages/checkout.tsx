@@ -497,7 +497,6 @@ export default function Checkout() {
                     <Button 
                       onClick={nextStep} 
                       className="w-full sm:w-auto"
-                      disabled={!validateStep(currentStep)}
                     >
                       Continue
                     </Button>
@@ -505,7 +504,6 @@ export default function Checkout() {
                     <Button 
                       onClick={handleSubmit} 
                       className="bg-green-600 hover:bg-green-700 w-full sm:w-auto"
-                      disabled={!validateStep(currentStep)}
                     >
                       Complete Order
                     </Button>
