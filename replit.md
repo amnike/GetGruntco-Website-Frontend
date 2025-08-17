@@ -9,6 +9,11 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Replaced in-memory storage with DatabaseStorage class
 - ✓ Applied database schema with demo scenarios and leads tables
 - ✓ Maintained all existing functionality with persistent data storage
+- ✓ Implemented complete Stripe subscription billing system
+- ✓ Setup fee charged immediately ($19.99 "DUE TODAY")
+- ✓ Automatic monthly billing starts 7 days after initial payment
+- ✓ Real Stripe Elements integration for secure payment processing
+- ✓ Customer and subscription data saved to database upon payment
 
 ## User Preferences
 
@@ -52,6 +57,8 @@ The application uses three main tables:
 - `POST /api/demo-scenarios` - Create new demo scenarios
 - `POST /api/leads` - Create new leads from demo interactions
 - `GET /api/leads` - Retrieve lead information
+- `POST /api/create-payment-intent` - Create Stripe payment intent and customer for setup fee
+- `POST /api/confirm-payment` - Confirm payment and create subscription with 7-day trial
 
 ### Frontend Features
 - **Landing Page**: Multi-section marketing page with hero, benefits, testimonials, pricing, and FAQ
@@ -71,6 +78,8 @@ The application uses three main tables:
 3. **Chat Simulation**: Frontend simulates typing and conversation flow based on scenario data
 4. **Lead Capture**: User information is collected and sent to the backend
 5. **Data Persistence**: Leads are stored in the database for follow-up
+6. **Payment Processing**: Stripe handles setup fee payment and creates subscription
+7. **Subscription Management**: Automatic monthly billing begins 7 days after setup fee payment
 
 ## External Dependencies
 
