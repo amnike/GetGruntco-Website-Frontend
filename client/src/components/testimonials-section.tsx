@@ -6,11 +6,11 @@ export function TestimonialsSection() {
   const videoTestimonials = [
     {
       url: "https://ik.imagekit.io/bf59kgqj8/vid1.mp4/ik-video.mp4?updatedAt=1743084550497",
-      title: "Dr. Sarah Ahmed - Dubai Dental Clinic"
+      title: "Jeff Clarke - Executive Director / Advisor"
     },
     {
       url: "https://ik.imagekit.io/bf59kgqj8/Testimonial%20video%20rev2.mp4",
-      title: "Dr. Michael Chen - Practice Manager"
+      title: "Dr Cathy - Clinical Director, Bridgton Smiles Dental"
     },
     {
       url: "https://ik.imagekit.io/bf59kgqj8/Dr%20Harper%20from%20willow%20creek%20dental.mp4",
