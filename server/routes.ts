@@ -767,6 +767,78 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Book appointment endpoint - integrates with Grunt API
+  app.post("/api/book-appointment", async (req, res) => {
+    try {
+      const bookingSchema = z.object({
+        patientName: z.string().min(1, "Patient name is required"),
+        patientPhone: z.string().min(1, "Patient phone is required"),
+        patientEmail: z.string().email("Valid email is required"),
+        treatmentType: z.string().min(1, "Treatment type is required"),
+        patientId: z.string().optional(),
+        doctorId: z.string().min(1, "Doctor ID is required"), // Changed from doctorName to doctorId
+        preferredDate: z.string().min(1, "Preferred date is required"),
+        preferredTime: z.string().min(1, "Preferred time is required"),
+        agentNotes: z.string().optional(),
+        patientNotes: z.string().optional(),
+      });
+
+      const validatedData = bookingSchema.parse(req.body);
+
+      // Send appointment booking to Grunt API
+      const gruntResponse = await fetch("https://app.getgrunt.co/api/n8n/book-appointment", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          patientName: validatedData.patientName,
+          patientPhone: validatedData.patientPhone,
+          patientEmail: validatedData.patientEmail,
+          treatmentType: validatedData.treatmentType,
+          patientId: validatedData.patientId,
+          doctorId: validatedData.doctorId, // Using doctorId instead of doctorName
+          preferredDate: validatedData.preferredDate,
+          preferredTime: validatedData.preferredTime,
+          agentNotes: validatedData.agentNotes,
+          patientNotes: validatedData.patientNotes,
+        }),
+      });
+
+      if (!gruntResponse.ok) {
+        console.error("Grunt API error:", await gruntResponse.text());
+        return res.status(500).json({ 
+          message: "Failed to book appointment with Grunt API",
+          error: "External booking service unavailable"
+        });
+      }
+
+      const gruntResult = await gruntResponse.json();
+      
+      res.status(201).json({
+        success: true,
+        message: "Appointment booked successfully",
+        bookingId: gruntResult.bookingId || gruntResult.id,
+        data: gruntResult
+      });
+
+    } catch (error) {
+      console.error("Appointment booking error:", error);
+      
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ 
+          message: "Invalid booking data", 
+          errors: error.errors 
+        });
+      } else {
+        res.status(500).json({ 
+          message: "Failed to book appointment",
+          error: "Internal server error"
+        });
+      }
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

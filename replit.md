@@ -35,6 +35,7 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Updated contact information from Dubai office to USA office with new address and phone number
 - ✓ Changed copyright to "© 2025 DentalSales AI by Grunt. All rights reserved." for both languages
 - ✓ Fixed footer logo and copyright to stay LTR in both English and Arabic versions
+- ✓ Added appointment booking API endpoint that integrates with Grunt API at https://app.getgrunt.co/api/n8n/book-appointment
 
 ## User Preferences
 
