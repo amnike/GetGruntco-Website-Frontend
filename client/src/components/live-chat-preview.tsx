@@ -91,9 +91,19 @@ export function LiveChatPreview() {
       timestamp: "2:40 PM"
     },
     {
-      text: "Perfect ✅ You're all set for Friday at 10 AM. I'll send you a quick pre-visit form so we can make the most of your time here.",
+      text: "Perfect, can we get your name for the appointment?",
       sender: "agent",
       timestamp: "2:40 PM"
+    },
+    {
+      text: "Sarah Johnson",
+      sender: "patient",
+      timestamp: "2:40 PM"
+    },
+    {
+      text: "Perfect ✅ You're all set for Friday at 10 AM. I'll send you a quick pre-visit form so we can make the most of your time here.",
+      sender: "agent",
+      timestamp: "2:41 PM"
     }
   ];
 
