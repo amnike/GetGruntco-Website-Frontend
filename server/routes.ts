@@ -579,6 +579,91 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Founders welcome email endpoint
+  app.post("/api/founders-welcome-email", async (req, res) => {
+    try {
+      const { to, customerData } = req.body;
+      
+      if (!process.env.SENDGRID_API_KEY) {
+        return res.status(500).json({ error: 'SendGrid not configured' });
+      }
+
+      const emailContent = {
+        to: to,
+        from: 'Grunt AI Team <team@getgrunt.co>',
+        subject: '🚀 Welcome to the Future of Sales AI!',
+        html: `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+            <h1 style="color: #2563eb; text-align: center;">🎉 Welcome to Grunt AI! 🎉</h1>
+            
+            <p>Hey ${customerData.firstName}! 👋</p>
+            
+            <p>This is <strong>Nick from the Grunt AI founding team</strong>, and I wanted to personally welcome you to our community! 🌟</p>
+            
+            <p>You just made an <em>incredible</em> decision by choosing our Sales AI Agent. Here's what makes us different:</p>
+            
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; margin: 20px 0;">
+              <h3 style="margin-top: 0; color: white;">🔥 Why Our Customers Love Us:</h3>
+              <ul style="margin: 0; padding-left: 20px;">
+                <li>💬 <strong>Real conversations</strong> - Not robotic responses</li>
+                <li>📈 <strong>3x higher conversion rates</strong> than traditional methods</li>
+                <li>⚡ <strong>24/7 availability</strong> - Never miss a lead again</li>
+                <li>🎯 <strong>Dental industry expertise</strong> - We speak your language</li>
+              </ul>
+            </div>
+            
+            <p>🏆 <strong>Fun fact:</strong> Our AI agents have already helped dental practices book over <strong>10,000+ appointments</strong> this year alone!</p>
+            
+            <h3 style="color: #059669;">🚀 What's Next for You:</h3>
+            <ol>
+              <li>📞 <strong>Setup Call:</strong> Our team will reach out within hours (as promised!)</li>
+              <li>🛠️ <strong>Custom Configuration:</strong> We'll tailor everything to your practice</li>
+              <li>📊 <strong>Dashboard Access:</strong> You'll get login details soon</li>
+              <li>🎓 <strong>Training & Support:</strong> We'll make sure you're 100% confident</li>
+            </ol>
+            
+            <div style="background-color: #f0f9ff; border-left: 4px solid #3b82f6; padding: 15px; margin: 20px 0;">
+              <p style="margin: 0;"><strong>💡 Pro Tip:</strong> Start thinking about your <em>most common patient questions</em>. We'll help you create perfect responses that convert inquiries into appointments! 📅</p>
+            </div>
+            
+            <p>Have any questions before our setup call? Just reply to this email - I read every single one! 📧</p>
+            
+            <p style="margin-top: 30px;">Excited to help you transform your practice! 🚀</p>
+            
+            <p><strong>Nick</strong> 🙋‍♂️<br>
+            <em>Co-Founder, Grunt AI</em><br>
+            <span style="color: #6b7280;">P.S. Follow us on social media for daily tips and success stories! 📱</span></p>
+            
+            <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
+              <p style="color: #6b7280; font-size: 14px;">
+                🌟 Grunt AI - Revolutionizing dental practice communication, one conversation at a time 🌟
+              </p>
+            </div>
+          </div>
+        `
+      };
+      
+      await sgMail.send(emailContent);
+      console.log('Founders welcome email sent to:', to);
+      
+      res.json({ success: true, message: 'Founders welcome email sent successfully' });
+    } catch (error: any) {
+      console.error('Error sending founders welcome email:', error);
+      
+      let errorMessage = 'Failed to send founders welcome email: ';
+      if (error.code === 403) {
+        errorMessage += 'SendGrid API key lacks permission or sender email not verified.';
+      } else {
+        errorMessage += error.message;
+      }
+      
+      res.status(500).json({ 
+        error: errorMessage,
+        details: error.response?.body || 'No additional details available'
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
