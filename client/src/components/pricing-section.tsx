@@ -100,8 +100,7 @@ export function PricingSection() {
                       <span className="text-xl text-gray-500 line-through">{plan.originalPrice}</span>
                     </div>
                     <div className="text-gray-600 mb-6 text-center">
-                      <span className="text-sm">{t("was-price")} {plan.originalPrice} - </span>
-                      <span>{t(plan.periodKey)}</span>
+                      {t(plan.periodKey)}
                     </div>
                   </>
                 )}
