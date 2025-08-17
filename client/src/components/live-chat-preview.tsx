@@ -131,10 +131,10 @@ export function LiveChatPreview() {
                   setShowCalendar(false);
                   setBookingComplete(false);
                   setShowAppointmentNotification(false);
-                }, 3000);
-              }, 2000);
-            }, 3000);
-          }, 1000);
+                }, 4000);
+              }, 3000);
+            }, 5000);
+          }, 2000);
         }
       }
     }, 2500);
