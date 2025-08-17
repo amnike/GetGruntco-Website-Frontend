@@ -433,7 +433,7 @@ export function LiveChatPreview() {
                 <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
                 <span className="text-sm font-semibold text-red-600">LIVE</span>
                 <span className="text-sm text-gray-600">
-                  - {activeTab === 'inbound' ? 'Example: Patient asks about service pricing, agent converts to appointment' : 'Example: Patient delayed treatment, agent overcomes objections and books'}
+                  - {activeTab === 'inbound' ? 'New patient inquiry' : 'Follow-up with existing patient'}
                 </span>
               </div>
             </div>
