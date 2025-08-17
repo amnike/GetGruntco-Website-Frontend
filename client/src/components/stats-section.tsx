@@ -1,60 +1,46 @@
 import { useLanguage } from "@/hooks/use-language";
+import pearlDentalLogo from "@assets/image_1755402244316.png";
+import brightonSmilesLogo from "@assets/image_1755402266143.png";
+import koppelDentistryLogo from "@assets/image_1755402274658.png";
+import dentistreeDentalLogo from "@assets/image_1755402295301.png";
 
 export function StatsSection() {
   const { t } = useLanguage();
 
-  // Company logos with SVG icons
+  // Dental clinic logos
   const logos = [
     {
-      name: "Microsoft",
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-8 h-8">
-          <path fill="currentColor" d="M11.4 24H0V12.6h11.4V24zM24 24H12.6V12.6H24V24zM11.4 11.4H0V0h11.4v11.4zM24 11.4H12.6V0H24v11.4z"/>
-        </svg>
-      )
+      name: "Pearl Dental Clinic",
+      image: pearlDentalLogo
     },
     {
-      name: "Google",
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-8 h-8">
-          <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-          <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-          <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-          <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-        </svg>
-      )
+      name: "Brighton Smiles Clinic", 
+      image: brightonSmilesLogo
     },
     {
-      name: "Apple",
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-8 h-8">
-          <path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
-        </svg>
-      )
+      name: "Koppel Dentistry",
+      image: koppelDentistryLogo
     },
     {
-      name: "Amazon",
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-8 h-8">
-          <path fill="currentColor" d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726-1.548.41-3.156.612-4.83.612-3.425 0-6.647-.7-9.666-2.1-.45-.21-.905-.43-1.358-.66-.404-.2-.607-.46-.555-.76.06-.35.36-.43.92-.36zm7.91-4.837c-.52-.094-.93-.272-1.225-.535-.295-.264-.442-.65-.442-1.158 0-.67.2-1.18.6-1.53.4-.35 1.005-.525 1.814-.525.63 0 1.197.09 1.7.27.502.18.753.585.753 1.215v.69c0 .16-.055.24-.164.24h-2.84l-.19.33zm1.39-2.52c-.406 0-.69.09-.85.27-.16.18-.24.45-.24.81 0 .22.04.39.12.51.08.12.21.18.39.18.18 0 .36-.06.54-.18.18-.12.27-.33.27-.63V10.66c-.08-.02-.15-.02-.23-.02zm3.94 2.52c.52.094.93.272 1.225.535.295.264.442.65.442 1.158 0 .67-.2 1.18-.6 1.53-.4.35-1.005.525-1.814.525-.63 0-1.197-.09-1.7-.27-.502-.18-.753-.585-.753-1.215v-.69c0-.16.055-.24.164-.24h2.84l.19-.33zm-1.39 2.52c.406 0 .69-.09.85-.27.16-.18.24-.45.24-.81 0-.22-.04-.39-.12-.51-.08-.12-.21-.18-.39-.18-.18 0-.36.06-.54.18-.18.12-.27.33-.27.63v.96c.08.02.15.02.23.02z"/>
-        </svg>
-      )
+      name: "Dentistree Dental Clinic",
+      image: dentistreeDentalLogo
+    },
+    // Duplicate logos for seamless scrolling
+    {
+      name: "Pearl Dental Clinic",
+      image: pearlDentalLogo
     },
     {
-      name: "Netflix",
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-8 h-8">
-          <path fill="currentColor" d="M5.398 0v.006c0 .016-.002.032-.006.047V24l4.537-1.505V9.54L15.473 24h4.229L14.158 9.799 19.2 0h-4.66l-3.605 7.013L7.33 0H5.398z"/>
-        </svg>
-      )
+      name: "Brighton Smiles Clinic", 
+      image: brightonSmilesLogo
     },
     {
-      name: "Spotify",
-      icon: (
-        <svg viewBox="0 0 24 24" className="w-8 h-8">
-          <path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/>
-        </svg>
-      )
+      name: "Koppel Dentistry",
+      image: koppelDentistryLogo
+    },
+    {
+      name: "Dentistree Dental Clinic",
+      image: dentistreeDentalLogo
     }
   ];
 
@@ -67,18 +53,25 @@ export function StatsSection() {
           </h3>
         </div>
         
-        {/* Logos grid */}
-        <div className="flex justify-center items-center space-x-12 opacity-60 grayscale">
-          {logos.map((logo, index) => (
-            <div 
-              key={index}
-              className="flex items-center space-x-2 text-gray-400 hover:text-gray-600 transition-colors duration-200"
-            >
-              {logo.icon}
-              <span className="font-medium text-lg">{logo.name}</span>
-            </div>
-          ))}
+        {/* Scrollable Logos */}
+        <div className="relative overflow-hidden">
+          <div className="flex animate-scroll space-x-8 lg:space-x-12">
+            {logos.map((logo, index) => (
+              <div 
+                key={index}
+                className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300"
+              >
+                <img
+                  src={logo.image}
+                  alt={logo.name}
+                  className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
+                />
+              </div>
+            ))}
+          </div>
         </div>
+        
+
       </div>
     </section>
   );
