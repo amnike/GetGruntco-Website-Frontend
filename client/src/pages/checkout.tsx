@@ -25,6 +25,7 @@ interface FormData {
   monthlyPatients: string;
   
   // Payment Information
+  cardholderName: string;
   cardNumber: string;
   expiryDate: string;
   cvv: string;
@@ -54,6 +55,7 @@ export default function Checkout() {
     businessType: "",
     numberOfLocations: "",
     monthlyPatients: "",
+    cardholderName: "",
     cardNumber: "",
     expiryDate: "",
     cvv: "",
@@ -67,25 +69,113 @@ export default function Checkout() {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
+  const validateEmail = (email: string): boolean => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const validatePhone = (phone: string): boolean => {
+    const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+    const cleanPhone = phone.replace(/[\s\-\(\)]/g, '');
+    return cleanPhone.length >= 10 && phoneRegex.test(cleanPhone);
+  };
+
+  const validateCardNumber = (cardNumber: string): boolean => {
+    const cleanCard = cardNumber.replace(/\s/g, '');
+    return cleanCard.length >= 13 && cleanCard.length <= 19 && /^\d+$/.test(cleanCard);
+  };
+
+  const validateExpiryDate = (expiry: string): boolean => {
+    const expiryRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+    if (!expiryRegex.test(expiry)) return false;
+    
+    const [month, year] = expiry.split('/');
+    const currentDate = new Date();
+    const currentYear = currentDate.getFullYear() % 100;
+    const currentMonth = currentDate.getMonth() + 1;
+    
+    const expMonth = parseInt(month);
+    const expYear = parseInt(year);
+    
+    if (expYear < currentYear || (expYear === currentYear && expMonth < currentMonth)) {
+      return false;
+    }
+    return true;
+  };
+
+  const validateCVV = (cvv: string): boolean => {
+    return /^\d{3,4}$/.test(cvv);
+  };
+
+  const validatePostalCode = (postal: string): boolean => {
+    return postal.trim().length >= 3;
+  };
+
   const validateStep = (step: number): boolean => {
     switch (step) {
       case 1:
-        return !!(formData.firstName && formData.lastName && formData.email && formData.phone);
+        return !!(
+          formData.firstName?.trim().length >= 2 &&
+          formData.lastName?.trim().length >= 2 &&
+          validateEmail(formData.email) &&
+          validatePhone(formData.phone)
+        );
       case 2:
-        return !!(formData.businessName && formData.businessType && formData.numberOfLocations && formData.monthlyPatients);
+        return !!(
+          formData.businessName?.trim().length >= 2 &&
+          formData.businessType &&
+          formData.numberOfLocations &&
+          formData.monthlyPatients
+        );
       case 3:
-        return !!(formData.cardholderName && formData.cardNumber && formData.expiryDate && formData.cvv && formData.billingAddress && formData.city && formData.postalCode && formData.country);
+        return !!(
+          formData.cardholderName?.trim().length >= 2 &&
+          validateCardNumber(formData.cardNumber) &&
+          validateExpiryDate(formData.expiryDate) &&
+          validateCVV(formData.cvv) &&
+          formData.billingAddress?.trim().length >= 5 &&
+          formData.city?.trim().length >= 2 &&
+          validatePostalCode(formData.postalCode) &&
+          formData.country
+        );
       default:
         return true;
     }
+  };
+
+  const getValidationMessage = (step: number): string => {
+    switch (step) {
+      case 1:
+        if (!formData.firstName?.trim() || formData.firstName.trim().length < 2) return 'First name must be at least 2 characters';
+        if (!formData.lastName?.trim() || formData.lastName.trim().length < 2) return 'Last name must be at least 2 characters';
+        if (!validateEmail(formData.email)) return 'Please enter a valid email address';
+        if (!validatePhone(formData.phone)) return 'Please enter a valid phone number (at least 10 digits)';
+        break;
+      case 2:
+        if (!formData.businessName?.trim() || formData.businessName.trim().length < 2) return 'Business name must be at least 2 characters';
+        if (!formData.businessType) return 'Please select a business type';
+        if (!formData.numberOfLocations) return 'Please select number of locations';
+        if (!formData.monthlyPatients) return 'Please select monthly patient range';
+        break;
+      case 3:
+        if (!formData.cardholderName?.trim() || formData.cardholderName.trim().length < 2) return 'Cardholder name must be at least 2 characters';
+        if (!validateCardNumber(formData.cardNumber)) return 'Please enter a valid card number (13-19 digits)';
+        if (!validateExpiryDate(formData.expiryDate)) return 'Please enter a valid expiry date (MM/YY) that is not expired';
+        if (!validateCVV(formData.cvv)) return 'Please enter a valid CVV (3-4 digits)';
+        if (!formData.billingAddress?.trim() || formData.billingAddress.trim().length < 5) return 'Billing address must be at least 5 characters';
+        if (!formData.city?.trim() || formData.city.trim().length < 2) return 'City must be at least 2 characters';
+        if (!validatePostalCode(formData.postalCode)) return 'Please enter a valid postal code';
+        if (!formData.country) return 'Please select a country';
+        break;
+    }
+    return 'Please fill in all required fields correctly';
   };
 
   const nextStep = () => {
     if (validateStep(currentStep)) {
       if (currentStep < 3) setCurrentStep(currentStep + 1);
     } else {
-      // Show error message or highlight missing fields
-      alert('Please fill in all required fields before continuing.');
+      alert(getValidationMessage(currentStep));
     }
   };
 
@@ -97,8 +187,9 @@ export default function Checkout() {
     if (validateStep(3)) {
       // Handle form submission
       console.log("Form submitted:", formData);
+      alert('Order submitted successfully!');
     } else {
-      alert('Please fill in all required fields before completing your order.');
+      alert(getValidationMessage(3));
     }
   };
 
