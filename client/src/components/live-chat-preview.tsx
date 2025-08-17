@@ -267,31 +267,31 @@ export function LiveChatPreview() {
               {!showCalendar && !showAppointmentNotification && messages.map((message, index) => (
                 <div 
                   key={index}
-                  className={`flex ${message.sender === "patient" ? "justify-end" : "justify-start"} mb-3 animate-fade-in`}
+                  className={`flex ${message.sender === "agent" ? "justify-end" : "justify-start"} mb-3 animate-fade-in`}
                 >
                   <div className="flex items-start space-x-2 max-w-xs lg:max-w-md">
-                    {message.sender === "agent" && (
-                      <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
-                        <Bot className="text-white w-4 h-4" />
+                    {message.sender === "patient" && (
+                      <div className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center flex-shrink-0">
+                        <User className="text-white w-4 h-4" />
                       </div>
                     )}
                     
                     <div className={`px-4 py-2 rounded-lg ${
-                      message.sender === "patient" 
+                      message.sender === "agent" 
                         ? "bg-blue-500 text-white" 
                         : "bg-white border border-gray-200 text-gray-800"
                     }`}>
                       <div>{message.text}</div>
                       <div className={`text-xs mt-1 ${
-                        message.sender === "patient" ? "text-blue-100" : "text-gray-500"
+                        message.sender === "agent" ? "text-blue-100" : "text-gray-500"
                       }`}>
                         {message.timestamp}
                       </div>
                     </div>
 
-                    {message.sender === "patient" && (
-                      <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
-                        <User className="text-white w-4 h-4" />
+                    {message.sender === "agent" && (
+                      <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                        <Bot className="text-white w-4 h-4" />
                       </div>
                     )}
                   </div>
