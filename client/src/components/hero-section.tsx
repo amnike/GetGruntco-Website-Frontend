@@ -6,9 +6,10 @@ import { useLocation } from "wouter";
 
 interface HeroSectionProps {
   onScrollToDemo: () => void;
+  onScrollToPricing: () => void;
 }
 
-export function HeroSection({ onScrollToDemo }: HeroSectionProps) {
+export function HeroSection({ onScrollToDemo, onScrollToPricing }: HeroSectionProps) {
   const { t } = useLanguage();
   const [, navigate] = useLocation();
 
@@ -41,9 +42,9 @@ export function HeroSection({ onScrollToDemo }: HeroSectionProps) {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
-              onClick={() => navigate('/checkout')}
+              onClick={onScrollToPricing}
               size="lg"
-              className="bg-primary text-white px-8 py-4 font-semibold text-lg hover:bg-primary-dark transition-colors duration-200 shadow-lg"
+              className="bg-green-600 text-white px-8 py-4 font-semibold text-lg hover:bg-green-700 transition-colors duration-200 shadow-lg"
             >
               Start Free Trial
             </Button>

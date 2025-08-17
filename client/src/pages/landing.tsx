@@ -98,7 +98,7 @@ export default function Landing() {
         </div>
       </header>
 
-      <HeroSection onScrollToDemo={scrollToDemo} />
+      <HeroSection onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
       <StatsSection />
       <ProblemSection />
       <LiveChatPreview />
