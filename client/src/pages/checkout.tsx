@@ -8,6 +8,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { CheckCircle, Shield, CreditCard, Building, User, Phone, Mail, MapPin } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import type { PricingPlan } from "@shared/schema";
 
 interface FormData {
   // Personal Information
@@ -35,6 +37,11 @@ interface FormData {
 export default function Checkout() {
   const { t } = useLanguage();
   const [currentStep, setCurrentStep] = useState(1);
+  const [selectedPlan, setSelectedPlan] = useState<string>("plan-pro-title");
+
+  const { data: plans = [], isLoading } = useQuery<PricingPlan[]>({
+    queryKey: ['/api/pricing-plans'],
+  });
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
     lastName: "",
@@ -70,11 +77,24 @@ export default function Checkout() {
     console.log("Form submitted:", formData);
   };
 
-  // Pricing calculation
-  const basePrice = 197;
-  const discount = 98.50; // 50% off
-  const finalPrice = basePrice - discount;
-  const monthlyPrice = 97;
+  // Get selected plan data
+  const currentPlan = plans.find(plan => plan.titleKey === selectedPlan) || plans.find(plan => plan.popular);
+  const basePrice = currentPlan ? parseFloat(currentPlan.originalPrice || "0") : 0;
+  const discountedPrice = currentPlan ? parseFloat(currentPlan.price || "0") : 0;
+  const discount = basePrice - discountedPrice;
+  const finalPrice = discountedPrice;
+  const monthlyPrice = discountedPrice;
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading pricing information...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -364,6 +384,54 @@ export default function Checkout() {
 
           {/* Right Side - Pricing */}
           <div className="space-y-6">
+            {/* Plan Selection */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Select Your Plan</CardTitle>
+                <CardDescription>Choose the plan that fits your practice</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {plans.map((plan) => (
+                    <div
+                      key={plan.id}
+                      className={`p-4 border rounded-lg cursor-pointer transition-colors ${
+                        selectedPlan === plan.titleKey
+                          ? 'border-primary bg-primary/5'
+                          : 'border-gray-200 hover:border-gray-300'
+                      }`}
+                      onClick={() => setSelectedPlan(plan.titleKey)}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <h4 className="font-semibold">{t(plan.titleKey as any)}</h4>
+                            {plan.popular && <Badge variant="secondary">Popular</Badge>}
+                          </div>
+                          {plan.contactForPricing ? (
+                            <p className="text-sm text-gray-600">Contact for pricing</p>
+                          ) : (
+                            <p className="text-sm text-gray-600">
+                              ${plan.price}{plan.periodKey && ` ${t(plan.periodKey as any)}`}
+                            </p>
+                          )}
+                        </div>
+                        <div className={`w-4 h-4 rounded-full border-2 ${
+                          selectedPlan === plan.titleKey
+                            ? 'border-primary bg-primary'
+                            : 'border-gray-300'
+                        }`}>
+                          {selectedPlan === plan.titleKey && (
+                            <div className="w-2 h-2 bg-white rounded-full mx-auto mt-0.5"></div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
             <Card className="sticky top-4">
               <CardHeader>
                 <CardTitle>Order Summary</CardTitle>
@@ -373,54 +441,50 @@ export default function Checkout() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="font-semibold">Professional Plan</h3>
+                      <h3 className="font-semibold">{currentPlan ? t(currentPlan.titleKey as any) : 'Select a Plan'}</h3>
                       <p className="text-sm text-gray-600">WhatsApp AI Agent for Dental Clinics</p>
                     </div>
-                    <Badge variant="secondary">Most Popular</Badge>
+                    {currentPlan?.popular && <Badge variant="secondary">Most Popular</Badge>}
                   </div>
 
-                  <div className="space-y-2 text-sm">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-green-500" />
-                      <span>Unlimited WhatsApp conversations</span>
+                  {currentPlan && (
+                    <div className="space-y-2 text-sm">
+                      {currentPlan.features.map((feature, index) => (
+                        <div key={index} className="flex items-center gap-2">
+                          <CheckCircle className="w-4 h-4 text-green-500" />
+                          <span>{t(feature as any)}</span>
+                        </div>
+                      ))}
                     </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-green-500" />
-                      <span>AI appointment booking</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-green-500" />
-                      <span>Patient reactivation campaigns</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-green-500" />
-                      <span>Multi-platform support</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-green-500" />
-                      <span>24/7 customer support</span>
-                    </div>
-                  </div>
+                  )}
 
                   <Separator />
 
-                  <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <span>Setup fee (one-time)</span>
-                      <div className="text-right">
-                        <span className="text-gray-500 line-through">${basePrice}</span>
-                        <span className="ml-2 font-semibold">${finalPrice}</span>
+                  {currentPlan && !currentPlan.contactForPricing && (
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span>Setup fee (one-time)</span>
+                        <div className="text-right">
+                          {basePrice > discountedPrice && (
+                            <span className="text-gray-500 line-through">${basePrice}</span>
+                          )}
+                          <span className={`ml-2 font-semibold ${basePrice > discountedPrice ? 'text-green-600' : ''}`}>
+                            ${finalPrice}
+                          </span>
+                        </div>
                       </div>
+                      <div className="flex justify-between">
+                        <span>Monthly subscription</span>
+                        <span className="font-semibold">${monthlyPrice}/month</span>
+                      </div>
+                      {discount > 0 && (
+                        <div className="flex justify-between text-green-600">
+                          <span>Limited time discount</span>
+                          <span>-${discount}</span>
+                        </div>
+                      )}
                     </div>
-                    <div className="flex justify-between">
-                      <span>Monthly subscription</span>
-                      <span className="font-semibold">${monthlyPrice}/month</span>
-                    </div>
-                    <div className="flex justify-between text-green-600">
-                      <span>Limited time discount</span>
-                      <span>-${discount}</span>
-                    </div>
-                  </div>
+                  )}
 
                   <Separator />
 

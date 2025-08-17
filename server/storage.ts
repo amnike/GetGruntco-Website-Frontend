@@ -1,6 +1,6 @@
-import { type User, type InsertUser, type DemoScenario, type InsertDemoScenario, type Lead, type InsertLead, type Consultation, type InsertConsultation, users, demoScenarios, leads, consultations } from "@shared/schema";
+import { type User, type InsertUser, type DemoScenario, type InsertDemoScenario, type Lead, type InsertLead, type Consultation, type InsertConsultation, type PricingPlan, type InsertPricingPlan, users, demoScenarios, leads, consultations, pricingPlans } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, asc } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
@@ -12,6 +12,8 @@ export interface IStorage {
   getLeads(): Promise<Lead[]>;
   createConsultation(consultation: InsertConsultation): Promise<Consultation>;
   getConsultations(): Promise<Consultation[]>;
+  getPricingPlans(): Promise<PricingPlan[]>;
+  createPricingPlan(plan: InsertPricingPlan): Promise<PricingPlan>;
 }
 
 
@@ -19,6 +21,7 @@ export interface IStorage {
 export class DatabaseStorage implements IStorage {
   constructor() {
     this.initializeDemoScenarios();
+    this.initializePricingPlans();
   }
 
   private async initializeDemoScenarios() {
@@ -155,6 +158,98 @@ export class DatabaseStorage implements IStorage {
 
   async getConsultations(): Promise<Consultation[]> {
     return await db.select().from(consultations);
+  }
+
+  async getPricingPlans(): Promise<PricingPlan[]> {
+    return await db.select().from(pricingPlans).where(eq(pricingPlans.active, true)).orderBy(asc(pricingPlans.displayOrder));
+  }
+
+  async createPricingPlan(insertPlan: InsertPricingPlan): Promise<PricingPlan> {
+    const [plan] = await db
+      .insert(pricingPlans)
+      .values(insertPlan)
+      .returning();
+    return plan;
+  }
+
+  private async initializePricingPlans() {
+    // Check if pricing plans already exist
+    const existingPlans = await db.select().from(pricingPlans).limit(1);
+    if (existingPlans.length > 0) {
+      return; // Already initialized
+    }
+
+    const plans: InsertPricingPlan[] = [
+      {
+        titleKey: "plan-starter-title",
+        price: "99",
+        originalPrice: "199",
+        periodKey: "plan-starter-period",
+        features: [
+          "plan-starter-feature-1",
+          "plan-starter-feature-2", 
+          "plan-starter-feature-3",
+          "plan-starter-feature-4",
+          "plan-starter-feature-5",
+          "plan-starter-feature-6",
+        ],
+        ctaKey: "plan-starter-cta",
+        variant: "secondary",
+        popular: false,
+        displayOrder: 1,
+        active: true,
+      },
+      {
+        titleKey: "plan-pro-title",
+        price: "199",
+        originalPrice: "399", 
+        periodKey: "plan-pro-period",
+        features: [
+          "plan-pro-feature-1",
+          "plan-pro-feature-2",
+          "plan-pro-feature-3",
+          "plan-pro-feature-4",
+          "plan-pro-feature-5",
+          "plan-pro-feature-6",
+          "plan-pro-feature-7",
+          "plan-pro-feature-8",
+        ],
+        ctaKey: "plan-pro-cta",
+        variant: "default",
+        popular: true,
+        displayOrder: 2,
+        active: true,
+      },
+      {
+        titleKey: "plan-enterprise-title",
+        price: null,
+        originalPrice: null,
+        periodKey: "plan-enterprise-period",
+        features: [
+          "plan-enterprise-feature-1",
+          "plan-enterprise-feature-2",
+          "plan-enterprise-feature-3",
+          "plan-enterprise-feature-4",
+          "plan-enterprise-feature-5",
+          "plan-enterprise-feature-6",
+          "plan-enterprise-feature-7",
+          "plan-enterprise-feature-8",
+          "plan-enterprise-feature-9",
+        ],
+        ctaKey: "plan-enterprise-cta",
+        variant: "secondary",
+        contactForPricing: true,
+        displayOrder: 3,
+        active: true,
+      },
+    ];
+
+    try {
+      await db.insert(pricingPlans).values(plans);
+      console.log('Pricing plans initialized successfully');
+    } catch (error) {
+      console.error('Failed to initialize pricing plans:', error);
+    }
   }
 }
 

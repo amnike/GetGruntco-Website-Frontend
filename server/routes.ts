@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertLeadSchema, insertDemoScenarioSchema, insertConsultationSchema } from "@shared/schema";
+import { insertLeadSchema, insertDemoScenarioSchema, insertConsultationSchema, insertPricingPlanSchema } from "@shared/schema";
 import { z } from "zod";
 import sgMail from "@sendgrid/mail";
 import { zoomService } from "./zoom";
@@ -210,6 +210,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(consultations);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch consultations" });
+    }
+  });
+
+  // Get pricing plans
+  app.get("/api/pricing-plans", async (req, res) => {
+    try {
+      const plans = await storage.getPricingPlans();
+      res.json(plans);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch pricing plans" });
+    }
+  });
+
+  // Create pricing plan
+  app.post("/api/pricing-plans", async (req, res) => {
+    try {
+      const validatedData = insertPricingPlanSchema.parse(req.body);
+      const plan = await storage.createPricingPlan(validatedData);
+      res.status(201).json(plan);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create pricing plan" });
+      }
     }
   });
 
