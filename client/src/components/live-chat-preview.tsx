@@ -13,6 +13,8 @@ export function LiveChatPreview() {
   const { t } = useLanguage();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [currentMessageIndex, setCurrentMessageIndex] = useState(0);
+  const [showCalendar, setShowCalendar] = useState(false);
+  const [bookingComplete, setBookingComplete] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const liveConversation: ChatMessage[] = [
@@ -111,12 +113,23 @@ export function LiveChatPreview() {
       if (currentMessageIndex < liveConversation.length) {
         setMessages(prev => [...prev, liveConversation[currentMessageIndex]]);
         setCurrentMessageIndex(prev => prev + 1);
-      } else {
-        // Reset and start over
-        setTimeout(() => {
-          setMessages([]);
-          setCurrentMessageIndex(0);
-        }, 3000);
+        
+        // Show calendar when reaching the booking message (last message)
+        if (currentMessageIndex === liveConversation.length - 1) {
+          setTimeout(() => {
+            setShowCalendar(true);
+            setTimeout(() => {
+              setBookingComplete(true);
+              setTimeout(() => {
+                // Reset everything after showing booking completion
+                setMessages([]);
+                setCurrentMessageIndex(0);
+                setShowCalendar(false);
+                setBookingComplete(false);
+              }, 2000);
+            }, 3000);
+          }, 1000);
+        }
       }
     }, 2500);
 
@@ -153,7 +166,7 @@ export function LiveChatPreview() {
 
             {/* Chat Messages */}
             <div className="h-96 overflow-y-auto p-4 bg-gray-50">
-              {messages.length === 0 && (
+              {messages.length === 0 && !showCalendar && (
                 <div className="text-center text-gray-500 mt-20">
                   <p>Waiting for new conversation...</p>
                   <div className="mt-4 animate-pulse">
@@ -162,7 +175,7 @@ export function LiveChatPreview() {
                 </div>
               )}
               
-              {messages.map((message, index) => (
+              {!showCalendar && messages.map((message, index) => (
                 <div 
                   key={index}
                   className={`flex ${message.sender === "patient" ? "justify-end" : "justify-start"} mb-3 animate-fade-in`}
@@ -195,6 +208,71 @@ export function LiveChatPreview() {
                   </div>
                 </div>
               ))}
+
+              {/* Calendar Booking Animation */}
+              {showCalendar && (
+                <div className="animate-fade-in">
+                  <div className="text-center mb-4">
+                    <div className="text-lg font-semibold text-gray-800">📅 Booking Appointment...</div>
+                    <div className="text-sm text-gray-600">Adding to calendar</div>
+                  </div>
+                  
+                  <div className="bg-white rounded-lg p-4 border-2 border-green-200">
+                    <div className="text-center mb-4">
+                      <div className="text-lg font-bold text-gray-800">January 2025</div>
+                    </div>
+                    
+                    <div className="grid grid-cols-7 gap-1 text-xs text-center mb-2">
+                      <div className="font-semibold text-gray-600">Sun</div>
+                      <div className="font-semibold text-gray-600">Mon</div>
+                      <div className="font-semibold text-gray-600">Tue</div>
+                      <div className="font-semibold text-gray-600">Wed</div>
+                      <div className="font-semibold text-gray-600">Thu</div>
+                      <div className="font-semibold text-gray-600">Fri</div>
+                      <div className="font-semibold text-gray-600">Sat</div>
+                    </div>
+                    
+                    <div className="grid grid-cols-7 gap-1 text-xs">
+                      {/* Calendar Days */}
+                      {[...Array(35)].map((_, i) => {
+                        const dayNumber = i - 2; // Start from 1st, adjust for weekday
+                        const isFriday10th = dayNumber === 10; // Friday the 10th
+                        const isValidDay = dayNumber > 0 && dayNumber <= 31;
+                        
+                        return (
+                          <div
+                            key={i}
+                            className={`h-8 flex items-center justify-center rounded ${
+                              isFriday10th 
+                                ? bookingComplete 
+                                  ? 'bg-green-500 text-white animate-pulse' 
+                                  : 'bg-yellow-200 animate-bounce'
+                                : isValidDay 
+                                ? 'hover:bg-gray-100' 
+                                : ''
+                            }`}
+                          >
+                            {isValidDay ? dayNumber : ''}
+                          </div>
+                        );
+                      })}
+                    </div>
+                    
+                    <div className="mt-4 p-2 bg-blue-50 rounded text-center">
+                      <div className="text-sm font-semibold text-blue-800">
+                        {bookingComplete ? '✅ Appointment Confirmed!' : '⏳ Booking in progress...'}
+                      </div>
+                      <div className="text-xs text-blue-600">
+                        Friday, Jan 10th at 10:00 AM
+                      </div>
+                      <div className="text-xs text-blue-600">
+                        Dental Implant Consultation
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+              
               <div ref={messagesEndRef} />
             </div>
 
@@ -222,8 +300,18 @@ export function LiveChatPreview() {
               </div>
               <div className="w-8 h-0.5 bg-green-400"></div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-orange-500 animate-pulse">⏳</div>
-                <div className="text-xs text-gray-600">Booking...</div>
+                <div className={`text-2xl font-bold ${
+                  bookingComplete 
+                    ? 'text-green-600' 
+                    : showCalendar 
+                    ? 'text-orange-500 animate-pulse' 
+                    : 'text-orange-500 animate-pulse'
+                }`}>
+                  {bookingComplete ? '✓' : '⏳'}
+                </div>
+                <div className="text-xs text-gray-600">
+                  {bookingComplete ? 'Booked' : 'Booking...'}
+                </div>
               </div>
             </div>
           </div>
