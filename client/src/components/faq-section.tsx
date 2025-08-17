@@ -28,6 +28,10 @@ export function FAQSection() {
       questionKey: "faq-5-question" as const,
       answerKey: "faq-5-answer" as const,
     },
+    {
+      questionKey: "faq-6-question" as const,
+      answerKey: "faq-6-answer" as const,
+    },
   ];
 
   const toggleFAQ = (index: number) => {
