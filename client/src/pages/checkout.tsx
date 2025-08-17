@@ -16,7 +16,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
 // Use live Stripe publishable key directly for deployment
-const STRIPE_LIVE_PUBLIC = 'pk_live_51NDfwUGgCF8MPFKMCNrT1QnGzBdSQCfJaG6m2B5Hti0XGa9Ng1tTKbVy4z9eV4OjBj1SQV5cGJC5v7e9lUaWXJSf00H8mK8k2x';
+const STRIPE_LIVE_PUBLIC = 'pk_live_51NDfwUGgCF8MPFKMy5pEaukYT6fcr7YvtJHNedqglQkqsAdhPI19TkegUQ9UrucY7cYkCiQ7yr34PBhto6a5O3f500WYTOjjo1';
 const stripePromise = loadStripe(STRIPE_LIVE_PUBLIC);
 
 interface FormData {
