@@ -268,6 +268,7 @@ export function LiveChatPreview() {
                 <div 
                   key={index}
                   className={`flex ${message.sender === "agent" ? "justify-end" : "justify-start"} mb-3 animate-fade-in`}
+                  dir="ltr"
                 >
                   <div className="flex items-start space-x-2 max-w-[280px] sm:max-w-xs lg:max-w-md">
                     {message.sender === "patient" && (
@@ -281,10 +282,10 @@ export function LiveChatPreview() {
                         ? "bg-blue-500 text-white" 
                         : "bg-white border border-gray-200 text-gray-800"
                     }`}>
-                      <div>{message.text}</div>
+                      <div dir="auto">{message.text}</div>
                       <div className={`text-xs mt-1 ${
                         message.sender === "agent" ? "text-blue-100" : "text-gray-500"
-                      }`}>
+                      }`} dir="ltr">
                         {message.timestamp}
                       </div>
                     </div>

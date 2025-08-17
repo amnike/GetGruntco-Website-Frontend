@@ -260,18 +260,19 @@ export function DemoInterface() {
                     <div 
                       key={index}
                       className={`flex ${message.sender === "user" ? "justify-end" : "justify-start"} mb-3`}
+                      dir="ltr"
                     >
                       <div className={`max-w-[280px] sm:max-w-xs lg:max-w-md px-3 sm:px-4 py-2 rounded-lg ${
                         message.sender === "user" 
                           ? "bg-green-500 text-white" 
                           : "bg-white border border-gray-200 text-gray-800"
                       }`}>
-                        {message.text}
+                        <div dir="auto">{message.text}</div>
                       </div>
                     </div>
                   ))}
                   {isTyping && (
-                    <div className="flex justify-start mb-3">
+                    <div className="flex justify-start mb-3" dir="ltr">
                       <div className="bg-white border border-gray-200 text-gray-800 px-4 py-2 rounded-lg">
                         <div className="typing-indicator">
                           <span></span>

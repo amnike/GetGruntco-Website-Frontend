@@ -31,6 +31,7 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Added video thumbnails to prevent blank screens on mobile - fast loading with immediate visual feedback
 - ✓ Fixed logo to keep brand text consistent across both English and Arabic versions
 - ✓ Kept navbar layout LTR for both languages - only content text changes to Arabic
+- ✓ Fixed chat bubbles and icons to stay LTR layout while only text inside changes to RTL for Arabic
 
 ## User Preferences
 
