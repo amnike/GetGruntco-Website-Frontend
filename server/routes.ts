@@ -11,7 +11,7 @@ if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
 }
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2024-06-20",
+  apiVersion: "2025-07-30.basil",
 });
 
 // Initialize SendGrid
@@ -283,7 +283,47 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      // Create setup fee payment intent (charged today)
+      // Get the plan pricing from our stored plans for subscription
+      const plans = await storage.getPricingPlans();
+      const selectedPlan = plans.find(p => p.titleKey === customer_info.plan);
+      
+      if (!selectedPlan || !selectedPlan.price) {
+        return res.status(400).json({ error: 'Invalid plan selected' });
+      }
+
+      const monthlyAmount = Math.round(parseFloat(selectedPlan.price) * 100); // Convert to cents
+
+      // Create product and price for the subscription
+      const product = await stripe.products.create({
+        name: `WhatsApp AI Agent - ${selectedPlan.titleKey}`,
+        description: `Monthly subscription for ${selectedPlan.titleKey} plan`,
+      });
+
+      const price = await stripe.prices.create({
+        product: product.id,
+        unit_amount: monthlyAmount,
+        currency: 'usd',
+        recurring: {
+          interval: 'month',
+        },
+      });
+
+      // Create subscription with 7-day trial (starts immediately)
+      const trialEndDate = Math.floor(Date.now() / 1000) + (7 * 24 * 60 * 60); // 7 days from now
+      
+      const subscription = await stripe.subscriptions.create({
+        customer: customer.id,
+        items: [{
+          price: price.id,
+        }],
+        trial_end: trialEndDate,
+        metadata: {
+          plan: customer_info.plan,
+          setup_fee_amount: amount.toString(),
+        },
+      });
+
+      // Create setup fee payment intent (charged today) - separate from subscription
       const setupPaymentIntent = await stripe.paymentIntents.create({
         amount: Math.round(amount * 100), // Setup fee in cents
         currency: 'usd',
@@ -294,6 +334,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           customer_email: customer_info.email,
           business_name: customer_info.business_name || '',
           plan: customer_info.plan || '',
+          subscription_id: subscription.id,
         },
         automatic_payment_methods: {
           enabled: true,
@@ -303,7 +344,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ 
         clientSecret: setupPaymentIntent.client_secret,
         paymentIntentId: setupPaymentIntent.id,
-        customerId: customer.id
+        customerId: customer.id,
+        subscriptionId: subscription.id
       });
     } catch (error: any) {
       console.error('Stripe setup error:', error);
@@ -313,7 +355,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Confirm payment and setup subscription
+  // Confirm payment and save customer data
   app.post("/api/confirm-payment", async (req, res) => {
     try {
       const { paymentIntentId, customerData } = req.body;
@@ -322,69 +364,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: 'Payment intent ID is required' });
       }
 
-      // Retrieve payment intent to verify it was successful
+      // Retrieve payment intent to get metadata
       const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
       
-      if (paymentIntent.status !== 'succeeded') {
-        return res.status(400).json({ 
-          error: 'Payment not completed successfully' 
-        });
-      }
-
-      // Get the customer and plan info from payment intent metadata
-      const customerId = paymentIntent.customer as string;
+      const subscriptionId = paymentIntent.metadata.subscription_id;
       const planName = paymentIntent.metadata.plan;
-      
-      // Get the plan pricing from our stored plans
-      const plans = await storage.getPricingPlans();
-      const selectedPlan = plans.find(p => p.titleKey === planName);
-      
-      if (!selectedPlan || !selectedPlan.price) {
-        return res.status(400).json({ error: 'Invalid plan selected' });
+
+      // Get subscription details
+      let subscription = null;
+      if (subscriptionId) {
+        subscription = await stripe.subscriptions.retrieve(subscriptionId);
       }
-
-      const monthlyAmount = Math.round(parseFloat(selectedPlan.price) * 100); // Convert to cents
-
-      // Create product and price for the subscription (if not exists)
-      let priceId = selectedPlan.stripePriceId;
-      
-      if (!priceId) {
-        // Create product
-        const product = await stripe.products.create({
-          name: `WhatsApp AI Agent - ${selectedPlan.titleKey}`,
-          description: `Monthly subscription for ${selectedPlan.titleKey} plan`,
-        });
-
-        // Create recurring price
-        const price = await stripe.prices.create({
-          product: product.id,
-          unit_amount: monthlyAmount,
-          currency: 'usd',
-          recurring: {
-            interval: 'month',
-          },
-        });
-        
-        priceId = price.id;
-        
-        // Update the plan with the Stripe price ID for future use
-        // Note: This would require updating the storage to save stripePriceId
-      }
-
-      // Create subscription with 7-day trial starting from today
-      const trialEndDate = Math.floor(Date.now() / 1000) + (7 * 24 * 60 * 60); // 7 days from now
-      
-      const subscription = await stripe.subscriptions.create({
-        customer: customerId,
-        items: [{
-          price: priceId,
-        }],
-        trial_end: trialEndDate,
-        metadata: {
-          setup_payment_intent: paymentIntentId,
-          plan: planName,
-        },
-      });
 
       // Create lead with customer data and subscription info
       if (customerData) {
@@ -399,7 +389,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
             monthlyPatients: customerData.monthlyPatients,
             country: customerData.country,
             source: 'stripe_checkout',
-            notes: `Payment completed. Setup fee: $${(paymentIntent.amount / 100).toFixed(2)}. Subscription ID: ${subscription.id}. Monthly amount: $${(monthlyAmount / 100).toFixed(2)}. Next billing: ${new Date(trialEndDate * 1000).toLocaleDateString()}.`
+            notes: subscription 
+              ? `Setup fee: $${(paymentIntent.amount / 100).toFixed(2)}. Subscription ID: ${subscription.id}. Next billing: ${new Date((subscription.trial_end || 0) * 1000).toLocaleDateString()}.`
+              : `Setup fee payment: $${(paymentIntent.amount / 100).toFixed(2)}. Plan: ${planName}.`
           };
           
           const validatedData = insertLeadSchema.parse(leadData);
@@ -418,13 +410,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
           currency: paymentIntent.currency,
           status: paymentIntent.status
         },
-        subscription: {
+        subscription: subscription ? {
           id: subscription.id,
           status: subscription.status,
           trial_end: subscription.trial_end,
-          next_payment_amount: monthlyAmount,
-          next_payment_date: new Date(trialEndDate * 1000).toISOString()
-        }
+          next_payment_date: subscription.trial_end ? new Date(subscription.trial_end * 1000).toISOString() : null
+        } : null
       });
     } catch (error: any) {
       console.error('Payment confirmation error:', error);
