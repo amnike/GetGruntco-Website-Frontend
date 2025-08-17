@@ -67,8 +67,26 @@ export default function Checkout() {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
+  const validateStep = (step: number): boolean => {
+    switch (step) {
+      case 1:
+        return !!(formData.firstName && formData.lastName && formData.email && formData.phone);
+      case 2:
+        return !!(formData.businessName && formData.businessType && formData.numberOfLocations && formData.monthlyPatients);
+      case 3:
+        return !!(formData.cardholderName && formData.cardNumber && formData.expiryDate && formData.cvv && formData.billingAddress && formData.city && formData.postalCode && formData.country);
+      default:
+        return true;
+    }
+  };
+
   const nextStep = () => {
-    if (currentStep < 3) setCurrentStep(currentStep + 1);
+    if (validateStep(currentStep)) {
+      if (currentStep < 3) setCurrentStep(currentStep + 1);
+    } else {
+      // Show error message or highlight missing fields
+      alert('Please fill in all required fields before continuing.');
+    }
   };
 
   const prevStep = () => {
@@ -76,8 +94,12 @@ export default function Checkout() {
   };
 
   const handleSubmit = () => {
-    // Handle form submission
-    console.log("Form submitted:", formData);
+    if (validateStep(3)) {
+      // Handle form submission
+      console.log("Form submitted:", formData);
+    } else {
+      alert('Please fill in all required fields before completing your order.');
+    }
   };
 
   // Get selected plan data
@@ -381,11 +403,19 @@ export default function Checkout() {
                     Previous
                   </Button>
                   {currentStep < 3 ? (
-                    <Button onClick={nextStep} className="w-full sm:w-auto">
+                    <Button 
+                      onClick={nextStep} 
+                      className="w-full sm:w-auto"
+                      disabled={!validateStep(currentStep)}
+                    >
                       Continue
                     </Button>
                   ) : (
-                    <Button onClick={handleSubmit} className="bg-green-600 hover:bg-green-700 w-full sm:w-auto">
+                    <Button 
+                      onClick={handleSubmit} 
+                      className="bg-green-600 hover:bg-green-700 w-full sm:w-auto"
+                      disabled={!validateStep(currentStep)}
+                    >
                       Complete Order
                     </Button>
                   )}
