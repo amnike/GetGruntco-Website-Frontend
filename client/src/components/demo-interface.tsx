@@ -150,9 +150,9 @@ export function DemoInterface() {
                       startInboundDemo(option.id);
                     }}
                   >
-                    <div>
-                      <div className="font-semibold mb-1 text-sm sm:text-base">{t(option.titleKey as any)}</div>
-                      <div className="text-gray-600 text-xs sm:text-sm">{t(option.descKey as any)}</div>
+                    <div className="w-full">
+                      <div className="font-semibold mb-1 text-sm sm:text-base leading-tight">{t(option.titleKey as any)}</div>
+                      <div className="text-gray-600 text-xs sm:text-sm leading-tight break-words">{t(option.descKey as any)}</div>
                     </div>
                   </Button>
                 ))}
@@ -228,9 +228,9 @@ export function DemoInterface() {
                         }
                       }}
                     >
-                      <div>
-                        <div className="font-semibold mb-1 text-sm sm:text-base">{t(option.titleKey as any)}</div>
-                        <div className="text-gray-600 text-xs sm:text-sm">Click to see how we follow up with past patients</div>
+                      <div className="w-full">
+                        <div className="font-semibold mb-1 text-sm sm:text-base leading-tight">{t(option.titleKey as any)}</div>
+                        <div className="text-gray-600 text-xs sm:text-sm leading-tight break-words">Click to see how we follow up with past patients</div>
                       </div>
                     </Button>
                   ))}
