@@ -404,6 +404,69 @@ export async function registerRoutes(app: Express): Promise<Server> {
           console.error('Error saving customer data:', leadError);
           // Don't fail the response if lead creation fails
         }
+        
+        // Send confirmation email with next steps
+        if (process.env.SENDGRID_API_KEY) {
+          try {
+            const emailContent = {
+              to: customerData.email,
+              from: 'support@dentalaiagent.com', // Replace with your verified sender email
+              subject: 'Welcome to WhatsApp AI Agent - Next Steps',
+              html: `
+                <h2>Thank you for your purchase!</h2>
+                <p>Dear ${customerData.firstName},</p>
+                
+                <p>Welcome to WhatsApp AI Agent! Your payment has been successfully processed and your account setup is in progress.</p>
+                
+                <h3>What happens next:</h3>
+                <ul>
+                  <li><strong>Customer Service Contact:</strong> A customer service representative will contact you within the next few hours to assist with your setup.</li>
+                  <li><strong>Dashboard Access:</strong> You will receive instructions in a separate email on how to login to your user dashboard.</li>
+                </ul>
+                
+                <h3>Please have the following ready when our agent contacts you:</h3>
+                <ul>
+                  <li><strong>Phone Number:</strong> The number you want to use for the messaging platform</li>
+                  <li><strong>Integrations:</strong> Information about any existing systems you'd like to connect:
+                    <ul>
+                      <li>Customer service portal</li>
+                      <li>Practice management system</li>
+                      <li>Any other business tools you use</li>
+                    </ul>
+                  </li>
+                </ul>
+                
+                <p><strong>Contact Information:</strong> Our customer service representative will reach out to the phone number you provided: ${customerData.phone}</p>
+                
+                ${subscription ? `
+                <h3>Subscription Details:</h3>
+                <ul>
+                  <li>Setup Fee: $${(paymentIntent.amount / 100).toFixed(2)} (charged today)</li>
+                  <li>Monthly Billing: Starts ${new Date((subscription.trial_end || 0) * 1000).toLocaleDateString()}</li>
+                  <li>Subscription ID: ${subscription.id}</li>
+                </ul>
+                ` : `
+                <h3>Payment Details:</h3>
+                <ul>
+                  <li>Setup Fee: $${(paymentIntent.amount / 100).toFixed(2)} (charged today)</li>
+                  <li>Plan: ${planName}</li>
+                </ul>
+                `}
+                
+                <p>If you have any questions before our representative contacts you, please don't hesitate to reach out.</p>
+                
+                <p>Best regards,<br>
+                WhatsApp AI Agent Team</p>
+              `
+            };
+            
+            await sgMail.send(emailContent);
+            console.log('Confirmation email sent to:', customerData.email);
+          } catch (emailError) {
+            console.error('Error sending confirmation email:', emailError);
+            // Don't fail the response if email sending fails
+          }
+        }
       }
 
       res.json({ 
