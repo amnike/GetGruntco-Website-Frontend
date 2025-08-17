@@ -114,11 +114,11 @@ export function DemoInterface() {
   return (
     <section id="demo-section" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 sm:mb-6">
             {t("demo-title")}
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto px-4 sm:px-0">
             {t("demo-subtitle")}
           </p>
         </div>
@@ -221,14 +221,14 @@ export function DemoInterface() {
               </div>
             ) : (
               /* Outbound Demo Form */
-              <Card className="p-8">
-                <div className="flex items-center mb-6">
-                  <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
-                    <ArrowUp className="w-6 h-6 text-red-600 rotate-45" />
+              <Card className="p-4 sm:p-6 lg:p-8">
+                <div className="flex items-center mb-4 sm:mb-6">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-red-100 rounded-full flex items-center justify-center mr-3 sm:mr-4">
+                    <ArrowUp className="w-5 h-5 sm:w-6 sm:h-6 text-red-600 rotate-45" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold mb-2">{t("outbound-title")}</h3>
-                    <p className="text-gray-600">{t("outbound-desc")}</p>
+                    <h3 className="text-lg sm:text-xl font-semibold mb-1 sm:mb-2">{t("outbound-title")}</h3>
+                    <p className="text-gray-600 text-sm sm:text-base">{t("outbound-desc")}</p>
                   </div>
                 </div>
 
@@ -268,7 +268,7 @@ export function DemoInterface() {
                     <Button
                       key={option.id}
                       variant="outline"
-                      className="w-full text-left justify-start p-4 h-auto hover:shadow-md transition-all duration-200"
+                      className="w-full text-left justify-start p-3 sm:p-4 h-auto hover:shadow-md transition-all duration-200"
                       onClick={() => {
                         if (!formData.name || !formData.phone) {
                           alert("Please fill in your name and phone number first");
@@ -289,8 +289,8 @@ export function DemoInterface() {
                       }}
                     >
                       <div>
-                        <div className="font-semibold mb-1">{t(option.titleKey as any)}</div>
-                        <div className="text-gray-600 text-sm">Click to see how we follow up with past patients</div>
+                        <div className="font-semibold mb-1 text-sm sm:text-base">{t(option.titleKey as any)}</div>
+                        <div className="text-gray-600 text-xs sm:text-sm">Click to see how we follow up with past patients</div>
                       </div>
                     </Button>
                   ))}
