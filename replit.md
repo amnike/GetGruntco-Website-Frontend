@@ -29,7 +29,7 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Updated testimonials: Dr. Sarah Ahmed → Jeff Clarke (Executive Director), Dr. Michael Chen → Dr Cathy (Clinical Director)
 - ✓ Added Dr. Harper (Willow Creek Dental) and Dr. Walker (Dental Specialist) testimonials before Dr. Cathy
 - ✓ Added video thumbnails to prevent blank screens on mobile - fast loading with immediate visual feedback
-- ✓ Fixed logo to show only icon (no text) for both English and Arabic - logos don't change when translated
+- ✓ Fixed logo to keep brand text consistent across both English and Arabic versions
 
 ## User Preferences
 
