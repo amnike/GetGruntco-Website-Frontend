@@ -3,7 +3,19 @@ import { MessageSquare } from "lucide-react";
 import { ConsultationModal } from "@/components/consultation-modal";
 import { StatusModal } from "@/components/status-modal";
 
-export function Footer() {
+interface FooterProps {
+  onScrollToIntegrations: () => void;
+  onScrollToPricing: () => void;
+  onScrollToDemo: () => void;
+  onScrollToTestimonials: () => void;
+}
+
+export function Footer({ 
+  onScrollToIntegrations, 
+  onScrollToPricing, 
+  onScrollToDemo, 
+  onScrollToTestimonials 
+}: FooterProps) {
   const { t } = useLanguage();
 
   const footerSections = [
@@ -60,6 +72,34 @@ export function Footer() {
                           {t(link.textKey)}
                         </button>
                       </StatusModal>
+                    ) : link.textKey === 'footer-features' ? (
+                      <button 
+                        onClick={onScrollToIntegrations}
+                        className="hover:text-white transition-colors duration-200 text-left"
+                      >
+                        {t(link.textKey)}
+                      </button>
+                    ) : link.textKey === 'footer-pricing' ? (
+                      <button 
+                        onClick={onScrollToPricing}
+                        className="hover:text-white transition-colors duration-200 text-left"
+                      >
+                        {t(link.textKey)}
+                      </button>
+                    ) : link.textKey === 'footer-demo' ? (
+                      <button 
+                        onClick={onScrollToDemo}
+                        className="hover:text-white transition-colors duration-200 text-left"
+                      >
+                        {t(link.textKey)}
+                      </button>
+                    ) : link.textKey === 'footer-integrations' ? (
+                      <button 
+                        onClick={onScrollToTestimonials}
+                        className="hover:text-white transition-colors duration-200 text-left"
+                      >
+                        {t(link.textKey)}
+                      </button>
                     ) : (
                       <a 
                         href={link.href} 

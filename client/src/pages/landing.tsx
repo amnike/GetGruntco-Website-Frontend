@@ -22,9 +22,24 @@ import { ConsultationModal } from "@/components/consultation-modal";
 export default function Landing() {
   const { t, language, setLanguage } = useLanguage();
   const demoRef = useRef<HTMLDivElement>(null);
+  const integrationsRef = useRef<HTMLDivElement>(null);
+  const pricingRef = useRef<HTMLDivElement>(null);
+  const testimonialsRef = useRef<HTMLDivElement>(null);
 
   const scrollToDemo = () => {
     demoRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const scrollToIntegrations = () => {
+    integrationsRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const scrollToPricing = () => {
+    pricingRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const scrollToTestimonials = () => {
+    testimonialsRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -89,7 +104,7 @@ export default function Landing() {
       <LiveChatPreview />
 
       {/* Multi-Platform Support Section */}
-      <section className="py-16 bg-white overflow-hidden">
+      <section ref={integrationsRef} className="py-16 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-12">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4 px-4 sm:px-0">
@@ -185,8 +200,12 @@ export default function Landing() {
       
 
       <BenefitsSection />
-      <TestimonialsSection />
-      <PricingSection />
+      <div ref={testimonialsRef}>
+        <TestimonialsSection />
+      </div>
+      <div ref={pricingRef}>
+        <PricingSection />
+      </div>
       <ROICalculator />
       <FAQSection />
 
@@ -231,7 +250,12 @@ export default function Landing() {
         </div>
       </section>
 
-      <Footer />
+      <Footer 
+        onScrollToIntegrations={scrollToIntegrations}
+        onScrollToPricing={scrollToPricing}
+        onScrollToDemo={scrollToDemo}
+        onScrollToTestimonials={scrollToTestimonials}
+      />
     </div>
   );
 }
