@@ -20,7 +20,7 @@ export const translations = {
     'problem-2-title': 'Low Treatment Acceptance',
     'problem-2-desc': 'Patients don\'t understand the value of treatments and just don\'t show up or cancel',
     'problem-3-title': 'Dormant Patients',
-    'problem-3-desc': 'Thousands of patients need treatment but never book appointments',
+    'problem-3-desc': 'Have thousands of patients in your patient database but less than 50% actively showing up',
     'demo-title': 'Test It Yourself!',
     'demo-subtitle': 'Choose a demo path below to see how our AI agent converts inquiries into booked appointments',
     'inbound-title': 'Inbound Demo',
