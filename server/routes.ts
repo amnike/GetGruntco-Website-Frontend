@@ -594,11 +594,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         subject: '🚀 Welcome to the Future of Sales AI!',
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-            <h1 style="color: #2563eb; text-align: center;">🎉 Welcome to Grunt AI! 🎉</h1>
+            <h1 style="color: #2563eb; text-align: center;">🎉 Welcome to the Future, ${customerData.firstName}! 🎉</h1>
             
             <p>Hey ${customerData.firstName}! 👋</p>
             
-            <p>This is <strong>Nick from the Grunt AI founding team</strong>, and I wanted to personally welcome you to our community! 🌟</p>
+            <p>This is <strong>Nick from the Grunt AI founding team</strong>, and I wanted to personally welcome you! 🌟</p>
             
             <p>You just made an <em>incredible</em> decision by choosing our Sales AI Agent. Here's what makes us different:</p>
             
@@ -608,27 +608,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 <li>💬 <strong>Real conversations</strong> - Not robotic responses</li>
                 <li>📈 <strong>3x higher conversion rates</strong> than traditional methods</li>
                 <li>⚡ <strong>24/7 availability</strong> - Never miss a lead again</li>
-                <li>🎯 <strong>Dental industry expertise</strong> - We speak your language</li>
+                <li>🎯 <strong>Industry expertise</strong> - We understand your business</li>
               </ul>
             </div>
             
-            <p>🏆 <strong>Fun fact:</strong> Our AI agents have already helped dental practices book over <strong>10,000+ appointments</strong> this year alone!</p>
+            <p>🏆 <strong>Fun fact:</strong> Our AI agents have already helped businesses close over <strong>10,000+ deals</strong> this year alone!</p>
             
             <h3 style="color: #059669;">🚀 What's Next for You:</h3>
             <ol>
               <li>📞 <strong>Setup Call:</strong> Our team will reach out within hours (as promised!)</li>
-              <li>🛠️ <strong>Custom Configuration:</strong> We'll tailor everything to your practice</li>
+              <li>🛠️ <strong>Custom Configuration:</strong> We'll tailor everything to your business</li>
               <li>📊 <strong>Dashboard Access:</strong> You'll get login details soon</li>
               <li>🎓 <strong>Training & Support:</strong> We'll make sure you're 100% confident</li>
             </ol>
             
             <div style="background-color: #f0f9ff; border-left: 4px solid #3b82f6; padding: 15px; margin: 20px 0;">
-              <p style="margin: 0;"><strong>💡 Pro Tip:</strong> Start thinking about your <em>most common patient questions</em>. We'll help you create perfect responses that convert inquiries into appointments! 📅</p>
+              <p style="margin: 0;"><strong>💡 Pro Tip:</strong> Start thinking about your <em>most common customer questions</em>. We'll help you create perfect responses that convert inquiries into sales! 📅</p>
             </div>
             
             <p>Have any questions before our setup call? Just reply to this email - I read every single one! 📧</p>
             
-            <p style="margin-top: 30px;">Excited to help you transform your practice! 🚀</p>
+            <p style="margin-top: 30px;">Excited to help you transform your business! 🚀</p>
             
             <p><strong>Nick</strong> 🙋‍♂️<br>
             <em>Co-Founder, Grunt AI</em><br>
@@ -636,7 +636,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             
             <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
               <p style="color: #6b7280; font-size: 14px;">
-                🌟 Grunt AI - Revolutionizing dental practice communication, one conversation at a time 🌟
+                🌟 Grunt AI - Revolutionizing business communication, one conversation at a time 🌟
               </p>
             </div>
           </div>
