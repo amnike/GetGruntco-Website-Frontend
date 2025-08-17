@@ -129,7 +129,7 @@ export const translations = {
     'final-cta-primary': 'Start Your Free Trial',
     'final-cta-secondary': 'Schedule Demo Call',
     'final-guarantee-1': '7-day free trial',
-    'final-guarantee-2': 'Money-back guarantee',
+    'final-guarantee-2': 'Setup assistance included',
     'final-guarantee-3': 'Cancel anytime',
     'footer-description': 'The leading WhatsApp AI agent for dental clinics. Increase treatment acceptance and reactivate patients automatically.',
     'footer-product': 'Product',
