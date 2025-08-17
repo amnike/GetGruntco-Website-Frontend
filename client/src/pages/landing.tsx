@@ -187,8 +187,8 @@ export default function Landing() {
 
       <BenefitsSection />
       <TestimonialsSection />
-      <ROICalculator />
       <PricingSection />
+      <ROICalculator />
       <FAQSection />
 
       {/* Final CTA Section */}
