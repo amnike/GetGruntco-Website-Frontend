@@ -27,7 +27,7 @@ export default function Landing() {
   };
 
   return (
-    <div className="min-h-screen w-full">
+    <div className="min-h-screen w-full overflow-x-hidden">
 
       {/* Header */}
       <header className="bg-white shadow-sm sticky top-0 z-40">
@@ -88,7 +88,7 @@ export default function Landing() {
       <LiveChatPreview />
 
       {/* Multi-Platform Support Section */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-12">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4 px-4 sm:px-0">
@@ -101,7 +101,7 @@ export default function Landing() {
           </div>
           
           {/* Platform Icons Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6 lg:gap-8 items-center justify-center max-w-6xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6 lg:gap-8 items-center justify-center max-w-6xl mx-auto w-full">
             {/* WhatsApp */}
             <div className="flex flex-col items-center p-3 sm:p-4 lg:p-6 rounded-2xl bg-green-50 hover:bg-green-100 transition-colors duration-200">
               <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-green-500 rounded-2xl flex items-center justify-center mb-2 sm:mb-3">
