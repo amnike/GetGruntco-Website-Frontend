@@ -626,45 +626,14 @@ export default function Checkout() {
                     {/* Accepted Payment Methods */}
                     <div className="mb-6">
                       <Label className="text-sm font-medium text-gray-700">Accepted Payment Methods</Label>
-                      <div className="flex items-center justify-start space-x-2 mt-2 p-3 bg-gray-50 rounded-lg flex-wrap gap-2">
-                        {/* Visa */}
-                        <div className="bg-white border rounded px-2 py-1 shadow-sm">
-                          <svg width="32" height="10" viewBox="0 0 32 10">
-                            <text x="0" y="7" className="fill-blue-700 font-bold text-xs">VISA</text>
-                          </svg>
-                        </div>
-                        
-                        {/* Mastercard */}
-                        <div className="bg-white border rounded px-2 py-1 shadow-sm flex items-center">
-                          <div className="flex items-center justify-center">
-                            <div className="w-2 h-2 rounded-full bg-red-500"></div>
-                            <div className="w-2 h-2 rounded-full bg-yellow-400 -ml-1"></div>
-                          </div>
-                          <span className="ml-1 text-xs font-medium">MC</span>
-                        </div>
-                        
-                        {/* American Express */}
-                        <div className="bg-white border rounded px-2 py-1 shadow-sm">
-                          <img 
-                            src="https://www.americanexpress.com/content/dam/amex/us/merchant/supplies-uplift/product/images/4_Card_color_horizontal.png" 
-                            width="28" 
-                            height="10" 
-                            alt="American Express" 
-                            className="object-contain"
-                            onError={(e) => {
-                              e.currentTarget.style.display = 'none';
-                              e.currentTarget.nextElementSibling!.style.display = 'block';
-                            }}
-                          />
-                          <span className="text-blue-700 font-bold text-xs hidden">AMEX</span>
-                        </div>
-                        
-                        {/* Discover */}
-                        <div className="bg-orange-500 border rounded px-2 py-1 shadow-sm">
-                          <span className="text-white font-bold text-xs">DISCOVER</span>
-                        </div>
-                        
-                        <span className="text-xs text-gray-500">& more</span>
+                      <div className="mt-2 p-3 bg-gray-50 rounded-lg">
+                        <img 
+                          src="https://www.americanexpress.com/content/dam/amex/us/merchant/supplies-uplift/product/images/4_Card_color_horizontal.png" 
+                          width="230" 
+                          height="50" 
+                          alt="American Express Accepted Here" 
+                          className="max-w-full h-auto object-contain"
+                        />
                       </div>
                     </div>
                     {paymentSuccess ? (
