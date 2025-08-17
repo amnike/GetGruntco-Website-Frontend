@@ -12,6 +12,7 @@ import { DemoInterface } from "@/components/demo-interface";
 
 import { BenefitsSection } from "@/components/benefits-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
+import ROICalculator from "@/components/roi-calculator";
 import { PricingSection } from "@/components/pricing-section";
 import { FAQSection } from "@/components/faq-section";
 
@@ -186,6 +187,7 @@ export default function Landing() {
 
       <BenefitsSection />
       <TestimonialsSection />
+      <ROICalculator />
       <PricingSection />
       <FAQSection />
 
