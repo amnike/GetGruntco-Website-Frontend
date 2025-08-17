@@ -306,30 +306,30 @@ export function LiveChatPreview() {
                       <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-3">
                         <div className="text-2xl">📅</div>
                       </div>
-                      <h3 className="text-xl font-bold text-green-800">New Appointment Booked!</h3>
-                      <p className="text-sm text-green-600">Your AI agent just converted a lead</p>
+                      <h3 className="text-xl font-bold text-green-800">{t("booking-success")}</h3>
+                      <p className="text-sm text-green-600">{t("booking-subtitle")}</p>
                     </div>
                     
                     <div className="bg-white rounded-lg p-4 space-y-3">
                       <div className="flex justify-between items-center border-b pb-2">
-                        <span className="font-semibold text-gray-700">Patient:</span>
-                        <span className="text-gray-900">{activeTab === 'inbound' ? 'New Patient' : 'Sarah Johnson'}</span>
+                        <span className="font-semibold text-gray-700">{t("patient-name")}:</span>
+                        <span className="text-gray-900">{activeTab === 'inbound' ? t("patient-new") : t("patient-sarah")}</span>
                       </div>
                       <div className="flex justify-between items-center border-b pb-2">
-                        <span className="font-semibold text-gray-700">Service:</span>
-                        <span className="text-gray-900">{activeTab === 'inbound' ? 'Dental Implant Consultation' : 'Crown Procedure'}</span>
+                        <span className="font-semibold text-gray-700">{t("booking-field-service")}:</span>
+                        <span className="text-gray-900">{activeTab === 'inbound' ? t("service-implant") : t("service-crown")}</span>
                       </div>
                       <div className="flex justify-between items-center border-b pb-2">
-                        <span className="font-semibold text-gray-700">Date:</span>
-                        <span className="text-gray-900">{activeTab === 'inbound' ? 'Friday, Jan 10th' : 'Thursday, Jan 9th'}</span>
+                        <span className="font-semibold text-gray-700">{t("booking-field-date")}:</span>
+                        <span className="text-gray-900">{activeTab === 'inbound' ? t("date-friday") : t("date-thursday")}</span>
                       </div>
                       <div className="flex justify-between items-center border-b pb-2">
-                        <span className="font-semibold text-gray-700">Time:</span>
-                        <span className="text-gray-900">{activeTab === 'inbound' ? '10:00 AM' : '2:00 PM'}</span>
+                        <span className="font-semibold text-gray-700">{t("booking-field-time")}:</span>
+                        <span className="text-gray-900">{activeTab === 'inbound' ? t("time-10am") : t("time-2pm")}</span>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="font-semibold text-gray-700">Estimated Value:</span>
-                        <span className="text-green-600 font-bold">{activeTab === 'inbound' ? '$4,500' : '$1,200'}</span>
+                        <span className="font-semibold text-gray-700">{t("booking-field-value")}:</span>
+                        <span className="text-green-600 font-bold">{activeTab === 'inbound' ? t("value-4500") : t("value-1200")}</span>
                       </div>
                     </div>
                     
@@ -347,8 +347,8 @@ export function LiveChatPreview() {
               {showCalendar && !showAppointmentNotification && (
                 <div className="animate-fade-in">
                   <div className="text-center mb-4">
-                    <div className="text-lg font-semibold text-gray-800">📅 Booking Appointment...</div>
-                    <div className="text-sm text-gray-600">Adding to calendar</div>
+                    <div className="text-lg font-semibold text-gray-800">{t("booking-animation-1")}</div>
+                    <div className="text-sm text-gray-600">{t("booking-animation-2")}</div>
                   </div>
                   
                   <div className="bg-white rounded-lg p-4 border-2 border-green-200">
@@ -394,13 +394,13 @@ export function LiveChatPreview() {
                     
                     <div className="mt-4 p-2 bg-blue-50 rounded text-center">
                       <div className="text-sm font-semibold text-blue-800">
-                        {bookingComplete ? '✅ Appointment Confirmed!' : '⏳ Booking in progress...'}
+                        {bookingComplete ? t("booking-confirmed") : t("booking-in-progress")}
                       </div>
                       <div className="text-xs text-blue-600">
-                        Friday, Jan 10th at 10:00 AM
+{t("date-friday")} at {t("time-10am")}
                       </div>
                       <div className="text-xs text-blue-600">
-                        Dental Implant Consultation
+{t("service-implant")}
                       </div>
                     </div>
                   </div>

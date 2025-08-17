@@ -288,7 +288,7 @@ export function DemoInterface() {
                 <div className="p-4 bg-white border-t">
                   <div className="text-center">
                     <p className="text-sm text-gray-600 mb-3">
-                      This is a demo conversation. In reality, patients can continue the conversation naturally.
+                      {t("demo-disclaimer")}
                     </p>
                     <Button onClick={resetDemo} variant="outline" size="sm" className="border-primary text-primary hover:bg-primary hover:text-white">
                       Try Another Scenario
