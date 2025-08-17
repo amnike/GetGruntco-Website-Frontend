@@ -17,7 +17,11 @@ import {
   Shield, 
   Wifi,
   RefreshCw,
-  CheckCircle2
+  CheckCircle2,
+  MessageCircle,
+  Instagram,
+  Smartphone,
+  Globe
 } from "lucide-react";
 
 interface StatusService {
@@ -36,12 +40,52 @@ export function StatusModal({ children }: { children: React.ReactNode }) {
 
   const services: StatusService[] = [
     {
-      name: "WhatsApp API Gateway",
-      nameKey: "status-whatsapp-api",
+      name: "WhatsApp",
+      nameKey: "status-whatsapp",
       status: "operational",
       uptime: "99.99%",
       responseTime: "45ms",
       icon: MessageSquare
+    },
+    {
+      name: "Messenger",
+      nameKey: "status-messenger",
+      status: "operational",
+      uptime: "99.97%",
+      responseTime: "52ms",
+      icon: MessageCircle
+    },
+    {
+      name: "Instagram",
+      nameKey: "status-instagram",
+      status: "operational",
+      uptime: "99.95%",
+      responseTime: "68ms",
+      icon: Instagram
+    },
+    {
+      name: "iMessage",
+      nameKey: "status-imessage",
+      status: "operational",
+      uptime: "99.98%",
+      responseTime: "38ms",
+      icon: Smartphone
+    },
+    {
+      name: "SMS",
+      nameKey: "status-sms",
+      status: "operational",
+      uptime: "99.99%",
+      responseTime: "25ms",
+      icon: MessageSquare
+    },
+    {
+      name: "Website Chat",
+      nameKey: "status-website-chat",
+      status: "operational",
+      uptime: "100%",
+      responseTime: "18ms",
+      icon: Globe
     },
     {
       name: "AI Processing Engine",
@@ -58,30 +102,6 @@ export function StatusModal({ children }: { children: React.ReactNode }) {
       uptime: "99.98%",
       responseTime: "12ms",
       icon: Database
-    },
-    {
-      name: "Authentication Service",
-      nameKey: "status-auth",
-      status: "operational",
-      uptime: "99.99%",
-      responseTime: "35ms",
-      icon: Shield
-    },
-    {
-      name: "Notification System",
-      nameKey: "status-notifications",
-      status: "operational",
-      uptime: "99.96%",
-      responseTime: "89ms",
-      icon: Wifi
-    },
-    {
-      name: "Web Interface",
-      nameKey: "status-web",
-      status: "operational",
-      uptime: "100%",
-      responseTime: "28ms",
-      icon: Server
     }
   ];
 
@@ -176,46 +196,100 @@ export function StatusModal({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          {/* Services Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {services.map((service, index) => {
-              const IconComponent = service.icon;
-              return (
-                <div
-                  key={index}
-                  className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
-                >
-                  <div className="flex items-start justify-between mb-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
-                        <IconComponent className="w-5 h-5 text-gray-600" />
+          {/* Messaging Platforms */}
+          <div className="mb-6">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+              <MessageSquare className="w-5 h-5 text-blue-600" />
+              {t('status-messaging-platforms')}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {services.slice(0, 6).map((service, index) => {
+                const IconComponent = service.icon;
+                return (
+                  <div
+                    key={index}
+                    className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
+                  >
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center">
+                          <IconComponent className="w-5 h-5 text-blue-600" />
+                        </div>
+                        <div>
+                          <h4 className="font-medium text-gray-900">{service.name}</h4>
+                          <Badge
+                            variant="outline"
+                            className={`text-xs ${getStatusColor(service.status)}`}
+                          >
+                            <div className="w-2 h-2 rounded-full bg-current mr-1"></div>
+                            {getStatusText(service.status)}
+                          </Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div>
+                        <div className="text-gray-500">{t('status-uptime')}</div>
+                        <div className="font-semibold text-green-600">{service.uptime}</div>
                       </div>
                       <div>
-                        <h4 className="font-medium text-gray-900">{service.name}</h4>
-                        <Badge
-                          variant="outline"
-                          className={`text-xs ${getStatusColor(service.status)}`}
-                        >
-                          <div className="w-2 h-2 rounded-full bg-current mr-1"></div>
-                          {getStatusText(service.status)}
-                        </Badge>
+                        <div className="text-gray-500">{t('status-response-time')}</div>
+                        <div className="font-semibold text-blue-600">{service.responseTime}</div>
                       </div>
                     </div>
                   </div>
-                  
-                  <div className="grid grid-cols-2 gap-4 text-sm">
-                    <div>
-                      <div className="text-gray-500">{t('status-uptime')}</div>
-                      <div className="font-semibold text-green-600">{service.uptime}</div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Core Services */}
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+              <Server className="w-5 h-5 text-purple-600" />
+              {t('status-core-services')}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {services.slice(6).map((service, index) => {
+                const IconComponent = service.icon;
+                return (
+                  <div
+                    key={index}
+                    className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
+                  >
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center">
+                          <IconComponent className="w-5 h-5 text-purple-600" />
+                        </div>
+                        <div>
+                          <h4 className="font-medium text-gray-900">{service.name}</h4>
+                          <Badge
+                            variant="outline"
+                            className={`text-xs ${getStatusColor(service.status)}`}
+                          >
+                            <div className="w-2 h-2 rounded-full bg-current mr-1"></div>
+                            {getStatusText(service.status)}
+                          </Badge>
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <div className="text-gray-500">{t('status-response-time')}</div>
-                      <div className="font-semibold text-blue-600">{service.responseTime}</div>
+                    
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div>
+                        <div className="text-gray-500">{t('status-uptime')}</div>
+                        <div className="font-semibold text-green-600">{service.uptime}</div>
+                      </div>
+                      <div>
+                        <div className="text-gray-500">{t('status-response-time')}</div>
+                        <div className="font-semibold text-blue-600">{service.responseTime}</div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
 
           {/* Footer */}
