@@ -411,12 +411,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
             const emailContent = {
               to: customerData.email,
               from: 'hello@getgrunt.co', // Try hello@ variant
-              subject: 'Welcome to WhatsApp AI Agent - Next Steps',
+              subject: 'Next Steps on Setting Up Your New Sales AI Agent',
               html: `
                 <h2>Thank you for your purchase!</h2>
                 <p>Dear ${customerData.firstName},</p>
                 
-                <p>Welcome to WhatsApp AI Agent! Your payment has been successfully processed and your account setup is in progress.</p>
+                <p>Welcome to Sales AI Agent! Your payment has been successfully processed and your account setup is in progress.</p>
                 
                 <h3>What happens next:</h3>
                 <ul>
@@ -456,7 +456,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 <p>If you have any questions before our representative contacts you, please don't hesitate to reach out.</p>
                 
                 <p>Best regards,<br>
-                WhatsApp AI Agent Team</p>
+                Sales AI Agent Team</p>
               `
             };
             
@@ -504,7 +504,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const emailContent = {
         to: to,
         from: 'hello@getgrunt.co', // Try hello@ variant
-        subject: 'Welcome to WhatsApp AI Agent - Next Steps (TEST EMAIL)',
+        subject: 'Next Steps on Setting Up Your New Sales AI Agent (TEST EMAIL)',
         html: `
           <div style="color: red; font-weight: bold; padding: 10px; border: 2px solid red; margin-bottom: 20px;">
             ⚠️ THIS IS A TEST EMAIL ⚠️
@@ -513,7 +513,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           <h2>Thank you for your purchase!</h2>
           <p>Dear ${customerData.firstName},</p>
           
-          <p>Welcome to WhatsApp AI Agent! Your payment has been successfully processed and your account setup is in progress.</p>
+          <p>Welcome to Sales AI Agent! Your payment has been successfully processed and your account setup is in progress.</p>
           
           <h3>What happens next:</h3>
           <ul>
@@ -553,7 +553,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           <p>If you have any questions before our representative contacts you, please don't hesitate to reach out.</p>
           
           <p>Best regards,<br>
-          WhatsApp AI Agent Team</p>
+          Sales AI Agent Team</p>
         `
       };
       
