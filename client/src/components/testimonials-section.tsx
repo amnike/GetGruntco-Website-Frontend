@@ -1,4 +1,8 @@
 import { useLanguage } from "@/hooks/use-language";
+import jeffClarkeThumb from "@assets/image_1755448821722.png";
+import drHarperThumb from "@assets/image_1755448875056.png";
+import drWalkerThumb from "@assets/image_1755448922422.png";
+import drCathyThumb from "@assets/image_1755448959258.png";
 
 export function TestimonialsSection() {
   const { t } = useLanguage();
@@ -6,19 +10,23 @@ export function TestimonialsSection() {
   const videoTestimonials = [
     {
       url: "https://ik.imagekit.io/bf59kgqj8/vid1.mp4/ik-video.mp4?updatedAt=1743084550497",
-      title: "Jeff Clarke - Executive Director / Advisor"
+      title: "Jeff Clarke - Executive Director / Advisor",
+      thumbnail: jeffClarkeThumb
     },
     {
       url: "https://ik.imagekit.io/bf59kgqj8/Dr%20Harper%20from%20willow%20creek%20dental.mp4",
-      title: "Dr. Harper - Willow Creek Dental"
+      title: "Dr. Harper - Willow Creek Dental",
+      thumbnail: drHarperThumb
     },
     {
       url: "https://ik.imagekit.io/bf59kgqj8/Dr.%20Walker%20Testimonial%20(online-video-cutter.com).mp4",
-      title: "Dr. Walker - Dental Specialist"
+      title: "Dr. Walker - Dental Specialist",
+      thumbnail: drWalkerThumb
     },
     {
       url: "https://ik.imagekit.io/bf59kgqj8/Testimonial%20video%20rev2.mp4",
-      title: "Dr Cathy - Clinical Director, Bridgton Smiles Dental"
+      title: "Dr Cathy - Clinical Director, Bridgton Smiles Dental",
+      thumbnail: drCathyThumb
     }
   ];
 
@@ -38,7 +46,7 @@ export function TestimonialsSection() {
                 className="w-full h-64 object-cover"
                 controls
                 preload="metadata"
-                poster=""
+                poster={video.thumbnail}
               >
                 <source src={video.url} type="video/mp4" />
                 Your browser does not support the video tag.
