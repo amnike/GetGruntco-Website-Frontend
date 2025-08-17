@@ -185,52 +185,40 @@ export function LiveChatPreview() {
   }, [messages]);
 
   useEffect(() => {
-    const conversation = getCurrentConversation();
-    
-    if (currentMessageIndex < conversation.length) {
-      const interval = setInterval(() => {
-        if (currentMessageIndex < conversation.length) {
-          setMessages(prev => [...prev, conversation[currentMessageIndex]]);
-          setCurrentMessageIndex(prev => prev + 1);
-          
-          // Show calendar when reaching the booking message (last message)
-          if (currentMessageIndex === conversation.length - 1) {
-            const timeout1 = setTimeout(() => {
-              setShowCalendar(true);
-              const timeout2 = setTimeout(() => {
-                setBookingComplete(true);
-                const timeout3 = setTimeout(() => {
-                  // Show appointment notification to clinic
-                  setShowAppointmentNotification(true);
-                  const timeout4 = setTimeout(() => {
-                    // Reset everything after showing notification
-                    setMessages([]);
-                    setCurrentMessageIndex(0);
-                    setShowCalendar(false);
-                    setBookingComplete(false);
-                    setShowAppointmentNotification(false);
-                  }, 4000);
-                  timeoutsRef.current.push(timeout4);
-                }, 3000);
-                timeoutsRef.current.push(timeout3);
-              }, 5000);
-              timeoutsRef.current.push(timeout2);
-            }, 4000);
-            timeoutsRef.current.push(timeout1);
-          }
-        } else {
-          clearInterval(interval);
-          intervalRef.current = null;
+    if (currentMessageIndex < getCurrentConversation().length) {
+      const timeout = setTimeout(() => {
+        const conversation = getCurrentConversation();
+        setMessages(prev => [...prev, conversation[currentMessageIndex]]);
+        setCurrentMessageIndex(prev => prev + 1);
+        
+        // Show calendar when reaching the booking message (last message)
+        if (currentMessageIndex === conversation.length - 1) {
+          const timeout1 = setTimeout(() => {
+            setShowCalendar(true);
+            const timeout2 = setTimeout(() => {
+              setBookingComplete(true);
+              const timeout3 = setTimeout(() => {
+                // Show appointment notification to clinic
+                setShowAppointmentNotification(true);
+                const timeout4 = setTimeout(() => {
+                  // Reset everything after showing notification
+                  setMessages([]);
+                  setCurrentMessageIndex(0);
+                  setShowCalendar(false);
+                  setBookingComplete(false);
+                  setShowAppointmentNotification(false);
+                }, 4000);
+                timeoutsRef.current.push(timeout4);
+              }, 3000);
+              timeoutsRef.current.push(timeout3);
+            }, 5000);
+            timeoutsRef.current.push(timeout2);
+          }, 4000);
+          timeoutsRef.current.push(timeout1);
         }
       }, 2500);
-
-      intervalRef.current = interval;
-      return () => {
-        if (intervalRef.current) {
-          clearInterval(intervalRef.current);
-          intervalRef.current = null;
-        }
-      };
+      
+      timeoutsRef.current.push(timeout);
     }
   }, [currentMessageIndex, activeTab]);
 
