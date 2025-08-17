@@ -124,7 +124,7 @@ export function DemoInterface() {
         </div>
 
         {/* Side-by-side Demo Layout */}
-        <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {/* Left Side - Scenario Options */}
           <div className="space-y-4 lg:space-y-6">
             {/* Inbound Section */}
@@ -159,79 +159,19 @@ export function DemoInterface() {
               </div>
             </Card>
 
-
-          </div>
-
-          {/* Right Side - Chat Interface */}
-          <div className="lg:sticky lg:top-8">
-            {messages.length > 0 ? (
-              <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
-                {/* WhatsApp Header */}
-                <div className="bg-green-600 text-white p-4 flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
-                    <Bot className="text-white w-6 h-6" />
-                  </div>
-                  <div>
-                    <div className="font-semibold">{t("agent-name")}</div>
-                    <div className="text-sm text-green-100">{t("agent-status")}</div>
-                  </div>
-                </div>
-
-                {/* Chat Messages */}
-                <div className="h-80 sm:h-96 overflow-y-auto p-3 sm:p-4 bg-gray-50">
-                  {messages.map((message, index) => (
-                    <div 
-                      key={index}
-                      className={`flex ${message.sender === "user" ? "justify-end" : "justify-start"} mb-3`}
-                    >
-                      <div className={`max-w-[280px] sm:max-w-xs lg:max-w-md px-3 sm:px-4 py-2 rounded-lg ${
-                        message.sender === "user" 
-                          ? "bg-green-500 text-white" 
-                          : "bg-white border border-gray-200 text-gray-800"
-                      }`}>
-                        {message.text}
-                      </div>
-                    </div>
-                  ))}
-                  {isTyping && (
-                    <div className="flex justify-start mb-3">
-                      <div className="bg-white border border-gray-200 text-gray-800 px-4 py-2 rounded-lg">
-                        <div className="typing-indicator">
-                          <span></span>
-                          <span></span>
-                          <span></span>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                  <div ref={messagesEndRef} />
-                </div>
-
-                {/* Demo Controls */}
-                <div className="p-4 bg-white border-t">
-                  <div className="text-center">
-                    <p className="text-sm text-gray-600 mb-3">
-                      This is a demo conversation. In reality, patients can continue the conversation naturally.
-                    </p>
-                    <Button onClick={resetDemo} variant="outline" size="sm" className="border-primary text-primary hover:bg-primary hover:text-white">
-                      Try Another Scenario
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              /* Outbound Demo Form */
-              <Card className="p-4 sm:p-6 lg:p-8">
-                <div className="flex items-center mb-4 sm:mb-6">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-red-100 rounded-full flex items-center justify-center mr-3 sm:mr-4">
+            {/* Outbound Section */}
+            {!messages.length && (
+              <Card className="p-4 lg:p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-red-100 rounded-full flex items-center justify-center">
                     <ArrowUp className="w-5 h-5 sm:w-6 sm:h-6 text-red-600 rotate-45" />
                   </div>
                   <div>
-                    <h3 className="text-lg sm:text-xl font-semibold mb-1 sm:mb-2">{t("outbound-title")}</h3>
-                    <p className="text-gray-600 text-sm sm:text-base">{t("outbound-desc")}</p>
+                    <h3 className="text-lg sm:text-xl font-semibold">{t("outbound-title")}</h3>
+                    <p className="text-gray-600 text-xs sm:text-sm">{t("outbound-desc")}</p>
                   </div>
                 </div>
-
+                
                 <form className="space-y-4 mb-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -294,6 +234,76 @@ export function DemoInterface() {
                       </div>
                     </Button>
                   ))}
+                </div>
+              </Card>
+            )}
+
+          </div>
+
+          {/* Right Side - Chat Interface */}
+          <div className="lg:sticky lg:top-8">
+            {messages.length > 0 ? (
+              <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                {/* WhatsApp Header */}
+                <div className="bg-green-600 text-white p-4 flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                    <Bot className="text-white w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="font-semibold">{t("agent-name")}</div>
+                    <div className="text-sm text-green-100">{t("agent-status")}</div>
+                  </div>
+                </div>
+
+                {/* Chat Messages */}
+                <div className="h-80 sm:h-96 overflow-y-auto p-3 sm:p-4 bg-gray-50">
+                  {messages.map((message, index) => (
+                    <div 
+                      key={index}
+                      className={`flex ${message.sender === "user" ? "justify-end" : "justify-start"} mb-3`}
+                    >
+                      <div className={`max-w-[280px] sm:max-w-xs lg:max-w-md px-3 sm:px-4 py-2 rounded-lg ${
+                        message.sender === "user" 
+                          ? "bg-green-500 text-white" 
+                          : "bg-white border border-gray-200 text-gray-800"
+                      }`}>
+                        {message.text}
+                      </div>
+                    </div>
+                  ))}
+                  {isTyping && (
+                    <div className="flex justify-start mb-3">
+                      <div className="bg-white border border-gray-200 text-gray-800 px-4 py-2 rounded-lg">
+                        <div className="typing-indicator">
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  <div ref={messagesEndRef} />
+                </div>
+
+                {/* Demo Controls */}
+                <div className="p-4 bg-white border-t">
+                  <div className="text-center">
+                    <p className="text-sm text-gray-600 mb-3">
+                      This is a demo conversation. In reality, patients can continue the conversation naturally.
+                    </p>
+                    <Button onClick={resetDemo} variant="outline" size="sm" className="border-primary text-primary hover:bg-primary hover:text-white">
+                      Try Another Scenario
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              /* Chat Interface Placeholder */
+              <Card className="p-4 sm:p-6 lg:p-8 text-center">
+                <div className="py-8">
+                  <Bot className="w-16 h-16 mx-auto text-gray-400 mb-4" />
+                  <h3 className="text-lg font-semibold text-gray-700 mb-2">Ready to Demo</h3>
+                  <p className="text-gray-600">Select a scenario from the left to start the conversation demo</p>
                 </div>
               </Card>
             )}
