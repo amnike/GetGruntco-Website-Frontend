@@ -641,15 +641,19 @@ export default function Checkout() {
                         </svg>
                         {/* American Express */}
                         <svg width="32" height="20" viewBox="0 0 32 20" className="rounded border bg-white">
-                          <rect width="32" height="20" fill="white"/>
-                          <rect x="1" y="3" width="30" height="14" rx="2" fill="#006fcf"/>
-                          <text x="16" y="11" textAnchor="middle" className="text-xs font-bold fill-white">AMEX</text>
+                          <rect width="32" height="20" fill="#006fcf"/>
+                          <rect x="2" y="6" width="6" height="3" fill="white"/>
+                          <rect x="2" y="11" width="10" height="2" fill="white"/>
+                          <rect x="14" y="6" width="16" height="2" fill="white"/>
+                          <rect x="14" y="9" width="12" height="2" fill="white"/>
+                          <rect x="14" y="12" width="16" height="2" fill="white"/>
                         </svg>
                         {/* Discover */}
                         <svg width="32" height="20" viewBox="0 0 32 20" className="rounded border bg-white">
                           <rect width="32" height="20" fill="white"/>
-                          <rect x="1" y="3" width="30" height="14" rx="2" fill="#ff6000"/>
-                          <text x="16" y="11" textAnchor="middle" className="text-xs font-bold fill-white">DISC</text>
+                          <rect x="0" y="0" width="32" height="20" fill="#ff6600"/>
+                          <ellipse cx="25" cy="10" rx="7" ry="10" fill="#ffcc00"/>
+                          <text x="8" y="12" className="text-xs font-bold fill-white">DISCOVER</text>
                         </svg>
                         <span className="text-xs text-gray-500">& more</span>
                       </div>
