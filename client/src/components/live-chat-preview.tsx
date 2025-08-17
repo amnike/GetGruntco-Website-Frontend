@@ -19,154 +19,154 @@ export function LiveChatPreview() {
   const [activeTab, setActiveTab] = useState<'inbound' | 'outbound'>('inbound');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const liveConversation: ChatMessage[] = [
+  const getLiveConversation = (): ChatMessage[] => [
     {
-      text: "Hi, Do you guys do dental implant? Can you give me a price range?",
+      text: t("conv-in-1"),
       sender: "patient",
       timestamp: "2:34 PM"
     },
     {
-      text: "Of course 👍 Just so I can give you the right info, are we talking about replacing one tooth or a few?",
+      text: t("conv-in-2"),
       sender: "agent",
       timestamp: "2:34 PM"
     },
     {
-      text: "Just one front tooth.",
+      text: t("conv-in-3"),
       sender: "patient",
       timestamp: "2:35 PM"
     },
     {
-      text: "Gotcha! For a complete implant — including the implant itself, the abutment, and the crown — it's usually around $4,500.",
+      text: t("conv-in-4"),
       sender: "agent",
       timestamp: "2:35 PM"
     },
     {
-      text: "That also covers all follow-up visits and adjustments while you're healing.",
+      text: t("conv-in-5"),
       sender: "agent",
       timestamp: "2:35 PM"
     },
     {
-      text: "Hmm… that's more than I was expecting.",
+      text: t("conv-in-6"),
       sender: "patient",
       timestamp: "2:36 PM"
     },
     {
-      text: "I understand — a lot of people feel that way at first. A well-placed implant can last 20–30 years or more, which works out to less than $200 a year for a tooth that looks and feels natural.",
+      text: t("conv-in-7"),
       sender: "agent",
       timestamp: "2:36 PM"
     },
     {
-      text: "Cheaper options like partials or bridges can seem tempting, but they usually need replacing every 5–7 years and can damage the teeth they attach to.",
+      text: t("conv-in-8"),
       sender: "agent",
       timestamp: "2:37 PM"
     },
     {
-      text: "Yeah, I've heard that. I'm still thinking…",
+      text: t("conv-in-9"),
       sender: "patient",
       timestamp: "2:37 PM"
     },
     {
-      text: "Oh, by the way — most insurance will cover part of the cost. For the portion that's not covered, we have payment plans so you can spread it out instead of paying all at once.",
+      text: t("conv-in-10"),
       sender: "agent",
       timestamp: "2:38 PM"
     },
     {
-      text: "That's good to know.",
+      text: t("conv-in-11"),
       sender: "patient",
       timestamp: "2:38 PM"
     },
     {
-      text: "Why don't we start with a complimentary consultation and scan? We can check your bone health, see exactly what your insurance covers, and give you a clear breakdown of any out-of-pocket cost with payment options.",
+      text: t("conv-in-12"),
       sender: "agent",
       timestamp: "2:39 PM"
     },
     {
-      text: "I've got Wednesday at 3 PM or Friday morning at 10 AM — which works better for you?",
+      text: t("conv-in-13"),
       sender: "agent",
       timestamp: "2:39 PM"
     },
     {
-      text: "Let's do Friday morning.",
+      text: t("conv-in-14"),
       sender: "patient",
       timestamp: "2:40 PM"
     },
     {
-      text: "Perfect, can we get your name for the appointment?",
+      text: t("conv-in-15"),
       sender: "agent",
       timestamp: "2:40 PM"
     },
     {
-      text: "Sarah Johnson",
+      text: t("conv-in-16"),
       sender: "patient",
       timestamp: "2:40 PM"
     },
     {
-      text: "Perfect ✅ You're all set for Friday at 10 AM. I'll send you a quick pre-visit form so we can make the most of your time here.",
+      text: t("conv-in-17"),
       sender: "agent",
       timestamp: "2:41 PM"
     }
   ];
 
-  const outboundConversation: ChatMessage[] = [
+  const getOutboundConversation = (): ChatMessage[] => [
     {
-      text: "Hi Sarah! This is Dr. Miller's office. How are you feeling after your cleaning last month?",
+      text: t("conv-out-1"),
       sender: "agent",
       timestamp: "3:15 PM"
     },
     {
-      text: "Hi! I'm doing well, thank you for checking in.",
+      text: t("conv-out-2"),
       sender: "patient",
       timestamp: "3:15 PM"
     },
     {
-      text: "That's great to hear! I wanted to follow up on the treatment plan we discussed - the crown for your upper molar. Dr. Miller mentioned it's important to address soon.",
+      text: t("conv-out-3"),
       sender: "agent",
       timestamp: "3:16 PM"
     },
     {
-      text: "Yes, I remember. I've been thinking about it but the cost is concerning me.",
+      text: t("conv-out-4"),
       sender: "patient",
       timestamp: "3:16 PM"
     },
     {
-      text: "I completely understand your concern. The crown is $1,200, but I have good news - your insurance will cover 50% of that, bringing your out-of-pocket to just $600.",
+      text: t("conv-out-5"),
       sender: "agent",
       timestamp: "3:17 PM"
     },
     {
-      text: "That's better than I thought, but still a lot at once.",
+      text: t("conv-out-6"),
       sender: "patient",
       timestamp: "3:17 PM"
     },
     {
-      text: "We offer payment plans starting at just $75/month with no interest for 12 months. Plus, delaying could lead to more expensive root canal treatment if the tooth gets worse.",
+      text: t("conv-out-7"),
       sender: "agent",
       timestamp: "3:18 PM"
     },
     {
-      text: "That payment plan sounds manageable. What's the next step?",
+      text: t("conv-out-8"),
       sender: "patient",
       timestamp: "3:18 PM"
     },
     {
-      text: "Perfect! I can schedule your crown appointment right now. We have availability this Thursday at 2 PM or next Monday at 10 AM - which works better for you?",
+      text: t("conv-out-9"),
       sender: "agent",
       timestamp: "3:19 PM"
     },
     {
-      text: "Let's do Thursday at 2 PM.",
+      text: t("conv-out-10"),
       sender: "patient",
       timestamp: "3:19 PM"
     },
     {
-      text: "Excellent! ✅ You're scheduled for Thursday at 2 PM for your crown procedure. I'll send you the payment plan details and pre-appointment instructions.",
+      text: t("conv-out-11"),
       sender: "agent",
       timestamp: "3:20 PM"
     }
   ];
 
   const getCurrentConversation = () => {
-    return activeTab === 'inbound' ? liveConversation : outboundConversation;
+    return activeTab === 'inbound' ? getLiveConversation() : getOutboundConversation();
   };
 
   const scrollToBottom = () => {

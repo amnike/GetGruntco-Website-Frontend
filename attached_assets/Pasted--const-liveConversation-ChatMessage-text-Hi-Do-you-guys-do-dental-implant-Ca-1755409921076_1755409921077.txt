@@ -1,0 +1,145 @@
+  const liveConversation: ChatMessage[] = [
+    {
+      text: "Hi, Do you guys do dental implant? Can you give me a price range?",
+      sender: "patient",
+      timestamp: "2:34 PM"
+    },
+    {
+      text: "Of course 👍 Just so I can give you the right info, are we talking about replacing one tooth or a few?",
+      sender: "agent",
+      timestamp: "2:34 PM"
+    },
+    {
+      text: "Just one front tooth.",
+      sender: "patient",
+      timestamp: "2:35 PM"
+    },
+    {
+      text: "Gotcha! For a complete implant — including the implant itself, the abutment, and the crown — it's usually around $4,500.",
+      sender: "agent",
+      timestamp: "2:35 PM"
+    },
+    {
+      text: "That also covers all follow-up visits and adjustments while you're healing.",
+      sender: "agent",
+      timestamp: "2:35 PM"
+    },
+    {
+      text: "Hmm… that's more than I was expecting.",
+      sender: "patient",
+      timestamp: "2:36 PM"
+    },
+    {
+      text: "I understand — a lot of people feel that way at first. A well-placed implant can last 20–30 years or more, which works out to less than $200 a year for a tooth that looks and feels natural.",
+      sender: "agent",
+      timestamp: "2:36 PM"
+    },
+    {
+      text: "Cheaper options like partials or bridges can seem tempting, but they usually need replacing every 5–7 years and can damage the teeth they attach to.",
+      sender: "agent",
+      timestamp: "2:37 PM"
+    },
+    {
+      text: "Yeah, I've heard that. I'm still thinking…",
+      sender: "patient",
+      timestamp: "2:37 PM"
+    },
+    {
+      text: "Oh, by the way — most insurance will cover part of the cost. For the portion that's not covered, we have payment plans so you can spread it out instead of paying all at once.",
+      sender: "agent",
+      timestamp: "2:38 PM"
+    },
+    {
+      text: "That's good to know.",
+      sender: "patient",
+      timestamp: "2:38 PM"
+    },
+    {
+      text: "Why don't we start with a complimentary consultation and scan? We can check your bone health, see exactly what your insurance covers, and give you a clear breakdown of any out-of-pocket cost with payment options.",
+      sender: "agent",
+      timestamp: "2:39 PM"
+    },
+    {
+      text: "I've got Wednesday at 3 PM or Friday morning at 10 AM — which works better for you?",
+      sender: "agent",
+      timestamp: "2:39 PM"
+    },
+    {
+      text: "Let's do Friday morning.",
+      sender: "patient",
+      timestamp: "2:40 PM"
+    },
+    {
+      text: "Perfect, can we get your name for the appointment?",
+      sender: "agent",
+      timestamp: "2:40 PM"
+    },
+    {
+      text: "Sarah Johnson",
+      sender: "patient",
+      timestamp: "2:40 PM"
+    },
+    {
+      text: "Perfect ✅ You're all set for Friday at 10 AM. I'll send you a quick pre-visit form so we can make the most of your time here.",
+      sender: "agent",
+      timestamp: "2:41 PM"
+    }
+  ];
+
+  const outboundConversation: ChatMessage[] = [
+    {
+      text: "Hi Sarah! This is Dr. Miller's office. How are you feeling after your cleaning last month?",
+      sender: "agent",
+      timestamp: "3:15 PM"
+    },
+    {
+      text: "Hi! I'm doing well, thank you for checking in.",
+      sender: "patient",
+      timestamp: "3:15 PM"
+    },
+    {
+      text: "That's great to hear! I wanted to follow up on the treatment plan we discussed - the crown for your upper molar. Dr. Miller mentioned it's important to address soon.",
+      sender: "agent",
+      timestamp: "3:16 PM"
+    },
+    {
+      text: "Yes, I remember. I've been thinking about it but the cost is concerning me.",
+      sender: "patient",
+      timestamp: "3:16 PM"
+    },
+    {
+      text: "I completely understand your concern. The crown is $1,200, but I have good news - your insurance will cover 50% of that, bringing your out-of-pocket to just $600.",
+      sender: "agent",
+      timestamp: "3:17 PM"
+    },
+    {
+      text: "That's better than I thought, but still a lot at once.",
+      sender: "patient",
+      timestamp: "3:17 PM"
+    },
+    {
+      text: "We offer payment plans starting at just $75/month with no interest for 12 months. Plus, delaying could lead to more expensive root canal treatment if the tooth gets worse.",
+      sender: "agent",
+      timestamp: "3:18 PM"
+    },
+    {
+      text: "That payment plan sounds manageable. What's the next step?",
+      sender: "patient",
+      timestamp: "3:18 PM"
+    },
+    {
+      text: "Perfect! I can schedule your crown appointment right now. We have availability this Thursday at 2 PM or next Monday at 10 AM - which works better for you?",
+      sender: "agent",
+      timestamp: "3:19 PM"
+    },
+    {
+      text: "Let's do Thursday at 2 PM.",
+      sender: "patient",
+      timestamp: "3:19 PM"
+    },
+    {
+      text: "Excellent! ✅ You're scheduled for Thursday at 2 PM for your crown procedure. I'll send you the payment plan details and pre-appointment instructions.",
+      sender: "agent",
+      timestamp: "3:20 PM"
+    }
+  ];
