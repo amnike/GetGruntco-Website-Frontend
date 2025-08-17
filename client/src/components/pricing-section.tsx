@@ -108,7 +108,7 @@ export function PricingSection() {
                 </ul>
                 <Button 
                   variant={plan.variant as any}
-                  onClick={() => navigate('/checkout')}
+                  onClick={() => navigate(`/checkout?plan=${plan.titleKey}`)}
                   className={`w-full py-3 font-semibold transition-colors duration-200 ${
                     plan.variant === 'default' 
                       ? 'bg-primary text-white hover:bg-primary-dark' 

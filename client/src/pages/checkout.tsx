@@ -37,7 +37,10 @@ interface FormData {
 export default function Checkout() {
   const { t } = useLanguage();
   const [currentStep, setCurrentStep] = useState(1);
-  const [selectedPlan, setSelectedPlan] = useState<string>("plan-pro-title");
+  
+  // Get plan from URL params, default to Professional plan
+  const urlParams = new URLSearchParams(window.location.search);
+  const selectedPlan = urlParams.get('plan') || 'plan-pro-title';
 
   const { data: plans = [], isLoading } = useQuery<PricingPlan[]>({
     queryKey: ['/api/pricing-plans'],
