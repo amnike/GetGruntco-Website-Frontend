@@ -413,50 +413,101 @@ export async function registerRoutes(app: Express): Promise<Server> {
               from: 'Grunt AI <sales@getgrunt.co>', // Grunt AI sender
               subject: 'Sales AI Agent - Getting Started',
               html: `
-                <h2>Thank you for your purchase!</h2>
-                <p>Dear ${customerData.firstName},</p>
-                
-                <p>Welcome to Sales AI Agent! Your payment has been successfully processed and your account setup is in progress.</p>
-                
-                <h3>What happens next:</h3>
-                <ul>
-                  <li><strong>Customer Service Contact:</strong> A customer service representative will contact you within the next few hours to assist with your setup.</li>
-                  <li><strong>Dashboard Access:</strong> You will receive instructions in a separate email on how to login to your user dashboard.</li>
-                </ul>
-                
-                <h3>Please have the following ready when our agent contacts you:</h3>
-                <ul>
-                  <li><strong>Phone Number:</strong> The number you want to use for the messaging platform</li>
-                  <li><strong>Integrations:</strong> Information about any existing systems you'd like to connect:
-                    <ul>
-                      <li>Customer service portal</li>
-                      <li>Practice management system</li>
-                      <li>Any other business tools you use</li>
-                    </ul>
-                  </li>
-                </ul>
-                
-                <p><strong>Contact Information:</strong> Our customer service representative will reach out to the phone number you provided: ${customerData.phone}</p>
-                
-                ${subscription ? `
-                <h3>Subscription Details:</h3>
-                <ul>
-                  <li>Setup Fee: $${(paymentIntent.amount / 100).toFixed(2)} (charged today)</li>
-                  <li>Monthly Billing: Starts ${new Date((subscription.trial_end || 0) * 1000).toLocaleDateString()}</li>
-                  <li>Subscription ID: ${subscription.id}</li>
-                </ul>
-                ` : `
-                <h3>Payment Details:</h3>
-                <ul>
-                  <li>Setup Fee: $${(paymentIntent.amount / 100).toFixed(2)} (charged today)</li>
-                  <li>Plan: ${planName}</li>
-                </ul>
-                `}
-                
-                <p>If you have any questions before our representative contacts you, please don't hesitate to reach out.</p>
-                
-                <p>Best regards,<br>
-                Sales AI Agent Team</p>
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8fafc;">
+                  <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    
+                    <div style="text-align: center; margin-bottom: 30px;">
+                      <h1 style="color: #2563eb; margin: 0; font-size: 28px;">🎉 Welcome to Grunt AI! 🎉</h1>
+                      <div style="width: 60px; height: 4px; background: linear-gradient(90deg, #667eea, #764ba2); margin: 15px auto; border-radius: 2px;"></div>
+                    </div>
+                    
+                    <p style="font-size: 16px; color: #374151; margin-bottom: 25px;">Hello ${customerData.firstName}! 👋</p>
+                    
+                    <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 25px; border-radius: 12px; margin: 25px 0; text-align: center;">
+                      <h2 style="margin: 0 0 10px 0; color: white;">✅ Payment Confirmed!</h2>
+                      <p style="margin: 0; font-size: 16px; opacity: 0.9;">Your Sales AI Agent setup is now in progress</p>
+                    </div>
+                    
+                    <h3 style="color: #1f2937; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; margin-top: 35px;">🚀 What Happens Next:</h3>
+                    
+                    <div style="margin: 25px 0;">
+                      <div style="display: flex; align-items: flex-start; margin-bottom: 20px; padding: 15px; background-color: #f0f9ff; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                        <span style="font-size: 20px; margin-right: 12px;">📞</span>
+                        <div>
+                          <strong style="color: #1f2937;">Personal Setup Call</strong>
+                          <p style="margin: 5px 0 0 0; color: #6b7280;">Our team will contact you within the next few hours to guide you through the setup process.</p>
+                        </div>
+                      </div>
+                      
+                      <div style="display: flex; align-items: flex-start; margin-bottom: 20px; padding: 15px; background-color: #f0fdf4; border-radius: 8px; border-left: 4px solid #10b981;">
+                        <span style="font-size: 20px; margin-right: 12px;">📊</span>
+                        <div>
+                          <strong style="color: #1f2937;">Dashboard Access</strong>
+                          <p style="margin: 5px 0 0 0; color: #6b7280;">You'll receive login credentials in a separate email shortly.</p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <h3 style="color: #1f2937; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; margin-top: 35px;">📋 Please Have Ready:</h3>
+                    
+                    <div style="background-color: #fffbeb; border: 1px solid #fbbf24; border-radius: 8px; padding: 20px; margin: 20px 0;">
+                      <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                        <span style="font-size: 20px; margin-right: 10px;">💡</span>
+                        <strong style="color: #92400e;">Quick Preparation Checklist:</strong>
+                      </div>
+                      
+                      <ul style="margin: 10px 0; padding-left: 30px; color: #92400e;">
+                        <li style="margin-bottom: 8px;"><strong>📱 Phone Number:</strong> The number for your messaging platform</li>
+                        <li style="margin-bottom: 8px;"><strong>🔗 Current Systems:</strong> Any tools you'd like to integrate:
+                          <ul style="margin-top: 5px; padding-left: 20px;">
+                            <li>Customer service portals</li>
+                            <li>Business management systems</li>
+                            <li>Other communication tools</li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; margin: 30px 0; text-align: center;">
+                      <p style="margin: 0; font-size: 16px;">
+                        <strong>📞 We'll call you at: ${customerData.phone}</strong><br>
+                        <span style="opacity: 0.9; font-size: 14px;">Make sure to answer - we're excited to get you started! 🎯</span>
+                      </p>
+                    </div>
+                    
+                    ${subscription ? `
+                    <div style="background-color: #f8fafc; border: 1px solid #d1d5db; border-radius: 8px; padding: 20px; margin: 25px 0;">
+                      <h3 style="color: #374151; margin-top: 0; display: flex; align-items: center;">
+                        <span style="margin-right: 8px;">💳</span> Subscription Details:
+                      </h3>
+                      <div style="display: grid; gap: 10px;">
+                        <p style="margin: 0; color: #6b7280;"><strong>Setup Fee:</strong> $${(paymentIntent.amount / 100).toFixed(2)} ✅ <em>(charged today)</em></p>
+                        <p style="margin: 0; color: #6b7280;"><strong>Monthly Billing Starts:</strong> ${new Date((subscription.trial_end || 0) * 1000).toLocaleDateString()} 📅</p>
+                        <p style="margin: 0; color: #6b7280; font-size: 14px;"><strong>Subscription ID:</strong> ${subscription.id}</p>
+                      </div>
+                    </div>
+                    ` : `
+                    <div style="background-color: #f8fafc; border: 1px solid #d1d5db; border-radius: 8px; padding: 20px; margin: 25px 0;">
+                      <h3 style="color: #374151; margin-top: 0; display: flex; align-items: center;">
+                        <span style="margin-right: 8px;">💳</span> Payment Details:
+                      </h3>
+                      <div style="display: grid; gap: 10px;">
+                        <p style="margin: 0; color: #6b7280;"><strong>Setup Fee:</strong> $${(paymentIntent.amount / 100).toFixed(2)} ✅ <em>(charged today)</em></p>
+                        <p style="margin: 0; color: #6b7280;"><strong>Plan:</strong> ${planName}</p>
+                      </div>
+                    </div>
+                    `}
+                    
+                    <div style="border-top: 2px solid #e5e7eb; padding-top: 25px; margin-top: 35px; text-align: center;">
+                      <p style="color: #6b7280; margin-bottom: 15px;">Questions before we call? We're here to help! 💬</p>
+                      <p style="margin: 0;">
+                        <strong style="color: #374151;">The Sales AI Agent Team</strong> 🤖<br>
+                        <span style="color: #9ca3af; font-size: 14px;">Making every conversation count</span>
+                      </p>
+                    </div>
+                    
+                  </div>
+                </div>
               `
             };
             
