@@ -19,7 +19,7 @@ export function LiveChatPreview() {
   const [activeTab, setActiveTab] = useState<'inbound' | 'outbound'>('inbound');
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const timeoutsRef = useRef<NodeJS.Timeout[]>([]);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
 
   const liveConversation: ChatMessage[] = [
     {
@@ -227,12 +227,6 @@ export function LiveChatPreview() {
     // Clear all running timeouts
     timeoutsRef.current.forEach(clearTimeout);
     timeoutsRef.current = [];
-    
-    // Clear current interval if running
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
     
     setMessages([]);
     setCurrentMessageIndex(0);
