@@ -298,26 +298,8 @@ export function DemoInterface() {
                 </div>
               </div>
             ) : (
-              /* Demo descriptions for larger screens */
-              <div className="hidden lg:block">
-                <div className="grid grid-cols-2 gap-8 h-full">
-                  {/* Inbound Demo Description */}
-                  <div className="flex flex-col justify-center items-center text-center p-8">
-                    <h3 className="text-2xl font-bold text-gray-800 mb-4">Inbound Demo</h3>
-                    <p className="text-gray-600 text-lg leading-relaxed">
-                      See how our agent responds to patient inquiries about treatments and pricing
-                    </p>
-                  </div>
-                  
-                  {/* Outbound Demo Description */}
-                  <div className="flex flex-col justify-center items-center text-center p-8">
-                    <h3 className="text-2xl font-bold text-gray-800 mb-4">Outbound Demo</h3>
-                    <p className="text-gray-600 text-lg leading-relaxed">
-                      Watch our agent reactivate dormant patients and convert them into appointments
-                    </p>
-                  </div>
-                </div>
-              </div>
+              /* Empty state - no container */
+              <div></div>
             )}
           </div>
         </div>
