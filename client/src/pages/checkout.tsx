@@ -690,9 +690,9 @@ export default function Checkout() {
                   </div>
 
                   <div className="text-center pt-4">
-                    <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
-                      <Clock className="w-4 h-4" />
-                      <span>You won't be charged monthly subscription until after the 7 day free trial period</span>
+                    <div className="flex flex-col items-center gap-2 text-sm text-gray-600">
+                      <Clock className="w-5 h-5 text-blue-500" />
+                      <span className="leading-relaxed">You won't be charged monthly subscription until after the 7 day free trial period</span>
                     </div>
                   </div>
                 </div>
