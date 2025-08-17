@@ -1,6 +1,7 @@
 import { useLanguage } from "@/hooks/use-language";
 import { MessageSquare } from "lucide-react";
 import { ConsultationModal } from "@/components/consultation-modal";
+import { StatusModal } from "@/components/status-modal";
 
 export function Footer() {
   const { t } = useLanguage();
@@ -53,6 +54,12 @@ export function Footer() {
                           {t(link.textKey)}
                         </button>
                       </ConsultationModal>
+                    ) : link.textKey === 'footer-status' ? (
+                      <StatusModal>
+                        <button className="hover:text-white transition-colors duration-200 text-left">
+                          {t(link.textKey)}
+                        </button>
+                      </StatusModal>
                     ) : (
                       <a 
                         href={link.href} 
