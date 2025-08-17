@@ -48,10 +48,12 @@ export default function Checkout() {
     queryKey: ['/api/pricing-plans'],
   });
 
-  // Scroll to top when component loads
+  // Ensure page starts at top on initial load
   useEffect(() => {
-    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
   }, []);
+
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
     lastName: "",
