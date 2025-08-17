@@ -629,8 +629,8 @@ export default function Checkout() {
                       <div className="mt-2 p-3 bg-gray-50 rounded-lg">
                         <img 
                           src="https://www.americanexpress.com/content/dam/amex/us/merchant/supplies-uplift/product/images/4_Card_color_horizontal.png" 
-                          width="230" 
-                          height="50" 
+                          width="180" 
+                          height="39" 
                           alt="American Express Accepted Here" 
                           className="max-w-full h-auto object-contain"
                         />
