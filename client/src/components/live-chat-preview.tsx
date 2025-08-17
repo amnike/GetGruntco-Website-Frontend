@@ -431,7 +431,7 @@ export function LiveChatPreview() {
               {/* Live Status */}
               <div className="flex items-center justify-center space-x-2">
                 <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-                <span className="text-sm font-semibold text-red-600">LIVE</span>
+                <span className="text-sm font-semibold text-red-600">SCENARIO</span>
                 <span className="text-sm text-gray-600">
                   - {activeTab === 'inbound' ? 'New patient inquiry' : 'Follow-up with existing patient'}
                 </span>
@@ -470,7 +470,6 @@ export function LiveChatPreview() {
           </div>
         </div>
       </div>
-
       <style>{`
         @keyframes fade-in {
           from {
