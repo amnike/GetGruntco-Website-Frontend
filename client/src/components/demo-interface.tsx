@@ -144,15 +144,15 @@ export function DemoInterface() {
                   <Button
                     key={option.id}
                     variant={selectedScenario === option.id ? "default" : "outline"}
-                    className="w-full text-left justify-start p-3 sm:p-4 h-auto hover:shadow-md transition-all duration-200"
+                    className="demo-button w-full text-left justify-start p-3 sm:p-4 h-auto hover:shadow-md transition-all duration-200 whitespace-normal overflow-hidden"
                     onClick={() => {
                       setDemoPath("inbound");
                       startInboundDemo(option.id);
                     }}
                   >
-                    <div className="w-full">
-                      <div className="font-semibold mb-1 text-sm sm:text-base leading-tight">{t(option.titleKey as any)}</div>
-                      <div className="text-gray-600 text-xs sm:text-sm leading-tight break-words">{t(option.descKey as any)}</div>
+                    <div className="w-full overflow-hidden">
+                      <div className="font-semibold mb-1 text-sm sm:text-base leading-tight break-words">{t(option.titleKey as any)}</div>
+                      <div className="text-gray-600 text-xs sm:text-sm leading-tight break-words whitespace-normal">{t(option.descKey as any)}</div>
                     </div>
                   </Button>
                 ))}
@@ -208,7 +208,7 @@ export function DemoInterface() {
                     <Button
                       key={option.id}
                       variant="outline"
-                      className="w-full text-left justify-start p-3 sm:p-4 h-auto hover:shadow-md transition-all duration-200"
+                      className="demo-button w-full text-left justify-start p-3 sm:p-4 h-auto hover:shadow-md transition-all duration-200 whitespace-normal overflow-hidden"
                       onClick={() => {
                         if (!formData.name || !formData.phone) {
                           alert("Please fill in your name and phone number first");
@@ -228,9 +228,9 @@ export function DemoInterface() {
                         }
                       }}
                     >
-                      <div className="w-full">
-                        <div className="font-semibold mb-1 text-sm sm:text-base leading-tight">{t(option.titleKey as any)}</div>
-                        <div className="text-gray-600 text-xs sm:text-sm leading-tight break-words">Click to see how we follow up with past patients</div>
+                      <div className="w-full overflow-hidden">
+                        <div className="font-semibold mb-1 text-sm sm:text-base leading-tight break-words">{t(option.titleKey as any)}</div>
+                        <div className="text-gray-600 text-xs sm:text-sm leading-tight break-words whitespace-normal">Click to see how we follow up with past patients</div>
                       </div>
                     </Button>
                   ))}
@@ -337,6 +337,21 @@ export function DemoInterface() {
           30% {
             transform: translateY(-10px);
           }
+        }
+        
+        /* Force button text to wrap and prevent overflow */
+        .demo-button {
+          word-wrap: break-word !important;
+          overflow-wrap: break-word !important;
+          white-space: normal !important;
+          max-width: 100% !important;
+        }
+        
+        .demo-button > div {
+          word-wrap: break-word !important;
+          overflow-wrap: break-word !important;
+          white-space: normal !important;
+          max-width: 100% !important;
         }
       `}</style>
     </section>
