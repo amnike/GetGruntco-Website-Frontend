@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -47,6 +47,11 @@ export default function Checkout() {
   const { data: plans = [], isLoading } = useQuery<PricingPlan[]>({
     queryKey: ['/api/pricing-plans'],
   });
+
+  // Scroll to top when component loads
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
     lastName: "",
