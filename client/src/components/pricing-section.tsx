@@ -58,7 +58,6 @@ export function PricingSection() {
         "plan-enterprise-feature-7" as const,
         "plan-enterprise-feature-8" as const,
         "plan-enterprise-feature-9" as const,
-        "plan-enterprise-feature-10" as const,
       ],
       ctaKey: "plan-enterprise-cta" as const,
       variant: "secondary" as const,
