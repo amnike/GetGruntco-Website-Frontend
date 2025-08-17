@@ -18,6 +18,8 @@ export function LiveChatPreview() {
   const [showAppointmentNotification, setShowAppointmentNotification] = useState(false);
   const [activeTab, setActiveTab] = useState<'inbound' | 'outbound'>('inbound');
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const timeoutsRef = useRef<NodeJS.Timeout[]>([]);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const liveConversation: ChatMessage[] = [
     {
@@ -191,14 +193,14 @@ export function LiveChatPreview() {
         
         // Show calendar when reaching the booking message (last message)
         if (currentMessageIndex === conversation.length - 1) {
-          setTimeout(() => {
+          const timeout1 = setTimeout(() => {
             setShowCalendar(true);
-            setTimeout(() => {
+            const timeout2 = setTimeout(() => {
               setBookingComplete(true);
-              setTimeout(() => {
+              const timeout3 = setTimeout(() => {
                 // Show appointment notification to clinic
                 setShowAppointmentNotification(true);
-                setTimeout(() => {
+                const timeout4 = setTimeout(() => {
                   // Reset everything after showing notification
                   setMessages([]);
                   setCurrentMessageIndex(0);
@@ -206,18 +208,36 @@ export function LiveChatPreview() {
                   setBookingComplete(false);
                   setShowAppointmentNotification(false);
                 }, 4000);
+                timeoutsRef.current.push(timeout4);
               }, 3000);
+              timeoutsRef.current.push(timeout3);
             }, 5000);
+            timeoutsRef.current.push(timeout2);
           }, 4000);
+          timeoutsRef.current.push(timeout1);
         }
       }
     }, 2500);
 
-    return () => clearInterval(interval);
+    intervalRef.current = interval;
+    return () => {
+      clearInterval(interval);
+      intervalRef.current = null;
+    };
   }, [currentMessageIndex, activeTab]);
 
   // Reset when tab changes
   useEffect(() => {
+    // Clear all running timeouts
+    timeoutsRef.current.forEach(clearTimeout);
+    timeoutsRef.current = [];
+    
+    // Clear current interval if running
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+    
     setMessages([]);
     setCurrentMessageIndex(0);
     setShowCalendar(false);
