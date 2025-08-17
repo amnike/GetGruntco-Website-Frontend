@@ -104,64 +104,72 @@ export default function Checkout() {
       {/* Header */}
       <header className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">D</span>
+          <div className="flex justify-between items-center py-3 sm:py-4">
+            <div className="flex items-center space-x-2 sm:space-x-3">
+              <div className="w-6 h-6 sm:w-8 sm:h-8 bg-primary rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-xs sm:text-sm">D</span>
               </div>
-              <span className="text-xl font-bold text-gray-900">{t("brand")}</span>
+              <span className="text-lg sm:text-xl font-bold text-gray-900">{t("brand")}</span>
             </div>
-            <div className="flex items-center space-x-2 text-sm text-gray-600">
-              <Shield className="w-4 h-4" />
-              <span>SSL Secured Checkout</span>
+            <div className="flex items-center space-x-1 sm:space-x-2 text-xs sm:text-sm text-gray-600">
+              <Shield className="w-3 h-3 sm:w-4 sm:h-4" />
+              <span className="hidden sm:inline">SSL Secured Checkout</span>
+              <span className="sm:hidden">Secure</span>
             </div>
           </div>
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid lg:grid-cols-2 gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
           {/* Left Side - Form */}
           <div className="space-y-6">
             {/* Progress Steps */}
-            <div className="flex items-center space-x-4 mb-8">
+            <div className="flex items-center justify-between sm:justify-start sm:space-x-4 mb-6 sm:mb-8">
               {[1, 2, 3].map((step) => (
                 <div key={step} className="flex items-center">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  <div className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-medium ${
                     step <= currentStep 
                       ? 'bg-primary text-white' 
                       : 'bg-gray-200 text-gray-600'
                   }`}>
-                    {step < currentStep ? <CheckCircle className="w-4 h-4" /> : step}
+                    {step < currentStep ? <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4" /> : step}
                   </div>
-                  <div className="ml-2 text-sm font-medium text-gray-600">
-                    {step === 1 && "Personal"}
-                    {step === 2 && "Business"}
-                    {step === 3 && "Payment"}
+                  <div className="ml-1 sm:ml-2 text-xs sm:text-sm font-medium text-gray-600">
+                    <span className="hidden sm:inline">
+                      {step === 1 && "Personal"}
+                      {step === 2 && "Business"} 
+                      {step === 3 && "Payment"}
+                    </span>
+                    <span className="sm:hidden">
+                      {step === 1 && "Info"}
+                      {step === 2 && "Business"}
+                      {step === 3 && "Pay"}
+                    </span>
                   </div>
-                  {step < 3 && <div className="w-12 h-px bg-gray-300 ml-4" />}
+                  {step < 3 && <div className="w-6 sm:w-12 h-px bg-gray-300 ml-2 sm:ml-4" />}
                 </div>
               ))}
             </div>
 
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  {currentStep === 1 && <><User className="w-5 h-5" /> Personal Information</>}
-                  {currentStep === 2 && <><Building className="w-5 h-5" /> Business Details</>}
-                  {currentStep === 3 && <><CreditCard className="w-5 h-5" /> Payment Information</>}
+              <CardHeader className="pb-4 sm:pb-6">
+                <CardTitle className="flex items-center gap-2 text-lg sm:text-xl">
+                  {currentStep === 1 && <><User className="w-4 h-4 sm:w-5 sm:h-5" /> Personal Information</>}
+                  {currentStep === 2 && <><Building className="w-4 h-4 sm:w-5 sm:h-5" /> Business Details</>}
+                  {currentStep === 3 && <><CreditCard className="w-4 h-4 sm:w-5 sm:h-5" /> Payment Information</>}
                 </CardTitle>
-                <CardDescription>
+                <CardDescription className="text-sm sm:text-base">
                   {currentStep === 1 && "Let's start with your contact details"}
                   {currentStep === 2 && "Tell us about your dental practice"}
                   {currentStep === 3 && "Complete your order securely"}
                 </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-4 px-4 sm:px-6">
                 {/* Step 1: Personal Information */}
                 {currentStep === 1 && (
                   <>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <Label htmlFor="firstName">First Name *</Label>
                         <Input
@@ -289,7 +297,7 @@ export default function Checkout() {
                         />
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <Label htmlFor="expiryDate">Expiry Date *</Label>
                         <Input
@@ -322,7 +330,7 @@ export default function Checkout() {
                         />
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <Label htmlFor="city">City *</Label>
                         <Input
@@ -363,20 +371,21 @@ export default function Checkout() {
                 )}
 
                 {/* Navigation Buttons */}
-                <div className="flex justify-between pt-6">
+                <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-0 pt-6">
                   <Button
                     variant="outline"
                     onClick={prevStep}
                     disabled={currentStep === 1}
+                    className="w-full sm:w-auto"
                   >
                     Previous
                   </Button>
                   {currentStep < 3 ? (
-                    <Button onClick={nextStep}>
+                    <Button onClick={nextStep} className="w-full sm:w-auto">
                       Continue
                     </Button>
                   ) : (
-                    <Button onClick={handleSubmit} className="bg-green-600 hover:bg-green-700">
+                    <Button onClick={handleSubmit} className="bg-green-600 hover:bg-green-700 w-full sm:w-auto">
                       Complete Order
                     </Button>
                   )}
@@ -386,13 +395,13 @@ export default function Checkout() {
           </div>
 
           {/* Right Side - Pricing */}
-          <div className="space-y-6">
-            <Card className="sticky top-4">
-              <CardHeader>
-                <CardTitle>Order Summary</CardTitle>
-                <CardDescription>Your WhatsApp AI agent subscription</CardDescription>
+          <div className="space-y-4 sm:space-y-6 order-first lg:order-last">
+            <Card className="lg:sticky lg:top-4">
+              <CardHeader className="pb-4 sm:pb-6">
+                <CardTitle className="text-lg sm:text-xl">Order Summary</CardTitle>
+                <CardDescription className="text-sm sm:text-base">Your WhatsApp AI agent subscription</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-4 px-4 sm:px-6">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
