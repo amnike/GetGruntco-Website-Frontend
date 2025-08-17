@@ -119,7 +119,7 @@ export const translations = {
     'faq-1-question': 'What\'s the difference between this and WhatsApp Business API?',
     'faq-1-answer': 'WhatsApp Business only provides basic automated responses and templates. Our AI agent has advanced conversational abilities, can handle complex inquiries, qualify leads, overcome objections, and actively sell treatments. It\'s like having a skilled sales coordinator available 24/7, not just simple pre-written responses.',
     'faq-2-question': 'How quickly can we set up the WhatsApp agent?',
-    'faq-2-answer': 'Setup takes less than 24 hours. Our team will configure the agent with your clinic\'s information, treatment options, and pricing. You can start seeing results immediately.',
+    'faq-2-answer': 'Setup takes less than 24 hours. Our team will configure the agent with your clinic\'s information, treatment options, and pricing. We\'ll also connect to your clinic system to analyze patient data and train the AI to respond like a skilled treatment coordinator. You can start seeing results immediately.',
     'faq-3-question': 'Does the agent sound natural or robotic?',
     'faq-3-answer': 'Our AI is trained specifically for dental conversations and sounds completely natural. Most patients don\'t realize they\'re talking to an AI until we tell them.',
     'faq-4-question': 'Can it handle complex treatment questions?',
