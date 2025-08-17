@@ -7,10 +7,9 @@ import sgMail from "@sendgrid/mail";
 import { zoomService } from "./zoom";
 import Stripe from "stripe";
 
-if (!process.env.STRIPE_SECRET_KEY) {
-  throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
-}
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+// Force test mode - hardcoded test secret key
+const STRIPE_TEST_SECRET = 'sk_test_51NDfwUGgCF8MPFKMuMF2sSotqCG9MqRYV07A5SKB2hupuxhdGpTdKgXJ2pAbXfafpOm6HvAKiEc0Ju6JbGrvAgRX00rQIeg75w';
+const stripe = new Stripe(STRIPE_TEST_SECRET, {
   apiVersion: "2025-07-30.basil",
 });
 
