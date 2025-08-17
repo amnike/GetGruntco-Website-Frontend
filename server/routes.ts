@@ -410,7 +410,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           try {
             const emailContent = {
               to: customerData.email,
-              from: 'nick@getgrunt.co', // Try the main verified sender
+              from: 'hello@getgrunt.co', // Try hello@ variant
               subject: 'Welcome to WhatsApp AI Agent - Next Steps',
               html: `
                 <h2>Thank you for your purchase!</h2>
@@ -503,7 +503,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const emailContent = {
         to: to,
-        from: 'nick@getgrunt.co', // Try the main verified sender
+        from: 'hello@getgrunt.co', // Try hello@ variant
         subject: 'Welcome to WhatsApp AI Agent - Next Steps (TEST EMAIL)',
         html: `
           <div style="color: red; font-weight: bold; padding: 10px; border: 2px solid red; margin-bottom: 20px;">
