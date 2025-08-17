@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { CheckCircle, Shield, CreditCard, Building, User, Phone, Mail, MapPin } from "lucide-react";
+import { CheckCircle, Clock, Shield, CreditCard, Building, User, Phone, Mail, MapPin } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import type { PricingPlan } from "@shared/schema";
 
@@ -676,7 +676,7 @@ export default function Checkout() {
                   </div>
 
                   <div className="text-sm text-gray-600">
-                    Then ${monthlyPrice}/month starting next month. Cancel anytime.
+                    Then ${monthlyPrice}/month starting {new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toLocaleDateString()}. Cancel anytime.
                   </div>
 
                   <div className="bg-green-50 p-4 rounded-lg">
@@ -691,8 +691,8 @@ export default function Checkout() {
 
                   <div className="text-center pt-4">
                     <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
-                      <Shield className="w-4 h-4" />
-                      <span>You won't be charged monthly subscription until after the 14-day free trial period</span>
+                      <Clock className="w-4 h-4" />
+                      <span>You won't be charged monthly subscription until after the 7 day free trial period</span>
                     </div>
                   </div>
                 </div>
