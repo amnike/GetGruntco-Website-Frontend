@@ -649,12 +649,12 @@ export default function Checkout() {
                 )}
 
                 {/* Navigation Buttons */}
-                {currentStep !== 3 || paymentSuccess ? (
+                {!paymentSuccess && (
                   <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-0 pt-6">
                     <Button
                       variant="outline"
                       onClick={prevStep}
-                      disabled={currentStep === 1 || paymentSuccess}
+                      disabled={currentStep === 1}
                       className="w-full sm:w-auto"
                     >
                       Previous
@@ -668,7 +668,7 @@ export default function Checkout() {
                       </Button>
                     )}
                   </div>
-                ) : null}
+                )}
               </CardContent>
             </Card>
           </div>
