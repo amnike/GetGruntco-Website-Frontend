@@ -410,7 +410,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           try {
             const emailContent = {
               to: customerData.email,
-              from: 'Grunt AI <sales@getgrunt.co>', // Grunt AI sender
+              from: 'Grunt AI <team@getgrunt.co>', // Grunt AI sender
               subject: 'Sales AI Agent - Getting Started',
               html: `
                 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8fafc;">
@@ -554,8 +554,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const emailContent = {
         to: to,
-        from: 'Grunt AI <sales@getgrunt.co>', // Grunt AI sender
-        subject: 'Sales AI Agent - Getting Started (TEST EMAIL)',
+        from: 'Grunt AI <team@getgrunt.co>', // Grunt AI sender
+        subject: 'Test Email - Please Check Inbox',
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8fafc;">
             <div style="color: red; font-weight: bold; padding: 15px; border: 3px solid red; margin-bottom: 20px; background: #ffebee; border-radius: 8px; text-align: center;">
@@ -659,8 +659,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         `
       };
       
-      await sgMail.send(emailContent);
+      const result = await sgMail.send(emailContent);
       console.log('Test email sent to:', to);
+      console.log('SendGrid response:', result[0].statusCode, result[0].headers);
       
       res.json({ success: true, message: 'Test email sent successfully' });
     } catch (error: any) {
