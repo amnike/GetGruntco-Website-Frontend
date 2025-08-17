@@ -249,15 +249,15 @@ export function LiveChatPreview() {
     <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-6">
             Watch Our Agent Convert Inquiries in Real-Time
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
             This is a live conversation happening right now. See how naturally our AI agent turns questions into booked appointments.
           </p>
         </div>
 
-        <div className="max-w-md mx-auto">
+        <div className="max-w-sm sm:max-w-md lg:max-w-lg mx-auto">
           <Card className="bg-white rounded-3xl shadow-2xl overflow-hidden">
             {/* Phone Header */}
             <div className="bg-green-600 text-white p-4 flex items-center space-x-3">
@@ -274,7 +274,7 @@ export function LiveChatPreview() {
             </div>
 
             {/* Chat Messages */}
-            <div className="h-96 overflow-y-auto p-4 bg-gray-50">
+            <div className="h-80 sm:h-96 lg:h-[28rem] overflow-y-auto p-3 sm:p-4 bg-gray-50">
               {messages.length === 0 && !showCalendar && !showAppointmentNotification && (
                 <div className="text-center text-gray-500 mt-20">
                   <p>Waiting for new conversation...</p>
@@ -289,14 +289,14 @@ export function LiveChatPreview() {
                   key={index}
                   className={`flex ${message.sender === "agent" ? "justify-end" : "justify-start"} mb-3 animate-fade-in`}
                 >
-                  <div className="flex items-start space-x-2 max-w-xs lg:max-w-md">
+                  <div className="flex items-start space-x-2 max-w-[250px] sm:max-w-xs md:max-w-sm lg:max-w-md">
                     {message.sender === "patient" && (
                       <div className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center flex-shrink-0">
                         <User className="text-white w-4 h-4" />
                       </div>
                     )}
                     
-                    <div className={`px-4 py-2 rounded-lg ${
+                    <div className={`px-3 py-2 sm:px-4 rounded-lg text-sm sm:text-base ${
                       message.sender === "agent" 
                         ? "bg-blue-500 text-white" 
                         : "bg-white border border-gray-200 text-gray-800"
@@ -321,42 +321,42 @@ export function LiveChatPreview() {
               {/* Appointment Notification for Clinic */}
               {showAppointmentNotification && (
                 <div className="animate-fade-in">
-                  <div className="bg-green-50 border-2 border-green-200 rounded-lg p-6">
+                  <div className="bg-green-50 border-2 border-green-200 rounded-lg p-4 sm:p-6">
                     <div className="text-center mb-4">
-                      <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-3">
-                        <div className="text-2xl">📅</div>
+                      <div className="w-12 h-12 sm:w-16 sm:h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <div className="text-xl sm:text-2xl">📅</div>
                       </div>
-                      <h3 className="text-xl font-bold text-green-800">New Appointment Booked!</h3>
-                      <p className="text-sm text-green-600">Your AI agent just converted a lead</p>
+                      <h3 className="text-lg sm:text-xl font-bold text-green-800">New Appointment Booked!</h3>
+                      <p className="text-xs sm:text-sm text-green-600">Your AI agent just converted a lead</p>
                     </div>
                     
-                    <div className="bg-white rounded-lg p-4 space-y-3">
+                    <div className="bg-white rounded-lg p-3 sm:p-4 space-y-2 sm:space-y-3">
                       <div className="flex justify-between items-center border-b pb-2">
-                        <span className="font-semibold text-gray-700">Patient:</span>
-                        <span className="text-gray-900">{activeTab === 'inbound' ? 'New Patient' : 'Sarah Johnson'}</span>
+                        <span className="font-semibold text-gray-700 text-sm sm:text-base">Patient:</span>
+                        <span className="text-gray-900 text-sm sm:text-base text-right">{activeTab === 'inbound' ? 'New Patient' : 'Sarah Johnson'}</span>
                       </div>
                       <div className="flex justify-between items-center border-b pb-2">
-                        <span className="font-semibold text-gray-700">Service:</span>
-                        <span className="text-gray-900">{activeTab === 'inbound' ? 'Dental Implant Consultation' : 'Crown Procedure'}</span>
+                        <span className="font-semibold text-gray-700 text-sm sm:text-base">Service:</span>
+                        <span className="text-gray-900 text-sm sm:text-base text-right">{activeTab === 'inbound' ? 'Dental Implant Consultation' : 'Crown Procedure'}</span>
                       </div>
                       <div className="flex justify-between items-center border-b pb-2">
-                        <span className="font-semibold text-gray-700">Date:</span>
-                        <span className="text-gray-900">{activeTab === 'inbound' ? 'Friday, Jan 10th' : 'Thursday, Jan 9th'}</span>
+                        <span className="font-semibold text-gray-700 text-sm sm:text-base">Date:</span>
+                        <span className="text-gray-900 text-sm sm:text-base">{activeTab === 'inbound' ? 'Friday, Jan 10th' : 'Thursday, Jan 9th'}</span>
                       </div>
                       <div className="flex justify-between items-center border-b pb-2">
-                        <span className="font-semibold text-gray-700">Time:</span>
-                        <span className="text-gray-900">{activeTab === 'inbound' ? '10:00 AM' : '2:00 PM'}</span>
+                        <span className="font-semibold text-gray-700 text-sm sm:text-base">Time:</span>
+                        <span className="text-gray-900 text-sm sm:text-base">{activeTab === 'inbound' ? '10:00 AM' : '2:00 PM'}</span>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="font-semibold text-gray-700">Estimated Value:</span>
-                        <span className="text-green-600 font-bold">{activeTab === 'inbound' ? '$4,500' : '$1,200'}</span>
+                        <span className="font-semibold text-gray-700 text-sm sm:text-base">Estimated Value:</span>
+                        <span className="text-green-600 font-bold text-sm sm:text-base">{activeTab === 'inbound' ? '$4,500' : '$1,200'}</span>
                       </div>
                     </div>
                     
                     <div className="mt-4 text-center">
-                      <div className="inline-flex items-center space-x-2 bg-green-100 rounded-full px-4 py-2">
+                      <div className="inline-flex items-center space-x-2 bg-green-100 rounded-full px-3 py-2 sm:px-4">
                         <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                        <span className="text-sm font-medium text-green-700">Automatically added to your calendar</span>
+                        <span className="text-xs sm:text-sm font-medium text-green-700">Automatically added to your calendar</span>
                       </div>
                     </div>
                   </div>
@@ -367,16 +367,16 @@ export function LiveChatPreview() {
               {showCalendar && !showAppointmentNotification && (
                 <div className="animate-fade-in">
                   <div className="text-center mb-4">
-                    <div className="text-lg font-semibold text-gray-800">📅 Booking Appointment...</div>
-                    <div className="text-sm text-gray-600">Adding to calendar</div>
+                    <div className="text-base sm:text-lg font-semibold text-gray-800">📅 Booking Appointment...</div>
+                    <div className="text-xs sm:text-sm text-gray-600">Adding to calendar</div>
                   </div>
                   
-                  <div className="bg-white rounded-lg p-4 border-2 border-green-200">
-                    <div className="text-center mb-4">
-                      <div className="text-lg font-bold text-gray-800">January 2025</div>
+                  <div className="bg-white rounded-lg p-3 sm:p-4 border-2 border-green-200">
+                    <div className="text-center mb-3 sm:mb-4">
+                      <div className="text-base sm:text-lg font-bold text-gray-800">January 2025</div>
                     </div>
                     
-                    <div className="grid grid-cols-7 gap-1 text-xs text-center mb-2">
+                    <div className="grid grid-cols-7 gap-0.5 sm:gap-1 text-xs text-center mb-2">
                       <div className="font-semibold text-gray-600">Sun</div>
                       <div className="font-semibold text-gray-600">Mon</div>
                       <div className="font-semibold text-gray-600">Tue</div>
@@ -386,7 +386,7 @@ export function LiveChatPreview() {
                       <div className="font-semibold text-gray-600">Sat</div>
                     </div>
                     
-                    <div className="grid grid-cols-7 gap-1 text-xs">
+                    <div className="grid grid-cols-7 gap-0.5 sm:gap-1 text-xs">
                       {/* Calendar Days */}
                       {[...Array(35)].map((_, i) => {
                         const dayNumber = i - 2; // Start from 1st, adjust for weekday
@@ -396,7 +396,7 @@ export function LiveChatPreview() {
                         return (
                           <div
                             key={i}
-                            className={`h-8 flex items-center justify-center rounded ${
+                            className={`h-6 sm:h-8 flex items-center justify-center rounded text-xs ${
                               isFriday10th 
                                 ? bookingComplete 
                                   ? 'bg-green-500 text-white animate-pulse' 
@@ -412,8 +412,8 @@ export function LiveChatPreview() {
                       })}
                     </div>
                     
-                    <div className="mt-4 p-2 bg-blue-50 rounded text-center">
-                      <div className="text-sm font-semibold text-blue-800">
+                    <div className="mt-3 sm:mt-4 p-2 sm:p-3 bg-blue-50 rounded text-center">
+                      <div className="text-xs sm:text-sm font-semibold text-blue-800">
                         {bookingComplete ? '✅ Appointment Confirmed!' : '⏳ Booking in progress...'}
                       </div>
                       <div className="text-xs text-blue-600">
@@ -437,7 +437,7 @@ export function LiveChatPreview() {
                 <div className="inline-flex bg-gray-100 rounded-lg p-1">
                   <button
                     onClick={() => setActiveTab('inbound')}
-                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                    className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-colors ${
                       activeTab === 'inbound'
                         ? 'bg-white text-blue-600 shadow-sm'
                         : 'text-gray-600 hover:text-gray-900'
@@ -447,7 +447,7 @@ export function LiveChatPreview() {
                   </button>
                   <button
                     onClick={() => setActiveTab('outbound')}
-                    className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                    className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-colors ${
                       activeTab === 'outbound'
                         ? 'bg-white text-blue-600 shadow-sm'
                         : 'text-gray-600 hover:text-gray-900'
@@ -459,10 +459,10 @@ export function LiveChatPreview() {
               </div>
               
               {/* Live Status */}
-              <div className="flex items-center justify-center space-x-2">
+              <div className="flex items-center justify-center space-x-1 sm:space-x-2">
                 <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-                <span className="text-sm font-semibold text-red-600">SCENARIO</span>
-                <span className="text-sm text-gray-600">
+                <span className="text-xs sm:text-sm font-semibold text-red-600">SCENARIO</span>
+                <span className="text-xs sm:text-sm text-gray-600 hidden sm:inline">
                   - {activeTab === 'inbound' ? 'New service inquiry' : 'Follow-up with existing patient'}
                 </span>
               </div>
@@ -470,20 +470,20 @@ export function LiveChatPreview() {
           </Card>
 
           {/* Conversion Stats */}
-          <div className="mt-8 text-center">
-            <div className="inline-flex items-center space-x-4 bg-white rounded-full px-6 py-3 shadow-lg">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-green-600">✓</div>
+          <div className="mt-6 sm:mt-8 text-center px-4">
+            <div className="inline-flex items-center space-x-2 sm:space-x-4 bg-white rounded-full px-4 py-2 sm:px-6 sm:py-3 shadow-lg max-w-full overflow-hidden">
+              <div className="text-center flex-shrink-0">
+                <div className="text-lg sm:text-2xl font-bold text-green-600">✓</div>
                 <div className="text-xs text-gray-600">Inquiry</div>
               </div>
-              <div className="w-8 h-0.5 bg-green-400"></div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-green-600">✓</div>
+              <div className="w-4 sm:w-8 h-0.5 bg-green-400 flex-shrink-0"></div>
+              <div className="text-center flex-shrink-0">
+                <div className="text-lg sm:text-2xl font-bold text-green-600">✓</div>
                 <div className="text-xs text-gray-600">Engaged</div>
               </div>
-              <div className="w-8 h-0.5 bg-green-400"></div>
-              <div className="text-center">
-                <div className={`text-2xl font-bold ${
+              <div className="w-4 sm:w-8 h-0.5 bg-green-400 flex-shrink-0"></div>
+              <div className="text-center flex-shrink-0">
+                <div className={`text-lg sm:text-2xl font-bold ${
                   bookingComplete 
                     ? 'text-green-600' 
                     : showCalendar 
