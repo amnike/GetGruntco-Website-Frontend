@@ -276,11 +276,10 @@ export default function Checkout() {
 
   // Get selected plan data
   const currentPlan = plans.find(plan => plan.titleKey === selectedPlan) || plans.find(plan => plan.popular);
-  const basePrice = currentPlan ? parseFloat(currentPlan.originalPrice || "0") : 0;
-  const discountedPrice = currentPlan ? parseFloat(currentPlan.price || "0") : 0;
-  const discount = basePrice - discountedPrice;
-  const finalPrice = discountedPrice;
-  const monthlyPrice = discountedPrice;
+  const setupFeeOriginal = 119.99;
+  const setupFeeDiscounted = 19.99;
+  const setupDiscount = setupFeeOriginal - setupFeeDiscounted;
+  const monthlyPrice = currentPlan ? parseFloat(currentPlan.price || "0") : 0;
 
   if (isLoading) {
     return (
@@ -652,11 +651,9 @@ export default function Checkout() {
                       <div className="flex justify-between">
                         <span>Setup fee (one-time)</span>
                         <div className="text-right">
-                          {basePrice > discountedPrice && (
-                            <span className="text-gray-500 line-through">${basePrice}</span>
-                          )}
-                          <span className={`ml-2 font-semibold ${basePrice > discountedPrice ? 'text-green-600' : ''}`}>
-                            ${finalPrice}
+                          <span className="text-gray-500 line-through">${setupFeeOriginal}</span>
+                          <span className="ml-2 font-semibold text-green-600">
+                            ${setupFeeDiscounted}
                           </span>
                         </div>
                       </div>
@@ -664,12 +661,10 @@ export default function Checkout() {
                         <span>Monthly subscription</span>
                         <span className="font-semibold">${monthlyPrice}/month</span>
                       </div>
-                      {discount > 0 && (
-                        <div className="flex justify-between text-green-600">
-                          <span>Limited time discount</span>
-                          <span>-${discount}</span>
-                        </div>
-                      )}
+                      <div className="flex justify-between text-green-600">
+                        <span>Limited time discount</span>
+                        <span>-$100</span>
+                      </div>
                     </div>
                   )}
 
@@ -677,7 +672,7 @@ export default function Checkout() {
 
                   <div className="flex justify-between text-lg font-bold">
                     <span>Due today</span>
-                    <span>${finalPrice}</span>
+                    <span>${setupFeeDiscounted}</span>
                   </div>
 
                   <div className="text-sm text-gray-600">
@@ -690,14 +685,14 @@ export default function Checkout() {
                       <span>Limited Time Offer</span>
                     </div>
                     <p className="text-sm text-green-600">
-                      Save ${discount} on setup fee. This offer expires in 24 hours!
+                      Save $100 on setup fee. This offer expires in 24 hours!
                     </p>
                   </div>
 
                   <div className="text-center pt-4">
                     <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
                       <Shield className="w-4 h-4" />
-                      <span>30-day money-back guarantee</span>
+                      <span>You won't be charged monthly subscription until after the 14-day free trial period</span>
                     </div>
                   </div>
                 </div>
