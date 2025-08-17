@@ -298,12 +298,10 @@ export function DemoInterface() {
                 </div>
               </div>
             ) : (
-              /* Chat Interface Placeholder */
-              <Card className="p-4 sm:p-6 lg:p-8 text-center">
+              /* Empty state - no placeholder content */
+              <Card className="p-4 sm:p-6 lg:p-8">
                 <div className="py-8">
-                  <Bot className="w-16 h-16 mx-auto text-gray-400 mb-4" />
-                  <h3 className="text-lg font-semibold text-gray-700 mb-2">Ready to Demo</h3>
-                  <p className="text-gray-600">Select a scenario from the left to start the conversation demo</p>
+                  {/* Empty - user will select scenario */}
                 </div>
               </Card>
             )}
