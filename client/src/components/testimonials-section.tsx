@@ -9,16 +9,16 @@ export function TestimonialsSection() {
       title: "Jeff Clarke - Executive Director / Advisor"
     },
     {
-      url: "https://ik.imagekit.io/bf59kgqj8/Testimonial%20video%20rev2.mp4",
-      title: "Dr Cathy - Clinical Director, Bridgton Smiles Dental"
-    },
-    {
       url: "https://ik.imagekit.io/bf59kgqj8/Dr%20Harper%20from%20willow%20creek%20dental.mp4",
       title: "Dr. Harper - Willow Creek Dental"
     },
     {
       url: "https://ik.imagekit.io/bf59kgqj8/Dr.%20Walker%20Testimonial%20(online-video-cutter.com).mp4",
       title: "Dr. Walker - Dental Specialist"
+    },
+    {
+      url: "https://ik.imagekit.io/bf59kgqj8/Testimonial%20video%20rev2.mp4",
+      title: "Dr Cathy - Clinical Director, Bridgton Smiles Dental"
     }
   ];
 

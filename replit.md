@@ -27,6 +27,7 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Added FAQ about voice message capabilities - AI can listen to and respond with voice notes  
 - ✓ Added proper payment method logos (Visa, Mastercard, AMEX, Discover) to checkout page for customer trust
 - ✓ Updated testimonials: Dr. Sarah Ahmed → Jeff Clarke (Executive Director), Dr. Michael Chen → Dr Cathy (Clinical Director)
+- ✓ Added Dr. Harper (Willow Creek Dental) and Dr. Walker (Dental Specialist) testimonials before Dr. Cathy
 
 ## User Preferences
 
