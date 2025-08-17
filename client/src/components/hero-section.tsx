@@ -22,17 +22,17 @@ export function HeroSection({ onScrollToDemo }: HeroSectionProps) {
           </p>
           
           {/* Trust Indicators */}
-          <div className="flex flex-wrap justify-center items-center gap-8 mb-10 text-gray-600">
-            <div className="flex items-center space-x-2">
-              <MessageSquare className="text-secondary w-5 h-5" />
+          <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 lg:gap-8 mb-10 text-gray-600">
+            <div className="flex items-center space-x-2 text-sm sm:text-base">
+              <MessageSquare className="text-secondary w-4 h-4 sm:w-5 sm:h-5" />
               <span>{t("trust-1")}</span>
             </div>
-            <div className="flex items-center space-x-2">
-              <Star className="text-yellow-400 w-5 h-5" />
+            <div className="flex items-center space-x-2 text-sm sm:text-base">
+              <Star className="text-yellow-400 w-4 h-4 sm:w-5 sm:h-5" />
               <span>{t("trust-2")}</span>
             </div>
-            <div className="flex items-center space-x-2">
-              <Shield className="text-secondary w-5 h-5" />
+            <div className="flex items-center space-x-2 text-sm sm:text-base">
+              <Shield className="text-secondary w-4 h-4 sm:w-5 sm:h-5" />
               <span>{t("trust-3")}</span>
             </div>
           </div>

@@ -237,7 +237,7 @@ export function LiveChatPreview() {
           </p>
         </div>
 
-        <div className="max-w-md mx-auto">
+        <div className="max-w-sm sm:max-w-md mx-auto px-4 sm:px-0">
           <Card className="bg-white rounded-3xl shadow-2xl overflow-hidden">
             {/* Phone Header */}
             <div className="bg-green-600 text-white p-4 flex items-center space-x-3">
@@ -254,7 +254,7 @@ export function LiveChatPreview() {
             </div>
 
             {/* Chat Messages */}
-            <div className="h-96 overflow-y-auto p-4 bg-gray-50">
+            <div className="h-80 sm:h-96 overflow-y-auto p-3 sm:p-4 bg-gray-50">
               {messages.length === 0 && !showCalendar && !showAppointmentNotification && (
                 <div className="text-center text-gray-500 mt-20">
                   <p>Waiting for new conversation...</p>
@@ -269,7 +269,7 @@ export function LiveChatPreview() {
                   key={index}
                   className={`flex ${message.sender === "agent" ? "justify-end" : "justify-start"} mb-3 animate-fade-in`}
                 >
-                  <div className="flex items-start space-x-2 max-w-xs lg:max-w-md">
+                  <div className="flex items-start space-x-2 max-w-[280px] sm:max-w-xs lg:max-w-md">
                     {message.sender === "patient" && (
                       <div className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center flex-shrink-0">
                         <User className="text-white w-4 h-4" />

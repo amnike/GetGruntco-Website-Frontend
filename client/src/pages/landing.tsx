@@ -33,14 +33,14 @@ export default function Landing() {
       <header className="bg-white shadow-sm sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
-                <MessageSquare className="text-white w-6 h-6" />
+            <div className="flex items-center space-x-2 sm:space-x-3">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center">
+                <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <span className="text-xl font-bold text-gray-900">{t("brand")}</span>
+              <span className="text-lg sm:text-xl font-bold text-gray-900">{t("brand")}</span>
             </div>
-            <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-2 text-sm font-medium">
+            <div className="flex items-center space-x-2 sm:space-x-4">
+              <div className="hidden sm:flex items-center space-x-2 text-sm font-medium">
                 <button
                   onClick={() => setLanguage('en')}
                   className={`px-2 py-1 ${language === 'en' ? 'text-primary font-bold' : 'text-gray-600 hover:text-gray-900'}`}
@@ -55,9 +55,25 @@ export default function Landing() {
                   AR
                 </button>
               </div>
+              <div className="flex sm:hidden items-center space-x-1 text-xs font-medium">
+                <button
+                  onClick={() => setLanguage('en')}
+                  className={`px-1 py-1 ${language === 'en' ? 'text-primary font-bold' : 'text-gray-600'}`}
+                >
+                  EN
+                </button>
+                <span className="text-gray-400">|</span>
+                <button
+                  onClick={() => setLanguage('ar')}
+                  className={`px-1 py-1 ${language === 'ar' ? 'text-primary font-bold' : 'text-gray-600'}`}
+                >
+                  AR
+                </button>
+              </div>
               <Button 
                 onClick={scrollToDemo}
-                className="bg-primary text-white hover:bg-primary-dark"
+                size="sm"
+                className="bg-primary text-white hover:bg-primary-dark text-xs sm:text-sm px-3 sm:px-4 py-2"
               >
                 {t("cta-header")}
               </Button>
@@ -106,16 +122,16 @@ export default function Landing() {
             </ConsultationModal>
           </div>
           
-          <div className="flex justify-center items-center space-x-8 text-green-200 flex-wrap gap-4">
-            <div className="flex items-center space-x-2">
+          <div className="flex justify-center items-center space-x-4 sm:space-x-8 text-green-200 flex-wrap gap-2 sm:gap-4">
+            <div className="flex items-center space-x-2 text-sm sm:text-base">
               <span>✓</span>
               <span>{t("final-guarantee-1")}</span>
             </div>
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-2 text-sm sm:text-base">
               <span>✓</span>
               <span>{t("final-guarantee-2")}</span>
             </div>
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-2 text-sm sm:text-base">
               <span>✓</span>
               <span>{t("final-guarantee-3")}</span>
             </div>

@@ -124,18 +124,18 @@ export function DemoInterface() {
         </div>
 
         {/* Side-by-side Demo Layout */}
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
           {/* Left Side - Scenario Options */}
-          <div className="space-y-6">
+          <div className="space-y-4 lg:space-y-6">
             {/* Inbound Section */}
-            <Card className="p-6">
+            <Card className="p-4 lg:p-6">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
-                  <ArrowDown className="text-white w-6 h-6" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-secondary rounded-full flex items-center justify-center">
+                  <ArrowDown className="text-white w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold">{t("inbound-title")}</h3>
-                  <p className="text-gray-600 text-sm">{t("inbound-desc")}</p>
+                  <h3 className="text-lg sm:text-xl font-semibold">{t("inbound-title")}</h3>
+                  <p className="text-gray-600 text-xs sm:text-sm">{t("inbound-desc")}</p>
                 </div>
               </div>
               
@@ -144,15 +144,15 @@ export function DemoInterface() {
                   <Button
                     key={option.id}
                     variant={selectedScenario === option.id ? "default" : "outline"}
-                    className="w-full text-left justify-start p-4 h-auto hover:shadow-md transition-all duration-200"
+                    className="w-full text-left justify-start p-3 sm:p-4 h-auto hover:shadow-md transition-all duration-200"
                     onClick={() => {
                       setDemoPath("inbound");
                       startInboundDemo(option.id);
                     }}
                   >
                     <div>
-                      <div className="font-semibold mb-1">{t(option.titleKey as any)}</div>
-                      <div className="text-gray-600 text-sm">{t(option.descKey as any)}</div>
+                      <div className="font-semibold mb-1 text-sm sm:text-base">{t(option.titleKey as any)}</div>
+                      <div className="text-gray-600 text-xs sm:text-sm">{t(option.descKey as any)}</div>
                     </div>
                   </Button>
                 ))}
@@ -178,13 +178,13 @@ export function DemoInterface() {
                 </div>
 
                 {/* Chat Messages */}
-                <div className="h-96 overflow-y-auto p-4 bg-gray-50">
+                <div className="h-80 sm:h-96 overflow-y-auto p-3 sm:p-4 bg-gray-50">
                   {messages.map((message, index) => (
                     <div 
                       key={index}
                       className={`flex ${message.sender === "user" ? "justify-end" : "justify-start"} mb-3`}
                     >
-                      <div className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
+                      <div className={`max-w-[280px] sm:max-w-xs lg:max-w-md px-3 sm:px-4 py-2 rounded-lg ${
                         message.sender === "user" 
                           ? "bg-green-500 text-white" 
                           : "bg-white border border-gray-200 text-gray-800"
@@ -233,7 +233,7 @@ export function DemoInterface() {
                 </div>
 
                 <form className="space-y-4 mb-6">
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label htmlFor="demo-name" className="block text-sm font-medium text-gray-700 mb-1">
                         {t("name-label")}
