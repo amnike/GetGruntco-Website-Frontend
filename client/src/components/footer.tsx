@@ -19,7 +19,6 @@ export function Footer() {
       links: [
         { textKey: "footer-help" as const, href: "#" },
         { textKey: "footer-contact" as const, href: "#" },
-        { textKey: "footer-training" as const, href: "#" },
         { textKey: "footer-status" as const, href: "#" },
       ],
     },
