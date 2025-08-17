@@ -55,19 +55,37 @@ export function StatsSection() {
         
         {/* Scrollable Logos */}
         <div className="relative overflow-hidden">
-          <div className="flex animate-scroll space-x-8 lg:space-x-12">
-            {logos.map((logo, index) => (
-              <div 
-                key={index}
-                className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300"
-              >
-                <img
-                  src={logo.image}
-                  alt={logo.name}
-                  className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
-                />
-              </div>
-            ))}
+          <div className="flex animate-continuous-scroll">
+            {/* First set of logos */}
+            <div className="flex space-x-8 lg:space-x-12 flex-shrink-0">
+              {logos.slice(0, 4).map((logo, index) => (
+                <div 
+                  key={index}
+                  className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 px-4"
+                >
+                  <img
+                    src={logo.image}
+                    alt={logo.name}
+                    className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+            {/* Duplicate set for seamless loop */}
+            <div className="flex space-x-8 lg:space-x-12 flex-shrink-0">
+              {logos.slice(0, 4).map((logo, index) => (
+                <div 
+                  key={`duplicate-${index}`}
+                  className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 px-4"
+                >
+                  <img
+                    src={logo.image}
+                    alt={logo.name}
+                    className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
         
