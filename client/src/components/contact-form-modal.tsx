@@ -41,13 +41,28 @@ export function ContactFormModal({ children }: { children: React.ReactNode }) {
       });
       
       if (!response.ok) {
-        throw new Error('Failed to submit contact form');
+        const errorText = await response.text();
+        console.error('Contact form error response:', errorText);
+        throw new Error(`HTTP ${response.status}: ${errorText}`);
+      }
+      
+      const contentType = response.headers.get("content-type");
+      if (!contentType || !contentType.includes("application/json")) {
+        const responseText = await response.text();
+        console.error('Expected JSON but got:', responseText);
+        throw new Error('Server returned invalid response format');
       }
       
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      console.log('Contact form submitted successfully:', data);
       setIsSubmitted(true);
+      toast({
+        title: "Message Sent Successfully!",
+        description: "We'll get back to you within 24 hours.",
+        variant: "default"
+      });
     },
     onError: (error) => {
       console.error("Failed to submit contact form:", error);
