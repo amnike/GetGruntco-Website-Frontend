@@ -49,103 +49,70 @@ function OutboundSuccessModal({ isOpen, onClose, patientName, scenario }: Outbou
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="max-w-md">
         <DialogHeader>
-          <div className="flex items-center space-x-3 mb-4">
-            <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-              <CheckCircle className="w-6 h-6 text-green-600" />
-            </div>
+          <DialogTitle className="flex items-center gap-2 text-green-600">
+            <CheckCircle className="w-6 h-6" />
+            Demo Successfully Triggered!
+          </DialogTitle>
+        </DialogHeader>
+        <div className="space-y-4">
+          <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+            <Phone className="w-8 h-8 text-green-600" />
             <div>
-              <DialogTitle className="text-2xl font-bold text-green-900">
-                Demo Triggered Successfully!
-              </DialogTitle>
-              <p className="text-green-700 mt-1">Check Your Phone Now!</p>
+              <p className="font-semibold text-gray-900">Check Your Phone Now!</p>
+              <p className="text-sm text-gray-600">WhatsApp message sent</p>
             </div>
           </div>
-        </DialogHeader>
+          
+          <div className="space-y-2">
+            <div className="flex justify-between text-sm">
+              <span className="text-gray-600">Patient:</span>
+              <span className="font-semibold">{patientName}</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-gray-600">Scenario:</span>
+              <span className="font-semibold">{details.title}</span>
+            </div>
+          </div>
 
-        <div className="space-y-6">
-          <Card className="bg-blue-50 border-blue-200">
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2 text-blue-900">
-                <MessageSquare className="w-5 h-5" />
-                <span>Live Demo Case Created</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label className="text-sm font-medium text-blue-800">Patient Name</Label>
-                  <p className="text-blue-900 font-semibold">{patientName}</p>
-                </div>
-                <div>
-                  <Label className="text-sm font-medium text-blue-800">Scenario</Label>
-                  <p className="text-blue-900 font-semibold">{details.title}</p>
-                </div>
-              </div>
+          <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+            <div className="flex items-start gap-3">
+              <MessageSquare className="w-6 h-6 text-blue-600 mt-0.5" />
               <div>
-                <Label className="text-sm font-medium text-blue-800">Description</Label>
-                <p className="text-blue-700">{details.description}</p>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-green-50 border-green-200">
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2 text-green-900">
-                <Phone className="w-5 h-5" />
-                <span>What Happens Next</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex items-start space-x-3">
-                <Badge className="bg-green-100 text-green-800 mt-1">1</Badge>
-                <div>
-                  <p className="font-medium text-green-900">WhatsApp Message Sent</p>
-                  <p className="text-green-700 text-sm">Our AI agent just sent you a personalized WhatsApp message</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <Badge className="bg-green-100 text-green-800 mt-1">2</Badge>
-                <div>
-                  <p className="font-medium text-green-900">Natural Conversation</p>
-                  <p className="text-green-700 text-sm">Respond naturally - the AI will handle the conversation like a real assistant</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <Badge className="bg-green-100 text-green-800 mt-1">3</Badge>
-                <div className="flex items-center space-x-2">
-                  <div>
-                    <p className="font-medium text-green-900">Expected Response Time</p>
-                    <p className="text-green-700 text-sm">Typically responds within {details.expectedResponse}</p>
-                  </div>
-                  <Clock className="w-4 h-4 text-green-600" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-purple-50 border-purple-200">
-            <CardContent className="pt-6">
-              <div className="text-center space-y-4">
-                <h3 className="text-lg font-semibold text-purple-900">
-                  Experience the Power of AI Automation
-                </h3>
-                <p className="text-purple-700">
-                  This is exactly what your customers will experience - seamless, intelligent communication that feels completely natural.
+                <p className="font-semibold text-blue-900 mb-1">You're Now the Patient!</p>
+                <p className="text-sm text-blue-700 mb-3">
+                  Our AI agent will interact with you as if you're a real patient. Experience firsthand how we engage, educate, and convert prospects.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                  <Button className="bg-purple-600 hover:bg-purple-700 text-white">
-                    Get Started Today
-                    <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
-                  <Button variant="outline" className="border-purple-200 text-purple-700 hover:bg-purple-50">
-                    Schedule Consultation
-                  </Button>
-                </div>
+                <p className="text-xs text-blue-600 font-medium">
+                  This is exactly how your customers will experience our service.
+                </p>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <div className="text-center">
+              <p className="text-sm text-gray-600 mb-3">
+                Ready to start your AI agency?
+              </p>
+              <div className="flex gap-2">
+                <Button
+                  onClick={() => onClose()}
+                  className="flex-1 bg-green-600 hover:bg-green-700"
+                >
+                  Get Started Today
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => onClose()}
+                  className="flex-1"
+                >
+                  Try Another Demo
+                </Button>
+              </div>
+            </div>
+          </div>
         </div>
       </DialogContent>
     </Dialog>
