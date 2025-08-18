@@ -128,8 +128,9 @@ export default function ResellersPage() {
                       id="clients"
                       type="number"
                       value={calculatorData.clients}
-                      onChange={(e) => setCalculatorData(prev => ({ ...prev, clients: parseInt(e.target.value) || 0 }))}
+                      onChange={(e) => setCalculatorData(prev => ({ ...prev, clients: Math.max(1, parseInt(e.target.value) || 1) }))}
                       className="mt-2"
+                      min="1"
                     />
                   </div>
                   
@@ -139,8 +140,9 @@ export default function ResellersPage() {
                       id="price"
                       type="number"
                       value={calculatorData.avgPrice}
-                      onChange={(e) => setCalculatorData(prev => ({ ...prev, avgPrice: parseInt(e.target.value) || 0 }))}
+                      onChange={(e) => setCalculatorData(prev => ({ ...prev, avgPrice: Math.max(1, parseInt(e.target.value) || 1) }))}
                       className="mt-2"
+                      min="1"
                     />
                   </div>
                   
