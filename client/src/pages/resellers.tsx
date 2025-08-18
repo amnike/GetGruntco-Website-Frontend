@@ -278,20 +278,26 @@ export default function ResellersPage() {
         </div>
       </section>
 
-      {/* Target Industries */}
-      <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
+      {/* Profitable Industries - Standalone Section */}
+      <section className="py-20 bg-gradient-to-r from-green-600 via-blue-600 to-purple-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-16">
+            <div className="inline-block bg-white/20 backdrop-blur-sm rounded-full px-6 py-2 mb-6">
+              <span className="text-white font-semibold text-sm uppercase tracking-wide">Revenue Opportunities</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
               Profitable Industries Ready for AI
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-xl text-blue-100 max-w-3xl mx-auto leading-relaxed">
               These high-value industries are actively seeking AI automation solutions. Each represents massive revenue opportunities with proven ROI.
             </p>
+            <div className="mt-8 bg-white/10 backdrop-blur-sm rounded-lg p-4 inline-block">
+              <p className="text-white font-semibold">💰 Average Partner Revenue: $10K-$50K+ monthly</p>
+            </div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="p-6 border-0 shadow-lg hover:shadow-xl transition-all bg-white">
+            <Card className="p-6 border-0 shadow-xl hover:shadow-2xl transition-all bg-white/95 backdrop-blur-sm hover:bg-white">
               <div className="flex items-center mb-4">
                 <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
                   <span className="text-2xl">🍽️</span>
@@ -306,7 +312,7 @@ export default function ResellersPage() {
               </p>
             </Card>
 
-            <Card className="p-6 border-0 shadow-lg hover:shadow-xl transition-all bg-white">
+            <Card className="p-6 border-0 shadow-xl hover:shadow-2xl transition-all bg-white/95 backdrop-blur-sm hover:bg-white">
               <div className="flex items-center mb-4">
                 <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
                   <span className="text-2xl">🏠</span>
@@ -321,7 +327,7 @@ export default function ResellersPage() {
               </p>
             </Card>
 
-            <Card className="p-6 border-0 shadow-lg hover:shadow-xl transition-all bg-white">
+            <Card className="p-6 border-0 shadow-xl hover:shadow-2xl transition-all bg-white/95 backdrop-blur-sm hover:bg-white">
               <div className="flex items-center mb-4">
                 <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
                   <span className="text-2xl">⚕️</span>
@@ -336,7 +342,7 @@ export default function ResellersPage() {
               </p>
             </Card>
 
-            <Card className="p-6 border-0 shadow-lg hover:shadow-xl transition-all bg-white">
+            <Card className="p-6 border-0 shadow-xl hover:shadow-2xl transition-all bg-white/95 backdrop-blur-sm hover:bg-white">
               <div className="flex items-center mb-4">
                 <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
                   <span className="text-2xl">💼</span>
@@ -351,7 +357,7 @@ export default function ResellersPage() {
               </p>
             </Card>
 
-            <Card className="p-6 border-0 shadow-lg hover:shadow-xl transition-all bg-white">
+            <Card className="p-6 border-0 shadow-xl hover:shadow-2xl transition-all bg-white/95 backdrop-blur-sm hover:bg-white">
               <div className="flex items-center mb-4">
                 <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
                   <span className="text-2xl">🚗</span>
@@ -366,7 +372,7 @@ export default function ResellersPage() {
               </p>
             </Card>
 
-            <Card className="p-6 border-0 shadow-lg hover:shadow-xl transition-all bg-white">
+            <Card className="p-6 border-0 shadow-xl hover:shadow-2xl transition-all bg-white/95 backdrop-blur-sm hover:bg-white">
               <div className="flex items-center mb-4">
                 <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
                   <span className="text-2xl">💇</span>
