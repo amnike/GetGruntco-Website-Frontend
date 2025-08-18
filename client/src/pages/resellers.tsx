@@ -632,7 +632,7 @@ export default function ResellersPage() {
               </Button>
             </ResellerConsultationModal>
             <ContactFormModal>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600 text-lg px-8 py-6">
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600 text-lg px-8 py-6 bg-white/10 backdrop-blur-sm">
                 Contact Us
               </Button>
             </ContactFormModal>
