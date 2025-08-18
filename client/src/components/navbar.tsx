@@ -34,18 +34,6 @@ export function Navbar({ onScrollToDemo }: NavbarProps) {
           </div>
           
           <div className="hidden md:flex items-center space-x-6">
-            <Link href="/" className="text-gray-600 hover:text-gray-900 font-medium">
-              Platform
-            </Link>
-            <Link href="/resellers" className="text-gray-600 hover:text-gray-900 font-medium">
-              Partners
-            </Link>
-            <button
-              onClick={handleDemoClick}
-              className="text-gray-600 hover:text-gray-900 font-medium"
-            >
-              Demo
-            </button>
           </div>
           
           <div className="flex items-center space-x-2 sm:space-x-4">
