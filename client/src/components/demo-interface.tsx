@@ -2,10 +2,11 @@ import { useState, useEffect, useRef } from "react";
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowDown, ArrowUp, Bot, CheckCircle, Loader2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Bot, CheckCircle, Loader2, MessageCircle, Smartphone } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import type { DemoScenario } from "@shared/schema";
@@ -28,6 +29,8 @@ export function DemoInterface() {
   const [formData, setFormData] = useState({ name: "", phone: "", scenario: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [apiResponse, setApiResponse] = useState<any>(null);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [successData, setSuccessData] = useState<any>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const { data: inboundScenarios = [] } = useQuery<DemoScenario[]>({
@@ -109,10 +112,11 @@ export function DemoInterface() {
       const result = await response.json();
       
       if (result.success) {
-        toast({
-          title: "Demo Triggered Successfully!",
-          description: `Case ID: ${result.data.caseId}. WhatsApp message sent to ${formattedPhone}. Doctor: ${result.data.doctorAssigned}`,
+        setSuccessData({
+          ...result.data,
+          phone: formattedPhone
         });
+        setShowSuccessModal(true);
       } else {
         toast({
           title: "Demo Failed",
@@ -151,6 +155,8 @@ export function DemoInterface() {
     setFormData({ name: "", phone: "", scenario: "" });
     setIsSubmitting(false);
     setApiResponse(null);
+    setShowSuccessModal(false);
+    setSuccessData(null);
   };
 
   const inboundScenarioOptions = [
@@ -360,6 +366,83 @@ export function DemoInterface() {
           </div>
         )}
       </div>
+
+      {/* Success Modal */}
+      <Dialog open={showSuccessModal} onOpenChange={setShowSuccessModal}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-green-600">
+              <CheckCircle className="w-6 h-6" />
+              Demo Successfully Triggered!
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+              <Smartphone className="w-8 h-8 text-green-600" />
+              <div>
+                <p className="font-semibold text-gray-900">Check Your Phone Now!</p>
+                <p className="text-sm text-gray-600">WhatsApp message sent to {successData?.phone}</p>
+              </div>
+            </div>
+            
+            <div className="space-y-2">
+              <div className="flex justify-between text-sm">
+                <span className="text-gray-600">Case ID:</span>
+                <span className="font-mono text-xs bg-gray-100 px-2 py-1 rounded">{successData?.caseId}</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-gray-600">Doctor:</span>
+                <span className="font-semibold">{successData?.doctorAssigned}</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-gray-600">Treatment:</span>
+                <span className="font-semibold">{successData?.treatmentType}</span>
+              </div>
+            </div>
+
+            <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+              <div className="flex items-start gap-3">
+                <MessageCircle className="w-6 h-6 text-blue-600 mt-0.5" />
+                <div>
+                  <p className="font-semibold text-blue-900 mb-1">You're Now the Patient!</p>
+                  <p className="text-sm text-blue-700 mb-3">
+                    Our AI agent will interact with you as if you're a real patient. Experience firsthand how we engage, educate, and convert prospects into appointments.
+                  </p>
+                  <p className="text-xs text-blue-600 font-medium">
+                    This is exactly how your patients will experience our service.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <div className="text-center">
+                <p className="text-sm text-gray-600 mb-3">
+                  Ready to get this for your dental practice?
+                </p>
+                <div className="flex gap-2">
+                  <Button
+                    onClick={() => {
+                      document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
+                      setShowSuccessModal(false);
+                    }}
+                    className="flex-1 bg-green-600 hover:bg-green-700"
+                  >
+                    Get Started Today
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => setShowSuccessModal(false)}
+                    className="flex-1"
+                  >
+                    Try Another Demo
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <style>{`
         .typing-indicator {
