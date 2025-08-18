@@ -633,17 +633,17 @@ export default function ResellersPage() {
             </Button>
           </div>
           
-          <div className="flex items-center justify-center gap-6 text-blue-100 text-sm">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-blue-100 text-sm">
             <div className="flex items-center">
-              <CheckCircle className="w-4 h-4 mr-2" />
+              <CheckCircle className="w-4 h-4 mr-2 text-green-400" />
               Operate from anywhere
             </div>
             <div className="flex items-center">
-              <CheckCircle className="w-4 h-4 mr-2" />
+              <CheckCircle className="w-4 h-4 mr-2 text-green-400" />
               Custom branded website to accept payments
             </div>
             <div className="flex items-center">
-              <CheckCircle className="w-4 h-4 mr-2" />
+              <CheckCircle className="w-4 h-4 mr-2 text-green-400" />
               No technical experience needed
             </div>
           </div>
