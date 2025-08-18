@@ -48,6 +48,10 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Built conversion-focused page with success stories, FAQ, and partner benefits
 - ✓ Extracted navbar component for consistent navigation across pages
 - ✓ Added "Partners" link in main navigation for easy access to resellers page
+- ✓ Completed 100% Arabic translation infrastructure for resellers page
+- ✓ Added 80+ translation keys covering all content sections (testimonials, FAQ, CTA)
+- ✓ All hardcoded English text replaced with t() function calls for full bilingual support
+- ✓ Language picker hidden on resellers page per user preference
 
 ## User Preferences
 
