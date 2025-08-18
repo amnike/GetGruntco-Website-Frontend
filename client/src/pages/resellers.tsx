@@ -8,6 +8,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Badge } from "@/components/ui/badge";
 import { Navbar } from "@/components/navbar";
 import { DemoModal } from "@/components/demo-modal";
+import { ResellerConsultationModal } from "@/components/reseller-consultation-modal";
 import { Footer } from "@/components/footer";
 import { 
   Calculator, 
@@ -58,10 +59,12 @@ export default function ResellersPage() {
               White-label our technology and keep 60% of all revenue.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-lg px-8 py-6">
-                Start Your Agency Today
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
+              <ResellerConsultationModal>
+                <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-lg px-8 py-6">
+                  Start Your Agency Today
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </ResellerConsultationModal>
               <DemoModal>
                 <Button size="lg" variant="outline" className="text-lg px-8 py-6">
                   View Demo
@@ -196,10 +199,12 @@ export default function ResellersPage() {
                   </div>
                   
                   <div className="text-center">
-                    <Button className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800">
-                      Start Earning This Revenue
-                      <TrendingUp className="ml-2 w-4 h-4" />
-                    </Button>
+                    <ResellerConsultationModal>
+                      <Button className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800">
+                        Start Earning This Revenue
+                        <TrendingUp className="ml-2 w-4 h-4" />
+                      </Button>
+                    </ResellerConsultationModal>
                   </div>
                 </div>
               </div>

@@ -98,6 +98,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Create new reseller consultation
+  app.post("/api/reseller-consultations", async (req, res) => {
+    try {
+      const consultationData = req.body;
+      
+      // For now, just return success - you can add database storage later
+      console.log('Reseller consultation received:', consultationData);
+      
+      res.json({ 
+        success: true, 
+        message: "Reseller consultation submitted successfully",
+        data: consultationData 
+      });
+    } catch (error) {
+      console.error('Error creating reseller consultation:', error);
+      res.status(500).json({ 
+        success: false, 
+        message: "Failed to submit reseller consultation" 
+      });
+    }
+  });
+
   // Create consultation
   app.post("/api/consultations", async (req, res) => {
     try {
