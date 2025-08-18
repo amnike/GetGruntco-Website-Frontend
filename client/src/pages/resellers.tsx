@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -27,8 +27,11 @@ import {
   Phone,
   MessageSquare,
   BarChart3,
-  Handshake
+  Handshake,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
+import useEmblaCarousel from 'embla-carousel-react';
 
 export default function ResellersPage() {
   const [calculatorData, setCalculatorData] = useState({
@@ -36,6 +39,24 @@ export default function ResellersPage() {
     avgPrice: 1000,
     conversionRate: 15
   });
+
+  // Carousel for industries section
+  const [emblaRef, emblaApi] = useEmblaCarousel({ 
+    loop: false,
+    align: 'start',
+    slidesToScroll: 1,
+    breakpoints: {
+      '(min-width: 768px)': { active: false }
+    }
+  });
+
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev()
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext()
+  }, [emblaApi]);
 
   const monthlyRevenue = calculatorData.clients * calculatorData.avgPrice;
   const yourShare = monthlyRevenue * 0.6; // 60% for reseller
@@ -296,7 +317,132 @@ export default function ResellersPage() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Mobile Carousel */}
+          <div className="md:hidden relative">
+            <div className="overflow-hidden" ref={emblaRef}>
+              <div className="flex gap-4">
+                <div className="flex-[0_0_85%] min-w-0 pl-4">
+                  <Card className="p-6 border-0 shadow-xl hover:shadow-2xl transition-all bg-white/95 backdrop-blur-sm hover:bg-white h-full">
+                    <div className="flex items-center mb-4">
+                      <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
+                        <span className="text-2xl">🍽️</span>
+                      </div>
+                      <h3 className="text-xl font-bold text-gray-900">Restaurants</h3>
+                    </div>
+                    <p className="text-gray-600 mb-3">
+                      <strong>Opportunity:</strong> Take orders instantly via WhatsApp, reduce phone wait times, automate reservations
+                    </p>
+                    <p className="text-sm text-green-600 font-semibold">
+                      Average: $297-897/month per location
+                    </p>
+                  </Card>
+                </div>
+                <div className="flex-[0_0_85%] min-w-0">
+                  <Card className="p-6 border-0 shadow-xl hover:shadow-2xl transition-all bg-white/95 backdrop-blur-sm hover:bg-white h-full">
+                    <div className="flex items-center mb-4">
+                      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                        <span className="text-2xl">🏠</span>
+                      </div>
+                      <h3 className="text-xl font-bold text-gray-900">Real Estate</h3>
+                    </div>
+                    <p className="text-gray-600 mb-3">
+                      <strong>Opportunity:</strong> Qualify leads automatically, schedule viewings, follow up with prospects without manual work
+                    </p>
+                    <p className="text-sm text-green-600 font-semibold">
+                      Average: $497-1,497/month per agent
+                    </p>
+                  </Card>
+                </div>
+                <div className="flex-[0_0_85%] min-w-0">
+                  <Card className="p-6 border-0 shadow-xl hover:shadow-2xl transition-all bg-white/95 backdrop-blur-sm hover:bg-white h-full">
+                    <div className="flex items-center mb-4">
+                      <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                        <span className="text-2xl">⚕️</span>
+                      </div>
+                      <h3 className="text-xl font-bold text-gray-900">Healthcare</h3>
+                    </div>
+                    <p className="text-gray-600 mb-3">
+                      <strong>Opportunity:</strong> Appointment scheduling, patient follow-ups, insurance verification, prescription reminders
+                    </p>
+                    <p className="text-sm text-green-600 font-semibold">
+                      Average: $597-1,997/month per practice
+                    </p>
+                  </Card>
+                </div>
+                <div className="flex-[0_0_85%] min-w-0">
+                  <Card className="p-6 border-0 shadow-xl hover:shadow-2xl transition-all bg-white/95 backdrop-blur-sm hover:bg-white h-full">
+                    <div className="flex items-center mb-4">
+                      <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                        <span className="text-2xl">💼</span>
+                      </div>
+                      <h3 className="text-xl font-bold text-gray-900">Professional Services</h3>
+                    </div>
+                    <p className="text-gray-600 mb-3">
+                      <strong>Opportunity:</strong> Lawyers, accountants, consultants - automate client intake, scheduling, and follow-ups
+                    </p>
+                    <p className="text-sm text-green-600 font-semibold">
+                      Average: $797-2,497/month per firm
+                    </p>
+                  </Card>
+                </div>
+                <div className="flex-[0_0_85%] min-w-0">
+                  <Card className="p-6 border-0 shadow-xl hover:shadow-2xl transition-all bg-white/95 backdrop-blur-sm hover:bg-white h-full">
+                    <div className="flex items-center mb-4">
+                      <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                        <span className="text-2xl">🚗</span>
+                      </div>
+                      <h3 className="text-xl font-bold text-gray-900">Automotive</h3>
+                    </div>
+                    <p className="text-gray-600 mb-3">
+                      <strong>Opportunity:</strong> Service appointments, sales inquiries, parts ordering, maintenance reminders
+                    </p>
+                    <p className="text-sm text-green-600 font-semibold">
+                      Average: $397-1,197/month per dealership
+                    </p>
+                  </Card>
+                </div>
+                <div className="flex-[0_0_85%] min-w-0 pr-4">
+                  <Card className="p-6 border-0 shadow-xl hover:shadow-2xl transition-all bg-white/95 backdrop-blur-sm hover:bg-white h-full">
+                    <div className="flex items-center mb-4">
+                      <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                        <span className="text-2xl">💇</span>
+                      </div>
+                      <h3 className="text-xl font-bold text-gray-900">Beauty & Wellness</h3>
+                    </div>
+                    <p className="text-gray-600 mb-3">
+                      <strong>Opportunity:</strong> Salons, spas, gyms - booking appointments, class schedules, membership renewals
+                    </p>
+                    <p className="text-sm text-green-600 font-semibold">
+                      Average: $297-897/month per location
+                    </p>
+                  </Card>
+                </div>
+              </div>
+            </div>
+            
+            {/* Carousel Navigation */}
+            <div className="flex justify-center mt-6 gap-4">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={scrollPrev}
+                className="bg-white/90 backdrop-blur-sm hover:bg-white border-white/50 text-gray-700"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={scrollNext}
+                className="bg-white/90 backdrop-blur-sm hover:bg-white border-white/50 text-gray-700"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </Button>
+            </div>
+          </div>
+
+          {/* Desktop Grid */}
+          <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <Card className="p-6 border-0 shadow-xl hover:shadow-2xl transition-all bg-white/95 backdrop-blur-sm hover:bg-white">
               <div className="flex items-center mb-4">
                 <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
