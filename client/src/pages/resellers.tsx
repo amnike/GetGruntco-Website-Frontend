@@ -267,6 +267,139 @@ export default function ResellersPage() {
         </div>
       </section>
 
+      {/* Target Industries */}
+      <section className="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Profitable Industries Ready for AI
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              These high-value industries are actively seeking AI automation solutions. Each represents massive revenue opportunities with proven ROI.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card className="p-6 border-0 shadow-lg hover:shadow-xl transition-all bg-white">
+              <div className="flex items-center mb-4">
+                <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
+                  <span className="text-2xl">🍽️</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Restaurants</h3>
+              </div>
+              <p className="text-gray-600 mb-3">
+                <strong>Opportunity:</strong> Take orders instantly via WhatsApp, reduce phone wait times, automate reservations
+              </p>
+              <p className="text-sm text-green-600 font-semibold">
+                Average: $297-897/month per location
+              </p>
+            </Card>
+
+            <Card className="p-6 border-0 shadow-lg hover:shadow-xl transition-all bg-white">
+              <div className="flex items-center mb-4">
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                  <span className="text-2xl">🏠</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Real Estate</h3>
+              </div>
+              <p className="text-gray-600 mb-3">
+                <strong>Opportunity:</strong> Qualify leads automatically, schedule viewings, follow up with prospects without manual work
+              </p>
+              <p className="text-sm text-green-600 font-semibold">
+                Average: $497-1,497/month per agent
+              </p>
+            </Card>
+
+            <Card className="p-6 border-0 shadow-lg hover:shadow-xl transition-all bg-white">
+              <div className="flex items-center mb-4">
+                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                  <span className="text-2xl">⚕️</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Healthcare</h3>
+              </div>
+              <p className="text-gray-600 mb-3">
+                <strong>Opportunity:</strong> Appointment scheduling, patient follow-ups, insurance verification, prescription reminders
+              </p>
+              <p className="text-sm text-green-600 font-semibold">
+                Average: $597-1,997/month per practice
+              </p>
+            </Card>
+
+            <Card className="p-6 border-0 shadow-lg hover:shadow-xl transition-all bg-white">
+              <div className="flex items-center mb-4">
+                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                  <span className="text-2xl">💼</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Professional Services</h3>
+              </div>
+              <p className="text-gray-600 mb-3">
+                <strong>Opportunity:</strong> Lawyers, accountants, consultants - automate client intake, scheduling, and follow-ups
+              </p>
+              <p className="text-sm text-green-600 font-semibold">
+                Average: $797-2,497/month per firm
+              </p>
+            </Card>
+
+            <Card className="p-6 border-0 shadow-lg hover:shadow-xl transition-all bg-white">
+              <div className="flex items-center mb-4">
+                <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                  <span className="text-2xl">🚗</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Automotive</h3>
+              </div>
+              <p className="text-gray-600 mb-3">
+                <strong>Opportunity:</strong> Service appointments, sales inquiries, parts ordering, maintenance reminders
+              </p>
+              <p className="text-sm text-green-600 font-semibold">
+                Average: $397-1,197/month per dealership
+              </p>
+            </Card>
+
+            <Card className="p-6 border-0 shadow-lg hover:shadow-xl transition-all bg-white">
+              <div className="flex items-center mb-4">
+                <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                  <span className="text-2xl">💇</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Beauty & Wellness</h3>
+              </div>
+              <p className="text-gray-600 mb-3">
+                <strong>Opportunity:</strong> Salons, spas, gyms - booking appointments, class schedules, membership renewals
+              </p>
+              <p className="text-sm text-green-600 font-semibold">
+                Average: $297-897/month per location
+              </p>
+            </Card>
+          </div>
+
+          <div className="text-center mt-12">
+            <Card className="inline-block p-6 bg-gradient-to-r from-green-50 to-blue-50 border-0">
+              <div className="flex items-center justify-center mb-4">
+                <Target className="w-8 h-8 text-green-600 mr-3" />
+                <h3 className="text-2xl font-bold text-gray-900">Why These Industries Pay Premium</h3>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6 text-left max-w-4xl">
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-2">High Customer Volume</h4>
+                  <p className="text-gray-600">These businesses handle hundreds of customer interactions daily - perfect for AI automation ROI</p>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-2">Proven Pain Points</h4>
+                  <p className="text-gray-600">Missed calls, scheduling conflicts, and manual follow-ups cost them thousands monthly</p>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-2">Immediate ROI</h4>
+                  <p className="text-gray-600">Most see 3-5x return within 30 days through reduced staff costs and increased bookings</p>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-2">Repeat Revenue</h4>
+                  <p className="text-gray-600">Once implemented, these businesses rarely cancel - leading to predictable monthly income</p>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Success Stories */}
       <section className="py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
