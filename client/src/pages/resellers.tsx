@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -42,7 +42,7 @@ export default function ResellersPage() {
 
   // Carousel for industries section
   const [emblaRef, emblaApi] = useEmblaCarousel({ 
-    loop: false,
+    loop: true,
     align: 'start',
     slidesToScroll: 1,
     breakpoints: {
@@ -56,6 +56,36 @@ export default function ResellersPage() {
 
   const scrollNext = useCallback(() => {
     if (emblaApi) emblaApi.scrollNext()
+  }, [emblaApi]);
+
+  // Auto-scroll functionality
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    const autoScroll = setInterval(() => {
+      emblaApi.scrollNext();
+    }, 4000); // Auto-scroll every 4 seconds
+
+    // Pause auto-scroll when user interacts
+    const stopAutoScroll = () => clearInterval(autoScroll);
+    const startAutoScroll = () => {
+      clearInterval(autoScroll);
+      setTimeout(() => {
+        const newAutoScroll = setInterval(() => {
+          emblaApi.scrollNext();
+        }, 4000);
+        return () => clearInterval(newAutoScroll);
+      }, 8000); // Resume after 8 seconds of no interaction
+    };
+
+    emblaApi.on('pointerDown', stopAutoScroll);
+    emblaApi.on('select', startAutoScroll);
+
+    return () => {
+      clearInterval(autoScroll);
+      emblaApi.off('pointerDown', stopAutoScroll);
+      emblaApi.off('select', startAutoScroll);
+    };
   }, [emblaApi]);
 
   const monthlyRevenue = calculatorData.clients * calculatorData.avgPrice;
