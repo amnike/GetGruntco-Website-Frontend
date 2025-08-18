@@ -31,7 +31,7 @@ import {
 export default function ResellersPage() {
   const [calculatorData, setCalculatorData] = useState({
     clients: 10,
-    avgPrice: 99,
+    avgPrice: 1000,
     conversionRate: 15
   });
 
