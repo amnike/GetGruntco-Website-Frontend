@@ -16,24 +16,7 @@ interface Message {
   sender: "user" | "agent";
 }
 
-// Available outbound scenarios from API
-const OUTBOUND_SCENARIOS = [
-  {
-    id: "crown-treatment-followup",
-    displayName: "Crown Treatment Follow-up",
-    description: "Patient interested in crown treatment but concerned about cost"
-  },
-  {
-    id: "root-canal-followup", 
-    displayName: "Root Canal Follow-up",
-    description: "Patient has dental anxiety about root canal procedure"
-  },
-  {
-    id: "cleaning-preventive",
-    displayName: "Preventive Cleaning", 
-    description: "Patient wants cleaning but has scheduling constraints"
-  }
-];
+// Outbound scenarios are now handled via live API calls only
 
 export function DemoInterface() {
   const { t } = useLanguage();
@@ -51,8 +34,6 @@ export function DemoInterface() {
     queryKey: ["/api/demo-scenarios", { type: "inbound" }],
     enabled: demoPath === "inbound",
   });
-
-  // No longer needed - using live API instead of database scenarios
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -202,20 +183,17 @@ export function DemoInterface() {
     { 
       id: "crown-treatment-followup", 
       titleKey: "crown-followup-title", 
-      descKey: "crown-followup-desc",
-      displayName: "Crown Treatment Follow-up"
+      descKey: "crown-followup-desc"
     },
     { 
       id: "root-canal-followup", 
       titleKey: "root-canal-title", 
-      descKey: "root-canal-desc",
-      displayName: "Root Canal Follow-up"
+      descKey: "root-canal-desc"
     },
     { 
       id: "cleaning-preventive", 
       titleKey: "cleaning-title", 
-      descKey: "cleaning-desc",
-      displayName: "Preventive Cleaning"
+      descKey: "cleaning-desc"
     },
   ];
 
@@ -321,10 +299,10 @@ export function DemoInterface() {
                       <div className="w-full overflow-hidden flex items-center justify-between">
                         <div>
                           <div className="font-semibold mb-1 text-sm sm:text-base leading-tight break-words">
-                            {option.displayName}
+                            {t(option.titleKey as any)}
                           </div>
                           <div className="text-gray-600 text-xs sm:text-sm leading-tight break-words whitespace-normal">
-                            {t("click-followup")}
+                            {t(option.descKey as any)}
                           </div>
                         </div>
                         {isSubmitting && (
