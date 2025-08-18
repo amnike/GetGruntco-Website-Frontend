@@ -53,7 +53,7 @@ export default function ResellersPage() {
               Start Your Own AI Agency
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-              Launch a profitable AI automation business with our proven dental practice communication platform. 
+              Launch a profitable AI automation business with our proven customer communication platform. 
               White-label our technology and keep 60% of all revenue.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -120,7 +120,7 @@ export default function ResellersPage() {
                 {/* Input Controls */}
                 <div className="space-y-6">
                   <div>
-                    <Label htmlFor="clients">Number of Dental Clients</Label>
+                    <Label htmlFor="clients">Number of Business Clients</Label>
                     <Input
                       id="clients"
                       type="number"
@@ -229,7 +229,7 @@ export default function ResellersPage() {
                 <MessageSquare className="w-8 h-8 text-green-600" />
               </div>
               <h3 className="text-xl font-semibold mb-2">AI Technology</h3>
-              <p className="text-gray-600">Advanced conversational AI for WhatsApp, SMS, and voice communication.</p>
+              <p className="text-gray-600">Advanced conversational AI for WhatsApp, SMS, iMessage, and voice communication.</p>
             </div>
             
             <div className="text-center">
@@ -261,7 +261,7 @@ export default function ResellersPage() {
                 <Target className="w-8 h-8 text-teal-600" />
               </div>
               <h3 className="text-xl font-semibold mb-2">Lead Generation</h3>
-              <p className="text-gray-600">Proven lead generation strategies and tools to find dental practice prospects.</p>
+              <p className="text-gray-600">Proven lead generation strategies and tools to find high-value business prospects.</p>
             </div>
           </div>
         </div>
@@ -287,7 +287,7 @@ export default function ResellersPage() {
                 </div>
               </div>
               <blockquote className="text-gray-600 mb-4">
-                "In 6 months, I went from zero to $15K monthly recurring revenue. The white-label platform and training made it possible to scale quickly."
+                "In 6 months, I went from zero to $15K monthly recurring revenue. The white-label platform and training made it possible to scale quickly across multiple industries."
               </blockquote>
               <div className="flex items-center">
                 <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
@@ -307,7 +307,7 @@ export default function ResellersPage() {
                 </div>
               </div>
               <blockquote className="text-gray-600 mb-4">
-                "The dental industry was hungry for this solution. I closed 20 clients in my first quarter with their proven sales process."
+                "Small businesses were hungry for this solution. I closed 20 clients in my first quarter with their proven sales process."
               </blockquote>
               <div className="flex items-center">
                 <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
@@ -315,7 +315,7 @@ export default function ResellersPage() {
                 </div>
                 <div>
                   <div className="font-semibold">Jennifer Rodriguez</div>
-                  <div className="text-sm text-gray-500">Healthcare Technology Consultant</div>
+                  <div className="text-sm text-gray-500">Business Technology Consultant</div>
                 </div>
               </div>
             </Card>
@@ -433,16 +433,16 @@ export default function ResellersPage() {
             </AccordionItem>
 
             <AccordionItem value="lead-generation">
-              <AccordionTrigger className="text-left">How do I find dental practice clients?</AccordionTrigger>
+              <AccordionTrigger className="text-left">How do I find business clients?</AccordionTrigger>
               <AccordionContent>
-                We provide a complete lead generation system including: targeted prospect lists, email templates, LinkedIn outreach scripts, referral programs, and proven cold calling methodologies. Plus ongoing coaching on sales techniques.
+                We provide a complete lead generation system including: targeted prospect lists, email templates, LinkedIn outreach scripts, referral programs, and proven cold calling methodologies. Plus ongoing coaching on sales techniques across multiple industries.
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem value="competition">
               <AccordionTrigger className="text-left">How do I compete with other AI solutions?</AccordionTrigger>
               <AccordionContent>
-                Our platform is specifically built for dental practices with industry-specific features, compliance, and integrations. Most generic AI tools can't handle the nuances of dental communication, scheduling, and patient follow-up.
+                Our platform is specifically built for customer-facing businesses with industry-specific features, compliance, and integrations. Most generic AI tools can't handle the nuances of business communication, scheduling, and customer follow-up.
               </AccordionContent>
             </AccordionItem>
 
