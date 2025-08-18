@@ -636,15 +636,15 @@ export default function ResellersPage() {
           <div className="flex items-center justify-center gap-6 text-blue-100 text-sm">
             <div className="flex items-center">
               <CheckCircle className="w-4 h-4 mr-2" />
-              No Long-term Contracts
+              No Franchise Fees
             </div>
             <div className="flex items-center">
               <CheckCircle className="w-4 h-4 mr-2" />
-              24/7 Support Included
+              Complete Training Included
             </div>
             <div className="flex items-center">
               <CheckCircle className="w-4 h-4 mr-2" />
-              90-Day Money Back Guarantee
+              60% Revenue Share Guaranteed
             </div>
           </div>
         </div>
