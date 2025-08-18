@@ -35,6 +35,11 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Updated contact information from Dubai office to USA office with new address and phone number
 - ✓ Changed copyright to "© 2025 DentalSales AI by Grunt. All rights reserved." for both languages
 - ✓ Fixed footer logo and copyright to stay LTR in both English and Arabic versions
+- ✓ Implemented live API integration for Outbound Demo section
+- ✓ Wired up real API calls to https://app.getgrunt.co/api/demo/trigger-scenario
+- ✓ Added three live scenario options: Crown Treatment Follow-up, Root Canal Follow-up, Preventive Cleaning
+- ✓ Real WhatsApp messages now sent to user's phone number upon scenario trigger
+- ✓ Removed old database-based outbound scenarios in favor of live API integration
 
 ## User Preferences
 
@@ -74,16 +79,23 @@ The application uses three main tables:
 - **leads**: Customer lead information captured from demo interactions
 
 ### API Endpoints
-- `GET /api/demo-scenarios` - Retrieve demo scenarios by type
+- `GET /api/demo-scenarios` - Retrieve inbound demo scenarios only (outbound uses live API)
 - `POST /api/demo-scenarios` - Create new demo scenarios
 - `POST /api/leads` - Create new leads from demo interactions
 - `GET /api/leads` - Retrieve lead information
 - `POST /api/create-payment-intent` - Create Stripe payment intent and customer for setup fee
 - `POST /api/confirm-payment` - Confirm payment and create subscription with 7-day trial
 
+### External Live API Integration
+- **Outbound Demo API**: `https://app.getgrunt.co/api/demo/trigger-scenario`
+- **Method**: POST with `patientName`, `patientPhone`, `scenario` parameters
+- **Scenarios**: `crown-treatment-followup`, `root-canal-followup`, `cleaning-preventive`
+- **Functionality**: Triggers real WhatsApp messages to users, creates case records in external system
+
 ### Frontend Features
 - **Landing Page**: Multi-section marketing page with hero, benefits, testimonials, pricing, and FAQ
-- **Demo Interface**: Interactive chat simulation for inbound and outbound scenarios
+- **Demo Interface**: Interactive chat simulation for inbound scenarios + live API integration for outbound scenarios
+- **Live Outbound Demo**: Real-time API integration that sends actual WhatsApp messages to users
 - **Language Support**: English and Arabic with automatic RTL layout switching
 - **Responsive Design**: Mobile-first approach with Tailwind CSS
 
@@ -94,13 +106,15 @@ The application uses three main tables:
 
 ## Data Flow
 
-1. **Demo Scenarios**: Pre-populated scenarios are loaded from the database or memory storage
-2. **User Interaction**: Users select demo type (inbound/outbound) and specific scenarios
-3. **Chat Simulation**: Frontend simulates typing and conversation flow based on scenario data
-4. **Lead Capture**: User information is collected and sent to the backend
-5. **Data Persistence**: Leads are stored in the database for follow-up
-6. **Payment Processing**: Stripe handles setup fee payment and creates subscription
-7. **Subscription Management**: Automatic monthly billing begins 7 days after setup fee payment
+1. **Inbound Demo Scenarios**: Pre-populated scenarios are loaded from the database
+2. **Outbound Demo Integration**: Live API calls to external system for real scenario triggers
+3. **User Interaction**: Users select demo type and scenarios (inbound: simulated, outbound: live API)
+4. **Live API Processing**: For outbound demos, real case records created and WhatsApp messages sent
+5. **Chat Simulation**: Inbound demos use frontend simulation with conversation flow
+6. **Lead Capture**: User information is collected and sent to the backend
+7. **Data Persistence**: Leads are stored in the database for follow-up
+8. **Payment Processing**: Stripe handles setup fee payment and creates subscription
+9. **Subscription Management**: Automatic monthly billing begins 7 days after setup fee payment
 
 ## External Dependencies
 

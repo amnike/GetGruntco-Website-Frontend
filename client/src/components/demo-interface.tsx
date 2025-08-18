@@ -52,10 +52,7 @@ export function DemoInterface() {
     enabled: demoPath === "inbound",
   });
 
-  const { data: outboundScenarios = [] } = useQuery<DemoScenario[]>({
-    queryKey: ["/api/demo-scenarios", { type: "outbound" }],
-    enabled: demoPath === "outbound",
-  });
+  // No longer needed - using live API instead of database scenarios
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -191,6 +188,8 @@ export function DemoInterface() {
     setSelectedScenario("");
     setMessages([]);
     setFormData({ name: "", phone: "", scenario: "" });
+    setIsSubmitting(false);
+    setApiResponse(null);
   };
 
   const inboundScenarioOptions = [
