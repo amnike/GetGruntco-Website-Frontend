@@ -37,7 +37,7 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Fixed footer logo and copyright to stay LTR in both English and Arabic versions
 - ✓ Implemented live API integration for Outbound Demo section
 - ✓ Wired up real API calls to https://app.getgrunt.co/api/demo/trigger-scenario
-- ✓ Added three live scenario options: Crown Treatment Follow-up, Root Canal Follow-up, Preventive Cleaning
+- ✓ Added two live scenario options: Crown Treatment Follow-up, Root Canal Follow-up
 - ✓ Real WhatsApp messages now sent to user's phone number upon scenario trigger
 - ✓ Removed old database-based outbound scenarios in favor of live API integration
 - ✓ Fixed CORS issues by creating backend proxy route for external API calls

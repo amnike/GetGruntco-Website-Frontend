@@ -176,11 +176,6 @@ export function DemoInterface() {
       titleKey: "root-canal-title", 
       descKey: "root-canal-desc"
     },
-    { 
-      id: "cleaning-preventive", 
-      titleKey: "cleaning-title", 
-      descKey: "cleaning-desc"
-    },
   ];
 
   return (
