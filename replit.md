@@ -43,6 +43,11 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Fixed CORS issues by creating backend proxy route for external API calls
 - ✓ Eliminated chat interface from outbound demos - now shows only toast notifications
 - ✓ Clean separation: inbound demos show chat simulation, outbound demos trigger live API only
+- ✓ Created comprehensive resellers/white-label partner landing page at /resellers
+- ✓ Added interactive profit calculator showing 60/40 revenue split
+- ✓ Built conversion-focused page with success stories, FAQ, and partner benefits
+- ✓ Extracted navbar component for consistent navigation across pages
+- ✓ Added "Partners" link in main navigation for easy access to resellers page
 
 ## User Preferences
 
@@ -99,8 +104,10 @@ The application uses three main tables:
 - **Landing Page**: Multi-section marketing page with hero, benefits, testimonials, pricing, and FAQ
 - **Demo Interface**: Interactive chat simulation for inbound scenarios + live API integration for outbound scenarios
 - **Live Outbound Demo**: Real-time API integration that sends actual WhatsApp messages to users
+- **Resellers Page**: Comprehensive white-label partner program page with profit calculator and conversion elements
 - **Language Support**: English and Arabic with automatic RTL layout switching
 - **Responsive Design**: Mobile-first approach with Tailwind CSS
+- **Navigation**: Unified navbar component with Partners link for resellers program
 
 ### UI Components
 - Comprehensive component library using shadcn/ui
