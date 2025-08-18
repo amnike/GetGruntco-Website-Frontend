@@ -32,8 +32,10 @@ import {
   ChevronRight
 } from "lucide-react";
 import useEmblaCarousel from 'embla-carousel-react';
+import { useLanguage } from "@/hooks/use-language";
 
 export default function ResellersPage() {
+  const { language, t } = useLanguage();
   const [calculatorData, setCalculatorData] = useState({
     clients: 10,
     avgPrice: 1000,
@@ -142,14 +144,13 @@ export default function ResellersPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <Badge className="mb-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2">
-              🚀 No Technical Experience Required
+              🚀 {t('reseller-hero-badge')}
             </Badge>
             <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 bg-clip-text text-transparent mb-6">
-              Start Your Own AI Agency
+              {t('reseller-hero-title')}
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-              Launch a profitable AI automation business with our proven customer communication platform. 
-              White-label our technology and keep 60% of all revenue.
+              {t('reseller-hero-subtitle')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <ResellerConsultationModal>
@@ -172,24 +173,24 @@ export default function ResellersPage() {
               <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <DollarSign className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-xl font-bold mb-2">60% Revenue Share</h3>
-              <p className="text-gray-600">Keep 60% of all monthly recurring revenue. We handle the technology, you focus on sales.</p>
+              <h3 className="text-xl font-bold mb-2">{t('reseller-revenue-share-title')}</h3>
+              <p className="text-gray-600">{t('reseller-revenue-share-desc')}</p>
             </Card>
             
             <Card className="text-center p-6 border-0 shadow-lg hover:shadow-xl transition-all">
               <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Shield className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Full White Label</h3>
-              <p className="text-gray-600">Your brand, your clients, your pricing. Complete ownership of customer relationships.</p>
+              <h3 className="text-xl font-bold mb-2">{t('reseller-white-label-title')}</h3>
+              <p className="text-gray-600">{t('reseller-white-label-desc')}</p>
             </Card>
             
             <Card className="text-center p-6 border-0 shadow-lg hover:shadow-xl transition-all">
               <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Zap className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Quick Setup</h3>
-              <p className="text-gray-600">Launch in 48 hours with full training, marketing materials, and technical support.</p>
+              <h3 className="text-xl font-bold mb-2">{t('reseller-quick-setup-title')}</h3>
+              <p className="text-gray-600">{t('reseller-quick-setup-desc')}</p>
             </Card>
           </div>
         </div>
@@ -200,10 +201,10 @@ export default function ResellersPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Calculate Your Potential Revenue
+              {t('reseller-calculator-title')}
             </h2>
             <p className="text-lg text-gray-600">
-              See how much you could earn as a white-label partner
+              {t('reseller-calculator-subtitle')}
             </p>
           </div>
 
@@ -219,7 +220,7 @@ export default function ResellersPage() {
                 {/* Input Controls */}
                 <div className="space-y-6">
                   <div>
-                    <Label htmlFor="clients">Number of Business Clients</Label>
+                    <Label htmlFor="clients">{t('reseller-clients-label')}</Label>
                     <Input
                       id="clients"
                       type="number"
@@ -231,7 +232,7 @@ export default function ResellersPage() {
                   </div>
                   
                   <div>
-                    <Label htmlFor="price">Average Monthly Price ($)</Label>
+                    <Label htmlFor="price">{t('reseller-avg-price-label')}</Label>
                     <Input
                       id="price"
                       type="number"
@@ -243,7 +244,7 @@ export default function ResellersPage() {
                   </div>
                   
                   <div>
-                    <Label htmlFor="conversion">Lead Conversion Rate (%)</Label>
+                    <Label htmlFor="conversion">{t('reseller-conversion-label')}</Label>
                     <Select 
                       value={calculatorData.conversionRate.toString()} 
                       onValueChange={(value) => setCalculatorData(prev => ({ ...prev, conversionRate: parseInt(value) }))}
@@ -264,28 +265,28 @@ export default function ResellersPage() {
                 {/* Results */}
                 <div className="space-y-6">
                   <div className="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg">
-                    <h3 className="text-lg font-semibold text-green-800 mb-4">Your Revenue Share (60%)</h3>
+                    <h3 className="text-lg font-semibold text-green-800 mb-4">{t('reseller-your-share')}</h3>
                     <div className="space-y-3">
                       <div className="flex justify-between">
-                        <span className="text-green-700">Monthly Revenue:</span>
+                        <span className="text-green-700">{t('reseller-monthly-revenue')}</span>
                         <span className="font-bold text-green-800">${yourShare.toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-green-700">Annual Revenue:</span>
+                        <span className="text-green-700">{t('reseller-annual-revenue')}</span>
                         <span className="font-bold text-green-800">${annualRevenue.toLocaleString()}</span>
                       </div>
                     </div>
                   </div>
                   
                   <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg">
-                    <h3 className="text-lg font-semibold text-blue-800 mb-4">Total Client Revenue</h3>
+                    <h3 className="text-lg font-semibold text-blue-800 mb-4">{t('reseller-total-revenue')}</h3>
                     <div className="space-y-3">
                       <div className="flex justify-between">
                         <span className="text-blue-700">Monthly Total:</span>
                         <span className="font-bold text-blue-800">${monthlyRevenue.toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-blue-700">Our Share (40%):</span>
+                        <span className="text-blue-700">{t('reseller-our-share')}:</span>
                         <span className="font-bold text-blue-800">${ourShare.toLocaleString()}</span>
                       </div>
                     </div>
@@ -294,7 +295,7 @@ export default function ResellersPage() {
                   <div className="text-center">
                     <ResellerConsultationModal>
                       <Button className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800">
-                        Start Earning This Revenue
+                        {t('reseller-start-earning')}
                         <TrendingUp className="ml-2 w-4 h-4" />
                       </Button>
                     </ResellerConsultationModal>
@@ -311,10 +312,10 @@ export default function ResellersPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Everything You Need to Succeed
+              {t('reseller-everything-title')}
             </h2>
             <p className="text-lg text-gray-600">
-              Complete business-in-a-box solution for launching your AI agency
+              {t('reseller-everything-subtitle')}
             </p>
           </div>
 
@@ -323,48 +324,48 @@ export default function ResellersPage() {
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Building className="w-8 h-8 text-blue-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">White-Label Platform</h3>
-              <p className="text-gray-600">Complete rebrandable platform with your logo, colors, and domain.</p>
+              <h3 className="text-xl font-semibold mb-2">{t('reseller-white-label-platform')}</h3>
+              <p className="text-gray-600">{t('reseller-white-label-platform-desc')}</p>
             </div>
             
             <div className="text-center">
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <MessageSquare className="w-8 h-8 text-green-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">AI Technology</h3>
-              <p className="text-gray-600">Advanced conversational AI for WhatsApp, SMS, iMessage, and voice communication.</p>
+              <h3 className="text-xl font-semibold mb-2">{t('reseller-ai-technology')}</h3>
+              <p className="text-gray-600">{t('reseller-ai-technology-desc')}</p>
             </div>
             
             <div className="text-center">
               <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Users className="w-8 h-8 text-purple-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Sales Training</h3>
-              <p className="text-gray-600">Complete sales methodology, scripts, and ongoing coaching program.</p>
+              <h3 className="text-xl font-semibold mb-2">{t('reseller-sales-training')}</h3>
+              <p className="text-gray-600">{t('reseller-sales-training-desc')}</p>
             </div>
             
             <div className="text-center">
               <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <BarChart3 className="w-8 h-8 text-orange-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Marketing Materials</h3>
-              <p className="text-gray-600">Ready-to-use websites, presentations, case studies, and sales collateral.</p>
+              <h3 className="text-xl font-semibold mb-2">{t('reseller-marketing-materials')}</h3>
+              <p className="text-gray-600">{t('reseller-marketing-materials-desc')}</p>
             </div>
             
             <div className="text-center">
               <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Phone className="w-8 h-8 text-red-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">24/7 Technical Support</h3>
-              <p className="text-gray-600">Dedicated support team for you and your clients with guaranteed response times.</p>
+              <h3 className="text-xl font-semibold mb-2">{t('reseller-technical-support')}</h3>
+              <p className="text-gray-600">{t('reseller-technical-support-desc')}</p>
             </div>
             
             <div className="text-center">
               <div className="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Target className="w-8 h-8 text-teal-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Lead Generation</h3>
-              <p className="text-gray-600">Proven lead generation strategies and tools to find high-value business prospects.</p>
+              <h3 className="text-xl font-semibold mb-2">{t('reseller-lead-generation')}</h3>
+              <p className="text-gray-600">{t('reseller-lead-generation-desc')}</p>
             </div>
           </div>
         </div>
@@ -378,13 +379,13 @@ export default function ResellersPage() {
               <span className="text-white font-semibold text-sm uppercase tracking-wide">Revenue Opportunities</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Profitable Industries Ready for AI
+              {t('reseller-industries-title')}
             </h2>
             <p className="text-xl text-blue-100 max-w-3xl mx-auto leading-relaxed">
-              These high-value industries are actively seeking AI automation solutions. Each represents massive revenue opportunities with proven ROI.
+              {t('reseller-industries-subtitle')}
             </p>
             <div className="mt-8 bg-white/10 backdrop-blur-sm rounded-lg p-4 inline-block">
-              <p className="text-white font-semibold">💰 Average Partner Revenue: $10K-$50K+ monthly</p>
+              <p className="text-white font-semibold">💰 {t('reseller-industries-revenue')}</p>
             </div>
           </div>
 
@@ -398,13 +399,13 @@ export default function ResellersPage() {
                       <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
                         <span className="text-2xl">🍽️</span>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900">Restaurants</h3>
+                      <h3 className="text-xl font-bold text-gray-900">{t('reseller-restaurants')}</h3>
                     </div>
                     <p className="text-gray-600 mb-3">
-                      <strong>Opportunity:</strong> Take orders instantly via WhatsApp, reduce phone wait times, automate reservations
+                      {t('reseller-restaurants-desc')}
                     </p>
                     <p className="text-sm text-green-600 font-semibold">
-                      Average: $297-897/month per location
+                      {t('reseller-restaurants-avg')}
                     </p>
                   </Card>
                 </div>
@@ -414,13 +415,13 @@ export default function ResellersPage() {
                       <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
                         <span className="text-2xl">🏠</span>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900">Real Estate</h3>
+                      <h3 className="text-xl font-bold text-gray-900">{t('reseller-real-estate')}</h3>
                     </div>
                     <p className="text-gray-600 mb-3">
-                      <strong>Opportunity:</strong> Qualify leads automatically, schedule viewings, follow up with prospects without manual work
+                      {t('reseller-real-estate-desc')}
                     </p>
                     <p className="text-sm text-green-600 font-semibold">
-                      Average: $497-1,497/month per agent
+                      {t('reseller-real-estate-avg')}
                     </p>
                   </Card>
                 </div>
@@ -430,13 +431,13 @@ export default function ResellersPage() {
                       <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
                         <span className="text-2xl">⚕️</span>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900">Healthcare</h3>
+                      <h3 className="text-xl font-bold text-gray-900">{t('reseller-healthcare')}</h3>
                     </div>
                     <p className="text-gray-600 mb-3">
-                      <strong>Opportunity:</strong> Appointment scheduling, patient follow-ups, insurance verification, prescription reminders
+                      {t('reseller-healthcare-desc')}
                     </p>
                     <p className="text-sm text-green-600 font-semibold">
-                      Average: $597-1,997/month per practice
+                      {t('reseller-healthcare-avg')}
                     </p>
                   </Card>
                 </div>
@@ -446,13 +447,13 @@ export default function ResellersPage() {
                       <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
                         <span className="text-2xl">💼</span>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900">Professional Services</h3>
+                      <h3 className="text-xl font-bold text-gray-900">{t('reseller-professional')}</h3>
                     </div>
                     <p className="text-gray-600 mb-3">
-                      <strong>Opportunity:</strong> Lawyers, accountants, consultants - automate client intake, scheduling, and follow-ups
+                      {t('reseller-professional-desc')}
                     </p>
                     <p className="text-sm text-green-600 font-semibold">
-                      Average: $797-2,497/month per firm
+                      {t('reseller-professional-avg')}
                     </p>
                   </Card>
                 </div>
@@ -462,13 +463,13 @@ export default function ResellersPage() {
                       <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
                         <span className="text-2xl">🚗</span>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900">Automotive</h3>
+                      <h3 className="text-xl font-bold text-gray-900">{t('reseller-automotive')}</h3>
                     </div>
                     <p className="text-gray-600 mb-3">
-                      <strong>Opportunity:</strong> Service appointments, sales inquiries, parts ordering, maintenance reminders
+                      {t('reseller-automotive-desc')}
                     </p>
                     <p className="text-sm text-green-600 font-semibold">
-                      Average: $397-1,197/month per dealership
+                      {t('reseller-automotive-avg')}
                     </p>
                   </Card>
                 </div>
@@ -478,13 +479,13 @@ export default function ResellersPage() {
                       <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
                         <span className="text-2xl">💇</span>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900">Beauty & Wellness</h3>
+                      <h3 className="text-xl font-bold text-gray-900">{t('reseller-beauty')}</h3>
                     </div>
                     <p className="text-gray-600 mb-3">
-                      <strong>Opportunity:</strong> Salons, spas, gyms - booking appointments, class schedules, membership renewals
+                      {t('reseller-beauty-desc')}
                     </p>
                     <p className="text-sm text-green-600 font-semibold">
-                      Average: $297-897/month per location
+                      {t('reseller-beauty-avg')}
                     </p>
                   </Card>
                 </div>
@@ -522,13 +523,13 @@ export default function ResellersPage() {
                       <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
                         <span className="text-2xl">🍽️</span>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900">Restaurants</h3>
+                      <h3 className="text-xl font-bold text-gray-900">{t('reseller-restaurants')}</h3>
                     </div>
                     <p className="text-gray-600 mb-3">
-                      <strong>Opportunity:</strong> Take orders instantly via WhatsApp, reduce phone wait times, automate reservations
+                      {t('reseller-restaurants-desc')}
                     </p>
                     <p className="text-sm text-green-600 font-semibold">
-                      Average: $297-897/month per location
+                      {t('reseller-restaurants-avg')}
                     </p>
                   </Card>
                 </div>
@@ -538,13 +539,13 @@ export default function ResellersPage() {
                       <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
                         <span className="text-2xl">🏠</span>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900">Real Estate</h3>
+                      <h3 className="text-xl font-bold text-gray-900">{t('reseller-real-estate')}</h3>
                     </div>
                     <p className="text-gray-600 mb-3">
-                      <strong>Opportunity:</strong> Qualify leads automatically, schedule viewings, follow up with prospects without manual work
+                      {t('reseller-real-estate-desc')}
                     </p>
                     <p className="text-sm text-green-600 font-semibold">
-                      Average: $497-1,497/month per agent
+                      {t('reseller-real-estate-avg')}
                     </p>
                   </Card>
                 </div>
@@ -554,13 +555,13 @@ export default function ResellersPage() {
                       <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
                         <span className="text-2xl">⚕️</span>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900">Healthcare</h3>
+                      <h3 className="text-xl font-bold text-gray-900">{t('reseller-healthcare')}</h3>
                     </div>
                     <p className="text-gray-600 mb-3">
-                      <strong>Opportunity:</strong> Appointment scheduling, patient follow-ups, insurance verification, prescription reminders
+                      {t('reseller-healthcare-desc')}
                     </p>
                     <p className="text-sm text-green-600 font-semibold">
-                      Average: $597-1,997/month per practice
+                      {t('reseller-healthcare-avg')}
                     </p>
                   </Card>
                 </div>
@@ -570,13 +571,13 @@ export default function ResellersPage() {
                       <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
                         <span className="text-2xl">💼</span>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900">Professional Services</h3>
+                      <h3 className="text-xl font-bold text-gray-900">{t('reseller-professional')}</h3>
                     </div>
                     <p className="text-gray-600 mb-3">
-                      <strong>Opportunity:</strong> Lawyers, accountants, consultants - automate client intake, scheduling, and follow-ups
+                      {t('reseller-professional-desc')}
                     </p>
                     <p className="text-sm text-green-600 font-semibold">
-                      Average: $797-2,497/month per firm
+                      {t('reseller-professional-avg')}
                     </p>
                   </Card>
                 </div>
@@ -586,13 +587,13 @@ export default function ResellersPage() {
                       <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
                         <span className="text-2xl">🚗</span>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900">Automotive</h3>
+                      <h3 className="text-xl font-bold text-gray-900">{t('reseller-automotive')}</h3>
                     </div>
                     <p className="text-gray-600 mb-3">
-                      <strong>Opportunity:</strong> Service appointments, sales inquiries, parts ordering, maintenance reminders
+                      {t('reseller-automotive-desc')}
                     </p>
                     <p className="text-sm text-green-600 font-semibold">
-                      Average: $397-1,197/month per dealership
+                      {t('reseller-automotive-avg')}
                     </p>
                   </Card>
                 </div>
@@ -602,13 +603,13 @@ export default function ResellersPage() {
                       <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
                         <span className="text-2xl">💇</span>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900">Beauty & Wellness</h3>
+                      <h3 className="text-xl font-bold text-gray-900">{t('reseller-beauty')}</h3>
                     </div>
                     <p className="text-gray-600 mb-3">
-                      <strong>Opportunity:</strong> Salons, spas, gyms - booking appointments, class schedules, membership renewals
+                      {t('reseller-beauty-desc')}
                     </p>
                     <p className="text-sm text-green-600 font-semibold">
-                      Average: $297-897/month per location
+                      {t('reseller-beauty-avg')}
                     </p>
                   </Card>
                 </div>
@@ -640,24 +641,24 @@ export default function ResellersPage() {
             <Card className="inline-block p-6 bg-gradient-to-r from-green-50 to-blue-50 border-0">
               <div className="flex items-center justify-center mb-4">
                 <Target className="w-8 h-8 text-green-600 mr-3" />
-                <h3 className="text-2xl font-bold text-gray-900">Why These Industries Pay Premium</h3>
+                <h3 className="text-2xl font-bold text-gray-900">{t('reseller-why-premium-title')}</h3>
               </div>
               <div className="grid md:grid-cols-2 gap-6 text-left max-w-4xl">
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">High Customer Volume</h4>
-                  <p className="text-gray-600">These businesses handle hundreds of customer interactions daily - perfect for AI automation ROI</p>
+                  <h4 className="font-semibold text-gray-900 mb-2">{t('reseller-high-volume')}</h4>
+                  <p className="text-gray-600">{t('reseller-high-volume-desc')}</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Proven Pain Points</h4>
-                  <p className="text-gray-600">Missed calls, scheduling conflicts, and manual follow-ups cost them thousands monthly</p>
+                  <h4 className="font-semibold text-gray-900 mb-2">{t('reseller-proven-pain')}</h4>
+                  <p className="text-gray-600">{t('reseller-proven-pain-desc')}</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Immediate ROI</h4>
-                  <p className="text-gray-600">Most see 3-5x return within 30 days through reduced staff costs and increased bookings</p>
+                  <h4 className="font-semibold text-gray-900 mb-2">{t('reseller-immediate-roi')}</h4>
+                  <p className="text-gray-600">{t('reseller-immediate-roi-desc')}</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Repeat Revenue</h4>
-                  <p className="text-gray-600">Once implemented, these businesses rarely cancel - leading to predictable monthly income</p>
+                  <h4 className="font-semibold text-gray-900 mb-2">{t('reseller-repeat-revenue')}</h4>
+                  <p className="text-gray-600">{t('reseller-repeat-revenue-desc')}</p>
                 </div>
               </div>
             </Card>
@@ -670,10 +671,10 @@ export default function ResellersPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Partner Success Stories
+              {t('reseller-success-title')}
             </h2>
             <p className="text-lg text-gray-600">
-              See how our partners are building profitable AI agencies
+              {t('reseller-success-subtitle')}
             </p>
           </div>
 
@@ -746,10 +747,10 @@ export default function ResellersPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              How to Get Started
+              {t('reseller-how-works-title')}
             </h2>
             <p className="text-lg text-gray-600">
-              Simple 4-step process to launch your AI agency
+              {t('reseller-how-works-subtitle')}
             </p>
           </div>
 
@@ -758,32 +759,32 @@ export default function ResellersPage() {
               <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
                 1
               </div>
-              <h3 className="text-lg font-semibold mb-2">Apply & Get Approved</h3>
-              <p className="text-gray-600 text-sm">Submit your application and get approved within 24 hours.</p>
+              <h3 className="text-lg font-semibold mb-2">{t('reseller-step-1-title')}</h3>
+              <p className="text-gray-600 text-sm">{t('reseller-step-1-desc')}</p>
             </div>
             
             <div className="text-center">
               <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
                 2
               </div>
-              <h3 className="text-lg font-semibold mb-2">Complete Training</h3>
-              <p className="text-gray-600 text-sm">2-day intensive training on the platform and sales methodology.</p>
+              <h3 className="text-lg font-semibold mb-2">{t('reseller-step-2-title')}</h3>
+              <p className="text-gray-600 text-sm">{t('reseller-step-2-desc')}</p>
             </div>
             
             <div className="text-center">
               <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
                 3
               </div>
-              <h3 className="text-lg font-semibold mb-2">Launch Your Brand</h3>
-              <p className="text-gray-600 text-sm">Set up your white-label platform with your branding and pricing.</p>
+              <h3 className="text-lg font-semibold mb-2">{t('reseller-step-3-title')}</h3>
+              <p className="text-gray-600 text-sm">{t('reseller-step-3-desc')}</p>
             </div>
             
             <div className="text-center">
               <div className="w-16 h-16 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl font-bold">
                 4
               </div>
-              <h3 className="text-lg font-semibold mb-2">Start Selling</h3>
-              <p className="text-gray-600 text-sm">Begin acquiring dental practice clients and earning revenue.</p>
+              <h3 className="text-lg font-semibold mb-2">{t('reseller-step-4-title')}</h3>
+              <p className="text-gray-600 text-sm">{t('reseller-step-4-desc')}</p>
             </div>
           </div>
 
