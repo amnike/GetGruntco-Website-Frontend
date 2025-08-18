@@ -10,6 +10,7 @@ interface NavbarProps {
 export function Navbar({ onScrollToDemo }: NavbarProps) {
   const { t, language, setLanguage } = useLanguage();
   const [location] = useLocation();
+  const isResellersPage = location === '/resellers';
 
   const handleDemoClick = () => {
     if (location === '/') {
@@ -37,36 +38,40 @@ export function Navbar({ onScrollToDemo }: NavbarProps) {
           </div>
           
           <div className="flex items-center space-x-2 sm:space-x-4">
-            <div className="hidden sm:flex items-center space-x-2 text-sm font-medium">
-              <button
-                onClick={() => setLanguage('en')}
-                className={`px-2 py-1 ${language === 'en' ? 'text-primary font-bold' : 'text-gray-600 hover:text-gray-900'}`}
-              >
-                EN
-              </button>
-              <span className="text-gray-400">|</span>
-              <button
-                onClick={() => setLanguage('ar')}
-                className={`px-2 py-1 ${language === 'ar' ? 'text-primary font-bold' : 'text-gray-600 hover:text-gray-900'}`}
-              >
-                AR
-              </button>
-            </div>
-            <div className="flex sm:hidden items-center space-x-1 text-xs font-medium">
-              <button
-                onClick={() => setLanguage('en')}
-                className={`px-1 py-1 ${language === 'en' ? 'text-primary font-bold' : 'text-gray-600'}`}
-              >
-                EN
-              </button>
-              <span className="text-gray-400">|</span>
-              <button
-                onClick={() => setLanguage('ar')}
-                className={`px-1 py-1 ${language === 'ar' ? 'text-primary font-bold' : 'text-gray-600'}`}
-              >
-                AR
-              </button>
-            </div>
+            {!isResellersPage && (
+              <>
+                <div className="hidden sm:flex items-center space-x-2 text-sm font-medium">
+                  <button
+                    onClick={() => setLanguage('en')}
+                    className={`px-2 py-1 ${language === 'en' ? 'text-primary font-bold' : 'text-gray-600 hover:text-gray-900'}`}
+                  >
+                    EN
+                  </button>
+                  <span className="text-gray-400">|</span>
+                  <button
+                    onClick={() => setLanguage('ar')}
+                    className={`px-2 py-1 ${language === 'ar' ? 'text-primary font-bold' : 'text-gray-600 hover:text-gray-900'}`}
+                  >
+                    AR
+                  </button>
+                </div>
+                <div className="flex sm:hidden items-center space-x-1 text-xs font-medium">
+                  <button
+                    onClick={() => setLanguage('en')}
+                    className={`px-1 py-1 ${language === 'en' ? 'text-primary font-bold' : 'text-gray-600'}`}
+                  >
+                    EN
+                  </button>
+                  <span className="text-gray-400">|</span>
+                  <button
+                    onClick={() => setLanguage('ar')}
+                    className={`px-1 py-1 ${language === 'ar' ? 'text-primary font-bold' : 'text-gray-600'}`}
+                  >
+                    AR
+                  </button>
+                </div>
+              </>
+            )}
             <Button 
               onClick={handleDemoClick}
               size="sm"
