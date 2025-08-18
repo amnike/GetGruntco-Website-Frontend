@@ -1,0 +1,136 @@
+Endpoint
+POST /api/demo/trigger-scenario
+Request Format
+Headers
+{
+  "Content-Type": "application/json",
+  "Accept": "application/json"
+}
+Request Body
+{
+  "patientName": "string (required)",
+  "patientPhone": "string (required)", 
+  "scenario": "string (required)"
+}
+Available Scenarios
+Your frontend should provide these 3 scenario options for users to select:
+
+1. Crown Treatment Follow-up
+{
+  "id": "crown-treatment-followup",
+  "displayName": "Crown Treatment Follow-up",
+  "description": "Patient interested in crown treatment but concerned about cost"
+}
+2. Root Canal Follow-up
+{
+  "id": "root-canal-followup", 
+  "displayName": "Root Canal Follow-up",
+  "description": "Patient has dental anxiety about root canal procedure"
+}
+3. Preventive Cleaning
+{
+  "id": "cleaning-preventive",
+  "displayName": "Preventive Cleaning", 
+  "description": "Patient wants cleaning but has scheduling constraints"
+}
+Example Implementation
+Frontend Form Structure
+<!-- Patient Name Input -->
+<input type="text" name="patientName" placeholder="Enter patient name" required>
+<!-- Phone Number Input -->
+<input type="tel" name="patientPhone" placeholder="Enter phone number" required>
+<!-- Scenario Selection -->
+<select name="scenario" required>
+  <option value="">Select scenario type...</option>
+  <option value="crown-treatment-followup">Crown Treatment Follow-up</option>
+  <option value="root-canal-followup">Root Canal Follow-up</option>
+  <option value="cleaning-preventive">Preventive Cleaning</option>
+</select>
+<button type="submit">Trigger Demo Scenario</button>
+JavaScript Integration
+async function triggerDemoScenario(patientName, patientPhone, scenario) {
+  try {
+    const response = await fetch('https://7c874060-3070-4196-b7de-c2fabccf6f2a-00-39ybvi0zyupy1.picard.replit.dev/api/demo/trigger-scenario', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        patientName: patientName,
+        patientPhone: patientPhone, 
+        scenario: scenario
+      })
+    });
+    const result = await response.json();
+    
+    if (result.success) {
+      console.log('Demo triggered successfully:', result.data);
+      // Show success message to user
+      alert(`Demo scenario triggered! Case ID: ${result.data.caseId}`);
+    } else {
+      console.error('Demo failed:', result.message);
+      // Show error message to user
+      alert(`Error: ${result.message}`);
+    }
+  } catch (error) {
+    console.error('Network error:', error);
+    alert('Failed to connect to demo API');
+  }
+}
+// Example usage
+document.getElementById('demoForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const patientName = document.querySelector('[name="patientName"]').value;
+  const patientPhone = document.querySelector('[name="patientPhone"]').value;
+  const scenario = document.querySelector('[name="scenario"]').value;
+  
+  triggerDemoScenario(patientName, patientPhone, scenario);
+});
+Response Format
+Success Response (200 OK)
+{
+  "success": true,
+  "message": "Demo scenario triggered successfully",
+  "data": {
+    "caseId": "demo-1755508640594-gnwht9",
+    "patientName": "Ahmed Al-Rashid",
+    "scenario": "crown-treatment-followup",
+    "doctorAssigned": "Dr. Robert Brown", 
+    "treatmentType": "Crown Treatment",
+    "triggeredAt": "2025-08-18T09:17:20.594Z"
+  }
+}
+Error Response (400 Bad Request)
+{
+  "success": false,
+  "message": "Patient name, phone, and scenario are required"
+}
+Invalid Scenario Error
+{
+  "success": false,
+  "message": "Invalid scenario selected",
+  "availableScenarios": [
+    "crown-treatment-followup",
+    "root-canal-followup", 
+    "cleaning-preventive"
+  ]
+}
+What Happens After API Call
+Case data saved to WhatsApp case management system
+N8N webhook triggered automatically with complete patient data
+WhatsApp message sent to patient phone number
+Doctor assigned based on scenario (Dr. Smith, Dr. Johnson, or Dr. Brown)
+Full case record created with 22+ fields of healthcare data
+Phone Number Format
+Accepts any format: 16476494898, +1-647-649-4898, etc.
+System automatically formats for WhatsApp delivery
+Testing
+Use phone number 16476494898 for testing - this has been verified to work correctly.
+
+Important Notes
+API is CORS-enabled for cross-origin requests
+Each call creates a unique case ID with timestamp
+N8N webhook fires immediately after database save
+All scenarios include realistic clinical data and doctor assignments

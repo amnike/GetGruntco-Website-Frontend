@@ -5,31 +5,54 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowDown, ArrowUp, Bot } from "lucide-react";
+import { ArrowDown, ArrowUp, Bot, CheckCircle, Loader2 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import type { DemoScenario } from "@shared/schema";
+import { useToast } from "@/hooks/use-toast";
 
 interface Message {
   text: string;
   sender: "user" | "agent";
 }
 
+// Available outbound scenarios from API
+const OUTBOUND_SCENARIOS = [
+  {
+    id: "crown-treatment-followup",
+    displayName: "Crown Treatment Follow-up",
+    description: "Patient interested in crown treatment but concerned about cost"
+  },
+  {
+    id: "root-canal-followup", 
+    displayName: "Root Canal Follow-up",
+    description: "Patient has dental anxiety about root canal procedure"
+  },
+  {
+    id: "cleaning-preventive",
+    displayName: "Preventive Cleaning", 
+    description: "Patient wants cleaning but has scheduling constraints"
+  }
+];
+
 export function DemoInterface() {
   const { t } = useLanguage();
+  const { toast } = useToast();
   const [demoPath, setDemoPath] = useState<"inbound" | "outbound" | null>(null);
   const [selectedScenario, setSelectedScenario] = useState<string>("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [isTyping, setIsTyping] = useState(false);
   const [formData, setFormData] = useState({ name: "", phone: "", scenario: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [apiResponse, setApiResponse] = useState<any>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const { data: inboundScenarios = [] } = useQuery({
+  const { data: inboundScenarios = [] } = useQuery<DemoScenario[]>({
     queryKey: ["/api/demo-scenarios", { type: "inbound" }],
     enabled: demoPath === "inbound",
   });
 
-  const { data: outboundScenarios = [] } = useQuery({
+  const { data: outboundScenarios = [] } = useQuery<DemoScenario[]>({
     queryKey: ["/api/demo-scenarios", { type: "outbound" }],
     enabled: demoPath === "outbound",
   });
@@ -76,21 +99,91 @@ export function DemoInterface() {
     simulateTyping(scenario.agentResponses, scenario.userMessage || "", scenarioId);
   };
 
-  const startOutboundDemo = (e: React.FormEvent) => {
-    e.preventDefault();
-    const scenario = outboundScenarios?.find((s: DemoScenario) => s.scenario === formData.scenario);
-    if (!scenario) return;
+  // Trigger live API demo
+  const triggerLiveDemo = async (scenarioId: string) => {
+    if (!formData.name.trim() || !formData.phone.trim()) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in your name and phone number first",
+        variant: "destructive",
+      });
+      return;
+    }
 
+    setIsSubmitting(true);
+    setDemoPath("outbound");
     setMessages([]);
-    const personalizedResponses = scenario.agentResponses.map((response: string) => 
-      response.replace("[name]", formData.name)
-    );
+
+    try {
+      const formattedPhone = formatPhoneNumber(formData.phone);
+      const response = await fetch('https://app.getgrunt.co/api/demo/trigger-scenario', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          patientName: formData.name.trim(),
+          patientPhone: formattedPhone,
+          scenario: scenarioId
+        })
+      });
+
+      const result = await response.json();
+      
+      if (result.success) {
+        setApiResponse(result.data);
+        
+        // Show success messages
+        addMessage(`Demo scenario triggered successfully!`, "agent");
+        setTimeout(() => {
+          addMessage(`Case ID: ${result.data.caseId}`, "agent");
+        }, 1000);
+        setTimeout(() => {
+          addMessage(`Doctor Assigned: ${result.data.doctorAssigned}`, "agent");
+        }, 2000);
+        setTimeout(() => {
+          addMessage(`Treatment Type: ${result.data.treatmentType}`, "agent");
+        }, 3000);
+        setTimeout(() => {
+          addMessage(`A WhatsApp message will be sent to ${formattedPhone} shortly. Check your phone!`, "agent");
+        }, 4000);
+
+        toast({
+          title: "Demo Triggered Successfully!",
+          description: `Case ID: ${result.data.caseId}. Check your WhatsApp for the message.`,
+        });
+      } else {
+        addMessage(`Error: ${result.message}`, "agent");
+        toast({
+          title: "Demo Failed",
+          description: result.message,
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Network error:', error);
+      addMessage('Failed to connect to demo API. Please try again.', "agent");
+      toast({
+        title: "Connection Error",
+        description: "Failed to connect to demo API. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // Format phone number with + prefix
+  const formatPhoneNumber = (phone: string) => {
+    // Remove all non-digits
+    const digits = phone.replace(/\D/g, '');
     
-    // Add a simulated user response for outbound
-    const userResponse = "It's been bothering me a bit, especially when I eat";
-    personalizedResponses.splice(2, 0, userResponse); // Insert after second agent message
-    
-    simulateTyping(personalizedResponses);
+    // Add + prefix if not present
+    if (!digits.startsWith('+')) {
+      return '+' + digits;
+    }
+    return digits;
   };
 
   const resetDemo = () => {
@@ -107,8 +200,24 @@ export function DemoInterface() {
   ];
 
   const outboundScenarioOptions = [
-    { id: "crown-followup", titleKey: "outbound-scenario-1" },
-    { id: "root-canal-followup", titleKey: "outbound-scenario-2" },
+    { 
+      id: "crown-treatment-followup", 
+      titleKey: "crown-followup-title", 
+      descKey: "crown-followup-desc",
+      displayName: "Crown Treatment Follow-up"
+    },
+    { 
+      id: "root-canal-followup", 
+      titleKey: "root-canal-title", 
+      descKey: "root-canal-desc",
+      displayName: "Root Canal Follow-up"
+    },
+    { 
+      id: "cleaning-preventive", 
+      titleKey: "cleaning-title", 
+      descKey: "cleaning-desc",
+      displayName: "Preventive Cleaning"
+    },
   ];
 
   return (
@@ -207,28 +316,21 @@ export function DemoInterface() {
                       key={option.id}
                       variant="outline"
                       className="demo-button w-full text-left justify-start p-3 sm:p-4 h-auto hover:shadow-md transition-all duration-200 whitespace-normal overflow-hidden"
-                      onClick={() => {
-                        if (!formData.name || !formData.phone) {
-                          alert("Please fill in your name and phone number first");
-                          return;
-                        }
-                        setDemoPath("outbound");
-                        setFormData(prev => ({ ...prev, scenario: option.id }));
-                        const scenario = outboundScenarios?.find((s: DemoScenario) => s.scenario === option.id);
-                        if (scenario) {
-                          setMessages([]);
-                          const personalizedResponses = scenario.agentResponses.map((response: string) => 
-                            response.replace("[name]", formData.name)
-                          );
-                          const userResponse = "It's been bothering me a bit, especially when I eat";
-                          personalizedResponses.splice(2, 0, userResponse);
-                          simulateTyping(personalizedResponses);
-                        }
-                      }}
+                      onClick={() => triggerLiveDemo(option.id)}
+                      disabled={isSubmitting}
                     >
-                      <div className="w-full overflow-hidden">
-                        <div className="font-semibold mb-1 text-sm sm:text-base leading-tight break-words">{t(option.titleKey as any)}</div>
-                        <div className="text-gray-600 text-xs sm:text-sm leading-tight break-words whitespace-normal">{t("click-followup")}</div>
+                      <div className="w-full overflow-hidden flex items-center justify-between">
+                        <div>
+                          <div className="font-semibold mb-1 text-sm sm:text-base leading-tight break-words">
+                            {option.displayName}
+                          </div>
+                          <div className="text-gray-600 text-xs sm:text-sm leading-tight break-words whitespace-normal">
+                            {t("click-followup")}
+                          </div>
+                        </div>
+                        {isSubmitting && (
+                          <Loader2 className="w-4 h-4 animate-spin text-gray-400" />
+                        )}
                       </div>
                     </Button>
                   ))}
