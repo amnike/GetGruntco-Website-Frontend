@@ -89,8 +89,6 @@ export function DemoInterface() {
     }
 
     setIsSubmitting(true);
-    setDemoPath("outbound");
-    setMessages([]);
 
     try {
       const formattedPhone = formatPhoneNumber(formData.phone);
@@ -110,29 +108,11 @@ export function DemoInterface() {
       const result = await response.json();
       
       if (result.success) {
-        setApiResponse(result.data);
-        
-        // Show success messages
-        addMessage(`Demo scenario triggered successfully!`, "agent");
-        setTimeout(() => {
-          addMessage(`Case ID: ${result.data.caseId}`, "agent");
-        }, 1000);
-        setTimeout(() => {
-          addMessage(`Doctor Assigned: ${result.data.doctorAssigned}`, "agent");
-        }, 2000);
-        setTimeout(() => {
-          addMessage(`Treatment Type: ${result.data.treatmentType}`, "agent");
-        }, 3000);
-        setTimeout(() => {
-          addMessage(`A WhatsApp message will be sent to ${formattedPhone} shortly. Check your phone!`, "agent");
-        }, 4000);
-
         toast({
           title: "Demo Triggered Successfully!",
-          description: `Case ID: ${result.data.caseId}. Check your WhatsApp for the message.`,
+          description: `Case ID: ${result.data.caseId}. WhatsApp message sent to ${formattedPhone}. Doctor: ${result.data.doctorAssigned}`,
         });
       } else {
-        addMessage(`Error: ${result.message}`, "agent");
         toast({
           title: "Demo Failed",
           description: result.message,
@@ -141,9 +121,8 @@ export function DemoInterface() {
       }
     } catch (error) {
       console.error('Network error:', error);
-      addMessage('Failed to connect to demo API. Please try again.', "agent");
       toast({
-        title: "Connection Error",
+        title: "Network Error",
         description: "Failed to connect to demo API. Please try again.",
         variant: "destructive",
       });
@@ -317,8 +296,8 @@ export function DemoInterface() {
 
         </div>
 
-        {/* Chat Interface - When Message Active */}
-        {messages.length > 0 && (
+        {/* Chat Interface - Only for Inbound Demo */}
+        {messages.length > 0 && demoPath === "inbound" && (
           <div className="mt-8 max-w-4xl mx-auto">
             <div className="lg:sticky lg:top-8">
               <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
