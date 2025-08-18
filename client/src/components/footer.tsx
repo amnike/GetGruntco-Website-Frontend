@@ -11,6 +11,12 @@ interface FooterProps {
   onScrollToFAQ: () => void;
 }
 
+interface FooterLink {
+  textKey?: keyof typeof import("@/lib/translations").translations.en;
+  text?: string;
+  href: string;
+}
+
 export function Footer({ 
   onScrollToIntegrations, 
   onScrollToPricing, 
@@ -28,7 +34,8 @@ export function Footer({
         { textKey: "footer-pricing" as const, href: "#" },
         { textKey: "footer-demo" as const, href: "#" },
         { textKey: "footer-integrations" as const, href: "#" },
-      ],
+        { text: "Partners", href: "/resellers" },
+      ] as FooterLink[],
     },
     {
       titleKey: "footer-support" as const,
@@ -36,7 +43,7 @@ export function Footer({
         { textKey: "footer-help" as const, href: "#" },
         { textKey: "footer-contact" as const, href: "#" },
         { textKey: "footer-status" as const, href: "#" },
-      ],
+      ] as FooterLink[],
     },
   ];
 
@@ -95,6 +102,13 @@ export function Footer({
                             {t(link.textKey)}
                           </button>
                         </StatusModal>
+                      ) : link.text && link.href ? (
+                        <a 
+                          href={link.href} 
+                          className="hover:text-white transition-colors duration-200"
+                        >
+                          {link.text}
+                        </a>
                       ) : ['footer-features', 'footer-pricing', 'footer-demo', 'footer-integrations', 'footer-help'].includes(link.textKey) ? (
                         <button 
                           onClick={handleLinkClick}
@@ -107,7 +121,7 @@ export function Footer({
                           href={link.href} 
                           className="hover:text-white transition-colors duration-200"
                         >
-                          {t(link.textKey)}
+                          {link.textKey ? t(link.textKey) : link.text}
                         </a>
                       )}
                     </li>
