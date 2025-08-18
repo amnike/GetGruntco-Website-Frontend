@@ -34,7 +34,7 @@ export function Footer({
         { textKey: "footer-pricing" as const, href: "#" },
         { textKey: "footer-demo" as const, href: "#" },
         { textKey: "footer-integrations" as const, href: "#" },
-        { text: "Partners", href: "/resellers" },
+        { text: "Become Reseller", href: "/resellers" },
       ] as FooterLink[],
     },
     {
