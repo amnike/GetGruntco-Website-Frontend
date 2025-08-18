@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Navbar } from "@/components/navbar";
+import { DemoModal } from "@/components/demo-modal";
 import { Footer } from "@/components/footer";
 import { 
   Calculator, 
@@ -61,9 +62,11 @@ export default function ResellersPage() {
                 Start Your Agency Today
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
-              <Button size="lg" variant="outline" className="text-lg px-8 py-6">
-                View Demo
-              </Button>
+              <DemoModal>
+                <Button size="lg" variant="outline" className="text-lg px-8 py-6">
+                  View Demo
+                </Button>
+              </DemoModal>
             </div>
           </div>
 
