@@ -48,7 +48,7 @@ export default function ResellersPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <Badge className="mb-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2">
-              🚀 White Label Partner Program
+              🚀 No Technical Experience Required
             </Badge>
             <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 bg-clip-text text-transparent mb-6">
               Start Your Own AI Agency
