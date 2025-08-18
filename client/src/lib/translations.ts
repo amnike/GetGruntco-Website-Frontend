@@ -341,7 +341,51 @@ export const translations = {
     'reseller-step-3-title': 'Launch Your Business',
     'reseller-step-3-desc': 'Get your white-label platform configured and start selling.',
     'reseller-step-4-title': 'Scale & Earn',
-    'reseller-step-4-desc': 'Focus on sales while we handle technology and support.'
+    'reseller-step-4-desc': 'Focus on sales while we handle technology and support.',
+
+    // Success Stories testimonials
+    'reseller-testimonial-1': '"In 6 months, I went from zero to $15K monthly recurring revenue. The white-label platform and training made it possible to scale quickly across multiple industries."',
+    'reseller-testimonial-1-name': 'Mike Stevens',
+    'reseller-testimonial-1-role': 'Digital Marketing Agency Owner',
+    'reseller-testimonial-2': '"Small businesses were hungry for this solution. I closed 20 clients in my first quarter with their proven sales process."',
+    'reseller-testimonial-2-name': 'Jennifer Rodriguez', 
+    'reseller-testimonial-2-role': 'Business Technology Consultant',
+    'reseller-testimonial-3': '"Best business decision I\'ve made. The technology works flawlessly and client retention is over 95%. Pure passive income."',
+    'reseller-testimonial-3-name': 'David Kim',
+    'reseller-testimonial-3-role': 'Former Software Developer',
+
+    // Badge and additional elements
+    'reseller-revenue-opportunities': 'Revenue Opportunities',
+    'reseller-avg-time-first-sale': 'Average Time to First Sale: 2 Weeks',
+
+    // FAQ Section
+    'reseller-faq-title': 'Frequently Asked Questions',
+    'reseller-faq-subtitle': 'Get answers to common questions about our partner program',
+    'reseller-faq-revenue-split-q': 'How does the 60/40 revenue split work?',
+    'reseller-faq-revenue-split-a': 'You keep 60% of all monthly recurring revenue from your clients. We take 40% to cover platform costs, development, and support. Payments are processed monthly and sent directly to your account.',
+    'reseller-faq-setup-cost-q': 'Is there an upfront cost to become a partner?',
+    'reseller-faq-setup-cost-a': 'There\'s a one-time setup fee of $2,997 which covers training, white-label platform setup, marketing materials, and 90 days of dedicated support. This investment typically pays for itself with your first 3-4 clients.',
+    'reseller-faq-technical-q': 'Do I need technical experience?',
+    'reseller-faq-technical-a': 'No technical experience required. We handle all the technology, hosting, and maintenance. You focus on sales and client relationships. Our platform is designed for non-technical business owners.',
+    'reseller-faq-lead-gen-q': 'How do I find business clients?',
+    'reseller-faq-lead-gen-a': 'We provide a complete lead generation system including: targeted prospect lists, email templates, LinkedIn outreach scripts, referral programs, and proven cold calling methodologies. Plus ongoing coaching on sales techniques across multiple industries.',
+    'reseller-faq-competition-q': 'How do I compete with other AI solutions?',
+    'reseller-faq-competition-a': 'Our platform is specifically built for customer-facing businesses with industry-specific features, compliance, and integrations. Most generic AI tools can\'t handle the nuances of business communication, scheduling, and customer follow-up.',
+    'reseller-faq-support-q': 'What support do I get as a partner?',
+    'reseller-faq-support-a': 'Comprehensive support including: dedicated partner success manager, 24/7 technical support, monthly partner calls, sales coaching, marketing material updates, and direct access to our development team for feature requests.',
+    'reseller-faq-exclusivity-q': 'Do I get exclusive territory rights?',
+    'reseller-faq-exclusivity-a': 'We limit partners by geographic region to prevent oversaturation. Depending on market size, you may get exclusive rights to a city, county, or region. This ensures you\'re not competing with other partners in your area.',
+    'reseller-faq-ownership-q': 'Do I own the client relationships?',
+    'reseller-faq-ownership-a': 'Yes, you own the complete client relationship. Clients contract directly with you, pay you directly, and see your brand. We remain completely behind the scenes providing the technology platform.',
+
+    // Final CTA Section
+    'reseller-final-cta-title': 'Ready to Build Your AI Agency?',
+    'reseller-final-cta-subtitle': 'Join successful partners earning $10K-$50K+ monthly with our proven white-label platform',
+    'reseller-final-cta-apply': 'Apply Now - Limited Spots',
+    'reseller-final-cta-contact': 'Contact Us',
+    'reseller-final-benefit-1': 'Operate from anywhere',
+    'reseller-final-benefit-2': 'Custom branded website to accept payments',
+    'reseller-final-benefit-3': 'No technical experience needed'
   },
   ar: {
     brand: 'DentalAgent AI',

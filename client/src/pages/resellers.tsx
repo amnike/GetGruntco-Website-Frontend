@@ -376,7 +376,7 @@ export default function ResellersPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <div className="inline-block bg-white/20 backdrop-blur-sm rounded-full px-6 py-2 mb-6">
-              <span className="text-white font-semibold text-sm uppercase tracking-wide">Revenue Opportunities</span>
+              <span className="text-white font-semibold text-sm uppercase tracking-wide">{t('reseller-revenue-opportunities')}</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
               {t('reseller-industries-title')}
@@ -686,15 +686,15 @@ export default function ResellersPage() {
                 </div>
               </div>
               <blockquote className="text-gray-600 mb-4">
-                "In 6 months, I went from zero to $15K monthly recurring revenue. The white-label platform and training made it possible to scale quickly across multiple industries."
+                {t('reseller-testimonial-1')}
               </blockquote>
               <div className="flex items-center">
                 <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
                   <span className="text-blue-600 font-semibold">MS</span>
                 </div>
                 <div>
-                  <div className="font-semibold">Mike Stevens</div>
-                  <div className="text-sm text-gray-500">Digital Marketing Agency Owner</div>
+                  <div className="font-semibold">{t('reseller-testimonial-1-name')}</div>
+                  <div className="text-sm text-gray-500">{t('reseller-testimonial-1-role')}</div>
                 </div>
               </div>
             </Card>
@@ -706,15 +706,15 @@ export default function ResellersPage() {
                 </div>
               </div>
               <blockquote className="text-gray-600 mb-4">
-                "Small businesses were hungry for this solution. I closed 20 clients in my first quarter with their proven sales process."
+                {t('reseller-testimonial-2')}
               </blockquote>
               <div className="flex items-center">
                 <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
                   <span className="text-green-600 font-semibold">JR</span>
                 </div>
                 <div>
-                  <div className="font-semibold">Jennifer Rodriguez</div>
-                  <div className="text-sm text-gray-500">Business Technology Consultant</div>
+                  <div className="font-semibold">{t('reseller-testimonial-2-name')}</div>
+                  <div className="text-sm text-gray-500">{t('reseller-testimonial-2-role')}</div>
                 </div>
               </div>
             </Card>
@@ -726,15 +726,15 @@ export default function ResellersPage() {
                 </div>
               </div>
               <blockquote className="text-gray-600 mb-4">
-                "Best business decision I've made. The technology works flawlessly and client retention is over 95%. Pure passive income."
+                {t('reseller-testimonial-3')}
               </blockquote>
               <div className="flex items-center">
                 <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3">
                   <span className="text-purple-600 font-semibold">DK</span>
                 </div>
                 <div>
-                  <div className="font-semibold">David Kim</div>
-                  <div className="text-sm text-gray-500">Former Software Developer</div>
+                  <div className="font-semibold">{t('reseller-testimonial-3-name')}</div>
+                  <div className="text-sm text-gray-500">{t('reseller-testimonial-3-role')}</div>
                 </div>
               </div>
             </Card>
@@ -791,7 +791,7 @@ export default function ResellersPage() {
           <div className="text-center mt-12">
             <Badge className="mb-4 bg-green-100 text-green-800 px-4 py-2">
               <Clock className="w-4 h-4 mr-2" />
-              Average Time to First Sale: 2 Weeks
+              {t('reseller-avg-time-first-sale')}
             </Badge>
           </div>
         </div>
@@ -802,67 +802,67 @@ export default function ResellersPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Frequently Asked Questions
+              {t('reseller-faq-title')}
             </h2>
             <p className="text-lg text-gray-600">
-              Get answers to common questions about our partner program
+              {t('reseller-faq-subtitle')}
             </p>
           </div>
 
           <Accordion type="single" collapsible className="w-full">
             <AccordionItem value="revenue-split">
-              <AccordionTrigger className="text-left">How does the 60/40 revenue split work?</AccordionTrigger>
+              <AccordionTrigger className="text-left">{t('reseller-faq-revenue-split-q')}</AccordionTrigger>
               <AccordionContent>
-                You keep 60% of all monthly recurring revenue from your clients. We take 40% to cover platform costs, development, and support. Payments are processed monthly and sent directly to your account.
+                {t('reseller-faq-revenue-split-a')}
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem value="setup-cost">
-              <AccordionTrigger className="text-left">Is there an upfront cost to become a partner?</AccordionTrigger>
+              <AccordionTrigger className="text-left">{t('reseller-faq-setup-cost-q')}</AccordionTrigger>
               <AccordionContent>
-                There's a one-time setup fee of $2,997 which covers training, white-label platform setup, marketing materials, and 90 days of dedicated support. This investment typically pays for itself with your first 3-4 clients.
+                {t('reseller-faq-setup-cost-a')}
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem value="technical-requirements">
-              <AccordionTrigger className="text-left">Do I need technical experience?</AccordionTrigger>
+              <AccordionTrigger className="text-left">{t('reseller-faq-technical-q')}</AccordionTrigger>
               <AccordionContent>
-                No technical experience required. We handle all the technology, hosting, and maintenance. You focus on sales and client relationships. Our platform is designed for non-technical business owners.
+                {t('reseller-faq-technical-a')}
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem value="lead-generation">
-              <AccordionTrigger className="text-left">How do I find business clients?</AccordionTrigger>
+              <AccordionTrigger className="text-left">{t('reseller-faq-lead-gen-q')}</AccordionTrigger>
               <AccordionContent>
-                We provide a complete lead generation system including: targeted prospect lists, email templates, LinkedIn outreach scripts, referral programs, and proven cold calling methodologies. Plus ongoing coaching on sales techniques across multiple industries.
+                {t('reseller-faq-lead-gen-a')}
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem value="competition">
-              <AccordionTrigger className="text-left">How do I compete with other AI solutions?</AccordionTrigger>
+              <AccordionTrigger className="text-left">{t('reseller-faq-competition-q')}</AccordionTrigger>
               <AccordionContent>
-                Our platform is specifically built for customer-facing businesses with industry-specific features, compliance, and integrations. Most generic AI tools can't handle the nuances of business communication, scheduling, and customer follow-up.
+                {t('reseller-faq-competition-a')}
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem value="support">
-              <AccordionTrigger className="text-left">What support do I get as a partner?</AccordionTrigger>
+              <AccordionTrigger className="text-left">{t('reseller-faq-support-q')}</AccordionTrigger>
               <AccordionContent>
-                Comprehensive support including: dedicated partner success manager, 24/7 technical support, monthly partner calls, sales coaching, marketing material updates, and direct access to our development team for feature requests.
+                {t('reseller-faq-support-a')}
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem value="exclusivity">
-              <AccordionTrigger className="text-left">Do I get exclusive territory rights?</AccordionTrigger>
+              <AccordionTrigger className="text-left">{t('reseller-faq-exclusivity-q')}</AccordionTrigger>
               <AccordionContent>
-                We limit partners by geographic region to prevent oversaturation. Depending on market size, you may get exclusive rights to a city, county, or region. This ensures you're not competing with other partners in your area.
+                {t('reseller-faq-exclusivity-a')}
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem value="client-ownership">
-              <AccordionTrigger className="text-left">Do I own the client relationships?</AccordionTrigger>
+              <AccordionTrigger className="text-left">{t('reseller-faq-ownership-q')}</AccordionTrigger>
               <AccordionContent>
-                Yes, you own the complete client relationship. Clients contract directly with you, pay you directly, and see your brand. We remain completely behind the scenes providing the technology platform.
+                {t('reseller-faq-ownership-a')}
               </AccordionContent>
             </AccordionItem>
           </Accordion>
@@ -873,22 +873,22 @@ export default function ResellersPage() {
       <section className="py-16 bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Ready to Build Your AI Agency?
+            {t('reseller-final-cta-title')}
           </h2>
           <p className="text-xl text-blue-100 mb-8">
-            Join successful partners earning $10K-$50K+ monthly with our proven white-label platform
+            {t('reseller-final-cta-subtitle')}
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <ResellerConsultationModal>
               <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 text-lg px-8 py-6">
                 <Handshake className="mr-2 w-5 h-5" />
-                Apply Now - Limited Spots
+                {t('reseller-final-cta-apply')}
               </Button>
             </ResellerConsultationModal>
             <ContactFormModal>
               <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600 text-lg px-8 py-6 bg-white/10 backdrop-blur-sm">
-                Contact Us
+                {t('reseller-final-cta-contact')}
               </Button>
             </ContactFormModal>
           </div>
@@ -896,15 +896,15 @@ export default function ResellersPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-blue-100 text-sm">
             <div className="flex items-center">
               <CheckCircle className="w-4 h-4 mr-2 text-green-400" />
-              Operate from anywhere
+              {t('reseller-final-benefit-1')}
             </div>
             <div className="flex items-center">
               <CheckCircle className="w-4 h-4 mr-2 text-green-400" />
-              Custom branded website to accept payments
+              {t('reseller-final-benefit-2')}
             </div>
             <div className="flex items-center">
               <CheckCircle className="w-4 h-4 mr-2 text-green-400" />
-              No technical experience needed
+              {t('reseller-final-benefit-3')}
             </div>
           </div>
         </div>
