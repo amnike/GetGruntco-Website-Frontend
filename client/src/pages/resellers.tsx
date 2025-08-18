@@ -44,10 +44,14 @@ export default function ResellersPage() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ 
     loop: true,
     align: 'start',
-    slidesToScroll: 1,
-    breakpoints: {
-      '(min-width: 768px)': { active: false }
-    }
+    slidesToScroll: 1
+  });
+
+  // Desktop carousel (3 cards at a time)
+  const [emblaDesktopRef, emblaDesktopApi] = useEmblaCarousel({ 
+    loop: true,
+    align: 'start',
+    slidesToScroll: 1
   });
 
   const scrollPrev = useCallback(() => {
@@ -58,15 +62,23 @@ export default function ResellersPage() {
     if (emblaApi) emblaApi.scrollNext()
   }, [emblaApi]);
 
-  // Auto-scroll functionality
+  // Desktop carousel controls
+  const scrollPrevDesktop = useCallback(() => {
+    if (emblaDesktopApi) emblaDesktopApi.scrollPrev()
+  }, [emblaDesktopApi]);
+
+  const scrollNextDesktop = useCallback(() => {
+    if (emblaDesktopApi) emblaDesktopApi.scrollNext()
+  }, [emblaDesktopApi]);
+
+  // Auto-scroll functionality for mobile carousel
   useEffect(() => {
     if (!emblaApi) return;
 
     const autoScroll = setInterval(() => {
       emblaApi.scrollNext();
-    }, 4000); // Auto-scroll every 4 seconds
+    }, 4000);
 
-    // Pause auto-scroll when user interacts
     const stopAutoScroll = () => clearInterval(autoScroll);
     const startAutoScroll = () => {
       clearInterval(autoScroll);
@@ -75,7 +87,7 @@ export default function ResellersPage() {
           emblaApi.scrollNext();
         }, 4000);
         return () => clearInterval(newAutoScroll);
-      }, 8000); // Resume after 8 seconds of no interaction
+      }, 8000);
     };
 
     emblaApi.on('pointerDown', stopAutoScroll);
@@ -87,6 +99,35 @@ export default function ResellersPage() {
       emblaApi.off('select', startAutoScroll);
     };
   }, [emblaApi]);
+
+  // Auto-scroll functionality for desktop carousel
+  useEffect(() => {
+    if (!emblaDesktopApi) return;
+
+    const autoScrollDesktop = setInterval(() => {
+      emblaDesktopApi.scrollNext();
+    }, 5000); // Slightly slower for desktop
+
+    const stopAutoScrollDesktop = () => clearInterval(autoScrollDesktop);
+    const startAutoScrollDesktop = () => {
+      clearInterval(autoScrollDesktop);
+      setTimeout(() => {
+        const newAutoScrollDesktop = setInterval(() => {
+          emblaDesktopApi.scrollNext();
+        }, 5000);
+        return () => clearInterval(newAutoScrollDesktop);
+      }, 10000);
+    };
+
+    emblaDesktopApi.on('pointerDown', stopAutoScrollDesktop);
+    emblaDesktopApi.on('select', startAutoScrollDesktop);
+
+    return () => {
+      clearInterval(autoScrollDesktop);
+      emblaDesktopApi.off('pointerDown', stopAutoScrollDesktop);
+      emblaDesktopApi.off('select', startAutoScrollDesktop);
+    };
+  }, [emblaDesktopApi]);
 
   const monthlyRevenue = calculatorData.clients * calculatorData.avgPrice;
   const yourShare = monthlyRevenue * 0.6; // 60% for reseller
