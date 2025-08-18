@@ -636,7 +636,7 @@ export default function ResellersPage() {
           <div className="flex items-center justify-center gap-6 text-blue-100 text-sm">
             <div className="flex items-center">
               <CheckCircle className="w-4 h-4 mr-2" />
-              No Franchise Fees
+              Low Startup Investment
             </div>
             <div className="flex items-center">
               <CheckCircle className="w-4 h-4 mr-2" />
