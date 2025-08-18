@@ -103,19 +103,198 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const consultationData = req.body;
       
-      // For now, just return success - you can add database storage later
+      // Create Zoom meeting for reseller consultation
+      let zoomMeeting = null;
+      try {
+        const meetingDateTime = zoomService.formatMeetingDateTime(
+          consultationData.preferredDate,
+          consultationData.preferredTime
+        );
+        
+        zoomMeeting = await zoomService.createMeeting({
+          topic: `Partnership Consultation - ${consultationData.name} (${consultationData.businessName})`,
+          start_time: meetingDateTime,
+          duration: 45, // 45 minutes for partnership discussion
+          timezone: 'America/New_York'
+        });
+      } catch (zoomError) {
+        console.error('Failed to create Zoom meeting for reseller:', zoomError);
+      }
+      
       console.log('Reseller consultation received:', consultationData);
+      
+      // Send welcome email to potential reseller
+      if (process.env.SENDGRID_API_KEY) {
+        try {
+          const zoomSection = zoomMeeting?.join_url ? `
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; padding: 20px; margin: 20px 0; color: white;">
+              <h3 style="color: white; margin: 0 0 15px 0;">🎥 Your Partnership Consultation</h3>
+              <p style="margin: 5px 0;"><strong>📅 Date:</strong> ${consultationData.preferredDate}</p>
+              <p style="margin: 5px 0;"><strong>⏰ Time:</strong> ${consultationData.preferredTime}</p>
+              <p style="margin: 15px 0 10px 0;"><strong>🔗 Join Meeting:</strong></p>
+              <a href="${zoomMeeting.join_url}" style="background: rgba(255,255,255,0.2); color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none; display: inline-block; font-weight: bold;">Join Zoom Meeting</a>
+              <p style="font-size: 12px; margin: 10px 0 0 0; opacity: 0.9;">Meeting ID: ${zoomMeeting.id}</p>
+            </div>
+          ` : `
+            <div style="background: #fef3cd; border: 1px solid #ffeaa7; border-radius: 8px; padding: 15px; margin: 20px 0;">
+              <p style="margin: 0; color: #8b6914;"><strong>📅 Scheduling Note:</strong> We'll contact you within 24 hours to confirm your consultation time and provide meeting details.</p>
+            </div>
+          `;
+
+          const welcomeMsg = {
+            to: consultationData.email,
+            from: 'partnerships@getgrunt.co',
+            subject: '🚀 Welcome to Our AI Agency Partnership Program!',
+            html: `
+              <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff;">
+                
+                <!-- Header -->
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); text-align: center; padding: 30px 20px; border-radius: 12px 12px 0 0;">
+                  <h1 style="color: white; margin: 0; font-size: 28px; font-weight: bold;">🎉 Partnership Application Received!</h1>
+                  <p style="color: rgba(255,255,255,0.9); margin: 10px 0 0 0; font-size: 16px;">Welcome to the future of AI automation business</p>
+                </div>
+
+                <!-- Content -->
+                <div style="padding: 30px 20px;">
+                  <h2 style="color: #333; margin: 0 0 20px 0;">Hi ${consultationData.name}! 👋</h2>
+                  
+                  <p style="color: #555; line-height: 1.6; margin: 0 0 20px 0;">
+                    Thank you for your interest in starting your own AI agency with our white-label platform! We're excited to explore this partnership opportunity with <strong>${consultationData.businessName}</strong>.
+                  </p>
+
+                  ${zoomSection}
+
+                  <!-- What's Next -->
+                  <div style="background: #f8f9ff; border-radius: 8px; padding: 20px; margin: 25px 0;">
+                    <h3 style="color: #333; margin: 0 0 15px 0;">🗺️ What Happens Next</h3>
+                    <div style="margin: 15px 0;">
+                      <div style="display: flex; align-items: flex-start; margin: 10px 0;">
+                        <span style="background: #667eea; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; margin-right: 12px; flex-shrink: 0;">1</span>
+                        <div>
+                          <strong style="color: #333;">Partnership Review (24 hours)</strong><br>
+                          <span style="color: #666; font-size: 14px;">Our team will review your application and business background</span>
+                        </div>
+                      </div>
+                      <div style="display: flex; align-items: flex-start; margin: 10px 0;">
+                        <span style="background: #667eea; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; margin-right: 12px; flex-shrink: 0;">2</span>
+                        <div>
+                          <strong style="color: #333;">Strategy Consultation</strong><br>
+                          <span style="color: #666; font-size: 14px;">45-minute deep dive into your revenue goals and market strategy</span>
+                        </div>
+                      </div>
+                      <div style="display: flex; align-items: flex-start; margin: 10px 0;">
+                        <span style="background: #667eea; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; margin-right: 12px; flex-shrink: 0;">3</span>
+                        <div>
+                          <strong style="color: #333;">Custom Partnership Plan</strong><br>
+                          <span style="color: #666; font-size: 14px;">Tailored white-label solution based on your ${consultationData.targetRevenue} revenue target</span>
+                        </div>
+                      </div>
+                      <div style="display: flex; align-items: flex-start; margin: 10px 0;">
+                        <span style="background: #28a745; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; margin-right: 12px; flex-shrink: 0;">4</span>
+                        <div>
+                          <strong style="color: #333;">Launch Your Agency</strong><br>
+                          <span style="color: #666; font-size: 14px;">Complete training, marketing materials, and technical setup</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Your Application Summary -->
+                  <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 20px; margin: 25px 0;">
+                    <h3 style="color: #0369a1; margin: 0 0 15px 0;">📋 Your Application Summary</h3>
+                    <div style="font-size: 14px;">
+                      <p style="margin: 5px 0; color: #555;"><strong>Business:</strong> ${consultationData.businessName}</p>
+                      <p style="margin: 5px 0; color: #555;"><strong>Type:</strong> ${consultationData.businessType}</p>
+                      <p style="margin: 5px 0; color: #555;"><strong>Experience:</strong> ${consultationData.experience}</p>
+                      <p style="margin: 5px 0; color: #555;"><strong>Revenue Target:</strong> ${consultationData.targetRevenue}</p>
+                    </div>
+                  </div>
+
+                  <!-- Revenue Potential -->
+                  <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-radius: 8px; padding: 20px; margin: 25px 0; color: white; text-align: center;">
+                    <h3 style="color: white; margin: 0 0 10px 0;">💰 Your Partnership Potential</h3>
+                    <p style="font-size: 18px; margin: 5px 0; opacity: 0.9;">Keep <strong>60%</strong> of all revenue you generate</p>
+                    <p style="font-size: 24px; font-weight: bold; margin: 10px 0;">Up to $60,000/month potential with 100 clients</p>
+                    <p style="font-size: 12px; margin: 5px 0; opacity: 0.8;">Based on $1,000 average monthly client value</p>
+                  </div>
+
+                  <!-- Contact Info -->
+                  <div style="text-align: center; margin: 30px 0 20px 0;">
+                    <p style="color: #666; margin: 10px 0;">Questions before our consultation?</p>
+                    <p style="color: #667eea; font-weight: bold;">📧 partnerships@getgrunt.co</p>
+                    <p style="color: #667eea; font-weight: bold;">📱 +1 (555) 123-4567</p>
+                  </div>
+
+                  <div style="text-align: center; margin: 30px 0;">
+                    <p style="color: #999; font-size: 12px; margin: 0;">
+                      This email was sent to ${consultationData.email} because you applied for our partnership program.<br>
+                      © 2025 DentalSales AI by Grunt. All rights reserved.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            `,
+          };
+
+          // Email to admin
+          const adminMsg = {
+            to: 'nick@getgrunt.co',
+            from: 'partnerships@getgrunt.co',
+            subject: '🤝 New Partnership Application - AI Agency Program',
+            html: `
+              <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <h2 style="color: #333;">🤝 New Partnership Application</h2>
+                
+                <h3 style="color: #28a745;">👤 Applicant Information</h3>
+                <p><strong>Name:</strong> ${consultationData.name}</p>
+                <p><strong>Email:</strong> ${consultationData.email}</p>
+                <p><strong>Phone:</strong> ${consultationData.phone}</p>
+                
+                <h3 style="color: #28a745;">🏢 Business Details</h3>
+                <p><strong>Business Name:</strong> ${consultationData.businessName}</p>
+                <p><strong>Business Type:</strong> ${consultationData.businessType}</p>
+                <p><strong>Experience Level:</strong> ${consultationData.experience}</p>
+                <p><strong>Target Revenue:</strong> ${consultationData.targetRevenue}</p>
+                
+                <h3 style="color: #28a745;">📅 Consultation Request</h3>
+                <p><strong>Preferred Date:</strong> ${consultationData.preferredDate}</p>
+                <p><strong>Preferred Time:</strong> ${consultationData.preferredTime}</p>
+                
+                ${zoomMeeting?.join_url ? `
+                  <h3 style="color: #0066cc;">🎥 Zoom Meeting Created</h3>
+                  <p><strong>Join URL:</strong> <a href="${zoomMeeting.join_url}">${zoomMeeting.join_url}</a></p>
+                  <p><strong>Meeting ID:</strong> ${zoomMeeting.id}</p>
+                  <p><strong>Start URL:</strong> <a href="${zoomMeeting.start_url}">Start Meeting</a></p>
+                ` : '<p style="color: #dc3545;"><em>Note: Zoom meeting creation failed - please schedule manually.</em></p>'}
+                
+                <hr style="margin: 30px 0;">
+                <p style="color: #666; font-size: 12px;">Submitted: ${new Date().toLocaleString()}</p>
+              </div>
+            `,
+          };
+
+          await sgMail.send(welcomeMsg);
+          await sgMail.send(adminMsg);
+          
+        } catch (emailError) {
+          console.error('Failed to send reseller consultation emails:', emailError);
+        }
+      }
       
       res.json({ 
         success: true, 
-        message: "Reseller consultation submitted successfully",
-        data: consultationData 
+        message: "Partnership application submitted successfully",
+        data: {
+          ...consultationData,
+          zoomMeetingId: zoomMeeting?.id,
+          zoomJoinUrl: zoomMeeting?.join_url
+        }
       });
     } catch (error) {
       console.error('Error creating reseller consultation:', error);
       res.status(500).json({ 
         success: false, 
-        message: "Failed to submit reseller consultation" 
+        message: "Failed to submit partnership application" 
       });
     }
   });

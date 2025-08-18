@@ -7,10 +7,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, CheckCircle, ArrowRight, ArrowLeft } from "lucide-react";
+import { CalendarIcon, CheckCircle, ArrowRight, ArrowLeft, AlertCircle } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useMutation } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
 
 interface ResellerFormData {
   name: string;
@@ -29,6 +30,8 @@ type Step = 'contact' | 'business' | 'scheduling' | 'success';
 export function ResellerConsultationModal({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [currentStep, setCurrentStep] = useState<Step>('contact');
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const { toast } = useToast();
   const [formData, setFormData] = useState<ResellerFormData>({
     name: "",
     email: "",
@@ -101,7 +104,13 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
   const handleSubmit = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     
-    if (!isFormValid()) {
+    // Final validation
+    if (!validateContactStep() || !validateBusinessStep() || !validateSchedulingStep()) {
+      toast({
+        title: "Validation Error",
+        description: "Please fix the errors and try again",
+        variant: "destructive"
+      });
       return;
     }
     
@@ -120,6 +129,67 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
     createResellerConsultationMutation.mutate(consultationData);
   };
 
+  const validateContactStep = () => {
+    const newErrors: Record<string, string> = {};
+    
+    if (!formData.name.trim()) {
+      newErrors.name = "Full name is required";
+    }
+    
+    if (!formData.email.trim()) {
+      newErrors.email = "Email address is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = "Please enter a valid email address";
+    }
+    
+    if (!formData.phone.trim()) {
+      newErrors.phone = "Phone number is required";
+    } else if (!/^[\+]?[1-9][\d]{0,15}$/.test(formData.phone.replace(/[\s\-\(\)]/g, ''))) {
+      newErrors.phone = "Please enter a valid phone number";
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const validateBusinessStep = () => {
+    const newErrors: Record<string, string> = {};
+    
+    if (!formData.businessName.trim()) {
+      newErrors.businessName = "Business name is required";
+    }
+    
+    if (!formData.businessType) {
+      newErrors.businessType = "Please select your business type";
+    }
+    
+    if (!formData.experience) {
+      newErrors.experience = "Please select your experience level";
+    }
+    
+    if (!formData.targetRevenue) {
+      newErrors.targetRevenue = "Please select your target revenue";
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const validateSchedulingStep = () => {
+    const newErrors: Record<string, string> = {};
+    
+    if (!formData.date) {
+      newErrors.date = "Please select a preferred date";
+    }
+    
+    if (!formData.time) {
+      newErrors.time = "Please select a preferred time";
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const isContactStepValid = () => {
     return formData.name && formData.email && formData.phone;
   };
@@ -132,17 +202,19 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
     return formData.date && formData.time;
   };
 
-  const isFormValid = () => {
-    return isContactStepValid() && isBusinessStepValid() && isSchedulingStepValid();
-  };
-
   const nextStep = () => {
-    if (currentStep === 'contact' && isContactStepValid()) {
-      setCurrentStep('business');
-    } else if (currentStep === 'business' && isBusinessStepValid()) {
-      setCurrentStep('scheduling');
-    } else if (currentStep === 'scheduling' && isSchedulingStepValid()) {
-      handleSubmit();
+    if (currentStep === 'contact') {
+      if (validateContactStep()) {
+        setCurrentStep('business');
+      }
+    } else if (currentStep === 'business') {
+      if (validateBusinessStep()) {
+        setCurrentStep('scheduling');
+      }
+    } else if (currentStep === 'scheduling') {
+      if (validateSchedulingStep()) {
+        handleSubmit();
+      }
     }
   };
 
@@ -167,6 +239,7 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
       time: ""
     });
     setCurrentStep('contact');
+    setErrors({});
     setIsOpen(false);
   };
 
@@ -202,10 +275,19 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
                 <Input
                   id="name"
                   value={formData.name}
-                  onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                  onChange={(e) => {
+                    setFormData(prev => ({ ...prev, name: e.target.value }));
+                    if (errors.name) setErrors(prev => ({ ...prev, name: "" }));
+                  }}
                   placeholder="Enter your full name"
-                  className="mt-1"
+                  className={cn("mt-1", errors.name && "border-red-500")}
                 />
+                {errors.name && (
+                  <div className="flex items-center mt-1 text-sm text-red-600">
+                    <AlertCircle className="w-4 h-4 mr-1" />
+                    {errors.name}
+                  </div>
+                )}
               </div>
               
               <div>
@@ -214,10 +296,19 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
                   id="email"
                   type="email"
                   value={formData.email}
-                  onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                  onChange={(e) => {
+                    setFormData(prev => ({ ...prev, email: e.target.value }));
+                    if (errors.email) setErrors(prev => ({ ...prev, email: "" }));
+                  }}
                   placeholder="Enter your email"
-                  className="mt-1"
+                  className={cn("mt-1", errors.email && "border-red-500")}
                 />
+                {errors.email && (
+                  <div className="flex items-center mt-1 text-sm text-red-600">
+                    <AlertCircle className="w-4 h-4 mr-1" />
+                    {errors.email}
+                  </div>
+                )}
               </div>
               
               <div>
@@ -226,10 +317,19 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
                   id="phone"
                   type="tel"
                   value={formData.phone}
-                  onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+                  onChange={(e) => {
+                    setFormData(prev => ({ ...prev, phone: e.target.value }));
+                    if (errors.phone) setErrors(prev => ({ ...prev, phone: "" }));
+                  }}
                   placeholder="Enter your phone number"
-                  className="mt-1"
+                  className={cn("mt-1", errors.phone && "border-red-500")}
                 />
+                {errors.phone && (
+                  <div className="flex items-center mt-1 text-sm text-red-600">
+                    <AlertCircle className="w-4 h-4 mr-1" />
+                    {errors.phone}
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -246,16 +346,28 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
                 <Input
                   id="businessName"
                   value={formData.businessName}
-                  onChange={(e) => setFormData(prev => ({ ...prev, businessName: e.target.value }))}
+                  onChange={(e) => {
+                    setFormData(prev => ({ ...prev, businessName: e.target.value }));
+                    if (errors.businessName) setErrors(prev => ({ ...prev, businessName: "" }));
+                  }}
                   placeholder="Enter your business name"
-                  className="mt-1"
+                  className={cn("mt-1", errors.businessName && "border-red-500")}
                 />
+                {errors.businessName && (
+                  <div className="flex items-center mt-1 text-sm text-red-600">
+                    <AlertCircle className="w-4 h-4 mr-1" />
+                    {errors.businessName}
+                  </div>
+                )}
               </div>
               
               <div>
                 <Label htmlFor="businessType">Business Type</Label>
-                <Select value={formData.businessType} onValueChange={(value) => setFormData(prev => ({ ...prev, businessType: value }))}>
-                  <SelectTrigger className="mt-1">
+                <Select value={formData.businessType} onValueChange={(value) => {
+                  setFormData(prev => ({ ...prev, businessType: value }));
+                  if (errors.businessType) setErrors(prev => ({ ...prev, businessType: "" }));
+                }}>
+                  <SelectTrigger className={cn("mt-1", errors.businessType && "border-red-500")}>
                     <SelectValue placeholder="Select your business type" />
                   </SelectTrigger>
                   <SelectContent>
@@ -266,12 +378,21 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
                     ))}
                   </SelectContent>
                 </Select>
+                {errors.businessType && (
+                  <div className="flex items-center mt-1 text-sm text-red-600">
+                    <AlertCircle className="w-4 h-4 mr-1" />
+                    {errors.businessType}
+                  </div>
+                )}
               </div>
               
               <div>
                 <Label htmlFor="experience">Experience Level</Label>
-                <Select value={formData.experience} onValueChange={(value) => setFormData(prev => ({ ...prev, experience: value }))}>
-                  <SelectTrigger className="mt-1">
+                <Select value={formData.experience} onValueChange={(value) => {
+                  setFormData(prev => ({ ...prev, experience: value }));
+                  if (errors.experience) setErrors(prev => ({ ...prev, experience: "" }));
+                }}>
+                  <SelectTrigger className={cn("mt-1", errors.experience && "border-red-500")}>
                     <SelectValue placeholder="Select your experience level" />
                   </SelectTrigger>
                   <SelectContent>
@@ -282,12 +403,21 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
                     ))}
                   </SelectContent>
                 </Select>
+                {errors.experience && (
+                  <div className="flex items-center mt-1 text-sm text-red-600">
+                    <AlertCircle className="w-4 h-4 mr-1" />
+                    {errors.experience}
+                  </div>
+                )}
               </div>
               
               <div>
                 <Label htmlFor="targetRevenue">Target Monthly Revenue</Label>
-                <Select value={formData.targetRevenue} onValueChange={(value) => setFormData(prev => ({ ...prev, targetRevenue: value }))}>
-                  <SelectTrigger className="mt-1">
+                <Select value={formData.targetRevenue} onValueChange={(value) => {
+                  setFormData(prev => ({ ...prev, targetRevenue: value }));
+                  if (errors.targetRevenue) setErrors(prev => ({ ...prev, targetRevenue: "" }));
+                }}>
+                  <SelectTrigger className={cn("mt-1", errors.targetRevenue && "border-red-500")}>
                     <SelectValue placeholder="Select your revenue target" />
                   </SelectTrigger>
                   <SelectContent>
@@ -298,6 +428,12 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
                     ))}
                   </SelectContent>
                 </Select>
+                {errors.targetRevenue && (
+                  <div className="flex items-center mt-1 text-sm text-red-600">
+                    <AlertCircle className="w-4 h-4 mr-1" />
+                    {errors.targetRevenue}
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -317,7 +453,8 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
                       variant="outline"
                       className={cn(
                         "w-full justify-start text-left font-normal mt-1",
-                        !formData.date && "text-muted-foreground"
+                        !formData.date && "text-muted-foreground",
+                        errors.date && "border-red-500"
                       )}
                     >
                       <CalendarIcon className="mr-2 h-4 w-4" />
@@ -328,18 +465,30 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
                     <Calendar
                       mode="single"
                       selected={formData.date}
-                      onSelect={(date) => setFormData(prev => ({ ...prev, date }))}
+                      onSelect={(date) => {
+                        setFormData(prev => ({ ...prev, date }));
+                        if (errors.date) setErrors(prev => ({ ...prev, date: "" }));
+                      }}
                       disabled={(date) => date < new Date() || date < new Date("1900-01-01")}
                       initialFocus
                     />
                   </PopoverContent>
                 </Popover>
+                {errors.date && (
+                  <div className="flex items-center mt-1 text-sm text-red-600">
+                    <AlertCircle className="w-4 h-4 mr-1" />
+                    {errors.date}
+                  </div>
+                )}
               </div>
               
               <div>
                 <Label htmlFor="time">Preferred Time</Label>
-                <Select value={formData.time} onValueChange={(value) => setFormData(prev => ({ ...prev, time: value }))}>
-                  <SelectTrigger className="mt-1">
+                <Select value={formData.time} onValueChange={(value) => {
+                  setFormData(prev => ({ ...prev, time: value }));
+                  if (errors.time) setErrors(prev => ({ ...prev, time: "" }));
+                }}>
+                  <SelectTrigger className={cn("mt-1", errors.time && "border-red-500")}>
                     <SelectValue placeholder="Select a time slot" />
                   </SelectTrigger>
                   <SelectContent>
@@ -350,6 +499,12 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
                     ))}
                   </SelectContent>
                 </Select>
+                {errors.time && (
+                  <div className="flex items-center mt-1 text-sm text-red-600">
+                    <AlertCircle className="w-4 h-4 mr-1" />
+                    {errors.time}
+                  </div>
+                )}
               </div>
             </div>
           )}
