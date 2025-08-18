@@ -144,8 +144,13 @@ export function ResellerConsultationModal({ children }: { children: React.ReactN
     
     if (!formData.phone.trim()) {
       newErrors.phone = "Phone number is required";
-    } else if (!/^[\+]?[1-9][\d]{0,15}$/.test(formData.phone.replace(/[\s\-\(\)]/g, ''))) {
-      newErrors.phone = "Please enter a valid phone number";
+    } else {
+      const cleanPhone = formData.phone.replace(/[\s\-\(\)\.]/g, '');
+      // Check for valid North American format: +1XXXXXXXXXX, 1XXXXXXXXXX, or XXXXXXXXXX (10 digits)
+      const phoneRegex = /^(\+?1)?[2-9]\d{2}[2-9]\d{2}\d{4}$/;
+      if (!phoneRegex.test(cleanPhone)) {
+        newErrors.phone = "Please enter a valid phone number (e.g., +1-416-555-1234)";
+      }
     }
     
     setErrors(newErrors);
