@@ -92,12 +92,13 @@ export function DemoInterface() {
 
     try {
       const formattedPhone = formatPhoneNumber(formData.phone);
-      const response = await fetch('https://app.getgrunt.co/api/demo/trigger-scenario', {
+      const response = await fetch('/api/demo/trigger-scenario', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
+        mode: 'cors',
         body: JSON.stringify({
           patientName: formData.name.trim(),
           patientPhone: formattedPhone,

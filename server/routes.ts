@@ -19,6 +19,34 @@ if (process.env.SENDGRID_API_KEY) {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Proxy route for outbound demo API
+  app.post("/api/demo/trigger-scenario", async (req, res) => {
+    try {
+      const { patientName, patientPhone, scenario } = req.body;
+      
+      const response = await fetch('https://app.getgrunt.co/api/demo/trigger-scenario', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          patientName,
+          patientPhone,
+          scenario
+        })
+      });
+
+      const result = await response.json();
+      res.json(result);
+    } catch (error: any) {
+      console.error('Demo API proxy error:', error);
+      res.status(500).json({ 
+        success: false, 
+        message: 'Failed to connect to demo API' 
+      });
+    }
+  });
   // Get demo scenarios
   app.get("/api/demo-scenarios", async (req, res) => {
     try {

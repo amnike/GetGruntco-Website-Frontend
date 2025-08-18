@@ -40,6 +40,9 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Added three live scenario options: Crown Treatment Follow-up, Root Canal Follow-up, Preventive Cleaning
 - ✓ Real WhatsApp messages now sent to user's phone number upon scenario trigger
 - ✓ Removed old database-based outbound scenarios in favor of live API integration
+- ✓ Fixed CORS issues by creating backend proxy route for external API calls
+- ✓ Eliminated chat interface from outbound demos - now shows only toast notifications
+- ✓ Clean separation: inbound demos show chat simulation, outbound demos trigger live API only
 
 ## User Preferences
 
