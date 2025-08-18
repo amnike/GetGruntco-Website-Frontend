@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Navbar } from "@/components/navbar";
 import { DemoModal } from "@/components/demo-modal";
 import { ResellerConsultationModal } from "@/components/reseller-consultation-modal";
+import { ContactFormModal } from "@/components/contact-form-modal";
 import { Footer } from "@/components/footer";
 import { 
   Calculator, 
@@ -624,13 +625,17 @@ export default function ResellersPage() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 text-lg px-8 py-6">
-              <Handshake className="mr-2 w-5 h-5" />
-              Apply Now - Limited Spots
-            </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600 text-lg px-8 py-6">
-              Schedule Strategy Call
-            </Button>
+            <ResellerConsultationModal>
+              <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 text-lg px-8 py-6">
+                <Handshake className="mr-2 w-5 h-5" />
+                Apply Now - Limited Spots
+              </Button>
+            </ResellerConsultationModal>
+            <ContactFormModal>
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600 text-lg px-8 py-6">
+                Contact Us
+              </Button>
+            </ContactFormModal>
           </div>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-blue-100 text-sm">

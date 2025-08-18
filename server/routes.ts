@@ -996,6 +996,134 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Contact form submission
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const { name, email, phone, company, message } = req.body;
+      
+      if (!name || !email || !phone || !company || !message) {
+        return res.status(400).json({ 
+          success: false, 
+          message: "All fields are required" 
+        });
+      }
+
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return res.status(400).json({ 
+          success: false, 
+          message: "Invalid email format" 
+        });
+      }
+
+      // Phone validation - North American format
+      const cleanPhone = phone.replace(/[\s\-\(\)\.]/g, '');
+      const phoneRegex = /^(\+?1)?[2-9]\d{2}[2-9]\d{2}\d{4}$/;
+      if (!phoneRegex.test(cleanPhone)) {
+        return res.status(400).json({ 
+          success: false, 
+          message: "Invalid phone number format" 
+        });
+      }
+
+      // Send emails if SendGrid is configured
+      if (process.env.SENDGRID_API_KEY) {
+        try {
+          // Email to admin
+          const adminMsg = {
+            to: 'nick@getgrunt.co',
+            from: 'contact@getgrunt.co',
+            subject: '📧 New Contact Form Submission',
+            html: `
+              <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 8px 8px 0 0;">
+                  <h1 style="color: white; margin: 0; font-size: 24px;">📧 New Contact Form Submission</h1>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 0 0 8px 8px; border: 1px solid #e5e7eb;">
+                  <h2 style="color: #333; margin: 0 0 20px 0;">Contact Details</h2>
+                  <p><strong>Name:</strong> ${name}</p>
+                  <p><strong>Email:</strong> ${email}</p>
+                  <p><strong>Phone:</strong> ${phone}</p>
+                  <p><strong>Company:</strong> ${company}</p>
+                  
+                  <h3 style="color: #333; margin: 20px 0 10px 0;">Message</h3>
+                  <div style="background: #f9fafb; padding: 15px; border-radius: 6px; border: 1px solid #e5e7eb;">
+                    <p style="margin: 0; white-space: pre-wrap;">${message}</p>
+                  </div>
+                  
+                  <p style="color: #666; font-size: 12px; margin: 20px 0 0 0;">
+                    Submitted: ${new Date().toISOString()}
+                  </p>
+                </div>
+              </div>
+            `,
+          };
+
+          // Confirmation email to user
+          const userMsg = {
+            to: email,
+            from: 'contact@getgrunt.co',
+            subject: 'Thank you for contacting us - We\'ll be in touch soon!',
+            html: `
+              <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 8px 8px 0 0;">
+                  <h1 style="color: white; margin: 0; font-size: 24px;">Thank you for contacting us!</h1>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 0 0 8px 8px; border: 1px solid #e5e7eb;">
+                  <p>Hi ${name},</p>
+                  
+                  <p>Thank you for reaching out to us! We've received your message and our team will review it promptly.</p>
+                  
+                  <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 6px; padding: 15px; margin: 20px 0;">
+                    <h3 style="color: #0369a1; margin: 0 0 10px 0;">What happens next?</h3>
+                    <ul style="margin: 0; padding-left: 20px; color: #374151;">
+                      <li>Our team will review your inquiry within 24 hours</li>
+                      <li>We'll respond with relevant information based on your needs</li>
+                      <li>If needed, we'll schedule a call to discuss your requirements</li>
+                    </ul>
+                  </div>
+                  
+                  <p>In the meantime, feel free to explore our demo or check out our pricing plans on our website.</p>
+                  
+                  <p>Best regards,<br>
+                  The DentalSales AI Team</p>
+                  
+                  <hr style="margin: 20px 0; border: none; border-top: 1px solid #e5e7eb;">
+                  <p style="color: #666; font-size: 12px; margin: 0;">
+                    Questions? Reply to this email or contact us at contact@getgrunt.co<br>
+                    © 2025 DentalSales AI by Grunt. All rights reserved.
+                  </p>
+                </div>
+              </div>
+            `,
+          };
+
+          await sgMail.send(adminMsg);
+          await sgMail.send(userMsg);
+          
+        } catch (emailError) {
+          console.error('Failed to send contact form emails:', emailError);
+          // Continue anyway - don't fail the request due to email issues
+        }
+      }
+      
+      res.json({ 
+        success: true, 
+        message: "Message sent successfully! We'll get back to you within 24 hours." 
+      });
+      
+    } catch (error) {
+      console.error('Error processing contact form:', error);
+      res.status(500).json({ 
+        success: false, 
+        message: "Failed to send message. Please try again." 
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
