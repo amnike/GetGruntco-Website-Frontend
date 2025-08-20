@@ -69,12 +69,10 @@ export default function RealEstatePricingSection() {
               )}
               
               <CardHeader className="text-center pb-8">
-                <CardTitle className="text-3xl font-bold text-gray-900 mb-2">
-                  {plan.title_key === 'Basic' ? 'Basic' : 
-                   plan.title_key === 'Growth' ? 'Growth' : 
-                   plan.title_key === 'Custom' ? 'Custom' : plan.title_key}
+                <CardTitle className="text-2xl font-bold text-gray-900 mb-6">
+                  {plan.title_key}
                 </CardTitle>
-                <div className="mt-4">
+                <div>
                   {plan.price ? (
                     <div>
                       <span className="text-4xl font-bold text-gray-900">
