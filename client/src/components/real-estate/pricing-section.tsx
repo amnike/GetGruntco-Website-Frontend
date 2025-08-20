@@ -111,7 +111,7 @@ export default function RealEstatePricingSection() {
                   }`}
                   onClick={() => handleSelectPlan(plan.id)}
                 >
-                  {plan.contact_for_pricing ? plan.cta_key : plan.cta_key}
+                  {plan.contact_for_pricing ? "Contact for Pricing" : "Start Free Trial"}
                 </Button>
               </CardContent>
             </Card>
