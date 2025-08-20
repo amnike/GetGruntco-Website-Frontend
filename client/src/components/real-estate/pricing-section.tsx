@@ -18,6 +18,9 @@ export default function RealEstatePricingSection() {
   });
 
   const realEstatePlans = pricingPlans?.filter((plan: any) => plan.variant === 'real_estate') || [];
+  
+  // Debug logging
+  console.log('Real estate plans:', realEstatePlans);
 
   const handleSelectPlan = (planId: string) => {
     localStorage.setItem('selectedPlan', planId);
@@ -70,7 +73,9 @@ export default function RealEstatePricingSection() {
               
               <CardHeader className="text-center pb-8">
                 <CardTitle className="text-2xl font-bold text-gray-900 mb-6">
-                  {plan.title_key}
+                  {plan.title_key === 'Basic' ? 'Basic' : 
+                   plan.title_key === 'Growth' ? 'Growth' : 
+                   plan.title_key === 'Custom' ? 'Custom' : 'Plan'}
                 </CardTitle>
                 <div>
                   {plan.price ? (
