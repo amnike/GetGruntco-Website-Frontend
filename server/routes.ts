@@ -513,7 +513,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Get the plan pricing from our stored plans for subscription
       const plans = await storage.getPricingPlans();
-      const selectedPlan = plans.find(p => p.titleKey === customer_info.plan);
+      const selectedPlan = plans.find(p => p.id === customer_info.plan || p.titleKey === customer_info.plan);
       
       if (!selectedPlan) {
         return res.status(400).json({ error: 'Invalid plan selected' });
