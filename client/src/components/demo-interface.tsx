@@ -31,6 +31,8 @@ export function DemoInterface() {
   const [apiResponse, setApiResponse] = useState<any>(null);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [successData, setSuccessData] = useState<any>(null);
+  const [showWhatsAppModal, setShowWhatsAppModal] = useState(false);
+  const [whatsAppScenario, setWhatsAppScenario] = useState<string>("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const { data: inboundScenarios = [] } = useQuery<DemoScenario[]>({
@@ -72,12 +74,35 @@ export function DemoInterface() {
   };
 
   const startInboundDemo = (scenarioId: string) => {
-    const scenario = inboundScenarios?.find((s: DemoScenario) => s.scenario === scenarioId);
-    if (!scenario) return;
-
-    setMessages([]);
     setSelectedScenario(scenarioId);
-    simulateTyping(scenario.agentResponses, scenario.userMessage || "", scenarioId);
+    setWhatsAppScenario(scenarioId);
+    setShowWhatsAppModal(true);
+  };
+
+  const openWhatsApp = (scenarioId: string) => {
+    const whatsAppNumber = "17783584425";
+    let message = "";
+
+    switch (scenarioId) {
+      case "implant-cost":
+        message = "How much does a dental implant cost?";
+        break;
+      case "teeth-whitening":
+        message = "Do you offer teeth whitening and what's the price?";
+        break;
+      case "emergency":
+        message = "I have severe tooth pain, can I get an appointment today?";
+        break;
+      default:
+        message = "I have a question about dental services";
+    }
+
+    const encodedMessage = encodeURIComponent(message);
+    const whatsAppUrl = `https://wa.me/${whatsAppNumber}?text=${encodedMessage}`;
+    
+    // Open WhatsApp in a new tab
+    window.open(whatsAppUrl, '_blank');
+    setShowWhatsAppModal(false);
   };
 
   // Trigger live API demo
@@ -431,6 +456,72 @@ export function DemoInterface() {
                     className="flex-1"
                   >
                     Try Another Demo
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* WhatsApp Modal */}
+      <Dialog open={showWhatsAppModal} onOpenChange={setShowWhatsAppModal}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-green-600">
+              <MessageCircle className="w-6 h-6" />
+              Continue on WhatsApp
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="flex items-center gap-3 p-4 bg-green-50 rounded-lg border border-green-200">
+              <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center">
+                <Smartphone className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <p className="font-semibold text-gray-900 mb-1">You're Now the Patient!</p>
+                <p className="text-sm text-gray-600">
+                  Experience our AI agent from a real patient's perspective
+                </p>
+              </div>
+            </div>
+            
+            <div className="space-y-3">
+              <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                <p className="text-sm text-blue-700 mb-2">
+                  <strong>Instructions:</strong>
+                </p>
+                <ul className="text-sm text-blue-700 space-y-1">
+                  <li>• Click "Open WhatsApp" to send your message</li>
+                  <li>• Act as a real patient seeking dental care</li>
+                  <li>• Our AI will respond just like it would to your patients</li>
+                  <li>• Experience the full conversation flow</li>
+                </ul>
+              </div>
+              
+              <div className="text-center space-y-3">
+                <p className="text-sm text-gray-600">
+                  Your message: <strong>
+                    {whatsAppScenario === "implant-cost" && '"How much does a dental implant cost?"'}
+                    {whatsAppScenario === "teeth-whitening" && '"Do you offer teeth whitening and what\'s the price?"'}
+                    {whatsAppScenario === "emergency" && '"I have severe tooth pain, can I get an appointment today?"'}
+                  </strong>
+                </p>
+                
+                <div className="flex gap-2">
+                  <Button
+                    onClick={() => openWhatsApp(whatsAppScenario)}
+                    className="flex-1 bg-green-600 hover:bg-green-700"
+                  >
+                    <MessageCircle className="w-4 h-4 mr-2" />
+                    Open WhatsApp
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => setShowWhatsAppModal(false)}
+                    className="flex-1"
+                  >
+                    Cancel
                   </Button>
                 </div>
               </div>
