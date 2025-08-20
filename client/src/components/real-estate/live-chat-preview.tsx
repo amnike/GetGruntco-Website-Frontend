@@ -56,6 +56,46 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
       type: "bot",
       message: "Perfect Michael! ✅ Your viewing is confirmed:\n\n🏡 **Property:** 123 Oak Street\n📅 **Date:** Saturday, Feb 24th\n⏰ **Time:** 11:00 AM\n👥 **Agent:** Sarah Johnson\n📱 **Your Phone:** (555) 123-4567\n\nI'll send you a reminder 24 hours before and on the morning of your viewing. Is there anything specific about the property you'd like to know before your visit?",
       timestamp: "2:37 PM"
+    },
+    {
+      type: "user",
+      message: "Yes, I'm curious about the neighborhood schools and how old the HVAC system is.",
+      timestamp: "2:38 PM"
+    },
+    {
+      type: "bot",
+      message: "Great questions! 📚 The home is in the excellent Riverside Elementary district (9/10 rating) and just 0.3 miles from the school. The middle school (Lincoln) is also highly rated at 8/10.\n\n🏠 The HVAC was completely updated in 2021 with a high-efficiency system that comes with an 8-year warranty. Very energy efficient!",
+      timestamp: "2:39 PM"
+    },
+    {
+      type: "user",
+      message: "That's perfect! I have two young kids, so the school proximity is ideal.",
+      timestamp: "2:40 PM"
+    },
+    {
+      type: "bot",
+      message: "Wonderful! The backyard is also fully fenced and perfect for kids. 👨‍👩‍👧‍👦\n\nLet me send you the Google Calendar invite now with all the details...",
+      timestamp: "2:41 PM"
+    },
+    {
+      type: "system",
+      message: "📅 Creating Google Calendar event...",
+      timestamp: "2:41 PM"
+    },
+    {
+      type: "system",
+      message: "📧 Sending calendar invite to michael.rodriguez@email.com",
+      timestamp: "2:42 PM"
+    },
+    {
+      type: "system",
+      message: "✅ Calendar invite sent successfully!",
+      timestamp: "2:42 PM"
+    },
+    {
+      type: "bot",
+      message: "All set! 🎉 Your Google Calendar invite has been sent with:\n\n• Property address & details\n• Agent contact information\n• Driving directions\n• What to bring checklist\n\nLooking forward to showing you this beautiful family home! See you Saturday at 11 AM! 🏡",
+      timestamp: "2:43 PM"
     }
   ];
 
@@ -169,26 +209,40 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
 
                   {/* Auto-playing Messages */}
                   <div className="flex-1 py-4 space-y-3 overflow-y-auto max-h-80 scroll-smooth">
-                    {conversation.slice(0, currentStep).map((msg, index) => (
-                      <div
-                        key={index}
-                        className={`flex items-start space-x-2 ${msg.type === "user" ? "" : "justify-end"}`}
-                      >
-                        {msg.type === "user" && <User className="w-6 h-6 text-gray-400 mt-1" />}
+                    {conversation.slice(0, currentStep).map((msg, index) => {
+                      if (msg.type === "system") {
+                        return (
+                          <div key={index} className="flex justify-center">
+                            <div className="bg-green-50 border border-green-200 rounded-lg p-2 max-w-xs">
+                              <p className="text-xs text-green-700 font-medium text-center">
+                                {msg.message}
+                              </p>
+                            </div>
+                          </div>
+                        );
+                      }
+                      
+                      return (
                         <div
-                          className={`rounded-lg p-3 max-w-xs ${
-                            msg.type === "user"
-                              ? "bg-gray-100 text-gray-900"
-                              : "bg-primary text-white"
-                          }`}
+                          key={index}
+                          className={`flex items-start space-x-2 ${msg.type === "user" ? "" : "justify-end"}`}
                         >
-                          <p className="text-sm">
-                            {msg.message}
-                          </p>
+                          {msg.type === "user" && <User className="w-6 h-6 text-gray-400 mt-1" />}
+                          <div
+                            className={`rounded-lg p-3 max-w-xs ${
+                              msg.type === "user"
+                                ? "bg-gray-100 text-gray-900"
+                                : "bg-primary text-white"
+                            }`}
+                          >
+                            <p className="text-sm whitespace-pre-line">
+                              {msg.message}
+                            </p>
+                          </div>
+                          {msg.type === "bot" && <Bot className="w-6 h-6 text-primary mt-1" />}
                         </div>
-                        {msg.type === "bot" && <Bot className="w-6 h-6 text-primary mt-1" />}
-                      </div>
-                    ))}
+                      );
+                    })}
 
                     {/* Typing Indicator */}
                     {isTyping && currentStep < conversation.length && (
