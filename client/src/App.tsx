@@ -7,7 +7,7 @@ import { LanguageProvider } from "@/hooks/use-language";
 import Landing from "@/pages/landing";
 import RealEstate from "@/pages/real-estate";
 import Checkout from "@/pages/checkout";
-import RealEstateCheckout from "@/pages/real-estate-checkout";
+
 import Resellers from "@/pages/resellers";
 import NotFound from "@/pages/not-found";
 
@@ -17,7 +17,7 @@ function Router() {
       <Route path="/" component={Landing} />
       <Route path="/real-estate" component={RealEstate} />
       <Route path="/checkout" component={Checkout} />
-      <Route path="/real-estate-checkout" component={RealEstateCheckout} />
+      <Route path="/re-checkout" component={Checkout} />
       <Route path="/resellers" component={Resellers} />
       <Route component={NotFound} />
     </Switch>

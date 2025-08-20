@@ -20,8 +20,9 @@ export default function RealEstatePricingSection() {
   const realEstatePlans = pricingPlans?.filter((plan: any) => plan.variant === 'real_estate') || [];
 
   const handleSelectPlan = (planId: string) => {
-    localStorage.setItem('selectedRealEstatePlan', planId);
-    setLocation(`/real-estate-checkout?plan=${planId}`);
+    localStorage.setItem('selectedPlan', planId);
+    localStorage.setItem('planSource', 'real_estate');
+    setLocation(`/re-checkout?plan=${planId}`);
   };
 
   if (isLoading) {

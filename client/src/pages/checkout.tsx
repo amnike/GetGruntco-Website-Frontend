@@ -130,7 +130,10 @@ export default function Checkout() {
   
   // Get plan from URL params, default to Professional plan
   const urlParams = new URLSearchParams(window.location.search);
-  const selectedPlan = urlParams.get('plan') || 'plan-pro-title';
+  const selectedPlan = urlParams.get('plan') || localStorage.getItem('selectedPlan') || 'plan-pro-title';
+  
+  // Detect if coming from real estate
+  const isRealEstate = localStorage.getItem('planSource') === 'real_estate';
 
   const { data: plans = [], isLoading } = useQuery<PricingPlan[]>({
     queryKey: ['/api/pricing-plans'],
@@ -484,7 +487,7 @@ export default function Checkout() {
                 </CardTitle>
                 <CardDescription className="text-sm sm:text-base">
                   {currentStep === 1 && "Let's start with your contact details"}
-                  {currentStep === 2 && "Tell us about your dental practice"}
+                  {currentStep === 2 && `Tell us about your ${isRealEstate ? 'real estate business' : 'dental practice'}`}
                   {currentStep === 3 && "Complete your order securely"}
                 </CardDescription>
               </CardHeader>
@@ -575,7 +578,7 @@ export default function Checkout() {
                         id="businessName"
                         value={formData.businessName}
                         onChange={(e) => updateFormData('businessName', e.target.value)}
-                        placeholder="Downtown Dental Clinic"
+                        placeholder={isRealEstate ? "Premier Realty Group" : "Downtown Dental Clinic"}
                       />
                     </div>
                     <div>
@@ -585,42 +588,80 @@ export default function Checkout() {
                           <SelectValue placeholder="Select business type" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="general">General Dentistry</SelectItem>
-                          <SelectItem value="orthodontics">Orthodontics</SelectItem>
-                          <SelectItem value="oral-surgery">Oral Surgery</SelectItem>
-                          <SelectItem value="pediatric">Pediatric Dentistry</SelectItem>
-                          <SelectItem value="cosmetic">Cosmetic Dentistry</SelectItem>
-                          <SelectItem value="periodontics">Periodontics</SelectItem>
-                          <SelectItem value="endodontics">Endodontics</SelectItem>
+                          {isRealEstate ? (
+                            <>
+                              <SelectItem value="independent-agent">Independent Agent</SelectItem>
+                              <SelectItem value="real-estate-team">Real Estate Team</SelectItem>
+                              <SelectItem value="brokerage">Brokerage</SelectItem>
+                              <SelectItem value="property-management">Property Management</SelectItem>
+                              <SelectItem value="commercial-real-estate">Commercial Real Estate</SelectItem>
+                              <SelectItem value="real-estate-investment">Real Estate Investment</SelectItem>
+                            </>
+                          ) : (
+                            <>
+                              <SelectItem value="general">General Dentistry</SelectItem>
+                              <SelectItem value="orthodontics">Orthodontics</SelectItem>
+                              <SelectItem value="oral-surgery">Oral Surgery</SelectItem>
+                              <SelectItem value="pediatric">Pediatric Dentistry</SelectItem>
+                              <SelectItem value="cosmetic">Cosmetic Dentistry</SelectItem>
+                              <SelectItem value="periodontics">Periodontics</SelectItem>
+                              <SelectItem value="endodontics">Endodontics</SelectItem>
+                            </>
+                          )}
                         </SelectContent>
                       </Select>
                     </div>
                     <div>
-                      <Label htmlFor="numberOfLocations">Number of Locations *</Label>
+                      <Label htmlFor="numberOfLocations">{isRealEstate ? 'Number of Agents *' : 'Number of Locations *'}</Label>
                       <Select onValueChange={(value) => updateFormData('numberOfLocations', value)} value={formData.numberOfLocations}>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select number of locations" />
+                          <SelectValue placeholder={isRealEstate ? "Select number of agents" : "Select number of locations"} />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="1">1 Location</SelectItem>
-                          <SelectItem value="2-3">2-3 Locations</SelectItem>
-                          <SelectItem value="4-10">4-10 Locations</SelectItem>
-                          <SelectItem value="10+">10+ Locations</SelectItem>
+                          {isRealEstate ? (
+                            <>
+                              <SelectItem value="1">Just me</SelectItem>
+                              <SelectItem value="2-5">2-5 agents</SelectItem>
+                              <SelectItem value="6-10">6-10 agents</SelectItem>
+                              <SelectItem value="11-25">11-25 agents</SelectItem>
+                              <SelectItem value="26-50">26-50 agents</SelectItem>
+                              <SelectItem value="50+">50+ agents</SelectItem>
+                            </>
+                          ) : (
+                            <>
+                              <SelectItem value="1">1 Location</SelectItem>
+                              <SelectItem value="2-3">2-3 Locations</SelectItem>
+                              <SelectItem value="4-10">4-10 Locations</SelectItem>
+                              <SelectItem value="10+">10+ Locations</SelectItem>
+                            </>
+                          )}
                         </SelectContent>
                       </Select>
                     </div>
                     <div>
-                      <Label htmlFor="monthlyPatients">Monthly Patients *</Label>
+                      <Label htmlFor="monthlyPatients">{isRealEstate ? 'Monthly Leads/Inquiries *' : 'Monthly Patients *'}</Label>
                       <Select onValueChange={(value) => updateFormData('monthlyPatients', value)} value={formData.monthlyPatients}>
                         <SelectTrigger>
-                          <SelectValue placeholder="Average monthly patients" />
+                          <SelectValue placeholder={isRealEstate ? "Approximate monthly volume" : "Average monthly patients"} />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="0-100">0-100 patients</SelectItem>
-                          <SelectItem value="100-300">100-300 patients</SelectItem>
-                          <SelectItem value="300-500">300-500 patients</SelectItem>
-                          <SelectItem value="500-1000">500-1000 patients</SelectItem>
-                          <SelectItem value="1000+">1000+ patients</SelectItem>
+                          {isRealEstate ? (
+                            <>
+                              <SelectItem value="under-50">Under 50</SelectItem>
+                              <SelectItem value="50-100">50-100</SelectItem>
+                              <SelectItem value="100-250">100-250</SelectItem>
+                              <SelectItem value="250-500">250-500</SelectItem>
+                              <SelectItem value="500+">500+</SelectItem>
+                            </>
+                          ) : (
+                            <>
+                              <SelectItem value="0-100">0-100 patients</SelectItem>
+                              <SelectItem value="100-300">100-300 patients</SelectItem>
+                              <SelectItem value="300-500">300-500 patients</SelectItem>
+                              <SelectItem value="500-1000">500-1000 patients</SelectItem>
+                              <SelectItem value="1000+">1000+ patients</SelectItem>
+                            </>
+                          )}
                         </SelectContent>
                       </Select>
                     </div>
