@@ -248,23 +248,23 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
                             <div className="bg-primary rounded-lg p-3 max-w-sm">
                               <div className="grid grid-cols-2 gap-2">
                                 <img 
-                                  src="/attached_assets/image_1755450849872.png" 
-                                  alt="Property exterior"
+                                  src="/attached_assets/1_1755718110570.webp" 
+                                  alt="Property exterior with pool"
                                   className="w-full h-20 object-cover rounded"
                                 />
                                 <img 
-                                  src="/attached_assets/image_1755450877495.png" 
-                                  alt="Property kitchen"
+                                  src="/attached_assets/2_1755718110571.webp" 
+                                  alt="Property exterior and patio"
                                   className="w-full h-20 object-cover rounded"
                                 />
                                 <img 
-                                  src="/attached_assets/image_1755450901703.png" 
-                                  alt="Property living room"
+                                  src="/attached_assets/3_1755718110572.webp" 
+                                  alt="Modern living room"
                                   className="w-full h-20 object-cover rounded"
                                 />
                                 <img 
-                                  src="/attached_assets/image_1755510076923.png" 
-                                  alt="Property bedroom"
+                                  src="/attached_assets/5_1755718110572.webp" 
+                                  alt="Modern kitchen"
                                   className="w-full h-20 object-cover rounded"
                                 />
                               </div>
