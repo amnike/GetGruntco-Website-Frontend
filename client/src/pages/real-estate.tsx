@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { RealEstateNavbar } from "@/components/real-estate/navbar";
@@ -22,6 +22,10 @@ import { RealEstateConsultationModal } from "@/components/real-estate/consultati
 export default function RealEstate() {
   const { t } = useLanguage();
   const demoRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.title = "SalesAgent AI for Real Estate | Win More Commission With AI";
+  }, []);
   const integrationsRef = useRef<HTMLDivElement>(null);
   const pricingRef = useRef<HTMLDivElement>(null);
   const testimonialsRef = useRef<HTMLDivElement>(null);

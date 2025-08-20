@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar";
@@ -22,6 +22,10 @@ import { ConsultationModal } from "@/components/consultation-modal";
 export default function Landing() {
   const { t } = useLanguage();
   const demoRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.title = "WhatsApp AI Agent for Dental Clinics | DentalSales AI";
+  }, []);
   const integrationsRef = useRef<HTMLDivElement>(null);
   const pricingRef = useRef<HTMLDivElement>(null);
   const testimonialsRef = useRef<HTMLDivElement>(null);

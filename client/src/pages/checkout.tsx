@@ -149,11 +149,14 @@ export default function Checkout() {
     queryKey: ['/api/pricing-plans'],
   });
 
-  // Ensure page starts at top on initial load
+  // Set page title and ensure page starts at top on initial load
   useEffect(() => {
+    document.title = isRealEstate 
+      ? "Checkout | SalesAgent AI for Real Estate" 
+      : "Checkout | WhatsApp AI Agent for Dental Clinics";
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
-  }, []);
+  }, [isRealEstate]);
 
   // Create payment intent when reaching payment step
   useEffect(() => {

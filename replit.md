@@ -65,6 +65,8 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Improved button text visibility on real estate pricing section
 - ✓ Added proper plan names (Basic, Growth, Custom) above pricing on real estate page
 - ✓ Implemented clean URLs for checkout (/re-checkout?plan=basic instead of long database IDs)
+- ✓ Fixed page titles for all pages: proper HTML titles instead of database IDs
+- ✓ Added dynamic page titles: Landing, Real Estate, Resellers, and Checkout pages
 
 ## User Preferences
 

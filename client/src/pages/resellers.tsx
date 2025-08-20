@@ -36,6 +36,11 @@ import { useLanguage } from "@/hooks/use-language";
 
 export default function ResellersPage() {
   const { language, t } = useLanguage();
+
+  useEffect(() => {
+    document.title = "Partner Program | White-Label AI Sales Agents | Resellers";
+  }, []);
+
   const [calculatorData, setCalculatorData] = useState({
     clients: 10,
     avgPrice: 1000,
