@@ -19,83 +19,103 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
   const conversation = [
     {
       type: "user",
-      message: "Hi, I'm interested in the 3-bedroom house on Oak Street. Is it still available?",
+      message: "Hi, I'm interested in the 3-bedroom house in The Meadows. Is it still available?",
       timestamp: "2:34 PM"
     },
     {
       type: "bot",
-      message: "Hello! Yes, the beautiful 3-bedroom house at 123 Oak Street is still available! 🏡 It's a stunning property with modern updates. Would you like to schedule a viewing?",
+      message: "Hello! Yes, the beautiful 3-bedroom house in The Meadows is still available! 🏡 It's a stunning property with modern updates.",
       timestamp: "2:34 PM"
+    },
+    {
+      type: "user",
+      message: "Can you send me photos?",
+      timestamp: "2:35 PM"
+    },
+    {
+      type: "bot",
+      message: "Absolutely! Here are some stunning photos of this beautiful home:",
+      timestamp: "2:35 PM"
+    },
+    {
+      type: "photos",
+      message: "property_photos",
+      timestamp: "2:35 PM"
+    },
+    {
+      type: "bot",
+      message: "As you can see, it's a gorgeous property with modern finishes throughout! Would you like to schedule a viewing?",
+      timestamp: "2:36 PM"
     },
     {
       type: "user",
       message: "Yes, I'd love to see it. What times are available this week?",
-      timestamp: "2:35 PM"
+      timestamp: "2:37 PM"
     },
     {
       type: "bot",
       message: "Perfect! I have the following viewing slots available:\n\n📅 Thursday 2/22 - 2:00 PM or 4:00 PM\n📅 Friday 2/23 - 10:00 AM or 3:00 PM\n📅 Saturday 2/24 - 11:00 AM or 1:00 PM\n\nWhich time works best for you?",
-      timestamp: "2:35 PM"
+      timestamp: "2:38 PM"
     },
     {
       type: "user",
       message: "Saturday at 11 AM would be perfect!",
-      timestamp: "2:36 PM"
+      timestamp: "2:39 PM"
     },
     {
       type: "bot",
       message: "Excellent! I've scheduled your viewing for Saturday, February 24th at 11:00 AM. 📝\n\nYou'll be meeting with Sarah Johnson, one of our top agents. I'll send you:\n• Property details & photos\n• Directions to the property\n• Pre-viewing checklist\n\nCan I get your full name and phone number to confirm?",
-      timestamp: "2:36 PM"
+      timestamp: "2:40 PM"
     },
     {
       type: "user",
       message: "Sure! It's Michael Rodriguez, phone (555) 123-4567",
-      timestamp: "2:37 PM"
+      timestamp: "2:41 PM"
     },
     {
       type: "bot",
-      message: "Perfect Michael! ✅ Your viewing is confirmed:\n\n🏡 **Property:** 123 Oak Street\n📅 **Date:** Saturday, Feb 24th\n⏰ **Time:** 11:00 AM\n👥 **Agent:** Sarah Johnson\n📱 **Your Phone:** (555) 123-4567\n\nI'll send you a reminder 24 hours before and on the morning of your viewing. Is there anything specific about the property you'd like to know before your visit?",
-      timestamp: "2:37 PM"
+      message: "Perfect Michael! ✅ Your viewing is confirmed:\n\n🏡 **Property:** The Meadows\n📅 **Date:** Saturday, Feb 24th\n⏰ **Time:** 11:00 AM\n👥 **Agent:** Sarah Johnson\n📱 **Your Phone:** (555) 123-4567\n\nI'll send you a reminder 24 hours before and on the morning of your viewing. Is there anything specific about the property you'd like to know before your visit?",
+      timestamp: "2:42 PM"
     },
     {
       type: "user",
       message: "Yes, I'm curious about the neighborhood schools and how old the HVAC system is.",
-      timestamp: "2:38 PM"
+      timestamp: "2:43 PM"
     },
     {
       type: "bot",
       message: "Great questions! 📚 The home is in the excellent Riverside Elementary district (9/10 rating) and just 0.3 miles from the school. The middle school (Lincoln) is also highly rated at 8/10.\n\n🏠 The HVAC was completely updated in 2021 with a high-efficiency system that comes with an 8-year warranty. Very energy efficient!",
-      timestamp: "2:39 PM"
+      timestamp: "2:44 PM"
     },
     {
       type: "user",
       message: "That's perfect! I have two young kids, so the school proximity is ideal.",
-      timestamp: "2:40 PM"
+      timestamp: "2:45 PM"
     },
     {
       type: "bot",
       message: "Wonderful! The backyard is also fully fenced and perfect for kids. 👨‍👩‍👧‍👦\n\nLet me send you the Google Calendar invite now with all the details...",
-      timestamp: "2:41 PM"
+      timestamp: "2:46 PM"
     },
     {
       type: "system",
       message: "📅 Creating Google Calendar event...",
-      timestamp: "2:41 PM"
+      timestamp: "2:46 PM"
     },
     {
       type: "system",
       message: "📧 Sending calendar invite to michael.rodriguez@email.com",
-      timestamp: "2:42 PM"
+      timestamp: "2:47 PM"
     },
     {
       type: "system",
       message: "✅ Calendar invite sent successfully!",
-      timestamp: "2:42 PM"
+      timestamp: "2:47 PM"
     },
     {
       type: "bot",
       message: "All set! 🎉 Your Google Calendar invite has been sent with:\n\n• Property address & details\n• Agent contact information\n• Driving directions\n• What to bring checklist\n\nLooking forward to showing you this beautiful family home! See you Saturday at 11 AM! 🏡",
-      timestamp: "2:43 PM"
+      timestamp: "2:48 PM"
     }
   ];
 
@@ -217,6 +237,37 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
                               <p className="text-xs text-green-700 font-medium text-center">
                                 {msg.message}
                               </p>
+                            </div>
+                          </div>
+                        );
+                      }
+
+                      if (msg.type === "photos") {
+                        return (
+                          <div key={index} className="flex justify-end">
+                            <div className="bg-primary rounded-lg p-3 max-w-sm">
+                              <div className="grid grid-cols-2 gap-2">
+                                <img 
+                                  src="/attached_assets/image_1755450849872.png" 
+                                  alt="Property exterior"
+                                  className="w-full h-20 object-cover rounded"
+                                />
+                                <img 
+                                  src="/attached_assets/image_1755450877495.png" 
+                                  alt="Property kitchen"
+                                  className="w-full h-20 object-cover rounded"
+                                />
+                                <img 
+                                  src="/attached_assets/image_1755450901703.png" 
+                                  alt="Property living room"
+                                  className="w-full h-20 object-cover rounded"
+                                />
+                                <img 
+                                  src="/attached_assets/image_1755510076923.png" 
+                                  alt="Property bedroom"
+                                  className="w-full h-20 object-cover rounded"
+                                />
+                              </div>
                             </div>
                           </div>
                         );
