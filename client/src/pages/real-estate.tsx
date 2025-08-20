@@ -13,7 +13,7 @@ import { RealEstateDemoInterface } from "@/components/real-estate/demo-interface
 import { RealEstateBenefitsSection } from "@/components/real-estate/benefits-section";
 import { RealEstateTestimonialsSection } from "@/components/real-estate/testimonials-section";
 import { RealEstateROICalculator } from "@/components/real-estate/roi-calculator";
-import { PricingSection } from "@/components/pricing-section";
+import RealEstatePricingSection from "@/components/real-estate/pricing-section";
 import { RealEstateFAQSection } from "@/components/real-estate/faq-section";
 
 import { RealEstateFooter } from "@/components/real-estate/footer";
@@ -146,7 +146,7 @@ export default function RealEstate() {
       <RealEstateROICalculator />
 
       <div ref={pricingRef}>
-        <PricingSection />
+        <RealEstatePricingSection />
       </div>
 
       <RealEstateFAQSection />
