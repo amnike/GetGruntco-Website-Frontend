@@ -1,12 +1,12 @@
 import { useRef } from "react";
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
-import { Navbar } from "@/components/navbar";
+import { RealEstateNavbar } from "@/components/real-estate/navbar";
 
 import { RealEstateHeroSection } from "@/components/real-estate/hero-section";
 import { RealEstateStatsSection } from "@/components/real-estate/stats-section";
 import { RealEstateProblemSection } from "@/components/real-estate/problem-section";
-import { LiveChatPreview } from "@/components/live-chat-preview";
+import { RealEstateLiveChatPreview } from "@/components/real-estate/live-chat-preview";
 
 import { RealEstateDemoInterface } from "@/components/real-estate/demo-interface";
 
@@ -14,10 +14,10 @@ import { RealEstateBenefitsSection } from "@/components/real-estate/benefits-sec
 import { RealEstateTestimonialsSection } from "@/components/real-estate/testimonials-section";
 import { RealEstateROICalculator } from "@/components/real-estate/roi-calculator";
 import { PricingSection } from "@/components/pricing-section";
-import { FAQSection } from "@/components/faq-section";
+import { RealEstateFAQSection } from "@/components/real-estate/faq-section";
 
-import { Footer } from "@/components/footer";
-import { ConsultationModal } from "@/components/consultation-modal";
+import { RealEstateFooter } from "@/components/real-estate/footer";
+import { RealEstateConsultationModal } from "@/components/real-estate/consultation-modal";
 
 export default function RealEstate() {
   const { t } = useLanguage();
@@ -49,12 +49,12 @@ export default function RealEstate() {
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden">
-      <Navbar onScrollToDemo={scrollToDemo} />
+      <RealEstateNavbar onScrollToDemo={scrollToDemo} />
 
       <RealEstateHeroSection onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
       <RealEstateStatsSection />
       <RealEstateProblemSection />
-      <LiveChatPreview />
+      <RealEstateLiveChatPreview />
 
       {/* Multi-Platform Support Section */}
       <section ref={integrationsRef} className="py-16 bg-white overflow-hidden">
@@ -149,13 +149,11 @@ export default function RealEstate() {
         <PricingSection />
       </div>
 
-      <FAQSection />
+      <RealEstateFAQSection />
 
-      <Footer onScrollToDemo={scrollToDemo} onScrollToIntegrations={scrollToIntegrations} onScrollToPricing={scrollToPricing} onScrollToTestimonials={scrollToTestimonials} onScrollToFAQ={scrollToFAQ} />
+      <RealEstateFooter onScrollToDemo={scrollToDemo} onScrollToIntegrations={scrollToIntegrations} onScrollToPricing={scrollToPricing} onScrollToTestimonials={scrollToTestimonials} onScrollToFAQ={scrollToFAQ} />
 
-      <ConsultationModal>
-        <div />
-      </ConsultationModal>
+      <RealEstateConsultationModal />
     </div>
   );
 }

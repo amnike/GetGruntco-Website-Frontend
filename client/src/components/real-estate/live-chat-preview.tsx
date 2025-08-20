@@ -1,0 +1,268 @@
+import { useState, useEffect } from "react";
+import { useLanguage } from "@/hooks/use-language";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { MessageCircle, Play, Smartphone, User, Bot, ArrowRight } from "lucide-react";
+
+export function RealEstateLiveChatPreview() {
+  const { t } = useLanguage();
+  const [showModal, setShowModal] = useState(false);
+  const [currentStep, setCurrentStep] = useState(0);
+  const [isTyping, setIsTyping] = useState(false);
+
+  const conversation = [
+    {
+      type: "user",
+      message: "Hi, I'm interested in the 3-bedroom house on Oak Street. Is it still available?",
+      timestamp: "2:34 PM"
+    },
+    {
+      type: "bot",
+      message: "Hello! Yes, the beautiful 3-bedroom house at 123 Oak Street is still available! 🏡 It's a stunning property with modern updates. Would you like to schedule a viewing?",
+      timestamp: "2:34 PM"
+    },
+    {
+      type: "user",
+      message: "Yes, I'd love to see it. What times are available this week?",
+      timestamp: "2:35 PM"
+    },
+    {
+      type: "bot",
+      message: "Perfect! I have the following viewing slots available:\n\n📅 Thursday 2/22 - 2:00 PM or 4:00 PM\n📅 Friday 2/23 - 10:00 AM or 3:00 PM\n📅 Saturday 2/24 - 11:00 AM or 1:00 PM\n\nWhich time works best for you?",
+      timestamp: "2:35 PM"
+    },
+    {
+      type: "user",
+      message: "Saturday at 11 AM would be perfect!",
+      timestamp: "2:36 PM"
+    },
+    {
+      type: "bot",
+      message: "Excellent! I've scheduled your viewing for Saturday, February 24th at 11:00 AM. 📝\n\nYou'll be meeting with Sarah Johnson, one of our top agents. I'll send you:\n• Property details & photos\n• Directions to the property\n• Pre-viewing checklist\n\nCan I get your full name and phone number to confirm?",
+      timestamp: "2:36 PM"
+    },
+    {
+      type: "user",
+      message: "Sure! It's Michael Rodriguez, phone (555) 123-4567",
+      timestamp: "2:37 PM"
+    },
+    {
+      type: "bot",
+      message: "Perfect Michael! ✅ Your viewing is confirmed:\n\n🏡 **Property:** 123 Oak Street\n📅 **Date:** Saturday, Feb 24th\n⏰ **Time:** 11:00 AM\n👥 **Agent:** Sarah Johnson\n📱 **Your Phone:** (555) 123-4567\n\nI'll send you a reminder 24 hours before and on the morning of your viewing. Is there anything specific about the property you'd like to know before your visit?",
+      timestamp: "2:37 PM"
+    }
+  ];
+
+  useEffect(() => {
+    if (showModal && currentStep < conversation.length) {
+      const timer = setTimeout(() => {
+        if (conversation[currentStep].type === "bot") {
+          setIsTyping(true);
+          setTimeout(() => {
+            setIsTyping(false);
+            setCurrentStep(prev => prev + 1);
+          }, 1500);
+        } else {
+          setCurrentStep(prev => prev + 1);
+        }
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [showModal, currentStep]);
+
+  const resetAndShow = () => {
+    setCurrentStep(0);
+    setIsTyping(false);
+    setShowModal(true);
+  };
+
+  return (
+    <>
+      {/* Preview Section */}
+      <section className="py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+                Watch Our AI Agent Convert Property Inquiries in Real-Time
+              </h2>
+              <p className="text-lg text-gray-600 mb-8">
+                See how our intelligent WhatsApp agent handles property inquiries, schedules viewings, and nurtures leads 24/7 - just like having your best agent working around the clock.
+              </p>
+              
+              <div className="space-y-4 mb-8">
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  <span className="text-gray-700">Instant response to property inquiries</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  <span className="text-gray-700">Smart viewing scheduling with availability</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  <span className="text-gray-700">Automatic lead qualification and follow-up</span>
+                </div>
+              </div>
+
+              <Button
+                onClick={resetAndShow}
+                size="lg"
+                className="bg-primary hover:bg-primary/90 text-white font-semibold px-8 py-4"
+              >
+                <Play className="w-5 h-5 mr-2" />
+                Watch Live Conversation
+              </Button>
+            </div>
+
+            {/* Right - Mock Phone Preview */}
+            <div className="relative">
+              <div className="bg-gray-900 rounded-3xl p-3 mx-auto max-w-sm">
+                <div className="bg-white rounded-2xl p-4 h-96 flex flex-col">
+                  {/* Phone Header */}
+                  <div className="flex items-center space-x-3 pb-3 border-b border-gray-200">
+                    <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                      <MessageCircle className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">Real Estate AI</h3>
+                      <p className="text-sm text-green-600">● Online now</p>
+                    </div>
+                  </div>
+
+                  {/* Sample Messages */}
+                  <div className="flex-1 py-4 space-y-3 overflow-hidden">
+                    <div className="flex items-start space-x-2">
+                      <User className="w-6 h-6 text-gray-400 mt-1" />
+                      <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
+                        <p className="text-sm text-gray-900">
+                          Hi, is the house on Oak Street still available?
+                        </p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-start space-x-2 justify-end">
+                      <div className="bg-primary rounded-lg p-3 max-w-xs">
+                        <p className="text-sm text-white">
+                          Yes! The 3-bedroom house is available. Would you like to schedule a viewing? 🏡
+                        </p>
+                      </div>
+                      <Bot className="w-6 h-6 text-primary mt-1" />
+                    </div>
+
+                    <div className="flex items-start space-x-2">
+                      <User className="w-6 h-6 text-gray-400 mt-1" />
+                      <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
+                        <p className="text-sm text-gray-900">
+                          Yes please! When are you available?
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Call to Action */}
+                  <div className="pt-3 border-t border-gray-200">
+                    <Button
+                      onClick={resetAndShow}
+                      variant="outline"
+                      size="sm"
+                      className="w-full text-primary border-primary hover:bg-primary hover:text-white"
+                    >
+                      <Play className="w-4 h-4 mr-2" />
+                      See Full Conversation
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Full Conversation Modal */}
+      <Dialog open={showModal} onOpenChange={setShowModal}>
+        <DialogContent className="sm:max-w-2xl max-h-[80vh]">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Smartphone className="w-6 h-6 text-primary" />
+              Live Real Estate AI Conversation
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="bg-gray-50 rounded-lg p-4 max-h-96 overflow-y-auto">
+            <div className="space-y-4">
+              {conversation.slice(0, currentStep).map((msg, index) => (
+                <div
+                  key={index}
+                  className={`flex ${msg.type === "user" ? "justify-start" : "justify-end"}`}
+                >
+                  <div
+                    className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
+                      msg.type === "user"
+                        ? "bg-white text-gray-900 border border-gray-200"
+                        : "bg-primary text-white"
+                    }`}
+                  >
+                    <p className="text-sm whitespace-pre-line">{msg.message}</p>
+                    <p className="text-xs mt-1 opacity-70">{msg.timestamp}</p>
+                  </div>
+                </div>
+              ))}
+
+              {/* Typing Indicator */}
+              {isTyping && (
+                <div className="flex justify-end">
+                  <div className="bg-primary text-white px-4 py-2 rounded-lg max-w-xs">
+                    <div className="flex space-x-1">
+                      <div className="w-2 h-2 bg-white rounded-full animate-bounce"></div>
+                      <div className="w-2 h-2 bg-white rounded-full animate-bounce" style={{ animationDelay: "0.1s" }}></div>
+                      <div className="w-2 h-2 bg-white rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {currentStep >= conversation.length && (
+            <div className="space-y-4">
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                <div className="flex items-center space-x-2 mb-2">
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  <span className="font-semibold text-green-800">Viewing Scheduled Successfully!</span>
+                </div>
+                <p className="text-sm text-green-700">
+                  Lead converted from inquiry to confirmed viewing in under 3 minutes
+                </p>
+              </div>
+
+              <div className="flex gap-3">
+                <Button
+                  onClick={() => {
+                    setCurrentStep(0);
+                    setIsTyping(false);
+                  }}
+                  variant="outline"
+                  className="flex-1"
+                >
+                  Watch Again
+                </Button>
+                <Button
+                  onClick={() => {
+                    setShowModal(false);
+                    document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="flex-1 bg-primary hover:bg-primary/90"
+                >
+                  Get Started
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}

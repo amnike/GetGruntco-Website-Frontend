@@ -18,10 +18,10 @@ export function RealEstateHeroSection({ onScrollToDemo, onScrollToPricing }: Her
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-gray-900">
-            Close More Properties with AI
+            Win More Commission With AI
           </h1>
           <p className="text-xl md:text-2xl mb-8 text-gray-600">
-            Automatically convert property inquiries into scheduled viewings and nurture leads with our intelligent WhatsApp agent for real estate agencies
+            The leading WhatsApp AI agent for real estate agencies. Convert property inquiries into viewings and close more deals automatically.
           </p>
           
           {/* Trust Indicators */}
