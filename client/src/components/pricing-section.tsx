@@ -68,7 +68,10 @@ export function PricingSection() {
         </div>
         
         <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {plans.map((plan, index) => (
+          {plans
+            .filter(plan => plan.variant === 'secondary')
+            .sort((a, b) => a.displayOrder - b.displayOrder)
+            .map((plan, index) => (
             <Card 
               key={index} 
               className={`p-8 relative ${
