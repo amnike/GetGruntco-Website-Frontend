@@ -69,7 +69,7 @@ export function PricingSection() {
         
         <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {plans
-            .filter(plan => plan.variant === 'secondary')
+            .filter(plan => plan.variant === 'secondary' || plan.variant === 'default')
             .sort((a, b) => a.displayOrder - b.displayOrder)
             .map((plan, index) => (
             <Card 
