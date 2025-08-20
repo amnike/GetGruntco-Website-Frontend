@@ -54,7 +54,7 @@ export default function RealEstate() {
       <RealEstateHeroSection onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
       <RealEstateStatsSection />
       <RealEstateProblemSection />
-      <RealEstateLiveChatPreview />
+      <RealEstateLiveChatPreview onScrollToDemo={scrollToDemo} />
 
       {/* Multi-Platform Support Section */}
       <section ref={integrationsRef} className="py-16 bg-white overflow-hidden">

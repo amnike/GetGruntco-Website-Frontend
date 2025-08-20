@@ -41,7 +41,7 @@ export class DatabaseStorage implements IStorage {
           "Dental implants are an excellent long-term solution for missing teeth. Our implant treatment ranges from $1,200 to $2,500 depending on your specific needs.",
           "This includes the implant, abutment, and crown. We also offer flexible payment plans starting at $99/month.",
           "Would you like to schedule a FREE consultation to get a personalized treatment plan and exact pricing? We have availability this week! 📅"
-        ]
+        ] as string[]
       },
       {
         type: "inbound",
@@ -52,7 +52,7 @@ export class DatabaseStorage implements IStorage {
           "We have two options: In-office whitening ($299) gives you 3-8 shades whiter in just one visit, or take-home trays ($199) for gradual whitening over 2 weeks.",
           "Our in-office treatment is perfect if you have an event coming up - you'll see dramatic results immediately!",
           "Would you prefer to book a consultation to discuss which option is best for you? I can check our availability right now! 😊"
-        ]
+        ] as string[]
       },
       {
         type: "inbound",
@@ -63,7 +63,7 @@ export class DatabaseStorage implements IStorage {
           "We absolutely can see you today for an emergency appointment. Dr. Smith has an opening at 2:30 PM.",
           "For severe pain, we typically do an examination ($75), X-rays if needed ($45), and can provide immediate pain relief.",
           "Can I book that 2:30 PM slot for you? I'll just need your name and phone number to confirm the appointment. The sooner we see you, the sooner we can relieve your pain! 🦷"
-        ]
+        ] as string[]
       },
       {
         type: "outbound",
@@ -74,7 +74,7 @@ export class DatabaseStorage implements IStorage {
           "I understand - that discomfort won't go away on its own and might get worse over time. The good news is we can take care of it quickly!",
           "We actually have a special offer this month - 20% off crown treatments, which would save you $300. Plus we can schedule you this week to get it resolved before it becomes an emergency.",
           "Would tomorrow at 3 PM or Friday at 10 AM work better for you? I can hold the spot while we finish our conversation! 📅"
-        ]
+        ] as string[]
       },
       {
         type: "outbound",
@@ -181,19 +181,19 @@ export class DatabaseStorage implements IStorage {
 
     const plans: InsertPricingPlan[] = [
       {
-        titleKey: "plan-starter-title",
+        titleKey: "plan-basic-title",
         price: "99",
         originalPrice: "199",
-        periodKey: "plan-starter-period",
+        periodKey: "plan-basic-period",
         features: [
-          "plan-starter-feature-1",
-          "plan-starter-feature-2", 
-          "plan-starter-feature-3",
-          "plan-starter-feature-4",
-          "plan-starter-feature-5",
-          "plan-starter-feature-6",
-        ],
-        ctaKey: "plan-starter-cta",
+          "plan-basic-feature-1",
+          "plan-basic-feature-2", 
+          "plan-basic-feature-3",
+          "plan-basic-feature-4",
+          "plan-basic-feature-5",
+          "plan-basic-feature-6",
+        ] as string[],
+        ctaKey: "plan-basic-cta",
         variant: "secondary",
         popular: false,
         displayOrder: 1,
@@ -213,7 +213,7 @@ export class DatabaseStorage implements IStorage {
           "plan-pro-feature-6",
           "plan-pro-feature-7",
           "plan-pro-feature-8",
-        ],
+        ] as string[],
         ctaKey: "plan-pro-cta",
         variant: "default",
         popular: true,
@@ -221,22 +221,22 @@ export class DatabaseStorage implements IStorage {
         active: true,
       },
       {
-        titleKey: "plan-enterprise-title",
+        titleKey: "plan-custom-title",
         price: null,
         originalPrice: null,
-        periodKey: "plan-enterprise-period",
+        periodKey: "plan-custom-period",
         features: [
-          "plan-enterprise-feature-1",
-          "plan-enterprise-feature-2",
-          "plan-enterprise-feature-3",
-          "plan-enterprise-feature-4",
-          "plan-enterprise-feature-5",
-          "plan-enterprise-feature-6",
-          "plan-enterprise-feature-7",
-          "plan-enterprise-feature-8",
-          "plan-enterprise-feature-9",
-        ],
-        ctaKey: "plan-enterprise-cta",
+          "plan-custom-feature-1",
+          "plan-custom-feature-2",
+          "plan-custom-feature-3",
+          "plan-custom-feature-4",
+          "plan-custom-feature-5",
+          "plan-custom-feature-6",
+          "plan-custom-feature-7",
+          "plan-custom-feature-8",
+          "plan-custom-feature-9",
+        ] as string[],
+        ctaKey: "plan-custom-cta",
         variant: "secondary",
         contactForPricing: true,
         displayOrder: 3,

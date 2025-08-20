@@ -4,11 +4,16 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { MessageCircle, Play, Smartphone, User, Bot, ArrowRight } from "lucide-react";
 
-export function RealEstateLiveChatPreview() {
+interface RealEstateLiveChatPreviewProps {
+  onScrollToDemo?: () => void;
+}
+
+export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChatPreviewProps) {
   const { t } = useLanguage();
   const [showModal, setShowModal] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
   const [isTyping, setIsTyping] = useState(false);
+  const [isAutoPlaying] = useState(true);
 
   const conversation = [
     {
@@ -52,6 +57,23 @@ export function RealEstateLiveChatPreview() {
       timestamp: "2:37 PM"
     }
   ];
+
+  useEffect(() => {
+    if (isAutoPlaying && currentStep < Math.min(3, conversation.length)) {
+      const timer = setTimeout(() => {
+        if (conversation[currentStep].type === "bot") {
+          setIsTyping(true);
+          setTimeout(() => {
+            setIsTyping(false);
+            setCurrentStep(prev => prev + 1);
+          }, 1500);
+        } else {
+          setCurrentStep(prev => prev + 1);
+        }
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [currentStep, isAutoPlaying]);
 
   useEffect(() => {
     if (showModal && currentStep < conversation.length) {
@@ -107,12 +129,12 @@ export function RealEstateLiveChatPreview() {
               </div>
 
               <Button
-                onClick={resetAndShow}
+                onClick={onScrollToDemo || (() => {})}
                 size="lg"
                 className="bg-primary hover:bg-primary/90 text-white font-semibold px-8 py-4"
               >
                 <Play className="w-5 h-5 mr-2" />
-                Watch Live Conversation
+                Test It Yourself
               </Button>
             </div>
 
@@ -131,34 +153,42 @@ export function RealEstateLiveChatPreview() {
                     </div>
                   </div>
 
-                  {/* Sample Messages */}
+                  {/* Auto-playing Messages */}
                   <div className="flex-1 py-4 space-y-3 overflow-hidden">
-                    <div className="flex items-start space-x-2">
-                      <User className="w-6 h-6 text-gray-400 mt-1" />
-                      <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                        <p className="text-sm text-gray-900">
-                          Hi, is the house on Oak Street still available?
-                        </p>
+                    {conversation.slice(0, Math.min(currentStep, 3)).map((msg, index) => (
+                      <div
+                        key={index}
+                        className={`flex items-start space-x-2 ${msg.type === "user" ? "" : "justify-end"}`}
+                      >
+                        {msg.type === "user" && <User className="w-6 h-6 text-gray-400 mt-1" />}
+                        <div
+                          className={`rounded-lg p-3 max-w-xs ${
+                            msg.type === "user"
+                              ? "bg-gray-100 text-gray-900"
+                              : "bg-primary text-white"
+                          }`}
+                        >
+                          <p className="text-sm">
+                            {msg.message.length > 80 ? msg.message.substring(0, 80) + "..." : msg.message}
+                          </p>
+                        </div>
+                        {msg.type === "bot" && <Bot className="w-6 h-6 text-primary mt-1" />}
                       </div>
-                    </div>
-                    
-                    <div className="flex items-start space-x-2 justify-end">
-                      <div className="bg-primary rounded-lg p-3 max-w-xs">
-                        <p className="text-sm text-white">
-                          Yes! The 3-bedroom house is available. Would you like to schedule a viewing? 🏡
-                        </p>
-                      </div>
-                      <Bot className="w-6 h-6 text-primary mt-1" />
-                    </div>
+                    ))}
 
-                    <div className="flex items-start space-x-2">
-                      <User className="w-6 h-6 text-gray-400 mt-1" />
-                      <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                        <p className="text-sm text-gray-900">
-                          Yes please! When are you available?
-                        </p>
+                    {/* Typing Indicator */}
+                    {isTyping && currentStep < 3 && (
+                      <div className="flex items-start space-x-2 justify-end">
+                        <div className="bg-primary text-white px-3 py-2 rounded-lg max-w-xs">
+                          <div className="flex space-x-1">
+                            <div className="w-1 h-1 bg-white rounded-full animate-bounce"></div>
+                            <div className="w-1 h-1 bg-white rounded-full animate-bounce" style={{ animationDelay: "0.1s" }}></div>
+                            <div className="w-1 h-1 bg-white rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></div>
+                          </div>
+                        </div>
+                        <Bot className="w-6 h-6 text-primary mt-1" />
                       </div>
-                    </div>
+                    )}
                   </div>
 
                   {/* Call to Action */}

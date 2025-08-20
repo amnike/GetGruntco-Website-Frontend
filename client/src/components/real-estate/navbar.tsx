@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, MessageSquare } from "lucide-react";
 
 interface NavbarProps {
   onScrollToDemo: () => void;
@@ -34,9 +34,14 @@ export function RealEstateNavbar({ onScrollToDemo }: NavbarProps) {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <span className="text-2xl font-bold text-gray-900">
-              SalesAgent AI
-            </span>
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                <MessageSquare className="text-white w-6 h-6" />
+              </div>
+              <span className="text-2xl font-bold text-gray-900">
+                SalesAgent AI
+              </span>
+            </div>
           </div>
 
           {/* Desktop Navigation */}

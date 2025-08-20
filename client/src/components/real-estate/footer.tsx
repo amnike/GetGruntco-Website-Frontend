@@ -1,5 +1,6 @@
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
+import { MessageSquare } from "lucide-react";
 
 interface FooterProps {
   onScrollToDemo: () => void;
@@ -25,7 +26,12 @@ export function RealEstateFooter({
           {/* Company Info */}
           <div className="col-span-1 md:col-span-2">
             <div className="mb-4">
-              <span className="text-2xl font-bold">SalesAgent AI</span>
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                  <MessageSquare className="text-white w-6 h-6" />
+                </div>
+                <span className="text-2xl font-bold">SalesAgent AI</span>
+              </div>
             </div>
             <p className="text-gray-400 mb-4 max-w-md">
               The leading WhatsApp AI agent for real estate agencies. Convert property inquiries into viewings and close more deals automatically.
