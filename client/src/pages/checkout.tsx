@@ -417,8 +417,10 @@ export default function Checkout() {
     }
   };
 
-  // Get selected plan data
-  const currentPlan = plans.find(plan => plan.titleKey === selectedPlan) || plans.find(plan => plan.popular);
+  // Get selected plan data - check by ID first (for real estate plans), then by titleKey (for dental plans)
+  const currentPlan = plans.find(plan => plan.id === selectedPlan) || 
+                     plans.find(plan => plan.titleKey === selectedPlan) || 
+                     plans.find(plan => plan.popular);
   const setupFeeOriginal = 119.99;
   const setupFeeDiscounted = 19.99;
   const setupDiscount = setupFeeOriginal - setupFeeDiscounted;
@@ -759,8 +761,17 @@ export default function Checkout() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="font-semibold">{currentPlan ? t(currentPlan.titleKey as any) : 'Select a Plan'}</h3>
-                      <p className="text-sm text-gray-600">WhatsApp AI Agent for Dental Clinics</p>
+                      <h3 className="font-semibold">
+                        {currentPlan ? (
+                          isRealEstate ? currentPlan.titleKey : t(currentPlan.titleKey as any)
+                        ) : 'Select a Plan'}
+                      </h3>
+                      <p className="text-sm text-gray-600">
+                        {isRealEstate 
+                          ? "SalesAgent AI for Real Estate" 
+                          : "WhatsApp AI Agent for Dental Clinics"
+                        }
+                      </p>
                     </div>
                     {currentPlan?.popular && <Badge variant="secondary">Most Popular</Badge>}
                   </div>
