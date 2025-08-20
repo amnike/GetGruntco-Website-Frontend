@@ -126,7 +126,7 @@ export function PricingSection() {
                     className={`w-full py-3 font-semibold transition-colors duration-200 ${
                       plan.variant === 'default' 
                         ? 'bg-primary text-white hover:bg-primary-dark' 
-                        : 'bg-black text-white hover:bg-gray-800'
+                        : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
                     }`}
                   >
                     {t(plan.ctaKey as any)}
