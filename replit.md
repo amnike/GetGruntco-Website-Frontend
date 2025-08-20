@@ -4,7 +4,7 @@
 
 This is a full-stack web application for a dental practice AI agent demo platform. The application allows users to experience conversational AI scenarios for dental services, including both inbound inquiries and outbound marketing campaigns. It features a React frontend with TypeScript, an Express.js backend, and uses Drizzle ORM with PostgreSQL for persistent data storage.
 
-## Recent Changes (January 30, 2025)
+## Recent Changes (August 20, 2025)
 - ✓ Added PostgreSQL database integration with Neon Database
 - ✓ Replaced in-memory storage with DatabaseStorage class
 - ✓ Applied database schema with demo scenarios and leads tables
@@ -61,6 +61,10 @@ This is a full-stack web application for a dental practice AI agent demo platfor
 - ✓ Real estate FAQ covering CRM integration, compliance, and market customization
 - ✓ WhatsApp integration with real estate-specific message templates
 - ✓ Real estate consultation modal for agency onboarding
+- ✓ Fixed main landing page to show only 3 original dental plans (Starter, Professional, Enterprise)
+- ✓ Improved button text visibility on real estate pricing section
+- ✓ Added proper plan names (Basic, Growth, Custom) above pricing on real estate page
+- ✓ Implemented clean URLs for checkout (/re-checkout?plan=basic instead of long database IDs)
 
 ## User Preferences
 
