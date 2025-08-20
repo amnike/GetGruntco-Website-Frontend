@@ -79,7 +79,13 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
   // Auto-scroll to bottom when new messages appear
   useEffect(() => {
     if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+      const container = messagesEndRef.current.closest('.overflow-y-auto');
+      if (container) {
+        container.scrollTo({
+          top: container.scrollHeight,
+          behavior: 'smooth'
+        });
+      }
     }
   }, [currentStep, isTyping]);
 
@@ -162,7 +168,7 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
                   </div>
 
                   {/* Auto-playing Messages */}
-                  <div className="flex-1 py-4 space-y-3 overflow-y-auto max-h-96">
+                  <div className="flex-1 py-4 space-y-3 overflow-y-auto max-h-80 scroll-smooth">
                     {conversation.slice(0, currentStep).map((msg, index) => (
                       <div
                         key={index}
