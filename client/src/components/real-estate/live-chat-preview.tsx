@@ -3,6 +3,10 @@ import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { MessageCircle, Play, Smartphone, User, Bot, ArrowRight } from "lucide-react";
+import propertyPhoto1 from "@assets/1_1755718110570.webp";
+import propertyPhoto2 from "@assets/2_1755718110571.webp";
+import propertyPhoto3 from "@assets/3_1755718110572.webp";
+import propertyPhoto4 from "@assets/5_1755718110572.webp";
 
 interface RealEstateLiveChatPreviewProps {
   onScrollToDemo?: () => void;
@@ -248,22 +252,22 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
                             <div className="bg-primary rounded-lg p-3 max-w-sm">
                               <div className="grid grid-cols-2 gap-2">
                                 <img 
-                                  src="/attached_assets/1_1755718110570.webp" 
+                                  src={propertyPhoto1} 
                                   alt="Property exterior with pool"
                                   className="w-full h-20 object-cover rounded"
                                 />
                                 <img 
-                                  src="/attached_assets/2_1755718110571.webp" 
+                                  src={propertyPhoto2} 
                                   alt="Property exterior and patio"
                                   className="w-full h-20 object-cover rounded"
                                 />
                                 <img 
-                                  src="/attached_assets/3_1755718110572.webp" 
+                                  src={propertyPhoto3} 
                                   alt="Modern living room"
                                   className="w-full h-20 object-cover rounded"
                                 />
                                 <img 
-                                  src="/attached_assets/5_1755718110572.webp" 
+                                  src={propertyPhoto4} 
                                   alt="Modern kitchen"
                                   className="w-full h-20 object-cover rounded"
                                 />
