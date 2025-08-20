@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -14,6 +14,7 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
   const [currentStep, setCurrentStep] = useState(0);
   const [isTyping, setIsTyping] = useState(false);
   const [isAutoPlaying] = useState(true);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const conversation = [
     {
@@ -74,6 +75,13 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
       return () => clearTimeout(timer);
     }
   }, [currentStep, isAutoPlaying]);
+
+  // Auto-scroll to bottom when new messages appear
+  useEffect(() => {
+    if (messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [currentStep, isTyping]);
 
   useEffect(() => {
     if (showModal && currentStep < conversation.length) {
@@ -198,6 +206,9 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
                         </div>
                       </div>
                     )}
+                    
+                    {/* Invisible element to scroll to */}
+                    <div ref={messagesEndRef} />
                   </div>
 
                   {/* Call to Action */}
