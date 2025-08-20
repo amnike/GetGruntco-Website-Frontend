@@ -104,9 +104,10 @@ export default function RealEstatePricingSection() {
                 </div>
                 
                 <Button 
+                  variant="outline"
                   className={`w-full ${plan.popular 
-                    ? 'bg-blue-600 hover:bg-blue-700 text-white' 
-                    : 'bg-black text-white hover:bg-gray-800'
+                    ? 'bg-blue-600 hover:bg-blue-700 text-white border-blue-600' 
+                    : 'bg-black text-white hover:bg-gray-800 border-black'
                   }`}
                   onClick={() => handleSelectPlan(plan.id)}
                 >
