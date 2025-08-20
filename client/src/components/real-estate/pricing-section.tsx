@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle, Check } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 
@@ -58,47 +58,50 @@ export default function RealEstatePricingSection() {
             .map((plan: any) => (
             <Card 
               key={plan.id} 
-              className={`p-8 relative ${
-                plan.popular ? 'border-2 border-primary shadow-xl' : 'shadow-lg'
-              }`}
+              className={`relative ${plan.popular ? 'border-2 border-blue-600 scale-105' : ''}`}
             >
               {plan.popular && (
-                <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                  <Badge className="bg-primary text-white px-4 py-1">
+                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                  <Badge className="bg-blue-600 text-white px-4 py-1">
                     Most Popular
                   </Badge>
                 </div>
               )}
               
-              <div className="text-center">
-                <h3 className="text-xl font-semibold mb-4">
-                  {plan.title_key === 'Basic' ? 'Basic' : 
-                   plan.title_key === 'Growth' ? 'Growth' : 
-                   plan.title_key === 'Custom' ? 'Enterprise' : plan.title_key}
-                </h3>
-                {plan.contact_for_pricing ? (
-                  <div className="text-2xl font-bold text-gray-900 mb-6">
-                    Custom Pricing
-                  </div>
-                ) : (
-                  <>
-                    <div className="flex items-center justify-center gap-3 mb-2">
-                      <span className="text-4xl font-bold text-primary">${plan.price}</span>
-                      <span className="text-xl text-gray-500 line-through">${plan.original_price || plan.price + 100}</span>
+              <CardHeader className="text-center pb-8">
+                <CardTitle className="text-3xl font-bold text-gray-900 mb-2">
+                  {plan.title_key} Plan
+                </CardTitle>
+                <div className="mt-4">
+                  {plan.price ? (
+                    <div>
+                      <span className="text-4xl font-bold text-gray-900">
+                        ${plan.price}
+                      </span>
+                      <span className="text-gray-600 ml-2">/{plan.period_key}</span>
                     </div>
-                    <div className="text-gray-600 mb-6 text-center">
-                      per month
+                  ) : (
+                    <div className="text-2xl font-bold text-gray-900">
+                      Custom Pricing
                     </div>
-                  </>
-                )}
-                <ul className="text-left space-y-3 mb-8">
+                  )}
+                </div>
+                <CardDescription className="mt-2">
+                  Perfect for {plan.title_key === 'Basic' ? 'individual agents' : 
+                            plan.title_key === 'Growth' ? 'growing teams' : 
+                            'enterprise brokerages'}
+                </CardDescription>
+              </CardHeader>
+              
+              <CardContent className="space-y-4">
+                <div className="space-y-3 mb-8">
                   {plan.features?.map((feature: string, index: number) => (
-                    <li key={index} className="flex items-center">
-                      <Check className="text-primary mr-3 w-4 h-4" />
-                      <span>{feature}</span>
-                    </li>
+                    <div key={index} className="flex items-start gap-3">
+                      <CheckCircle className="h-5 w-5 text-green-600 shrink-0 mt-0.5" />
+                      <span className="text-sm text-gray-700">{feature}</span>
+                    </div>
                   ))}
-                </ul>
+                </div>
                 
                 <Button 
                   variant="outline"
@@ -110,7 +113,7 @@ export default function RealEstatePricingSection() {
                 >
                   {plan.contact_for_pricing ? "Contact for Pricing" : "Start Free Trial"}
                 </Button>
-              </div>
+              </CardContent>
             </Card>
           ))}
         </div>
