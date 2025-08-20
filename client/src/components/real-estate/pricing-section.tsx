@@ -18,11 +18,19 @@ export default function RealEstatePricingSection() {
   });
 
   const realEstatePlans = pricingPlans?.filter((plan: any) => plan.variant === 'real_estate') || [];
+  
+  // Debug logging
+  console.log('Real estate plans:', realEstatePlans);
 
   const handleSelectPlan = (planId: string) => {
+    // Map database ID to clean plan name for URL
+    const planName = planId === '83cc0c16-84f2-44d0-9240-83dafee46453' ? 'basic' :
+                    planId === 'a4272b5c-9be7-4429-b36d-3e6913b0536d' ? 'growth' :
+                    planId === '6c50411c-6aef-4bcb-8a34-06a732ab4adf' ? 'custom' : 'plan';
+    
     localStorage.setItem('selectedPlan', planId);
     localStorage.setItem('planSource', 'real_estate');
-    setLocation(`/re-checkout?plan=${planId}`);
+    setLocation(`/re-checkout?plan=${planName}`);
   };
 
   if (isLoading) {
@@ -70,7 +78,10 @@ export default function RealEstatePricingSection() {
               
               <CardHeader className="text-center pb-8">
                 <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">
-                  {plan.title_key}
+                  {plan.id === '83cc0c16-84f2-44d0-9240-83dafee46453' ? 'Basic' :
+                   plan.id === 'a4272b5c-9be7-4429-b36d-3e6913b0536d' ? 'Growth' :
+                   plan.id === '6c50411c-6aef-4bcb-8a34-06a732ab4adf' ? 'Custom' : 
+                   plan.title_key}
                 </h3>
                 <div>
                   {plan.price ? (

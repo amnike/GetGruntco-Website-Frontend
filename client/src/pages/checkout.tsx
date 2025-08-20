@@ -130,7 +130,17 @@ export default function Checkout() {
   
   // Get plan from URL params, default to Professional plan
   const urlParams = new URLSearchParams(window.location.search);
-  const selectedPlan = urlParams.get('plan') || localStorage.getItem('selectedPlan') || 'professional';
+  const planParam = urlParams.get('plan') || 'plan-pro-title';
+  
+  // Map clean plan names back to database IDs for real estate plans
+  const mapPlanNameToId = (planName: string) => {
+    if (planName === 'basic') return '83cc0c16-84f2-44d0-9240-83dafee46453';
+    if (planName === 'growth') return 'a4272b5c-9be7-4429-b36d-3e6913b0536d';
+    if (planName === 'custom') return '6c50411c-6aef-4bcb-8a34-06a732ab4adf';
+    return planName; // Return as-is for dental plans
+  };
+  
+  const selectedPlan = localStorage.getItem('selectedPlan') || mapPlanNameToId(planParam);
   
   // Detect if coming from real estate
   const isRealEstate = localStorage.getItem('planSource') === 'real_estate';
