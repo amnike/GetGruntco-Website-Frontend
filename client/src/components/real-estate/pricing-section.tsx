@@ -104,13 +104,15 @@ export default function RealEstatePricingSection() {
                 </div>
                 
                 <Button 
-                  className={`w-full ${plan.popular 
-                    ? 'bg-blue-600 hover:bg-blue-700 text-white' 
-                    : 'bg-white border-2 border-gray-300 text-gray-900 hover:bg-gray-50'
+                  className={`w-full py-3 font-semibold ${plan.popular 
+                    ? 'bg-blue-600 hover:bg-blue-700 text-white border border-blue-600' 
+                    : plan.contact_for_pricing 
+                      ? 'bg-gray-800 hover:bg-gray-900 text-white border border-gray-800'
+                      : 'bg-blue-600 hover:bg-blue-700 text-white border border-blue-600'
                   }`}
                   onClick={() => handleSelectPlan(plan.id)}
                 >
-                  {plan.contact_for_pricing ? plan.cta_key : plan.cta_key}
+                  {plan.cta_key}
                 </Button>
               </CardContent>
             </Card>
