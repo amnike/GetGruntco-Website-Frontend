@@ -130,7 +130,7 @@ export default function Checkout() {
   
   // Get plan from URL params, default to Professional plan
   const urlParams = new URLSearchParams(window.location.search);
-  const selectedPlan = urlParams.get('plan') || localStorage.getItem('selectedPlan') || 'plan-pro-title';
+  const selectedPlan = urlParams.get('plan') || localStorage.getItem('selectedPlan') || 'professional';
   
   // Detect if coming from real estate
   const isRealEstate = localStorage.getItem('planSource') === 'real_estate';
