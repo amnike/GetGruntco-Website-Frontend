@@ -584,7 +584,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Founders welcome email endpoint
+  // Founders welcome email endpoint - Using the SAME comprehensive format
   app.post("/api/founders-welcome-email", async (req, res) => {
     try {
       const { to, customerData } = req.body;
@@ -597,24 +597,104 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const emailContent = {
           to: to,
           from: 'Nick Grunt <nick@getgrunt.co>',
-          subject: 'Personal Welcome from Nick (Grunt AI Founder)',
-          html: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8fafc;">' +
-                '<div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">' +
+          subject: '🚀 Welcome to the Future, ' + (customerData?.firstName || 'there') + '! 🎉',
+          html: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #f8fafc;">' +
+                '<div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">' +
+                '<div style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white; padding: 40px 30px; text-align: center;">' +
+                '<h1 style="margin: 0 0 15px 0; font-size: 32px; font-weight: 800;">🎉 Welcome to the Future, ' + (customerData?.firstName || 'there') + '! 🎉</h1>' +
+                '<p style="margin: 0; font-size: 18px; opacity: 0.95;">A personal note from your new partner in success</p>' +
+                '</div>' +
+                '<div style="padding: 40px 30px;">' +
                 '<div style="text-align: center; margin-bottom: 30px;">' +
-                '<h1 style="color: #2563eb; margin: 0; font-size: 24px;">Personal note from Nick</h1>' +
-                '<p style="color: #6b7280; margin: 10px 0 0 0; font-size: 16px;">Founder of Grunt AI</p>' +
+                '<h2 style="font-size: 24px; color: #1f2937; margin: 0 0 15px 0; font-weight: 700;">Hey ' + (customerData?.firstName || 'there') + '! 👋</h2>' +
+                '<div style="width: 80px; height: 4px; background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); margin: 0 auto; border-radius: 2px;"></div>' +
                 '</div>' +
-                '<p style="font-size: 16px; color: #374151; line-height: 1.6; margin-bottom: 20px;">Hi ' + (customerData?.firstName || 'there') + ',</p>' +
-                '<p style="font-size: 16px; color: #374151; line-height: 1.6; margin-bottom: 20px;">' +
-                'Thank you for trusting us with your business! I personally oversee every setup to ensure your AI agent delivers exceptional results.' +
+                '<p style="font-size: 18px; color: #374151; line-height: 1.7; margin-bottom: 25px; text-align: center;">' +
+                'This is <strong>Nick from the Grunt AI founding team</strong>, and I wanted to personally welcome you to our family! 🌟' +
                 '</p>' +
-                '<div style="background: #f0f9ff; border-left: 4px solid #3b82f6; padding: 20px; margin: 25px 0;">' +
-                '<p style="margin: 0; color: #1e40af; font-weight: 500;">Questions? Reply directly to this email - it comes straight to me.</p>' +
+                '<div style="background: #fef3c7; border-left: 5px solid #f59e0b; padding: 25px; border-radius: 10px; margin: 30px 0;">' +
+                '<p style="margin: 0; color: #92400e; font-size: 16px; line-height: 1.6; font-style: italic;">' +
+                '<strong>"You just made an INCREDIBLE decision!"</strong> 🎊<br><br>' +
+                'Seriously, ' + (customerData?.firstName || '') + ' - choosing our AI Sales Agent puts you in the top 1% of business owners who are serious about explosive growth. I\'m genuinely excited to help you transform your business!' +
+                '</p>' +
                 '</div>' +
-                '<p style="font-size: 16px; color: #374151; line-height: 1.6; margin-bottom: 5px;">' +
-                'Best regards,<br><strong>Nick Grunt</strong><br>' +
-                '<span style="color: #6b7280;">Founder, Grunt AI</span>' +
+                '<div style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white; padding: 30px; border-radius: 16px; margin: 30px 0;">' +
+                '<h3 style="margin: 0 0 20px 0; font-size: 22px; font-weight: 700; text-align: center;">🔥 Why Our Customers LOVE Us:</h3>' +
+                '<div style="margin-bottom: 15px; background: rgba(255,255,255,0.15); padding: 18px; border-radius: 12px;">' +
+                '<div style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">🤖 Real Conversations - Not Robotic Responses</div>' +
+                '<div style="font-size: 14px; opacity: 0.95; line-height: 1.5;">Your AI will sound exactly like your best salesperson - natural, engaging, and genuinely helpful to every customer.</div>' +
+                '</div>' +
+                '<div style="margin-bottom: 15px; background: rgba(255,255,255,0.15); padding: 18px; border-radius: 12px;">' +
+                '<div style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">📈 3x Higher Conversion Rates Than Traditional Methods</div>' +
+                '<div style="font-size: 14px; opacity: 0.95; line-height: 1.5;">Most clients see 200-300% improvement within 30 days. That\'s not a typo - it really works that well!</div>' +
+                '</div>' +
+                '<div style="margin-bottom: 15px; background: rgba(255,255,255,0.15); padding: 18px; border-radius: 12px;">' +
+                '<div style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">⏰ 24/7 Availability - Never Miss Another Lead</div>' +
+                '<div style="font-size: 14px; opacity: 0.95; line-height: 1.5;">While your competitors sleep, your AI is capturing and converting leads. It\'s like having your best salesperson work around the clock!</div>' +
+                '</div>' +
+                '<div style="background: rgba(255,255,255,0.15); padding: 18px; border-radius: 12px;">' +
+                '<div style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">🎯 Industry-Specific Expertise</div>' +
+                '<div style="font-size: 14px; opacity: 0.95; line-height: 1.5;">We understand your industry inside and out. Your AI comes pre-trained with proven conversation patterns that convert.</div>' +
+                '</div>' +
+                '</div>' +
+                '<div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; padding: 25px; border-radius: 16px; margin: 30px 0; text-align: center;">' +
+                '<h3 style="margin: 0 0 15px 0; font-size: 20px; font-weight: 700;">💫 Fun Fact That Will BLOW Your Mind!</h3>' +
+                '<p style="margin: 0; font-size: 18px; line-height: 1.6;">' +
+                'Our AI agents have already helped businesses close over <strong style="font-size: 24px; color: #fef3c7;">10,000+ deals</strong> this year alone! 🤯<br><br>' +
+                '<em style="font-size: 16px; opacity: 0.95;">"I went from struggling to hit my monthly goals to exceeding them by 250% in just 6 weeks!" - Sarah K.</em>' +
                 '</p>' +
+                '</div>' +
+                '<div style="background: #f0f9ff; border: 3px solid #3b82f6; border-radius: 16px; padding: 30px; margin: 30px 0;">' +
+                '<h3 style="color: #1e40af; margin: 0 0 20px 0; font-size: 22px; font-weight: 700; text-align: center;">🚀 Here\'s What Happens Next (Get Ready!):</h3>' +
+                '<div style="margin-bottom: 20px; background: white; padding: 20px; border-radius: 12px; border-left: 5px solid #3b82f6;">' +
+                '<div style="font-size: 18px; font-weight: 700; color: #1e40af; margin-bottom: 8px;">📞 Personal Setup Call (Within Hours!)</div>' +
+                '<div style="color: #374151; font-size: 14px; line-height: 1.6;">I personally review every new customer setup. Our AI specialist will call you to understand your business and configure everything perfectly for YOUR specific needs.</div>' +
+                '</div>' +
+                '<div style="margin-bottom: 20px; background: white; padding: 20px; border-radius: 12px; border-left: 5px solid #10b981;">' +
+                '<div style="font-size: 18px; font-weight: 700; color: #065f46; margin-bottom: 8px;">⚙️ Custom AI Configuration</div>' +
+                '<div style="color: #374151; font-size: 14px; line-height: 1.6;">We\'ll program your AI with your specific services, pricing, conversation style, and industry expertise. It will sound exactly like YOU want it to sound.</div>' +
+                '</div>' +
+                '<div style="margin-bottom: 20px; background: white; padding: 20px; border-radius: 12px; border-left: 5px solid #f59e0b;">' +
+                '<div style="font-size: 18px; font-weight: 700; color: #92400e; margin-bottom: 8px;">🎓 Complete Training & Support</div>' +
+                '<div style="color: #374151; font-size: 14px; line-height: 1.6;">We don\'t just set it up and leave you hanging. You\'ll get complete training and ongoing support until you\'re 100% confident and seeing amazing results.</div>' +
+                '</div>' +
+                '<div style="background: white; padding: 20px; border-radius: 12px; border-left: 5px solid #8b5cf6;">' +
+                '<div style="font-size: 18px; font-weight: 700; color: #6b21a8; margin-bottom: 8px;">🚀 Go Live & Start Converting Like Crazy!</div>' +
+                '<div style="color: #374151; font-size: 14px; line-height: 1.6;">Watch your phone blow up with qualified leads and your conversion rates go through the roof. This is where the magic happens!</div>' +
+                '</div>' +
+                '</div>' +
+                '<div style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: white; padding: 25px; border-radius: 16px; margin: 30px 0;">' +
+                '<h3 style="margin: 0 0 15px 0; font-size: 20px; font-weight: 700; text-align: center;">💡 PRO TIP from Nick:</h3>' +
+                '<p style="margin: 0; font-size: 16px; line-height: 1.7; text-align: center;">' +
+                'Before our call, start thinking about your <em>most common customer questions and objections</em>. We\'ll use these to create perfect responses that turn inquiries into sales automatically! 🎯<br><br>' +
+                '<strong>The more specific you are, the better your results will be!</strong>' +
+                '</p>' +
+                '</div>' +
+                '<div style="background: #ecfdf5; border: 2px solid #10b981; border-radius: 16px; padding: 30px; margin: 30px 0; text-align: center;">' +
+                '<p style="color: #374151; margin: 0 0 20px 0; font-size: 16px; line-height: 1.7;">' +
+                'Have any questions before our setup call? Just reply to this email - <strong>I read every single one personally</strong> and love hearing from our customers! 📧' +
+                '</p>' +
+                '<p style="color: #065f46; margin: 0; font-size: 18px; line-height: 1.6; font-weight: 600;">' +
+                'I\'m genuinely excited to help you transform your business! 🚀' +
+                '</p>' +
+                '</div>' +
+                '<div style="text-align: center; margin: 40px 0;">' +
+                '<div style="background: linear-gradient(135deg, #1f2937 0%, #111827 100%); color: white; padding: 25px 35px; border-radius: 16px; display: inline-block;">' +
+                '<p style="margin: 0 0 10px 0; font-size: 20px; font-weight: 700;">Nick 🤝</p>' +
+                '<p style="margin: 0; font-size: 16px; opacity: 0.9;">Co-Founder, Grunt AI</p>' +
+                '<p style="margin: 15px 0 0 0; font-size: 14px; opacity: 0.7; font-style: italic;">' +
+                'P.S. Feel free to connect with me on LinkedIn - I love hearing directly from our customers and sharing success stories! 😊' +
+                '</p>' +
+                '</div>' +
+                '</div>' +
+                '</div>' +
+                '<div style="background: linear-gradient(135deg, #1f2937 0%, #111827 100%); color: white; padding: 30px; text-align: center;">' +
+                '<p style="margin: 0 0 10px 0; font-size: 18px; font-weight: 600;">🌟 Grunt AI - Revolutionizing Business Communication 🌟</p>' +
+                '<p style="margin: 0; font-size: 14px; opacity: 0.8;">' +
+                'One conversation at a time, one success story at a time 💬<br>' +
+                '<em>Your success is genuinely our success!</em>' +
+                '</p>' +
+                '</div>' +
                 '</div>' +
                 '</div>'
         };
