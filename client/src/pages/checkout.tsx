@@ -440,10 +440,18 @@ export default function Checkout() {
     }
   };
 
-  // Get selected plan data - check by ID first (for real estate plans), then by titleKey (for dental plans)
-  const currentPlan = plans.find(plan => plan.id === selectedPlan) || 
-                     plans.find(plan => plan.titleKey === selectedPlan) || 
-                     plans.find(plan => plan.popular);
+  // Get selected plan data - ensure we get the right plan based on source
+  const currentPlan = (() => {
+    if (isRealEstate) {
+      // For real estate, selectedPlan is a plan ID
+      return plans.find(plan => plan.id === selectedPlan) || 
+             plans.find(plan => plan.variant === 'real_estate' && plan.popular);
+    } else {
+      // For dental, selectedPlan is a titleKey
+      return plans.find(plan => plan.titleKey === selectedPlan) || 
+             plans.find(plan => plan.variant !== 'real_estate' && plan.popular);
+    }
+  })();
   const setupFeeOriginal = 119.99;
   const setupFeeDiscounted = 19.99;
   const setupDiscount = setupFeeOriginal - setupFeeDiscounted;
