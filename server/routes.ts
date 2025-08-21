@@ -136,8 +136,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Use plan title from database or fallback to provided title
       const planTitle = planDetails?.titleKey || customer_info.plan_title || 'Professional';
       
-      // Determine if real estate or dental based on plan title
-      const isRealEstate = ['Basic', 'Growth', 'Custom'].includes(planTitle);
+      // Determine if real estate or dental based on plan variant from database
+      const isRealEstate = planDetails?.variant === 'real_estate';
       const businessType = isRealEstate ? 'Real Estate' : 'Dental';
       
       // Create a descriptive product name using the actual plan title
