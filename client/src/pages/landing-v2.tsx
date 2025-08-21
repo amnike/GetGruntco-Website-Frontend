@@ -2,7 +2,7 @@ import { useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { CheckCircle, Star, Users, Clock, TrendingUp, MessageSquare, Phone, Globe, Mail, Utensils, ChefHat, Calendar } from "lucide-react";
+import { CheckCircle, Star, Users, Clock, TrendingUp, MessageSquare, Phone, Globe, Mail, Utensils, ChefHat, Calendar, MapPin } from "lucide-react";
 import { ConsultationModal } from "@/components/consultation-modal";
 
 export default function LandingV2() {
@@ -107,16 +107,27 @@ export default function LandingV2() {
                 </div>
                 <div className="space-y-4">
                   <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Can I get 2 large pizzas for pickup? You guys are always so busy!</p>
+                    <p className="text-sm">What do you have for lunch specials?</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Absolutely! What toppings would you like? I can have them ready in 25 minutes.</p>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-sm ml-auto">
+                    <img 
+                      src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=250&h=150&fit=crop&crop=center" 
+                      alt="Lunch Menu" 
+                      className="w-full h-24 object-cover rounded mb-2"
+                    />
+                    <p className="text-sm">Today's lunch specials: Grilled chicken sandwich + fries $11, Fish tacos (2) $13, or Pasta of the day $10!</p>
                   </div>
                   <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">One pepperoni, one margherita please</p>
+                    <p className="text-sm">I'll take the fish tacos for delivery</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Perfect! That's $28.50 total. Your order will be ready at 7:25 PM. We'll send you a pickup reminder!</p>
+                    <p className="text-sm">Excellent! Would you like to add chips and guac for $3 more? And what's your delivery address?</p>
+                  </div>
+                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">Yes to the chips! 456 Pine Ave, thanks</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">Perfect! Fish tacos + chips & guac = $16 total. Delivery to 456 Pine Ave in 25-30 minutes!</p>
                   </div>
                 </div>
               </div>
@@ -274,18 +285,44 @@ export default function LandingV2() {
                     <p className="text-sm text-gray-500">AI Assistant Active</p>
                   </div>
                 </div>
-                <div className="space-y-3 h-64 overflow-y-auto">
+                <div className="space-y-3 h-80 overflow-y-auto">
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Hi! Can I order 3 burgers and fries for pickup? I tried calling but you were busy.</p>
+                    <p className="text-sm">Hi! Can I see your menu? I want to order some food for delivery.</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Of course! Would you like our classic cheeseburgers or do you want to try today's special BBQ bacon burger?</p>
+                    <p className="text-sm">Of course! Here's our full menu:</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-sm ml-auto">
+                    <img 
+                      src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=300&h=200&fit=crop&crop=center" 
+                      alt="Restaurant Menu" 
+                      className="w-full h-32 object-cover rounded mb-2"
+                    />
+                    <p className="text-xs">🍕 Margherita Pizza - $16<br/>🍕 Pepperoni Pizza - $18<br/>🍔 Cheeseburger & Fries - $14<br/>🥗 Caesar Salad - $12<br/>🍗 Buffalo Wings (6pc) - $13</p>
                   </div>
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">2 classic and 1 BBQ bacon sounds perfect!</p>
+                    <p className="text-sm">I'll take 1 pepperoni pizza and 6 buffalo wings please</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Great choice! That's $31.50 total. Your order will be ready in 15 minutes. I'll send you a pickup notification!</p>
+                    <p className="text-sm">Great choice! That's $31 total. What size pizza - regular or large? (+$4 for large)</p>
+                  </div>
+                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">Large pizza please</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">Perfect! That's $35 total. What's your delivery address?</p>
+                  </div>
+                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">123 Oak Street, Apt 2B</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">Got it! Phone number for delivery? And how would you like to pay - cash or card?</p>
+                  </div>
+                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">555-0123, I'll pay with card</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">Perfect! Your order is confirmed. Large pepperoni pizza + wings will be delivered to 123 Oak St in 35-40 minutes. You'll get a text with payment link!</p>
                   </div>
                 </div>
               </div>
@@ -307,27 +344,27 @@ export default function LandingV2() {
             <Card>
               <CardContent className="pt-6">
                 <div className="text-center space-y-4">
-                  <Calendar className="w-12 h-12 text-orange-500 mx-auto" />
-                  <h3 className="font-semibold">Smart Reservations</h3>
-                  <p className="text-gray-600">AI checks availability, books tables, and sends confirmations automatically.</p>
+                  <MessageSquare className="w-12 h-12 text-orange-500 mx-auto" />
+                  <h3 className="font-semibold">Shows Real Menu</h3>
+                  <p className="text-gray-600">AI displays your actual menu with photos and takes complete orders with all details.</p>
                 </div>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="pt-6">
                 <div className="text-center space-y-4">
-                  <Utensils className="w-12 h-12 text-orange-500 mx-auto" />
-                  <h3 className="font-semibold">Menu Expertise</h3>
-                  <p className="text-gray-600">Answers questions about ingredients, specials, and dietary restrictions instantly.</p>
+                  <MapPin className="w-12 h-12 text-orange-500 mx-auto" />
+                  <h3 className="font-semibold">Handles Delivery Details</h3>
+                  <p className="text-gray-600">Collects addresses, phone numbers, payment preferences - everything you need for delivery.</p>
                 </div>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="pt-6">
                 <div className="text-center space-y-4">
-                  <TrendingUp className="w-12 h-12 text-orange-500 mx-auto" />
-                  <h3 className="font-semibold">Boost Revenue</h3>
-                  <p className="text-gray-600">Promotes daily specials and upsells automatically to increase order value.</p>
+                  <Clock className="w-12 h-12 text-orange-500 mx-auto" />
+                  <h3 className="font-semibold">Never Miss Rush Orders</h3>
+                  <p className="text-gray-600">Takes every order during peak hours while you focus on cooking and food quality.</p>
                 </div>
               </CardContent>
             </Card>
