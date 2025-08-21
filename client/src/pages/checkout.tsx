@@ -81,23 +81,18 @@ function PaymentForm({
         });
         setIsProcessing(false);
       } else {
-        // Payment succeeded - call confirm-payment endpoint to trigger emails
+        // Payment succeeded - send all emails
         try {
-          const paymentConfirmationResponse = await apiRequest("POST", "/api/confirm-payment", {
+          // Send confirmation email to customer
+          await apiRequest("POST", "/api/send-payment-emails", {
             customerData,
-            amount: amount * 100 // Convert to cents
+            amount: amount,
+            planName: "Selected Plan"
           });
           
-          if (paymentConfirmationResponse.ok) {
-            // Send welcome email from founder
-            await apiRequest("POST", "/api/founders-welcome-email", {
-              to: customerData.email,
-              customerData
-            });
-          }
+          console.log('All emails sent successfully');
         } catch (emailError) {
           console.log('Email sending error (non-critical):', emailError);
-          // Don't fail payment success for email issues
         }
         
         onPaymentSuccess({ status: 'succeeded' });
