@@ -634,19 +634,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
           // Don't fail the response if lead creation fails
         }
         
+        // Detect if customer is from real estate based on business type or name
+        const isRealEstate = customerData.businessType?.includes('real-estate') || 
+                             customerData.businessType?.includes('agent') ||
+                             customerData.businessType?.includes('brokerage') ||
+                             customerData.businessType?.includes('property') ||
+                             customerData.businessName?.toLowerCase().includes('real estate') ||
+                             customerData.businessName?.toLowerCase().includes('realty') ||
+                             customerData.businessName?.toLowerCase().includes('properties');
+
         // Send confirmation email with next steps
         if (process.env.SENDGRID_API_KEY) {
           try {
             const emailContent = {
               to: customerData.email,
               from: 'Grunt AI <team@getgrunt.co>', // Grunt AI sender
-              subject: 'Sales AI Agent - Getting Started',
+              subject: isRealEstate ? 'Real Estate AI Agent - Getting Started' : 'Sales AI Agent - Getting Started',
               html: `
                 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8fafc;">
                   <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
                     
                     <div style="text-align: center; margin-bottom: 30px;">
-                      <h1 style="color: #2563eb; margin: 0; font-size: 28px;">🎉 Welcome to Grunt AI! 🎉</h1>
+                      <h1 style="color: #2563eb; margin: 0; font-size: 28px;">🎉 Welcome to ${isRealEstate ? 'SalesAgent AI' : 'Grunt AI'}! 🎉</h1>
                       <div style="width: 60px; height: 4px; background: linear-gradient(90deg, #667eea, #764ba2); margin: 15px auto; border-radius: 2px;"></div>
                     </div>
                     
@@ -654,7 +663,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                     
                     <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 25px; border-radius: 12px; margin: 25px 0; text-align: center;">
                       <h2 style="margin: 0 0 10px 0; color: white;">✅ Payment Confirmed!</h2>
-                      <p style="margin: 0; font-size: 16px; opacity: 0.9;">Your Sales AI Agent setup is now in progress</p>
+                      <p style="margin: 0; font-size: 16px; opacity: 0.9;">Your ${isRealEstate ? 'Real Estate AI Agent' : 'Sales AI Agent'} setup is now in progress</p>
                     </div>
                     
                     <h3 style="color: #1f2937; border-bottom: 2px solid #e5e7eb; padding-bottom: 10px; margin-top: 35px;">🚀 What Happens Next:</h3>
@@ -664,7 +673,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                         <span style="font-size: 20px; margin-right: 12px;">📞</span>
                         <div>
                           <strong style="color: #1f2937;">Personal Setup Call</strong>
-                          <p style="margin: 5px 0 0 0; color: #6b7280;">Our team will contact you within the next few hours to guide you through the setup process.</p>
+                          <p style="margin: 5px 0 0 0; color: #6b7280;">Our team will contact you within the next few hours to guide you through the setup process for your ${isRealEstate ? 'real estate business' : 'practice'}.</p>
                         </div>
                       </div>
                       
@@ -689,9 +698,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
                         <li style="margin-bottom: 8px;"><strong>📱 Phone Number:</strong> The number for your messaging platform</li>
                         <li style="margin-bottom: 8px;"><strong>🔗 Current Systems:</strong> Any tools you'd like to integrate:
                           <ul style="margin-top: 5px; padding-left: 20px;">
+                            ${isRealEstate ? `
+                            <li>CRM systems (Salesforce, HubSpot, etc.)</li>
+                            <li>MLS platforms</li>
+                            <li>Property listing websites</li>
+                            <li>Lead generation tools</li>
+                            ` : `
+                            <li>Patient management systems</li>
+                            <li>Appointment booking platforms</li>
                             <li>Customer service portals</li>
-                            <li>Business management systems</li>
                             <li>Other communication tools</li>
+                            `}
                           </ul>
                         </li>
                       </ul>
@@ -730,8 +747,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
                     <div style="border-top: 2px solid #e5e7eb; padding-top: 25px; margin-top: 35px; text-align: center;">
                       <p style="color: #6b7280; margin-bottom: 15px;">Questions before we call? We're here to help! 💬</p>
                       <p style="margin: 0;">
-                        <strong style="color: #374151;">The Sales AI Agent Team</strong> 🤖<br>
-                        <span style="color: #9ca3af; font-size: 14px;">Making every conversation count</span>
+                        <strong style="color: #374151;">The ${isRealEstate ? 'SalesAgent AI' : 'Sales AI Agent'} Team</strong> 🤖<br>
+                        <span style="color: #9ca3af; font-size: 14px;">${isRealEstate ? 'Helping you close more deals' : 'Making every conversation count'}</span>
                       </p>
                     </div>
                     
@@ -920,31 +937,47 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(500).json({ error: 'SendGrid not configured' });
       }
 
+      // Detect if customer is from real estate
+      const isRealEstate = customerData.businessType?.includes('real-estate') || 
+                           customerData.businessType?.includes('agent') ||
+                           customerData.businessType?.includes('brokerage') ||
+                           customerData.businessType?.includes('property') ||
+                           customerData.businessName?.toLowerCase().includes('real estate') ||
+                           customerData.businessName?.toLowerCase().includes('realty') ||
+                           customerData.businessName?.toLowerCase().includes('properties');
+
       const emailContent = {
         to: to,
         from: 'Grunt AI Team <team@getgrunt.co>',
-        subject: '🚀 Welcome to the Future of Sales AI!',
+        subject: `🚀 Welcome to the Future of ${isRealEstate ? 'Real Estate' : 'Sales'} AI!`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
             <h1 style="color: #2563eb; text-align: center;">🎉 Welcome to the Future, ${customerData.firstName}! 🎉</h1>
             
             <p>Hey ${customerData.firstName}! 👋</p>
             
-            <p>This is <strong>Nick from the Grunt AI founding team</strong>, and I wanted to personally welcome you! 🌟</p>
+            <p>This is <strong>Nick from the ${isRealEstate ? 'SalesAgent AI' : 'Grunt AI'} founding team</strong>, and I wanted to personally welcome you! 🌟</p>
             
-            <p>You just made an <em>incredible</em> decision by choosing our Sales AI Agent. Here's what makes us different:</p>
+            <p>You just made an <em>incredible</em> decision by choosing our ${isRealEstate ? 'Real Estate AI Agent' : 'Sales AI Agent'}. Here's what makes us different:</p>
             
             <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 10px; margin: 20px 0;">
-              <h3 style="margin-top: 0; color: white;">🔥 Why Our Customers Love Us:</h3>
+              <h3 style="margin-top: 0; color: white;">🔥 Why Our ${isRealEstate ? 'Real Estate Clients' : 'Customers'} Love Us:</h3>
               <ul style="margin: 0; padding-left: 20px;">
+                ${isRealEstate ? `
+                <li>🏠 <strong>Property-focused conversations</strong> - Expert real estate communication</li>
+                <li>📈 <strong>Higher viewing rates</strong> - Convert inquiries to appointments</li>
+                <li>⚡ <strong>24/7 lead capture</strong> - Never miss a potential buyer/seller</li>
+                <li>🎯 <strong>Real estate expertise</strong> - We understand property markets</li>
+                ` : `
                 <li>💬 <strong>Real conversations</strong> - Not robotic responses</li>
                 <li>📈 <strong>3x higher conversion rates</strong> than traditional methods</li>
                 <li>⚡ <strong>24/7 availability</strong> - Never miss a lead again</li>
                 <li>🎯 <strong>Industry expertise</strong> - We understand your business</li>
+                `}
               </ul>
             </div>
             
-            <p>🏆 <strong>Fun fact:</strong> Our AI agents have already helped businesses close over <strong>10,000+ deals</strong> this year alone!</p>
+            <p>🏆 <strong>Fun fact:</strong> Our AI agents have already helped ${isRealEstate ? 'real estate professionals close over <strong>5,000+ property deals' : 'businesses close over <strong>10,000+ deals'}</strong> this year alone!</p>
             
             <h3 style="color: #059669;">🚀 What's Next for You:</h3>
             <ol>
@@ -963,12 +996,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
             <p style="margin-top: 30px;">Excited to help you transform your business! 🚀</p>
             
             <p><strong>Nick</strong> 🙋‍♂️<br>
-            <em>Co-Founder, Grunt AI</em><br>
-            <span style="color: #6b7280;">P.S. Feel free to connect with me on <a href="https://www.linkedin.com/in/amnike" style="color: #0066cc; text-decoration: none;">LinkedIn</a> - I love hearing directly from our customers! 🤝</span></p>
+            <em>Co-Founder, ${isRealEstate ? 'SalesAgent AI' : 'Grunt AI'}</em><br>
+            <span style="color: #6b7280;">P.S. Feel free to connect with me on <a href="https://www.linkedin.com/in/amnike" style="color: #0066cc; text-decoration: none;">LinkedIn</a> - I love hearing directly from our ${isRealEstate ? 'real estate partners' : 'customers'}! 🤝</span></p>
             
             <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
               <p style="color: #6b7280; font-size: 14px;">
-                🌟 Grunt AI - Revolutionizing business communication, one conversation at a time 🌟
+                🌟 ${isRealEstate ? 'SalesAgent AI - Helping real estate professionals win more commission' : 'Grunt AI - Revolutionizing business communication, one conversation at a time'} 🌟
               </p>
             </div>
           </div>

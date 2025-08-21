@@ -81,7 +81,25 @@ function PaymentForm({
         });
         setIsProcessing(false);
       } else {
-        // Payment succeeded
+        // Payment succeeded - call confirm-payment endpoint to trigger emails
+        try {
+          const paymentConfirmationResponse = await apiRequest("POST", "/api/confirm-payment", {
+            customerData,
+            amount: amount * 100 // Convert to cents
+          });
+          
+          if (paymentConfirmationResponse.ok) {
+            // Send welcome email from founder
+            await apiRequest("POST", "/api/founders-welcome-email", {
+              to: customerData.email,
+              customerData
+            });
+          }
+        } catch (emailError) {
+          console.log('Email sending error (non-critical):', emailError);
+          // Don't fail payment success for email issues
+        }
+        
         onPaymentSuccess({ status: 'succeeded' });
         toast({
           title: "Payment Successful!",
