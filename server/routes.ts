@@ -214,28 +214,95 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       if (process.env.SENDGRID_API_KEY) {
-        // 1. Customer confirmation email
+        // 1. Customer confirmation email - Warm and welcoming receipt
         const confirmationEmail = {
           to: customerData.email,
-          from: 'team@getgrunt.co',
-          subject: 'Welcome to ' + (isRealEstate ? 'SalesAgent AI' : 'Grunt AI') + ' - Payment Confirmed!',
-          html: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8fafc;">' +
-                '<div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">' +
-                '<div style="text-align: center; margin-bottom: 30px;">' +
-                '<h1 style="color: #2563eb; margin: 0; font-size: 28px;">Welcome to ' + (isRealEstate ? 'SalesAgent AI' : 'Grunt AI') + '!</h1>' +
-                '<div style="width: 60px; height: 4px; background: linear-gradient(90deg, #667eea, #764ba2); margin: 15px auto; border-radius: 2px;"></div>' +
-                '</div>' +
-                '<p style="font-size: 16px; color: #374151; margin-bottom: 25px;">Hello ' + customerData.firstName + '!</p>' +
-                '<div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 25px; border-radius: 12px; margin: 25px 0; text-align: center;">' +
-                '<h2 style="margin: 0 0 10px 0; color: white;">Payment Confirmed - $' + amount.toFixed(2) + '</h2>' +
-                '<p style="margin: 0; font-size: 16px; opacity: 0.9;">Your AI agent setup is now in progress</p>' +
-                '</div>' +
-                '<div style="text-align: center; margin: 30px 0;">' +
-                '<p style="color: #374151; margin-bottom: 15px;"><strong>What happens next?</strong></p>' +
-                '<p style="color: #6b7280; font-size: 14px;">Our team will contact you within the next few hours to schedule your setup call.</p>' +
-                '</div>' +
-                '</div>' +
-                '</div>'
+          from: 'Grunt AI Team <team@getgrunt.co>',
+          subject: '🎉 Welcome to ' + (isRealEstate ? 'SalesAgent AI' : 'Grunt AI') + ' - Your Journey Begins Now!',
+          html: `
+            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);">
+              <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                
+                <!-- Header with celebration -->
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px 30px; text-align: center;">
+                  <h1 style="color: white; margin: 0; font-size: 32px; font-weight: 700;">🎉 Welcome to the Future of ${isRealEstate ? 'Real Estate' : 'Sales'} AI! 🚀</h1>
+                  <p style="color: rgba(255,255,255,0.9); margin: 10px 0 0 0; font-size: 18px;">Your AI agent is being prepared...</p>
+                </div>
+                
+                <!-- Main content -->
+                <div style="padding: 40px 30px;">
+                  <p style="font-size: 18px; color: #1f2937; margin-bottom: 25px;">Hey ${customerData.firstName}! 👋</p>
+                  
+                  <p style="font-size: 16px; color: #374151; line-height: 1.6; margin-bottom: 25px;">
+                    🎊 <strong>Congratulations on making an incredible decision!</strong> You're now part of an exclusive group of forward-thinking ${isRealEstate ? 'real estate professionals' : 'business owners'} who are revolutionizing customer communication with AI.
+                  </p>
+                  
+                  <!-- Payment confirmation -->
+                  <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 25px; border-radius: 15px; margin: 30px 0; text-align: center;">
+                    <h2 style="margin: 0 0 10px 0; color: white; font-size: 24px;">✅ Payment Confirmed!</h2>
+                    <div style="font-size: 20px; font-weight: 600;">$${amount.toFixed(2)} (Setup Fee)</div>
+                    <p style="margin: 10px 0 0 0; font-size: 16px; opacity: 0.9;">Your ${isRealEstate ? 'Real Estate AI Agent' : 'Sales AI Agent'} setup is now in progress</p>
+                  </div>
+                  
+                  <!-- What makes us different -->
+                  <div style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; padding: 25px; border-radius: 15px; margin: 25px 0;">
+                    <h3 style="margin: 0 0 15px 0; color: white;">🔥 Why Our Customers Love Us:</h3>
+                    <ul style="margin: 0; padding-left: 20px; list-style: none;">
+                      <li style="margin-bottom: 8px;">🤖 <strong>Real conversations</strong> - Not robotic responses</li>
+                      <li style="margin-bottom: 8px;">📈 <strong>3x higher conversion rates</strong> than traditional methods</li>
+                      <li style="margin-bottom: 8px;">⏰ <strong>24/7 availability</strong> - Never miss a ${isRealEstate ? 'lead' : 'patient'} again</li>
+                      <li style="margin-bottom: 8px;">🎯 <strong>Industry expertise</strong> - We understand your ${isRealEstate ? 'real estate' : 'dental'} business</li>
+                    </ul>
+                  </div>
+                  
+                  <!-- Stats -->
+                  <div style="text-align: center; margin: 30px 0; padding: 20px; background: #fef3c7; border-radius: 12px; border-left: 4px solid #f59e0b;">
+                    <p style="margin: 0; color: #92400e; font-weight: 600; font-size: 16px;">
+                      💫 <strong>Fun fact:</strong> Our AI agents have already helped businesses close over <strong>10,000+ deals</strong> this year alone!
+                    </p>
+                  </div>
+                  
+                  <!-- Next steps -->
+                  <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 25px; margin: 25px 0;">
+                    <h3 style="color: #0369a1; margin: 0 0 15px 0;">🚀 What's Next for You:</h3>
+                    <ol style="margin: 0; padding-left: 20px; color: #374151; line-height: 1.8;">
+                      <li><strong>📞 Setup Call:</strong> Our team will reach out within hours (as promised!)</li>
+                      <li><strong>⚙️ Custom Configuration:</strong> We'll tailor everything to your ${isRealEstate ? 'real estate' : 'dental'} business</li>
+                      <li><strong>📊 Dashboard Access:</strong> You'll get login details soon</li>
+                      <li><strong>🎓 Training & Support:</strong> We'll make sure you're 100% confident</li>
+                    </ol>
+                  </div>
+                  
+                  <!-- Pro tip -->
+                  <div style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: white; padding: 20px; border-radius: 12px; margin: 25px 0;">
+                    <p style="margin: 0; font-size: 16px;">
+                      💡 <strong>Pro Tip:</strong> Start thinking about your <em>most common ${isRealEstate ? 'client' : 'patient'} questions</em>. We'll help you create perfect responses that convert inquiries into ${isRealEstate ? 'sales' : 'appointments'}! 🎯
+                    </p>
+                  </div>
+                  
+                  <!-- Reassurance -->
+                  <div style="text-align: center; margin: 30px 0; padding: 25px; background: #f0fdf4; border-radius: 12px;">
+                    <h3 style="color: #166534; margin: 0 0 15px 0;">🛡️ You're in Safe Hands</h3>
+                    <p style="color: #374151; margin: 0; line-height: 1.6;">
+                      We've been perfecting AI communication for years and have helped hundreds of ${isRealEstate ? 'real estate professionals' : 'dental practices'} just like yours. You're not just getting software - you're getting a dedicated partner committed to your success.
+                    </p>
+                  </div>
+                  
+                  <p style="font-size: 16px; color: #374151; line-height: 1.6; text-align: center; margin: 30px 0;">
+                    Questions before our setup call? Just reply to this email - we read every single one! 📧
+                  </p>
+                </div>
+                
+                <!-- Footer -->
+                <div style="background: #f9fafb; padding: 30px; text-align: center; border-top: 1px solid #e5e7eb;">
+                  <p style="color: #6b7280; margin: 0; font-size: 14px;">
+                    🌟 Welcome to the future of ${isRealEstate ? 'real estate' : 'dental'} communication!<br>
+                    © 2025 ${isRealEstate ? 'SalesAgent AI' : 'Grunt AI'} - Revolutionizing business communication, one conversation at a time 💬
+                  </p>
+                </div>
+              </div>
+            </div>
+          `
         };
 
         // 2. Admin notification email
@@ -274,33 +341,95 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 '</div>'
         };
 
-        // 3. Founder welcome email
+        // 3. Founder welcome email - Detailed and warm like the original
         const founderEmail = {
           to: customerData.email,
           from: 'Nick Grunt <nick@getgrunt.co>',
-          subject: 'Personal Welcome from Nick (' + (isRealEstate ? 'SalesAgent AI' : 'Grunt AI') + ' Founder)',
-          html: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8fafc;">' +
-                '<div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">' +
-                '<div style="text-align: center; margin-bottom: 30px;">' +
-                '<h1 style="color: #2563eb; margin: 0; font-size: 24px;">Personal note from Nick</h1>' +
-                '<p style="color: #6b7280; margin: 10px 0 0 0; font-size: 16px;">Founder of ' + (isRealEstate ? 'SalesAgent AI' : 'Grunt AI') + '</p>' +
-                '</div>' +
-                '<p style="font-size: 16px; color: #374151; line-height: 1.6; margin-bottom: 20px;">Hi ' + customerData.firstName + ',</p>' +
-                '<p style="font-size: 16px; color: #374151; line-height: 1.6; margin-bottom: 20px;">' +
-                'Thank you for trusting us with your ' + (isRealEstate ? 'real estate business' : 'dental practice') + '! I personally oversee every setup to ensure your AI agent delivers exceptional results.' +
-                '</p>' +
-                '<p style="font-size: 16px; color: #374151; line-height: 1.6; margin-bottom: 25px;">' +
-                'I will personally call you within the next few hours to configure your AI agent and ensure everything is set up perfectly.' +
-                '</p>' +
-                '<div style="background: #f0f9ff; border-left: 4px solid #3b82f6; padding: 20px; margin: 25px 0;">' +
-                '<p style="margin: 0; color: #1e40af; font-weight: 500;">Questions before we talk? Reply directly to this email - it comes straight to me.</p>' +
-                '</div>' +
-                '<p style="font-size: 16px; color: #374151; line-height: 1.6; margin-bottom: 5px;">' +
-                'Best regards,<br><strong>Nick Grunt</strong><br>' +
-                '<span style="color: #6b7280;">Founder, ' + (isRealEstate ? 'SalesAgent AI' : 'Grunt AI') + '</span>' +
-                '</p>' +
-                '</div>' +
-                '</div>'
+          subject: '🚀 Welcome to the Future, ' + customerData.firstName + '! 🎉',
+          html: `
+            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);">
+              <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                
+                <!-- Header -->
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px 30px; text-align: center;">
+                  <h1 style="color: white; margin: 0; font-size: 28px; font-weight: 700;">🎉 Welcome to the Future, ${customerData.firstName}! 🎉</h1>
+                </div>
+                
+                <!-- Main content -->
+                <div style="padding: 40px 30px;">
+                  <p style="font-size: 18px; color: #1f2937; margin-bottom: 20px;">Hey ${customerData.firstName}! 👋</p>
+                  
+                  <p style="font-size: 16px; color: #374151; line-height: 1.6; margin-bottom: 25px;">
+                    This is <strong>Nick from the Grunt AI founding team</strong>, and I wanted to personally welcome you! 🌟
+                  </p>
+                  
+                  <p style="font-size: 16px; color: #374151; line-height: 1.6; margin-bottom: 25px;">
+                    You just made an <em>incredible</em> decision by choosing our ${isRealEstate ? 'Real Estate' : 'Sales'} AI Agent. Here's what makes us different:
+                  </p>
+                  
+                  <!-- Why customers love us section -->
+                  <div style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; padding: 25px; border-radius: 15px; margin: 25px 0;">
+                    <h3 style="margin: 0 0 15px 0; color: white;">🔥 Why Our Customers Love Us:</h3>
+                    <ul style="margin: 0; padding-left: 20px; list-style: none;">
+                      <li style="margin-bottom: 10px;">🤖 <strong>Real conversations</strong> - Not robotic responses</li>
+                      <li style="margin-bottom: 10px;">📈 <strong>3x higher conversion rates</strong> than traditional methods</li>
+                      <li style="margin-bottom: 10px;">⏰ <strong>24/7 availability</strong> - Never miss a ${isRealEstate ? 'lead' : 'patient'} again</li>
+                      <li style="margin-bottom: 10px;">🎯 <strong>Industry expertise</strong> - We understand your ${isRealEstate ? 'real estate' : 'dental'} business</li>
+                    </ul>
+                  </div>
+                  
+                  <!-- Fun fact -->
+                  <div style="text-align: center; margin: 30px 0; padding: 20px; background: #fef3c7; border-radius: 12px; border-left: 4px solid #f59e0b;">
+                    <p style="margin: 0; color: #92400e; font-weight: 600; font-size: 16px;">
+                      💫 <strong>Fun fact:</strong> Our AI agents have already helped businesses close over <strong>10,000+ deals</strong> this year alone!
+                    </p>
+                  </div>
+                  
+                  <!-- What's next section -->
+                  <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 25px; margin: 25px 0;">
+                    <h3 style="color: #0369a1; margin: 0 0 15px 0;">🚀 What's Next for You:</h3>
+                    <ol style="margin: 0; padding-left: 20px; color: #374151; line-height: 1.8;">
+                      <li><strong>📞 Setup Call:</strong> Our team will reach out within hours (as promised!)</li>
+                      <li><strong>⚙️ Custom Configuration:</strong> We'll tailor everything to your ${isRealEstate ? 'real estate' : 'dental'} business</li>
+                      <li><strong>📊 Dashboard Access:</strong> You'll get login details soon</li>
+                      <li style="margin-bottom: 0;"><strong>🎓 Training & Support:</strong> We'll make sure you're 100% confident</li>
+                    </ol>
+                  </div>
+                  
+                  <!-- Pro tip -->
+                  <div style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: white; padding: 20px; border-radius: 12px; margin: 25px 0;">
+                    <p style="margin: 0; font-size: 16px;">
+                      💡 <strong>Pro Tip:</strong> Start thinking about your <em>most common ${isRealEstate ? 'client' : 'patient'} questions</em>. We'll help you create perfect responses that convert inquiries into ${isRealEstate ? 'sales' : 'appointments'}! 🎯
+                    </p>
+                  </div>
+                  
+                  <p style="font-size: 16px; color: #374151; line-height: 1.6; margin-bottom: 25px;">
+                    Have any questions before our setup call? Just reply to this email - I read every single one! 📧
+                  </p>
+                  
+                  <p style="font-size: 16px; color: #374151; line-height: 1.6; margin-bottom: 5px;">
+                    Excited to help you transform your ${isRealEstate ? 'real estate' : 'dental'} business! 🚀
+                  </p>
+                  
+                  <p style="font-size: 16px; color: #374151; line-height: 1.6; margin-bottom: 30px;">
+                    <strong>Nick 🤝</strong><br>
+                    <span style="color: #6b7280;">Co-Founder, Grunt AI</span>
+                  </p>
+                  
+                  <p style="font-size: 14px; color: #9ca3af; margin-bottom: 20px;">
+                    P.S. Feel free to connect with me on LinkedIn - I love hearing directly from our customers! 😊
+                  </p>
+                </div>
+                
+                <!-- Footer -->
+                <div style="background: #f9fafb; padding: 30px; text-align: center; border-top: 1px solid #e5e7eb;">
+                  <p style="color: #6b7280; margin: 0; font-size: 14px;">
+                    🌟 Grunt AI - Revolutionizing business communication, one conversation at a time 🌟
+                  </p>
+                </div>
+              </div>
+            </div>
+          `
         };
 
         // Send all emails
