@@ -475,7 +475,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 // Signature
                 '<p style="margin: 0; font-size: 16px; font-weight: 600;">Nick 🤝</p>' +
                 '<p style="margin: 2px 0 10px 0; font-size: 14px; color: #666;">Co-Founder, Grunt AI</p>' +
-                '<p style="margin: 0 0 30px 0; font-size: 14px; color: #999; font-style: italic;">P.S. Feel free to connect with me on LinkedIn - I love hearing directly from our customers! 😊</p>' +
+                '<p style="margin: 0 0 30px 0; font-size: 14px; color: #999; font-style: italic;">P.S. Feel free to connect with me on <a href="https://www.linkedin.com/in/amnike" style="color: #0073b1; text-decoration: none;">LinkedIn</a> - I love hearing directly from our customers! 😊</p>' +
                 
                 // Footer
                 '<div style="text-align: center; border-top: 1px solid #e5e5e5; padding-top: 15px;">' +
@@ -602,7 +602,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 // Signature
                 '<p style="margin: 0; font-size: 16px; font-weight: 600;">Nick 🤝</p>' +
                 '<p style="margin: 2px 0 10px 0; font-size: 14px; color: #666;">Co-Founder, Grunt AI</p>' +
-                '<p style="margin: 0 0 30px 0; font-size: 14px; color: #999; font-style: italic;">P.S. Feel free to connect with me on LinkedIn - I love hearing directly from our customers! 😊</p>' +
+                '<p style="margin: 0 0 30px 0; font-size: 14px; color: #999; font-style: italic;">P.S. Feel free to connect with me on <a href="https://www.linkedin.com/in/amnike" style="color: #0073b1; text-decoration: none;">LinkedIn</a> - I love hearing directly from our customers! 😊</p>' +
                 
                 // Footer
                 '<div style="text-align: center; border-top: 1px solid #e5e5e5; padding-top: 15px;">' +
