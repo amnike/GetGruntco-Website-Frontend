@@ -15,9 +15,10 @@ import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
-// Use live Stripe publishable key directly for deployment
-const STRIPE_LIVE_PUBLIC = 'pk_live_51NDfwUGgCF8MPFKMy5pEaukYT6fcr7YvtJHNedqglQkqsAdhPI19TkegUQ9UrucY7cYkCiQ7yr34PBhto6a5O3f500WYTOjjo1';
-const stripePromise = loadStripe(STRIPE_LIVE_PUBLIC);
+if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
+  throw new Error('VITE_STRIPE_PUBLIC_KEY environment variable is required');
+}
+const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 
 interface FormData {
   // Personal Information
@@ -180,13 +181,15 @@ export default function Checkout() {
 
   const createPaymentIntent = async () => {
     try {
-      const response = await apiRequest("POST", "/api/create-payment-intent", {
-        amount: setupFeeDiscounted,
+      const response = await apiRequest("POST", "/api/create-payment-setup", {
         customer_info: {
           name: `${formData.firstName} ${formData.lastName}`,
           email: formData.email,
           business_name: formData.businessName,
-          plan: selectedPlan
+          plan: selectedPlan?.titleKey || selectedPlan,
+          monthly_amount: selectedPlan?.price || "97",
+          setup_amount: setupFeeDiscounted.toString(),
+          phone: formData.phone
         }
       });
 

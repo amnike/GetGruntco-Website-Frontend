@@ -121,18 +121,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       });
 
+      // Create a simple product first 
+      const product = await stripe.products.create({
+        name: `${customer_info.plan || 'Professional'} Plan - Monthly Subscription`
+      });
+
+      // Create price for the product
+      const price = await stripe.prices.create({
+        product: product.id,
+        unit_amount: Math.round(parseFloat(customer_info.monthly_amount || '97') * 100),
+        currency: 'usd',
+        recurring: {
+          interval: 'month'
+        }
+      });
+
       // Create subscription with trial period
       const subscription = await stripe.subscriptions.create({
         customer: customer.id,
         items: [{
-          price_data: {
-            currency: 'usd',
-            product: `${customer_info.plan || 'Professional'} Plan - Monthly Subscription`,
-            recurring: {
-              interval: 'month'
-            },
-            unit_amount: Math.round(parseFloat(customer_info.monthly_amount || '97') * 100)
-          }
+          price: price.id
         }],
         trial_period_days: 7, // 7-day trial
         payment_behavior: 'default_incomplete',
