@@ -184,9 +184,7 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
-                Tired of being glued to your phone to close a deal?
-              </h2>
+              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">Tired of being stuck to your phone to close a deal?</h2>
               <p className="text-lg text-gray-600 mb-8">
                 See how our intelligent WhatsApp agent handles property inquiries, schedules viewings, and nurtures leads 24/7 - just like having your best agent working around the clock.
               </p>
@@ -344,7 +342,6 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
           </div>
         </div>
       </section>
-
       {/* Full Conversation Modal */}
       <Dialog open={showModal} onOpenChange={setShowModal}>
         <DialogContent className="sm:max-w-2xl max-h-[80vh]">
