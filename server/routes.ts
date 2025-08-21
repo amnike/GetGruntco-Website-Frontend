@@ -229,12 +229,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
                   '<h2 style="margin: 0 0 20px 0; font-size: 18px; color: #1f2937;">Payment Summary</h2>' +
                   '<div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px;">' +
                     '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">' +
-                      '<span style="font-size: 16px; color: #374151;">Setup Fee (Charged Today)</span>' +
+                      '<span style="font-size: 16px; color: #374151;">Setup Fee (Charged Today) </span>' +
                       '<span style="font-size: 18px; font-weight: 600; color: #1f2937;">$' + amount.toFixed(2) + '</span>' +
                     '</div>' +
                     '<div style="border-top: 1px solid #d1d5db; padding-top: 15px; margin-top: 15px;">' +
                       '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">' +
-                        '<span style="font-size: 16px; color: #374151;">Monthly Subscription</span>' +
+                        '<span style="font-size: 16px; color: #374151;">Monthly Subscription </span>' +
                         '<span style="font-size: 16px; color: #6b7280;">$' + (customerData.monthlyAmount || '97.00') + '/month</span>' +
                       '</div>' +
                       '<div style="font-size: 14px; color: #6b7280;">' +
