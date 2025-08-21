@@ -28,16 +28,45 @@ export function RealEstateConsultationModal() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    setIsSubmitting(false);
-    setIsSuccess(true);
-    
-    toast({
-      title: "Consultation Scheduled!",
-      description: "Our real estate specialist will contact you within 24 hours.",
-    });
+    try {
+      const consultationData = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        agency: formData.agency,
+        agentsCount: formData.agentsCount,
+        currentChallenges: formData.currentChallenges,
+        preferredTime: formData.preferredTime,
+        industry: "real_estate"
+      };
+      
+      const response = await fetch("/api/consultations", {
+        method: "POST",
+        body: JSON.stringify(consultationData),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to submit consultation');
+      }
+      
+      setIsSuccess(true);
+      toast({
+        title: "Consultation Scheduled!",
+        description: "Our real estate specialist will contact you within 24 hours.",
+      });
+    } catch (error) {
+      console.error("Failed to submit consultation:", error);
+      toast({
+        title: "Error",
+        description: "There was an error submitting your request. Please try again.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetModal = () => {

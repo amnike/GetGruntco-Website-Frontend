@@ -29,12 +29,7 @@ export function RealEstateTestimonialsSection() {
       title: "Regional Director, Urban Properties",
       rating: 5
     },
-    {
-      text: "The Arabic language support helped us reach our local community better. Our property bookings doubled.",
-      name: "Ahmad Hassan",
-      title: "Real Estate Broker, Dubai",
-      rating: 5
-    }
+
   ];
 
   return (
@@ -46,7 +41,7 @@ export function RealEstateTestimonialsSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {testimonials.map((testimonial, index) => (
             <div key={index} className="bg-white p-8 rounded-xl shadow-lg border border-gray-100">
               {/* Star Rating */}

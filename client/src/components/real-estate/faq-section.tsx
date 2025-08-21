@@ -93,7 +93,10 @@ export function RealEstateFAQSection() {
           <p className="text-gray-600 mb-4">
             Still have questions? Our real estate specialists are here to help.
           </p>
-          <button className="text-primary font-semibold hover:underline">
+          <button 
+            onClick={() => (window as any).openRealEstateConsultation?.()}
+            className="text-primary font-semibold hover:underline"
+          >
             Contact Our Team
           </button>
         </div>

@@ -138,7 +138,7 @@ export default function RealEstate() {
           {/* Call to Action Section */}
           <div className="text-center mt-12">
             <p className="text-lg text-gray-600 mb-6">
-              Ready to capture leads wherever they reach out?
+              Ready to close deals while you sleep?
             </p>
             <Button
               onClick={scrollToDemo}
