@@ -1,34 +1,19 @@
 import { useRef, useEffect } from "react";
-import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
-import { Navbar } from "@/components/navbar";
-
-import { HeroSection } from "@/components/hero-section";
-import { StatsSection } from "@/components/stats-section";
-import { ProblemSection } from "@/components/problem-section";
-import { LiveChatPreview } from "@/components/live-chat-preview";
-
-import { DemoInterface } from "@/components/demo-interface";
-
-import { BenefitsSection } from "@/components/benefits-section";
-import { TestimonialsSection } from "@/components/testimonials-section";
-import ROICalculator from "@/components/roi-calculator";
-import { PricingSection } from "@/components/pricing-section";
-import { FAQSection } from "@/components/faq-section";
-
-import { Footer } from "@/components/footer";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { CheckCircle, Star, Users, Clock, TrendingUp, MessageSquare, Phone, Globe, Mail, Utensils, ChefHat, Calendar } from "lucide-react";
 import { ConsultationModal } from "@/components/consultation-modal";
 
 export default function LandingV2() {
-  const { t } = useLanguage();
   const demoRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    document.title = "WhatsApp AI Agent for Dental Clinics V2 | DentalSales AI";
-  }, []);
-  const integrationsRef = useRef<HTMLDivElement>(null);
   const pricingRef = useRef<HTMLDivElement>(null);
   const testimonialsRef = useRef<HTMLDivElement>(null);
+  const integrationsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.title = "WhatsApp AI Agent for Restaurants | FoodService AI";
+  }, []);
 
   const scrollToDemo = () => {
     demoRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -53,140 +38,644 @@ export default function LandingV2() {
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden">
-      <Navbar onScrollToDemo={scrollToDemo} />
-
-      <HeroSection onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
-      <StatsSection />
-      <ProblemSection />
-      <LiveChatPreview />
-
-      {/* Multi-Platform Support Section */}
-      <section ref={integrationsRef} className="py-16 bg-white overflow-hidden">
+      {/* Restaurant-themed Navigation */}
+      <nav className="bg-white border-b shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8 sm:mb-12">
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4 px-4 sm:px-0">
-              {t("platform-title")}
-            </h2>
-            <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-4 sm:px-0">
-              {t("platform-subtitle")}
-            </p>
+          <div className="flex justify-between items-center py-4">
+            <div className="flex items-center space-x-3">
+              <div className="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center">
+                <Utensils className="w-5 h-5 text-white" />
+              </div>
+              <span className="text-xl font-bold text-gray-900">RestaurantAI</span>
+            </div>
+            <div className="hidden md:flex items-center space-x-8">
+              <button onClick={scrollToDemo} className="text-gray-600 hover:text-gray-900">Demo</button>
+              <button onClick={scrollToPricing} className="text-gray-600 hover:text-gray-900">Pricing</button>
+              <Button onClick={scrollToPricing} className="bg-orange-500 hover:bg-orange-600">
+                Get Started
+              </Button>
+            </div>
           </div>
-          
-          {/* Platform Icons Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-6 sm:gap-8 items-center justify-items-center">
-            {/* WhatsApp */}
-            <div className="flex flex-col items-center space-y-2 sm:space-y-3 group">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-green-100 rounded-xl flex items-center justify-center group-hover:bg-green-200 transition-colors">
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-green-600" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.085"/>
-                </svg>
-              </div>
-              <span className="text-xs sm:text-sm font-medium text-gray-700">WhatsApp</span>
-            </div>
+        </div>
+      </nav>
 
-            {/* SMS */}
-            <div className="flex flex-col items-center space-y-2 sm:space-y-3 group">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-blue-100 rounded-xl flex items-center justify-center group-hover:bg-blue-200 transition-colors">
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                </svg>
+      {/* Restaurant Hero Section */}
+      <section className="bg-gradient-to-br from-orange-50 to-amber-50 py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <Badge className="mb-4 bg-orange-100 text-orange-800 border-orange-200">
+                🍽️ For Restaurants & Food Service
+              </Badge>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
+                AI WhatsApp Agent for Your{" "}
+                <span className="text-orange-500">Restaurant</span>
+              </h1>
+              <p className="text-xl text-gray-600 mb-8">
+                Turn inquiries into reservations with our AI agent that handles customer questions, 
+                takes bookings, and promotes your daily specials 24/7 on WhatsApp.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button 
+                  onClick={scrollToDemo}
+                  size="lg" 
+                  className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4"
+                >
+                  See Live Demo
+                </Button>
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  onClick={scrollToPricing}
+                  className="border-orange-300 text-orange-700 hover:bg-orange-50 px-8 py-4"
+                >
+                  View Pricing
+                </Button>
               </div>
-              <span className="text-xs sm:text-sm font-medium text-gray-700">SMS</span>
             </div>
-
-            {/* Facebook Messenger */}
-            <div className="flex flex-col items-center space-y-2 sm:space-y-3 group">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-blue-100 rounded-xl flex items-center justify-center group-hover:bg-blue-200 transition-colors">
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 0C5.374 0 0 4.975 0 11.111c0 3.498 1.744 6.614 4.469 8.654V24l4.088-2.242c1.092.301 2.246.464 3.443.464 6.626 0 12-4.974 12-11.111C24 4.975 18.626 0 12 0zm1.191 14.963l-3.055-3.26L4.805 14.96 10.732 8.577l3.131 3.26 5.252-3.257L13.191 14.963z"/>
-                </svg>
+            <div className="relative">
+              <div className="bg-white rounded-2xl shadow-2xl p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                    <MessageSquare className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <p className="font-semibold">Mario's Italian Bistro</p>
+                    <p className="text-sm text-gray-500">WhatsApp Business</p>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">Hi! Do you have availability for 4 people tonight at 7pm?</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">Yes! I found a table for 4 at 7:00 PM. Would you like me to make the reservation?</p>
+                  </div>
+                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">Perfect! Name is Sarah Johnson</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">Great! Your table is booked for tonight at 7 PM. We'll send you a confirmation shortly. Looking forward to seeing you!</p>
+                  </div>
+                </div>
               </div>
-              <span className="text-xs sm:text-sm font-medium text-gray-700">Messenger</span>
-            </div>
-
-            {/* Instagram */}
-            <div className="flex flex-col items-center space-y-2 sm:space-y-3 group">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-pink-100 rounded-xl flex items-center justify-center group-hover:bg-pink-200 transition-colors">
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-pink-600" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                </svg>
-              </div>
-              <span className="text-xs sm:text-sm font-medium text-gray-700">Instagram</span>
-            </div>
-
-            {/* Website Chat */}
-            <div className="flex flex-col items-center space-y-2 sm:space-y-3 group">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-gray-100 rounded-xl flex items-center justify-center group-hover:bg-gray-200 transition-colors">
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9" />
-                </svg>
-              </div>
-              <span className="text-xs sm:text-sm font-medium text-gray-700">Website</span>
-            </div>
-
-            {/* Email */}
-            <div className="flex flex-col items-center space-y-2 sm:space-y-3 group">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-red-100 rounded-xl flex items-center justify-center group-hover:bg-red-200 transition-colors">
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <span className="text-xs sm:text-sm font-medium text-gray-700">Email</span>
-            </div>
-
-            {/* Google Business */}
-            <div className="flex flex-col items-center space-y-2 sm:space-y-3 group">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-yellow-100 rounded-xl flex items-center justify-center group-hover:bg-yellow-200 transition-colors">
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-yellow-600" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                </svg>
-              </div>
-              <span className="text-xs sm:text-sm font-medium text-gray-700">Google</span>
-            </div>
-
-            {/* Phone */}
-            <div className="flex flex-col items-center space-y-2 sm:space-y-3 group">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-green-100 rounded-xl flex items-center justify-center group-hover:bg-green-200 transition-colors">
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-              </div>
-              <span className="text-xs sm:text-sm font-medium text-gray-700">Phone</span>
             </div>
           </div>
         </div>
       </section>
 
-      <div ref={demoRef}>
-        <DemoInterface />
-      </div>
+      {/* Restaurant Stats Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-orange-500 mb-2">90%</div>
+              <p className="text-gray-600">Faster Response Time</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-orange-500 mb-2">24/7</div>
+              <p className="text-gray-600">Customer Service</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-orange-500 mb-2">40%</div>
+              <p className="text-gray-600">More Reservations</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-orange-500 mb-2">85%</div>
+              <p className="text-gray-600">Customer Satisfaction</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <BenefitsSection />
+      {/* Restaurant Problems Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Stop Losing Customers to Slow Response Times
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Every minute a customer waits for a response is a chance they'll choose your competitor instead.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card>
+              <CardContent className="pt-6">
+                <div className="text-center space-y-4">
+                  <Clock className="w-12 h-12 text-red-500 mx-auto" />
+                  <h3 className="font-semibold">Missed Reservations</h3>
+                  <p className="text-gray-600">Customers call during busy hours but can't get through. They book elsewhere.</p>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <div className="text-center space-y-4">
+                  <Users className="w-12 h-12 text-red-500 mx-auto" />
+                  <h3 className="font-semibold">Overwhelmed Staff</h3>
+                  <p className="text-gray-600">Your team is juggling calls, orders, and service. Something always suffers.</p>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <div className="text-center space-y-4">
+                  <TrendingUp className="w-12 h-12 text-red-500 mx-auto" />
+                  <h3 className="font-semibold">Lost Revenue</h3>
+                  <p className="text-gray-600">Every unanswered inquiry is money walking out the door to your competitors.</p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
 
-      <div ref={testimonialsRef}>
-        <TestimonialsSection />
-      </div>
+      {/* Restaurant Multi-Platform Section */}
+      <section ref={integrationsRef} className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Connect All Your Customer Channels
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              One AI agent handles inquiries from WhatsApp, phone, social media, and your website.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-12">
+            {[
+              { name: "WhatsApp", icon: MessageSquare, color: "bg-green-100 text-green-600" },
+              { name: "Phone", icon: Phone, color: "bg-blue-100 text-blue-600" },
+              { name: "Website", icon: Globe, color: "bg-purple-100 text-purple-600" },
+              { name: "Email", icon: Mail, color: "bg-red-100 text-red-600" },
+            ].map((platform, index) => (
+              <div key={index} className="text-center group">
+                <div className={`w-16 h-16 ${platform.color} rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-200`}>
+                  <platform.icon className="w-8 h-8" />
+                </div>
+                <p className="font-medium text-gray-700">{platform.name}</p>
+              </div>
+            ))}
+          </div>
 
-      <ROICalculator />
+          <div className="text-center">
+            <Button onClick={scrollToDemo} size="lg" className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4">
+              See Live Restaurant Demo
+            </Button>
+          </div>
+        </div>
+      </section>
 
-      <div ref={pricingRef}>
-        <PricingSection />
-      </div>
+      {/* Restaurant Demo Section */}
+      <section ref={demoRef} className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              See Your Restaurant AI in Action
+            </h2>
+            <p className="text-xl text-gray-600">
+              Watch how our AI handles real restaurant inquiries and bookings
+            </p>
+          </div>
+          
+          <div className="bg-white rounded-2xl shadow-xl p-8 max-w-4xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-8">
+              <div>
+                <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
+                  <ChefHat className="w-5 h-5 text-orange-500" />
+                  Common Restaurant Scenarios
+                </h3>
+                <div className="space-y-3">
+                  {[
+                    "Table reservations and availability",
+                    "Menu questions and dietary restrictions",
+                    "Daily specials and promotions",
+                    "Event bookings and private parties",
+                    "Delivery and takeout orders",
+                    "Operating hours and location"
+                  ].map((scenario, index) => (
+                    <div key={index} className="flex items-center gap-3">
+                      <CheckCircle className="w-5 h-5 text-green-500" />
+                      <span className="text-gray-700">{scenario}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="bg-gray-50 rounded-xl p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                    <MessageSquare className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <p className="font-semibold">Bella Vista Restaurant</p>
+                    <p className="text-sm text-gray-500">AI Assistant Active</p>
+                  </div>
+                </div>
+                <div className="space-y-3 h-64 overflow-y-auto">
+                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">What are today's specials?</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">Today we have fresh salmon with lemon herb sauce and our famous tiramisu for dessert! Both are 20% off today.</p>
+                  </div>
+                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">Perfect! Can I book a table for 2 at 8pm?</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">Absolutely! I have availability at 8 PM. May I have a name for the reservation?</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <FAQSection />
+      {/* Restaurant Benefits Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Why Restaurants Choose Our AI Agent
+            </h2>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card>
+              <CardContent className="pt-6">
+                <div className="text-center space-y-4">
+                  <Calendar className="w-12 h-12 text-orange-500 mx-auto" />
+                  <h3 className="font-semibold">Smart Reservations</h3>
+                  <p className="text-gray-600">AI checks availability, books tables, and sends confirmations automatically.</p>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <div className="text-center space-y-4">
+                  <Utensils className="w-12 h-12 text-orange-500 mx-auto" />
+                  <h3 className="font-semibold">Menu Expertise</h3>
+                  <p className="text-gray-600">Answers questions about ingredients, specials, and dietary restrictions instantly.</p>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <div className="text-center space-y-4">
+                  <TrendingUp className="w-12 h-12 text-orange-500 mx-auto" />
+                  <h3 className="font-semibold">Boost Revenue</h3>
+                  <p className="text-gray-600">Promotes daily specials and upsells automatically to increase order value.</p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+      
+      {/* Restaurant Testimonials Section */}
+      <section ref={testimonialsRef} className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              What Restaurant Owners Are Saying
+            </h2>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card>
+              <CardContent className="pt-6">
+                <div className="space-y-4">
+                  <div className="flex text-yellow-400">
+                    {[1,2,3,4,5].map(i => <Star key={i} className="w-5 h-5 fill-current" />)}
+                  </div>
+                  <p className="text-gray-600">
+                    "Our reservation bookings increased by 45% in the first month. The AI handles everything perfectly while we focus on cooking."
+                  </p>
+                  <div>
+                    <p className="font-semibold">Marco Rodriguez</p>
+                    <p className="text-sm text-gray-500">Owner, Casa Marina</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <div className="space-y-4">
+                  <div className="flex text-yellow-400">
+                    {[1,2,3,4,5].map(i => <Star key={i} className="w-5 h-5 fill-current" />)}
+                  </div>
+                  <p className="text-gray-600">
+                    "No more missed calls during dinner rush. Our customers love the instant responses and easy booking process."
+                  </p>
+                  <div>
+                    <p className="font-semibold">Sarah Chen</p>
+                    <p className="text-sm text-gray-500">Manager, Dragon Palace</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-6">
+                <div className="space-y-4">
+                  <div className="flex text-yellow-400">
+                    {[1,2,3,4,5].map(i => <Star key={i} className="w-5 h-5 fill-current" />)}
+                  </div>
+                  <p className="text-gray-600">
+                    "The AI promotes our daily specials better than we ever did. Sales of featured items went up 60%!"
+                  </p>
+                  <div>
+                    <p className="font-semibold">Giovanni Rossi</p>
+                    <p className="text-sm text-gray-500">Chef, Bella Vista</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
 
-      <Footer 
-        onScrollToDemo={scrollToDemo}
-        onScrollToIntegrations={scrollToIntegrations} 
-        onScrollToPricing={scrollToPricing}
-        onScrollToTestimonials={scrollToTestimonials}
-        onScrollToFAQ={scrollToFAQ}
-      />
+      {/* Restaurant ROI Calculator */}
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Calculate Your Restaurant's ROI
+            </h2>
+            <p className="text-xl text-gray-600">
+              See how much revenue you could gain with 24/7 AI customer service
+            </p>
+          </div>
+          
+          <Card>
+            <CardContent className="pt-6">
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h3 className="font-semibold mb-4">Your Current Situation</h3>
+                  <div className="space-y-4 text-sm">
+                    <div className="flex justify-between">
+                      <span>Missed calls per day:</span>
+                      <span className="text-red-600">15-20</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Average order value:</span>
+                      <span>$45</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Conversion rate:</span>
+                      <span className="text-red-600">60%</span>
+                    </div>
+                    <div className="flex justify-between font-semibold text-red-600">
+                      <span>Lost revenue/month:</span>
+                      <span>$12,000+</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div>
+                  <h3 className="font-semibold mb-4">With RestaurantAI</h3>
+                  <div className="space-y-4 text-sm">
+                    <div className="flex justify-between">
+                      <span>Response rate:</span>
+                      <span className="text-green-600">100%</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Average order value:</span>
+                      <span className="text-green-600">$52 (+15%)</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Conversion rate:</span>
+                      <span className="text-green-600">85%</span>
+                    </div>
+                    <div className="flex justify-between font-semibold text-green-600">
+                      <span>Additional revenue/month:</span>
+                      <span>$18,500+</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="mt-8 p-4 bg-green-50 rounded-lg text-center">
+                <p className="text-green-800 font-semibold">
+                  Potential Monthly Increase: <span className="text-2xl">$18,500</span>
+                </p>
+                <p className="text-green-700">ROI: 925% per month</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+      
+      {/* Restaurant Pricing Section */}
+      <section ref={pricingRef} className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Simple Pricing for Restaurants
+            </h2>
+            <p className="text-xl text-gray-600">
+              Choose the plan that fits your restaurant's needs
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <Card className="relative">
+              <CardContent className="pt-6">
+                <div className="text-center space-y-4">
+                  <h3 className="text-xl font-semibold">Starter</h3>
+                  <div className="text-3xl font-bold">$97<span className="text-lg font-normal text-gray-500">/mo</span></div>
+                  <ul className="space-y-2 text-sm">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>500 conversations/month</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>WhatsApp integration</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Basic reservation system</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Menu Q&A</span>
+                    </li>
+                  </ul>
+                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.open('/checkout-v2?plan=restaurant-starter', '_blank')}>
+                    Start Free Trial
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
 
-      <ConsultationModal />
+            <Card className="relative border-orange-200 border-2">
+              <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-500 text-white">
+                Most Popular
+              </Badge>
+              <CardContent className="pt-6">
+                <div className="text-center space-y-4">
+                  <h3 className="text-xl font-semibold">Professional</h3>
+                  <div className="text-3xl font-bold">$197<span className="text-lg font-normal text-gray-500">/mo</span></div>
+                  <ul className="space-y-2 text-sm">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>2,000 conversations/month</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Multi-channel support</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Advanced booking system</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Daily specials promotion</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Analytics dashboard</span>
+                    </li>
+                  </ul>
+                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.open('/checkout-v2?plan=restaurant-pro', '_blank')}>
+                    Start Free Trial
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="relative">
+              <CardContent className="pt-6">
+                <div className="text-center space-y-4">
+                  <h3 className="text-xl font-semibold">Enterprise</h3>
+                  <div className="text-3xl font-bold">$497<span className="text-lg font-normal text-gray-500">/mo</span></div>
+                  <ul className="space-y-2 text-sm">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Unlimited conversations</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Multiple locations</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Custom integrations</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>Priority support</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span>White-label option</span>
+                    </li>
+                  </ul>
+                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.open('/checkout-v2?plan=restaurant-enterprise', '_blank')}>
+                    Contact Sales
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Restaurant FAQ Section */}
+      <section id="faq-section" className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-xl text-gray-600">
+              Common questions about RestaurantAI
+            </p>
+          </div>
+          
+          <div className="space-y-6">
+            {[
+              {
+                q: "How does the AI handle table reservations?",
+                a: "Our AI checks real-time availability, books tables, collects customer details, and sends confirmation messages automatically. It integrates with most reservation systems."
+              },
+              {
+                q: "Can it answer questions about our menu?",
+                a: "Yes! The AI learns your complete menu, ingredients, dietary restrictions, and daily specials. It can recommend dishes and handle complex food-related questions."
+              },
+              {
+                q: "What if a customer wants to speak to a human?",
+                a: "The AI seamlessly transfers complex requests to your staff while providing context about the conversation. You maintain full control over the customer experience."
+              },
+              {
+                q: "How quickly can we get started?",
+                a: "Setup takes 24-48 hours. We'll configure the AI with your menu, policies, and reservation system, then provide training for your team."
+              },
+              {
+                q: "Does it work during busy periods?",
+                a: "Absolutely! The AI handles unlimited simultaneous conversations, so every customer gets instant responses even during your busiest dinner rush."
+              }
+            ].map((faq, index) => (
+              <Card key={index}>
+                <CardContent className="pt-6">
+                  <h3 className="font-semibold mb-2">{faq.q}</h3>
+                  <p className="text-gray-600">{faq.a}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Restaurant Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-8">
+            <div>
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center">
+                  <Utensils className="w-5 h-5 text-white" />
+                </div>
+                <span className="text-xl font-bold">RestaurantAI</span>
+              </div>
+              <p className="text-gray-400">
+                Revolutionizing restaurant customer service with AI-powered WhatsApp agents.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-4">Product</h3>
+              <ul className="space-y-2 text-gray-400">
+                <li><button onClick={scrollToDemo} className="hover:text-white">Demo</button></li>
+                <li><button onClick={scrollToPricing} className="hover:text-white">Pricing</button></li>
+                <li><button onClick={scrollToFAQ} className="hover:text-white">FAQ</button></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-4">Support</h3>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="mailto:support@restaurantai.com" className="hover:text-white">Contact Support</a></li>
+                <li><a href="/help" className="hover:text-white">Help Center</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-4">Get Started</h3>
+              <Button onClick={scrollToPricing} className="bg-orange-500 hover:bg-orange-600 text-white">
+                Start Free Trial
+              </Button>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2024 RestaurantAI. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+
+      <ConsultationModal>
+        <div></div>
+      </ConsultationModal>
     </div>
   );
 }

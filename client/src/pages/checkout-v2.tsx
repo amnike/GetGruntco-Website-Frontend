@@ -122,7 +122,7 @@ export default function CheckoutV2() {
 
   // Set page title and ensure page starts at top on initial load
   useEffect(() => {
-    document.title = "Checkout V2 | WhatsApp AI Agent for Dental Clinics";
+    document.title = "Checkout | WhatsApp AI Agent for Restaurants";
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
   }, []);
@@ -290,11 +290,51 @@ export default function CheckoutV2() {
     }
   };
 
-  // Get selected plan data - ensure we get the right plan based on source (V2 is dental only)
+  // Get selected plan data - V2 handles restaurant plans differently
   const currentPlan = (() => {
-    // For V2 (dental), selectedPlan is a titleKey
-    return plans.find(plan => plan.titleKey === selectedPlan) || 
-           plans.find(plan => plan.variant !== 'real_estate' && plan.popular);
+    // For restaurant plans, create a mock plan based on the selected plan parameter
+    if (selectedPlan === 'restaurant-starter') {
+      return {
+        id: 'restaurant-starter',
+        titleKey: 'Restaurant Starter',
+        price: '97',
+        features: ['500 conversations/month', 'WhatsApp integration', 'Basic reservation system', 'Menu Q&A'],
+        popular: false,
+        contactForPricing: false,
+        variant: 'restaurant'
+      };
+    } else if (selectedPlan === 'restaurant-pro') {
+      return {
+        id: 'restaurant-pro',
+        titleKey: 'Restaurant Professional',
+        price: '197',
+        features: ['2,000 conversations/month', 'Multi-channel support', 'Advanced booking system', 'Daily specials promotion', 'Analytics dashboard'],
+        popular: true,
+        contactForPricing: false,
+        variant: 'restaurant'
+      };
+    } else if (selectedPlan === 'restaurant-enterprise') {
+      return {
+        id: 'restaurant-enterprise',
+        titleKey: 'Restaurant Enterprise',
+        price: '497',
+        features: ['Unlimited conversations', 'Multiple locations', 'Custom integrations', 'Priority support', 'White-label option'],
+        popular: false,
+        contactForPricing: false,
+        variant: 'restaurant'
+      };
+    }
+    
+    // Fallback to professional plan
+    return {
+      id: 'restaurant-pro',
+      titleKey: 'Restaurant Professional',
+      price: '197',
+      features: ['2,000 conversations/month', 'Multi-channel support', 'Advanced booking system', 'Daily specials promotion', 'Analytics dashboard'],
+      popular: true,
+      contactForPricing: false,
+      variant: 'restaurant'
+    };
   })();
   
   const setupFeeOriginal = 119.99;
@@ -320,10 +360,10 @@ export default function CheckoutV2() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-3 sm:py-4">
             <div className="flex items-center space-x-2 sm:space-x-3">
-              <div className="w-6 h-6 sm:w-8 sm:h-8 bg-primary rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xs sm:text-sm">D</span>
+              <div className="w-6 h-6 sm:w-8 sm:h-8 bg-orange-500 rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-xs sm:text-sm">🍽️</span>
               </div>
-              <span className="text-lg sm:text-xl font-bold text-gray-900">{t("brand")} V2</span>
+              <span className="text-lg sm:text-xl font-bold text-gray-900">RestaurantAI</span>
             </div>
             <div className="flex items-center space-x-1 sm:space-x-2 text-xs sm:text-sm text-gray-600">
               <Shield className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -634,9 +674,9 @@ export default function CheckoutV2() {
                   <div className="flex items-center justify-between">
                     <div>
                       <h3 className="font-semibold">
-                        {currentPlan ? t(currentPlan.titleKey as any) : 'Select a Plan'}
+                        {currentPlan ? currentPlan.titleKey : 'Select a Plan'}
                       </h3>
-                      <p className="text-sm text-gray-600">WhatsApp AI Agent for Dental Clinics V2</p>
+                      <p className="text-sm text-gray-600">WhatsApp AI Agent for Restaurants</p>
                     </div>
                     {currentPlan?.popular && <Badge variant="secondary">Most Popular</Badge>}
                   </div>
@@ -646,7 +686,7 @@ export default function CheckoutV2() {
                       {currentPlan.features.map((feature, index) => (
                         <div key={index} className="flex items-center gap-2">
                           <CheckCircle className="w-4 h-4 text-green-500" />
-                          <span>{t(feature as any)}</span>
+                          <span>{feature}</span>
                         </div>
                       ))}
                     </div>
