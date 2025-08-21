@@ -4,45 +4,65 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Calendar, Clock, CheckCircle } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { format } from "date-fns";
+import { CalendarIcon, Clock, CheckCircle, ArrowLeft, ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+import { cn } from "@/lib/utils";
+
+type Step = 'contact' | 'date' | 'time' | 'success';
+
+interface RealEstateConsultationFormData {
+  name: string;
+  email: string;
+  phone: string;
+  agency: string;
+  interest: string;
+  date?: Date;
+  time: string;
+}
 
 export function RealEstateConsultationModal() {
   const { t } = useLanguage();
   const { toast } = useToast();
   const [isOpen, setIsOpen] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [formData, setFormData] = useState({
+  const [currentStep, setCurrentStep] = useState<Step>('contact');
+  const [formData, setFormData] = useState<RealEstateConsultationFormData>({
     name: "",
     email: "",
     phone: "",
     agency: "",
-    agentsCount: "",
-    currentChallenges: "",
-    preferredTime: ""
+    interest: "",
+    date: undefined,
+    time: ""
   });
+  const [formErrors, setFormErrors] = useState<Partial<RealEstateConsultationFormData>>({});
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    try {
-      const consultationData = {
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        agency: formData.agency,
-        agentsCount: formData.agentsCount,
-        currentChallenges: formData.currentChallenges,
-        preferredTime: formData.preferredTime,
-        industry: "real_estate"
-      };
-      
+  const timeSlots = [
+    "9:00 AM EST", "9:30 AM EST", "10:00 AM EST", "10:30 AM EST",
+    "11:00 AM EST", "11:30 AM EST", "12:00 PM EST", "12:30 PM EST",
+    "1:00 PM EST", "1:30 PM EST", "2:00 PM EST", "2:30 PM EST",
+    "3:00 PM EST", "3:30 PM EST", "4:00 PM EST", "4:30 PM EST",
+    "5:00 PM EST"
+  ];
+
+  const interestOptions = [
+    { value: "lead-generation", label: "Lead generation & qualification" },
+    { value: "viewing-automation", label: "Viewing schedule automation" },
+    { value: "client-retention", label: "Client retention & follow-up" },
+    { value: "crm-integration", label: "CRM integration" },
+    { value: "market-expansion", label: "Market expansion" },
+    { value: "general-consultation", label: "General consultation" }
+  ];
+
+  const createConsultationMutation = useMutation({
+    mutationFn: async (data: any) => {
       const response = await fetch("/api/consultations", {
         method: "POST",
-        body: JSON.stringify(consultationData),
+        body: JSON.stringify(data),
         headers: {
           "Content-Type": "application/json",
         },
@@ -52,35 +72,130 @@ export function RealEstateConsultationModal() {
         throw new Error('Failed to submit consultation');
       }
       
-      setIsSuccess(true);
-      toast({
-        title: "Consultation Scheduled!",
-        description: "Our real estate specialist will contact you within 24 hours.",
-      });
-    } catch (error) {
+      return response.json();
+    },
+    onSuccess: () => {
+      setCurrentStep('success');
+    },
+    onError: (error) => {
       console.error("Failed to submit consultation:", error);
       toast({
         title: "Error",
         description: "There was an error submitting your request. Please try again.",
         variant: "destructive"
       });
-    } finally {
-      setIsSubmitting(false);
+    },
+  });
+
+  const validateEmail = (email: string) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const validatePhone = (phone: string) => {
+    const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+    return phoneRegex.test(phone.replace(/[\s\-\(\)]/g, ''));
+  };
+
+  const validateContactStep = () => {
+    const errors: Partial<RealEstateConsultationFormData> = {};
+    
+    if (!formData.name.trim()) {
+      errors.name = "Name is required";
+    } else if (formData.name.trim().length < 2) {
+      errors.name = "Name must be at least 2 characters";
+    }
+    
+    if (!formData.email.trim()) {
+      errors.email = "Email is required";
+    } else if (!validateEmail(formData.email)) {
+      errors.email = "Please enter a valid email address";
+    }
+    
+    if (!formData.phone.trim()) {
+      errors.phone = "Phone number is required";
+    } else if (!validatePhone(formData.phone)) {
+      errors.phone = "Please enter a valid phone number";
+    }
+    
+    if (!formData.agency.trim()) {
+      errors.agency = "Agency name is required";
+    }
+    
+    if (!formData.interest) {
+      errors.interest = "Please select your area of interest";
+    }
+    
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  const handleSubmit = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    
+    if (!isFormValid()) {
+      return;
+    }
+    
+    const consultationData = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      practiceName: formData.agency,
+      interest: formData.interest,
+      preferredDate: formData.date?.toLocaleDateString() || "",
+      preferredTime: formData.time,
+    };
+    
+    createConsultationMutation.mutate(consultationData);
+  };
+
+  const isContactStepValid = () => {
+    return formData.name && formData.email && formData.phone && 
+           formData.agency && formData.interest;
+  };
+
+  const isDateStepValid = () => {
+    return formData.date;
+  };
+
+  const isTimeStepValid = () => {
+    return formData.time;
+  };
+
+  const isFormValid = () => {
+    return isContactStepValid() && isDateStepValid() && isTimeStepValid();
+  };
+
+  const handleNextStep = () => {
+    if (currentStep === 'contact' && validateContactStep()) {
+      setCurrentStep('date');
+    } else if (currentStep === 'date' && isDateStepValid()) {
+      setCurrentStep('time');
     }
   };
 
-  const resetModal = () => {
+  const handlePrevStep = () => {
+    if (currentStep === 'date') {
+      setCurrentStep('contact');
+    } else if (currentStep === 'time') {
+      setCurrentStep('date');
+    }
+  };
+
+  const handleCloseSuccess = () => {
     setIsOpen(false);
-    setIsSuccess(false);
+    setCurrentStep('contact');
     setFormData({
       name: "",
       email: "",
       phone: "",
       agency: "",
-      agentsCount: "",
-      currentChallenges: "",
-      preferredTime: ""
+      interest: "",
+      date: undefined,
+      time: ""
     });
+    setFormErrors({});
   };
 
   // Global click handler
@@ -90,148 +205,226 @@ export function RealEstateConsultationModal() {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-md max-w-[95vw] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-primary">
-            {isSuccess ? (
+            {currentStep === 'success' ? (
               <>
-                <CheckCircle className="w-6 h-6 text-green-600" />
+                <CheckCircle className="w-5 h-5 text-green-600" />
                 <span className="text-green-600">Consultation Scheduled!</span>
               </>
             ) : (
               <>
-                <Calendar className="w-6 h-6" />
-                Schedule Your Free Real Estate AI Consultation
+                <CalendarIcon className="w-5 h-5" />
+                Schedule Real Estate AI Demo
               </>
             )}
           </DialogTitle>
         </DialogHeader>
 
-        {isSuccess ? (
-          <div className="space-y-6">
-            <div className="text-center p-6 bg-green-50 rounded-lg">
-              <CheckCircle className="w-16 h-16 text-green-600 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-green-800 mb-2">
-                Consultation Scheduled Successfully!
-              </h3>
-              <p className="text-green-700">
-                Our real estate AI specialist will contact you within 24 hours to discuss how we can help you close more properties and increase your commission.
-              </p>
+        <div className="space-y-6">
+          {/* Step Progress Indicator */}
+          {currentStep !== 'success' && (
+            <div className="flex items-center justify-center space-x-2">
+              <div className={`w-3 h-3 rounded-full ${currentStep === 'contact' ? 'bg-primary' : 'bg-gray-300'}`} />
+              <div className={`w-3 h-3 rounded-full ${currentStep === 'date' ? 'bg-primary' : 'bg-gray-300'}`} />
+              <div className={`w-3 h-3 rounded-full ${currentStep === 'time' ? 'bg-primary' : 'bg-gray-300'}`} />
             </div>
-            
+          )}
+
+          {/* Contact Step */}
+          {currentStep === 'contact' && (
             <div className="space-y-4">
-              <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
-                <Clock className="w-6 h-6 text-blue-600" />
+              <div className="space-y-3">
                 <div>
-                  <p className="font-semibold text-blue-900">What's Next?</p>
-                  <p className="text-sm text-blue-700">Expect a call within 24 hours to schedule your personalized demo</p>
+                  <Label htmlFor="name">Full Name *</Label>
+                  <Input
+                    id="name"
+                    value={formData.name}
+                    onChange={(e) => {
+                      setFormData(prev => ({ ...prev, name: e.target.value }));
+                      if (formErrors.name) setFormErrors(prev => ({ ...prev, name: undefined }));
+                    }}
+                    placeholder="John Smith"
+                    className={formErrors.name ? "border-red-500" : ""}
+                  />
+                  {formErrors.name && <p className="text-sm text-red-500">{formErrors.name}</p>}
+                </div>
+
+                <div>
+                  <Label htmlFor="email">Email *</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => {
+                      setFormData(prev => ({ ...prev, email: e.target.value }));
+                      if (formErrors.email) setFormErrors(prev => ({ ...prev, email: undefined }));
+                    }}
+                    placeholder="john@realestate.com"
+                    className={formErrors.email ? "border-red-500" : ""}
+                  />
+                  {formErrors.email && <p className="text-sm text-red-500">{formErrors.email}</p>}
+                </div>
+
+                <div>
+                  <Label htmlFor="phone">Phone *</Label>
+                  <Input
+                    id="phone"
+                    value={formData.phone}
+                    onChange={(e) => {
+                      setFormData(prev => ({ ...prev, phone: e.target.value }));
+                      if (formErrors.phone) setFormErrors(prev => ({ ...prev, phone: undefined }));
+                    }}
+                    placeholder="+1 (555) 123-4567"
+                    className={formErrors.phone ? "border-red-500" : ""}
+                  />
+                  {formErrors.phone && <p className="text-sm text-red-500">{formErrors.phone}</p>}
+                </div>
+
+                <div>
+                  <Label htmlFor="agency">Real Estate Agency *</Label>
+                  <Input
+                    id="agency"
+                    value={formData.agency}
+                    onChange={(e) => {
+                      setFormData(prev => ({ ...prev, agency: e.target.value }));
+                      if (formErrors.agency) setFormErrors(prev => ({ ...prev, agency: undefined }));
+                    }}
+                    placeholder="ABC Realty"
+                    className={formErrors.agency ? "border-red-500" : ""}
+                  />
+                  {formErrors.agency && <p className="text-sm text-red-500">{formErrors.agency}</p>}
+                </div>
+
+                <div>
+                  <Label htmlFor="interest">Primary Interest *</Label>
+                  <Select
+                    value={formData.interest}
+                    onValueChange={(value) => {
+                      setFormData(prev => ({ ...prev, interest: value }));
+                      if (formErrors.interest) setFormErrors(prev => ({ ...prev, interest: undefined }));
+                    }}
+                  >
+                    <SelectTrigger className={formErrors.interest ? "border-red-500" : ""}>
+                      <SelectValue placeholder="Select your primary interest" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {interestOptions.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {formErrors.interest && <p className="text-sm text-red-500">{formErrors.interest}</p>}
                 </div>
               </div>
-              
-              <Button onClick={resetModal} className="w-full">
+
+              <div className="flex justify-end">
+                <Button onClick={handleNextStep} disabled={!isContactStepValid()}>
+                  Next <ArrowRight className="w-4 h-4 ml-1" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Date Step */}
+          {currentStep === 'date' && (
+            <div className="space-y-4">
+              <div className="text-center">
+                <h3 className="font-semibold mb-2">Select Preferred Date</h3>
+                <p className="text-sm text-gray-600 mb-4">Choose your preferred consultation date</p>
+              </div>
+
+              <div className="flex justify-center">
+                <Calendar
+                  mode="single"
+                  selected={formData.date}
+                  onSelect={(date) => setFormData(prev => ({ ...prev, date }))}
+                  disabled={(date) => {
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    return date < today;
+                  }}
+                  className="rounded-md border"
+                />
+              </div>
+
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={handlePrevStep}>
+                  <ArrowLeft className="w-4 h-4 mr-1" /> Back
+                </Button>
+                <Button onClick={handleNextStep} disabled={!isDateStepValid()}>
+                  Next <ArrowRight className="w-4 h-4 ml-1" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Time Step */}
+          {currentStep === 'time' && (
+            <div className="space-y-4">
+              <div className="text-center">
+                <h3 className="font-semibold mb-2">Select Time Slot</h3>
+                <p className="text-sm text-gray-600 mb-4">
+                  {formData.date && `For ${format(formData.date, "MMMM d, yyyy")}`}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto">
+                {timeSlots.map((slot) => (
+                  <Button
+                    key={slot}
+                    variant={formData.time === slot ? "default" : "outline"}
+                    onClick={() => setFormData(prev => ({ ...prev, time: slot }))}
+                    className="text-sm"
+                  >
+                    {slot}
+                  </Button>
+                ))}
+              </div>
+
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={handlePrevStep}>
+                  <ArrowLeft className="w-4 h-4 mr-1" /> Back
+                </Button>
+                <Button 
+                  onClick={handleSubmit} 
+                  disabled={!isTimeStepValid() || createConsultationMutation.isPending}
+                >
+                  {createConsultationMutation.isPending ? "Scheduling..." : "Schedule Consultation"}
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Success Step */}
+          {currentStep === 'success' && (
+            <div className="space-y-4 text-center">
+              <CheckCircle className="w-16 h-16 text-green-600 mx-auto" />
+              <div>
+                <h3 className="text-lg font-semibold text-green-800 mb-2">
+                  Consultation Scheduled!
+                </h3>
+                <p className="text-green-700 mb-4">
+                  Your consultation is scheduled for {formData.date && format(formData.date, "MMMM d, yyyy")} at {formData.time}.
+                </p>
+                <div className="bg-blue-50 p-3 rounded-lg text-left">
+                  <p className="text-sm text-blue-700">
+                    <strong>What's next?</strong><br />
+                    • Zoom meeting link sent to your email<br />
+                    • Calendar invite with agenda<br />
+                    • Preparation materials for your demo
+                  </p>
+                </div>
+              </div>
+              <Button onClick={handleCloseSuccess} className="w-full">
                 Close
               </Button>
             </div>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="name">Full Name *</Label>
-                <Input
-                  id="name"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                  placeholder="John Smith"
-                />
-              </div>
-              <div>
-                <Label htmlFor="email">Email *</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                  placeholder="john@realestate.com"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="phone">Phone Number *</Label>
-                <Input
-                  id="phone"
-                  required
-                  value={formData.phone}
-                  onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                  placeholder="+1 (555) 123-4567"
-                />
-              </div>
-              <div>
-                <Label htmlFor="agency">Real Estate Agency</Label>
-                <Input
-                  id="agency"
-                  value={formData.agency}
-                  onChange={(e) => setFormData(prev => ({ ...prev, agency: e.target.value }))}
-                  placeholder="ABC Realty"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="agentsCount">Number of Agents</Label>
-                <Input
-                  id="agentsCount"
-                  value={formData.agentsCount}
-                  onChange={(e) => setFormData(prev => ({ ...prev, agentsCount: e.target.value }))}
-                  placeholder="5-10 agents"
-                />
-              </div>
-              <div>
-                <Label htmlFor="preferredTime">Preferred Call Time</Label>
-                <Input
-                  id="preferredTime"
-                  value={formData.preferredTime}
-                  onChange={(e) => setFormData(prev => ({ ...prev, preferredTime: e.target.value }))}
-                  placeholder="Morning / Afternoon"
-                />
-              </div>
-            </div>
-
-            <div>
-              <Label htmlFor="challenges">Current Challenges (Optional)</Label>
-              <Textarea
-                id="challenges"
-                value={formData.currentChallenges}
-                onChange={(e) => setFormData(prev => ({ ...prev, currentChallenges: e.target.value }))}
-                placeholder="Tell us about your current lead generation and conversion challenges..."
-                className="h-20"
-              />
-            </div>
-
-            <div className="bg-blue-50 p-4 rounded-lg">
-              <h4 className="font-semibold text-blue-900 mb-2">What You'll Get:</h4>
-              <ul className="text-sm text-blue-700 space-y-1">
-                <li>✓ Personalized AI demo for your market</li>
-                <li>✓ ROI analysis for your agency</li>
-                <li>✓ Custom implementation plan</li>
-                <li>✓ No-obligation consultation</li>
-              </ul>
-            </div>
-
-            <Button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-primary hover:bg-primary/90"
-            >
-              {isSubmitting ? "Scheduling..." : "Schedule Free Consultation"}
-            </Button>
-          </form>
-        )}
+          )}
+        </div>
       </DialogContent>
     </Dialog>
   );
