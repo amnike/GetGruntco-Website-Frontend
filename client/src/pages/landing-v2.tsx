@@ -68,12 +68,13 @@ export default function LandingV2() {
                 🍽️ For Restaurants & Food Service
               </Badge>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
-                AI WhatsApp Agent for Your{" "}
-                <span className="text-orange-500">Restaurant</span>
+                Never Miss Another{" "}
+                <span className="text-orange-500">Food Order</span>{" "}
+                Again
               </h1>
               <p className="text-xl text-gray-600 mb-8">
-                Turn inquiries into reservations with our AI agent that handles customer questions, 
-                takes bookings, and promotes your daily specials 24/7 on WhatsApp.
+                Too busy cooking to answer calls? Our AI takes orders, handles reservations, 
+                and manages customer questions 24/7 so you can focus on what you do best - running your kitchen.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button 
@@ -106,16 +107,16 @@ export default function LandingV2() {
                 </div>
                 <div className="space-y-4">
                   <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Hi! Do you have availability for 4 people tonight at 7pm?</p>
+                    <p className="text-sm">Can I get 2 large pizzas for pickup? You guys are always so busy!</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Yes! I found a table for 4 at 7:00 PM. Would you like me to make the reservation?</p>
+                    <p className="text-sm">Absolutely! What toppings would you like? I can have them ready in 25 minutes.</p>
                   </div>
                   <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Perfect! Name is Sarah Johnson</p>
+                    <p className="text-sm">One pepperoni, one margherita please</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Great! Your table is booked for tonight at 7 PM. We'll send you a confirmation shortly. Looking forward to seeing you!</p>
+                    <p className="text-sm">Perfect! That's $28.50 total. Your order will be ready at 7:25 PM. We'll send you a pickup reminder!</p>
                   </div>
                 </div>
               </div>
@@ -153,10 +154,10 @@ export default function LandingV2() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Stop Losing Customers to Slow Response Times
+              Stop Losing Orders During Rush Hours
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Every minute a customer waits for a response is a chance they'll choose your competitor instead.
+              When you're swamped in the kitchen, every missed call is money walking out the door to competitors who answer their phones.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
@@ -164,8 +165,8 @@ export default function LandingV2() {
               <CardContent className="pt-6">
                 <div className="text-center space-y-4">
                   <Clock className="w-12 h-12 text-red-500 mx-auto" />
-                  <h3 className="font-semibold">Missed Reservations</h3>
-                  <p className="text-gray-600">Customers call during busy hours but can't get through. They book elsewhere.</p>
+                  <h3 className="font-semibold">Lost Orders During Rush</h3>
+                  <p className="text-gray-600">Phone rings non-stop during dinner rush, but you're too busy cooking to answer. Orders go to competitors.</p>
                 </div>
               </CardContent>
             </Card>
@@ -173,8 +174,8 @@ export default function LandingV2() {
               <CardContent className="pt-6">
                 <div className="text-center space-y-4">
                   <Users className="w-12 h-12 text-red-500 mx-auto" />
-                  <h3 className="font-semibold">Overwhelmed Staff</h3>
-                  <p className="text-gray-600">Your team is juggling calls, orders, and service. Something always suffers.</p>
+                  <h3 className="font-semibold">Kitchen Chaos</h3>
+                  <p className="text-gray-600">You're flipping burgers, managing orders, and trying to answer phones. Quality suffers when you're stretched too thin.</p>
                 </div>
               </CardContent>
             </Card>
@@ -182,8 +183,8 @@ export default function LandingV2() {
               <CardContent className="pt-6">
                 <div className="text-center space-y-4">
                   <TrendingUp className="w-12 h-12 text-red-500 mx-auto" />
-                  <h3 className="font-semibold">Lost Revenue</h3>
-                  <p className="text-gray-600">Every unanswered inquiry is money walking out the door to your competitors.</p>
+                  <h3 className="font-semibold">Burned Revenue</h3>
+                  <p className="text-gray-600">Every missed call during peak hours is $30-50 in orders going to the pizza place that actually picks up.</p>
                 </div>
               </CardContent>
             </Card>
@@ -199,7 +200,7 @@ export default function LandingV2() {
               Connect All Your Customer Channels
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              One AI agent handles inquiries from WhatsApp, phone, social media, and your website.
+              One AI agent takes orders and handles customer questions while you focus on cooking and service.
             </p>
           </div>
           
@@ -232,10 +233,10 @@ export default function LandingV2() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              See Your Restaurant AI in Action
+              Your AI Assistant Handles Orders While You Cook
             </h2>
             <p className="text-xl text-gray-600">
-              Watch how our AI handles real restaurant inquiries and bookings
+              Watch how our AI takes orders and handles customers during your busiest hours
             </p>
           </div>
           
@@ -244,16 +245,16 @@ export default function LandingV2() {
               <div>
                 <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
                   <ChefHat className="w-5 h-5 text-orange-500" />
-                  Common Restaurant Scenarios
+                  Handles Everything While You're Busy
                 </h3>
                 <div className="space-y-3">
                   {[
-                    "Table reservations and availability",
-                    "Menu questions and dietary restrictions",
-                    "Daily specials and promotions",
-                    "Event bookings and private parties",
-                    "Delivery and takeout orders",
-                    "Operating hours and location"
+                    "Takes takeout and delivery orders",
+                    "Answers menu and pricing questions", 
+                    "Handles reservations during rush hours",
+                    "Promotes daily specials automatically",
+                    "Manages customer complaints professionally",
+                    "Provides hours and directions instantly"
                   ].map((scenario, index) => (
                     <div key={index} className="flex items-center gap-3">
                       <CheckCircle className="w-5 h-5 text-green-500" />
@@ -275,16 +276,16 @@ export default function LandingV2() {
                 </div>
                 <div className="space-y-3 h-64 overflow-y-auto">
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">What are today's specials?</p>
+                    <p className="text-sm">Hi! Can I order 3 burgers and fries for pickup? I tried calling but you were busy.</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Today we have fresh salmon with lemon herb sauce and our famous tiramisu for dessert! Both are 20% off today.</p>
+                    <p className="text-sm">Of course! Would you like our classic cheeseburgers or do you want to try today's special BBQ bacon burger?</p>
                   </div>
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Perfect! Can I book a table for 2 at 8pm?</p>
+                    <p className="text-sm">2 classic and 1 BBQ bacon sounds perfect!</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Absolutely! I have availability at 8 PM. May I have a name for the reservation?</p>
+                    <p className="text-sm">Great choice! That's $31.50 total. Your order will be ready in 15 minutes. I'll send you a pickup notification!</p>
                   </div>
                 </div>
               </div>
@@ -351,11 +352,11 @@ export default function LandingV2() {
                     {[1,2,3,4,5].map(i => <Star key={i} className="w-5 h-5 fill-current" />)}
                   </div>
                   <p className="text-gray-600">
-                    "Our reservation bookings increased by 45% in the first month. The AI handles everything perfectly while we focus on cooking."
+                    "I was losing 20+ orders per day because I couldn't answer the phone during rush hours. Now the AI takes every single order while I focus on cooking. Revenue up 35%!"
                   </p>
                   <div>
                     <p className="font-semibold">Marco Rodriguez</p>
-                    <p className="text-sm text-gray-500">Owner, Casa Marina</p>
+                    <p className="text-sm text-gray-500">Owner, Tony's Pizza</p>
                   </div>
                 </div>
               </CardContent>
@@ -367,11 +368,11 @@ export default function LandingV2() {
                     {[1,2,3,4,5].map(i => <Star key={i} className="w-5 h-5 fill-current" />)}
                   </div>
                   <p className="text-gray-600">
-                    "No more missed calls during dinner rush. Our customers love the instant responses and easy booking process."
+                    "Before, we'd miss 15-20 calls during lunch rush because we're a small team. Now every customer gets answered instantly. It's like having a dedicated order-taker who never takes a break."
                   </p>
                   <div>
                     <p className="font-semibold">Sarah Chen</p>
-                    <p className="text-sm text-gray-500">Manager, Dragon Palace</p>
+                    <p className="text-sm text-gray-500">Owner, Main Street Deli</p>
                   </div>
                 </div>
               </CardContent>
@@ -383,11 +384,11 @@ export default function LandingV2() {
                     {[1,2,3,4,5].map(i => <Star key={i} className="w-5 h-5 fill-current" />)}
                   </div>
                   <p className="text-gray-600">
-                    "The AI promotes our daily specials better than we ever did. Sales of featured items went up 60%!"
+                    "Game changer! I used to stress about missed calls while cooking. Now I know every customer gets professional service even when I'm swamped. My blood pressure thanks me!"
                   </p>
                   <div>
-                    <p className="font-semibold">Giovanni Rossi</p>
-                    <p className="text-sm text-gray-500">Chef, Bella Vista</p>
+                    <p className="font-semibold">Mike Thompson</p>
+                    <p className="text-sm text-gray-500">Owner-Chef, Harbor Grill</p>
                   </div>
                 </div>
               </CardContent>
@@ -401,10 +402,10 @@ export default function LandingV2() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Calculate Your Restaurant's ROI
+              Stop Losing Money to Missed Calls
             </h2>
             <p className="text-xl text-gray-600">
-              See how much revenue you could gain with 24/7 AI customer service
+              Calculate how much revenue you're losing when you're too busy to answer the phone
             </p>
           </div>
           
@@ -412,45 +413,45 @@ export default function LandingV2() {
             <CardContent className="pt-6">
               <div className="grid md:grid-cols-2 gap-8">
                 <div>
-                  <h3 className="font-semibold mb-4">Your Current Situation</h3>
+                  <h3 className="font-semibold mb-4">When You're Too Busy to Answer</h3>
                   <div className="space-y-4 text-sm">
                     <div className="flex justify-between">
-                      <span>Missed calls per day:</span>
-                      <span className="text-red-600">15-20</span>
+                      <span>Calls during rush hours:</span>
+                      <span className="text-red-600">25-30/day</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Average order value:</span>
-                      <span>$45</span>
+                      <span>Average order size:</span>
+                      <span>$32</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Conversion rate:</span>
-                      <span className="text-red-600">60%</span>
+                      <span>Calls you actually answer:</span>
+                      <span className="text-red-600">40% (too busy cooking)</span>
                     </div>
                     <div className="flex justify-between font-semibold text-red-600">
                       <span>Lost revenue/month:</span>
-                      <span>$12,000+</span>
+                      <span>$14,500+</span>
                     </div>
                   </div>
                 </div>
                 
                 <div>
-                  <h3 className="font-semibold mb-4">With RestaurantAI</h3>
+                  <h3 className="font-semibold mb-4">With AI Taking Every Call</h3>
                   <div className="space-y-4 text-sm">
                     <div className="flex justify-between">
-                      <span>Response rate:</span>
-                      <span className="text-green-600">100%</span>
+                      <span>Calls answered:</span>
+                      <span className="text-green-600">100% (even during rush)</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Average order value:</span>
-                      <span className="text-green-600">$52 (+15%)</span>
+                      <span>Average order size:</span>
+                      <span className="text-green-600">$38 (AI upsells sides)</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Conversion rate:</span>
-                      <span className="text-green-600">85%</span>
+                      <span>Orders captured:</span>
+                      <span className="text-green-600">90% conversion</span>
                     </div>
                     <div className="flex justify-between font-semibold text-green-600">
-                      <span>Additional revenue/month:</span>
-                      <span>$18,500+</span>
+                      <span>Recovered revenue/month:</span>
+                      <span>$19,200+</span>
                     </div>
                   </div>
                 </div>
@@ -458,9 +459,9 @@ export default function LandingV2() {
               
               <div className="mt-8 p-4 bg-green-50 rounded-lg text-center">
                 <p className="text-green-800 font-semibold">
-                  Potential Monthly Increase: <span className="text-2xl">$18,500</span>
+                  Stop Losing: <span className="text-2xl">$19,200+</span> per month
                 </p>
-                <p className="text-green-700">ROI: 925% per month</p>
+                <p className="text-green-700">AI pays for itself in the first week</p>
               </div>
             </CardContent>
           </Card>
