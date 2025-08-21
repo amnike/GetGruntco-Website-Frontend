@@ -121,9 +121,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       });
 
-      // Create a simple product first 
+      // Determine if real estate or dental based on plan name
+      const isRealEstate = ['Basic', 'Growth', 'Custom'].includes(customer_info.plan);
+      const businessType = isRealEstate ? 'Real Estate' : 'Dental';
+      
+      // Create a descriptive product name
+      const productName = `${businessType} - ${customer_info.plan || 'Professional'} Plan ($${customer_info.monthly_amount || '97'}/month)`;
+      
       const product = await stripe.products.create({
-        name: `${customer_info.plan || 'Professional'} Plan - Monthly Subscription`
+        name: productName,
+        metadata: {
+          business_type: businessType,
+          plan_name: customer_info.plan || 'Professional',
+          monthly_amount: customer_info.monthly_amount || '97',
+          customer_business: customer_info.business_name || '',
+          customer_email: customer_info.email
+        }
       });
 
       // Create price for the product
@@ -285,38 +298,77 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 '</div>'
         };
 
-        // 2. Admin notification email
+        // 2. ENHANCED Admin notification email with ALL customer details
         const adminEmail = {
           to: 'nick@getgrunt.co',
           from: 'team@getgrunt.co',
-          subject: 'NEW ' + (isRealEstate ? 'REAL ESTATE' : 'DENTAL') + ' ORDER - ' + customerData.firstName + ' ' + customerData.lastName,
-          html: '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8fafc;">' +
+          subject: 'NEW ' + (isRealEstate ? 'REAL ESTATE' : 'DENTAL') + ' ORDER - ' + customerData.firstName + ' ' + customerData.lastName + ' - $' + amount.toFixed(2),
+          html: '<div style="font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; padding: 20px; background-color: #f8fafc;">' +
                 '<div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">' +
-                '<div style="text-align: center; margin-bottom: 30px;">' +
-                '<h1 style="color: #10b981; margin: 0; font-size: 28px;">New ' + (isRealEstate ? 'Real Estate' : 'Dental') + ' Customer!</h1>' +
+                
+                // Header
+                '<div style="text-align: center; margin-bottom: 30px; border-bottom: 3px solid #10b981; padding-bottom: 20px;">' +
+                '<h1 style="color: #10b981; margin: 0; font-size: 28px;">🎉 NEW ' + (isRealEstate ? 'REAL ESTATE' : 'DENTAL') + ' CUSTOMER! 🎉</h1>' +
+                '<p style="margin: 10px 0 0 0; font-size: 18px; color: #374151;">$' + amount.toFixed(2) + ' Setup Fee Paid</p>' +
                 '</div>' +
+                
+                // Customer Contact Info - MOST IMPORTANT
+                '<div style="background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: white; padding: 25px; border-radius: 12px; margin: 25px 0; text-align: center;">' +
+                '<h2 style="margin: 0 0 15px 0; color: white; font-size: 24px;">📞 CONTACT IMMEDIATELY</h2>' +
+                '<div style="font-size: 20px; margin: 10px 0;"><strong>' + customerData.firstName + ' ' + customerData.lastName + '</strong></div>' +
+                '<div style="font-size: 18px; margin: 8px 0;"><strong>📱 ' + customerData.phone + '</strong></div>' +
+                '<div style="font-size: 16px; margin: 8px 0;">📧 ' + customerData.email + '</div>' +
+                '</div>' +
+                
+                // Payment Details
                 '<div style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: white; padding: 25px; border-radius: 12px; margin: 25px 0;">' +
-                '<h2 style="margin: 0 0 15px 0; color: white;">Payment Details</h2>' +
-                '<div style="display: grid; gap: 10px; font-size: 16px;">' +
-                '<div><strong>Amount:</strong> $' + amount.toFixed(2) + ' (Setup Fee)</div>' +
-                '<div><strong>Plan:</strong> ' + (planName || 'Not specified') + '</div>' +
+                '<h2 style="margin: 0 0 15px 0; color: white;">💰 Payment & Plan Details</h2>' +
+                '<div style="display: grid; gap: 12px; font-size: 16px;">' +
+                '<div><strong>💵 Setup Fee Paid:</strong> $' + amount.toFixed(2) + '</div>' +
+                '<div><strong>📦 Plan Purchased:</strong> ' + (planName || 'Not specified') + '</div>' +
+                '<div><strong>🏢 Business Type:</strong> ' + (isRealEstate ? 'Real Estate' : 'Dental') + '</div>' +
+                '<div><strong>⏰ Order Time:</strong> ' + new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }) + ' EST</div>' +
                 '</div>' +
                 '</div>' +
-                '<div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 20px; margin: 25px 0;">' +
-                '<h3 style="color: #0369a1; margin: 0 0 15px 0;">Customer Information</h3>' +
-                '<div style="display: grid; gap: 8px; font-size: 14px;">' +
-                '<div><strong>Name:</strong> ' + customerData.firstName + ' ' + customerData.lastName + '</div>' +
-                '<div><strong>Email:</strong> <a href="mailto:' + customerData.email + '">' + customerData.email + '</a></div>' +
-                '<div><strong>Phone:</strong> <a href="tel:' + customerData.phone + '">' + customerData.phone + '</a></div>' +
-                '<div><strong>Business:</strong> ' + customerData.businessName + '</div>' +
-                '<div><strong>Type:</strong> ' + customerData.businessType + '</div>' +
-                '<div><strong>Country:</strong> ' + customerData.country + '</div>' +
+                
+                // Complete Customer Information
+                '<div style="background: #f0f9ff; border: 2px solid #3b82f6; border-radius: 12px; padding: 25px; margin: 25px 0;">' +
+                '<h3 style="color: #1e40af; margin: 0 0 20px 0; font-size: 20px;">👤 Complete Customer Profile</h3>' +
+                '<div style="display: grid; gap: 12px; font-size: 15px;">' +
+                '<div><strong>Full Name:</strong> ' + customerData.firstName + ' ' + customerData.lastName + '</div>' +
+                '<div><strong>Email:</strong> <a href="mailto:' + customerData.email + '" style="color: #2563eb;">' + customerData.email + '</a></div>' +
+                '<div><strong>Phone:</strong> <a href="tel:' + customerData.phone + '" style="color: #2563eb;">' + customerData.phone + '</a></div>' +
+                '<div><strong>Business Name:</strong> ' + (customerData.businessName || 'Not provided') + '</div>' +
+                '<div><strong>Business Type:</strong> ' + (customerData.businessType || 'Not provided') + '</div>' +
+                '<div><strong>Number of Locations:</strong> ' + (customerData.numberOfLocations || 'Not provided') + '</div>' +
+                '<div><strong>Monthly Volume:</strong> ' + (customerData.monthlyPatients || 'Not provided') + '</div>' +
+                '<div><strong>Billing Address:</strong> ' + (customerData.billingAddress || 'Not provided') + '</div>' +
+                '<div><strong>City:</strong> ' + (customerData.city || 'Not provided') + '</div>' +
+                '<div><strong>Postal Code:</strong> ' + (customerData.postalCode || 'Not provided') + '</div>' +
+                '<div><strong>Country:</strong> ' + (customerData.country || 'Not provided') + '</div>' +
                 '</div>' +
                 '</div>' +
-                '<div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; padding: 20px; border-radius: 10px; margin: 30px 0; text-align: center;">' +
-                '<h3 style="margin: 0 0 10px 0; color: white;">ACTION REQUIRED</h3>' +
-                '<p style="margin: 0; font-size: 16px;"><strong>Call ' + customerData.firstName + ' at ' + customerData.phone + '</strong></p>' +
+                
+                // Business Analysis
+                '<div style="background: #fef3c7; border: 2px solid #f59e0b; border-radius: 12px; padding: 25px; margin: 25px 0;">' +
+                '<h3 style="color: #92400e; margin: 0 0 15px 0; font-size: 18px;">📊 Business Analysis</h3>' +
+                '<div style="color: #374151; font-size: 14px; line-height: 1.6;">' +
+                '<p><strong>Industry:</strong> ' + (isRealEstate ? 'Real Estate' : 'Dental Practice') + '</p>' +
+                '<p><strong>Size Estimate:</strong> ' + (customerData.numberOfLocations === '1' || customerData.numberOfLocations === 'single' ? 'Single Location' : 'Multi-Location Business') + '</p>' +
+                '<p><strong>Lead Volume:</strong> ' + (customerData.monthlyPatients || 'Volume not specified') + '</p>' +
+                '<p><strong>Urgency Level:</strong> ' + (amount >= 50 ? 'HIGH - Premium Plan' : 'MEDIUM - Standard Plan') + '</p>' +
                 '</div>' +
+                '</div>' +
+                
+                // Action Required
+                '<div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; padding: 25px; border-radius: 12px; margin: 30px 0; text-align: center;">' +
+                '<h3 style="margin: 0 0 15px 0; color: white; font-size: 22px;">🚨 ACTION REQUIRED WITHIN 12 HOURS</h3>' +
+                '<div style="font-size: 18px; margin: 15px 0;"><strong>1. Call ' + customerData.firstName + ' at ' + customerData.phone + '</strong></div>' +
+                '<div style="font-size: 16px; margin: 10px 0;">2. Confirm their specific needs and setup requirements</div>' +
+                '<div style="font-size: 16px; margin: 10px 0;">3. Schedule configuration session</div>' +
+                '<div style="font-size: 16px; margin: 10px 0;">4. Begin AI agent customization process</div>' +
+                '</div>' +
+                
                 '</div>' +
                 '</div>'
         };
