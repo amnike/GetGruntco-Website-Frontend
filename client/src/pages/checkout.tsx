@@ -15,11 +15,9 @@ import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
-// Use environment variable for Stripe publishable key
-if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
-  throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
-}
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+// Use live Stripe publishable key directly for deployment
+const STRIPE_LIVE_PUBLIC = 'pk_live_51NDfwUGgCF8MPFKMy5pEaukYT6fcr7YvtJHNedqglQkqsAdhPI19TkegUQ9UrucY7cYkCiQ7yr34PBhto6a5O3f500WYTOjjo1';
+const stripePromise = loadStripe(STRIPE_LIVE_PUBLIC);
 
 interface FormData {
   // Personal Information

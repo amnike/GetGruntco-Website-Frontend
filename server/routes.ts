@@ -7,11 +7,9 @@ import sgMail from "@sendgrid/mail";
 import { zoomService } from "./zoom";
 import Stripe from "stripe";
 
-// Use environment variable for Stripe secret key
-if (!process.env.STRIPE_SECRET_KEY) {
-  throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
-}
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+// Use live Stripe secret key directly for deployment
+const STRIPE_LIVE_SECRET = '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';
+const stripe = new Stripe(STRIPE_LIVE_SECRET, {
   apiVersion: "2025-07-30.basil",
 });
 
