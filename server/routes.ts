@@ -759,6 +759,78 @@ export async function registerRoutes(app: Express): Promise<Server> {
             
             await sgMail.send(emailContent);
             console.log('Confirmation email sent to:', customerData.email);
+
+            // Send admin notification email
+            const adminEmailContent = {
+              to: 'nick@getgrunt.co',
+              from: 'team@getgrunt.co',
+              subject: `🎉 New ${isRealEstate ? 'Real Estate' : 'Dental'} Order - ${customerData.firstName} ${customerData.lastName}`,
+              html: `
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8fafc;">
+                  <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    
+                    <div style="text-align: center; margin-bottom: 30px;">
+                      <h1 style="color: #10b981; margin: 0; font-size: 28px;">🎉 New ${isRealEstate ? 'Real Estate' : 'Dental'} Customer!</h1>
+                      <div style="width: 60px; height: 4px; background: linear-gradient(90deg, #10b981, #059669); margin: 15px auto; border-radius: 2px;"></div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: white; padding: 25px; border-radius: 12px; margin: 25px 0;">
+                      <h2 style="margin: 0 0 15px 0; color: white;">💰 Payment Details</h2>
+                      <div style="display: grid; gap: 10px; font-size: 16px;">
+                        <div><strong>Amount:</strong> $${((paymentIntent.amount || 0) / 100).toFixed(2)} (Setup Fee)</div>
+                        <div><strong>Plan:</strong> ${planName || 'Not specified'}</div>
+                        ${subscription ? `
+                        <div><strong>Subscription ID:</strong> ${subscription.id}</div>
+                        <div><strong>Next Billing:</strong> ${new Date((subscription.trial_end || 0) * 1000).toLocaleDateString()}</div>
+                        ` : ''}
+                      </div>
+                    </div>
+                    
+                    <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 20px; margin: 25px 0;">
+                      <h3 style="color: #0369a1; margin: 0 0 15px 0;">👤 Customer Information</h3>
+                      <div style="display: grid; gap: 8px; font-size: 14px;">
+                        <div><strong>Name:</strong> ${customerData.firstName} ${customerData.lastName}</div>
+                        <div><strong>Email:</strong> <a href="mailto:${customerData.email}" style="color: #0066cc;">${customerData.email}</a></div>
+                        <div><strong>Phone:</strong> <a href="tel:${customerData.phone}" style="color: #0066cc;">${customerData.phone}</a></div>
+                        <div><strong>Business:</strong> ${customerData.businessName}</div>
+                        <div><strong>Type:</strong> ${customerData.businessType}</div>
+                        <div><strong>Locations:</strong> ${customerData.numberOfLocations || 'Not specified'}</div>
+                        <div><strong>${isRealEstate ? 'Monthly Leads' : 'Monthly Patients'}:</strong> ${customerData.monthlyPatients || 'Not specified'}</div>
+                        <div><strong>Country:</strong> ${customerData.country}</div>
+                      </div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; padding: 20px; border-radius: 10px; margin: 30px 0; text-align: center;">
+                      <h3 style="margin: 0 0 10px 0; color: white;">🚨 Action Required</h3>
+                      <p style="margin: 0; font-size: 16px;">
+                        <strong>Call ${customerData.firstName} at ${customerData.phone}</strong><br>
+                        <span style="opacity: 0.9; font-size: 14px;">Setup call needed within the next few hours!</span>
+                      </p>
+                    </div>
+                    
+                    <div style="text-align: center; margin: 30px 0;">
+                      <p style="color: #666; margin-bottom: 15px;">Quick Actions:</p>
+                      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                        <a href="mailto:${customerData.email}" style="background: #3b82f6; color: white; padding: 8px 16px; text-decoration: none; border-radius: 6px; font-size: 14px;">📧 Send Email</a>
+                        <a href="tel:${customerData.phone}" style="background: #10b981; color: white; padding: 8px 16px; text-decoration: none; border-radius: 6px; font-size: 14px;">📞 Call Now</a>
+                      </div>
+                    </div>
+                    
+                    <div style="border-top: 2px solid #e5e7eb; padding-top: 20px; margin-top: 30px; text-align: center;">
+                      <p style="color: #6b7280; margin: 0; font-size: 12px;">
+                        Order received: ${new Date().toLocaleString()}<br>
+                        ${isRealEstate ? 'SalesAgent AI' : 'Grunt AI'} Admin Notification
+                      </p>
+                    </div>
+                    
+                  </div>
+                </div>
+              `
+            };
+            
+            await sgMail.send(adminEmailContent);
+            console.log('Admin notification email sent for customer:', customerData.email);
+
           } catch (emailError) {
             console.error('Error sending confirmation email:', emailError);
             // Don't fail the response if email sending fails
