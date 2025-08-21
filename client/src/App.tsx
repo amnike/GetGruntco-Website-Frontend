@@ -17,7 +17,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Landing} />
-      <Route path="/v2" component={LandingV2} />
+      <Route path="/restaurants" component={LandingV2} />
       <Route path="/real-estate" component={RealEstate} />
       <Route path="/checkout" component={Checkout} />
       <Route path="/checkout-v2" component={CheckoutV2} />
