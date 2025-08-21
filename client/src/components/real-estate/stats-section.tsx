@@ -1,46 +1,46 @@
 import { useLanguage } from "@/hooks/use-language";
-import pearlDentalLogo from "@assets/image_1755402244316.png";
-import brightonSmilesLogo from "@assets/image_1755402266143.png";
-import koppelDentistryLogo from "@assets/image_1755402274658.png";
-import dentistreeDentalLogo from "@assets/image_1755402295301.png";
+import knightFrankLogo from "@assets/Knight_Frank_Logo.svg_1755771931789.png";
+import remaxLogo from "@assets/REMAX_logo.svg_1755771931789.png";
+import royalLePageLogo from "@assets/Royal_LePage_logo.svg_1755771931790.png";
+import kellerWilliamsLogo from "@assets/font-Keller-Williams-Logo_1755771943753.jpg";
 
 export function RealEstateStatsSection() {
   const { t } = useLanguage();
 
-  // Real estate company logos (using same logos for now, will change later)
+  // Leading Real Estate Company Logos
   const logos = [
     {
-      name: "Premier Realty Group",
-      image: pearlDentalLogo
+      name: "Knight Frank",
+      image: knightFrankLogo
     },
     {
-      name: "Coastal Properties", 
-      image: brightonSmilesLogo
+      name: "RE/MAX", 
+      image: remaxLogo
     },
     {
-      name: "Metropolitan Real Estate",
-      image: koppelDentistryLogo
+      name: "Royal LePage",
+      image: royalLePageLogo
     },
     {
-      name: "Elite Properties LLC",
-      image: dentistreeDentalLogo
+      name: "Keller Williams Realty",
+      image: kellerWilliamsLogo
     },
     // Duplicate logos for seamless scrolling
     {
-      name: "Premier Realty Group",
-      image: pearlDentalLogo
+      name: "Knight Frank",
+      image: knightFrankLogo
     },
     {
-      name: "Coastal Properties", 
-      image: brightonSmilesLogo
+      name: "RE/MAX", 
+      image: remaxLogo
     },
     {
-      name: "Metropolitan Real Estate",
-      image: koppelDentistryLogo
+      name: "Royal LePage",
+      image: royalLePageLogo
     },
     {
-      name: "Elite Properties LLC",
-      image: dentistreeDentalLogo
+      name: "Keller Williams Realty",
+      image: kellerWilliamsLogo
     }
   ];
 
