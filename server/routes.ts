@@ -454,7 +454,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 '<div style="background: #eff6ff; padding: 16px; border-radius: 8px; margin: 16px 0;">' +
                   '<div style="color: #1e40af; font-weight: 600; margin-bottom: 12px;">🚀 What\'s Next for You:</div>' +
                   '<div style="color: #374151; margin-bottom: 6px;">1. 📞 <strong>Setup Call:</strong> Our team will reach out within hours (as promised!)</div>' +
-                  '<div style="color: #374151; margin-bottom: 6px;">2. ⚙️ <strong>Custom Configuration:</strong> We\'ll tailor everything to your real estate business</div>' +
+                  '<div style="color: #374151; margin-bottom: 6px;">2. ⚙️ <strong>Custom Configuration:</strong> We\'ll tailor everything to your business</div>' +
                   '<div style="color: #374151; margin-bottom: 6px;">3. 📊 <strong>Dashboard Access:</strong> You\'ll get login details soon</div>' +
                   '<div style="color: #374151;">4. 🎓 <strong>Training & Support:</strong> We\'ll make sure you\'re 100% confident</div>' +
                 '</div>' +
