@@ -37,9 +37,8 @@ export function RealEstateFooter({
               The leading WhatsApp AI agent for real estate agencies. Convert property inquiries into viewings and close more deals automatically.
             </p>
             <div className="text-sm text-gray-400">
-              <p className="mb-1">📍 1234 Real Estate Blvd, Suite 100</p>
-              <p className="mb-1">🏢 Business District, NY 10001</p>
-              <p className="mb-1">📞 +1 (555) 123-SALE</p>
+              <p className="mb-1">📞 +1 647 849 2962</p>
+              <p className="mb-1">🏢 USA Office: Suite 200 - 651 North Broadway, Middletown, DE, 19709</p>
               <p>✉️ hello@salesagent.ai</p>
             </div>
           </div>

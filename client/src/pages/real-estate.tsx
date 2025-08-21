@@ -134,6 +134,20 @@ export default function RealEstate() {
               <h3 className="text-xs sm:text-sm lg:text-base font-semibold text-gray-900 text-center">Website</h3>
             </div>
           </div>
+          
+          {/* Call to Action Section */}
+          <div className="text-center mt-12">
+            <p className="text-lg text-gray-600 mb-6">
+              Ready to capture leads wherever they reach out?
+            </p>
+            <Button
+              onClick={scrollToDemo}
+              size="lg"
+              className="bg-blue-600 text-white px-8 py-4 font-semibold text-lg hover:bg-blue-700 transition-colors duration-200 shadow-lg"
+            >
+              See It In Action Below ↓
+            </Button>
+          </div>
         </div>
       </section>
 

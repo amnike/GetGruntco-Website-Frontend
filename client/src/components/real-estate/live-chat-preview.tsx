@@ -185,7 +185,7 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
             {/* Left Content */}
             <div>
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
-                Watch Our AI Agent Convert Property Inquiries in Real-Time
+                Tired of being glued to your phone to close a deal?
               </h2>
               <p className="text-lg text-gray-600 mb-8">
                 See how our intelligent WhatsApp agent handles property inquiries, schedules viewings, and nurtures leads 24/7 - just like having your best agent working around the clock.
