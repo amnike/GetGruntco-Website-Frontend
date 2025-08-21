@@ -702,36 +702,7 @@ export default function Checkout() {
                 {/* Step 3: Payment Information */}
                 {currentStep === 3 && (
                   <>
-                    {/* Test Mode Information */}
-                    <div className="mb-6">
-                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                        <div className="flex items-center gap-2 mb-2">
-                          <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                          <span className="text-sm font-medium text-blue-700">Test Mode</span>
-                        </div>
-                        <p className="text-sm text-blue-600 mb-3">
-                          Use these test card numbers for payments:
-                        </p>
-                        <div className="space-y-2 text-sm">
-                          <div className="flex justify-between items-center">
-                            <span className="font-mono text-blue-800">4242 4242 4242 4242</span>
-                            <span className="text-blue-600">Visa (Success)</span>
-                          </div>
-                          <div className="flex justify-between items-center">
-                            <span className="font-mono text-blue-800">5555 5555 5555 4444</span>
-                            <span className="text-blue-600">Mastercard (Success)</span>
-                          </div>
-                          <div className="flex justify-between items-center">
-                            <span className="font-mono text-blue-800">4000 0000 0000 0002</span>
-                            <span className="text-blue-600">Visa (Declined)</span>
-                          </div>
-                        </div>
-                        <p className="text-xs text-blue-500 mt-2">
-                          Use any future expiry date (MM/YY) and any 3-4 digit CVC
-                        </p>
-                      </div>
-                    </div>
-                    
+
                     {/* Accepted Payment Methods */}
                     <div className="mb-6">
                       <div className="p-3 bg-gray-50 rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
