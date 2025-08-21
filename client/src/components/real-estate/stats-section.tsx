@@ -3,6 +3,7 @@ import knightFrankLogo from "@assets/Knight_Frank_Logo.svg_1755771931789.png";
 import remaxLogo from "@assets/REMAX_logo.svg_1755771931789.png";
 import royalLePageLogo from "@assets/Royal_LePage_logo.svg_1755771931790.png";
 import kellerWilliamsLogo from "@assets/font-Keller-Williams-Logo_1755771943753.jpg";
+import weitzmanLogo from "@assets/image_1755772038499.png";
 
 export function RealEstateStatsSection() {
   const { t } = useLanguage();
@@ -25,22 +26,9 @@ export function RealEstateStatsSection() {
       name: "Keller Williams Realty",
       image: kellerWilliamsLogo
     },
-    // Duplicate logos for seamless scrolling
     {
-      name: "Knight Frank",
-      image: knightFrankLogo
-    },
-    {
-      name: "RE/MAX", 
-      image: remaxLogo
-    },
-    {
-      name: "Royal LePage",
-      image: royalLePageLogo
-    },
-    {
-      name: "Keller Williams Realty",
-      image: kellerWilliamsLogo
+      name: "Weitzman",
+      image: weitzmanLogo
     }
   ];
 
@@ -57,7 +45,7 @@ export function RealEstateStatsSection() {
         <div className="relative overflow-hidden">
           <div className="flex animate-continuous-scroll">
             {/* First set of logos */}
-            {logos.slice(0, 4).map((logo, index) => (
+            {logos.map((logo, index) => (
               <div 
                 key={index}
                 className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12"
@@ -70,7 +58,7 @@ export function RealEstateStatsSection() {
               </div>
             ))}
             {/* Duplicate set for seamless loop */}
-            {logos.slice(0, 4).map((logo, index) => (
+            {logos.map((logo, index) => (
               <div 
                 key={`duplicate-${index}`}
                 className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12"
