@@ -423,65 +423,65 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 '</div>'
         };
 
-        // 3. UNIVERSAL Founder Welcome Email - Simple clean layout matching the image format
+        // 3. UNIVERSAL Founder Welcome Email - EXACT match to reference image format
         const founderEmail = {
           to: customerData.email,
           from: 'Nick Grunt <nick@getgrunt.co>',
           subject: '🎉 Welcome to the Future, ' + customerData.firstName + '! 🎉',
-          html: '<div style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #f5f5f5;">' +
-                '<div style="background: white; border-radius: 8px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">' +
+          html: '<div style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #f9f9f9;">' +
+                '<div style="background: white; border-radius: 8px; padding: 30px;">' +
                 
                 // Header
                 '<div style="text-align: center; margin-bottom: 30px;">' +
-                '<h1 style="font-size: 24px; color: #333; margin: 0; font-weight: 600;">🎉 Welcome to the Future, ' + customerData.firstName + '! 🎉</h1>' +
+                '<h1 style="font-size: 22px; color: #333; margin: 0; font-weight: 600;">🎉 Welcome to the Future, ' + customerData.firstName + '! 🎉</h1>' +
                 '</div>' +
                 
-                // Introduction
+                // Introduction - EXACT text from image
                 '<p style="font-size: 16px; color: #333; line-height: 1.5; margin-bottom: 8px;">Hey ' + customerData.firstName + '! 👋</p>' +
-                '<p style="font-size: 16px; color: #333; line-height: 1.5; margin-bottom: 8px;">This is <strong>Nick from the Grunt AI founding team</strong>, and I wanted to personally welcome you! 🌟</p>' +
+                '<p style="font-size: 16px; color: #333; line-height: 1.5; margin-bottom: 20px;">This is <strong>Nick from the Grunt AI founding team</strong>, and I wanted to personally welcome you! 🌟</p>' +
                 '<p style="font-size: 16px; color: #333; line-height: 1.5; margin-bottom: 25px;">You just made an <em>incredible</em> decision by choosing our Real Estate AI Agent. Here\'s what makes us different:</p>' +
                 
-                // Purple section - Why Our Customers Love Us
+                // Purple section - EXACT format from image
                 '<div style="background: #8b5cf6; color: white; padding: 20px; border-radius: 8px; margin: 25px 0;">' +
                 '<div style="font-size: 16px; font-weight: 600; margin-bottom: 15px;">🔥 Why Our Customers Love Us:</div>' +
-                '<div style="margin-bottom: 12px;">🤖 <strong>Real conversations</strong> - Not robotic responses</div>' +
-                '<div style="margin-bottom: 12px;">📈 <strong>3x higher conversion rates</strong> than traditional methods</div>' +
-                '<div style="margin-bottom: 12px;">⏰ <strong>24/7 availability</strong> - Never miss a lead again</div>' +
+                '<div style="margin-bottom: 8px;">🤖 <strong>Real conversations</strong> - Not robotic responses</div>' +
+                '<div style="margin-bottom: 8px;">📈 <strong>3x higher conversion rates</strong> than traditional methods</div>' +
+                '<div style="margin-bottom: 8px;">⏰ <strong>24/7 availability</strong> - Never miss a lead again</div>' +
                 '<div>🎯 <strong>Industry expertise</strong> - We understand your real estate business</div>' +
                 '</div>' +
                 
-                // Yellow section - Fun Fact
-                '<div style="background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 20px; margin: 25px 0;">' +
+                // Yellow section - EXACT text from image
+                '<div style="background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 4px; padding: 15px; margin: 25px 0;">' +
                 '<div style="color: #92400e; font-size: 16px;">💫 <strong>Fun fact:</strong> Our AI agents have already helped businesses close over <strong>10,000+ deals</strong> this year alone!</div>' +
                 '</div>' +
                 
-                // Blue section - What's Next
-                '<div style="background: #eff6ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 20px; margin: 25px 0;">' +
+                // Blue section - EXACT format from image
+                '<div style="background: #eff6ff; border-radius: 8px; padding: 20px; margin: 25px 0;">' +
                 '<div style="color: #1e40af; font-size: 16px; font-weight: 600; margin-bottom: 15px;">🚀 What\'s Next for You:</div>' +
-                '<div style="color: #374151; margin-bottom: 10px;">1. 📞 <strong>Setup Call:</strong> Our team will reach out within hours (as promised!)</div>' +
-                '<div style="color: #374151; margin-bottom: 10px;">2. ⚙️ <strong>Custom Configuration:</strong> We\'ll tailor everything to your real estate business</div>' +
-                '<div style="color: #374151; margin-bottom: 10px;">3. 📊 <strong>Dashboard Access:</strong> You\'ll get login details soon</div>' +
+                '<div style="color: #374151; margin-bottom: 8px;">1. 📞 <strong>Setup Call:</strong> Our team will reach out within hours (as promised!)</div>' +
+                '<div style="color: #374151; margin-bottom: 8px;">2. ⚙️ <strong>Custom Configuration:</strong> We\'ll tailor everything to your real estate business</div>' +
+                '<div style="color: #374151; margin-bottom: 8px;">3. 📊 <strong>Dashboard Access:</strong> You\'ll get login details soon</div>' +
                 '<div style="color: #374151;">4. 🎓 <strong>Training & Support:</strong> We\'ll make sure you\'re 100% confident</div>' +
                 '</div>' +
                 
-                // Blue Pro Tip section
-                '<div style="background: #3b82f6; color: white; padding: 20px; border-radius: 8px; margin: 25px 0;">' +
-                '<div style="font-size: 16px; font-weight: 600; margin-bottom: 10px;">💡 Pro Tip:</div>' +
-                '<div>Start thinking about your <em>most common client questions</em>. We\'ll help you create perfect responses that convert inquiries into sales! 🎯</div>' +
+                // Blue Pro Tip section - EXACT text from image
+                '<div style="background: #3b82f6; color: white; padding: 15px; border-radius: 8px; margin: 25px 0;">' +
+                '<div style="font-size: 16px; font-weight: 600;">💡 Pro Tip:</div>' +
+                '<div style="margin-top: 8px;">Start thinking about your <em>most common client questions</em>. We\'ll help you create perfect responses that convert inquiries into sales! 🎯</div>' +
                 '</div>' +
                 
-                // Contact section
-                '<p style="font-size: 16px; color: #333; line-height: 1.5; margin: 25px 0;">Have any questions before our setup call? Just reply to this email - I read every single one! 📧</p>' +
+                // Contact section - EXACT text from image
+                '<p style="font-size: 16px; color: #333; line-height: 1.5; margin: 25px 0 8px 0;">Have any questions before our setup call? Just reply to this email - I read every single one! 📧</p>' +
                 '<p style="font-size: 16px; color: #333; line-height: 1.5; margin-bottom: 30px;">Excited to help you transform your real estate business! 🚀</p>' +
                 
-                // Signature
+                // Signature - EXACT format from image
                 '<div style="margin-top: 30px;">' +
                 '<p style="font-size: 16px; color: #333; margin: 0; font-weight: 600;">Nick 🤝</p>' +
-                '<p style="font-size: 14px; color: #666; margin: 5px 0 0 0;">Co-Founder, Grunt AI</p>' +
-                '<p style="font-size: 14px; color: #999; margin: 15px 0 0 0; font-style: italic;">P.S. Feel free to connect with me on LinkedIn - I love hearing directly from our customers! 😊</p>' +
+                '<p style="font-size: 14px; color: #666; margin: 5px 0 15px 0;">Co-Founder, Grunt AI</p>' +
+                '<p style="font-size: 14px; color: #999; margin: 0; font-style: italic;">P.S. Feel free to connect with me on LinkedIn - I love hearing directly from our customers! 😊</p>' +
                 '</div>' +
                 
-                // Footer
+                // Footer - EXACT text from image
                 '<div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e5e5;">' +
                 '<p style="font-size: 14px; color: #666; margin: 0;">🌟 Grunt AI - Revolutionizing business communication, one conversation at a time 🌟</p>' +
                 '</div>' +
@@ -559,60 +559,60 @@ export async function registerRoutes(app: Express): Promise<Server> {
           to: to,
           from: 'Nick Grunt <nick@getgrunt.co>',
           subject: '🎉 Welcome to the Future, ' + (customerData?.firstName || 'there') + '! 🎉',
-          html: '<div style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #f5f5f5;">' +
-                '<div style="background: white; border-radius: 8px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">' +
+          html: '<div style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #f9f9f9;">' +
+                '<div style="background: white; border-radius: 8px; padding: 30px;">' +
                 
                 // Header
                 '<div style="text-align: center; margin-bottom: 30px;">' +
-                '<h1 style="font-size: 24px; color: #333; margin: 0; font-weight: 600;">🎉 Welcome to the Future, ' + (customerData?.firstName || 'there') + '! 🎉</h1>' +
+                '<h1 style="font-size: 22px; color: #333; margin: 0; font-weight: 600;">🎉 Welcome to the Future, ' + (customerData?.firstName || 'there') + '! 🎉</h1>' +
                 '</div>' +
                 
-                // Introduction
+                // Introduction - EXACT text from image
                 '<p style="font-size: 16px; color: #333; line-height: 1.5; margin-bottom: 8px;">Hey ' + (customerData?.firstName || 'there') + '! 👋</p>' +
-                '<p style="font-size: 16px; color: #333; line-height: 1.5; margin-bottom: 8px;">This is <strong>Nick from the Grunt AI founding team</strong>, and I wanted to personally welcome you! 🌟</p>' +
+                '<p style="font-size: 16px; color: #333; line-height: 1.5; margin-bottom: 20px;">This is <strong>Nick from the Grunt AI founding team</strong>, and I wanted to personally welcome you! 🌟</p>' +
                 '<p style="font-size: 16px; color: #333; line-height: 1.5; margin-bottom: 25px;">You just made an <em>incredible</em> decision by choosing our Real Estate AI Agent. Here\'s what makes us different:</p>' +
                 
-                // Purple section - Why Our Customers Love Us
+                // Purple section - EXACT format from image
                 '<div style="background: #8b5cf6; color: white; padding: 20px; border-radius: 8px; margin: 25px 0;">' +
                 '<div style="font-size: 16px; font-weight: 600; margin-bottom: 15px;">🔥 Why Our Customers Love Us:</div>' +
-                '<div style="margin-bottom: 12px;">🤖 <strong>Real conversations</strong> - Not robotic responses</div>' +
-                '<div style="margin-bottom: 12px;">📈 <strong>3x higher conversion rates</strong> than traditional methods</div>' +
-                '<div style="margin-bottom: 12px;">⏰ <strong>24/7 availability</strong> - Never miss a lead again</div>' +
+                '<div style="margin-bottom: 8px;">🤖 <strong>Real conversations</strong> - Not robotic responses</div>' +
+                '<div style="margin-bottom: 8px;">📈 <strong>3x higher conversion rates</strong> than traditional methods</div>' +
+                '<div style="margin-bottom: 8px;">⏰ <strong>24/7 availability</strong> - Never miss a lead again</div>' +
                 '<div>🎯 <strong>Industry expertise</strong> - We understand your real estate business</div>' +
                 '</div>' +
                 
-                // Yellow section - Fun Fact
-                '<div style="background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 20px; margin: 25px 0;">' +
+                // Yellow section - EXACT text from image
+                '<div style="background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 4px; padding: 15px; margin: 25px 0;">' +
                 '<div style="color: #92400e; font-size: 16px;">💫 <strong>Fun fact:</strong> Our AI agents have already helped businesses close over <strong>10,000+ deals</strong> this year alone!</div>' +
                 '</div>' +
                 
-                // Blue section - What's Next
-                '<div style="background: #eff6ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 20px; margin: 25px 0;">' +
+                // Blue section - EXACT format from image
+                '<div style="background: #eff6ff; border-radius: 8px; padding: 20px; margin: 25px 0;">' +
                 '<div style="color: #1e40af; font-size: 16px; font-weight: 600; margin-bottom: 15px;">🚀 What\'s Next for You:</div>' +
-                '<div style="color: #374151; margin-bottom: 10px;">1. 📞 <strong>Setup Call:</strong> Our team will reach out within hours (as promised!)</div>' +
-                '<div style="color: #374151; margin-bottom: 10px;">2. ⚙️ <strong>Custom Configuration:</strong> We\'ll tailor everything to your real estate business</div>' +
-                '<div style="color: #374151; margin-bottom: 10px;">3. 📊 <strong>Dashboard Access:</strong> You\'ll get login details soon</div>' +
+                '<div style="color: #374151; margin-bottom: 8px;">1. 📞 <strong>Setup Call:</strong> Our team will reach out within hours (as promised!)</div>' +
+                '<div style="color: #374151; margin-bottom: 8px;">2. ⚙️ <strong>Custom Configuration:</strong> We\'ll tailor everything to your real estate business</div>' +
+                '<div style="color: #374151; margin-bottom: 8px;">3. 📊 <strong>Dashboard Access:</strong> You\'ll get login details soon</div>' +
                 '<div style="color: #374151;">4. 🎓 <strong>Training & Support:</strong> We\'ll make sure you\'re 100% confident</div>' +
                 '</div>' +
                 
-                // Blue Pro Tip section
-                '<div style="background: #3b82f6; color: white; padding: 20px; border-radius: 8px; margin: 25px 0;">' +
-                '<div style="font-size: 16px; font-weight: 600; margin-bottom: 10px;">💡 Pro Tip:</div>' +
-                '<div>Start thinking about your <em>most common client questions</em>. We\'ll help you create perfect responses that convert inquiries into sales! 🎯</div>' +
+                // Blue Pro Tip section - EXACT text from image
+                '<div style="background: #3b82f6; color: white; padding: 15px; border-radius: 8px; margin: 25px 0;">' +
+                '<div style="font-size: 16px; font-weight: 600;">💡 Pro Tip:</div>' +
+                '<div style="margin-top: 8px;">Start thinking about your <em>most common client questions</em>. We\'ll help you create perfect responses that convert inquiries into sales! 🎯</div>' +
                 '</div>' +
                 
-                // Contact section
-                '<p style="font-size: 16px; color: #333; line-height: 1.5; margin: 25px 0;">Have any questions before our setup call? Just reply to this email - I read every single one! 📧</p>' +
+                // Contact section - EXACT text from image
+                '<p style="font-size: 16px; color: #333; line-height: 1.5; margin: 25px 0 8px 0;">Have any questions before our setup call? Just reply to this email - I read every single one! 📧</p>' +
                 '<p style="font-size: 16px; color: #333; line-height: 1.5; margin-bottom: 30px;">Excited to help you transform your real estate business! 🚀</p>' +
                 
-                // Signature
+                // Signature - EXACT format from image
                 '<div style="margin-top: 30px;">' +
                 '<p style="font-size: 16px; color: #333; margin: 0; font-weight: 600;">Nick 🤝</p>' +
-                '<p style="font-size: 14px; color: #666; margin: 5px 0 0 0;">Co-Founder, Grunt AI</p>' +
-                '<p style="font-size: 14px; color: #999; margin: 15px 0 0 0; font-style: italic;">P.S. Feel free to connect with me on LinkedIn - I love hearing directly from our customers! 😊</p>' +
+                '<p style="font-size: 14px; color: #666; margin: 5px 0 15px 0;">Co-Founder, Grunt AI</p>' +
+                '<p style="font-size: 14px; color: #999; margin: 0; font-style: italic;">P.S. Feel free to connect with me on LinkedIn - I love hearing directly from our customers! 😊</p>' +
                 '</div>' +
                 
-                // Footer
+                // Footer - EXACT text from image
                 '<div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e5e5;">' +
                 '<p style="font-size: 14px; color: #666; margin: 0;">🌟 Grunt AI - Revolutionizing business communication, one conversation at a time 🌟</p>' +
                 '</div>' +
