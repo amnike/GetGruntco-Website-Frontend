@@ -181,13 +181,17 @@ export default function Checkout() {
 
   const createPaymentIntent = async () => {
     try {
+      // Find the actual plan object using the selectedPlan ID
+      const currentPlan = plans.find(p => p.id === selectedPlan) || plans[0];
+      
       const response = await apiRequest("POST", "/api/create-payment-setup", {
         customer_info: {
           name: `${formData.firstName} ${formData.lastName}`,
           email: formData.email,
           business_name: formData.businessName,
-          plan: selectedPlan?.titleKey || selectedPlan,
-          monthly_amount: selectedPlan?.price || "97",
+          plan_id: selectedPlan,
+          plan_title: currentPlan?.titleKey || "Professional",
+          monthly_amount: currentPlan?.price || "97",
           setup_amount: setupFeeDiscounted.toString(),
           phone: formData.phone
         }

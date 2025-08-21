@@ -1,7 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import Stripe from "stripe";
-import { demoScenarios, leads, users, insertLeadSchema, insertDemoScenarioSchema, type DemoScenario, type Lead } from "@shared/schema";
+import { demoScenarios, leads, users, pricingPlans, insertLeadSchema, insertDemoScenarioSchema, type DemoScenario, type Lead } from "@shared/schema";
+import { db } from "./db";
 import { storage } from "./storage";
 import { eq } from "drizzle-orm";
 import sgMail from '@sendgrid/mail';
@@ -121,18 +122,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       });
 
-      // Determine if real estate or dental based on plan name
-      const isRealEstate = ['Basic', 'Growth', 'Custom'].includes(customer_info.plan);
+      // Fetch plan details from database using plan_id
+      let planDetails = null;
+      if (customer_info.plan_id) {
+        try {
+          const [plan] = await db.select().from(pricingPlans).where(eq(pricingPlans.id, customer_info.plan_id));
+          planDetails = plan;
+        } catch (error) {
+          console.error('Error fetching plan details:', error);
+        }
+      }
+      
+      // Use plan title from database or fallback to provided title
+      const planTitle = planDetails?.titleKey || customer_info.plan_title || 'Professional';
+      
+      // Determine if real estate or dental based on plan title
+      const isRealEstate = ['Basic', 'Growth', 'Custom'].includes(planTitle);
       const businessType = isRealEstate ? 'Real Estate' : 'Dental';
       
-      // Create a descriptive product name
-      const productName = `${businessType} - ${customer_info.plan || 'Professional'} Plan ($${customer_info.monthly_amount || '97'}/month)`;
+      // Create a descriptive product name using the actual plan title
+      const productName = `${businessType} - ${planTitle} Plan ($${customer_info.monthly_amount || '97'}/month)`;
       
       const product = await stripe.products.create({
         name: productName,
         metadata: {
           business_type: businessType,
-          plan_name: customer_info.plan || 'Professional',
+          plan_id: customer_info.plan_id || '',
+          plan_title: planTitle,
           monthly_amount: customer_info.monthly_amount || '97',
           customer_business: customer_info.business_name || '',
           customer_email: customer_info.email
