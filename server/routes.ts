@@ -633,6 +633,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get pricing plans
+  app.get("/api/pricing-plans", async (req, res) => {
+    try {
+      const plans = await storage.getPricingPlans();
+      res.json(plans);
+    } catch (error) {
+      console.error("Error fetching pricing plans:", error);
+      res.status(500).json({ error: "Failed to fetch pricing plans" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
