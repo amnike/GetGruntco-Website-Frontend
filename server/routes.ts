@@ -15,7 +15,7 @@ if (process.env.SENDGRID_API_KEY) {
 }
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2023-10-16",
+  apiVersion: "2025-07-30.basil",
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -127,10 +127,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         items: [{
           price_data: {
             currency: 'usd',
-            product_data: {
-              name: `${customer_info.plan || 'Professional'} Plan - Monthly Subscription`,
-              description: 'AI Agent Monthly Subscription'
-            },
+            product: `${customer_info.plan || 'Professional'} Plan - Monthly Subscription`,
             recurring: {
               interval: 'month'
             },
@@ -427,7 +424,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const founderEmail = {
           to: customerData.email,
           from: 'Nick Grunt <nick@getgrunt.co>',
-          subject: '🎉 Welcome to the Future, ' + customerData.firstName + '! 🎉',
+          subject: '🎉 Welcome to the future of sales, ' + customerData.firstName + '! 🎉',
           html: '<div style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; line-height: 1.6; color: #333;">' +
                 '<div style="max-width: 600px; margin: 0 auto; padding: 0;">' +
                 
@@ -437,7 +434,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 // Introduction paragraphs
                 '<p style="margin: 0 0 10px 0; font-size: 16px;">Hey ' + customerData.firstName + '! 👋</p>' +
                 '<p style="margin: 0 0 10px 0; font-size: 16px;">This is <strong>Nick from the Grunt AI founding team</strong>, and I wanted to personally welcome you! 🌟</p>' +
-                '<p style="margin: 0 0 20px 0; font-size: 16px;">You just made an <em>incredible</em> decision by choosing our Real Estate AI Agent. Here\'s what makes us different:</p>' +
+                '<p style="margin: 0 0 20px 0; font-size: 16px;">You just made an <em>incredible</em> decision by choosing our AI Sales Agent. Here\'s what makes us different:</p>' +
                 
                 // Purple box
                 '<div style="background: #a855f7; color: white; padding: 16px; border-radius: 8px; margin: 16px 0;">' +
@@ -445,7 +442,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                   '<div style="margin-bottom: 6px;">🤖 <strong>Real conversations</strong> - Not robotic responses</div>' +
                   '<div style="margin-bottom: 6px;">📈 <strong>3x higher conversion rates</strong> than traditional methods</div>' +
                   '<div style="margin-bottom: 6px;">⏰ <strong>24/7 availability</strong> - Never miss a lead again</div>' +
-                  '<div>🎯 <strong>Industry expertise</strong> - We understand your real estate business</div>' +
+                  '<div>🎯 <strong>Industry expertise</strong> - Our AI agents are trained by industry experts.</div>' +
                 '</div>' +
                 
                 // Yellow box
@@ -470,7 +467,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 
                 // Bottom text
                 '<p style="margin: 20px 0 8px 0; font-size: 16px;">Have any questions before our setup call? Just reply to this email - I read every single one! 📧</p>' +
-                '<p style="margin: 0 0 20px 0; font-size: 16px;">Excited to help you transform your real estate business! 🚀</p>' +
+                '<p style="margin: 0 0 20px 0; font-size: 16px;">Excited to help you transform your business! 🚀</p>' +
                 
                 // Signature
                 '<p style="margin: 0; font-size: 16px; font-weight: 600;">Nick 🤝</p>' +
@@ -564,7 +561,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 // Introduction paragraphs
                 '<p style="margin: 0 0 10px 0; font-size: 16px;">Hey ' + (customerData?.firstName || 'there') + '! 👋</p>' +
                 '<p style="margin: 0 0 10px 0; font-size: 16px;">This is <strong>Nick from the Grunt AI founding team</strong>, and I wanted to personally welcome you! 🌟</p>' +
-                '<p style="margin: 0 0 20px 0; font-size: 16px;">You just made an <em>incredible</em> decision by choosing our Real Estate AI Agent. Here\'s what makes us different:</p>' +
+                '<p style="margin: 0 0 20px 0; font-size: 16px;">You just made an <em>incredible</em> decision by choosing our AI Sales Agent. Here\'s what makes us different:</p>' +
                 
                 // Purple box
                 '<div style="background: #a855f7; color: white; padding: 16px; border-radius: 8px; margin: 16px 0;">' +
@@ -572,7 +569,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                   '<div style="margin-bottom: 6px;">🤖 <strong>Real conversations</strong> - Not robotic responses</div>' +
                   '<div style="margin-bottom: 6px;">📈 <strong>3x higher conversion rates</strong> than traditional methods</div>' +
                   '<div style="margin-bottom: 6px;">⏰ <strong>24/7 availability</strong> - Never miss a lead again</div>' +
-                  '<div>🎯 <strong>Industry expertise</strong> - We understand your real estate business</div>' +
+                  '<div>🎯 <strong>Industry expertise</strong> - Our AI agents are trained by industry experts.</div>' +
                 '</div>' +
                 
                 // Yellow box
@@ -584,7 +581,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 '<div style="background: #eff6ff; padding: 16px; border-radius: 8px; margin: 16px 0;">' +
                   '<div style="color: #1e40af; font-weight: 600; margin-bottom: 12px;">🚀 What\'s Next for You:</div>' +
                   '<div style="color: #374151; margin-bottom: 6px;">1. 📞 <strong>Setup Call:</strong> Our team will reach out within hours (as promised!)</div>' +
-                  '<div style="color: #374151; margin-bottom: 6px;">2. ⚙️ <strong>Custom Configuration:</strong> We\'ll tailor everything to your real estate business</div>' +
+                  '<div style="color: #374151; margin-bottom: 6px;">2. ⚙️ <strong>Custom Configuration:</strong> We\'ll tailor everything to your business</div>' +
                   '<div style="color: #374151; margin-bottom: 6px;">3. 📊 <strong>Dashboard Access:</strong> You\'ll get login details soon</div>' +
                   '<div style="color: #374151;">4. 🎓 <strong>Training & Support:</strong> We\'ll make sure you\'re 100% confident</div>' +
                 '</div>' +
@@ -597,7 +594,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 
                 // Bottom text
                 '<p style="margin: 20px 0 8px 0; font-size: 16px;">Have any questions before our setup call? Just reply to this email - I read every single one! 📧</p>' +
-                '<p style="margin: 0 0 20px 0; font-size: 16px;">Excited to help you transform your real estate business! 🚀</p>' +
+                '<p style="margin: 0 0 20px 0; font-size: 16px;">Excited to help you transform your business! 🚀</p>' +
                 
                 // Signature
                 '<p style="margin: 0; font-size: 16px; font-weight: 600;">Nick 🤝</p>' +
