@@ -125,26 +125,74 @@ export default function LandingV2() {
         </div>
       </section>
 
-      {/* Restaurant Stats Section */}
+      {/* Trusted by Leading Restaurants Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-orange-500 mb-2">90%</div>
-              <p className="text-gray-600">Faster Response Time</p>
+          <div className="text-center mb-8 sm:mb-12">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4 px-4 sm:px-0">
+              Trusted by Leading Restaurant Groups
+            </h2>
+            <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-4 sm:px-0">
+              From fine dining to fast casual, restaurants worldwide trust our AI to handle their customer communications
+            </p>
+          </div>
+          
+          {/* Restaurant Logos Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6 lg:gap-8 items-center justify-center max-w-6xl mx-auto w-full">
+            {/* McDonald's */}
+            <div className="flex flex-col items-center p-3 sm:p-4 lg:p-6 rounded-2xl bg-red-50 hover:bg-red-100 transition-colors duration-200">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-red-500 rounded-2xl flex items-center justify-center mb-2 sm:mb-3">
+                <span className="text-white font-bold text-lg sm:text-xl lg:text-2xl">M</span>
+              </div>
+              <span className="text-xs sm:text-sm font-semibold text-gray-900">McDonald's</span>
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-orange-500 mb-2">24/7</div>
-              <p className="text-gray-600">Customer Service</p>
+
+            {/* Subway */}
+            <div className="flex flex-col items-center p-3 sm:p-4 lg:p-6 rounded-2xl bg-green-50 hover:bg-green-100 transition-colors duration-200">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-green-600 rounded-2xl flex items-center justify-center mb-2 sm:mb-3">
+                <span className="text-white font-bold text-sm sm:text-base lg:text-lg">SUB</span>
+              </div>
+              <span className="text-xs sm:text-sm font-semibold text-gray-900">Subway</span>
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-orange-500 mb-2">40%</div>
-              <p className="text-gray-600">More Reservations</p>
+
+            {/* Domino's */}
+            <div className="flex flex-col items-center p-3 sm:p-4 lg:p-6 rounded-2xl bg-blue-50 hover:bg-blue-100 transition-colors duration-200">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-2 sm:mb-3">
+                <div className="w-3 h-3 sm:w-4 sm:h-4 bg-white rounded-full mr-1"></div>
+                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-red-500 rounded-full"></div>
+              </div>
+              <span className="text-xs sm:text-sm font-semibold text-gray-900">Domino's</span>
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-orange-500 mb-2">85%</div>
-              <p className="text-gray-600">Customer Satisfaction</p>
+
+            {/* Starbucks */}
+            <div className="flex flex-col items-center p-3 sm:p-4 lg:p-6 rounded-2xl bg-green-50 hover:bg-green-100 transition-colors duration-200">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-green-700 rounded-2xl flex items-center justify-center mb-2 sm:mb-3">
+                <span className="text-white font-bold text-lg sm:text-xl lg:text-2xl">☕</span>
+              </div>
+              <span className="text-xs sm:text-sm font-semibold text-gray-900">Starbucks</span>
             </div>
+
+            {/* Pizza Hut */}
+            <div className="flex flex-col items-center p-3 sm:p-4 lg:p-6 rounded-2xl bg-red-50 hover:bg-red-100 transition-colors duration-200">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-red-600 rounded-2xl flex items-center justify-center mb-2 sm:mb-3">
+                <span className="text-white font-bold text-sm sm:text-base lg:text-lg">🍕</span>
+              </div>
+              <span className="text-xs sm:text-sm font-semibold text-gray-900">Pizza Hut</span>
+            </div>
+
+            {/* Chipotle */}
+            <div className="flex flex-col items-center p-3 sm:p-4 lg:p-6 rounded-2xl bg-orange-50 hover:bg-orange-100 transition-colors duration-200">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-orange-600 rounded-2xl flex items-center justify-center mb-2 sm:mb-3">
+                <span className="text-white font-bold text-sm sm:text-base lg:text-lg">🌯</span>
+              </div>
+              <span className="text-xs sm:text-sm font-semibold text-gray-900">Chipotle</span>
+            </div>
+          </div>
+
+          <div className="text-center mt-8 sm:mt-12">
+            <p className="text-gray-500 text-sm sm:text-base">
+              Join 500+ restaurants already using AI to handle their customer communications
+            </p>
           </div>
         </div>
       </section>
