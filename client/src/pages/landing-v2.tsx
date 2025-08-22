@@ -13,6 +13,32 @@ export default function LandingV2() {
 
   useEffect(() => {
     document.title = "WhatsApp AI Agent for Restaurants | FoodService AI";
+    
+    // Auto-scroll animation for chat conversations
+    const animateChat = (chatId: string) => {
+      const chatContainer = document.getElementById(chatId);
+      if (!chatContainer) return;
+      
+      const messages = chatContainer.querySelectorAll('[data-delay]');
+      
+      messages.forEach((message) => {
+        const delay = parseInt(message.getAttribute('data-delay') || '0');
+        
+        setTimeout(() => {
+          message.classList.remove('opacity-0');
+          message.classList.add('opacity-100', 'transition-opacity', 'duration-500');
+          
+          // Auto scroll to keep conversation visible
+          if (chatContainer.scrollHeight > chatContainer.clientHeight) {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+          }
+        }, delay);
+      });
+    };
+
+    // Start animations for both chats
+    animateChat('hero-chat');
+    animateChat('demo-chat');
   }, []);
 
   const scrollToDemo = () => {
@@ -105,30 +131,36 @@ export default function LandingV2() {
                     <p className="text-sm text-gray-500">WhatsApp Business</p>
                   </div>
                 </div>
-                <div className="space-y-4">
-                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Hi! Are you open now?</p>
+                <div className="space-y-4" id="hero-chat">
+                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs opacity-0" data-delay="0">
+                    <p className="text-sm">Hello, do you deliver to B15?</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Yes, we're open until midnight!</p>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto opacity-0" data-delay="1000">
+                    <p className="text-sm">Yes we can deliver to B15</p>
                   </div>
-                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">What's your best shawarma?</p>
+                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs opacity-0" data-delay="2000">
+                    <p className="text-sm">How much is the delivery fee?</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Our mixed shawarma is the most popular - chicken and meat together with all the sides!</p>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto opacity-0" data-delay="3000">
+                    <p className="text-sm">$3.50, please take a look at the menu</p>
                   </div>
-                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">How much is it with delivery to downtown?</p>
+                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs opacity-0" data-delay="4500">
+                    <p className="text-sm">Do you have any vegetarian options for the falafel wrap?</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Mixed shawarma is $18, delivery is $3.50. Total $21.50 and takes 20 minutes.</p>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto opacity-0" data-delay="5500">
+                    <p className="text-sm">Yes, we can make it vegan</p>
                   </div>
-                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Perfect! James Wilson, 45 Main St, Apt 12B. Send me the payment link!</p>
+                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs opacity-0" data-delay="6500">
+                    <p className="text-sm">Okay, what's the total?</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Great! Payment link coming right up for $21.50</p>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto opacity-0" data-delay="7500">
+                    <p className="text-sm">The total will be $13.50 including delivery</p>
+                  </div>
+                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs opacity-0" data-delay="8500">
+                    <p className="text-sm">Nadia Lemi, Building 8, Group 3, B15. My apartment number is 302 and it's on the 3rd floor.</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto opacity-0" data-delay="9500">
+                    <p className="text-sm">Perfect! Your order has been placed. You can track it using the link I'll send you.</p>
                   </div>
                 </div>
               </div>
@@ -286,66 +318,66 @@ export default function LandingV2() {
                     <p className="text-sm text-gray-500">AI Assistant Active</p>
                   </div>
                 </div>
-                <div className="space-y-3 h-96 overflow-y-auto">
-                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                <div className="space-y-3 h-96 overflow-y-auto" id="demo-chat">
+                  <div className="bg-white rounded-lg p-3 max-w-xs opacity-0" data-delay="0">
                     <p className="text-sm">Hello, do you deliver to B15?</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto opacity-0" data-delay="800">
                     <p className="text-sm">Yes we can deliver to B15</p>
                   </div>
-                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                  <div className="bg-white rounded-lg p-3 max-w-xs opacity-0" data-delay="1600">
                     <p className="text-sm">How much is the delivery fee?</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto opacity-0" data-delay="2400">
                     <p className="text-sm">$3.50, please take a look at the menu</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-sm ml-auto">
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-sm ml-auto opacity-0" data-delay="3200">
                     <img 
                       src="@assets/image_1755841297313.png" 
                       alt="Restaurant Menu" 
                       className="w-full h-40 object-cover rounded mb-2"
                     />
                   </div>
-                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                  <div className="bg-white rounded-lg p-3 max-w-xs opacity-0" data-delay="4000">
                     <p className="text-sm">Do you have any vegetarian options for the falafel wrap?</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto opacity-0" data-delay="4800">
                     <p className="text-sm">Yes, we can make it vegan</p>
                   </div>
-                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                  <div className="bg-white rounded-lg p-3 max-w-xs opacity-0" data-delay="5600">
                     <p className="text-sm">What's in the falafel wrap? Is it spicy?</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto opacity-0" data-delay="6400">
                     <p className="text-sm">Falafel wrap has crispy falafel, lettuce, tomatoes, cucumbers, and tahini sauce in pita bread. Not spicy at all, very fresh!</p>
                   </div>
-                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                  <div className="bg-white rounded-lg p-3 max-w-xs opacity-0" data-delay="7200">
                     <p className="text-sm">Okay, can I get it without tomatoes?</p>
                   </div>
-                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                  <div className="bg-white rounded-lg p-3 max-w-xs opacity-0" data-delay="8000">
                     <p className="text-sm">How long will this take to arrive to B15?</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto opacity-0" data-delay="8800">
                     <p className="text-sm">Yes sure, and the delivery will take around 15 minutes.</p>
                   </div>
-                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                  <div className="bg-white rounded-lg p-3 max-w-xs opacity-0" data-delay="9600">
                     <p className="text-sm">Okay, what's the total?</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto opacity-0" data-delay="10400">
                     <p className="text-sm">The total will be $13.50 including delivery</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto opacity-0" data-delay="11200">
                     <p className="text-sm">Can we get the following information:<br/>Your name:<br/>Your phone number:<br/>Your full address:<br/>Apartment number:<br/>Floor:</p>
                   </div>
-                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                  <div className="bg-white rounded-lg p-3 max-w-xs opacity-0" data-delay="12000">
                     <p className="text-sm">Nadia Lemi, Building 8, Group 3, B15. My apartment number is 302 and it's on the 3rd floor. Call me when you're outside</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto opacity-0" data-delay="12800">
                     <p className="text-sm">Sure how would you like to pay? Cash on delivery or should I send a secure payment link via this chat?</p>
                   </div>
-                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                  <div className="bg-white rounded-lg p-3 max-w-xs opacity-0" data-delay="13600">
                     <p className="text-sm">Please send a payment link</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-sm ml-auto">
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-sm ml-auto opacity-0" data-delay="14400">
                     <p className="text-sm">Sure here you go:</p>
                     <div className="bg-white text-gray-800 rounded p-2 mt-2 text-xs">
                       <div className="font-semibold">💳 Street Eats - Secure Payment</div>
@@ -353,10 +385,10 @@ export default function LandingV2() {
                       <div className="text-blue-600 underline">streeteats.com/pay=order123</div>
                     </div>
                   </div>
-                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                  <div className="bg-white rounded-lg p-3 max-w-xs opacity-0" data-delay="15200">
                     <p className="text-sm">Okay, 1 second.</p>
                   </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-sm ml-auto">
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-sm ml-auto opacity-0" data-delay="16000">
                     <p className="text-sm">We've received your payment of $13.50. Your order has been placed. You can track it using this link below:</p>
                     <div className="bg-white text-gray-800 rounded p-2 mt-2 text-xs">
                       <div className="font-semibold">📍 Track Your Order</div>
