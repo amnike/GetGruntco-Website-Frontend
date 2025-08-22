@@ -1,6 +1,6 @@
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronDown } from "lucide-react";
+import { MessageSquare, ChevronDown, Stethoscope, Home, UtensilsCrossed } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 
@@ -70,15 +70,35 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               </button>
               
               {isDropdownOpen && (
-                <div className="absolute top-full left-0 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
-                  <Link href="/dental" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
-                    Dental
+                <div className="absolute top-full left-0 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
+                  <Link href="/dental" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <Stethoscope className="w-4 h-4 text-blue-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">Dental</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">Helps practices sell more treatment and avoid no-shows</div>
+                    </div>
                   </Link>
-                  <Link href="/real-estate" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
-                    Real Estate
+                  
+                  <Link href="/real-estate" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <Home className="w-4 h-4 text-green-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">Real Estate</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">Make more commission and close more deals</div>
+                    </div>
                   </Link>
-                  <Link href="/restaurants" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
-                    Restaurants
+                  
+                  <Link href="/restaurants" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <UtensilsCrossed className="w-4 h-4 text-orange-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">Restaurants</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">Take orders 24/7 and handle customer questions instantly</div>
+                    </div>
                   </Link>
                 </div>
               )}
