@@ -107,28 +107,28 @@ export default function LandingV2() {
                 </div>
                 <div className="space-y-4">
                   <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Hello! Do you have any vegetarian options?</p>
+                    <p className="text-sm">Hi! Are you open now?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Yes! We have falafel wraps, hummus plates, vegetarian pizza, and pasta primavera. What sounds good?</p>
+                    <p className="text-sm">Yes, we're open until midnight!</p>
                   </div>
                   <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">What's in the falafel wrap? Is it spicy?</p>
+                    <p className="text-sm">What's your best shawarma?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Falafel wrap has crispy falafel, lettuce, tomatoes, cucumbers, and tahini sauce in pita bread. Not spicy at all, very fresh!</p>
+                    <p className="text-sm">Our mixed shawarma is the most popular - chicken and meat together with all the sides!</p>
                   </div>
                   <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Sounds perfect! How much is it and do you deliver to downtown?</p>
+                    <p className="text-sm">How much is it with delivery to downtown?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Falafel wrap is 180₺. Yes, we deliver downtown - takes about 20-25 minutes. Would you like to add anything else?</p>
+                    <p className="text-sm">Mixed shawarma is $18, delivery is $3.50. Total $21.50 and takes 20 minutes.</p>
                   </div>
                   <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Just the wrap, thanks. 58 Istiklal Avenue, I'll pay by card</p>
+                    <p className="text-sm">Perfect! James Wilson, 45 Main St, Apt 12B. Send me the payment link!</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Perfect! Falafel wrap to 58 Istiklal Avenue, card payment. Your order will arrive in 25 minutes!</p>
+                    <p className="text-sm">Great! Payment link coming right up for $21.50</p>
                   </div>
                 </div>
               </div>
@@ -288,13 +288,16 @@ export default function LandingV2() {
                 </div>
                 <div className="space-y-3 h-96 overflow-y-auto">
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Hi! Are you guys open for delivery?</p>
+                    <p className="text-sm">Hello, do you deliver to B15?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Yes! We're open until 11 PM for delivery. Would you like to see our menu?</p>
+                    <p className="text-sm">Yes we can deliver to B15</p>
                   </div>
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Sure! What's your most popular dish?</p>
+                    <p className="text-sm">How much is the delivery fee?</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">$3.50, please take a look at the menu</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-sm ml-auto">
                     <img 
@@ -302,43 +305,64 @@ export default function LandingV2() {
                       alt="Restaurant Menu" 
                       className="w-full h-40 object-cover rounded mb-2"
                     />
-                    <p className="text-xs">Our shawarma is very popular! We have chicken (250₺), meat (320₺), and mixed (540₺). All served with rice, salad, and bread.</p>
                   </div>
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">What comes with the chicken shawarma exactly?</p>
+                    <p className="text-sm">Do you have any vegetarian options for the falafel wrap?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Chicken shawarma comes with seasoned rice, fresh salad, pickles, garlic sauce, and pita bread. Very filling portion!</p>
+                    <p className="text-sm">Yes, we can make it vegan</p>
                   </div>
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Is the chicken spicy? And how long for delivery?</p>
+                    <p className="text-sm">What's in the falafel wrap? Is it spicy?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">The chicken has mild spices, not spicy. We can make it spicy if you want! Delivery takes 25-35 minutes to your area.</p>
+                    <p className="text-sm">Falafel wrap has crispy falafel, lettuce, tomatoes, cucumbers, and tahini sauce in pita bread. Not spicy at all, very fresh!</p>
                   </div>
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Perfect! I'll take the chicken shawarma. Can I also get some of those appetizers?</p>
-                  </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Great choice! We have hummus (205₺), baba ganoush (205₺), or mixed appetizer plate (235₺). Which would you like?</p>
+                    <p className="text-sm">Okay, can I get it without tomatoes?</p>
                   </div>
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Mixed plate sounds good. What's the total and where do I pay?</p>
+                    <p className="text-sm">How long will this take to arrive to B15?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Chicken shawarma + mixed appetizers = 485₺ total. What's your delivery address? You can pay cash or card when it arrives.</p>
+                    <p className="text-sm">Yes sure, and the delivery will take around 15 minutes.</p>
                   </div>
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">124 Vatan Street, Apartment 5A. I'll pay cash please</p>
+                    <p className="text-sm">Okay, what's the total?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Perfect! Your order is confirmed for 124 Vatan Street, Apt 5A. Total: 485₺ cash. Delivery in 30 minutes. Can I get your phone number?</p>
+                    <p className="text-sm">The total will be $13.50 including delivery</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">Can we get the following information:<br/>Your name:<br/>Your phone number:<br/>Your full address:<br/>Apartment number:<br/>Floor:</p>
                   </div>
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">0532 123 45 67</p>
+                    <p className="text-sm">Nadia Lemi, Building 8, Group 3, B15. My apartment number is 302 and it's on the 3rd floor. Call me when you're outside</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">All set! We'll text you when the driver is on the way. Thanks for choosing us!</p>
+                    <p className="text-sm">Sure how would you like to pay? Cash on delivery or should I send a secure payment link via this chat?</p>
+                  </div>
+                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">Please send a payment link</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-sm ml-auto">
+                    <p className="text-sm">Sure here you go:</p>
+                    <div className="bg-white text-gray-800 rounded p-2 mt-2 text-xs">
+                      <div className="font-semibold">💳 Street Eats - Secure Payment</div>
+                      <div className="text-gray-600">Order #123 - $13.50</div>
+                      <div className="text-blue-600 underline">streeteats.com/pay=order123</div>
+                    </div>
+                  </div>
+                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">Okay, 1 second.</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-sm ml-auto">
+                    <p className="text-sm">We've received your payment of $13.50. Your order has been placed. You can track it using this link below:</p>
+                    <div className="bg-white text-gray-800 rounded p-2 mt-2 text-xs">
+                      <div className="font-semibold">📍 Track Your Order</div>
+                      <div className="text-gray-600">Falafel wrap • ETA: 15 mins</div>
+                      <div className="text-blue-600 underline">streeteats.com/track=order123</div>
+                    </div>
                   </div>
                 </div>
               </div>
