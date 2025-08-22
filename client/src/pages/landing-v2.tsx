@@ -598,7 +598,7 @@ export default function LandingV2() {
                   <h3 className="font-semibold mb-4">When You're Too Busy to Answer</h3>
                   <div className="space-y-4 text-sm">
                     <div className="flex justify-between">
-                      <span>Calls during rush hours:</span>
+                      <span>Orders during rush hours:</span>
                       <span className="text-red-600">25-30/day</span>
                     </div>
                     <div className="flex justify-between">
