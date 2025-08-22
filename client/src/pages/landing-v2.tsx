@@ -588,9 +588,7 @@ export default function LandingV2() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Increase Your Restaurant Profits</h2>
-            <p className="text-xl text-gray-600">
-              Calculate how much revenue you're losing when you're too busy to answer the phone
-            </p>
+            <p className="text-xl text-gray-600">Calculate how much revenue you're losing when you're too busy to take an order</p>
           </div>
           
           <Card>
