@@ -172,7 +172,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             <Button 
               onClick={() => window.location.href = '/login'}
               size="sm" 
-              className="hidden md:block border-2 border-black bg-white text-black hover:bg-gray-50 font-semibold px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl"
+              className="hidden md:block border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-400 font-medium px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl transition-colors duration-200"
             >
               Login
             </Button>
