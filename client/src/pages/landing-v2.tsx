@@ -14,7 +14,7 @@ export default function LandingV2() {
   useEffect(() => {
     document.title = "WhatsApp AI Agent for Restaurants | FoodService AI";
     
-    // Auto-scroll animation for chat conversations - starts from beginning
+    // Auto-scroll animation for chat conversations - starts from top and builds down
     const animateChat = (chatId: string) => {
       const chatContainer = document.getElementById(chatId);
       if (!chatContainer) return;
@@ -26,26 +26,31 @@ export default function LandingV2() {
         message.classList.remove('opacity-100');
       });
       
-      // Reset scroll to top
+      // Start at top
       chatContainer.scrollTop = 0;
       
-      // Animate messages sequentially
-      messages.forEach((message) => {
+      // Animate messages sequentially from top to bottom
+      messages.forEach((message, index) => {
         const delay = parseInt(message.getAttribute('data-delay') || '0');
         
         setTimeout(() => {
           message.classList.remove('opacity-0');
           message.classList.add('opacity-100', 'transition-opacity', 'duration-500');
           
-          // Auto scroll to keep conversation visible
+          // Only scroll down when new messages go below visible area
           setTimeout(() => {
-            if (chatContainer.scrollHeight > chatContainer.clientHeight) {
+            const messageRect = message.getBoundingClientRect();
+            const containerRect = chatContainer.getBoundingClientRect();
+            
+            // If message is below visible area, scroll just enough to show it
+            if (messageRect.bottom > containerRect.bottom) {
+              const scrollAmount = messageRect.bottom - containerRect.bottom + 10;
               chatContainer.scrollTo({
-                top: chatContainer.scrollHeight,
+                top: chatContainer.scrollTop + scrollAmount,
                 behavior: 'smooth'
               });
             }
-          }, 300);
+          }, 200);
         }, delay);
       });
       
@@ -53,14 +58,14 @@ export default function LandingV2() {
       const maxDelay = Math.max(...Array.from(messages).map(m => parseInt(m.getAttribute('data-delay') || '0')));
       setTimeout(() => {
         animateChat(chatId);
-      }, maxDelay + 5000); // Restart 5 seconds after last message
+      }, maxDelay + 3000); // Restart 3 seconds after last message
     };
 
-    // Start animations for both chats from the beginning
+    // Start animations for both chats
     setTimeout(() => {
       animateChat('hero-chat');
       animateChat('demo-chat');
-    }, 1000); // Small delay for page load
+    }, 500);
   }, []);
 
   const scrollToDemo = () => {
