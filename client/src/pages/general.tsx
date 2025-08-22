@@ -58,7 +58,6 @@ export default function General() {
       <HeroSectionGeneral onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
       <StatsSection />
       <ProblemSectionGeneral />
-      <LiveChatPreview />
 
       {/* Multi-Platform Support Section */}
       <section ref={integrationsRef} className="py-16 bg-white overflow-hidden">

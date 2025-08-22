@@ -73,17 +73,7 @@ export function ProblemSectionGeneral() {
           ))}
         </div>
 
-        {/* Call to Action */}
-        <div className="text-center mt-12 sm:mt-16">
-          <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-lg max-w-2xl mx-auto">
-            <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
-              What if you could capture every opportunity?
-            </h3>
-            <p className="text-gray-600 text-base sm:text-lg">
-              Our AI agents work 24/7 across all platforms, ensuring no customer ever goes unanswered
-            </p>
-          </div>
-        </div>
+
       </div>
     </section>
   );
