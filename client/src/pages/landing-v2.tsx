@@ -67,7 +67,6 @@ export default function LandingV2() {
           </div>
         </div>
       </nav>
-
       {/* Restaurant Hero Section */}
       <section className="bg-gradient-to-br from-orange-50 to-amber-50 py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -133,7 +132,6 @@ export default function LandingV2() {
           </div>
         </div>
       </section>
-
       {/* Stats Section - Copied exactly from main landing page */}
       <section className="py-12 sm:py-16 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -210,7 +208,6 @@ export default function LandingV2() {
 
         </div>
       </section>
-
       {/* Restaurant Problems Section */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -253,7 +250,6 @@ export default function LandingV2() {
           </div>
         </div>
       </section>
-
       {/* Inbound Demo Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -331,7 +327,6 @@ export default function LandingV2() {
           </div>
         </div>
       </section>
-
       {/* Multi-Platform Support Section - Copied exactly from main landing page */}
       <section ref={integrationsRef} className="py-16 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -422,7 +417,6 @@ export default function LandingV2() {
           </div>
         </div>
       </section>
-
       {/* Restaurant Demo Section */}
       <section ref={demoRef} className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -488,7 +482,6 @@ export default function LandingV2() {
           </div>
         </div>
       </section>
-
       {/* Restaurant Benefits Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -529,7 +522,6 @@ export default function LandingV2() {
           </div>
         </div>
       </section>
-      
       {/* Restaurant Testimonials Section */}
       <section ref={testimonialsRef} className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -591,7 +583,6 @@ export default function LandingV2() {
           </div>
         </div>
       </section>
-
       {/* Restaurant ROI Calculator */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -662,7 +653,6 @@ export default function LandingV2() {
           </Card>
         </div>
       </section>
-      
       {/* Restaurant Pricing Section */}
       <section ref={pricingRef} className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -779,7 +769,6 @@ export default function LandingV2() {
           </div>
         </div>
       </section>
-
       {/* Restaurant FAQ Section */}
       <section id="faq-section" className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -837,7 +826,6 @@ export default function LandingV2() {
           </div>
         </div>
       </section>
-
       {/* Restaurant Footer */}
       <footer className="bg-gray-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -876,11 +864,10 @@ export default function LandingV2() {
             </div>
           </div>
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2024 RestaurantAI. All rights reserved.</p>
+            <p>© 2025 RestaurantAI by Grunt. All rights reserved.</p>
           </div>
         </div>
       </footer>
-
       <ConsultationModal>
         <div></div>
       </ConsultationModal>
