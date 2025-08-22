@@ -17,10 +17,10 @@ import NotFound from "@/pages/not-found";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Landing} />
+      <Route path="/" component={General} />
+      <Route path="/dental" component={Landing} />
       <Route path="/restaurants" component={LandingV2} />
       <Route path="/real-estate" component={RealEstate} />
-      <Route path="/general" component={General} />
       <Route path="/checkout" component={Checkout} />
       <Route path="/checkout-v2" component={CheckoutV2} />
       <Route path="/re-checkout" component={Checkout} />
