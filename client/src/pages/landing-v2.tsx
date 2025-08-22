@@ -496,7 +496,7 @@ export default function LandingV2() {
               <CardContent className="pt-6">
                 <div className="text-center space-y-4">
                   <Calendar className="w-12 h-12 text-orange-500 mx-auto" />
-                  <h3 className="font-semibold">Smart Reservations</h3>
+                  <h3 className="font-semibold">Accept Payments via Whatsapp</h3>
                   <p className="text-gray-600">Our AI helps you quickly accept payments via Whatsapp.</p>
                 </div>
               </CardContent>
