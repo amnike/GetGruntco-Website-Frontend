@@ -120,9 +120,9 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               Integrations
             </button>
 
-            {/* Become Resellers */}
+            {/* Become Reseller */}
             <Link href="/resellers" className="text-gray-700 hover:text-gray-900 font-medium">
-              Become Resellers
+              Become Reseller
             </Link>
 
             {/* Login */}
