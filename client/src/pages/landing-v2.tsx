@@ -606,7 +606,7 @@ export default function LandingV2() {
                       <span>$32</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Calls you actually answer:</span>
+                      <span>Orders you actually take:</span>
                       <span className="text-red-600">40% (too busy cooking)</span>
                     </div>
                     <div className="flex justify-between font-semibold text-red-600">
