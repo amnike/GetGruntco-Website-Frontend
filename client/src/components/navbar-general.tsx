@@ -124,6 +124,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             <Link href="/resellers" className="text-gray-700 hover:text-gray-900 font-medium">
               Become Resellers
             </Link>
+
+            {/* Login */}
+            <Link href="/login" className="text-gray-700 hover:text-gray-900 font-medium">
+              Login
+            </Link>
           </div>
           
           <div className="flex items-center space-x-2 sm:space-x-4">
