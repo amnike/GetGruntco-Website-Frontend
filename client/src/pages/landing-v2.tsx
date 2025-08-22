@@ -617,10 +617,10 @@ export default function LandingV2() {
                 </div>
                 
                 <div>
-                  <h3 className="font-semibold mb-4">With AI Taking Every Call</h3>
+                  <h3 className="font-semibold mb-4">With AI Taking Every Order</h3>
                   <div className="space-y-4 text-sm">
                     <div className="flex justify-between">
-                      <span>Calls answered:</span>
+                      <span>Orders taken:</span>
                       <span className="text-green-600">100% (even during rush)</span>
                     </div>
                     <div className="flex justify-between">
