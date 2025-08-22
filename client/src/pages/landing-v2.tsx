@@ -204,107 +204,66 @@ export default function LandingV2() {
             </p>
           </div>
           
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-white rounded-2xl shadow-xl border p-8">
-              <div className="grid lg:grid-cols-2 gap-8">
-                {/* Demo Scenarios List */}
-                <div>
-                  <h3 className="text-xl font-semibold mb-6 flex items-center gap-2">
-                    <MessageSquare className="w-5 h-5 text-orange-500" />
-                    Try These Restaurant Scenarios
-                  </h3>
-                  <div className="space-y-3">
-                    {[
-                      { 
-                        text: "Order takeout during rush hour",
-                        scenario: "takeout-order"
-                      },
-                      { 
-                        text: "Ask about menu and pricing", 
-                        scenario: "menu-inquiry"
-                      },
-                      { 
-                        text: "Make a dinner reservation", 
-                        scenario: "reservation-booking"
-                      },
-                      { 
-                        text: "Check today's specials", 
-                        scenario: "daily-specials"
-                      },
-                      { 
-                        text: "Dietary restrictions inquiry", 
-                        scenario: "dietary-restrictions"
-                      },
-                      { 
-                        text: "Large group booking", 
-                        scenario: "group-booking"
-                      }
-                    ].map((scenario, index) => (
-                      <button
-                        key={index}
-                        onClick={() => {
-                          // This would trigger the demo conversation
-                          console.log(`Demo scenario: ${scenario.scenario}`);
-                        }}
-                        className="w-full text-left p-4 rounded-lg border border-gray-200 hover:border-orange-300 hover:bg-orange-50 transition-all duration-200 group"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="text-gray-700 group-hover:text-gray-900">{scenario.text}</span>
-                          <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-orange-500" />
-                        </div>
-                      </button>
-                    ))}
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            {[
+              {
+                title: "Rush Hour Ordering",
+                description: "Watch AI handle takeout orders when you're swamped in the kitchen",
+                scenario: "restaurant-busy-order",
+                icon: Clock,
+                color: "bg-red-50 border-red-200"
+              },
+              {
+                title: "Menu Questions",
+                description: "See how AI answers pricing and ingredient questions instantly",
+                scenario: "restaurant-menu-inquiry",
+                icon: Utensils,
+                color: "bg-orange-50 border-orange-200"
+              },
+              {
+                title: "Reservation Booking",
+                description: "Experience seamless table booking during peak hours",
+                scenario: "restaurant-reservation",
+                icon: Calendar,
+                color: "bg-green-50 border-green-200"
+              }
+            ].map((demo, index) => (
+              <Card key={index} className={`${demo.color} hover:shadow-lg transition-all duration-200 cursor-pointer group`}>
+                <CardContent className="p-6 text-center">
+                  <div className="mb-4">
+                    <div className="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                      <demo.icon className="w-8 h-8 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-lg mb-2">{demo.title}</h3>
+                    <p className="text-gray-600 text-sm mb-4">{demo.description}</p>
                   </div>
-                </div>
-
-                {/* Live Demo Chat */}
-                <div className="bg-gray-50 rounded-xl p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center">
-                      <MessageSquare className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <p className="font-semibold">Bella Vista Restaurant</p>
-                      <p className="text-sm text-gray-500">AI Assistant - Available 24/7</p>
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-3 h-80 overflow-y-auto mb-4">
-                    <div className="bg-white rounded-lg p-3 max-w-xs">
-                      <p className="text-sm">Hi! I need to order food for pickup but you guys are always so busy on the phone. Can you help?</p>
-                    </div>
-                    <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                      <p className="text-sm">Absolutely! I'm here to help 24/7. What would you like to order today?</p>
-                    </div>
-                    <div className="bg-white rounded-lg p-3 max-w-xs">
-                      <p className="text-sm">What's good for a family of 4? We like pasta and pizza.</p>
-                    </div>
-                    <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                      <p className="text-sm">Perfect! I recommend our Family Feast: 1 large pizza, spaghetti & meatballs, caesar salad, and garlic bread. It's $42.99 and feeds 4-5 people. Plus it's 15% off today!</p>
-                    </div>
-                    <div className="bg-white rounded-lg p-3 max-w-xs">
-                      <p className="text-sm">That sounds perfect! How long for pickup?</p>
-                    </div>
-                    <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                      <p className="text-sm">Your order will be ready in 25 minutes. I'll send you a pickup reminder and total comes to $36.54 with the discount. What name should I put this under?</p>
-                    </div>
-                  </div>
-                  
-                  <div className="border-t pt-4">
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        placeholder="Ask about our menu, hours, or place an order..."
-                        className="flex-1 p-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                      />
-                      <button className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition-colors">
-                        <Send className="w-5 h-5" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+                  <Button
+                    onClick={() => {
+                      const url = `https://app.getgrunt.co/api/demo/trigger-scenario`;
+                      const payload = {
+                        scenario: demo.scenario,
+                        phone_number: '+1234567890', // Demo phone number
+                        business_name: 'Bella Vista Restaurant',
+                        business_type: 'restaurant'
+                      };
+                      
+                      fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                      }).then(() => {
+                        alert('Demo started! Check WhatsApp for the conversation.');
+                      }).catch(() => {
+                        alert('Demo temporarily unavailable. Please try again later.');
+                      });
+                    }}
+                    className="w-full bg-orange-500 hover:bg-orange-600 text-white"
+                  >
+                    Try Live Demo
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
