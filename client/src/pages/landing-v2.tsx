@@ -2,7 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Calendar, CheckCircle, ChefHat, ChevronDown, Clock, DollarSign, Globe, Mail, MessageSquare, Phone, Send, Shield, Star, TrendingUp, Users, Utensils, Bot } from "lucide-react";
+import { ArrowRight, Calendar, CheckCircle, ChefHat, ChevronDown, Clock, DollarSign, Globe, Mail, MessageSquare, Phone, Send, Shield, Star, TrendingUp, Users, Utensils } from "lucide-react";
 import { ConsultationModal } from "@/components/consultation-modal";
 import pearlDentalLogo from "@assets/image_1755402244316.png";
 import brightonSmilesLogo from "@assets/image_1755402266143.png";
@@ -15,10 +15,6 @@ export default function LandingV2() {
   const testimonialsRef = useRef<HTMLDivElement>(null);
   const integrationsRef = useRef<HTMLDivElement>(null);
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
-  const [selectedScenario, setSelectedScenario] = useState<string>("");
-  const [messages, setMessages] = useState<{text: string, sender: "user" | "agent"}[]>([]);
-  const [isTyping, setIsTyping] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.title = "WhatsApp AI Agent for Restaurants | FoodService AI";
@@ -47,62 +43,6 @@ export default function LandingV2() {
 
   const toggleFAQ = (index: number) => {
     setOpenFAQ(openFAQ === index ? null : index);
-  };
-
-  const addMessage = (text: string, sender: "user" | "agent") => {
-    setMessages(prev => [...prev, { text, sender }]);
-  };
-
-  const simulateTyping = async (responses: string[], userMessage?: string) => {
-    if (userMessage) {
-      setTimeout(() => addMessage(userMessage, "user"), 500);
-    }
-
-    for (let i = 0; i < responses.length; i++) {
-      setIsTyping(true);
-      setTimeout(() => {
-        setIsTyping(false);
-        addMessage(responses[i], i % 2 === 1 && i > 0 ? "user" : "agent");
-      }, 1500 + (i * 2000));
-    }
-  };
-
-  const startRestaurantDemo = (scenarioId: string) => {
-    setMessages([]);
-    setIsTyping(false);
-    
-    const restaurantScenarios = {
-      "restaurant-busy-order": [
-        "Hi! Can I get 2 large pizzas for pickup?",
-        "Absolutely! What toppings would you like? I can have them ready in 25 minutes.",
-        "One pepperoni, one margherita please",
-        "Perfect! That's $28.50 total. Your order will be ready at 7:25 PM. We'll send you a pickup reminder!"
-      ],
-      "restaurant-menu-inquiry": [
-        "Do you have any gluten-free options?",
-        "Yes! We have gluten-free pasta, pizza crusts, and several salads. Our gluten-free menu is prepared in a separate area.",
-        "What about vegan options?",
-        "We offer vegan cheese for pizzas, plant-based pasta dishes, and our Mediterranean salad is naturally vegan. Would you like me to suggest something specific?"
-      ],
-      "restaurant-customer-inquiry": [
-        "I have a severe nut allergy. What can I safely order?",
-        "I completely understand your concern. Let me help you find safe options. We have detailed allergen information for all dishes.",
-        "Our grilled chicken, rice pilaf, and steamed vegetables are nut-free. I can also have the kitchen prepare your meal separately to avoid cross-contamination.",
-        "Thank you! That sounds perfect. Can I get the grilled chicken meal?",
-        "Absolutely! I'll add a note about your allergy and ensure extra care in preparation. Your meal will be ready in 20 minutes."
-      ]
-    };
-
-    const scenarioMessages = restaurantScenarios[scenarioId as keyof typeof restaurantScenarios] || [];
-    if (scenarioMessages.length > 0) {
-      simulateTyping(scenarioMessages);
-    }
-  };
-
-  const resetDemo = () => {
-    setMessages([]);
-    setSelectedScenario("");
-    setIsTyping(false);
   };
 
   return (
@@ -314,20 +254,19 @@ export default function LandingV2() {
         </div>
       </section>
 
-      {/* Restaurant Demo Section */}
-      <section ref={demoRef} className="py-20 bg-gradient-to-br from-gray-50 to-orange-50">
+      {/* Inbound Demo Section */}
+      <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 sm:mb-16">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 sm:mb-6">
-              See Our Restaurant AI in Action
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Try Our Restaurant AI Demo
             </h2>
-            <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto px-4 sm:px-0">
-              Experience how our AI handles real restaurant inquiries instantly. Click any scenario to see the conversation unfold.
+            <p className="text-xl text-gray-600">
+              Experience how our AI handles real restaurant inquiries instantly
             </p>
           </div>
-
-          {/* Demo Cards Layout */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 max-w-6xl mx-auto">
+          
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {[
               {
                 title: "Rush Hour Ordering",
@@ -337,7 +276,7 @@ export default function LandingV2() {
                 color: "bg-red-50 border-red-200"
               },
               {
-                title: "Menu Questions", 
+                title: "Menu Questions",
                 description: "See how AI answers pricing and ingredient questions instantly",
                 scenario: "restaurant-menu-inquiry",
                 icon: Utensils,
@@ -345,97 +284,51 @@ export default function LandingV2() {
               },
               {
                 title: "Picky Customer Questions",
-                description: "See how AI handles detailed ingredient and customization questions", 
+                description: "See how AI handles detailed ingredient and customization questions",
                 scenario: "restaurant-customer-inquiry",
                 icon: MessageSquare,
                 color: "bg-green-50 border-green-200"
               }
-            ].map((option, index) => (
-              <Card key={index} className={`p-4 lg:p-6 ${option.color} hover:shadow-lg transition-all duration-200`}>
-                <Button
-                  variant="outline"
-                  className="demo-button w-full text-left justify-start p-3 sm:p-4 h-auto hover:shadow-md transition-all duration-200 whitespace-normal overflow-hidden border-orange-200 hover:bg-orange-50"
-                  onClick={() => {
-                    setSelectedScenario(option.scenario);
-                    startRestaurantDemo(option.scenario);
-                  }}
-                >
-                  <div className="w-full overflow-hidden">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0">
-                        <option.icon className="w-5 h-5 text-white" />
-                      </div>
-                      <div className="font-semibold text-sm sm:text-base leading-tight break-words">{option.title}</div>
+            ].map((demo, index) => (
+              <Card key={index} className={`${demo.color} hover:shadow-lg transition-all duration-200 cursor-pointer group`}>
+                <CardContent className="p-6 text-center">
+                  <div className="mb-4">
+                    <div className="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                      <demo.icon className="w-8 h-8 text-white" />
                     </div>
-                    <div className="text-gray-600 text-xs sm:text-sm leading-tight break-words whitespace-normal pl-13">{option.description}</div>
+                    <h3 className="font-semibold text-lg mb-2">{demo.title}</h3>
+                    <p className="text-gray-600 text-sm mb-4">{demo.description}</p>
                   </div>
-                </Button>
+                  <Button
+                    onClick={async () => {
+                      try {
+                        const response = await fetch('/api/demo/trigger-scenario', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({
+                            scenario: demo.scenario,
+                            patientPhone: '+1234567890',
+                            patientName: 'Bella Vista Restaurant'
+                          })
+                        });
+                        
+                        if (response.ok) {
+                          alert('Demo started! Check WhatsApp for the conversation.');
+                        } else {
+                          alert('Demo temporarily unavailable. Please try again later.');
+                        }
+                      } catch (error) {
+                        alert('Demo temporarily unavailable. Please try again later.');
+                      }
+                    }}
+                    className="w-full bg-orange-500 hover:bg-orange-600 text-white"
+                  >
+                    Try Live Demo
+                  </Button>
+                </CardContent>
               </Card>
             ))}
           </div>
-
-          {/* Chat Interface */}
-          {messages.length > 0 && selectedScenario && (
-            <div className="mt-8 max-w-4xl mx-auto">
-              <div className="lg:sticky lg:top-8">
-                <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
-                  {/* WhatsApp Header */}
-                  <div className="bg-orange-500 text-white p-4 flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-orange-400 rounded-full flex items-center justify-center">
-                      <ChefHat className="text-white w-6 h-6" />
-                    </div>
-                    <div>
-                      <div className="font-semibold">RestaurantAI Agent</div>
-                      <div className="text-sm text-orange-100">Online • Always Available</div>
-                    </div>
-                  </div>
-
-                  {/* Chat Messages */}
-                  <div className="h-80 sm:h-96 overflow-y-auto p-3 sm:p-4 bg-gray-50">
-                    {messages.map((message, index) => (
-                      <div 
-                        key={index}
-                        className={`flex ${message.sender === "user" ? "justify-end" : "justify-start"} mb-3`}
-                        dir="ltr"
-                      >
-                        <div className={`max-w-[280px] sm:max-w-xs lg:max-w-md px-3 sm:px-4 py-2 rounded-lg ${
-                          message.sender === "user" 
-                            ? "bg-orange-500 text-white" 
-                            : "bg-white border border-gray-200 text-gray-800"
-                        }`}>
-                          <div dir="auto">{message.text}</div>
-                        </div>
-                      </div>
-                    ))}
-                    {isTyping && (
-                      <div className="flex justify-start mb-3" dir="ltr">
-                        <div className="bg-white border border-gray-200 text-gray-800 px-4 py-2 rounded-lg">
-                          <div className="typing-indicator">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                    <div ref={messagesEndRef} />
-                  </div>
-
-                  {/* Demo Controls */}
-                  <div className="p-4 bg-white border-t">
-                    <div className="text-center">
-                      <p className="text-sm text-gray-600 mb-3">
-                        This is a simulated conversation showing how our AI handles real restaurant inquiries.
-                      </p>
-                      <Button onClick={resetDemo} variant="outline" size="sm" className="border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white">
-                        Try Another Scenario
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
