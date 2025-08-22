@@ -202,12 +202,7 @@ export default function LandingV2() {
             </div>
           </div>
 
-          {/* Bottom text */}
-          <div className="text-center mt-8 sm:mt-12 px-4 sm:px-0">
-            <p className="text-gray-500 text-sm sm:text-base">
-              Thousands of successful patient conversations every month
-            </p>
-          </div>
+
         </div>
       </section>
 
