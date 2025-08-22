@@ -107,27 +107,28 @@ export default function LandingV2() {
                 </div>
                 <div className="space-y-4">
                   <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">What do you have for lunch specials?</p>
-                  </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-sm ml-auto">
-                    <img 
-                      src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=250&h=150&fit=crop&crop=center" 
-                      alt="Lunch Menu" 
-                      className="w-full h-24 object-cover rounded mb-2"
-                    />
-                    <p className="text-sm">Today's lunch specials: Grilled chicken sandwich + fries $11, Fish tacos (2) $13, or Pasta of the day $10!</p>
-                  </div>
-                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">I'll take the fish tacos for delivery</p>
+                    <p className="text-sm">Hello! Do you have any vegetarian options?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Excellent! Would you like to add chips and guac for $3 more? And what's your delivery address?</p>
+                    <p className="text-sm">Yes! We have falafel wraps, hummus plates, vegetarian pizza, and pasta primavera. What sounds good?</p>
                   </div>
                   <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Yes to the chips! 456 Pine Ave, thanks</p>
+                    <p className="text-sm">What's in the falafel wrap? Is it spicy?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Perfect! Fish tacos + chips & guac = $16 total. Delivery to 456 Pine Ave in 25-30 minutes!</p>
+                    <p className="text-sm">Falafel wrap has crispy falafel, lettuce, tomatoes, cucumbers, and tahini sauce in pita bread. Not spicy at all, very fresh!</p>
+                  </div>
+                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">Sounds perfect! How much is it and do you deliver to downtown?</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">Falafel wrap is 180₺. Yes, we deliver downtown - takes about 20-25 minutes. Would you like to add anything else?</p>
+                  </div>
+                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">Just the wrap, thanks. 58 Istiklal Avenue, I'll pay by card</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">Perfect! Falafel wrap to 58 Istiklal Avenue, card payment. Your order will arrive in 25 minutes!</p>
                   </div>
                 </div>
               </div>
@@ -247,7 +248,7 @@ export default function LandingV2() {
               Your AI Assistant Handles Orders While You Cook
             </h2>
             <p className="text-xl text-gray-600">
-              Watch how our AI takes orders and handles customers during your busiest hours
+              Watch how our AI answers customer questions, shows your menu, and takes complete orders with all delivery details
             </p>
           </div>
           
@@ -260,12 +261,12 @@ export default function LandingV2() {
                 </h3>
                 <div className="space-y-3">
                   {[
-                    "Takes takeout and delivery orders",
-                    "Answers menu and pricing questions", 
-                    "Handles reservations during rush hours",
-                    "Promotes daily specials automatically",
-                    "Manages customer complaints professionally",
-                    "Provides hours and directions instantly"
+                    "Shows actual menu with photos and prices",
+                    "Answers ingredient and dietary questions", 
+                    "Explains portion sizes and cooking methods",
+                    "Handles delivery area and timing inquiries",
+                    "Collects complete order and address details",
+                    "Confirms payment method and phone number"
                   ].map((scenario, index) => (
                     <div key={index} className="flex items-center gap-3">
                       <CheckCircle className="w-5 h-5 text-green-500" />
@@ -285,44 +286,59 @@ export default function LandingV2() {
                     <p className="text-sm text-gray-500">AI Assistant Active</p>
                   </div>
                 </div>
-                <div className="space-y-3 h-80 overflow-y-auto">
+                <div className="space-y-3 h-96 overflow-y-auto">
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Hi! Can I see your menu? I want to order some food for delivery.</p>
+                    <p className="text-sm">Hi! Are you guys open for delivery?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Of course! Here's our full menu:</p>
+                    <p className="text-sm">Yes! We're open until 11 PM for delivery. Would you like to see our menu?</p>
+                  </div>
+                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">Sure! What's your most popular dish?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-sm ml-auto">
                     <img 
-                      src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=300&h=200&fit=crop&crop=center" 
+                      src="@assets/image_1755841297313.png" 
                       alt="Restaurant Menu" 
-                      className="w-full h-32 object-cover rounded mb-2"
+                      className="w-full h-40 object-cover rounded mb-2"
                     />
-                    <p className="text-xs">🍕 Margherita Pizza - $16<br/>🍕 Pepperoni Pizza - $18<br/>🍔 Cheeseburger & Fries - $14<br/>🥗 Caesar Salad - $12<br/>🍗 Buffalo Wings (6pc) - $13</p>
+                    <p className="text-xs">Our shawarma is very popular! We have chicken (250₺), meat (320₺), and mixed (540₺). All served with rice, salad, and bread.</p>
                   </div>
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">I'll take 1 pepperoni pizza and 6 buffalo wings please</p>
+                    <p className="text-sm">What comes with the chicken shawarma exactly?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Great choice! That's $31 total. What size pizza - regular or large? (+$4 for large)</p>
+                    <p className="text-sm">Chicken shawarma comes with seasoned rice, fresh salad, pickles, garlic sauce, and pita bread. Very filling portion!</p>
                   </div>
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Large pizza please</p>
+                    <p className="text-sm">Is the chicken spicy? And how long for delivery?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Perfect! That's $35 total. What's your delivery address?</p>
+                    <p className="text-sm">The chicken has mild spices, not spicy. We can make it spicy if you want! Delivery takes 25-35 minutes to your area.</p>
                   </div>
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">123 Oak Street, Apt 2B</p>
+                    <p className="text-sm">Perfect! I'll take the chicken shawarma. Can I also get some of those appetizers?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Got it! Phone number for delivery? And how would you like to pay - cash or card?</p>
+                    <p className="text-sm">Great choice! We have hummus (205₺), baba ganoush (205₺), or mixed appetizer plate (235₺). Which would you like?</p>
                   </div>
                   <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">555-0123, I'll pay with card</p>
+                    <p className="text-sm">Mixed plate sounds good. What's the total and where do I pay?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Perfect! Your order is confirmed. Large pepperoni pizza + wings will be delivered to 123 Oak St in 35-40 minutes. You'll get a text with payment link!</p>
+                    <p className="text-sm">Chicken shawarma + mixed appetizers = 485₺ total. What's your delivery address? You can pay cash or card when it arrives.</p>
+                  </div>
+                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">124 Vatan Street, Apartment 5A. I'll pay cash please</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">Perfect! Your order is confirmed for 124 Vatan Street, Apt 5A. Total: 485₺ cash. Delivery in 30 minutes. Can I get your phone number?</p>
+                  </div>
+                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">0532 123 45 67</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">All set! We'll text you when the driver is on the way. Thanks for choosing us!</p>
                   </div>
                 </div>
               </div>
