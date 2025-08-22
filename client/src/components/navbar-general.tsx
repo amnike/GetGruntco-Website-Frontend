@@ -229,13 +229,12 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               Become Reseller
             </Link>
             
-            <Link 
-              href="/login" 
-              className="block py-2 text-gray-700 font-medium"
-              onClick={() => setIsMobileMenuOpen(false)}
+            <button
+              onClick={() => { window.location.href = 'https://app.trygrunt.co/'; setIsMobileMenuOpen(false); }}
+              className="block w-full text-left py-2 text-gray-700 font-medium"
             >
               Login
-            </Link>
+            </button>
           </div>
         </div>
       )}
