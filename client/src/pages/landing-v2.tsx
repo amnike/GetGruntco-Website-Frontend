@@ -132,14 +132,10 @@ export default function LandingV2() {
       {/* Stats Section - Copied exactly from main landing page */}
       <section className="py-12 sm:py-16 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Title */}
-          <div className="text-center mb-8 sm:mb-12">
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4 px-4 sm:px-0">
+          <div className="text-center mb-12">
+            <h3 className="text-sm font-medium text-gray-500 mb-8">
               Trusted by Leading Dental Practices
-            </h2>
-            <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-4 sm:px-0">
-              Join hundreds of practices already using our AI to handle patient inquiries and boost conversions
-            </p>
+            </h3>
           </div>
 
           {/* Scrolling Logos */}
