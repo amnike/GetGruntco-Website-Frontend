@@ -127,7 +127,7 @@ export default function LandingV2() {
                     <MessageSquare className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <p className="font-semibold">Mario's Italian Bistro</p>
+                    <p className="font-semibold">Street Food Inc</p>
                     <p className="text-sm text-gray-500">WhatsApp Business</p>
                   </div>
                 </div>
@@ -314,7 +314,7 @@ export default function LandingV2() {
                     <MessageSquare className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <p className="font-semibold">Bella Vista Restaurant</p>
+                    <p className="font-semibold">Street Food Inc</p>
                     <p className="text-sm text-gray-500">AI Assistant Active</p>
                   </div>
                 </div>
