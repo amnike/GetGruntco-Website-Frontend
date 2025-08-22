@@ -278,10 +278,10 @@ export default function LandingV2() {
                 color: "bg-orange-50 border-orange-200"
               },
               {
-                title: "Reservation Booking",
-                description: "Experience seamless table booking during peak hours",
-                scenario: "restaurant-reservation",
-                icon: Calendar,
+                title: "Picky Customer Questions",
+                description: "See how AI handles detailed ingredient and customization questions",
+                scenario: "restaurant-customer-inquiry",
+                icon: MessageSquare,
                 color: "bg-green-50 border-green-200"
               }
             ].map((demo, index) => (
