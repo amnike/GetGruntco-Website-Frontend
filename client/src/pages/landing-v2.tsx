@@ -300,24 +300,27 @@ export default function LandingV2() {
                     <p className="text-gray-600 text-sm mb-4">{demo.description}</p>
                   </div>
                   <Button
-                    onClick={() => {
-                      const url = `https://app.getgrunt.co/api/demo/trigger-scenario`;
-                      const payload = {
-                        scenario: demo.scenario,
-                        phone_number: '+1234567890', // Demo phone number
-                        business_name: 'Bella Vista Restaurant',
-                        business_type: 'restaurant'
-                      };
-                      
-                      fetch(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                      }).then(() => {
-                        alert('Demo started! Check WhatsApp for the conversation.');
-                      }).catch(() => {
+                    onClick={async () => {
+                      try {
+                        const response = await fetch('/api/demo/trigger-scenario', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({
+                            scenario: demo.scenario,
+                            phone_number: '+1234567890',
+                            business_name: 'Bella Vista Restaurant',
+                            business_type: 'restaurant'
+                          })
+                        });
+                        
+                        if (response.ok) {
+                          alert('Demo started! Check WhatsApp for the conversation.');
+                        } else {
+                          alert('Demo temporarily unavailable. Please try again later.');
+                        }
+                      } catch (error) {
                         alert('Demo temporarily unavailable. Please try again later.');
-                      });
+                      }
                     }}
                     className="w-full bg-orange-500 hover:bg-orange-600 text-white"
                   >
