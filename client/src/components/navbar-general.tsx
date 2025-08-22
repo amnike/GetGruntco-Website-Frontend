@@ -170,7 +170,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               Try Demo
             </Button>
             <button
-              onClick={() => window.location.href = '/login'}
+              onClick={() => window.location.href = 'https://app.trygrunt.co/'}
               className="hidden md:inline-flex items-center justify-center h-9 px-3 sm:px-4 text-sm sm:text-base font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 hover:border-gray-400 transition-colors duration-200"
             >
               Login
