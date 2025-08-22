@@ -43,6 +43,9 @@ export default function LandingV2() {
       // Start at top
       chatContainer.scrollTop = 0;
       
+      // Track visible messages for natural scrolling
+      let visibleMessages = 0;
+      
       // Animate messages sequentially from top to bottom
       messages.forEach((message, index) => {
         const delay = parseInt(message.getAttribute('data-delay') || '0');
@@ -50,21 +53,12 @@ export default function LandingV2() {
         setTimeout(() => {
           message.classList.remove('opacity-0');
           message.classList.add('opacity-100', 'transition-opacity', 'duration-500');
+          visibleMessages++;
           
-          // Only scroll down when new messages go below visible area
+          // Auto-scroll naturally as conversation grows
           setTimeout(() => {
-            const messageRect = message.getBoundingClientRect();
-            const containerRect = chatContainer.getBoundingClientRect();
-            
-            // If message is below visible area, scroll just enough to show it
-            if (messageRect.bottom > containerRect.bottom) {
-              const scrollAmount = messageRect.bottom - containerRect.bottom + 10;
-              chatContainer.scrollTo({
-                top: chatContainer.scrollTop + scrollAmount,
-                behavior: 'smooth'
-              });
-            }
-          }, 200);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+          }, 300);
         }, delay);
       });
       
@@ -131,11 +125,9 @@ export default function LandingV2() {
             </div>
             
             <div className="flex items-center space-x-3">
-              <ConsultationModal 
-                triggerText="Book Free Demo"
-                triggerClassName="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-medium"
-                industry="restaurant"
-              />
+              <Button className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-medium">
+                Book Free Demo
+              </Button>
             </div>
           </div>
         </div>
@@ -165,11 +157,9 @@ export default function LandingV2() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <ConsultationModal 
-                  triggerText="Start Free Trial"
-                  triggerClassName="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 text-lg font-semibold rounded-lg"
-                  industry="restaurant"
-                />
+                <Button className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 text-lg font-semibold rounded-lg">
+                  Start Free Trial
+                </Button>
                 <Button 
                   variant="outline" 
                   size="lg" 
@@ -199,7 +189,7 @@ export default function LandingV2() {
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-4 h-96 overflow-y-auto" id="hero-chat">
+                  <div className="space-y-4 max-h-96 overflow-y-auto" id="hero-chat">
                     <div className="bg-gray-100 rounded-lg p-3 max-w-xs opacity-0" data-delay="500">
                       <p className="text-sm">Hello, do you deliver to B15?</p>
                     </div>
