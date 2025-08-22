@@ -134,7 +134,7 @@ export default function LandingV2() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h3 className="text-sm font-medium text-gray-500 mb-8">
-              Trusted by Leading Dental Practices
+              Join hundreds of restaurants using our Sales AI
             </h3>
           </div>
 
