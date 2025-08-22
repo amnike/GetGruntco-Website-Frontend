@@ -4,10 +4,11 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Calendar, CheckCircle, ChefHat, ChevronDown, Clock, DollarSign, Globe, Mail, MessageSquare, Phone, Send, Shield, Star, TrendingUp, Users, Utensils } from "lucide-react";
 import { ConsultationModal } from "@/components/consultation-modal";
-import pearlDentalLogo from "@assets/image_1755402244316.png";
-import brightonSmilesLogo from "@assets/image_1755402266143.png";
-import koppelDentistryLogo from "@assets/image_1755402274658.png";
-import dentistreeDentalLogo from "@assets/image_1755402295301.png";
+import bLabanLogo from "@assets/image_1755847251555.png";
+import freshBurgerLogo from "@assets/image_1755847315924.png";
+import papaJohnsLogo from "@assets/image_1755847438623.png";
+import cinnambonLogo from "@assets/image_1755847451807.png";
+import broccarLogo from "@assets/image_1755847481711.png";
 
 export default function LandingV2() {
   const demoRef = useRef<HTMLDivElement>(null);
@@ -147,58 +148,72 @@ export default function LandingV2() {
               {/* First set of logos */}
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
                 <img
-                  src={pearlDentalLogo}
-                  alt="Pearl Dental Clinic"
+                  src={bLabanLogo}
+                  alt="B.Laban Restaurant"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
                 <img
-                  src={brightonSmilesLogo}
-                  alt="Brighton Smiles Clinic"
+                  src={freshBurgerLogo}
+                  alt="Fresh Burger"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
                 <img
-                  src={koppelDentistryLogo}
-                  alt="Koppel Dentistry"
+                  src={papaJohnsLogo}
+                  alt="Papa John's Pizza"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
                 <img
-                  src={dentistreeDentalLogo}
-                  alt="Dentistree Dental Clinic"
+                  src={cinnambonLogo}
+                  alt="Cinnabon"
+                  className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
+                />
+              </div>
+              <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
+                <img
+                  src={broccarLogo}
+                  alt="Broccar Restaurant"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               {/* Duplicate set for seamless loop */}
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
                 <img
-                  src={pearlDentalLogo}
-                  alt="Pearl Dental Clinic"
+                  src={bLabanLogo}
+                  alt="B.Laban Restaurant"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
                 <img
-                  src={brightonSmilesLogo}
-                  alt="Brighton Smiles Clinic"
+                  src={freshBurgerLogo}
+                  alt="Fresh Burger"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
                 <img
-                  src={koppelDentistryLogo}
-                  alt="Koppel Dentistry"
+                  src={papaJohnsLogo}
+                  alt="Papa John's Pizza"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
                 <img
-                  src={dentistreeDentalLogo}
-                  alt="Dentistree Dental Clinic"
+                  src={cinnambonLogo}
+                  alt="Cinnabon"
+                  className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
+                />
+              </div>
+              <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
+                <img
+                  src={broccarLogo}
+                  alt="Broccar Restaurant"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
