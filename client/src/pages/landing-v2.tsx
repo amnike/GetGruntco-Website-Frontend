@@ -4,6 +4,10 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Calendar, CheckCircle, ChefHat, Clock, DollarSign, Globe, Mail, MessageSquare, Phone, Send, Shield, Star, TrendingUp, Users, Utensils } from "lucide-react";
 import { ConsultationModal } from "@/components/consultation-modal";
+import pearlDentalLogo from "@assets/image_1755402244316.png";
+import brightonSmilesLogo from "@assets/image_1755402266143.png";
+import koppelDentistryLogo from "@assets/image_1755402274658.png";
+import dentistreeDentalLogo from "@assets/image_1755402295301.png";
 
 export default function LandingV2() {
   const demoRef = useRef<HTMLDivElement>(null);
@@ -125,73 +129,87 @@ export default function LandingV2() {
         </div>
       </section>
 
-      {/* Trusted by Leading Restaurants Section */}
-      <section className="py-16 bg-white">
+      {/* Stats Section - Copied exactly from main landing page */}
+      <section className="py-12 sm:py-16 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Title */}
           <div className="text-center mb-8 sm:mb-12">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4 px-4 sm:px-0">
-              Trusted by Leading Restaurant Groups
+              Trusted by Leading Dental Practices
             </h2>
             <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-4 sm:px-0">
-              From fine dining to fast casual, restaurants worldwide trust our AI to handle their customer communications
+              Join hundreds of practices already using our AI to handle patient inquiries and boost conversions
             </p>
           </div>
-          
-          {/* Restaurant Logos Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6 lg:gap-8 items-center justify-center max-w-6xl mx-auto w-full">
-            {/* McDonald's */}
-            <div className="flex flex-col items-center p-3 sm:p-4 lg:p-6 rounded-2xl bg-red-50 hover:bg-red-100 transition-colors duration-200">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-red-500 rounded-2xl flex items-center justify-center mb-2 sm:mb-3">
-                <span className="text-white font-bold text-lg sm:text-xl lg:text-2xl">M</span>
-              </div>
-              <span className="text-xs sm:text-sm font-semibold text-gray-900">McDonald's</span>
-            </div>
 
-            {/* Subway */}
-            <div className="flex flex-col items-center p-3 sm:p-4 lg:p-6 rounded-2xl bg-green-50 hover:bg-green-100 transition-colors duration-200">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-green-600 rounded-2xl flex items-center justify-center mb-2 sm:mb-3">
-                <span className="text-white font-bold text-sm sm:text-base lg:text-lg">SUB</span>
+          {/* Scrolling Logos */}
+          <div className="relative overflow-hidden">
+            <div className="flex animate-continuous-scroll">
+              {/* First set of logos */}
+              <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
+                <img
+                  src={pearlDentalLogo}
+                  alt="Pearl Dental Clinic"
+                  className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
+                />
               </div>
-              <span className="text-xs sm:text-sm font-semibold text-gray-900">Subway</span>
-            </div>
-
-            {/* Domino's */}
-            <div className="flex flex-col items-center p-3 sm:p-4 lg:p-6 rounded-2xl bg-blue-50 hover:bg-blue-100 transition-colors duration-200">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-2 sm:mb-3">
-                <div className="w-3 h-3 sm:w-4 sm:h-4 bg-white rounded-full mr-1"></div>
-                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-red-500 rounded-full"></div>
+              <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
+                <img
+                  src={brightonSmilesLogo}
+                  alt="Brighton Smiles Clinic"
+                  className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
+                />
               </div>
-              <span className="text-xs sm:text-sm font-semibold text-gray-900">Domino's</span>
-            </div>
-
-            {/* Starbucks */}
-            <div className="flex flex-col items-center p-3 sm:p-4 lg:p-6 rounded-2xl bg-green-50 hover:bg-green-100 transition-colors duration-200">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-green-700 rounded-2xl flex items-center justify-center mb-2 sm:mb-3">
-                <span className="text-white font-bold text-lg sm:text-xl lg:text-2xl">☕</span>
+              <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
+                <img
+                  src={koppelDentistryLogo}
+                  alt="Koppel Dentistry"
+                  className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
+                />
               </div>
-              <span className="text-xs sm:text-sm font-semibold text-gray-900">Starbucks</span>
-            </div>
-
-            {/* Pizza Hut */}
-            <div className="flex flex-col items-center p-3 sm:p-4 lg:p-6 rounded-2xl bg-red-50 hover:bg-red-100 transition-colors duration-200">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-red-600 rounded-2xl flex items-center justify-center mb-2 sm:mb-3">
-                <span className="text-white font-bold text-sm sm:text-base lg:text-lg">🍕</span>
+              <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
+                <img
+                  src={dentistreeDentalLogo}
+                  alt="Dentistree Dental Clinic"
+                  className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
+                />
               </div>
-              <span className="text-xs sm:text-sm font-semibold text-gray-900">Pizza Hut</span>
-            </div>
-
-            {/* Chipotle */}
-            <div className="flex flex-col items-center p-3 sm:p-4 lg:p-6 rounded-2xl bg-orange-50 hover:bg-orange-100 transition-colors duration-200">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 bg-orange-600 rounded-2xl flex items-center justify-center mb-2 sm:mb-3">
-                <span className="text-white font-bold text-sm sm:text-base lg:text-lg">🌯</span>
+              {/* Duplicate set for seamless loop */}
+              <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
+                <img
+                  src={pearlDentalLogo}
+                  alt="Pearl Dental Clinic"
+                  className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
+                />
               </div>
-              <span className="text-xs sm:text-sm font-semibold text-gray-900">Chipotle</span>
+              <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
+                <img
+                  src={brightonSmilesLogo}
+                  alt="Brighton Smiles Clinic"
+                  className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
+                />
+              </div>
+              <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
+                <img
+                  src={koppelDentistryLogo}
+                  alt="Koppel Dentistry"
+                  className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
+                />
+              </div>
+              <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
+                <img
+                  src={dentistreeDentalLogo}
+                  alt="Dentistree Dental Clinic"
+                  className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
+                />
+              </div>
             </div>
           </div>
 
-          <div className="text-center mt-8 sm:mt-12">
+          {/* Bottom text */}
+          <div className="text-center mt-8 sm:mt-12 px-4 sm:px-0">
             <p className="text-gray-500 text-sm sm:text-base">
-              Join 500+ restaurants already using AI to handle their customer communications
+              Thousands of successful patient conversations every month
             </p>
           </div>
         </div>
