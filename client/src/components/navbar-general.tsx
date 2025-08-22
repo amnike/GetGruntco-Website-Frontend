@@ -169,14 +169,12 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             >
               Try Demo
             </Button>
-            <Button 
+            <button
               onClick={() => window.location.href = '/login'}
-              variant="outline"
-              size="sm" 
-              className="hidden md:block border-gray-300 text-gray-700 hover:bg-gray-50 font-semibold px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl"
+              className="hidden md:inline-flex items-center justify-center h-9 px-3 sm:px-4 text-sm sm:text-base font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 hover:border-gray-400 transition-colors duration-200"
             >
               Login
-            </Button>
+            </button>
             
             {/* Mobile Menu Button */}
             <button
