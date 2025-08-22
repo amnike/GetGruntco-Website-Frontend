@@ -14,13 +14,22 @@ export default function LandingV2() {
   useEffect(() => {
     document.title = "WhatsApp AI Agent for Restaurants | FoodService AI";
     
-    // Auto-scroll animation for chat conversations
+    // Auto-scroll animation for chat conversations - starts from beginning
     const animateChat = (chatId: string) => {
       const chatContainer = document.getElementById(chatId);
       if (!chatContainer) return;
       
+      // Reset all messages to hidden first
       const messages = chatContainer.querySelectorAll('[data-delay]');
+      messages.forEach((message) => {
+        message.classList.add('opacity-0');
+        message.classList.remove('opacity-100');
+      });
       
+      // Reset scroll to top
+      chatContainer.scrollTop = 0;
+      
+      // Animate messages sequentially
       messages.forEach((message) => {
         const delay = parseInt(message.getAttribute('data-delay') || '0');
         
@@ -29,16 +38,29 @@ export default function LandingV2() {
           message.classList.add('opacity-100', 'transition-opacity', 'duration-500');
           
           // Auto scroll to keep conversation visible
-          if (chatContainer.scrollHeight > chatContainer.clientHeight) {
-            chatContainer.scrollTop = chatContainer.scrollHeight;
-          }
+          setTimeout(() => {
+            if (chatContainer.scrollHeight > chatContainer.clientHeight) {
+              chatContainer.scrollTo({
+                top: chatContainer.scrollHeight,
+                behavior: 'smooth'
+              });
+            }
+          }, 300);
         }, delay);
       });
+      
+      // Restart animation after completion
+      const maxDelay = Math.max(...Array.from(messages).map(m => parseInt(m.getAttribute('data-delay') || '0')));
+      setTimeout(() => {
+        animateChat(chatId);
+      }, maxDelay + 5000); // Restart 5 seconds after last message
     };
 
-    // Start animations for both chats
-    animateChat('hero-chat');
-    animateChat('demo-chat');
+    // Start animations for both chats from the beginning
+    setTimeout(() => {
+      animateChat('hero-chat');
+      animateChat('demo-chat');
+    }, 1000); // Small delay for page load
   }, []);
 
   const scrollToDemo = () => {
@@ -132,7 +154,7 @@ export default function LandingV2() {
                   </div>
                 </div>
                 <div className="space-y-4 h-96 overflow-y-auto" id="hero-chat">
-                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs opacity-0" data-delay="0">
+                  <div className="bg-gray-100 rounded-lg p-3 max-w-xs opacity-0" data-delay="500">
                     <p className="text-sm">Hello, do you deliver to B15?</p>
                   </div>
                   <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto opacity-0" data-delay="800">
