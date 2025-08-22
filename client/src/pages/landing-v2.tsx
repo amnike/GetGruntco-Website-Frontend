@@ -1,8 +1,8 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Calendar, CheckCircle, ChefHat, Clock, DollarSign, Globe, Mail, MessageSquare, Phone, Send, Shield, Star, TrendingUp, Users, Utensils } from "lucide-react";
+import { ArrowRight, Calendar, CheckCircle, ChefHat, ChevronDown, Clock, DollarSign, Globe, Mail, MessageSquare, Phone, Send, Shield, Star, TrendingUp, Users, Utensils } from "lucide-react";
 import { ConsultationModal } from "@/components/consultation-modal";
 import pearlDentalLogo from "@assets/image_1755402244316.png";
 import brightonSmilesLogo from "@assets/image_1755402266143.png";
@@ -14,6 +14,7 @@ export default function LandingV2() {
   const pricingRef = useRef<HTMLDivElement>(null);
   const testimonialsRef = useRef<HTMLDivElement>(null);
   const integrationsRef = useRef<HTMLDivElement>(null);
+  const [openFAQ, setOpenFAQ] = useState<number | null>(null);
 
   useEffect(() => {
     document.title = "WhatsApp AI Agent for Restaurants | FoodService AI";
@@ -38,6 +39,10 @@ export default function LandingV2() {
   const scrollToFAQ = () => {
     const faqSection = document.getElementById('faq-section');
     faqSection?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const toggleFAQ = (index: number) => {
+    setOpenFAQ(openFAQ === index ? null : index);
   };
 
   return (
@@ -808,11 +813,23 @@ export default function LandingV2() {
                 a: "Absolutely! The AI handles unlimited simultaneous conversations, so every customer gets instant responses even during your busiest dinner rush."
               }
             ].map((faq, index) => (
-              <Card key={index}>
-                <CardContent className="pt-6">
-                  <h3 className="font-semibold mb-2">{faq.q}</h3>
-                  <p className="text-gray-600">{faq.a}</p>
-                </CardContent>
+              <Card key={index} className="bg-gray-50 p-6">
+                <div 
+                  className="flex justify-between items-center cursor-pointer"
+                  onClick={() => toggleFAQ(index)}
+                >
+                  <h3 className="font-semibold">{faq.q}</h3>
+                  <ChevronDown 
+                    className={`w-5 h-5 text-gray-500 transition-transform ${
+                      openFAQ === index ? 'rotate-180' : ''
+                    }`}
+                  />
+                </div>
+                {openFAQ === index && (
+                  <div className="mt-4 pt-4 border-t border-gray-200">
+                    <p className="text-gray-600">{faq.a}</p>
+                  </div>
+                )}
               </Card>
             ))}
           </div>
