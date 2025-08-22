@@ -1,23 +1,58 @@
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
-import { MessageSquare } from "lucide-react";
+import { MessageSquare, ChevronDown } from "lucide-react";
 import { Link, useLocation } from "wouter";
+import { useState, useRef, useEffect } from "react";
 
 interface NavbarProps {
   onScrollToDemo?: () => void;
+  onScrollToPricing?: () => void;
+  onScrollToIntegrations?: () => void;
 }
 
-export function Navbar({ onScrollToDemo }: NavbarProps) {
+export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegrations }: NavbarProps) {
   const { t, language, setLanguage } = useLanguage();
   const [location] = useLocation();
   const isResellersPage = location === '/resellers';
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   const handleDemoClick = () => {
-    if (location === '/general') {
+    if (location === '/') {
       onScrollToDemo?.();
     } else {
-      // Navigate to general page and scroll to demo
-      window.location.href = '/general#demo-section';
+      // Navigate to home page and scroll to demo
+      window.location.href = '/#demo-section';
+    }
+  };
+
+  const handlePricingClick = () => {
+    if (location === '/') {
+      onScrollToPricing?.();
+    } else {
+      window.location.href = '/#pricing-section';
+    }
+  };
+
+  const handleIntegrationsClick = () => {
+    if (location === '/') {
+      onScrollToIntegrations?.();
+    } else {
+      window.location.href = '/#integrations-section';
     }
   };
 
@@ -26,7 +61,7 @@ export function Navbar({ onScrollToDemo }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4" dir="ltr">
           <div className="flex items-center space-x-2 sm:space-x-3">
-            <Link href="/general" className="flex items-center space-x-2 sm:space-x-3">
+            <Link href="/" className="flex items-center space-x-2 sm:space-x-3">
               <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center">
                 <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
               </div>
@@ -38,6 +73,51 @@ export function Navbar({ onScrollToDemo }: NavbarProps) {
           </div>
           
           <div className="hidden md:flex items-center space-x-6">
+            {/* Industries Dropdown */}
+            <div className="relative" ref={dropdownRef}>
+              <button
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium"
+              >
+                <span>Industries</span>
+                <ChevronDown className="w-4 h-4" />
+              </button>
+              
+              {isDropdownOpen && (
+                <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+                  <Link href="/dental" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                    Dental
+                  </Link>
+                  <Link href="/real-estate" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                    Real Estate
+                  </Link>
+                  <Link href="/restaurants" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                    Restaurants
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* View Pricing */}
+            <button
+              onClick={handlePricingClick}
+              className="text-gray-700 hover:text-gray-900 font-medium"
+            >
+              View Pricing
+            </button>
+
+            {/* Integrations */}
+            <button
+              onClick={handleIntegrationsClick}
+              className="text-gray-700 hover:text-gray-900 font-medium"
+            >
+              Integrations
+            </button>
+
+            {/* Become Resellers */}
+            <Link href="/resellers" className="text-gray-700 hover:text-gray-900 font-medium">
+              Become Resellers
+            </Link>
           </div>
           
           <div className="flex items-center space-x-2 sm:space-x-4">

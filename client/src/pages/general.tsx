@@ -53,7 +53,7 @@ export default function General() {
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden">
-      <Navbar onScrollToDemo={scrollToDemo} />
+      <Navbar onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} onScrollToIntegrations={scrollToIntegrations} />
 
       <HeroSectionGeneral onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
       <StatsSection />
