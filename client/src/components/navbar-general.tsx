@@ -2,7 +2,7 @@ import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { MessageSquare, ChevronDown } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 
 interface NavbarProps {
   onScrollToDemo?: () => void;
@@ -15,21 +15,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
   const [location] = useLocation();
   const isResellersPage = location === '/resellers';
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsDropdownOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
 
   const handleDemoClick = () => {
     if (location === '/') {
@@ -74,11 +59,12 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
           
           <div className="hidden md:flex items-center space-x-6">
             {/* Industries Dropdown */}
-            <div className="relative" ref={dropdownRef}>
-              <button
-                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium"
-              >
+            <div 
+              className="relative"
+              onMouseEnter={() => setIsDropdownOpen(true)}
+              onMouseLeave={() => setIsDropdownOpen(false)}
+            >
+              <button className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium">
                 <span>Industries</span>
                 <ChevronDown className="w-4 h-4" />
               </button>
