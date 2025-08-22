@@ -307,9 +307,8 @@ export default function LandingV2() {
                           headers: { 'Content-Type': 'application/json' },
                           body: JSON.stringify({
                             scenario: demo.scenario,
-                            phone_number: '+1234567890',
-                            business_name: 'Bella Vista Restaurant',
-                            business_type: 'restaurant'
+                            patientPhone: '+1234567890',
+                            patientName: 'Bella Vista Restaurant'
                           })
                         });
                         
