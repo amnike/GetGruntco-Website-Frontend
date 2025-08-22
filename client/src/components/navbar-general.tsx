@@ -1,6 +1,6 @@
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronDown, Stethoscope, Home, UtensilsCrossed } from "lucide-react";
+import { MessageSquare, ChevronDown, Stethoscope, Home, UtensilsCrossed, Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 
@@ -15,6 +15,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
   const [location] = useLocation();
   const isResellersPage = location === '/resellers';
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleDemoClick = () => {
     if (location === '/') {
@@ -124,11 +125,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             <Link href="/resellers" className="text-gray-700 hover:text-gray-900 font-medium">
               Become Reseller
             </Link>
-
-            {/* Login */}
-            <Link href="/login" className="text-gray-700 hover:text-gray-900 font-medium">
-              Login
-            </Link>
           </div>
           
           <div className="flex items-center space-x-2 sm:space-x-4">
@@ -173,9 +169,77 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             >
               Try Demo
             </Button>
+            <Button 
+              onClick={() => window.location.href = '/login'}
+              size="sm" 
+              className="hidden md:block border-2 border-black bg-white text-black hover:bg-gray-50 font-semibold px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl"
+            >
+              Login
+            </Button>
+            
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="md:hidden p-2 text-gray-700 hover:text-gray-900"
+            >
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Mobile Menu */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden bg-white border-t border-gray-200 shadow-lg">
+          <div className="px-4 py-3 space-y-3">
+            {/* Industries Mobile */}
+            <div>
+              <div className="font-medium text-gray-900 mb-2">Industries</div>
+              <div className="pl-4 space-y-2">
+                <Link href="/dental" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                  🩺 Dental
+                </Link>
+                <Link href="/real-estate" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                  🏠 Real Estate
+                </Link>
+                <Link href="/restaurants" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                  🍽️ Restaurants
+                </Link>
+              </div>
+            </div>
+            
+            <button
+              onClick={() => { handlePricingClick(); setIsMobileMenuOpen(false); }}
+              className="block w-full text-left py-2 text-gray-700 font-medium"
+            >
+              View Pricing
+            </button>
+            
+            <button
+              onClick={() => { handleIntegrationsClick(); setIsMobileMenuOpen(false); }}
+              className="block w-full text-left py-2 text-gray-700 font-medium"
+            >
+              Integrations
+            </button>
+            
+            <Link 
+              href="/resellers" 
+              className="block py-2 text-gray-700 font-medium"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Become Reseller
+            </Link>
+            
+            <Link 
+              href="/login" 
+              className="block py-2 text-gray-700 font-medium"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Login
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
