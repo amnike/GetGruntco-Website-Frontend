@@ -15,24 +15,17 @@ export default function LandingV2() {
   useEffect(() => {
     document.title = "WhatsApp AI Agent for Restaurants | FoodService AI";
     
-    // Preloader - wait for page to be ready
-    const initializePage = async () => {
-      // Wait a bit for all elements to render
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // Check if chat containers exist
-      const heroChat = document.getElementById('hero-chat');
-      const demoChat = document.getElementById('demo-chat');
-      
-      if (heroChat && demoChat) {
+    // Simple preloader - just wait a bit then start
+    const initializePage = () => {
+      setTimeout(() => {
         setIsLoading(false);
         
         // Start animations after preloader is done
         setTimeout(() => {
           animateChat('hero-chat');
           animateChat('demo-chat');
-        }, 500);
-      }
+        }, 300);
+      }, 1200);
     };
     
     // Auto-scroll animation for chat conversations - starts from top and builds down
@@ -316,8 +309,51 @@ export default function LandingV2() {
         </div>
       </section>
       
-      {/* Continue with the rest of the component... */}
-      <div>Rest of component will be added...</div>
+      {/* Restaurant Problems Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Stop Losing Orders During Rush Hours
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              While you're focused on cooking, customers are calling, messaging, and walking away when they can't reach you.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="p-6 text-center border-red-200 bg-red-50">
+              <div className="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Phone className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3 text-red-900">Missed Calls = Missed Revenue</h3>
+              <p className="text-red-700">
+                Every unanswered call during lunch and dinner rush is money walking out the door to competitors.
+              </p>
+            </Card>
+            
+            <Card className="p-6 text-center border-orange-200 bg-orange-50">
+              <div className="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Clock className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3 text-orange-900">Time Wasted on Repetitive Questions</h3>
+              <p className="text-orange-700">
+                "What's on the menu?" "Do you deliver?" "What's your address?" Same questions, every day, taking you away from cooking.
+              </p>
+            </Card>
+            
+            <Card className="p-6 text-center border-yellow-200 bg-yellow-50">
+              <div className="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Users className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3 text-yellow-900">Frustrated Customers</h3>
+              <p className="text-yellow-700">
+                Customers want instant responses. When they don't get them, they order from somewhere else.
+              </p>
+            </Card>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
