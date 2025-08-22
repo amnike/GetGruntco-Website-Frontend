@@ -192,108 +192,6 @@ export default function LandingV2() {
         </div>
       </section>
 
-      {/* Restaurant Multi-Platform Section */}
-      <section ref={integrationsRef} className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Connect All Your Customer Channels
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              One AI agent takes orders and handles customer questions while you focus on cooking and service.
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-12">
-            {[
-              { name: "WhatsApp", icon: MessageSquare, color: "bg-green-100 text-green-600" },
-              { name: "Phone", icon: Phone, color: "bg-blue-100 text-blue-600" },
-              { name: "Website", icon: Globe, color: "bg-purple-100 text-purple-600" },
-              { name: "Email", icon: Mail, color: "bg-red-100 text-red-600" },
-            ].map((platform, index) => (
-              <div key={index} className="text-center group">
-                <div className={`w-16 h-16 ${platform.color} rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-200`}>
-                  <platform.icon className="w-8 h-8" />
-                </div>
-                <p className="font-medium text-gray-700">{platform.name}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center">
-            <Button onClick={scrollToDemo} size="lg" className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4">
-              See Live Restaurant Demo
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Restaurant Demo Section */}
-      <section ref={demoRef} className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Your AI Assistant Handles Orders While You Cook
-            </h2>
-            <p className="text-xl text-gray-600">
-              Watch how our AI takes orders and handles customers during your busiest hours
-            </p>
-          </div>
-          
-          <div className="bg-white rounded-2xl shadow-xl p-8 max-w-4xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-8">
-              <div>
-                <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
-                  <ChefHat className="w-5 h-5 text-orange-500" />
-                  Handles Everything While You're Busy
-                </h3>
-                <div className="space-y-3">
-                  {[
-                    "Takes takeout and delivery orders",
-                    "Answers menu and pricing questions", 
-                    "Handles reservations during rush hours",
-                    "Promotes daily specials automatically",
-                    "Manages customer complaints professionally",
-                    "Provides hours and directions instantly"
-                  ].map((scenario, index) => (
-                    <div key={index} className="flex items-center gap-3">
-                      <CheckCircle className="w-5 h-5 text-green-500" />
-                      <span className="text-gray-700">{scenario}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              
-              <div className="bg-gray-50 rounded-xl p-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
-                    <MessageSquare className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <p className="font-semibold">Bella Vista Restaurant</p>
-                    <p className="text-sm text-gray-500">AI Assistant Active</p>
-                  </div>
-                </div>
-                <div className="space-y-3 h-64 overflow-y-auto">
-                  <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">Hi! Can I order 3 burgers and fries for pickup? I tried calling but you were busy.</p>
-                  </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Of course! Would you like our classic cheeseburgers or do you want to try today's special BBQ bacon burger?</p>
-                  </div>
-                  <div className="bg-white rounded-lg p-3 max-w-xs">
-                    <p className="text-sm">2 classic and 1 BBQ bacon sounds perfect!</p>
-                  </div>
-                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
-                    <p className="text-sm">Great choice! That's $31.50 total. Your order will be ready in 15 minutes. I'll send you a pickup notification!</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Inbound Demo Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -403,6 +301,108 @@ export default function LandingV2() {
                         <Send className="w-5 h-5" />
                       </button>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Restaurant Multi-Platform Section */}
+      <section ref={integrationsRef} className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Connect All Your Customer Channels
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              One AI agent takes orders and handles customer questions while you focus on cooking and service.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-12">
+            {[
+              { name: "WhatsApp", icon: MessageSquare, color: "bg-green-100 text-green-600" },
+              { name: "Phone", icon: Phone, color: "bg-blue-100 text-blue-600" },
+              { name: "Website", icon: Globe, color: "bg-purple-100 text-purple-600" },
+              { name: "Email", icon: Mail, color: "bg-red-100 text-red-600" },
+            ].map((platform, index) => (
+              <div key={index} className="text-center group">
+                <div className={`w-16 h-16 ${platform.color} rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-200`}>
+                  <platform.icon className="w-8 h-8" />
+                </div>
+                <p className="font-medium text-gray-700">{platform.name}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Button onClick={scrollToDemo} size="lg" className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4">
+              See Live Restaurant Demo
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Restaurant Demo Section */}
+      <section ref={demoRef} className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Your AI Assistant Handles Orders While You Cook
+            </h2>
+            <p className="text-xl text-gray-600">
+              Watch how our AI takes orders and handles customers during your busiest hours
+            </p>
+          </div>
+          
+          <div className="bg-white rounded-2xl shadow-xl p-8 max-w-4xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-8">
+              <div>
+                <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
+                  <ChefHat className="w-5 h-5 text-orange-500" />
+                  Handles Everything While You're Busy
+                </h3>
+                <div className="space-y-3">
+                  {[
+                    "Takes takeout and delivery orders",
+                    "Answers menu and pricing questions", 
+                    "Handles reservations during rush hours",
+                    "Promotes daily specials automatically",
+                    "Manages customer complaints professionally",
+                    "Provides hours and directions instantly"
+                  ].map((scenario, index) => (
+                    <div key={index} className="flex items-center gap-3">
+                      <CheckCircle className="w-5 h-5 text-green-500" />
+                      <span className="text-gray-700">{scenario}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="bg-gray-50 rounded-xl p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                    <MessageSquare className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <p className="font-semibold">Bella Vista Restaurant</p>
+                    <p className="text-sm text-gray-500">AI Assistant Active</p>
+                  </div>
+                </div>
+                <div className="space-y-3 h-64 overflow-y-auto">
+                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">Hi! Can I order 3 burgers and fries for pickup? I tried calling but you were busy.</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">Of course! Would you like our classic cheeseburgers or do you want to try today's special BBQ bacon burger?</p>
+                  </div>
+                  <div className="bg-white rounded-lg p-3 max-w-xs">
+                    <p className="text-sm">2 classic and 1 BBQ bacon sounds perfect!</p>
+                  </div>
+                  <div className="bg-orange-500 text-white rounded-lg p-3 max-w-xs ml-auto">
+                    <p className="text-sm">Great choice! That's $31.50 total. Your order will be ready in 15 minutes. I'll send you a pickup notification!</p>
                   </div>
                 </div>
               </div>
