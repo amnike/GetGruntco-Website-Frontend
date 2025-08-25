@@ -9,6 +9,69 @@ interface FAQItem {
   category: string;
 }
 
+const popularQuestions: FAQItem[] = [
+  {
+    id: "ai-vs-human",
+    question: "Won't customers know they're talking to AI instead of a real person?",
+    answer: "Our AI is designed to feel natural and conversational. Most customers don't initially realize they're speaking with AI because the responses are contextual, helpful, and human-like. When they do find out, they're usually impressed by how helpful and available it is 24/7. Studies show customers actually prefer instant AI responses over waiting hours for human replies.",
+    category: "Popular"
+  },
+  {
+    id: "replace-human-touch",
+    question: "Can AI really replace the human touch my customers expect?",
+    answer: "Sales AI doesn't replace human connection - it enhances it. The AI handles initial inquiries, qualifies leads, and books appointments so you can focus your human time on high-value conversations and closing deals. You can take over any conversation at any time. Think of it as your most reliable team member who handles the repetitive work so you can focus on building relationships.",
+    category: "Popular"
+  },
+  {
+    id: "ai-mistakes",
+    question: "What if the AI makes mistakes or says something wrong?",
+    answer: "Our AI is trained specifically for your business with your approved responses. You can review and update all AI responses before launch. The AI stays within defined guidelines and escalates complex situations to you. You can monitor all conversations in real-time and jump in anytime. We also provide continuous optimization to improve responses based on your feedback.",
+    category: "Popular"
+  },
+  {
+    id: "too-expensive",
+    question: "Isn't this just another expensive tool I don't really need?",
+    answer: "Consider this: how much revenue do you lose from missed calls, delayed responses, and leads that go cold? Most businesses see ROI within the first month. You're not buying a tool - you're hiring a sales team member who works 24/7 for less than minimum wage, never takes breaks, and consistently follows your sales process. The real question is: can you afford NOT to capture every opportunity?",
+    category: "Popular"
+  },
+  {
+    id: "too-complicated",
+    question: "I'm not tech-savvy. Will this be too complicated for me?",
+    answer: "If you can use WhatsApp, you can use our platform. We handle all the technical setup, integration, and training. You get a simple dashboard that's as easy as checking your messages. Our team provides hands-on setup, training, and ongoing support. You don't need any technical knowledge - we make it completely turnkey for you.",
+    category: "Popular"
+  },
+  {
+    id: "lose-control",
+    question: "I don't want to lose control of my customer conversations.",
+    answer: "You maintain complete control. You can monitor all conversations, update responses anytime, take over any chat instantly, and set exactly what the AI can and cannot do. You get real-time notifications for important conversations. The AI follows your rules and escalates when needed. It's like having an assistant who asks for guidance - you're always in charge.",
+    category: "Popular"
+  },
+  {
+    id: "customers-prefer-humans",
+    question: "My customers prefer talking to real people, not robots.",
+    answer: "Your customers prefer getting quick, helpful answers to their questions. When they message at 9 PM and get instant help booking their appointment, they're thrilled. The AI doesn't replace human interaction - it makes sure humans are available when customers actually need them. Many customers actually prefer the efficiency and availability of AI for simple inquiries.",
+    category: "Popular"
+  },
+  {
+    id: "what-if-breaks",
+    question: "What happens if the system goes down or breaks?",
+    answer: "We have enterprise-grade reliability with 99.9% uptime. If there's ever an issue, messages automatically route to you directly so you never miss anything. We monitor the system 24/7 and have instant backup systems. You also get real-time alerts if anything needs attention. Your business never stops, even if technology hiccups.",
+    category: "Popular"
+  },
+  {
+    id: "need-speak-person",
+    question: "I need to speak with someone before making this decision.",
+    answer: "We understand this is an important decision for your business. While our Help Center answers most questions, you can always contact our team directly. However, many business owners find they get faster answers here and can try our demo immediately to see exactly how it works for their industry. Why not try the demo first, then contact us with any specific questions?",
+    category: "Popular"
+  },
+  {
+    id: "too-busy-learn",
+    question: "I'm too busy running my business to learn another system.",
+    answer: "That's exactly why you need this. You're too busy to manually respond to every inquiry, but too busy to miss opportunities. Setup takes one conversation with our team - we do everything for you. Once it's running, it saves you hours every week by handling repetitive customer questions automatically. It's designed for busy business owners who want results without the work.",
+    category: "Popular"
+  }
+];
+
 const faqData: FAQItem[] = [
   // What is Grunt
   {
@@ -234,6 +297,7 @@ const faqData: FAQItem[] = [
 ];
 
 const categories = [
+  { id: "Popular", icon: MessageSquare, color: "bg-red-500" },
   { id: "Getting Started", icon: MessageSquare, color: "bg-blue-500" },
   { id: "Technical", icon: Settings, color: "bg-purple-500" },
   { id: "Setup", icon: Zap, color: "bg-green-500" },
@@ -250,7 +314,9 @@ export default function HelpCenter() {
   const [openFAQ, setOpenFAQ] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
 
-  const filteredFAQs = faqData.filter(faq => {
+  const allFAQs = [...popularQuestions, ...faqData];
+  
+  const filteredFAQs = allFAQs.filter(faq => {
     const matchesCategory = !selectedCategory || faq.category === selectedCategory;
     const matchesSearch = !searchTerm || 
       faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -357,12 +423,12 @@ export default function HelpCenter() {
                     </div>
                     <span className="font-medium">All Questions</span>
                     <span className={`ml-auto text-sm ${!selectedCategory ? 'text-white/80' : 'text-gray-500'}`}>
-                      {faqData.length}
+                      {allFAQs.length}
                     </span>
                   </button>
                   
                   {categories.map((category) => {
-                    const count = faqData.filter(faq => faq.category === category.id).length;
+                    const count = allFAQs.filter(faq => faq.category === category.id).length;
                     const isSelected = selectedCategory === category.id;
                     const IconComponent = category.icon;
                     
