@@ -125,6 +125,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             <Link href="/resellers" className="text-gray-700 hover:text-gray-900 font-medium">
               Become Reseller
             </Link>
+
+            {/* Help Center */}
+            <Link href="/help-center" className="text-gray-700 hover:text-gray-900 font-medium">
+              Help Center
+            </Link>
           </div>
           
           <div className="flex items-center space-x-2 sm:space-x-4">
@@ -227,6 +232,14 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Become Reseller
+            </Link>
+            
+            <Link 
+              href="/help-center" 
+              className="block py-2 text-gray-700 font-medium"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Help Center
             </Link>
             
             <button

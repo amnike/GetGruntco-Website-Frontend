@@ -8,6 +8,7 @@ import Landing from "@/pages/landing";
 import LandingV2 from "@/pages/landing-v2";
 import RealEstate from "@/pages/real-estate";
 import General from "@/pages/general";
+import HelpCenter from "@/pages/help-center";
 import Checkout from "@/pages/checkout";
 import CheckoutV2 from "@/pages/checkout-v2";
 
@@ -21,6 +22,7 @@ function Router() {
       <Route path="/dental" component={Landing} />
       <Route path="/restaurants" component={LandingV2} />
       <Route path="/real-estate" component={RealEstate} />
+      <Route path="/help-center" component={HelpCenter} />
       <Route path="/checkout" component={Checkout} />
       <Route path="/checkout-v2" component={CheckoutV2} />
       <Route path="/re-checkout" component={Checkout} />
