@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/navbar-general";
 import { ChevronDown, ChevronRight, MessageSquare, Shield, Zap, Users, Phone, Download, FileText, Settings, Globe, CreditCard, BarChart } from "lucide-react";
 import { useState } from "react";
+import { ContactModal } from "@/components/contact-modal";
 
 interface FAQItem {
   id: string;
@@ -313,6 +314,7 @@ export default function HelpCenter() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [openFAQ, setOpenFAQ] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   const allFAQs = [...popularQuestions, ...faqData];
   
@@ -532,8 +534,9 @@ export default function HelpCenter() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
-              onClick={() => window.location.href = 'https://app.trygrunt.co/'}
+              onClick={() => setIsContactModalOpen(true)}
               className="bg-primary hover:bg-primary/90 text-white font-semibold px-8 py-4 rounded-xl text-lg transition-colors"
+              data-testid="button-contact-support"
             >
               Contact Support
             </button>
@@ -571,6 +574,12 @@ export default function HelpCenter() {
           </div>
         </div>
       </footer>
+
+      {/* Contact Modal */}
+      <ContactModal 
+        isOpen={isContactModalOpen} 
+        onClose={() => setIsContactModalOpen(false)} 
+      />
     </div>
   );
 }

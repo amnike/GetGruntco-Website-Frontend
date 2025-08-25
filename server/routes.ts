@@ -6,6 +6,7 @@ import { db } from "./db";
 import { storage } from "./storage";
 import { eq } from "drizzle-orm";
 import sgMail from '@sendgrid/mail';
+import { sendContactEmail } from './contact';
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
