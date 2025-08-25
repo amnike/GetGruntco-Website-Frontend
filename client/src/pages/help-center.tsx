@@ -13,7 +13,7 @@ const popularQuestions: FAQItem[] = [
   {
     id: "ai-vs-human",
     question: "Won't customers know they're talking to AI instead of a real person?",
-    answer: "Our AI is designed to feel natural and conversational. Most customers don't initially realize they're speaking with AI because the responses are contextual, helpful, and human-like. When they do find out, they're usually impressed by how helpful and available it is 24/7. Studies show customers actually prefer instant AI responses over waiting hours for human replies.",
+    answer: "We're not replacing you - we're empowering you. The AI is designed to do the selling for you to get customers lined up for you to pull the trigger. You have full control of every conversation and can take it over whenever you want. This is built to sell your products and services for you even when you're too busy traveling, sleeping, or taking personal time off. You just sit back and watch your AI agents sell to hundreds of potential customers at once, sounding exactly like the best version of yourself.",
     category: "Popular"
   },
   {
