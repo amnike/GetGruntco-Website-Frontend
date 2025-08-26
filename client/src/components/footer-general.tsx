@@ -140,10 +140,12 @@ export function FooterGeneral({
               </li>
               <li>
                 <a 
-                  href="/general#demo-section"
+                  href="https://statuspage.incident.io/grunt-ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
                 >
-                  Live Chat
+                  System Status
                 </a>
               </li>
             </ul>
