@@ -98,3 +98,41 @@ export type Consultation = typeof consultations.$inferSelect;
 export type InsertConsultation = z.infer<typeof insertConsultationSchema>;
 export type PricingPlan = typeof pricingPlans.$inferSelect;
 export type InsertPricingPlan = z.infer<typeof insertPricingPlanSchema>;
+
+// Status page schema
+export const statusIncidents = pgTable("status_incidents", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  status: text("status").notNull(), // 'investigating', 'identified', 'monitoring', 'resolved'
+  impact: text("impact").notNull(), // 'minor', 'major', 'critical'
+  component: text("component").notNull(), // 'api', 'whatsapp', 'dashboard', 'payments', 'integrations'
+  startedAt: timestamp("started_at").notNull(),
+  resolvedAt: timestamp("resolved_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const statusUpdates = pgTable("status_updates", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  incidentId: varchar("incident_id").references(() => statusIncidents.id).notNull(),
+  message: text("message").notNull(),
+  status: text("status").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertStatusIncidentSchema = createInsertSchema(statusIncidents).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertStatusUpdateSchema = createInsertSchema(statusUpdates).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type StatusIncident = typeof statusIncidents.$inferSelect;
+export type InsertStatusIncident = z.infer<typeof insertStatusIncidentSchema>;
+export type StatusUpdate = typeof statusUpdates.$inferSelect;
+export type InsertStatusUpdate = z.infer<typeof insertStatusUpdateSchema>;

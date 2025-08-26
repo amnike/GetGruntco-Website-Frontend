@@ -11,6 +11,7 @@ import General from "@/pages/general";
 import HelpCenter from "@/pages/help-center";
 import Checkout from "@/pages/checkout";
 import CheckoutV2 from "@/pages/checkout-v2";
+import StatusPage from "@/pages/status";
 
 import Resellers from "@/pages/resellers";
 import NotFound from "@/pages/not-found";
@@ -27,6 +28,7 @@ function Router() {
       <Route path="/checkout-v2" component={CheckoutV2} />
       <Route path="/re-checkout" component={Checkout} />
       <Route path="/resellers" component={Resellers} />
+      <Route path="/status" component={StatusPage} />
       <Route component={NotFound} />
     </Switch>
   );
