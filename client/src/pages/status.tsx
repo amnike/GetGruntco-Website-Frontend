@@ -6,6 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { Calendar, ChevronLeft, ChevronRight, Clock, AlertTriangle, CheckCircle, XCircle, Activity } from "lucide-react";
 import { format, subDays, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, isSameMonth, addMonths, subMonths } from "date-fns";
 import { Navbar } from "@/components/navbar-general";
+import { SubscribeModal } from "@/components/subscribe-modal";
 
 // Mock data for the last 1.5 years of service
 const generateStatusData = () => {
@@ -232,6 +233,7 @@ export default function StatusPage() {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [showHistory, setShowHistory] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [showSubscribeModal, setShowSubscribeModal] = useState(false);
   
   const { incidents, components } = generateStatusData();
   const recentIncidents = incidents.filter(i => 
@@ -435,46 +437,134 @@ export default function StatusPage() {
 
   if (showHistory) {
     return (
-      <div className="min-h-screen bg-gray-50">
-        <Navbar />
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {/* Header */}
-          <div className="mb-12">
-            <Button 
-              variant="ghost" 
-              onClick={() => setShowHistory(false)}
-              className="mb-6"
-              data-testid="button-back-to-status"
-            >
-              <ChevronLeft className="w-4 h-4 mr-2" />
-              Back to Status
-            </Button>
-            <div className="text-center">
-              <h1 className="text-4xl font-bold text-gray-900 mb-2">Grunt Status History</h1>
-              <p className="text-xl text-gray-600">Explore detailed incident history and service timeline</p>
+      <div className="min-h-screen bg-white">
+        <div className="border-b bg-white sticky top-0 z-10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div className="flex items-center justify-between">
+              <h1 className="text-2xl font-bold">Grunt</h1>
+              <Button 
+                onClick={() => setShowSubscribeModal(true)}
+                variant="outline"
+                className="bg-gray-100 hover:bg-gray-200 text-gray-800"
+                data-testid="button-subscribe-updates"
+              >
+                Subscribe to updates
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {/* Breadcrumb */}
+          <div className="mb-8">
+            <div className="flex items-center text-sm text-gray-500 mb-4">
+              <button 
+                onClick={() => setShowHistory(false)}
+                className="text-gray-500 hover:text-gray-700"
+                data-testid="button-back-to-status"
+              >
+                Grunt
+              </button>
+              <span className="mx-2">/</span>
+              <span>History</span>
             </div>
           </div>
 
           {/* History Navigation */}
-          <div className="bg-white rounded-lg shadow-lg border p-6 mb-8">
-            <div className="flex items-center justify-center space-x-6">
-              <h2 className="text-xl font-semibold text-gray-900">History Timeline</h2>
-              <div className="flex items-center space-x-3 text-gray-600 bg-gray-50 rounded-lg px-4 py-2">
-                <ChevronLeft className="w-4 h-4" />
-                <span className="font-medium">{format(subMonths(new Date(), 3), "MMM yyyy")}</span>
-                <span>-</span>
-                <span className="font-medium">{format(new Date(), "MMM yyyy")}</span>
-                <ChevronRight className="w-4 h-4" />
+          <div className="mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
+              <h2 className="text-xl font-semibold text-gray-900 mb-4 sm:mb-0">History</h2>
+              <div className="flex items-center space-x-2 text-gray-600">
+                <Button variant="ghost" size="sm">
+                  <ChevronLeft className="w-4 h-4" />
+                </Button>
+                <span className="text-sm">{format(subMonths(new Date(), 3), "MMM yyyy")} - {format(new Date(), "MMM yyyy")}</span>
+                <Button variant="ghost" size="sm">
+                  <ChevronRight className="w-4 h-4" />
+                </Button>
               </div>
             </div>
           </div>
 
-          {/* Calendar and Incident Details */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {renderCalendarView()}
-            {renderSelectedDateIncidents()}
+          {/* Timeline View */}
+          <div className="space-y-8">
+            {/* Current Month */}
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-6">{format(new Date(), "MMMM")}</h3>
+              <div className="space-y-4">
+                {recentIncidents.slice(0, 3).map((incident, index) => {
+                  const dayOfMonth = format(new Date(incident.startedAt), "d");
+                  const dayName = format(new Date(incident.startedAt), "EEE");
+                  const time = format(new Date(incident.startedAt), "h:mm a");
+                  
+                  return (
+                    <div key={incident.id} className="flex items-start space-x-4 py-4">
+                      <div className="flex-shrink-0 text-right w-16">
+                        <div className="text-2xl font-bold text-gray-900">{dayOfMonth}</div>
+                        <div className="text-xs text-gray-500 uppercase">{dayName}</div>
+                      </div>
+                      <div className={`w-1 h-16 rounded-full ${
+                        incident.impact === "critical" ? "bg-red-500" :
+                        incident.impact === "major" ? "bg-orange-500" :
+                        "bg-yellow-500"
+                      }`} />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <h4 className="font-medium text-gray-900 mb-1">{incident.title}</h4>
+                            {incident.status === "resolved" ? (
+                              <p className="text-sm text-gray-500 mb-2">This incident has been resolved.</p>
+                            ) : (
+                              <p className="text-sm text-gray-600 mb-2">{incident.description}</p>
+                            )}
+                          </div>
+                          <span className="text-sm text-gray-500 ml-4">{time}</span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Previous Months */}
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-6">{format(subMonths(new Date(), 1), "MMMM")}</h3>
+              <div className="space-y-4">
+                {incidents.slice(3, 8).map((incident, index) => {
+                  const dayOfMonth = format(new Date(incident.startedAt), "d");
+                  const dayName = format(new Date(incident.startedAt), "EEE");
+                  const time = format(new Date(incident.startedAt), "h:mm a");
+                  
+                  return (
+                    <div key={incident.id} className="flex items-start space-x-4 py-4">
+                      <div className="flex-shrink-0 text-right w-16">
+                        <div className="text-2xl font-bold text-gray-900">{dayOfMonth}</div>
+                        <div className="text-xs text-gray-500 uppercase">{dayName}</div>
+                      </div>
+                      <div className={`w-1 h-16 rounded-full ${
+                        incident.impact === "critical" ? "bg-red-500" :
+                        incident.impact === "major" ? "bg-orange-500" :
+                        "bg-yellow-500"
+                      }`} />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <h4 className="font-medium text-gray-900 mb-1">{incident.title}</h4>
+                            <p className="text-sm text-gray-500 mb-2">This incident has been resolved.</p>
+                          </div>
+                          <span className="text-sm text-gray-500 ml-4">{time}</span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
+
+        <SubscribeModal open={showSubscribeModal} onClose={() => setShowSubscribeModal(false)} />
       </div>
     );
   }
@@ -485,9 +575,10 @@ export default function StatusPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Grunt Status</h1>
-          <p className="text-xl text-gray-600 mb-6">Real-time service status and uptime monitoring</p>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">Grunt</h1>
+          <p className="text-xl text-gray-600 mb-6">Service status and uptime monitoring</p>
           <Button 
+            onClick={() => setShowSubscribeModal(true)}
             variant="outline"
             className="bg-white hover:bg-gray-50"
             data-testid="button-subscribe-updates"
@@ -497,32 +588,39 @@ export default function StatusPage() {
         </div>
 
         {/* Current Status */}
-        <Card className={`mb-12 shadow-lg ${
-          currentStatus.status === "operational" ? "bg-green-50 border-green-200" :
-          currentStatus.status === "critical" ? "bg-red-50 border-red-200" :
-          currentStatus.status === "major" ? "bg-orange-50 border-orange-200" :
-          "bg-yellow-50 border-yellow-200"
+        <div className={`mb-12 rounded-lg border-2 p-6 ${
+          currentStatus.status === "operational" 
+            ? "bg-green-50 border-green-300" 
+            : currentStatus.status === "critical" 
+            ? "bg-red-50 border-red-300" 
+            : currentStatus.status === "major" 
+            ? "bg-orange-50 border-orange-300" 
+            : "bg-yellow-50 border-yellow-300"
         }`}>
-          <CardContent className="py-8 px-8">
-            <div className="flex flex-col items-center text-center space-y-4">
-              {currentStatus.status === "operational" ? (
-                <CheckCircle className="w-12 h-12 text-green-600" />
-              ) : currentStatus.status === "critical" ? (
-                <XCircle className="w-12 h-12 text-red-600" />
-              ) : currentStatus.status === "major" ? (
-                <AlertTriangle className="w-12 h-12 text-orange-600" />
-              ) : (
-                <Clock className="w-12 h-12 text-yellow-600" />
-              )}
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                  {currentStatus.message}
-                </h2>
-                <p className="text-gray-600 text-lg">{currentStatus.description}</p>
-              </div>
+          <div className="flex items-center space-x-3">
+            {currentStatus.status === "operational" ? (
+              <CheckCircle className="w-6 h-6 text-green-600 flex-shrink-0" />
+            ) : currentStatus.status === "critical" ? (
+              <XCircle className="w-6 h-6 text-red-600 flex-shrink-0" />
+            ) : currentStatus.status === "major" ? (
+              <AlertTriangle className="w-6 h-6 text-orange-600 flex-shrink-0" />
+            ) : (
+              <Clock className="w-6 h-6 text-yellow-600 flex-shrink-0" />
+            )}
+            <div>
+              <h2 className={`text-lg font-semibold mb-1 ${
+                currentStatus.status === "operational" ? "text-green-800" : "text-gray-900"
+              }`}>
+                {currentStatus.message}
+              </h2>
+              <p className={`text-sm ${
+                currentStatus.status === "operational" ? "text-green-700" : "text-gray-600"
+              }`}>
+                {currentStatus.description}
+              </p>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
         {/* System Status */}
         <div className="mb-12">
@@ -625,6 +723,8 @@ export default function StatusPage() {
             </div>
           </div>
         )}
+
+        <SubscribeModal open={showSubscribeModal} onClose={() => setShowSubscribeModal(false)} />
 
         {/* Footer */}
         <div className="mt-16 pt-8 border-t text-center">
