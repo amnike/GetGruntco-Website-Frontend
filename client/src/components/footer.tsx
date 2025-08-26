@@ -42,7 +42,7 @@ export function Footer({
       links: [
         { textKey: "footer-help" as const, href: "#" },
         { textKey: "footer-contact" as const, href: "#" },
-        { textKey: "footer-status" as const, href: "#" },
+        { textKey: "footer-status" as const, href: "https://statuspage.incident.io/grunt-ai" },
       ] as FooterLink[],
     },
   ];
@@ -97,11 +97,14 @@ export function Footer({
                           </button>
                         </ConsultationModal>
                       ) : link.textKey === 'footer-status' ? (
-                        <StatusModal>
-                          <button className="hover:text-white transition-colors duration-200 text-left">
-                            {t(link.textKey)}
-                          </button>
-                        </StatusModal>
+                        <a 
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-white transition-colors duration-200"
+                        >
+                          {t(link.textKey)}
+                        </a>
                       ) : link.text && link.href ? (
                         <a 
                           href={link.href} 
@@ -109,12 +112,12 @@ export function Footer({
                         >
                           {link.text}
                         </a>
-                      ) : ['footer-features', 'footer-pricing', 'footer-demo', 'footer-integrations', 'footer-help'].includes(link.textKey) ? (
+                      ) : ['footer-features', 'footer-pricing', 'footer-demo', 'footer-integrations', 'footer-help'].includes(link.textKey || '') ? (
                         <button 
                           onClick={handleLinkClick}
                           className="hover:text-white transition-colors duration-200 text-left"
                         >
-                          {t(link.textKey)}
+                          {link.textKey && t(link.textKey)}
                         </button>
                       ) : (
                         <a 
