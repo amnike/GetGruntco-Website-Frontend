@@ -122,10 +122,126 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const result = await response.json();
+
+      // Track demo request as lead with Facebook Conversion API
+      if (facebookAPI) {
+        try {
+          const clientIp = req.ip || req.connection.remoteAddress;
+          const userAgent = req.get('User-Agent');
+          const eventSourceUrl = req.get('Referer');
+          
+          await facebookAPI.trackLead({
+            phone: patientPhone,
+            clientIp,
+            userAgent,
+            eventSourceUrl,
+            value: 50 // Demo requests are valuable leads
+          });
+        } catch (trackingError) {
+          console.error('Facebook tracking error (non-critical):', trackingError);
+        }
+      }
+
       res.json(result);
     } catch (error) {
       console.error('Error calling external API:', error);
       res.status(500).json({ error: 'Failed to trigger scenario' });
+    }
+  });
+
+  // Consultation booking endpoint
+  app.post("/api/consultations", async (req, res) => {
+    try {
+      const { name, email, phone, practiceName, interest, preferredDate, preferredTime } = req.body;
+      
+      if (!name || !email || !phone) {
+        return res.status(400).json({ 
+          success: false, 
+          message: "Name, email and phone are required" 
+        });
+      }
+
+      // Track consultation booking as high-value lead with Facebook Conversion API
+      if (facebookAPI) {
+        try {
+          const clientIp = req.ip || req.connection.remoteAddress;
+          const userAgent = req.get('User-Agent');
+          const eventSourceUrl = req.get('Referer');
+          
+          await facebookAPI.trackLead({
+            email,
+            phone,
+            clientIp,
+            userAgent,
+            eventSourceUrl,
+            value: 200 // Consultation bookings are high-value leads
+          });
+        } catch (trackingError) {
+          console.error('Facebook tracking error (non-critical):', trackingError);
+        }
+      }
+
+      // Here you could save to database if needed
+      // const consultation = await storage.createConsultation(req.body);
+      
+      res.json({ 
+        success: true, 
+        message: "Consultation request submitted successfully!" 
+      });
+    } catch (error) {
+      console.error("Error processing consultation:", error);
+      res.status(500).json({ 
+        success: false, 
+        message: "Failed to submit consultation request. Please try again." 
+      });
+    }
+  });
+
+  // Reseller consultation booking endpoint  
+  app.post("/api/reseller-consultations", async (req, res) => {
+    try {
+      const { name, email, phone, businessName, businessType, experience, targetRevenue, preferredDate, preferredTime } = req.body;
+      
+      if (!name || !email || !phone) {
+        return res.status(400).json({ 
+          success: false, 
+          message: "Name, email and phone are required" 
+        });
+      }
+
+      // Track reseller consultation booking as very high-value lead with Facebook Conversion API
+      if (facebookAPI) {
+        try {
+          const clientIp = req.ip || req.connection.remoteAddress;
+          const userAgent = req.get('User-Agent');
+          const eventSourceUrl = req.get('Referer');
+          
+          await facebookAPI.trackLead({
+            email,
+            phone,
+            clientIp,
+            userAgent,
+            eventSourceUrl,
+            value: 500 // Reseller partnerships are very high-value leads
+          });
+        } catch (trackingError) {
+          console.error('Facebook tracking error (non-critical):', trackingError);
+        }
+      }
+
+      // Here you could save to database if needed
+      // const resellerConsultation = await storage.createResellerConsultation(req.body);
+      
+      res.json({ 
+        success: true, 
+        message: "Reseller consultation request submitted successfully!" 
+      });
+    } catch (error) {
+      console.error("Error processing reseller consultation:", error);
+      res.status(500).json({ 
+        success: false, 
+        message: "Failed to submit reseller consultation request. Please try again." 
+      });
     }
   });
 
