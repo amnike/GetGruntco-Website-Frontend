@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/hooks/use-language";
+import FacebookPixel from "@/components/facebook-pixel";
 import Landing from "@/pages/landing";
 import LandingV2 from "@/pages/landing-v2";
 import RealEstate from "@/pages/real-estate";
@@ -35,11 +36,14 @@ function Router() {
 }
 
 function App() {
+  const pixelId = import.meta.env.VITE_FACEBOOK_PIXEL_ID;
+  
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
         <TooltipProvider>
           <Toaster />
+          {pixelId && <FacebookPixel pixelId={pixelId} />}
           <Router />
         </TooltipProvider>
       </LanguageProvider>

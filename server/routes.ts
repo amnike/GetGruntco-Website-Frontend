@@ -7,6 +7,7 @@ import { storage } from "./storage";
 import { eq } from "drizzle-orm";
 import sgMail from '@sendgrid/mail';
 import { sendContactEmail } from './contact';
+import { FacebookConversionAPI } from './facebook-api';
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
@@ -19,6 +20,15 @@ if (process.env.SENDGRID_API_KEY) {
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
   apiVersion: "2025-07-30.basil",
 });
+
+// Initialize Facebook Conversion API if credentials are available
+let facebookAPI: FacebookConversionAPI | null = null;
+if (process.env.FACEBOOK_ACCESS_TOKEN && process.env.FACEBOOK_PIXEL_ID) {
+  facebookAPI = new FacebookConversionAPI(
+    process.env.FACEBOOK_ACCESS_TOKEN,
+    process.env.FACEBOOK_PIXEL_ID
+  );
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
@@ -52,6 +62,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = insertLeadSchema.parse(req.body);
       const lead = await storage.createLead(validatedData);
+      
+      // Track lead with Facebook Conversion API
+      if (facebookAPI) {
+        const clientIp = req.ip || req.connection.remoteAddress;
+        const userAgent = req.get('User-Agent');
+        const eventSourceUrl = req.get('Referer');
+        
+        await facebookAPI.trackLead({
+          email: lead.email || undefined,
+          phone: lead.phone || undefined,
+          clientIp,
+          userAgent,
+          eventSourceUrl
+        });
+      }
+      
       res.json(lead);
     } catch (error) {
       console.error("Error creating lead:", error);
@@ -695,6 +721,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
           // Continue anyway - don't fail the request due to email issues
         }
       }
+
+      // Track contact form lead with Facebook Conversion API
+      if (facebookAPI) {
+        try {
+          const clientIp = req.ip || req.connection.remoteAddress;
+          const userAgent = req.get('User-Agent');
+          const eventSourceUrl = req.get('Referer');
+          
+          await facebookAPI.trackLead({
+            email,
+            phone,
+            clientIp,
+            userAgent,
+            eventSourceUrl
+          });
+        } catch (trackingError) {
+          console.error('Facebook tracking error (non-critical):', trackingError);
+        }
+      }
       
       res.json({ 
         success: true, 
@@ -718,6 +763,102 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching pricing plans:", error);
       res.status(500).json({ error: "Failed to fetch pricing plans" });
+    }
+  });
+
+  // Facebook Conversion API endpoints
+  app.post("/api/facebook/track-purchase", async (req, res) => {
+    try {
+      const { value, currency, email, phone, fbc, fbp, eventId } = req.body;
+      
+      if (!facebookAPI) {
+        return res.status(400).json({ error: "Facebook Conversion API not configured" });
+      }
+
+      const clientIp = req.ip || req.connection.remoteAddress;
+      const userAgent = req.get('User-Agent');
+      const eventSourceUrl = req.get('Referer');
+
+      const success = await facebookAPI.trackPurchase({
+        value: parseFloat(value),
+        currency: currency || 'USD',
+        email,
+        phone,
+        clientIp,
+        userAgent,
+        eventSourceUrl,
+        fbc,
+        fbp,
+        eventId
+      });
+
+      res.json({ success });
+    } catch (error) {
+      console.error("Error tracking Facebook purchase:", error);
+      res.status(500).json({ error: "Failed to track purchase" });
+    }
+  });
+
+  app.post("/api/facebook/track-lead", async (req, res) => {
+    try {
+      const { email, phone, fbc, fbp, value, eventId } = req.body;
+      
+      if (!facebookAPI) {
+        return res.status(400).json({ error: "Facebook Conversion API not configured" });
+      }
+
+      const clientIp = req.ip || req.connection.remoteAddress;
+      const userAgent = req.get('User-Agent');
+      const eventSourceUrl = req.get('Referer');
+
+      const success = await facebookAPI.trackLead({
+        email,
+        phone,
+        clientIp,
+        userAgent,
+        eventSourceUrl,
+        fbc,
+        fbp,
+        value: value ? parseFloat(value) : undefined,
+        eventId
+      });
+
+      res.json({ success });
+    } catch (error) {
+      console.error("Error tracking Facebook lead:", error);
+      res.status(500).json({ error: "Failed to track lead" });
+    }
+  });
+
+  app.post("/api/facebook/track-initiate-checkout", async (req, res) => {
+    try {
+      const { value, currency, email, phone, fbc, fbp, eventId } = req.body;
+      
+      if (!facebookAPI) {
+        return res.status(400).json({ error: "Facebook Conversion API not configured" });
+      }
+
+      const clientIp = req.ip || req.connection.remoteAddress;
+      const userAgent = req.get('User-Agent');
+      const eventSourceUrl = req.get('Referer');
+
+      const success = await facebookAPI.trackInitiateCheckout({
+        value: value ? parseFloat(value) : undefined,
+        currency: currency || 'USD',
+        email,
+        phone,
+        clientIp,
+        userAgent,
+        eventSourceUrl,
+        fbc,
+        fbp,
+        eventId
+      });
+
+      res.json({ success });
+    } catch (error) {
+      console.error("Error tracking Facebook InitiateCheckout:", error);
+      res.status(500).json({ error: "Failed to track checkout initiation" });
     }
   });
 

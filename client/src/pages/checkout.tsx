@@ -14,6 +14,7 @@ import { loadStripe } from '@stripe/stripe-js';
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { trackEvent, trackInitiateCheckout, trackPurchase } from "@/components/facebook-pixel";
 
 if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
   throw new Error('VITE_STRIPE_PUBLIC_KEY environment variable is required');
@@ -82,7 +83,25 @@ function PaymentForm({
         });
         setIsProcessing(false);
       } else {
-        // Payment succeeded - send all emails
+        // Payment succeeded - track purchase with Facebook Pixel
+        const purchaseData = trackPurchase(amount, 'USD', {
+          content_type: 'product'
+        });
+        
+        // Send to Conversion API for server-side tracking
+        try {
+          await apiRequest("POST", "/api/facebook/track-purchase", {
+            value: amount,
+            currency: 'USD',
+            email: customerData.email,
+            phone: customerData.phone,
+            ...purchaseData
+          });
+        } catch (error) {
+          console.log('Facebook server tracking error (non-critical):', error);
+        }
+        
+        // Send all emails
         try {
           // Send confirmation email to customer
           await apiRequest("POST", "/api/send-payment-emails", {
@@ -183,6 +202,26 @@ export default function Checkout() {
     try {
       // Find the actual plan object using the selectedPlan ID
       const currentPlan = plans.find(p => p.id === selectedPlan) || plans[0];
+      
+      // Track checkout initiation with Facebook Pixel
+      const initData = trackInitiateCheckout({
+        value: setupFeeDiscounted,
+        currency: 'USD',
+        content_type: 'product'
+      });
+      
+      // Send to Conversion API for server-side tracking
+      try {
+        await apiRequest("POST", "/api/facebook/track-initiate-checkout", {
+          value: setupFeeDiscounted,
+          currency: 'USD',
+          email: formData.email,
+          phone: formData.phone,
+          ...initData
+        });
+      } catch (error) {
+        console.log('Facebook server tracking error (non-critical):', error);
+      }
       
       const response = await apiRequest("POST", "/api/create-payment-setup", {
         customer_info: {

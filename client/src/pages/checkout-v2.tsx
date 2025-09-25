@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import type { PricingPlan } from "@shared/schema";
+import { trackEvent, trackInitiateCheckout, trackPurchase } from "@/components/facebook-pixel";
 
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
@@ -37,7 +38,7 @@ interface FormData {
 }
 
 // Payment form component
-function PaymentForm({ amount }: { amount: number }) {
+function PaymentForm({ amount, contactData }: { amount: number, contactData: { email: string, phone: string } }) {
   const stripe = useStripe();
   const elements = useElements();
   const [isProcessing, setIsProcessing] = useState(false);
@@ -51,6 +52,13 @@ function PaymentForm({ amount }: { amount: number }) {
     }
 
     setIsProcessing(true);
+
+    // Save contact data to sessionStorage before redirect
+    try {
+      sessionStorage.setItem('checkout-contact-data', JSON.stringify(contactData));
+    } catch (error) {
+      console.error('Error saving contact data:', error);
+    }
 
     const { error } = await stripe.confirmPayment({
       elements,
@@ -97,6 +105,30 @@ export default function CheckoutV2() {
   const [errors, setErrors] = useState<string[]>([]);
   const [clientSecret, setClientSecret] = useState("");
   const [paymentSuccess, setPaymentSuccess] = useState(false);
+  
+  // Check URL for success parameter on mount
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('success') === 'true' && !paymentSuccess) {
+      // Restore contact data from sessionStorage for tracking
+      const savedContactData = sessionStorage.getItem('checkout-contact-data');
+      if (savedContactData) {
+        try {
+          const contactData = JSON.parse(savedContactData);
+          handlePaymentSuccessWithContactData({ status: 'succeeded' }, contactData);
+          // Clean up stored data
+          sessionStorage.removeItem('checkout-contact-data');
+        } catch (error) {
+          console.error('Error parsing stored contact data:', error);
+          handlePaymentSuccess({ status: 'succeeded' });
+        }
+      } else {
+        handlePaymentSuccess({ status: 'succeeded' });
+      }
+      // Clean up URL parameters
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  }, []);
   const { toast } = useToast();
   
   // Get plan from URL params, default to Professional plan
@@ -139,6 +171,26 @@ export default function CheckoutV2() {
       // Find the actual plan object using the selectedPlan ID
       const currentPlan = plans.find(p => p.id === selectedPlan) || plans[0];
       
+      // Track checkout initiation with Facebook Pixel
+      const initData = trackInitiateCheckout({
+        value: setupFeeDiscounted,
+        currency: 'USD',
+        content_type: 'product'
+      });
+      
+      // Send to Conversion API for server-side tracking
+      try {
+        await apiRequest("POST", "/api/facebook/track-initiate-checkout", {
+          value: setupFeeDiscounted,
+          currency: 'USD',
+          email: formData.email,
+          phone: formData.phone,
+          ...initData
+        });
+      } catch (error) {
+        console.log('Facebook server tracking error (non-critical):', error);
+      }
+      
       const response = await apiRequest("POST", "/api/create-payment-setup", {
         customer_info: {
           name: `${formData.firstName} ${formData.lastName}`,
@@ -171,9 +223,49 @@ export default function CheckoutV2() {
     }
   };
 
-  const handlePaymentSuccess = (paymentIntent: any) => {
+  const handlePaymentSuccess = async (paymentIntent: any) => {
+    // Track purchase with Facebook Pixel
+    const purchaseData = trackPurchase(setupFeeDiscounted, 'USD', {
+      content_type: 'product'
+    });
+    
+    // Send to Conversion API for server-side tracking
+    try {
+      await apiRequest("POST", "/api/facebook/track-purchase", {
+        value: setupFeeDiscounted,
+        currency: 'USD',
+        email: formData.email,
+        phone: formData.phone,
+        ...purchaseData
+      });
+    } catch (error) {
+      console.log('Facebook server tracking error (non-critical):', error);
+    }
+    
     setPaymentSuccess(true);
     // Could redirect to success page here
+  };
+
+  const handlePaymentSuccessWithContactData = async (paymentIntent: any, contactData: any) => {
+    // Track purchase with Facebook Pixel
+    const purchaseData = trackPurchase(setupFeeDiscounted, 'USD', {
+      content_type: 'product'
+    });
+    
+    // Send to Conversion API for server-side tracking with restored contact data
+    try {
+      await apiRequest("POST", "/api/facebook/track-purchase", {
+        value: setupFeeDiscounted,
+        currency: 'USD',
+        email: contactData.email,
+        phone: contactData.phone,
+        ...purchaseData
+      });
+    } catch (error) {
+      console.log('Facebook server tracking error (non-critical):', error);
+    }
+    
+    setPaymentSuccess(true);
   };
 
   const [formData, setFormData] = useState<FormData>({
@@ -636,7 +728,10 @@ export default function CheckoutV2() {
                     {/* Payment Form */}
                     {clientSecret && (
                       <Elements stripe={stripePromise} options={{ clientSecret }}>
-                        <PaymentForm amount={setupFeeDiscounted} />
+                        <PaymentForm 
+                          amount={setupFeeDiscounted} 
+                          contactData={{ email: formData.email, phone: formData.phone }}
+                        />
                       </Elements>
                     )}
                   </>
