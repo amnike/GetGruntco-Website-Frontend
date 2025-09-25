@@ -1,0 +1,238 @@
+Send Events Through the API
+Once you have an access token, choose which events you want to send from your server, build your payload and make requests. Your payload will include information about the events and parameters you want to send.
+Make a POST Request
+To send new events, make a POST request to this API's /events edge from this path: https://graph.facebook.com/{API_VERSION}/{PIXEL_ID}/events?access_token={TOKEN}.
+When you post to this edge, Facebook creates new server events.
+Learn More
+Resources
+List of Standard Events
+Event Parameters
+User Data Parameters
+Custom Data Parameters
+Build a Payload
+See how your payload should be structured and check for any structural errors by using the Payload Helper to create a sample payload for your events.
+{
+"data": [
+{
+"event_name": "Purchase",
+"event_time": 1758841289,
+"action_source": "website",
+"user_data": {
+"em": [
+"7b17fb0bd173f625b58636fb796407c22b3d16fc78302d79f0fd30c2fc2fc068"
+],
+"ph": [
+null
+]
+},
+"attribution_data": {
+"attribution_share": "0.3"
+},
+"custom_data": {
+"currency": "USD",
+"value": "142.52"
+},
+"original_event_data": {
+"event_name": "Purchase",
+"event_time": 1758841289
+}
+}
+]
+}
+Include Selected Events and Parameters in Your Payload
+Your colleague has defined the required events and parameters for a complete Conversions API set up.
+Set Up Contact Event
+A telephone/SMS, email, chat or other type of contact between a customer and your business.
+Event Parameters
+Event Time
+Event Name
+Event Source URL
+Action Source
+Event ID
+Customer Information Parameters
+State
+Client User Agent - Do Not Hash
+Email
+First Name
+City
+Zip Code
+Country
+Phone
+Set Up Complete registration Event
+A submission of information by a customer in exchange for a service provided by your business (example: sign up for email subscription).
+Event Parameters
+Event Time
+Event Name
+Event Source URL
+Action Source
+Event ID
+Customer Information Parameters
+Email
+Phone
+Last Name
+First Name
+City
+State
+Zip Code
+Country
+Client User Agent - Do Not Hash
+Set Up Find location Event
+When a person finds one of your locations via web or app, with an intention to visit (example: searching for a product and finding it at one of your local stores).
+Event Parameters
+Event Time
+Event Name
+Event Source URL
+Action Source
+Customer Information Parameters
+Client User Agent - Do Not Hash
+Set Up View content Event
+A visit to a content page you care about, such as a product page, landing page or article. Information about the page viewed can be passed to Facebook for use in dynamic ads.
+Event Parameters
+Event Time
+Event Name
+Event Source URL
+Action Source
+Customer Information Parameters
+Client User Agent - Do Not Hash
+Set Up Add payment info Event
+The addition of customer payment information during a checkout process.
+Event Parameters
+Event Time
+Event Name
+Event Source URL
+Action Source
+Event ID
+Customer Information Parameters
+Email
+Phone
+Last Name
+First Name
+City
+State
+Zip Code
+Country
+Client User Agent - Do Not Hash
+Set Up Lead Event
+A submission of information by a customer with the understanding that they may be contacted at a later date by your business.
+Event Parameters
+Event Time
+Event Name
+Event Source URL
+Action Source
+Event ID
+Customer Information Parameters
+Email
+Phone
+Last Name
+First Name
+City
+State
+Zip Code
+Country
+Client User Agent - Do Not Hash
+Set Up Schedule Event
+The booking of an appointment to visit one of your locations.
+Event Parameters
+Event Time
+Event Name
+Event Source URL
+Action Source
+Event ID
+Customer Information Parameters
+Email
+Phone
+Last Name
+First Name
+City
+State
+Zip Code
+Country
+Client User Agent - Do Not Hash
+Set Up Initiate checkout Event
+The start of a checkout process.
+Event Parameters
+Event Time
+Event Name
+Event Source URL
+Action Source
+Event ID
+Customer Information Parameters
+Email
+Phone
+Last Name
+First Name
+City
+State
+Zip Code
+Country
+Client User Agent - Do Not Hash
+Set Up Purchase Event
+The completion of a purchase, usually signified by receiving order/purchase confirmation or a transaction receipt.
+Event Parameters
+Event Time
+Event Name
+Event Source URL
+Action Source
+Event ID
+Currency
+Value
+Customer Information Parameters
+Email
+Phone
+Last Name
+First Name
+City
+State
+Zip Code
+Country
+Client User Agent - Do Not Hash
+Set Up Subscribe Event
+The start of a paid subscription for a product or service you offer.
+Event Parameters
+Event Time
+Event Name
+Event Source URL
+Action Source
+Customer Information Parameters
+Client User Agent - Do Not Hash
+Set Up Start trial Event
+The start of a free trial of a product or service you offer (example: trial subscription).
+Event Parameters
+Event Time
+Event Name
+Event Source URL
+Action Source
+Event ID
+Customer Information Parameters
+Email
+Phone
+Last Name
+First Name
+City
+State
+Zip Code
+Country
+Client User Agent - Do Not Hash
+Event Transaction Time
+The event_time parameter is the event transaction time. The specified time may be earlier than the time you send the event to Facebook. If the event_time is greater than 7 days in the past, we return an error for the entire request and process no events. Learn More
+Deduplicating Pixel and Server Events
+Facebook tries to deduplicate identical events sent through both the Meta Pixel and the Conversions API. We determine if events are identical based on their event ID and event name. Learn More
+Batching Events
+You can send up to 1,000 events in data. However, for optimal performance, we recommend sending events as soon as they occur. If any event you send within a batch is invalid, we reject the entire batch. Learn More
+Test Your Events
+Use a test ID to send test events directly from your server to verify that they're received correctly by Facebook.
+Learn More
+Debug Conversions API Issues
+Step 3: Don't forget to monitor your event metrics
+Once you've sent enough data through the Conversions API, you'll be able to monitor 3 metrics that indicate the health of your events. Monitoring each metric lets you see how it's performing and how you can help improve its results with best practices, which can lead to better ad performance and help lower your cost per result.
+Event match quality
+This metric shows how effective your customer information may be at matching event instances to a Facebook account.
+Rate of deduplication
+This metric shows the percentage of events from the pixel and the Conversions API that were deduplicated to achieve accurate counting.
+Data freshness
+This metric shows the delay between the time the event occurred and when we received it to evaluate how likely a person is to take your desired action after seeing your ad.
+Conversions API event coverage
+Sending the same events from both browser and server gives you more accurate data, so you can improve audience targeting and help lower your cost per result.
+Visit the Help Center to learn more about each metric and its best practices. To see each metric, go to its tab in an event details page.
+Finish Implementation
+Close this guide and notify your marketing partner that you've completed Conversions API implementation.
