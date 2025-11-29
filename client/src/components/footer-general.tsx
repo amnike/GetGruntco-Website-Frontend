@@ -156,15 +156,12 @@ export function FooterGeneral({
         <div className="border-t border-gray-800 mt-8 sm:mt-12 pt-6 sm:pt-8">
           <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
             <div className="flex flex-wrap justify-center sm:justify-start items-center space-x-4 sm:space-x-6 text-xs sm:text-sm text-gray-500">
-              <a href="/privacy" className="hover:text-gray-300 transition-colors duration-200">
+              <Link href="/privacy" className="hover:text-gray-300 transition-colors duration-200">
                 Privacy Policy
-              </a>
-              <a href="/terms" className="hover:text-gray-300 transition-colors duration-200">
+              </Link>
+              <Link href="/terms" className="hover:text-gray-300 transition-colors duration-200">
                 Terms of Service
-              </a>
-              <a href="/cookies" className="hover:text-gray-300 transition-colors duration-200">
-                Cookie Policy
-              </a>
+              </Link>
             </div>
             <div className="text-xs sm:text-sm text-gray-500">
               Made with ❤️ by the Grunt team

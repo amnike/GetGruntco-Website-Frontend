@@ -15,6 +15,8 @@ import CheckoutV2 from "@/pages/checkout-v2";
 import StatusPage from "@/pages/status";
 
 import Resellers from "@/pages/resellers";
+import Privacy from "@/pages/privacy";
+import Terms from "@/pages/terms";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -30,6 +32,8 @@ function Router() {
       <Route path="/re-checkout" component={Checkout} />
       <Route path="/resellers" component={Resellers} />
       <Route path="/status" component={StatusPage} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/terms" component={Terms} />
       <Route component={NotFound} />
     </Switch>
   );
