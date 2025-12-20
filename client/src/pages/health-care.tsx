@@ -3,7 +3,7 @@ import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 
-import { HeroSectionGeneral } from "@/components/hero-section-general";
+import { HeroSectionHealthcare } from "@/components/hero-section-healthcare";
 import { StatsSection } from "@/components/stats-section";
 import { ProblemSectionGeneral } from "@/components/problem-section-general";
 import { LiveChatPreview } from "@/components/live-chat-preview";
@@ -55,7 +55,7 @@ export default function HealthCare() {
     <div className="min-h-screen w-full overflow-x-hidden">
       <Navbar onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} onScrollToIntegrations={scrollToIntegrations} />
 
-      <HeroSectionGeneral onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
+      <HeroSectionHealthcare onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
       <StatsSection />
       <ProblemSectionGeneral />
 
