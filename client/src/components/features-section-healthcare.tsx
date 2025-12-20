@@ -128,7 +128,7 @@ export function FeaturesSectionHealthcare() {
                   <div className="bg-gradient-to-r from-primary to-blue-600 text-white rounded-xl p-4 text-center cursor-pointer hover:opacity-90 transition-opacity">
                     <span className="font-semibold">Start Recovery Campaign</span>
                   </div>
-                  <p className="text-center text-xs text-gray-400">Estimated revenue recovery: $47,500</p>
+                  <p className="text-center text-xs text-gray-400">Estimated revenue recovery this week: $77,500</p>
                 </div>
               </div>
             </div>
