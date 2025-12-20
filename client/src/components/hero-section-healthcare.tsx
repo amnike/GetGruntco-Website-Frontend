@@ -31,12 +31,12 @@ export function HeroSectionHealthcare({ onScrollToDemo, onScrollToPricing }: Her
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 sm:mb-8 leading-tight">
             Sell More Treatments
             <span className="block text-primary mt-2">
-              With AI Sales Agents
+              Close More Patients
             </span>
           </h1>
 
           <p className="text-lg sm:text-xl lg:text-2xl text-gray-600 mb-8 sm:mb-10 max-w-4xl mx-auto leading-relaxed px-4">
-            Get a 24/7 AI Sales Assistant that books appointments, reduces no-shows, and helps patients accept treatments.
+            Your 24/7 sales assistant that books appointments, reduces no-shows, and gets patients to accept treatments.
           </p>
 
           <div className="flex justify-center items-center gap-6 sm:gap-10 mb-10 sm:mb-12">
