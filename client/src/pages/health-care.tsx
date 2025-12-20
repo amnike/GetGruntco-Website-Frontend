@@ -1,7 +1,9 @@
 import { useRef, useEffect } from "react";
+import { Link } from "wouter";
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
+import { ArrowRight } from "lucide-react";
 
 import { HeroSectionHealthcare } from "@/components/hero-section-healthcare";
 import { StatsSection } from "@/components/stats-section";
@@ -62,102 +64,59 @@ export default function HealthCare() {
       <ProblemSectionHealthcare />
       <FeaturesSectionHealthcare />
 
-      {/* Heartland Dental Case Study Section */}
-      <section ref={integrationsRef} className="py-20 sm:py-28 bg-gradient-to-b from-gray-50 to-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary text-sm font-semibold rounded-full uppercase tracking-wide mb-4">
-              Case Study
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 px-4 sm:px-0">
-              How America's Largest DSO Recovers<br className="hidden sm:block" /> Millions in Lost Revenue
-            </h2>
-          </div>
-          
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-blue-500/20 rounded-3xl blur-3xl -z-10"></div>
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+      {/* Heartland Dental Case Study Teaser */}
+      <section ref={integrationsRef} className="py-16 sm:py-20 bg-gradient-to-b from-gray-50 to-white overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+            <div className="grid lg:grid-cols-5 gap-0">
+              <div className="lg:col-span-2 relative">
                 <img 
                   src={heartlandImage} 
-                  alt="Heartland Dental Practice Location" 
-                  className="w-full h-auto object-cover"
+                  alt="Heartland Dental Location" 
+                  className="w-full h-full object-cover min-h-[250px] lg:min-h-full"
                 />
-                <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-sm rounded-xl px-4 py-2 shadow-lg">
+                <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-lg px-3 py-1.5 shadow-lg">
+                  <span className="text-xs font-semibold text-primary uppercase tracking-wide">Case Study</span>
+                </div>
+              </div>
+              
+              <div className="lg:col-span-3 p-8 sm:p-10 flex flex-col justify-center">
+                <div className="flex items-center gap-2 mb-4">
+                  <span className="text-sm text-gray-500">Heartland Dental</span>
+                  <span className="text-gray-300">•</span>
+                  <span className="text-sm text-gray-500">1,800+ Locations</span>
+                </div>
+                
+                <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 leading-tight">
+                  How America's Largest DSO Recovers $2.3M Per Quarter
+                </h3>
+                
+                <p className="text-gray-600 mb-6">
+                  See how Heartland Dental transformed their patient reactivation process and recovered millions in unscheduled treatments across their entire network.
+                </p>
+
+                <div className="flex flex-wrap gap-4 mb-6">
                   <div className="flex items-center gap-2">
-                    <svg className="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
-                    </svg>
-                    <span className="font-bold text-gray-900">Heartland Dental</span>
+                    <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                    <span className="text-sm font-medium text-gray-700">$2.3M/quarter recovered</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                    <span className="text-sm font-medium text-gray-700">67% fewer no-shows</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+                    <span className="text-sm font-medium text-gray-700">89K+ patients re-engaged</span>
                   </div>
                 </div>
-              </div>
-            </div>
-            
-            <div className="space-y-6">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
-                  <svg className="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-sm text-gray-500">Dental Support Organization</p>
-                  <p className="font-bold text-gray-900">1,800+ Locations Across 39 States</p>
-                </div>
-              </div>
-              
-              <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight">
-                "We were sitting on millions in unscheduled treatments. Grunt found it and helped us recover it."
-              </h3>
-              
-              <p className="text-gray-600 text-lg leading-relaxed">
-                Heartland Dental, the largest dental support organization in the U.S., partnered with Grunt to tackle their biggest revenue leak: patients with unfinished treatment plans and overdue hygiene appointments across their network.
-              </p>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-green-50 rounded-xl p-5 border border-green-100">
-                  <p className="text-3xl sm:text-4xl font-bold text-green-600">$2.3M</p>
-                  <p className="text-sm text-gray-600 mt-1">Recovered per quarter</p>
-                </div>
-                <div className="bg-blue-50 rounded-xl p-5 border border-blue-100">
-                  <p className="text-3xl sm:text-4xl font-bold text-blue-600">34%</p>
-                  <p className="text-sm text-gray-600 mt-1">Reactivation rate</p>
-                </div>
-                <div className="bg-purple-50 rounded-xl p-5 border border-purple-100">
-                  <p className="text-3xl sm:text-4xl font-bold text-purple-600">89,000+</p>
-                  <p className="text-sm text-gray-600 mt-1">Patients re-engaged</p>
-                </div>
-                <div className="bg-orange-50 rounded-xl p-5 border border-orange-100">
-                  <p className="text-3xl sm:text-4xl font-bold text-orange-600">67%</p>
-                  <p className="text-sm text-gray-600 mt-1">No-show reduction</p>
-                </div>
+                <Link href="/case-study/heartland-dental">
+                  <a className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all group">
+                    <span>Read the Full Case Study</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                </Link>
               </div>
-
-              <div className="bg-gray-50 rounded-xl p-5 border border-gray-200">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
-                    <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-gray-900">The Challenge</p>
-                    <p className="text-sm text-gray-600 mt-1">
-                      With 1,800+ locations, Heartland had over 2.1 million patients with incomplete treatment plans sitting in their PMS. Manual outreach was impossible at scale.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <ConsultationModal>
-                <Button 
-                  size="lg" 
-                  className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200"
-                >
-                  See How We Can Help Your Practice
-                </Button>
-              </ConsultationModal>
             </div>
           </div>
         </div>
