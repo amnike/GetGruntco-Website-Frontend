@@ -31,7 +31,7 @@ export function HeroSectionHealthcare({ onScrollToDemo, onScrollToPricing }: Her
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 sm:mb-8 leading-tight">
             Sell More Treatments
             <span className="block text-primary mt-2">
-              Close More Patients
+              Without Hiring More Staff
             </span>
           </h1>
 
