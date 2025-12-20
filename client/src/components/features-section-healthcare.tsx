@@ -243,18 +243,12 @@ export function FeaturesSectionHealthcare() {
                 </div>
 
                 <div className="space-y-3">
-                  <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl border border-gray-200">
-                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
-                      <DollarSign className="w-4 h-4 text-purple-600" />
+                  <div className="flex items-start gap-2 mb-2">
+                    <div className="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center flex-shrink-0">
+                      <span className="text-xs font-medium text-gray-600">You</span>
                     </div>
-                    <input 
-                      type="text" 
-                      value="Show me all unfinished treatments"
-                      readOnly
-                      className="flex-1 bg-transparent text-sm text-gray-700 outline-none"
-                    />
-                    <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center cursor-pointer">
-                      <Send className="w-4 h-4 text-white" />
+                    <div className="bg-gray-100 rounded-2xl rounded-tl-sm px-3 py-2">
+                      <p className="text-sm text-gray-700">Show me all unfinished treatments</p>
                     </div>
                   </div>
 
@@ -286,6 +280,21 @@ export function FeaturesSectionHealthcare() {
                           <span className="text-lg font-bold text-purple-700">$191,400</span>
                         </div>
                       </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl border border-gray-200">
+                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                      <DollarSign className="w-4 h-4 text-purple-600" />
+                    </div>
+                    <input 
+                      type="text" 
+                      placeholder="Ask about your revenue..."
+                      readOnly
+                      className="flex-1 bg-transparent text-sm text-gray-400 outline-none"
+                    />
+                    <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center cursor-pointer">
+                      <Send className="w-4 h-4 text-white" />
                     </div>
                   </div>
                 </div>
