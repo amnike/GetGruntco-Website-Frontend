@@ -17,6 +17,7 @@ import StatusPage from "@/pages/status";
 import Resellers from "@/pages/resellers";
 import Privacy from "@/pages/privacy";
 import Terms from "@/pages/terms";
+import HealthCare from "@/pages/health-care";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -34,6 +35,7 @@ function Router() {
       <Route path="/status" component={StatusPage} />
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
+      <Route path="/health-care" component={HealthCare} />
       <Route component={NotFound} />
     </Switch>
   );
