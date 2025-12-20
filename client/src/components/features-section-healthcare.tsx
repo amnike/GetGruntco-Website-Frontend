@@ -1,192 +1,195 @@
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Users, TrendingUp, Bell, Search, MessageSquare, Calendar, CheckCircle } from "lucide-react";
+import { MessageSquare, Search, Calendar, ChevronRight } from "lucide-react";
 
 export function FeaturesSectionHealthcare() {
   return (
-    <section className="py-16 sm:py-24 bg-white">
+    <section className="py-20 sm:py-32 bg-gradient-to-b from-white to-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Everything You Need to Boost Revenue
+        <div className="text-center mb-20">
+          <p className="text-primary font-semibold text-sm uppercase tracking-wider mb-3">Key Features</p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            Everything You Need to Grow
           </h2>
-          <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
-            A complete system that handles sales, reactivation, and patient follow-ups automatically
+          <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+            A complete system designed specifically for healthcare practices
           </p>
         </div>
 
-        <div className="space-y-24">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-            <div className="order-2 lg:order-1">
-              <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white font-bold text-sm mb-4">
-                01
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
-                Unified System
+        <div className="space-y-32">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div className="space-y-6">
+              <span className="inline-block px-3 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full uppercase tracking-wide">
+                Unified Inbox
+              </span>
+              <h3 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
+                All Your Channels.<br />One Dashboard.
               </h3>
-              <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                Connect all your patient communication channels in one place. WhatsApp, SMS, Instagram, Facebook - all managed from a single dashboard so nothing falls through the cracks.
+              <p className="text-lg text-gray-500 leading-relaxed">
+                Stop switching between apps. WhatsApp, SMS, Instagram, Facebook — every patient message lands in one clean inbox.
               </p>
-              <ul className="space-y-3">
-                <li className="flex items-center gap-3 text-gray-700">
-                  <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                  <span>All messages in one inbox</span>
-                </li>
-                <li className="flex items-center gap-3 text-gray-700">
-                  <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                  <span>Patient history at your fingertips</span>
-                </li>
-                <li className="flex items-center gap-3 text-gray-700">
-                  <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                  <span>Seamless handoff to staff when needed</span>
-                </li>
-              </ul>
+              <div className="flex items-center gap-2 text-primary font-medium cursor-pointer group">
+                <span>See how it works</span>
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </div>
             </div>
-            <div className="order-1 lg:order-2">
-              <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 border-none shadow-xl p-6 sm:p-8 rounded-2xl">
-                <div className="bg-white rounded-xl shadow-sm p-4 mb-4">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+            
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-3xl blur-3xl"></div>
+              <div className="relative bg-white rounded-2xl shadow-2xl p-6 border border-gray-100">
+                <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+                  <div className="w-3 h-3 bg-red-400 rounded-full"></div>
+                  <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                  <div className="w-3 h-3 bg-green-400 rounded-full"></div>
+                  <span className="ml-2 text-sm text-gray-400">Inbox</span>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-4 p-3 bg-blue-50 rounded-xl border-l-4 border-blue-500">
+                    <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
                       <MessageSquare className="w-5 h-5 text-white" />
                     </div>
-                    <div>
-                      <div className="font-semibold text-gray-900">WhatsApp</div>
-                      <div className="text-sm text-gray-500">3 new messages</div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold text-gray-900 text-sm">Sarah Johnson</span>
+                        <span className="text-xs text-gray-400">2m ago</span>
+                      </div>
+                      <p className="text-sm text-gray-500 truncate">Hi, I'd like to schedule a cleaning...</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                  <div className="flex items-center gap-4 p-3 hover:bg-gray-50 rounded-xl transition-colors">
+                    <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0">
                       <MessageSquare className="w-5 h-5 text-white" />
                     </div>
-                    <div>
-                      <div className="font-semibold text-gray-900">Messenger</div>
-                      <div className="text-sm text-gray-500">1 new message</div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold text-gray-900 text-sm">Mike Chen</span>
+                        <span className="text-xs text-gray-400">15m ago</span>
+                      </div>
+                      <p className="text-sm text-gray-500 truncate">Do you accept insurance?</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                  <div className="flex items-center gap-4 p-3 hover:bg-gray-50 rounded-xl transition-colors">
+                    <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
                       <MessageSquare className="w-5 h-5 text-white" />
                     </div>
-                    <div>
-                      <div className="font-semibold text-gray-900">Instagram</div>
-                      <div className="text-sm text-gray-500">5 new messages</div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold text-gray-900 text-sm">Emily Davis</span>
+                        <span className="text-xs text-gray-400">1h ago</span>
+                      </div>
+                      <p className="text-sm text-gray-500 truncate">Thanks for the reminder!</p>
                     </div>
                   </div>
                 </div>
-                <div className="text-center text-sm text-gray-500">
-                  All channels, one dashboard
-                </div>
-              </Card>
+              </div>
             </div>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-            <div>
-              <Card className="bg-gradient-to-br from-green-50 to-emerald-50 border-none shadow-xl p-6 sm:p-8 rounded-2xl">
-                <div className="bg-white rounded-xl shadow-sm p-4 mb-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Search className="w-4 h-4 text-gray-400" />
-                    <span className="text-gray-700">Scanning for patients to reactivate...</span>
-                  </div>
-                  <div className="space-y-2 mb-4">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                      <span className="text-sm text-gray-600">Found: 1,603 inactive patients</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
-                      <span className="text-sm text-gray-600">Found: 658 patients with overdue treatments</span>
-                    </div>
-                  </div>
-                  <div className="h-8 bg-gray-100 rounded animate-pulse"></div>
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div className="order-2 lg:order-1 relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-3xl blur-3xl"></div>
+              <div className="relative bg-white rounded-2xl shadow-2xl p-6 border border-gray-100">
+                <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+                  <div className="w-3 h-3 bg-red-400 rounded-full"></div>
+                  <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                  <div className="w-3 h-3 bg-green-400 rounded-full"></div>
+                  <span className="ml-2 text-sm text-gray-400">Patient Recovery</span>
                 </div>
-                <Button className="w-full bg-primary hover:bg-primary/90 text-white rounded-full">
-                  Start Recovering Patients
-                </Button>
-              </Card>
-            </div>
-            <div>
-              <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white font-bold text-sm mb-4">
-                02
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                    <Search className="w-5 h-5 text-gray-400" />
+                    <span className="text-gray-600 text-sm">Scanning patient database...</span>
+                    <div className="ml-auto w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="bg-red-50 rounded-xl p-4 text-center">
+                      <div className="text-2xl font-bold text-red-600">1,603</div>
+                      <div className="text-xs text-red-500">Inactive patients</div>
+                    </div>
+                    <div className="bg-orange-50 rounded-xl p-4 text-center">
+                      <div className="text-2xl font-bold text-orange-600">658</div>
+                      <div className="text-xs text-orange-500">Overdue treatments</div>
+                    </div>
+                  </div>
+                  <div className="bg-gradient-to-r from-primary to-blue-600 text-white rounded-xl p-4 text-center cursor-pointer hover:opacity-90 transition-opacity">
+                    <span className="font-semibold">Start Recovery Campaign</span>
+                  </div>
+                  <p className="text-center text-xs text-gray-400">Estimated revenue recovery: $47,500</p>
+                </div>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
+            </div>
+            
+            <div className="order-1 lg:order-2 space-y-6">
+              <span className="inline-block px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full uppercase tracking-wide">
                 Sales & Reactivation
+              </span>
+              <h3 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
+                Bring Back Lost<br />Patients Automatically.
               </h3>
-              <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                Automatically scan your patient database for inactive patients, incomplete treatments, and overdue checkups. Then reach out to them automatically to bring them back.
+              <p className="text-lg text-gray-500 leading-relaxed">
+                Find patients who ghosted, have incomplete treatments, or haven't visited in months. Reach out automatically and recover lost revenue.
               </p>
-              <ul className="space-y-3">
-                <li className="flex items-center gap-3 text-gray-700">
-                  <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                  <span>Find patients who haven't visited in months</span>
-                </li>
-                <li className="flex items-center gap-3 text-gray-700">
-                  <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                  <span>Auto-reach out via their preferred channel</span>
-                </li>
-                <li className="flex items-center gap-3 text-gray-700">
-                  <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                  <span>Track results and revenue recovered</span>
-                </li>
-              </ul>
+              <div className="flex items-center gap-2 text-primary font-medium cursor-pointer group">
+                <span>See how it works</span>
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </div>
             </div>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-            <div className="order-2 lg:order-1">
-              <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white font-bold text-sm mb-4">
-                03
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
-                Detect & Prevent No-Shows
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div className="space-y-6">
+              <span className="inline-block px-3 py-1 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full uppercase tracking-wide">
+                No-Show Prevention
+              </span>
+              <h3 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
+                Empty Chairs Cost Money.<br />We Fill Them.
               </h3>
-              <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                Automatically detect when patients are likely to miss their appointments and intervene before it happens. Send reminders, confirm attendance, and fill cancelled slots instantly.
+              <p className="text-lg text-gray-500 leading-relaxed">
+                Smart reminders, confirmations, and waitlist management. Detect at-risk appointments and intervene before they become no-shows.
               </p>
-              <ul className="space-y-3">
-                <li className="flex items-center gap-3 text-gray-700">
-                  <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                  <span>Smart appointment reminders</span>
-                </li>
-                <li className="flex items-center gap-3 text-gray-700">
-                  <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                  <span>Confirmation requests before appointments</span>
-                </li>
-                <li className="flex items-center gap-3 text-gray-700">
-                  <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                  <span>Waitlist management for cancellations</span>
-                </li>
-              </ul>
+              <div className="flex items-center gap-2 text-primary font-medium cursor-pointer group">
+                <span>See how it works</span>
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </div>
             </div>
-            <div className="order-1 lg:order-2">
-              <Card className="bg-gradient-to-br from-orange-50 to-amber-50 border-none shadow-xl p-6 sm:p-8 rounded-2xl">
-                <div className="bg-white rounded-xl shadow-sm p-4 mb-4">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-5 h-5 text-orange-500" />
-                      <span className="font-semibold text-gray-900">Tomorrow's Appointments</span>
+            
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-orange-500/20 to-red-500/20 rounded-3xl blur-3xl"></div>
+              <div className="relative bg-white rounded-2xl shadow-2xl p-6 border border-gray-100">
+                <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+                  <div className="w-3 h-3 bg-red-400 rounded-full"></div>
+                  <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                  <div className="w-3 h-3 bg-green-400 rounded-full"></div>
+                  <span className="ml-2 text-sm text-gray-400">Tomorrow's Schedule</span>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-4 p-3 bg-green-50 rounded-xl">
+                    <Calendar className="w-5 h-5 text-green-600" />
+                    <div className="flex-1">
+                      <span className="font-medium text-gray-900 text-sm">Sarah M.</span>
+                      <span className="text-gray-400 text-sm ml-2">9:00 AM</span>
                     </div>
-                    <Bell className="w-5 h-5 text-orange-500" />
+                    <span className="px-2 py-1 bg-green-500 text-white text-xs rounded-full font-medium">Confirmed</span>
                   </div>
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between p-2 bg-green-50 rounded-lg">
-                      <span className="text-sm text-gray-700">Sarah M. - 9:00 AM</span>
-                      <span className="text-xs text-green-600 font-medium">Confirmed</span>
+                  <div className="flex items-center gap-4 p-3 bg-yellow-50 rounded-xl">
+                    <Calendar className="w-5 h-5 text-yellow-600" />
+                    <div className="flex-1">
+                      <span className="font-medium text-gray-900 text-sm">John D.</span>
+                      <span className="text-gray-400 text-sm ml-2">10:30 AM</span>
                     </div>
-                    <div className="flex items-center justify-between p-2 bg-yellow-50 rounded-lg">
-                      <span className="text-sm text-gray-700">John D. - 10:30 AM</span>
-                      <span className="text-xs text-yellow-600 font-medium">Reminder sent</span>
+                    <span className="px-2 py-1 bg-yellow-500 text-white text-xs rounded-full font-medium">Pending</span>
+                  </div>
+                  <div className="flex items-center gap-4 p-3 bg-red-50 rounded-xl border border-red-200">
+                    <Calendar className="w-5 h-5 text-red-600" />
+                    <div className="flex-1">
+                      <span className="font-medium text-gray-900 text-sm">Mike R.</span>
+                      <span className="text-gray-400 text-sm ml-2">2:00 PM</span>
                     </div>
-                    <div className="flex items-center justify-between p-2 bg-red-50 rounded-lg">
-                      <span className="text-sm text-gray-700">Mike R. - 2:00 PM</span>
-                      <span className="text-xs text-red-600 font-medium">At risk - calling now</span>
-                    </div>
+                    <span className="px-2 py-1 bg-red-500 text-white text-xs rounded-full font-medium animate-pulse">At Risk</span>
                   </div>
                 </div>
-                <div className="text-center text-sm text-gray-500">
-                  Proactive no-show prevention
+                <div className="mt-4 p-3 bg-blue-50 rounded-xl text-center">
+                  <span className="text-sm text-blue-700">Sending reminder to Mike R. now...</span>
                 </div>
-              </Card>
+              </div>
             </div>
           </div>
         </div>
