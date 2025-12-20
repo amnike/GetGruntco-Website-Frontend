@@ -153,13 +153,13 @@ export function FeaturesSectionHealthcare() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div className="space-y-6">
               <span className="inline-block px-3 py-1 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full uppercase tracking-wide">
-                No-Show Prevention
+                No-Show Detection
               </span>
               <h3 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
                 Empty Chairs Cost Money.<br />We Fill Them.
               </h3>
               <p className="text-lg text-gray-500 leading-relaxed">
-                Smart reminders, confirmations, and waitlist management. Detect at-risk appointments and intervene before they become no-shows.
+                Detects patients showing signs of no-shows by reaching out across multiple platforms. Unresponsive patients get flagged and automatically replaced with someone from the waitlist.
               </p>
               <div className="flex items-center gap-2 text-primary font-medium cursor-pointer group">
                 <span>See how it works</span>
@@ -174,7 +174,7 @@ export function FeaturesSectionHealthcare() {
                   <div className="w-3 h-3 bg-red-400 rounded-full"></div>
                   <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
                   <div className="w-3 h-3 bg-green-400 rounded-full"></div>
-                  <span className="ml-2 text-sm text-gray-400">Tomorrow's Schedule</span>
+                  <span className="ml-2 text-sm text-gray-400">No-Show Detection</span>
                 </div>
                 <div className="space-y-3">
                   <div className="flex items-center gap-4 p-3 bg-green-50 rounded-xl">
@@ -185,25 +185,36 @@ export function FeaturesSectionHealthcare() {
                     </div>
                     <span className="px-2 py-1 bg-green-500 text-white text-xs rounded-full font-medium">Confirmed</span>
                   </div>
-                  <div className="flex items-center gap-4 p-3 bg-yellow-50 rounded-xl">
-                    <Calendar className="w-5 h-5 text-yellow-600" />
-                    <div className="flex-1">
-                      <span className="font-medium text-gray-900 text-sm">John D.</span>
-                      <span className="text-gray-400 text-sm ml-2">10:30 AM</span>
-                    </div>
-                    <span className="px-2 py-1 bg-yellow-500 text-white text-xs rounded-full font-medium">Pending</span>
-                  </div>
                   <div className="flex items-center gap-4 p-3 bg-red-50 rounded-xl border border-red-200">
                     <Calendar className="w-5 h-5 text-red-600" />
                     <div className="flex-1">
                       <span className="font-medium text-gray-900 text-sm">Mike R.</span>
                       <span className="text-gray-400 text-sm ml-2">2:00 PM</span>
                     </div>
-                    <span className="px-2 py-1 bg-red-500 text-white text-xs rounded-full font-medium animate-pulse">At Risk</span>
+                    <span className="px-2 py-1 bg-red-500 text-white text-xs rounded-full font-medium animate-pulse">Unresponsive</span>
                   </div>
                 </div>
-                <div className="mt-4 p-3 bg-blue-50 rounded-xl text-center">
-                  <span className="text-sm text-blue-700">Sending reminder to Mike R. now...</span>
+                <div className="mt-3 p-2 bg-gray-50 rounded-lg">
+                  <p className="text-xs text-gray-500 mb-2">Outreach attempts for Mike R.:</p>
+                  <div className="flex items-center gap-2 text-xs text-gray-600">
+                    <span className="px-2 py-0.5 bg-green-100 text-green-700 rounded">WhatsApp ×3</span>
+                    <span className="px-2 py-0.5 bg-blue-100 text-blue-700 rounded">SMS ×2</span>
+                    <span className="px-2 py-0.5 bg-purple-100 text-purple-700 rounded">Call ×1</span>
+                  </div>
+                </div>
+                <div className="mt-3 p-3 bg-orange-50 rounded-xl border border-orange-200">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-orange-700 font-medium">Flagged as no-show risk</span>
+                    <span className="text-xs text-orange-600">Auto-replacing...</span>
+                  </div>
+                </div>
+                <div className="mt-3 p-3 bg-green-50 rounded-xl border border-green-200">
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                      <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
+                    </div>
+                    <span className="text-sm text-green-700">Lisa T. from waitlist confirmed for 2:00 PM</span>
+                  </div>
                 </div>
               </div>
             </div>
