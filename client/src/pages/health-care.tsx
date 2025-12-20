@@ -5,7 +5,7 @@ import { Navbar } from "@/components/navbar-general";
 
 import { HeroSectionHealthcare } from "@/components/hero-section-healthcare";
 import { StatsSection } from "@/components/stats-section";
-import { ProblemSectionGeneral } from "@/components/problem-section-general";
+import { ProblemSectionHealthcare } from "@/components/problem-section-healthcare";
 import { LiveChatPreview } from "@/components/live-chat-preview";
 
 import { DemoInterface } from "@/components/demo-interface";
@@ -57,7 +57,7 @@ export default function HealthCare() {
 
       <HeroSectionHealthcare onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
       <StatsSection />
-      <ProblemSectionGeneral />
+      <ProblemSectionHealthcare />
 
       {/* Multi-Platform Support Section */}
       <section ref={integrationsRef} className="py-16 bg-white overflow-hidden">
