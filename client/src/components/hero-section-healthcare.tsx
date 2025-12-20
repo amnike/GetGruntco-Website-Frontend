@@ -36,7 +36,7 @@ export function HeroSectionHealthcare({ onScrollToDemo, onScrollToPricing }: Her
           </h1>
 
           <p className="text-lg sm:text-xl lg:text-2xl text-gray-600 mb-8 sm:mb-10 max-w-4xl mx-auto leading-relaxed px-4">
-            Most clinics don't focus on sales. Get a 24/7 sales assistant that gets patients to book, show up, and accept treatments.
+            Most clinics and hospitals don't focus on sales. Get a 24/7 AI sales assistant that gets patients to accept treatments and help reduce no-shows to help boost sales across platforms.
           </p>
 
           <div className="flex justify-center items-center gap-6 sm:gap-10 mb-10 sm:mb-12">
