@@ -97,22 +97,7 @@ export function HeroSectionHealthcare({ onScrollToDemo, onScrollToPricing }: Her
             </Button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-3xl mx-auto">
-            <div className="text-center">
-              <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">98%</div>
-              <div className="text-sm sm:text-base text-gray-600">Patient Response Rate</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">24/7</div>
-              <div className="text-sm sm:text-base text-gray-600">Always Available</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">40%</div>
-              <div className="text-sm sm:text-base text-gray-600">Fewer No-Shows</div>
-            </div>
-          </div>
-
-          <div className="mt-12 sm:mt-16 flex flex-wrap justify-center items-center gap-4 sm:gap-8 text-gray-500 text-sm">
+          <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-8 text-gray-500 text-sm">
             <div className="flex items-center gap-2">
               <CheckCircle className="w-4 h-4 text-green-500" />
               <span>No setup fees</span>
