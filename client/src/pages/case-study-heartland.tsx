@@ -125,11 +125,11 @@ export default function CaseStudyHeartland() {
             <div className="bg-red-50 rounded-xl p-6 border border-red-100">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Clock className="w-6 h-6 text-red-600" />
+                  <Phone className="w-6 h-6 text-red-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-2">Slow Response Times</h3>
-                  <p className="text-sm text-gray-600">Patient inquiries sometimes took 24-48 hours to get a response, leading to lost bookings to competitors.</p>
+                  <h3 className="font-semibold text-gray-900 mb-2">Missed Calls = Lost Patients</h3>
+                  <p className="text-sm text-gray-600">Across the industry, practices miss 30–50 calls per month. Without proper systems, unanswered calls and staff transitions translated directly into lost new patient acquisitions.</p>
                 </div>
               </div>
             </div>
