@@ -1,4 +1,4 @@
-import { MessageSquare, Search, Calendar, ChevronRight } from "lucide-react";
+import { MessageSquare, Search, Calendar, ChevronRight, TrendingUp, DollarSign, Send } from "lucide-react";
 
 export function FeaturesSectionHealthcare() {
   return (
@@ -216,6 +216,95 @@ export function FeaturesSectionHealthcare() {
                     <span className="text-sm text-green-700">Lisa T. from waitlist confirmed for 2:00 PM</span>
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div className="order-2 lg:order-1 relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-indigo-500/20 rounded-3xl blur-3xl"></div>
+              <div className="relative bg-white rounded-2xl shadow-2xl p-6 border border-gray-100">
+                <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+                  <div className="w-3 h-3 bg-red-400 rounded-full"></div>
+                  <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                  <div className="w-3 h-3 bg-green-400 rounded-full"></div>
+                  <span className="ml-2 text-sm text-gray-400">Revenue Insights</span>
+                </div>
+                
+                <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl p-4 mb-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-green-100 text-xs uppercase tracking-wide">Revenue Recovered This Month</span>
+                    <TrendingUp className="w-4 h-4 text-green-200" />
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-3xl font-bold text-white">$47,250</span>
+                    <span className="text-green-200 text-sm">+23% vs last month</span>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl border border-gray-200">
+                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                      <DollarSign className="w-4 h-4 text-purple-600" />
+                    </div>
+                    <input 
+                      type="text" 
+                      value="Show me all unfinished treatments"
+                      readOnly
+                      className="flex-1 bg-transparent text-sm text-gray-700 outline-none"
+                    />
+                    <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center cursor-pointer">
+                      <Send className="w-4 h-4 text-white" />
+                    </div>
+                  </div>
+
+                  <div className="bg-purple-50 rounded-xl p-4 border border-purple-100">
+                    <div className="flex items-start gap-3">
+                      <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-sm text-gray-700 mb-3">Found <span className="font-semibold text-purple-700">312 patients</span> with unfinished treatments:</p>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between p-2 bg-white rounded-lg">
+                            <span className="text-xs text-gray-600">Orthodontics (Phase 2)</span>
+                            <span className="text-sm font-bold text-green-600">$89,400</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white rounded-lg">
+                            <span className="text-xs text-gray-600">Implant Restorations</span>
+                            <span className="text-sm font-bold text-green-600">$67,200</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white rounded-lg">
+                            <span className="text-xs text-gray-600">Crown Deliveries</span>
+                            <span className="text-sm font-bold text-green-600">$34,800</span>
+                          </div>
+                        </div>
+                        <div className="mt-3 pt-3 border-t border-purple-200 flex items-center justify-between">
+                          <span className="text-sm text-gray-600">Total recoverable</span>
+                          <span className="text-lg font-bold text-purple-700">$191,400</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="order-1 lg:order-2 space-y-6">
+              <span className="inline-block px-3 py-1 bg-purple-100 text-purple-700 text-xs font-semibold rounded-full uppercase tracking-wide">
+                Revenue Intelligence
+              </span>
+              <h3 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
+                Your CFO Co-Pilot.<br />Your Sales Team's Best Friend.
+              </h3>
+              <p className="text-lg text-gray-500 leading-relaxed">
+                Ask anything about your practice revenue. Find hidden money in unfinished treatments, overdue patients, and missed opportunities — all in natural language.
+              </p>
+              <div className="flex items-center gap-2 text-primary font-medium cursor-pointer group">
+                <span>See how it works</span>
+                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
           </div>
