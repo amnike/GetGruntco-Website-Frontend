@@ -1,16 +1,6 @@
 import { MessageSquare, Search, Calendar, ChevronRight } from "lucide-react";
-import { useState, useEffect } from "react";
 
 export function FeaturesSectionHealthcare() {
-  const [animationStep, setAnimationStep] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setAnimationStep((prev) => (prev + 1) % 6);
-    }, 1200);
-    return () => clearInterval(timer);
-  }, []);
-
   return (
     <section className="py-20 sm:py-32 bg-gradient-to-b from-white to-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -204,35 +194,23 @@ export function FeaturesSectionHealthcare() {
                     <span className="px-2 py-1 bg-red-500 text-white text-xs rounded-full font-medium animate-pulse">Unresponsive</span>
                   </div>
                 </div>
-                
-                {/* Animated outreach attempts */}
-                <div className={`mt-3 p-2 bg-gray-50 rounded-lg transition-all duration-500 ${animationStep >= 0 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}>
+                <div className="mt-3 p-2 bg-gray-50 rounded-lg">
                   <p className="text-xs text-gray-500 mb-2">Outreach attempts for Mike R.:</p>
                   <div className="flex items-center gap-2 text-xs text-gray-600">
-                    <span className={`px-2 py-0.5 bg-green-100 text-green-700 rounded transition-all duration-300 ${animationStep >= 1 ? 'opacity-100 scale-100' : 'opacity-0 scale-75'}`}>
-                      WhatsApp ×3
-                    </span>
-                    <span className={`px-2 py-0.5 bg-blue-100 text-blue-700 rounded transition-all duration-300 ${animationStep >= 2 ? 'opacity-100 scale-100' : 'opacity-0 scale-75'}`}>
-                      SMS ×2
-                    </span>
-                    <span className={`px-2 py-0.5 bg-purple-100 text-purple-700 rounded transition-all duration-300 ${animationStep >= 3 ? 'opacity-100 scale-100' : 'opacity-0 scale-75'}`}>
-                      Call ×1
-                    </span>
+                    <span className="px-2 py-0.5 bg-green-100 text-green-700 rounded">WhatsApp ×3</span>
+                    <span className="px-2 py-0.5 bg-blue-100 text-blue-700 rounded">SMS ×2</span>
+                    <span className="px-2 py-0.5 bg-purple-100 text-purple-700 rounded">Call ×1</span>
                   </div>
                 </div>
-                
-                {/* Animated flagged status */}
-                <div className={`mt-3 p-3 bg-orange-50 rounded-xl border border-orange-200 transition-all duration-500 ${animationStep >= 4 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}>
+                <div className="mt-3 p-3 bg-orange-50 rounded-xl border border-orange-200">
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-orange-700 font-medium">Flagged as no-show risk</span>
-                    <span className={`text-xs text-orange-600 ${animationStep >= 4 ? 'animate-pulse' : ''}`}>Auto-replacing...</span>
+                    <span className="text-xs text-orange-600">Auto-replacing...</span>
                   </div>
                 </div>
-                
-                {/* Animated waitlist confirmation */}
-                <div className={`mt-3 p-3 bg-green-50 rounded-xl border border-green-200 transition-all duration-500 ${animationStep >= 5 ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-2 scale-95'}`}>
+                <div className="mt-3 p-3 bg-green-50 rounded-xl border border-green-200">
                   <div className="flex items-center gap-2">
-                    <div className={`w-6 h-6 bg-green-500 rounded-full flex items-center justify-center transition-transform duration-300 ${animationStep >= 5 ? 'scale-100' : 'scale-0'}`}>
+                    <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
                       <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
                     </div>
                     <span className="text-sm text-green-700">Lisa T. from waitlist confirmed for 2:00 PM</span>
