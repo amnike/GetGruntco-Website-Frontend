@@ -9,12 +9,11 @@ import { HeroSectionHealthcare } from "@/components/hero-section-healthcare";
 import { StatsSection } from "@/components/stats-section";
 import { ProblemSectionHealthcare } from "@/components/problem-section-healthcare";
 import { FeaturesSectionHealthcare } from "@/components/features-section-healthcare";
-import { LiveChatPreview } from "@/components/live-chat-preview";
 import heartlandImage from "@assets/image_1766270171947.png";
 
 import { DemoInterface } from "@/components/demo-interface";
 
-import { BenefitsSectionGeneral } from "@/components/benefits-section-general";
+import { PersonaSectionHealthcare } from "@/components/persona-section-healthcare";
 import { TestimonialsSectionGeneral } from "@/components/testimonials-section-general";
 import ROICalculator from "@/components/roi-calculator";
 import { PricingSectionGeneral } from "@/components/pricing-section-general";
@@ -127,7 +126,7 @@ export default function HealthCare() {
       </div>
       
 
-      <BenefitsSectionGeneral />
+      <PersonaSectionHealthcare />
       <div ref={testimonialsRef}>
         <TestimonialsSectionGeneral />
       </div>
