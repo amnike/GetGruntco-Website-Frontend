@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Check, ArrowRight } from "lucide-react";
+import { Check, ArrowRight, Mail, FileCheck, Calendar, UserCheck } from "lucide-react";
 
 interface HeroSectionProps {
   onScrollToDemo: () => void;
@@ -45,92 +45,132 @@ export function RealEstateHeroSection({ onScrollToDemo, onScrollToPricing }: Her
           </div>
         </div>
         
-        {/* Dashboard UI below - full width */}
+        {/* Workflow UI - shows the automated pipeline */}
         <div className="max-w-4xl mx-auto">
           <div className="bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden shadow-lg">
-            {/* Dashboard header */}
+            {/* Header */}
             <div className="bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-gray-900 rounded-lg flex items-center justify-center">
                   <span className="text-white text-xs font-medium">AI</span>
                 </div>
-                <span className="font-medium text-gray-900">Lead Dashboard</span>
+                <span className="font-medium text-gray-900">Lead Workflow</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-gray-400">Live</span>
+                <span className="text-xs text-gray-400">Automated</span>
                 <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
               </div>
             </div>
             
-            {/* Stats row */}
-            <div className="grid grid-cols-3 border-b border-gray-100 bg-white">
-              <div className="p-6 text-center border-r border-gray-100">
-                <p className="text-3xl font-semibold text-gray-900">12</p>
-                <p className="text-sm text-gray-400 mt-1">New Leads</p>
+            {/* Active lead workflow */}
+            <div className="p-6">
+              {/* Lead info */}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                  <span className="text-base font-medium text-green-700">JD</span>
+                </div>
+                <div>
+                  <p className="font-medium text-gray-900">James Davis</p>
+                  <p className="text-sm text-gray-400">Inquiry: 142 Oak Street</p>
+                </div>
               </div>
-              <div className="p-6 text-center border-r border-gray-100">
-                <p className="text-3xl font-semibold text-green-600">4</p>
-                <p className="text-sm text-gray-400 mt-1">Verified Buyers</p>
-              </div>
-              <div className="p-6 text-center">
-                <p className="text-3xl font-semibold text-gray-300">8</p>
-                <p className="text-sm text-gray-400 mt-1">Filtered Out</p>
-              </div>
-            </div>
-            
-            {/* Lead list */}
-            <div className="p-4 space-y-3">
-              {/* Verified lead 1 */}
-              <div className="bg-white rounded-xl p-4 flex items-center justify-between border border-gray-100">
+              
+              {/* Workflow steps */}
+              <div className="space-y-4">
+                {/* Step 1 - Inquiry received */}
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
-                    <span className="text-sm font-medium text-green-700">JD</span>
+                  <div className="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-5 h-5 text-white" />
                   </div>
-                  <div>
-                    <p className="font-medium text-gray-900">James Davis</p>
-                    <p className="text-sm text-gray-400">142 Oak St · Ready in 60 days · Docs signed</p>
+                  <div className="flex-1 bg-white rounded-xl p-4 border border-gray-100">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <Mail className="w-4 h-4 text-gray-400" />
+                        <span className="text-sm font-medium text-gray-900">Inquiry received</span>
+                      </div>
+                      <span className="text-xs text-gray-400">2 min ago</span>
+                    </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">Verified</span>
-                  <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                    <Check className="w-4 h-4 text-white" />
+                
+                {/* Connector line */}
+                <div className="flex items-center gap-4">
+                  <div className="w-10 flex justify-center">
+                    <div className="w-0.5 h-4 bg-green-200"></div>
+                  </div>
+                </div>
+                
+                {/* Step 2 - Verification sent */}
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1 bg-white rounded-xl p-4 border border-gray-100">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <UserCheck className="w-4 h-4 text-gray-400" />
+                        <span className="text-sm font-medium text-gray-900">Verification link sent → Lead verified</span>
+                      </div>
+                      <span className="text-xs text-green-600">Verified</span>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Connector line */}
+                <div className="flex items-center gap-4">
+                  <div className="w-10 flex justify-center">
+                    <div className="w-0.5 h-4 bg-green-200"></div>
+                  </div>
+                </div>
+                
+                {/* Step 3 - Documents signed */}
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1 bg-white rounded-xl p-4 border border-gray-100">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <FileCheck className="w-4 h-4 text-gray-400" />
+                        <span className="text-sm font-medium text-gray-900">Buyer agreement sent → Signed</span>
+                      </div>
+                      <span className="text-xs text-green-600">Signed</span>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Connector line */}
+                <div className="flex items-center gap-4">
+                  <div className="w-10 flex justify-center">
+                    <div className="w-0.5 h-4 bg-green-200"></div>
+                  </div>
+                </div>
+                
+                {/* Step 4 - Viewing scheduled */}
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1 bg-white rounded-xl p-4 border border-gray-100">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <Calendar className="w-4 h-4 text-gray-400" />
+                        <span className="text-sm font-medium text-gray-900">Calendar sent → Viewing booked</span>
+                      </div>
+                      <span className="text-xs text-green-600">Sat, 11 AM</span>
+                    </div>
                   </div>
                 </div>
               </div>
               
-              {/* Verified lead 2 */}
-              <div className="bg-white rounded-xl p-4 flex items-center justify-between border border-gray-100">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
-                    <span className="text-sm font-medium text-green-700">SM</span>
-                  </div>
+              {/* Result */}
+              <div className="mt-6 pt-6 border-t border-gray-200">
+                <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium text-gray-900">Sarah Miller</p>
-                    <p className="text-sm text-gray-400">78 Pine Ave · Ready in 30 days · Docs signed</p>
+                    <p className="text-sm text-gray-400">Ready for you</p>
+                    <p className="text-lg font-medium text-gray-900">Verified buyer with signed docs</p>
                   </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">Verified</span>
-                  <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                    <Check className="w-4 h-4 text-white" />
-                  </div>
-                </div>
-              </div>
-              
-              {/* Filtered lead (dimmed) */}
-              <div className="bg-white rounded-xl p-4 flex items-center justify-between border border-gray-100 opacity-40">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
-                    <span className="text-sm font-medium text-gray-400">MK</span>
-                  </div>
-                  <div>
-                    <p className="font-medium text-gray-500">Mike Kim</p>
-                    <p className="text-sm text-gray-300">Just browsing · No timeline</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 bg-gray-100 text-gray-400 text-xs font-medium rounded-full">Filtered</span>
+                  <span className="text-sm text-gray-400">Total time: 4 min</span>
                 </div>
               </div>
             </div>
