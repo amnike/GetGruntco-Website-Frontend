@@ -654,7 +654,7 @@ export default function UnifiedService() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-20 lg:py-28 bg-amber-50">
+        <section className="py-20 lg:py-28 bg-gray-100">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
               Ready to unlock your organization's knowledge?
