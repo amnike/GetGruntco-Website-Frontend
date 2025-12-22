@@ -32,8 +32,23 @@ export function FollowupAdvantageSection() {
   const currentMessage = messages[activeDay] || messages[3];
 
   return (
-    <section className="py-14 sm:py-16 bg-gradient-to-b from-emerald-50 via-white to-white overflow-hidden border-y border-emerald-100">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 sm:py-16 bg-gradient-to-b from-emerald-50 via-white to-white overflow-hidden border-y border-emerald-100 relative">
+      {/* Grid background */}
+      <div 
+        className="absolute inset-0 opacity-[0.4]"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, rgb(16 185 129 / 0.1) 1px, transparent 1px),
+            linear-gradient(to bottom, rgb(16 185 129 / 0.1) 1px, transparent 1px)
+          `,
+          backgroundSize: '40px 40px'
+        }}
+      ></div>
+      {/* Fade out edges */}
+      <div className="absolute inset-0 bg-gradient-to-r from-white via-transparent to-white"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-emerald-50/80 via-transparent to-white"></div>
+      
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 text-emerald-600 text-sm font-medium mb-3">
