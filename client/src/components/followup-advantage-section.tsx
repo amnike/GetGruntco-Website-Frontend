@@ -44,11 +44,11 @@ export function FollowupAdvantageSection() {
           backgroundSize: '48px 48px'
         }}
       ></div>
-      {/* Radial fade - stronger */}
+      {/* Radial fade - edges only */}
       <div 
         className="absolute inset-0"
         style={{
-          background: 'radial-gradient(circle at center, transparent 0%, rgb(248 250 252) 60%)'
+          background: 'radial-gradient(ellipse 80% 70% at center, transparent 50%, rgb(248 250 252) 100%)'
         }}
       ></div>
       
