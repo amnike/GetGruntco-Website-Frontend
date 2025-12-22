@@ -1,23 +1,17 @@
-import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { MessageSquare } from "lucide-react";
 
 interface FooterProps {
   onScrollToDemo: () => void;
-  onScrollToIntegrations: () => void;
   onScrollToPricing: () => void;
-  onScrollToTestimonials: () => void;
   onScrollToFAQ: () => void;
 }
 
 export function RealEstateFooter({ 
   onScrollToDemo, 
-  onScrollToIntegrations, 
   onScrollToPricing, 
-  onScrollToTestimonials,
   onScrollToFAQ 
 }: FooterProps) {
-  const { t } = useLanguage();
 
   return (
     <footer className="bg-gray-900 text-white">
@@ -55,11 +49,6 @@ export function RealEstateFooter({
               <li>
                 <button onClick={onScrollToPricing} className="hover:text-white transition-colors">
                   Pricing
-                </button>
-              </li>
-              <li>
-                <button onClick={onScrollToTestimonials} className="hover:text-white transition-colors">
-                  Success Stories
                 </button>
               </li>
               <li>
