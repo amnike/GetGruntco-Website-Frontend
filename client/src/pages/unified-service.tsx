@@ -182,6 +182,86 @@ export default function UnifiedService() {
           </div>
         </section>
 
+        {/* How It Works */}
+        <section className="py-20 lg:py-28 bg-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
+                Up and running in minutes, not months
+              </h2>
+              <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+                No complex integrations. No IT projects. Just connect your tools and start asking questions.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="text-center">
+                <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                  <Database className="w-8 h-8 text-gray-700" />
+                </div>
+                <div className="text-sm font-medium text-amber-600 mb-2">Step 1</div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Connect your data sources</h3>
+                <p className="text-gray-500">
+                  One-click integrations with your CRM, HR system, project management tools, and more.
+                </p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                  <Shield className="w-8 h-8 text-gray-700" />
+                </div>
+                <div className="text-sm font-medium text-amber-600 mb-2">Step 2</div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Set access controls</h3>
+                <p className="text-gray-500">
+                  Define who can access what. The AI respects your existing permission structure.
+                </p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                  <MessageSquare className="w-8 h-8 text-gray-700" />
+                </div>
+                <div className="text-sm font-medium text-amber-600 mb-2">Step 3</div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Start asking questions</h3>
+                <p className="text-gray-500">
+                  Deploy via Slack, Teams, WhatsApp, or web. Your team gets answers instantly.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Interactive Demo */}
+        <section id="demo-section" className="py-20 lg:py-28">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+              <div>
+                <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
+                  One interface. Every department.
+                </h2>
+                <p className="text-lg text-gray-500 leading-relaxed mb-8">
+                  Watch how your team can pull insights from HR, Finance, Sales, and Operations — all in a single conversation. No switching apps. No waiting for responses.
+                </p>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                    <span className="text-gray-700">Answers from Sales, HR, Finance, Ops in seconds</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                    <span className="text-gray-700">Context-aware responses with source attribution</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                    <span className="text-gray-700">Works in your existing tools — Slack, Teams, WhatsApp</span>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-white rounded-3xl p-6 shadow-xl">
+                <UnifiedServicePreview />
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Why We Built It - Visual Story */}
         <section className="py-20 lg:py-28">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -379,86 +459,6 @@ export default function UnifiedService() {
                 We built the Unified Assistant to end this chaos.<br />
                 <span className="text-gray-500">One question. One answer. From anywhere in your organization.</span>
               </p>
-            </div>
-          </div>
-        </section>
-
-        {/* How It Works */}
-        <section className="py-20 lg:py-28 bg-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
-                Up and running in minutes, not months
-              </h2>
-              <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-                No complex integrations. No IT projects. Just connect your tools and start asking questions.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="text-center">
-                <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                  <Database className="w-8 h-8 text-gray-700" />
-                </div>
-                <div className="text-sm font-medium text-amber-600 mb-2">Step 1</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">Connect your data sources</h3>
-                <p className="text-gray-500">
-                  One-click integrations with your CRM, HR system, project management tools, and more.
-                </p>
-              </div>
-              <div className="text-center">
-                <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                  <Shield className="w-8 h-8 text-gray-700" />
-                </div>
-                <div className="text-sm font-medium text-amber-600 mb-2">Step 2</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">Set access controls</h3>
-                <p className="text-gray-500">
-                  Define who can access what. The AI respects your existing permission structure.
-                </p>
-              </div>
-              <div className="text-center">
-                <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                  <MessageSquare className="w-8 h-8 text-gray-700" />
-                </div>
-                <div className="text-sm font-medium text-amber-600 mb-2">Step 3</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">Start asking questions</h3>
-                <p className="text-gray-500">
-                  Deploy via Slack, Teams, WhatsApp, or web. Your team gets answers instantly.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Interactive Demo */}
-        <section id="demo-section" className="py-20 lg:py-28">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-              <div>
-                <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
-                  One interface. Every department.
-                </h2>
-                <p className="text-lg text-gray-500 leading-relaxed mb-8">
-                  Watch how your team can pull insights from HR, Finance, Sales, and Operations — all in a single conversation. No switching apps. No waiting for responses.
-                </p>
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                    <span className="text-gray-700">Answers from Sales, HR, Finance, Ops in seconds</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                    <span className="text-gray-700">Context-aware responses with source attribution</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                    <span className="text-gray-700">Works in your existing tools — Slack, Teams, WhatsApp</span>
-                  </div>
-                </div>
-              </div>
-              <div className="bg-white rounded-3xl p-6 shadow-xl">
-                <UnifiedServicePreview />
-              </div>
             </div>
           </div>
         </section>
