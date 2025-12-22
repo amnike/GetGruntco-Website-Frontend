@@ -100,14 +100,9 @@ export default function General() {
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Unified Internal Assistant</h3>
-                <p className="text-sm text-gray-500 mb-4">Built for internal teams and customer service teams to access fragmented data in departmentalized organizations in minutes.</p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <span className="text-xs px-3 py-1 bg-blue-50 text-blue-700 rounded-full">Cross-Department</span>
-                  <span className="text-xs px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full">Instant Access</span>
-                  <span className="text-xs px-3 py-1 bg-purple-50 text-purple-700 rounded-full">Unified Data</span>
-                </div>
-                <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Unified Internal Assistant</h3>
+                <p className="text-base font-medium text-gray-700 mb-4">Built for internal teams and customer service teams to access fragmented data in departmentalized organizations in minutes.</p>
+                <p className="text-gray-500 text-sm leading-relaxed mb-6">
                   Your team wastes hours hunting down answers scattered across HR, Finance, IT, and Facilities. One question means three emails and two days waiting. Our AI connects to all your internal systems—so employees get instant answers without the runaround.
                 </p>
                 <div className="flex items-center gap-4">
