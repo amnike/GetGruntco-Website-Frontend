@@ -102,12 +102,9 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             </Link>
 
             {/* Integrations */}
-            <button
-              onClick={handleIntegrationsClick}
-              className="text-gray-700 hover:text-gray-900 font-medium"
-            >
+            <Link href="/integrations" className="text-gray-700 hover:text-gray-900 font-medium">
               Integrations
-            </button>
+            </Link>
 
             {/* Help Center */}
             <Link href="/help-center" className="text-gray-700 hover:text-gray-900 font-medium">
@@ -203,12 +200,13 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               Case Studies
             </Link>
             
-            <button
-              onClick={() => { handleIntegrationsClick(); setIsMobileMenuOpen(false); }}
-              className="block w-full text-left py-2 text-gray-700 font-medium"
+            <Link 
+              href="/integrations" 
+              className="block py-2 text-gray-700 font-medium"
+              onClick={() => setIsMobileMenuOpen(false)}
             >
               Integrations
-            </button>
+            </Link>
             
             <Link 
               href="/help-center" 
