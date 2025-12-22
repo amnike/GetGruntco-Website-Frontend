@@ -33,29 +33,29 @@ export function FollowupAdvantageSection() {
 
   return (
     <section className="py-14 sm:py-16 bg-slate-50 overflow-hidden relative">
-      {/* Grid background */}
+      {/* Grid background - subtle */}
       <div 
         className="absolute inset-0"
         style={{
           backgroundImage: `
-            linear-gradient(to right, #cbd5e1 1px, transparent 1px),
-            linear-gradient(to bottom, #cbd5e1 1px, transparent 1px)
+            linear-gradient(to right, rgb(203 213 225 / 0.3) 1px, transparent 1px),
+            linear-gradient(to bottom, rgb(203 213 225 / 0.3) 1px, transparent 1px)
           `,
           backgroundSize: '48px 48px'
         }}
       ></div>
-      {/* Radial fade */}
+      {/* Radial fade - stronger */}
       <div 
         className="absolute inset-0"
         style={{
-          background: 'radial-gradient(circle at center, transparent 0%, rgb(248 250 252) 70%)'
+          background: 'radial-gradient(circle at center, transparent 0%, rgb(248 250 252) 60%)'
         }}
       ></div>
       
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 text-indigo-600 text-sm font-medium mb-3">
+          <div className="inline-flex items-center gap-2 text-indigo-600 text-sm font-medium mb-3 bg-white px-4 py-1.5 rounded-full border border-indigo-200 shadow-sm">
             <Sparkles className="w-4 h-4" />
             <span>Your Competitive Edge</span>
           </div>
