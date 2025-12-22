@@ -1,92 +1,169 @@
-import { Clock, Phone, PhoneOff, Calendar, AlertTriangle, CheckCircle, XCircle, Coffee, Moon, Sun, Zap } from "lucide-react";
+import { useState } from "react";
+import { Building2, Calculator, Headset, DollarSign, TrendingUp, CheckCircle, XCircle, ArrowRight, CreditCard, FileText, MessageSquare } from "lucide-react";
 
 export function TransformationSectionHealthcare() {
+  const [activeTab, setActiveTab] = useState(0);
+
+  const personas = [
+    {
+      id: "owner",
+      icon: Building2,
+      label: "Practice Owner",
+      color: "blue",
+      before: {
+        title: "Revenue slipping through the cracks",
+        items: [
+          { text: "Patient leaves after consultation. Says they'll 'think about it.' You never hear from them again.", money: "-$4,200" },
+          { text: "Crown prep done 3 weeks ago. Patient hasn't scheduled the final. No one's followed up.", money: "-$1,800" },
+          { text: "Patient confused about insurance coverage. Declines treatment because they think it's too expensive.", money: "-$2,500" },
+          { text: "High-value implant case walked out. They didn't know you offer payment plans.", money: "-$8,000" },
+        ],
+        total: "$16,500",
+        period: "lost this week"
+      },
+      after: {
+        title: "A sales assistant that closes",
+        items: [
+          { text: "Patient gets a follow-up that night. AI explains benefits, answers questions. They book the treatment.", money: "+$4,200", highlight: true },
+          { text: "Automated reminder sent on day 3, 7, and 14. Patient finally books. Crown completed.", money: "+$1,800", highlight: true },
+          { text: "AI texts patient: 'Your insurance covers 80% of this. Your out-of-pocket is only $320.' They say yes.", money: "+$2,500", highlight: true },
+          { text: "Follow-up message explains CareCredit options. Patient returns, starts treatment plan.", money: "+$8,000", highlight: true },
+        ],
+        total: "$16,500",
+        period: "recovered this week"
+      }
+    },
+    {
+      id: "cfo",
+      icon: Calculator,
+      label: "CFO / Finance",
+      color: "emerald",
+      before: {
+        title: "Millions sitting in your PMS, untouched",
+        items: [
+          { text: "2,340 patients with unscheduled treatment plans. Total value: unknown. No visibility.", money: "-$???" },
+          { text: "Location B has a 34% treatment acceptance rate. Location A has 67%. No one noticed.", money: "-$127K/mo" },
+          { text: "Average patient has $1,200 in recommended treatment. Only $400 gets scheduled.", money: "-33%" },
+          { text: "Collections report shows $89K in unfinished cases. No systematic way to recover it.", money: "-$89K" },
+        ],
+        total: "$2.1M+",
+        period: "sitting unscheduled"
+      },
+      after: {
+        title: "Revenue intelligence that acts",
+        items: [
+          { text: "Dashboard shows $2.1M in unscheduled treatments. Sorted by likelihood to convert.", money: "Visible", highlight: true },
+          { text: "Location B flagged. AI runs targeted campaign. Acceptance rate climbs to 58%.", money: "+$47K/mo", highlight: true },
+          { text: "Automated follow-ups increase case completion from 33% to 61%.", money: "+$840/patient", highlight: true },
+          { text: "Recovery campaign launched. AI contacts all 89K in unfinished cases systematically.", money: "+$23K/week", highlight: true },
+        ],
+        total: "$2.3M",
+        period: "recovered per quarter"
+      }
+    },
+    {
+      id: "frontdesk",
+      icon: Headset,
+      label: "Front Desk",
+      color: "purple",
+      before: {
+        title: "Too busy to sell, too rushed to explain",
+        items: [
+          { text: "Patient checks out after cleaning. You're slammed. They leave without scheduling the filling.", money: "-$350" },
+          { text: "Doctor presents $6K treatment plan in 5 minutes. Patient is overwhelmed. Declines.", money: "-$6,000" },
+          { text: "Someone calls asking about pricing. You're with a patient. They hang up and call a competitor.", money: "-$2,400" },
+          { text: "Patient asks 'Does my insurance cover this?' You don't have time to check. They say 'I'll call back.'", money: "-$1,100" },
+        ],
+        total: "$9,850",
+        period: "lost this week"
+      },
+      after: {
+        title: "Sales support that has your back",
+        items: [
+          { text: "Patient gets a text 2 hours later: 'Your filling prevents bigger problems. Here's your next opening.' They book.", money: "+$350", highlight: true },
+          { text: "AI follows up with treatment breakdown, payment options, and answers questions. Patient says yes.", money: "+$6,000", highlight: true },
+          { text: "Missed call triggers instant text: 'Hi! I can help with pricing. What treatment are you interested in?'", money: "+$2,400", highlight: true },
+          { text: "AI checks eligibility and texts: 'Great news - you're covered for 80%. Want me to book you in?'", money: "+$1,100", highlight: true },
+        ],
+        total: "$9,850",
+        period: "saved this week"
+      }
+    }
+  ];
+
+  const active = personas[activeTab];
+  const colorMap: Record<string, { bg: string; text: string; border: string; light: string; gradient: string }> = {
+    blue: { bg: "bg-blue-500", text: "text-blue-600", border: "border-blue-200", light: "bg-blue-50", gradient: "from-blue-500 to-indigo-500" },
+    emerald: { bg: "bg-emerald-500", text: "text-emerald-600", border: "border-emerald-200", light: "bg-emerald-50", gradient: "from-emerald-500 to-teal-500" },
+    purple: { bg: "bg-purple-500", text: "text-purple-600", border: "border-purple-200", light: "bg-purple-50", gradient: "from-purple-500 to-pink-500" }
+  };
+  const colors = colorMap[active.color];
+
   return (
     <section className="py-16 sm:py-20 bg-gray-50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
+        <div className="text-center mb-10">
           <p className="text-primary font-semibold text-sm uppercase tracking-wider mb-2">The Transformation</p>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Your Day, Before & After
+            It's Not About AI. It's About Revenue.
           </h2>
-          <p className="text-base text-gray-500 max-w-xl mx-auto">
-            Same practice. Same patients. Completely different experience.
+          <p className="text-base text-gray-500 max-w-2xl mx-auto">
+            Every day, patients walk out with unfinished treatments, unanswered questions, and money you'll never see. Here's how that changes.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6">
+        {/* Tabs */}
+        <div className="flex justify-center mb-8">
+          <div className="inline-flex bg-white rounded-xl p-1.5 shadow-sm border border-gray-100">
+            {personas.map((persona, index) => (
+              <button
+                key={persona.id}
+                onClick={() => setActiveTab(index)}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                  activeTab === index
+                    ? `${colorMap[persona.color].bg} text-white shadow-md`
+                    : "text-gray-600 hover:bg-gray-50"
+                }`}
+              >
+                <persona.icon className="w-4 h-4" />
+                <span className="hidden sm:inline">{persona.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Before/After Grid */}
+        <div className="grid lg:grid-cols-2 gap-5">
           
           {/* BEFORE */}
           <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-            <div className="bg-gradient-to-r from-red-500 to-orange-500 p-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+            <div className="bg-gradient-to-r from-red-500 to-orange-500 px-5 py-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
                   <XCircle className="w-5 h-5 text-white" />
+                  <h3 className="font-bold text-white">Before</h3>
                 </div>
-                <div>
-                  <h3 className="font-bold text-lg text-white">Before</h3>
-                  <p className="text-white/80 text-sm">The daily grind</p>
-                </div>
+                <span className="text-white/80 text-sm">{active.before.title}</span>
               </div>
             </div>
             
-            <div className="p-5 space-y-3">
-              <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-xl">
-                <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Sun className="w-4 h-4 text-orange-500" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-medium text-gray-900 text-sm">8:00 AM</span>
-                    <span className="text-xs text-gray-400">Monday</span>
+            <div className="p-4 space-y-2.5">
+              {active.before.items.map((item, i) => (
+                <div key={i} className="flex items-start gap-3 p-3 bg-red-50/50 rounded-xl border border-red-100">
+                  <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <DollarSign className="w-3 h-3 text-red-500" />
                   </div>
-                  <p className="text-gray-600 text-sm">Arrive to 12 voicemails from the weekend. Start returning calls while patients wait.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-3 bg-red-50 rounded-xl border border-red-100">
-                <div className="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <PhoneOff className="w-4 h-4 text-red-500" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-medium text-gray-900 text-sm">10:30 AM</span>
-                    <span className="text-xs text-red-500">Missed call</span>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-gray-700 text-sm leading-relaxed">{item.text}</p>
                   </div>
-                  <p className="text-gray-600 text-sm">New patient called while you were with someone. They booked with a competitor instead.</p>
+                  <span className="text-red-600 font-bold text-sm whitespace-nowrap">{item.money}</span>
                 </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-3 bg-orange-50 rounded-xl border border-orange-100">
-                <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <AlertTriangle className="w-4 h-4 text-orange-500" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-medium text-gray-900 text-sm">2:00 PM</span>
-                    <span className="text-xs text-orange-500">No-show</span>
-                  </div>
-                  <p className="text-gray-600 text-sm">Patient didn't show. Scramble to fill the slot. Doctor's standing around. $350 lost.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-xl">
-                <div className="w-8 h-8 bg-gray-200 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Moon className="w-4 h-4 text-gray-500" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-medium text-gray-900 text-sm">6:30 PM</span>
-                    <span className="text-xs text-gray-400">End of day</span>
-                  </div>
-                  <p className="text-gray-600 text-sm">Leave exhausted. Still have 8 follow-up calls to make tomorrow. That crown treatment from 3 weeks ago? Still not scheduled.</p>
-                </div>
-              </div>
-
-              <div className="mt-4 p-3 bg-red-50 rounded-xl border border-red-200">
+              ))}
+              
+              <div className="mt-4 p-4 bg-red-100 rounded-xl">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Revenue left on the table today</span>
-                  <span className="font-bold text-red-600">~$2,400</span>
+                  <span className="text-gray-700 font-medium">Total {active.before.period}</span>
+                  <span className="text-2xl font-bold text-red-600">{active.before.total}</span>
                 </div>
               </div>
             </div>
@@ -94,75 +171,33 @@ export function TransformationSectionHealthcare() {
 
           {/* AFTER */}
           <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-            <div className="bg-gradient-to-r from-green-500 to-emerald-500 p-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                  <Zap className="w-5 h-5 text-white" />
+            <div className={`bg-gradient-to-r ${colors.gradient} px-5 py-4`}>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <TrendingUp className="w-5 h-5 text-white" />
+                  <h3 className="font-bold text-white">After</h3>
                 </div>
-                <div>
-                  <h3 className="font-bold text-lg text-white">After</h3>
-                  <p className="text-white/80 text-sm">With Sales AI</p>
-                </div>
+                <span className="text-white/80 text-sm">{active.after.title}</span>
               </div>
             </div>
             
-            <div className="p-5 space-y-3">
-              <div className="flex items-start gap-3 p-3 bg-green-50 rounded-xl border border-green-100">
-                <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Sun className="w-4 h-4 text-green-500" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-medium text-gray-900 text-sm">8:00 AM</span>
-                    <span className="text-xs text-green-600">All handled</span>
+            <div className="p-4 space-y-2.5">
+              {active.after.items.map((item, i) => (
+                <div key={i} className={`flex items-start gap-3 p-3 ${colors.light} rounded-xl border ${colors.border}`}>
+                  <div className={`w-6 h-6 ${colors.bg} rounded-full flex items-center justify-center flex-shrink-0 mt-0.5`}>
+                    <CheckCircle className="w-3 h-3 text-white" />
                   </div>
-                  <p className="text-gray-600 text-sm">AI answered 14 weekend messages. 3 new patients already booked. You just review and approve.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-3 bg-green-50 rounded-xl border border-green-100">
-                <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-4 h-4 text-green-500" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-medium text-gray-900 text-sm">10:30 AM</span>
-                    <span className="text-xs text-green-600">Auto-captured</span>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-gray-700 text-sm leading-relaxed">{item.text}</p>
                   </div>
-                  <p className="text-gray-600 text-sm">New patient inquiry came in while you were busy. AI qualified them and booked for Thursday.</p>
+                  <span className={`${colors.text} font-bold text-sm whitespace-nowrap`}>{item.money}</span>
                 </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-xl border border-blue-100">
-                <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Calendar className="w-4 h-4 text-blue-500" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-medium text-gray-900 text-sm">2:00 PM</span>
-                    <span className="text-xs text-blue-600">Pre-filled</span>
-                  </div>
-                  <p className="text-gray-600 text-sm">At-risk patient was flagged yesterday. AI already confirmed waitlist patient. Slot stays full.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 p-3 bg-green-50 rounded-xl border border-green-100">
-                <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Coffee className="w-4 h-4 text-green-500" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-medium text-gray-900 text-sm">5:30 PM</span>
-                    <span className="text-xs text-green-600">Done early</span>
-                  </div>
-                  <p className="text-gray-600 text-sm">Leave on time. AI is sending follow-ups on incomplete treatments tonight. That crown? Scheduled for next week.</p>
-                </div>
-              </div>
-
-              <div className="mt-4 p-3 bg-green-50 rounded-xl border border-green-200">
+              ))}
+              
+              <div className={`mt-4 p-4 ${colors.light} rounded-xl border ${colors.border}`}>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Additional revenue captured today</span>
-                  <span className="font-bold text-green-600">+$3,100</span>
+                  <span className="text-gray-700 font-medium">Total {active.after.period}</span>
+                  <span className={`text-2xl font-bold ${colors.text}`}>+{active.after.total}</span>
                 </div>
               </div>
             </div>
@@ -170,19 +205,11 @@ export function TransformationSectionHealthcare() {
 
         </div>
 
-        {/* Bottom stat */}
+        {/* Bottom CTA */}
         <div className="mt-10 text-center">
-          <div className="inline-flex items-center gap-3 bg-white rounded-full px-6 py-3 shadow-lg border border-gray-100">
-            <div className="flex items-center gap-2">
-              <span className="text-gray-500 text-sm">Daily difference:</span>
-              <span className="font-bold text-xl text-primary">+$5,500</span>
-            </div>
-            <div className="w-px h-6 bg-gray-200"></div>
-            <div className="flex items-center gap-2">
-              <span className="text-gray-500 text-sm">Monthly:</span>
-              <span className="font-bold text-xl text-green-600">+$110,000</span>
-            </div>
-          </div>
+          <p className="text-gray-500 text-sm mb-2">
+            The difference between losing patients and closing them? A sales assistant that follows up.
+          </p>
         </div>
       </div>
     </section>
