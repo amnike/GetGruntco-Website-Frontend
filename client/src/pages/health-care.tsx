@@ -14,7 +14,7 @@ import heartlandImage from "@assets/image_1766270171947.png";
 import { DemoInterface } from "@/components/demo-interface";
 
 import { PersonaSectionHealthcare } from "@/components/persona-section-healthcare";
-import { TestimonialsSectionGeneral } from "@/components/testimonials-section-general";
+import { TransformationSectionHealthcare } from "@/components/transformation-section-healthcare";
 import ROICalculator from "@/components/roi-calculator";
 import { PricingSectionGeneral } from "@/components/pricing-section-general";
 import { FAQSectionGeneral } from "@/components/faq-section-general";
@@ -128,7 +128,7 @@ export default function HealthCare() {
 
       <PersonaSectionHealthcare />
       <div ref={testimonialsRef}>
-        <TestimonialsSectionGeneral />
+        <TransformationSectionHealthcare />
       </div>
       <div ref={pricingRef}>
         <PricingSectionGeneral />
