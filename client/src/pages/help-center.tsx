@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/navbar-general";
 import { ChevronDown, ChevronRight, MessageSquare, Shield, Zap, Users, Phone, Download, FileText, Settings, Globe, CreditCard, BarChart } from "lucide-react";
 import { useState } from "react";
+import { Link } from "wouter";
 import { ContactModal } from "@/components/contact-modal";
 
 interface FAQItem {
@@ -564,8 +565,8 @@ export default function HelpCenter() {
               </div>
             </div>
             <div className="flex items-center space-x-6 text-sm text-gray-400">
-              <a href="/" className="hover:text-white transition-colors">Home</a>
-              <a href="/help-center" className="hover:text-white transition-colors">Help Center</a>
+              <Link href="/" className="hover:text-white transition-colors">Home</Link>
+              <Link href="/help-center" className="hover:text-white transition-colors">Help Center</Link>
               <a href="https://app.trygrunt.co/" className="hover:text-white transition-colors">Contact</a>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "wouter";
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { Menu, X, MessageSquare } from "lucide-react";
@@ -51,12 +52,12 @@ export function RealEstateNavbar({ onScrollToDemo }: NavbarProps) {
             >
               Pricing
             </button>
-            <a
+            <Link
               href="/resellers"
               className="text-gray-700 hover:text-primary transition-colors"
             >
               Partners
-            </a>
+            </Link>
             <Button
               onClick={scrollToPricing}
               className="bg-green-600 text-white hover:bg-green-700"
@@ -95,12 +96,12 @@ export function RealEstateNavbar({ onScrollToDemo }: NavbarProps) {
               >
                 Pricing
               </button>
-              <a
+              <Link
                 href="/resellers"
                 className="block px-3 py-2 text-gray-700 hover:text-primary transition-colors"
               >
                 Partners
-              </a>
+              </Link>
               <div className="px-3 py-2">
                 <Button
                   onClick={scrollToPricing}

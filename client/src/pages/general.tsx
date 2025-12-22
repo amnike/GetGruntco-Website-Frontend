@@ -1,4 +1,5 @@
 import { useRef, useEffect, useState } from "react";
+import { Link } from "wouter";
 import { Navbar } from "@/components/navbar-general";
 import { ArrowRight, HeartPulse, Home, Building2 } from "lucide-react";
 
@@ -69,14 +70,14 @@ export default function General() {
                 <p className="text-gray-600 text-sm leading-relaxed mb-6">
                   Platform to help teams at hospitals and dental clinics struggling with patient churn, low case acceptance, no shows, high unscheduled and unfinished treatments.
                 </p>
-                <a 
+                <Link 
                   href="/health-care" 
                   className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-gray-600 group"
                   data-testid="link-explore-healthcare"
                 >
                   See How It Works
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </a>
+                </Link>
               </div>
               <IndustriesHealthPreview isHovered={healthHovered} />
             </div>
@@ -100,14 +101,14 @@ export default function General() {
                   Pre-qualify every lead before you pick up the phone. Verify pre-approval status, 
                   BRA status, timeline, and budget—so you only spend time with buyers who are ready.
                 </p>
-                <a 
+                <Link 
                   href="/real-estate" 
                   className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-gray-600 group"
                   data-testid="link-explore-realestate"
                 >
                   Try For Free
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </a>
+                </Link>
               </div>
               <IndustriesRealEstatePreview isHovered={realEstateHovered} />
             </div>
@@ -133,22 +134,22 @@ export default function General() {
                   Your team wastes hours hunting down answers scattered across HR, Finance, IT, and Facilities. One question means three emails and two days waiting. Our AI connects to all your internal systems—so employees get instant answers without the runaround.
                 </p>
                 <div className="flex items-center gap-4">
-                  <a 
+                  <Link 
                     href="/unified-demo" 
                     className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-gray-600 group"
                     data-testid="link-try-demo-unified"
                   >
                     Try Demo
                     <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                  </a>
-                  <a 
+                  </Link>
+                  <Link 
                     href="/unified-service" 
                     className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-gray-600 group"
                     data-testid="link-learn-more-unified"
                   >
                     Learn More
                     <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                  </a>
+                  </Link>
                 </div>
               </div>
               <UnifiedServicePreview isHovered={unifiedHovered} />

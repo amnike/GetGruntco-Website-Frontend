@@ -1,4 +1,5 @@
 import { useRef, useEffect, useState } from "react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -864,7 +865,7 @@ export default function LandingV2() {
               <h3 className="font-semibold mb-4">Support</h3>
               <ul className="space-y-2 text-gray-400">
                 <li><a href="mailto:support@restaurantai.com" className="hover:text-white">Contact Support</a></li>
-                <li><a href="/help" className="hover:text-white">Help Center</a></li>
+                <li><Link href="/help-center" className="hover:text-white">Help Center</Link></li>
               </ul>
             </div>
             <div>
