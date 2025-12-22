@@ -3,13 +3,13 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { UnifiedServicePreview } from "@/components/unified-service-preview";
 import { ConsultationModal } from "@/components/consultation-modal";
-import { ArrowRight, Database, MessageSquare, Zap, Shield, Clock, Users, CheckCircle2, Building2 } from "lucide-react";
+import { ArrowRight, Database, MessageSquare, Zap, Shield, Clock, Users, CheckCircle2, TrendingUp, AlertTriangle, Target, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 
 export default function UnifiedService() {
   useEffect(() => {
-    document.title = "Unified Internal Assistant | One AI for All Your Company Data";
+    document.title = "Unified Internal Assistant | Stop Losing Deals to Slow Answers";
   }, []);
 
   const scrollToDemo = () => {
@@ -31,18 +31,20 @@ export default function UnifiedService() {
       <div className="relative z-10">
         <Navbar onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToDemo} onScrollToIntegrations={scrollToDemo} />
 
-        {/* Hero Section - The Story */}
-        <section className="pt-32 pb-16 lg:pt-40 lg:pb-24">
+        {/* Urgency Banner */}
+        <div className="bg-amber-50 border-b border-amber-100 py-3 text-center">
+          <p className="text-sm text-amber-800 font-medium px-4">
+            <span className="font-bold">Digicel cut response time by 87%</span> — Your competitors are already moving faster
+          </p>
+        </div>
+
+        {/* Hero Section - Emotional Hook */}
+        <section className="pt-24 pb-16 lg:pt-32 lg:pb-24">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full border border-gray-200 mb-8">
-              <Building2 className="w-4 h-4 text-gray-600" />
-              <span className="text-sm font-medium text-gray-600">Enterprise Solution</span>
-            </div>
-            
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-gray-900 tracking-tight leading-tight mb-6">
-              Stop hunting for answers.{" "}
+              That answer you need?{" "}
               <span className="relative inline-block">
-                <span className="relative z-10">Ask once.</span>
+                <span className="relative z-10">Get it now.</span>
                 <svg 
                   className="absolute -bottom-2 left-0 w-full h-4 z-0" 
                   viewBox="0 0 200 12" 
@@ -60,18 +62,22 @@ export default function UnifiedService() {
               </span>
             </h1>
 
-            <p className="text-lg sm:text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed mb-10">
-              Your entire organization's knowledge — HR, Sales, Finance, Operations — accessible through one intelligent assistant.
+            <p className="text-xl sm:text-2xl text-gray-600 max-w-2xl mx-auto leading-relaxed mb-4">
+              Stop chasing people. Stop waiting days. Stop losing deals because the right data was stuck in someone else's inbox.
+            </p>
+            
+            <p className="text-lg text-gray-500 max-w-xl mx-auto mb-10">
+              One question → instant answer from any department. You look prepared. Your team stays focused. Your customers get faster responses.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
               <ConsultationModal>
                 <Button 
                   size="lg"
                   className="bg-gray-900 hover:bg-gray-800 text-white font-semibold px-8 py-6 text-lg rounded-xl"
                   data-testid="button-schedule-demo"
                 >
-                  Schedule a Demo
+                  See How It Changes Your Monday
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </ConsultationModal>
@@ -82,106 +88,148 @@ export default function UnifiedService() {
                 className="border-gray-300 text-gray-700 font-semibold px-8 py-6 text-lg rounded-xl hover:bg-gray-50"
                 data-testid="button-see-it-work"
               >
-                See It in Action
+                Watch It Work
               </Button>
+            </div>
+
+            <p className="text-sm text-gray-400">Limited pilot slots for Q1 • 15-minute setup</p>
+          </div>
+        </section>
+
+        {/* The Real Cost - Emotional Pain */}
+        <section className="py-20 lg:py-28 bg-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mx-auto text-center mb-12">
+              <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
+                Every unanswered question costs you
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+              <div className="bg-red-50 rounded-2xl p-8 text-center">
+                <AlertTriangle className="w-8 h-8 text-red-500 mx-auto mb-4" />
+                <div className="text-3xl font-bold text-gray-900 mb-2">Lost deals</div>
+                <p className="text-gray-600">The prospect needed an answer in 2 hours. You got back to them in 2 days. They went with someone faster.</p>
+              </div>
+              <div className="bg-red-50 rounded-2xl p-8 text-center">
+                <Clock className="w-8 h-8 text-red-500 mx-auto mb-4" />
+                <div className="text-3xl font-bold text-gray-900 mb-2">Wasted hours</div>
+                <p className="text-gray-600">Your best people spend 3+ hours daily hunting for answers instead of doing the work that matters.</p>
+              </div>
+              <div className="bg-red-50 rounded-2xl p-8 text-center">
+                <Users className="w-8 h-8 text-red-500 mx-auto mb-4" />
+                <div className="text-3xl font-bold text-gray-900 mb-2">Frustrated teams</div>
+                <p className="text-gray-600">"Can you check on this for me?" becomes a chain of interruptions that kills everyone's focus.</p>
+              </div>
+            </div>
+
+            <div className="bg-gray-900 rounded-2xl p-8 lg:p-10 text-center">
+              <p className="text-xl text-white mb-2">
+                <span className="font-bold">Every week you wait</span> costs your team ~120 hours of productivity and at least 3 opportunities that slip through the cracks.
+              </p>
+              <p className="text-gray-400">The question isn't whether you can afford this. It's whether you can afford not to have it.</p>
             </div>
           </div>
         </section>
 
-        {/* The Problem Section */}
-        <section className="py-20 lg:py-28 bg-white">
+        {/* What Changes For You */}
+        <section className="py-20 lg:py-28">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mx-auto text-center mb-16">
+            <div className="text-center mb-16">
+              <span className="text-sm font-medium text-emerald-600 uppercase tracking-wider mb-4 block">What Changes For You</span>
               <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
-                The hidden cost of fragmented information
+                Imagine walking into Monday with answers ready
               </h2>
-              <p className="text-lg text-gray-500 leading-relaxed">
-                Every day, your team wastes hours chasing answers across departments. The right data exists — it's just scattered in 47 different places.
+              <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+                No more "I'll get back to you." No more chasing. Just confidence.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="text-center p-6">
-                <div className="text-4xl font-bold text-red-500 mb-3">3.5 hrs</div>
-                <p className="text-gray-600">Average time employees spend daily searching for information</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="bg-white rounded-2xl p-8 shadow-sm">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Target className="w-6 h-6 text-emerald-600" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-3">You look like a genius in meetings</h3>
+                    <p className="text-gray-600 mb-4">
+                      "What was our margin on that deal?" — you have the answer before they finish asking. Your CFO notices. Your team respects you more.
+                    </p>
+                    <div className="flex items-center gap-2 text-emerald-600 text-sm font-medium">
+                      <CheckCircle2 className="w-4 h-4" />
+                      Instant credibility with leadership
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="text-center p-6">
-                <div className="text-4xl font-bold text-red-500 mb-3">67%</div>
-                <p className="text-gray-600">Of employees say they can't find the data they need to do their job</p>
+
+              <div className="bg-white rounded-2xl p-8 shadow-sm">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <TrendingUp className="w-6 h-6 text-emerald-600" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-3">Your team gets their time back</h3>
+                    <p className="text-gray-600 mb-4">
+                      No more "quick questions" that derail their morning. No more playing phone tag across departments. They do real work again.
+                    </p>
+                    <div className="flex items-center gap-2 text-emerald-600 text-sm font-medium">
+                      <CheckCircle2 className="w-4 h-4" />
+                      3+ hours reclaimed per person daily
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="text-center p-6">
-                <div className="text-4xl font-bold text-red-500 mb-3">$2.5M</div>
-                <p className="text-gray-600">Lost annually per 1,000 employees due to information silos</p>
+
+              <div className="bg-white rounded-2xl p-8 shadow-sm">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Zap className="w-6 h-6 text-emerald-600" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-3">Customers feel the difference</h3>
+                    <p className="text-gray-600 mb-4">
+                      Fast answers = happy customers = more renewals. When your support team responds in minutes instead of hours, people notice.
+                    </p>
+                    <div className="flex items-center gap-2 text-emerald-600 text-sm font-medium">
+                      <CheckCircle2 className="w-4 h-4" />
+                      87% faster customer response times
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-2xl p-8 shadow-sm">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Award className="w-6 h-6 text-emerald-600" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-3">You sleep better</h3>
+                    <p className="text-gray-600 mb-4">
+                      No more anxiety about what you might have missed. No more staying late to dig through spreadsheets. Everything you need is one question away.
+                    </p>
+                    <div className="flex items-center gap-2 text-emerald-600 text-sm font-medium">
+                      <CheckCircle2 className="w-4 h-4" />
+                      Peace of mind, finally
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Why We Built It - The Story */}
-        <section className="py-20 lg:py-28">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-              <div>
-                <span className="text-sm font-medium text-amber-600 uppercase tracking-wider mb-4 block">Why We Built This</span>
-                <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
-                  Born from frustration. Built for freedom.
-                </h2>
-                <div className="space-y-6 text-gray-600 leading-relaxed">
-                  <p>
-                    Picture this: You need one simple answer. "What was the margin on the Apex deal?" But your CRM has partial data. Finance has the rest in a spreadsheet. And Omar who approved the discount is on vacation.
-                  </p>
-                  <p>
-                    What should take 30 seconds becomes a 2-hour treasure hunt across Slack threads, email chains, and awkward "quick questions" that interrupt three different teams.
-                  </p>
-                  <p className="font-medium text-gray-900">
-                    We built the Unified Assistant to end this chaos. One question. One answer. From anywhere in your organization.
-                  </p>
-                </div>
-              </div>
-              <div className="bg-gray-100 rounded-3xl p-8 lg:p-10">
-                <div className="space-y-4">
-                  <div className="flex items-start gap-4 p-4 bg-white rounded-xl">
-                    <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Clock className="w-5 h-5 text-red-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-medium text-gray-900 mb-1">Before: The waiting game</h4>
-                      <p className="text-sm text-gray-500">"Let me check with HR and get back to you... sometime next week."</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4 p-4 bg-white rounded-xl">
-                    <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Users className="w-5 h-5 text-red-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-medium text-gray-900 mb-1">Before: The interruption chain</h4>
-                      <p className="text-sm text-gray-500">One question = 5 people interrupted = 2 hours of lost productivity</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4 p-4 bg-emerald-50 rounded-xl border-2 border-emerald-200">
-                    <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Zap className="w-5 h-5 text-emerald-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-medium text-gray-900 mb-1">After: Instant clarity</h4>
-                      <p className="text-sm text-gray-500">"Apex Corp Q3: $847K revenue, 23.4% margin. Discount approved by Omar on Sept 12."</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* How It Works */}
+        {/* How It Works - Outcome Focused */}
         <section className="py-20 lg:py-28 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
-                Up and running in minutes, not months
+                15 minutes to transform how your team works
               </h2>
               <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-                No complex integrations. No IT projects. Just connect your tools and start asking questions.
+                No 6-month IT project. No consultants. Just connect and go.
               </p>
             </div>
 
@@ -190,32 +238,38 @@ export default function UnifiedService() {
                 <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
                   <Database className="w-8 h-8 text-gray-700" />
                 </div>
-                <div className="text-sm font-medium text-amber-600 mb-2">Step 1</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">Connect your data sources</h3>
+                <div className="text-sm font-medium text-amber-600 mb-2">5 minutes</div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Connect your tools</h3>
                 <p className="text-gray-500">
-                  One-click integrations with your CRM, HR system, project management tools, and more.
+                  One-click for Salesforce, HubSpot, Workday, SAP. Your data stays where it is — we just make it accessible.
                 </p>
               </div>
               <div className="text-center">
                 <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
                   <Shield className="w-8 h-8 text-gray-700" />
                 </div>
-                <div className="text-sm font-medium text-amber-600 mb-2">Step 2</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">Set access controls</h3>
+                <div className="text-sm font-medium text-amber-600 mb-2">5 minutes</div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Set who sees what</h3>
                 <p className="text-gray-500">
-                  Define who can access what. The AI respects your existing permission structure.
+                  Sales sees sales data. HR sees HR data. The AI respects your existing permissions automatically.
                 </p>
               </div>
               <div className="text-center">
                 <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
                   <MessageSquare className="w-8 h-8 text-gray-700" />
                 </div>
-                <div className="text-sm font-medium text-amber-600 mb-2">Step 3</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">Start asking questions</h3>
+                <div className="text-sm font-medium text-amber-600 mb-2">5 minutes</div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Start asking</h3>
                 <p className="text-gray-500">
-                  Deploy via Slack, Teams, WhatsApp, or web. Your team gets answers instantly.
+                  Works in Slack, Teams, or WhatsApp. Your team starts getting answers immediately. No training needed.
                 </p>
               </div>
+            </div>
+
+            <div className="text-center mt-12">
+              <p className="text-sm text-gray-500 bg-amber-50 inline-block px-4 py-2 rounded-full">
+                Launch before your next board meeting and show immediate results
+              </p>
             </div>
           </div>
         </section>
@@ -226,25 +280,35 @@ export default function UnifiedService() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
               <div>
                 <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
-                  One interface. Every department.
+                  Watch what your Monday could look like
                 </h2>
                 <p className="text-lg text-gray-500 leading-relaxed mb-8">
-                  Watch how your team can pull insights from HR, Finance, Sales, and Operations — all in a single conversation. No switching apps. No waiting for responses.
+                  HR, Finance, Sales, Operations — all in one conversation. No app switching. No waiting. Just answers.
                 </p>
-                <div className="space-y-4">
+                <div className="space-y-4 mb-8">
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                    <span className="text-gray-700">Answers from Sales, HR, Finance, Ops in seconds</span>
+                    <span className="text-gray-700">"What was our margin on Apex?" — answered in 3 seconds</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                    <span className="text-gray-700">Context-aware responses with source attribution</span>
+                    <span className="text-gray-700">"How many vacation days does Rachel have?" — instant</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                    <span className="text-gray-700">Works in your existing tools — Slack, Teams, WhatsApp</span>
+                    <span className="text-gray-700">"What claims are pending for this property?" — right there</span>
                   </div>
                 </div>
+                <ConsultationModal>
+                  <Button 
+                    size="lg"
+                    className="bg-gray-900 hover:bg-gray-800 text-white font-semibold px-6 py-5 rounded-xl"
+                    data-testid="button-get-demo-access"
+                  >
+                    Get This For Your Team
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                  </Button>
+                </ConsultationModal>
               </div>
               <div className="bg-white rounded-3xl p-6 shadow-xl">
                 <UnifiedServicePreview />
@@ -253,106 +317,64 @@ export default function UnifiedService() {
           </div>
         </section>
 
-        {/* Features Grid */}
+        {/* Social Proof - Case Study */}
         <section className="py-20 lg:py-28 bg-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
-                Enterprise-ready from day one
-              </h2>
-              <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-                Built for organizations that take security and compliance seriously.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="bg-gray-50 rounded-2xl p-6">
-                <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-4 shadow-sm">
-                  <Shield className="w-6 h-6 text-gray-700" />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Role-based access</h3>
-                <p className="text-sm text-gray-500">Employees only see data they're authorized to access. Period.</p>
-              </div>
-              <div className="bg-gray-50 rounded-2xl p-6">
-                <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-4 shadow-sm">
-                  <Database className="w-6 h-6 text-gray-700" />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">50+ integrations</h3>
-                <p className="text-sm text-gray-500">Salesforce, HubSpot, Workday, SAP, Oracle, and more out of the box.</p>
-              </div>
-              <div className="bg-gray-50 rounded-2xl p-6">
-                <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-4 shadow-sm">
-                  <Zap className="w-6 h-6 text-gray-700" />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Real-time sync</h3>
-                <p className="text-sm text-gray-500">Data updates propagate instantly. No stale information.</p>
-              </div>
-              <div className="bg-gray-50 rounded-2xl p-6">
-                <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-4 shadow-sm">
-                  <Clock className="w-6 h-6 text-gray-700" />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Audit trail</h3>
-                <p className="text-sm text-gray-500">Complete visibility into who asked what and when. Compliance-ready.</p>
-              </div>
-              <div className="bg-gray-50 rounded-2xl p-6">
-                <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-4 shadow-sm">
-                  <Users className="w-6 h-6 text-gray-700" />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Team analytics</h3>
-                <p className="text-sm text-gray-500">See what questions teams ask most. Identify knowledge gaps.</p>
-              </div>
-              <div className="bg-gray-50 rounded-2xl p-6">
-                <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-4 shadow-sm">
-                  <MessageSquare className="w-6 h-6 text-gray-700" />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Multi-channel</h3>
-                <p className="text-sm text-gray-500">Deploy where your team works — Slack, Teams, WhatsApp, or web.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Case Study Teaser */}
-        <section className="py-20 lg:py-28">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-white rounded-3xl p-8 lg:p-12 shadow-lg">
-              <div className="text-center mb-8">
-                <span className="text-sm font-medium text-amber-600 uppercase tracking-wider">Case Study</span>
-              </div>
-              <blockquote className="text-2xl sm:text-3xl font-medium text-gray-900 text-center leading-relaxed mb-8">
-                "Our support team went from 15-minute average resolution time to under 2 minutes. The ROI was visible in the first week."
+            <div className="text-center mb-12">
+              <span className="text-sm font-medium text-amber-600 uppercase tracking-wider">Real Results</span>
+            </div>
+            <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 lg:p-12 text-white">
+              <blockquote className="text-2xl sm:text-3xl font-medium text-center leading-relaxed mb-8">
+                "Our support team went from 15-minute average resolution time to under 2 minutes. The ROI was visible in the first week — not the first quarter."
               </blockquote>
-              <div className="flex items-center justify-center gap-4">
-                <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
+              <div className="flex items-center justify-center gap-4 mb-8">
+                <div className="w-14 h-14 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xl">
                   D
                 </div>
-                <div>
-                  <div className="font-semibold text-gray-900">Digicel Caribbean</div>
-                  <div className="text-sm text-gray-500">Enterprise Deployment</div>
+                <div className="text-left">
+                  <div className="font-semibold text-lg">Digicel Caribbean</div>
+                  <div className="text-gray-400">5,000+ employees • 87% faster responses</div>
                 </div>
               </div>
-              <div className="text-center mt-8">
-                <Link 
-                  href="/case-study/digicel" 
-                  className="inline-flex items-center text-gray-900 font-medium hover:text-gray-600 group"
-                  data-testid="link-read-case-study"
-                >
-                  Read the full case study
-                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Link>
+              <div className="grid grid-cols-3 gap-4 pt-8 border-t border-gray-700">
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-amber-400">87%</div>
+                  <div className="text-sm text-gray-400">Faster response time</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-amber-400">$2.1M</div>
+                  <div className="text-sm text-gray-400">Annual savings</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-amber-400">1 week</div>
+                  <div className="text-sm text-gray-400">To see ROI</div>
+                </div>
               </div>
+            </div>
+            <div className="text-center mt-8">
+              <Link 
+                href="/case-study/digicel" 
+                className="inline-flex items-center text-gray-900 font-medium hover:text-gray-600 group"
+                data-testid="link-read-case-study"
+              >
+                Read how they did it
+                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
           </div>
         </section>
 
-        {/* CTA Section */}
+        {/* Final CTA - Urgency */}
         <section className="py-20 lg:py-28 bg-gray-900">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl sm:text-4xl font-semibold text-white mb-6">
-              Ready to unlock your organization's knowledge?
+              Your competitors aren't waiting
             </h2>
-            <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-10">
-              See how the Unified Internal Assistant can transform how your team accesses information. Book a personalized demo with our team.
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto mb-4">
+              The companies that move fast are already closing deals while their competitors are still hunting for answers.
+            </p>
+            <p className="text-lg text-gray-400 max-w-xl mx-auto mb-10">
+              15 minutes to set up. Results visible in your first week. Limited pilot slots available for Q1.
             </p>
             <ConsultationModal>
               <Button 
@@ -360,10 +382,11 @@ export default function UnifiedService() {
                 className="bg-white text-gray-900 hover:bg-gray-100 font-semibold px-8 py-6 text-lg rounded-xl"
                 data-testid="button-book-demo"
               >
-                Book Your Demo
+                Claim Your Pilot Slot
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </ConsultationModal>
+            <p className="text-sm text-gray-500 mt-6">No commitment • 15-minute demo • See results in days, not months</p>
           </div>
         </section>
 
