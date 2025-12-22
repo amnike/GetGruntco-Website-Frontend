@@ -58,6 +58,8 @@ export default function RealEstate() {
       <RealEstateNavbar onScrollToDemo={scrollToDemo} />
 
       <RealEstateHeroSection onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
+      <RealEstateStatsSection />
+      <RealEstateProblemSection />
       <RealEstateHowItWorksSection />
       <RealEstateConsolePlaygroundSection />
       <RealEstateLiveChatPreview onScrollToDemo={scrollToDemo} />

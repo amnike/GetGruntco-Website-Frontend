@@ -191,9 +191,37 @@ export function RealEstateConsolePlaygroundSection() {
           </div>
 
           {/* Dashboard Content */}
-          <div className="flex min-h-[500px]">
-            {/* Sidebar */}
-            <div className="w-48 bg-slate-50 border-r border-slate-200 p-4">
+          <div className="flex flex-col lg:flex-row min-h-[400px] lg:min-h-[500px]">
+            {/* Mobile Tab Bar */}
+            <div className="lg:hidden flex border-b border-slate-200 bg-slate-50">
+              {[
+                { id: "leads" as const, label: "Leads", icon: Users, count: leads.length },
+                { id: "documents" as const, label: "Docs", icon: FileText, count: documents.length },
+                { id: "schedule" as const, label: "Schedule", icon: Calendar, count: bookedCount },
+              ].map(tab => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-3 text-sm font-medium transition-colors ${
+                    activeTab === tab.id
+                      ? "bg-white text-slate-900 border-b-2 border-slate-900"
+                      : "text-slate-500"
+                  }`}
+                  data-testid={`tab-mobile-${tab.id}`}
+                >
+                  <tab.icon className="w-4 h-4" />
+                  <span>{tab.label}</span>
+                  <span className={`text-xs px-1.5 py-0.5 rounded ${
+                    activeTab === tab.id ? "bg-slate-900 text-white" : "bg-slate-200"
+                  }`}>
+                    {tab.count}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {/* Desktop Sidebar */}
+            <div className="hidden lg:block w-48 bg-slate-50 border-r border-slate-200 p-4">
               <div className="space-y-1">
                 {[
                   { id: "leads" as const, label: "Lead Queue", icon: Users, count: leads.length },
@@ -242,7 +270,7 @@ export function RealEstateConsolePlaygroundSection() {
             </div>
 
             {/* Main Content */}
-            <div className="flex-1 p-6">
+            <div className="flex-1 p-4 lg:p-6">
               <AnimatePresence mode="wait">
                 {/* Leads Tab */}
                 {activeTab === "leads" && (
@@ -265,7 +293,8 @@ export function RealEstateConsolePlaygroundSection() {
                       </div>
                     </div>
 
-                    <div className="bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+                    {/* Desktop Table View */}
+                    <div className="hidden lg:block bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
                       <div className="grid grid-cols-5 gap-4 px-4 py-3 bg-slate-100 text-xs text-slate-500 font-medium uppercase tracking-wide">
                         <span>Lead</span>
                         <span>Property</span>
@@ -304,6 +333,62 @@ export function RealEstateConsolePlaygroundSection() {
                               }}
                               className={lead.status === "verified" ? "text-green-600" : ""}
                               data-testid={`verify-button-${lead.id}`}
+                            >
+                              {lead.status === "verified" ? (
+                                <>
+                                  <Check className="w-4 h-4 mr-1" />
+                                  Done
+                                </>
+                              ) : lead.status === "reviewing" ? (
+                                <>
+                                  <Check className="w-4 h-4 mr-1" />
+                                  Verify
+                                </>
+                              ) : (
+                                <>
+                                  <Eye className="w-4 h-4 mr-1" />
+                                  Review
+                                </>
+                              )}
+                            </Button>
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
+
+                    {/* Mobile Card View */}
+                    <div className="lg:hidden space-y-3">
+                      {leads.map((lead, i) => (
+                        <motion.div
+                          key={lead.id}
+                          className="bg-slate-50 rounded-xl border border-slate-200 p-4 cursor-pointer"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: i * 0.05 }}
+                          onClick={() => setSelectedLead(selectedLead?.id === lead.id ? null : lead)}
+                          data-testid={`lead-card-${lead.id}`}
+                        >
+                          <div className="flex items-start justify-between mb-3">
+                            <div className="flex items-center gap-3">
+                              <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center">
+                                <span className="text-sm font-medium text-slate-600">{lead.initials}</span>
+                              </div>
+                              <div>
+                                <p className="font-medium text-slate-900">{lead.name}</p>
+                                <p className="text-sm text-slate-500">{lead.property}</p>
+                              </div>
+                            </div>
+                            {getStatusBadge(lead.status)}
+                          </div>
+                          <div className="flex items-center justify-between pt-3 border-t border-slate-200">
+                            <span className="text-sm text-slate-500">{lead.phone}</span>
+                            <Button
+                              size="sm"
+                              variant={lead.status === "verified" ? "ghost" : "default"}
+                              disabled={lead.status === "verified"}
+                              onClick={() => handleVerifyLead(lead.id)}
+                              className={lead.status === "verified" ? "text-green-600" : ""}
+                              data-testid={`verify-button-mobile-${lead.id}`}
                             >
                               {lead.status === "verified" ? (
                                 <>
