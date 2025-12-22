@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Send } from "lucide-react";
 
 type Message = {
@@ -9,7 +9,7 @@ type Message = {
   content: string;
 };
 
-const conversation: Message[] = [
+const script: Message[] = [
   { id: "1", from: "Employee", content: "What was the margin on the Apex deal last quarter?" },
   { id: "2", from: "AI", dept: "Sales Ops", content: "Apex Corp Q3: $847K revenue, 23.4% margin after the discount Omar approved on Sept 12." },
   { id: "3", from: "Employee", content: "Did we ever resolve the warranty claim from BuildRight?" },
@@ -24,76 +24,77 @@ const deptColors: Record<string, { bg: string; text: string }> = {
   "IT + Finance": { bg: "bg-blue-50", text: "text-blue-700" },
 };
 
+const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
 interface UnifiedServicePreviewProps {
   isHovered?: boolean;
 }
 
 export function UnifiedServicePreview({ isHovered = false }: UnifiedServicePreviewProps) {
-  const [visibleMessages, setVisibleMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [typingText, setTypingText] = useState("");
-  const [isTyping, setIsTyping] = useState(false);
-  const messageIndexRef = useRef(0);
-  const charIndexRef = useRef(0);
-  const phaseRef = useRef<"typing" | "showing" | "pause">("typing");
+  const cancelRef = useRef(false);
+  const runningRef = useRef(false);
 
   useEffect(() => {
     if (!isHovered) {
-      setVisibleMessages([]);
+      cancelRef.current = true;
+      runningRef.current = false;
+      setMessages([]);
       setTypingText("");
-      setIsTyping(false);
-      messageIndexRef.current = 0;
-      charIndexRef.current = 0;
-      phaseRef.current = "typing";
       return;
     }
 
-    const interval = setInterval(() => {
-      const msgIndex = messageIndexRef.current;
-      
-      if (msgIndex >= conversation.length) {
-        messageIndexRef.current = 0;
-        charIndexRef.current = 0;
-        phaseRef.current = "typing";
-        setVisibleMessages([]);
+    cancelRef.current = false;
+
+    const runConversation = async () => {
+      if (runningRef.current) return;
+      runningRef.current = true;
+
+      while (!cancelRef.current) {
+        setMessages([]);
         setTypingText("");
-        setIsTyping(false);
-        return;
-      }
 
-      const currentMsg = conversation[msgIndex];
+        for (const msg of script) {
+          if (cancelRef.current) break;
 
-      if (currentMsg.from === "Employee") {
-        if (phaseRef.current === "typing") {
-          setIsTyping(true);
-          const text = currentMsg.content;
-          
-          if (charIndexRef.current <= text.length) {
-            setTypingText(text.slice(0, charIndexRef.current));
-            charIndexRef.current += 1;
+          if (msg.from === "Employee") {
+            for (let i = 0; i <= msg.content.length; i++) {
+              if (cancelRef.current) break;
+              setTypingText(msg.content.slice(0, i));
+              await sleep(50);
+            }
+            
+            if (cancelRef.current) break;
+            await sleep(300);
+            
+            setTypingText("");
+            setMessages(prev => [...prev, msg]);
+            await sleep(600);
           } else {
-            phaseRef.current = "pause";
+            if (cancelRef.current) break;
+            await sleep(800);
+            setMessages(prev => [...prev, msg]);
+            await sleep(1200);
           }
-        } else if (phaseRef.current === "pause") {
-          setIsTyping(false);
-          setTypingText("");
-          setVisibleMessages(prev => [...prev, currentMsg]);
-          charIndexRef.current = 0;
-          messageIndexRef.current += 1;
-          phaseRef.current = "showing";
         }
-      } else {
-        if (phaseRef.current === "showing") {
-          phaseRef.current = "pause";
-        } else {
-          setVisibleMessages(prev => [...prev, currentMsg]);
-          messageIndexRef.current += 1;
-          phaseRef.current = "typing";
+
+        if (!cancelRef.current) {
+          await sleep(3000);
         }
       }
-    }, 120);
 
-    return () => clearInterval(interval);
+      runningRef.current = false;
+    };
+
+    runConversation();
+
+    return () => {
+      cancelRef.current = true;
+    };
   }, [isHovered]);
+
+  const displayMessages = messages.slice(-4);
 
   return (
     <div className="bg-gray-50 rounded-2xl p-5 border border-gray-200">
@@ -104,33 +105,31 @@ export function UnifiedServicePreview({ isHovered = false }: UnifiedServicePrevi
         <span className="ml-2 text-xs text-gray-400">Internal Assistant</span>
       </div>
       
-      <div className="h-[200px] overflow-hidden relative mb-4">
-        <div className="absolute bottom-0 left-0 right-0 space-y-2.5">
-          <AnimatePresence mode="popLayout">
-            {visibleMessages.slice(-4).map((msg) => {
-              const isEmployee = msg.from === "Employee";
-              const deptStyle = msg.dept ? deptColors[msg.dept] : null;
-              
-              return (
-                <motion.div
-                  key={msg.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className={`flex ${isEmployee ? "justify-end" : "justify-start"}`}
-                >
-                  <div className={`max-w-[88%] px-3 py-2 rounded-xl ${isEmployee ? "bg-gray-900 text-white" : "bg-white border border-gray-200"}`}>
-                    {!isEmployee && deptStyle && (
-                      <span className={`text-[10px] px-2 py-0.5 ${deptStyle.bg} ${deptStyle.text} rounded-full mb-1.5 inline-block font-medium`}>
-                        {msg.dept}
-                      </span>
-                    )}
-                    <p className={`text-xs leading-relaxed ${isEmployee ? "text-white" : "text-gray-800"}`}>{msg.content}</p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
+      <div className="h-[200px] flex flex-col justify-end overflow-hidden mb-4">
+        <div className="space-y-2.5">
+          {displayMessages.map((msg) => {
+            const isEmployee = msg.from === "Employee";
+            const deptStyle = msg.dept ? deptColors[msg.dept] : null;
+            
+            return (
+              <motion.div
+                key={msg.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className={`flex ${isEmployee ? "justify-end" : "justify-start"}`}
+              >
+                <div className={`max-w-[88%] px-3 py-2 rounded-xl ${isEmployee ? "bg-gray-900 text-white" : "bg-white border border-gray-200"}`}>
+                  {!isEmployee && deptStyle && (
+                    <span className={`text-[10px] px-2 py-0.5 ${deptStyle.bg} ${deptStyle.text} rounded-full mb-1.5 inline-block font-medium`}>
+                      {msg.dept}
+                    </span>
+                  )}
+                  <p className={`text-xs leading-relaxed ${isEmployee ? "text-white" : "text-gray-800"}`}>{msg.content}</p>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
 
@@ -138,7 +137,7 @@ export function UnifiedServicePreview({ isHovered = false }: UnifiedServicePrevi
       <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2">
         <input 
           type="text"
-          value={isTyping ? typingText : ""}
+          value={typingText}
           readOnly
           placeholder="Ask anything..."
           className="flex-1 text-xs bg-transparent outline-none text-gray-800 placeholder-gray-400"
