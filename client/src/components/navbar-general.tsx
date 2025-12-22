@@ -1,6 +1,6 @@
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronDown, Home, Menu, X, HeartPulse, FileText } from "lucide-react";
+import { MessageSquare, ChevronDown, Home, Menu, X, HeartPulse, FileText, Building2 } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 
@@ -80,6 +80,16 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     <div>
                       <div className="font-medium text-sm text-gray-900">Healthcare</div>
                       <div className="text-xs text-gray-500 leading-relaxed">Streamline patient communication and appointment scheduling</div>
+                    </div>
+                  </Link>
+                  
+                  <Link href="/unified-service" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <Building2 className="w-4 h-4 text-amber-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">Internal Assistant</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">Unified knowledge access across all departments</div>
                     </div>
                   </Link>
                 </div>
@@ -178,6 +188,9 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 </Link>
                 <Link href="/health-care" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
                   ❤️ Healthcare
+                </Link>
+                <Link href="/unified-service" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                  🏢 Internal Assistant
                 </Link>
               </div>
             </div>
