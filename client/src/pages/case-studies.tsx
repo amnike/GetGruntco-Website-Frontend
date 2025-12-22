@@ -37,6 +37,17 @@ const caseStudies = [
     color: "bg-purple-50",
     textColor: "text-purple-700",
   },
+  {
+    id: "digicel-group",
+    title: "Digicel Group",
+    industry: "Enterprise",
+    metric: "$2.3M",
+    metricLabel: "annual productivity savings",
+    description: "How a Caribbean telecom unified internal knowledge across 31 markets and 4,200 employees with AI.",
+    href: "/case-study/digicel",
+    color: "bg-red-50",
+    textColor: "text-red-700",
+  },
 ];
 
 export default function CaseStudies() {

@@ -20,6 +20,9 @@ import Terms from "@/pages/terms";
 import HealthCare from "@/pages/health-care";
 import CaseStudyHeartland from "@/pages/case-study-heartland";
 import CaseStudySadler from "@/pages/case-study-sadler";
+import CaseStudyBrightSmile from "@/pages/case-study-bright-smile";
+import CaseStudyMetroHealth from "@/pages/case-study-metro-health";
+import CaseStudyDigicel from "@/pages/case-study-digicel";
 import CaseStudies from "@/pages/case-studies";
 import NotFound from "@/pages/not-found";
 
@@ -42,6 +45,9 @@ function Router() {
       <Route path="/case-studies" component={CaseStudies} />
       <Route path="/case-study/heartland-dental" component={CaseStudyHeartland} />
       <Route path="/case-study/sadler" component={CaseStudySadler} />
+      <Route path="/case-study/bright-smile" component={CaseStudyBrightSmile} />
+      <Route path="/case-study/metro-health" component={CaseStudyMetroHealth} />
+      <Route path="/case-study/digicel" component={CaseStudyDigicel} />
       <Route component={NotFound} />
     </Switch>
   );
