@@ -383,8 +383,41 @@ export default function UnifiedService() {
           </div>
         </section>
 
+        {/* Interactive Demo */}
+        <section id="demo-section" className="py-20 lg:py-28 bg-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+              <div>
+                <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
+                  One interface. Every department.
+                </h2>
+                <p className="text-lg text-gray-500 leading-relaxed mb-8">
+                  Watch how your team can pull insights from HR, Finance, Sales, and Operations — all in a single conversation. No switching apps. No waiting for responses.
+                </p>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                    <span className="text-gray-700">Answers from Sales, HR, Finance, Ops in seconds</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                    <span className="text-gray-700">Context-aware responses with source attribution</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                    <span className="text-gray-700">Works in your existing tools — Slack, Teams, WhatsApp</span>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-white rounded-3xl p-6 shadow-xl">
+                <UnifiedServicePreview />
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* How It Works */}
-        <section className="py-20 lg:py-28 bg-white">
+        <section className="py-20 lg:py-28">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
@@ -425,39 +458,6 @@ export default function UnifiedService() {
                 <p className="text-gray-500">
                   Deploy via Slack, Teams, WhatsApp, or web. Your team gets answers instantly.
                 </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Interactive Demo */}
-        <section id="demo-section" className="py-20 lg:py-28">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-              <div>
-                <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
-                  One interface. Every department.
-                </h2>
-                <p className="text-lg text-gray-500 leading-relaxed mb-8">
-                  Watch how your team can pull insights from HR, Finance, Sales, and Operations — all in a single conversation. No switching apps. No waiting for responses.
-                </p>
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                    <span className="text-gray-700">Answers from Sales, HR, Finance, Ops in seconds</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                    <span className="text-gray-700">Context-aware responses with source attribution</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                    <span className="text-gray-700">Works in your existing tools — Slack, Teams, WhatsApp</span>
-                  </div>
-                </div>
-              </div>
-              <div className="bg-white rounded-3xl p-6 shadow-xl">
-                <UnifiedServicePreview />
               </div>
             </div>
           </div>
