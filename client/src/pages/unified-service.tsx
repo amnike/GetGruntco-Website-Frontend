@@ -654,18 +654,18 @@ export default function UnifiedService() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-20 lg:py-28 bg-gray-900">
+        <section className="py-20 lg:py-28 bg-amber-50">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-3xl sm:text-4xl font-semibold text-white mb-6">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
               Ready to unlock your organization's knowledge?
             </h2>
-            <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-10">
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-10">
               See how the Unified Internal Assistant can transform how your team accesses information. Book a personalized demo with our team.
             </p>
             <ConsultationModal>
               <Button 
                 size="lg"
-                className="bg-white text-gray-900 hover:bg-gray-100 font-semibold px-8 py-6 text-lg rounded-xl"
+                className="bg-gray-900 text-white hover:bg-gray-800 font-semibold px-8 py-6 text-lg rounded-xl"
                 data-testid="button-book-demo"
               >
                 Book Your Demo
