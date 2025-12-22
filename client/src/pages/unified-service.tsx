@@ -137,25 +137,27 @@ export default function UnifiedService() {
               <div className="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 bg-red-500/20 rounded-xl flex items-center justify-center">
-                    <Clock className="w-5 h-5 text-red-400" />
+                    <AlertTriangle className="w-5 h-5 text-red-400" />
                   </div>
-                  <span className="text-3xl font-bold text-white">2.5 days</span>
+                  <span className="text-3xl font-bold text-white">$12.9M</span>
                 </div>
                 <p className="text-gray-300 text-sm">
-                  Average time to get a response from another department. That's <span className="text-white font-medium">2.5 days of waiting</span> before you can make a customer, financial, or product decision.
+                  Average annual cost to enterprises from siloed, inaccessible information — <span className="text-white font-medium">money lost waiting</span> for answers that exist but can't be found.
                 </p>
+                <p className="text-gray-500 text-xs mt-2">Source: Gartner Research</p>
               </div>
 
               <div className="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 bg-amber-500/20 rounded-xl flex items-center justify-center">
-                    <Users className="w-5 h-5 text-amber-400" />
+                    <Clock className="w-5 h-5 text-amber-400" />
                   </div>
-                  <span className="text-3xl font-bold text-white">28%</span>
+                  <span className="text-3xl font-bold text-white">12 hrs</span>
                 </div>
                 <p className="text-gray-300 text-sm">
-                  Of employee time is spent <span className="text-white font-medium">searching for information</span> or tracking down the right person who has the answer.
+                  Per week employees spend <span className="text-white font-medium">just looking for information</span> — hunting through systems and chasing colleagues for answers.
                 </p>
+                <p className="text-gray-500 text-xs mt-2">Source: Forrester Research</p>
               </div>
 
               <div className="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10">
@@ -163,11 +165,12 @@ export default function UnifiedService() {
                   <div className="w-10 h-10 bg-emerald-500/20 rounded-xl flex items-center justify-center">
                     <TrendingUp className="w-5 h-5 text-emerald-400" />
                   </div>
-                  <span className="text-3xl font-bold text-white">5x</span>
+                  <span className="text-3xl font-bold text-white">$65M</span>
                 </div>
                 <p className="text-gray-300 text-sm">
-                  Companies with unified information access make decisions <span className="text-white font-medium">5x faster</span> than those with siloed departments.
+                  Net income increase for Fortune 1000 companies from just a <span className="text-white font-medium">10% improvement</span> in data accessibility.
                 </p>
+                <p className="text-gray-500 text-xs mt-2">Source: Forrester Research</p>
               </div>
             </div>
 
