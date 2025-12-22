@@ -8,8 +8,8 @@ export function HeroSectionGeneral({ onScrollToDemo, onScrollToPricing }: HeroSe
     <section className="pt-32 pb-16 lg:pt-40 lg:pb-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-gray-900 tracking-tight leading-tight mb-6">
-          Tools to help your
-          <span className="block relative inline-block">
+          Tools to help your{" "}
+          <span className="relative inline-block">
             <span className="relative z-10">business grow</span>
             <svg 
               className="absolute -bottom-2 left-0 w-full h-4 z-0" 
