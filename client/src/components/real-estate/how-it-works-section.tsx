@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { Mail, Shield, FileSignature, CalendarCheck, Check, ArrowDown, Inbox, Send, UserCheck, PenLine, CreditCard, Camera } from "lucide-react";
+import { Mail, Shield, FileSignature, CalendarCheck, Check, ArrowDown, Inbox, Send, UserCheck, PenLine, CreditCard, Camera, Upload, Users, Eye, FileText } from "lucide-react";
 import { SiGoogle, SiApple } from "react-icons/si";
 
 function StepPanel({ 
@@ -530,6 +530,277 @@ function DocumentVisual() {
   );
 }
 
+function ManageConsoleVisual() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const [phase, setPhase] = useState(1);
+
+  useEffect(() => {
+    if (!isInView) return;
+    const timer = setInterval(() => {
+      setPhase(p => p >= 3 ? 1 : p + 1);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [isInView]);
+
+  const leads = [
+    { initials: "JD", name: "James Davis", property: "142 Oak St", status: phase >= 2 ? (phase >= 3 ? "verified" : "reviewing") : "pending" },
+    { initials: "SK", name: "Sarah Kim", property: "88 Pine Ave", status: phase >= 3 ? "verified" : (phase >= 2 ? "pending" : "pending") },
+    { initials: "MR", name: "Mike Ross", property: "25 Elm Dr", status: "pending" },
+  ];
+
+  const getStatusStyles = (status: string) => {
+    switch (status) {
+      case "verified":
+        return "bg-green-100 text-green-700";
+      case "reviewing":
+        return "bg-blue-100 text-blue-700";
+      default:
+        return "bg-amber-100 text-amber-700";
+    }
+  };
+
+  return (
+    <div ref={ref} className="bg-gray-100 rounded-2xl overflow-hidden shadow-lg max-w-md mx-auto" data-testid="visual-console">
+      {/* Browser chrome */}
+      <div className="bg-gray-200 px-4 py-2 flex items-center gap-2">
+        <div className="flex gap-1.5">
+          <div className="w-3 h-3 rounded-full bg-red-400" />
+          <div className="w-3 h-3 rounded-full bg-yellow-400" />
+          <div className="w-3 h-3 rounded-full bg-green-400" />
+        </div>
+        <div className="flex-1 flex justify-center">
+          <div className="bg-white rounded px-3 py-1 text-xs text-gray-500">
+            app.yourdomain.com/dashboard
+          </div>
+        </div>
+      </div>
+      
+      {/* Content area with fixed height */}
+      <div className="relative h-[340px] bg-white overflow-hidden">
+        <AnimatePresence mode="wait">
+          {phase === 1 && (
+            <motion.div
+              key="upload"
+              className="absolute inset-0 p-4"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="grid grid-cols-2 gap-3 h-full">
+                {/* Upload Center */}
+                <motion.div 
+                  className="bg-gray-50 rounded-xl p-3 border border-gray-100"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.1 }}
+                >
+                  <div className="flex items-center gap-2 mb-3">
+                    <Upload className="w-4 h-4 text-gray-500" />
+                    <span className="text-xs font-medium text-gray-700">Upload Center</span>
+                  </div>
+                  
+                  <motion.div 
+                    className="border-2 border-dashed border-gray-200 rounded-lg p-4 text-center mb-3 bg-white"
+                    animate={{ borderColor: ["#e5e7eb", "#3b82f6", "#e5e7eb"] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    <Upload className="w-5 h-5 text-gray-400 mx-auto mb-1" />
+                    <p className="text-xs text-gray-500">Drop files here</p>
+                  </motion.div>
+                  
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 bg-white rounded-lg p-2">
+                      <FileText className="w-3.5 h-3.5 text-blue-500" />
+                      <span className="text-xs text-gray-600 truncate flex-1">buyer_agreement.pdf</span>
+                      <Check className="w-3 h-3 text-green-500" />
+                    </div>
+                    <motion.div 
+                      className="flex items-center gap-2 bg-white rounded-lg p-2"
+                      initial={{ opacity: 0.5 }}
+                      animate={{ opacity: 1 }}
+                    >
+                      <FileText className="w-3.5 h-3.5 text-blue-500" />
+                      <span className="text-xs text-gray-600 truncate flex-1">disclosure.pdf</span>
+                      <motion.div 
+                        className="w-10 h-1.5 bg-gray-200 rounded-full overflow-hidden"
+                      >
+                        <motion.div 
+                          className="h-full bg-blue-500 rounded-full"
+                          animate={{ width: ["0%", "100%"] }}
+                          transition={{ duration: 2, repeat: Infinity }}
+                        />
+                      </motion.div>
+                    </motion.div>
+                  </div>
+                </motion.div>
+                
+                {/* Lead Queue Mini */}
+                <motion.div 
+                  className="bg-gray-50 rounded-xl p-3 border border-gray-100"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.2 }}
+                >
+                  <div className="flex items-center gap-2 mb-3">
+                    <Users className="w-4 h-4 text-gray-500" />
+                    <span className="text-xs font-medium text-gray-700">Lead Queue</span>
+                    <span className="ml-auto text-xs bg-gray-200 text-gray-600 px-1.5 py-0.5 rounded">3</span>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    {leads.slice(0, 3).map((lead, i) => (
+                      <motion.div 
+                        key={lead.initials}
+                        className="flex items-center gap-2 bg-white rounded-lg p-2"
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.3, delay: 0.3 + i * 0.1 }}
+                      >
+                        <div className="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center">
+                          <span className="text-xs font-medium text-gray-600">{lead.initials}</span>
+                        </div>
+                        <span className="text-xs text-gray-700 flex-1 truncate">{lead.name}</span>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+              </div>
+            </motion.div>
+          )}
+
+          {phase === 2 && (
+            <motion.div
+              key="queue"
+              className="absolute inset-0 p-4"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <Users className="w-4 h-4 text-gray-500" />
+                  <span className="text-sm font-medium text-gray-700">Lead Verification Queue</span>
+                </div>
+                <motion.div 
+                  className="flex items-center gap-1.5"
+                  animate={{ opacity: [1, 0.5, 1] }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                >
+                  <Eye className="w-3.5 h-3.5 text-blue-500" />
+                  <span className="text-xs text-blue-600">Reviewing</span>
+                </motion.div>
+              </div>
+              
+              <div className="bg-gray-50 rounded-xl border border-gray-100 overflow-hidden">
+                <div className="grid grid-cols-4 gap-2 px-3 py-2 bg-gray-100 text-xs text-gray-500 font-medium">
+                  <span>Lead</span>
+                  <span>Property</span>
+                  <span className="text-center">Status</span>
+                  <span></span>
+                </div>
+                
+                {leads.map((lead, i) => (
+                  <motion.div 
+                    key={lead.initials}
+                    className="grid grid-cols-4 gap-2 px-3 py-2.5 border-t border-gray-100 items-center"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.3, delay: i * 0.15 }}
+                  >
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center">
+                        <span className="text-xs font-medium text-gray-600">{lead.initials}</span>
+                      </div>
+                      <span className="text-xs text-gray-700 truncate">{lead.name.split(" ")[0]}</span>
+                    </div>
+                    <span className="text-xs text-gray-500 truncate">{lead.property}</span>
+                    <div className="flex justify-center">
+                      <motion.span 
+                        className={`text-xs px-2 py-0.5 rounded-full capitalize ${getStatusStyles(lead.status)}`}
+                        key={lead.status}
+                        initial={{ scale: 0.8 }}
+                        animate={{ scale: 1 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        {lead.status}
+                      </motion.span>
+                    </div>
+                    <div className="flex justify-end">
+                      <Eye className="w-3.5 h-3.5 text-gray-400" />
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {phase === 3 && (
+            <motion.div
+              key="summary"
+              className="absolute inset-0 p-4 flex flex-col"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="flex items-center gap-2 mb-4">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm font-medium text-gray-700">Today's Summary</span>
+              </div>
+              
+              <div className="grid grid-cols-3 gap-3 mb-4">
+                {[
+                  { label: "Leads", value: "12", color: "bg-blue-50 text-blue-600" },
+                  { label: "Verified", value: "8", color: "bg-green-50 text-green-600" },
+                  { label: "Scheduled", value: "5", color: "bg-purple-50 text-purple-600" },
+                ].map((stat, i) => (
+                  <motion.div 
+                    key={stat.label}
+                    className={`rounded-xl p-3 text-center ${stat.color}`}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: i * 0.1 }}
+                  >
+                    <p className="text-lg font-semibold">{stat.value}</p>
+                    <p className="text-xs opacity-80">{stat.label}</p>
+                  </motion.div>
+                ))}
+              </div>
+              
+              <div className="flex-1 bg-gray-50 rounded-xl p-3 border border-gray-100">
+                <p className="text-xs text-gray-500 mb-2">Recently verified</p>
+                <div className="space-y-2">
+                  {[
+                    { initials: "JD", name: "James Davis", time: "2 min ago" },
+                    { initials: "SK", name: "Sarah Kim", time: "15 min ago" },
+                  ].map((lead, i) => (
+                    <motion.div 
+                      key={lead.initials}
+                      className="flex items-center gap-2 bg-white rounded-lg p-2"
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.3, delay: 0.2 + i * 0.1 }}
+                    >
+                      <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center">
+                        <Check className="w-3 h-3 text-green-600" />
+                      </div>
+                      <span className="text-xs text-gray-700 flex-1">{lead.name}</span>
+                      <span className="text-xs text-gray-400">{lead.time}</span>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
 function CalendarVisual() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
@@ -756,17 +1027,26 @@ export function RealEstateHowItWorksSection() {
 
         <StepPanel
           step={4}
+          title="Manage everything in one place"
+          description="Upload documents, track lead verification status, and see your pipeline at a glance. A simple dashboard that keeps everything organized."
+          reversed
+        >
+          <ManageConsoleVisual />
+        </StepPanel>
+
+        <StepPanel
+          step={5}
           title="Viewing gets scheduled"
           description="They pick a time from your availability. No emails, no calls, no back-and-forth. Just a confirmed appointment."
-          reversed
         >
           <CalendarVisual />
         </StepPanel>
 
         <StepPanel
-          step={5}
+          step={6}
           title="Everything syncs automatically"
           description="The viewing appears on Google Calendar, Outlook, or Apple Calendar. Complete with lead details—verified and ready to tour."
+          reversed
           isLast
         >
           <SyncVisual />
