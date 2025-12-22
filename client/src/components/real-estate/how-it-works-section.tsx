@@ -749,7 +749,7 @@ export function RealEstateHowItWorksSection() {
         <StepPanel
           step={3}
           title="Documents get signed"
-          description="Once verified, they receive the buyer representation agreement. Signed on their phone in under two minutes."
+          description="Once verified, they receive the buyer representation agreement. Signed on their phone in under two minutes. Add as many documents as you need—they'll sign them one by one."
         >
           <DocumentVisual />
         </StepPanel>
