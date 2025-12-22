@@ -1,6 +1,6 @@
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronDown, Stethoscope, Home, UtensilsCrossed, Menu, X, HeartPulse } from "lucide-react";
+import { MessageSquare, ChevronDown, Home, Menu, X, HeartPulse, FileText } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 
@@ -21,16 +21,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
     if (location === '/') {
       onScrollToDemo?.();
     } else {
-      // Navigate to home page and scroll to demo
       window.location.href = '/#demo-section';
-    }
-  };
-
-  const handlePricingClick = () => {
-    if (location === '/') {
-      onScrollToPricing?.();
-    } else {
-      window.location.href = '/#pricing-section';
     }
   };
 
@@ -59,29 +50,19 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
           </div>
           
           <div className="hidden md:flex items-center space-x-6">
-            {/* Industries Dropdown */}
+            {/* Solutions Dropdown */}
             <div 
               className="relative"
               onMouseEnter={() => setIsDropdownOpen(true)}
               onMouseLeave={() => setIsDropdownOpen(false)}
             >
               <button className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium">
-                <span>Industries</span>
+                <span>Solutions</span>
                 <ChevronDown className="w-4 h-4" />
               </button>
               
               {isDropdownOpen && (
                 <div className="absolute top-full left-0 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
-                  <Link href="/dental" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
-                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <Stethoscope className="w-4 h-4 text-blue-600" />
-                    </div>
-                    <div>
-                      <div className="font-medium text-sm text-gray-900">Dental</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">Helps practices sell more treatment and avoid no-shows</div>
-                    </div>
-                  </Link>
-                  
                   <Link href="/real-estate" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
                     <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
                       <Home className="w-4 h-4 text-green-600" />
@@ -89,16 +70,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     <div>
                       <div className="font-medium text-sm text-gray-900">Real Estate</div>
                       <div className="text-xs text-gray-500 leading-relaxed">Make more commission and close more deals</div>
-                    </div>
-                  </Link>
-                  
-                  <Link href="/restaurants" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
-                    <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <UtensilsCrossed className="w-4 h-4 text-orange-600" />
-                    </div>
-                    <div>
-                      <div className="font-medium text-sm text-gray-900">Restaurants</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">Take orders 24/7 and handle customer questions instantly</div>
                     </div>
                   </Link>
                   
@@ -115,13 +86,10 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               )}
             </div>
 
-            {/* View Pricing */}
-            <button
-              onClick={handlePricingClick}
-              className="text-gray-700 hover:text-gray-900 font-medium"
-            >
-              View Pricing
-            </button>
+            {/* Case Studies */}
+            <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
+              Case Studies
+            </Link>
 
             {/* Integrations */}
             <button
@@ -206,18 +174,12 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
       {isMobileMenuOpen && (
         <div className="md:hidden bg-white border-t border-gray-200 shadow-lg">
           <div className="px-4 py-3 space-y-3">
-            {/* Industries Mobile */}
+            {/* Solutions Mobile */}
             <div>
-              <div className="font-medium text-gray-900 mb-2">Industries</div>
+              <div className="font-medium text-gray-900 mb-2">Solutions</div>
               <div className="pl-4 space-y-2">
-                <Link href="/dental" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                  🩺 Dental
-                </Link>
                 <Link href="/real-estate" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
                   🏠 Real Estate
-                </Link>
-                <Link href="/restaurants" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                  🍽️ Restaurants
                 </Link>
                 <Link href="/health-care" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
                   ❤️ Healthcare
@@ -225,12 +187,13 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               </div>
             </div>
             
-            <button
-              onClick={() => { handlePricingClick(); setIsMobileMenuOpen(false); }}
-              className="block w-full text-left py-2 text-gray-700 font-medium"
+            <Link 
+              href="/case-studies" 
+              className="block py-2 text-gray-700 font-medium"
+              onClick={() => setIsMobileMenuOpen(false)}
             >
-              View Pricing
-            </button>
+              Case Studies
+            </Link>
             
             <button
               onClick={() => { handleIntegrationsClick(); setIsMobileMenuOpen(false); }}

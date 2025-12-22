@@ -20,6 +20,7 @@ import Terms from "@/pages/terms";
 import HealthCare from "@/pages/health-care";
 import CaseStudyHeartland from "@/pages/case-study-heartland";
 import CaseStudySadler from "@/pages/case-study-sadler";
+import CaseStudies from "@/pages/case-studies";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -38,6 +39,7 @@ function Router() {
       <Route path="/privacy" component={Privacy} />
       <Route path="/terms" component={Terms} />
       <Route path="/health-care" component={HealthCare} />
+      <Route path="/case-studies" component={CaseStudies} />
       <Route path="/case-study/heartland-dental" component={CaseStudyHeartland} />
       <Route path="/case-study/sadler" component={CaseStudySadler} />
       <Route component={NotFound} />
