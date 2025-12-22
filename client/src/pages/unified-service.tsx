@@ -123,17 +123,41 @@ export default function UnifiedService() {
             <div className="text-center mb-10">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-amber-500/20 rounded-full mb-6">
                 <AlertTriangle className="w-4 h-4 text-amber-400" />
-                <span className="text-sm font-medium text-amber-400">The Speed Gap</span>
+                <span className="text-sm font-medium text-amber-400">The New Reality</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-4">
-                Your competitors aren't waiting for data.
+                Your competitors aren't waiting for department responses.
               </h2>
               <p className="text-gray-400 max-w-2xl mx-auto">
-                While you're hunting for answers, data-driven companies are making decisions 5x faster — and winning.
+                While you're sending emails and waiting days for HR, Finance, or Sales to respond — modern companies are getting answers in seconds and moving faster than ever.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-red-500/20 rounded-xl flex items-center justify-center">
+                    <Clock className="w-5 h-5 text-red-400" />
+                  </div>
+                  <span className="text-3xl font-bold text-white">2.5 days</span>
+                </div>
+                <p className="text-gray-300 text-sm">
+                  Average time to get a response from another department. That's <span className="text-white font-medium">2.5 days of waiting</span> before you can make a customer, financial, or product decision.
+                </p>
+              </div>
+
+              <div className="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-amber-500/20 rounded-xl flex items-center justify-center">
+                    <Users className="w-5 h-5 text-amber-400" />
+                  </div>
+                  <span className="text-3xl font-bold text-white">28%</span>
+                </div>
+                <p className="text-gray-300 text-sm">
+                  Of employee time is spent <span className="text-white font-medium">searching for information</span> or tracking down the right person who has the answer.
+                </p>
+              </div>
+
               <div className="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 bg-emerald-500/20 rounded-xl flex items-center justify-center">
@@ -142,38 +166,14 @@ export default function UnifiedService() {
                   <span className="text-3xl font-bold text-white">5x</span>
                 </div>
                 <p className="text-gray-300 text-sm">
-                  Companies using data analytics make decisions <span className="text-white font-medium">5x faster</span> than those relying on traditional methods
-                </p>
-              </div>
-
-              <div className="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-blue-500/20 rounded-xl flex items-center justify-center">
-                    <Database className="w-5 h-5 text-blue-400" />
-                  </div>
-                  <span className="text-3xl font-bold text-white">74%</span>
-                </div>
-                <p className="text-gray-300 text-sm">
-                  Of enterprises report their competitors are <span className="text-white font-medium">already using Big Data analytics</span> to gain competitive advantage
-                </p>
-              </div>
-
-              <div className="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-red-500/20 rounded-xl flex items-center justify-center">
-                    <AlertTriangle className="w-5 h-5 text-red-400" />
-                  </div>
-                  <span className="text-3xl font-bold text-white">40%</span>
-                </div>
-                <p className="text-gray-300 text-sm">
-                  Of Fortune 500 companies <span className="text-white font-medium">will be replaced</span> in the next decade due to inability to adapt
+                  Companies with unified information access make decisions <span className="text-white font-medium">5x faster</span> than those with siloed departments.
                 </p>
               </div>
             </div>
 
-            <div className="text-center mt-10">
-              <p className="text-gray-400 text-sm">
-                Sources: PwC 2024 AI Business Survey, XLSCOUT Competitive Intelligence Report, Evalueserve Enterprise Data Analysis
+            <div className="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10 mt-8">
+              <p className="text-center text-gray-300">
+                <span className="text-white font-medium">The difference:</span> Your competitor's sales rep closes the deal in one call because they instantly know the margin, inventory, and credit status. Your rep says "let me get back to you" — and the customer moves on.
               </p>
             </div>
           </div>
