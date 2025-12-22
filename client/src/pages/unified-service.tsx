@@ -4,6 +4,7 @@ import { FooterGeneral } from "@/components/footer-general";
 import { UnifiedServicePreview } from "@/components/unified-service-preview";
 import { ConsultationModal } from "@/components/consultation-modal";
 import { ArrowRight, Database, MessageSquare, Zap, Shield, Clock, Users, CheckCircle2, Building2, TrendingUp, AlertTriangle, Phone, Mail, X, Check } from "lucide-react";
+import digicelImage from "@assets/image_1766438429879.png";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 
@@ -535,33 +536,34 @@ export default function UnifiedService() {
             <div className="bg-white rounded-3xl shadow-lg overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-2">
                 {/* Image/Visual Side */}
-                <div className="bg-gradient-to-br from-blue-600 to-blue-800 p-8 lg:p-12 flex flex-col justify-center">
-                  <div className="flex items-center gap-4 mb-8">
-                    <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-blue-600 font-bold text-2xl shadow-lg">
-                      D
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-white">Digicel Caribbean</div>
-                      <div className="text-blue-200">Telecommunications • 2,500+ employees</div>
-                    </div>
-                  </div>
-                  
-                  <div className="grid grid-cols-2 gap-6">
-                    <div className="bg-white/10 backdrop-blur rounded-xl p-4">
-                      <div className="text-3xl font-bold text-white">87%</div>
-                      <div className="text-sm text-blue-100">Faster response time</div>
-                    </div>
-                    <div className="bg-white/10 backdrop-blur rounded-xl p-4">
-                      <div className="text-3xl font-bold text-white">2 min</div>
-                      <div className="text-sm text-blue-100">Average resolution</div>
-                    </div>
-                    <div className="bg-white/10 backdrop-blur rounded-xl p-4">
-                      <div className="text-3xl font-bold text-white">$1.2M</div>
-                      <div className="text-sm text-blue-100">Annual savings</div>
-                    </div>
-                    <div className="bg-white/10 backdrop-blur rounded-xl p-4">
-                      <div className="text-3xl font-bold text-white">1 week</div>
-                      <div className="text-sm text-blue-100">To see ROI</div>
+                <div className="relative">
+                  <img 
+                    src={digicelImage} 
+                    alt="Digicel Business team" 
+                    className="w-full h-full object-cover min-h-[400px]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                  <div className="absolute bottom-0 left-0 right-0 p-8">
+                    <div className="text-2xl font-bold text-white mb-1">Digicel Caribbean</div>
+                    <div className="text-gray-300 mb-6">Telecommunications • 2,500+ employees</div>
+                    
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="bg-white/10 backdrop-blur rounded-xl p-3">
+                        <div className="text-2xl font-bold text-white">87%</div>
+                        <div className="text-xs text-gray-200">Faster response</div>
+                      </div>
+                      <div className="bg-white/10 backdrop-blur rounded-xl p-3">
+                        <div className="text-2xl font-bold text-white">2 min</div>
+                        <div className="text-xs text-gray-200">Avg resolution</div>
+                      </div>
+                      <div className="bg-white/10 backdrop-blur rounded-xl p-3">
+                        <div className="text-2xl font-bold text-white">$1.2M</div>
+                        <div className="text-xs text-gray-200">Annual savings</div>
+                      </div>
+                      <div className="bg-white/10 backdrop-blur rounded-xl p-3">
+                        <div className="text-2xl font-bold text-white">1 week</div>
+                        <div className="text-xs text-gray-200">To see ROI</div>
+                      </div>
                     </div>
                   </div>
                 </div>
