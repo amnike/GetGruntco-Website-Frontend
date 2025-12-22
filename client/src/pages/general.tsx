@@ -1,62 +1,29 @@
 import { useRef, useEffect } from "react";
-import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 
 import { HeroSectionGeneral } from "@/components/hero-section-general";
-import { StatsSection } from "@/components/stats-section";
 import { ProblemSectionGeneral } from "@/components/problem-section-general";
-import { LiveChatPreview } from "@/components/live-chat-preview";
-
-import { DemoInterface } from "@/components/demo-interface";
-
-import { BenefitsSectionGeneral } from "@/components/benefits-section-general";
-import { TestimonialsSectionGeneral } from "@/components/testimonials-section-general";
-import ROICalculator from "@/components/roi-calculator";
-import { PricingSectionGeneral } from "@/components/pricing-section-general";
-import { FAQSectionGeneral } from "@/components/faq-section-general";
 
 import { FooterGeneral } from "@/components/footer-general";
 import { ConsultationModal } from "@/components/consultation-modal";
 
 export default function General() {
-  const { t } = useLanguage();
-  const demoRef = useRef<HTMLDivElement>(null);
+  const integrationsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.title = "WhatsApp AI Agent for Any Business | Sales AI by Grunt";
   }, []);
-  const integrationsRef = useRef<HTMLDivElement>(null);
-  const pricingRef = useRef<HTMLDivElement>(null);
-  const testimonialsRef = useRef<HTMLDivElement>(null);
 
-  const scrollToDemo = () => {
-    demoRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const scrollToIntegrations = () => {
+  const scrollToIndustries = () => {
     integrationsRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const scrollToPricing = () => {
-    pricingRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const scrollToTestimonials = () => {
-    testimonialsRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const scrollToFAQ = () => {
-    const faqSection = document.getElementById('faq-section');
-    faqSection?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden">
-      <Navbar onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} onScrollToIntegrations={scrollToIntegrations} />
+      <Navbar onScrollToDemo={scrollToIndustries} onScrollToPricing={scrollToIndustries} onScrollToIntegrations={scrollToIndustries} />
 
-      <HeroSectionGeneral onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
-      <StatsSection />
+      <HeroSectionGeneral onScrollToDemo={scrollToIndustries} onScrollToPricing={scrollToIndustries} />
       <ProblemSectionGeneral />
 
       {/* Industries Section */}
@@ -197,74 +164,31 @@ export default function General() {
           </div>
         </div>
       </section>
-      
-      <div ref={demoRef}>
-        <DemoInterface />
-      </div>
-      
 
-      <BenefitsSectionGeneral />
-      <div ref={testimonialsRef}>
-        <TestimonialsSectionGeneral />
-      </div>
-      <div ref={pricingRef}>
-        <PricingSectionGeneral />
-      </div>
-      <ROICalculator />
-      <div id="faq-section">
-        <FAQSectionGeneral />
-      </div>
-
-      {/* Final CTA Section */}
-      <section className="py-20 bg-primary text-white">
+      {/* CTA Section */}
+      <section className="py-20 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Ready to Transform Your Business?
+          <h2 className="text-3xl font-semibold text-gray-900 mb-4">
+            Ready to get started?
           </h2>
-          <p className="text-xl mb-8 text-green-100">
-            Join thousands of businesses using AI to never miss a customer again
+          <p className="text-gray-500 mb-8">
+            See how SalesAgent can work for your business.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Button 
-              onClick={scrollToPricing}
-              className="bg-white text-primary px-8 py-4 font-semibold text-lg hover:bg-gray-100 shadow-lg"
-            >
-              Get Started Today
+          <ConsultationModal>
+            <Button size="lg" data-testid="button-schedule-consultation">
+              Schedule a Consultation
             </Button>
-            <ConsultationModal>
-              <Button 
-                variant="outline"
-                className="border-2 border-white text-blue-500 px-8 py-4 font-semibold text-lg hover:bg-white hover:text-primary"
-              >
-                Schedule Free Consultation
-              </Button>
-            </ConsultationModal>
-          </div>
-          
-          <div className="flex justify-center items-center space-x-4 sm:space-x-8 text-green-200 flex-wrap gap-2 sm:gap-4">
-            <div className="flex items-center space-x-2 text-sm sm:text-base">
-              <span>✓</span>
-              <span>No setup fees</span>
-            </div>
-            <div className="flex items-center space-x-2 text-sm sm:text-base">
-              <span>✓</span>
-              <span>Free trial</span>
-            </div>
-            <div className="flex items-center space-x-2 text-sm sm:text-base">
-              <span>✓</span>
-              <span>Cancel anytime</span>
-            </div>
-          </div>
+          </ConsultationModal>
         </div>
       </section>
 
       <FooterGeneral 
-        onScrollToIntegrations={scrollToIntegrations}
-        onScrollToPricing={scrollToPricing}
-        onScrollToDemo={scrollToDemo}
-        onScrollToTestimonials={scrollToTestimonials}
-        onScrollToFAQ={scrollToFAQ}
+        onScrollToIntegrations={scrollToIndustries}
+        onScrollToPricing={scrollToIndustries}
+        onScrollToDemo={scrollToIndustries}
+        onScrollToTestimonials={scrollToIndustries}
+        onScrollToFAQ={scrollToIndustries}
       />
     </div>
   );
