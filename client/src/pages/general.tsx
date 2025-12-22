@@ -133,24 +133,14 @@ export default function General() {
                 <p className="text-gray-500 text-sm leading-relaxed mb-6">
                   Your team wastes hours hunting down answers scattered across HR, Finance, IT, and Facilities. One question means three emails and two days waiting. Our AI connects to all your internal systems—so employees get instant answers without the runaround.
                 </p>
-                <div className="flex items-center gap-4">
-                  <Link 
-                    href="/unified-demo" 
-                    className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-gray-600 group"
-                    data-testid="link-try-demo-unified"
-                  >
-                    Try Demo
-                    <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                  <Link 
-                    href="/assistant" 
-                    className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-gray-600 group"
-                    data-testid="link-learn-more-unified"
-                  >
-                    Learn More
-                    <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
+                <Link 
+                  href="/assistant" 
+                  className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-gray-600 group"
+                  data-testid="link-learn-more-unified"
+                >
+                  Learn More
+                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
               <UnifiedServicePreview isHovered={unifiedHovered} />
             </div>
