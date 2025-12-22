@@ -107,7 +107,7 @@ export default function General() {
                   <span className="text-xs px-3 py-1 bg-purple-50 text-purple-700 rounded-full">Unified Data</span>
                 </div>
                 <p className="text-gray-600 text-sm leading-relaxed mb-6">
-                  Stop playing phone tag across departments. When your data lives in silos, customers wait on hold while staff hunt down answers from immigration, finance, or scheduling. Our AI connects to all your systems—so customers get instant, accurate answers without the runaround.
+                  Your team wastes hours hunting down answers scattered across HR, Finance, IT, and Facilities. One question means three emails and two days waiting. Our AI connects to all your internal systems—so employees get instant answers without the runaround.
                 </p>
                 <a 
                   href="/unified-service" 
