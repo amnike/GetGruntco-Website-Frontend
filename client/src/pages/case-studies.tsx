@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { ArrowRight } from "lucide-react";
+import { Link } from "wouter";
 
 const caseStudies = [
   {
@@ -74,7 +75,7 @@ export default function CaseStudies() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-6">
             {caseStudies.map((study) => (
-              <a 
+              <Link 
                 key={study.id}
                 href={study.href}
                 className="block bg-white rounded-2xl p-8 transition-all duration-300 hover:shadow-xl group"
@@ -100,7 +101,7 @@ export default function CaseStudies() {
                     <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-gray-900 group-hover:translate-x-1 transition-all" />
                   </div>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
