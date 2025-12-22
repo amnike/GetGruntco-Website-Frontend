@@ -1,12 +1,12 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Mail, Shield, FileSignature, CalendarCheck, RefreshCw, Check, ArrowDown } from "lucide-react";
+import { Mail, Shield, FileSignature, CalendarCheck, Check, ArrowDown, Inbox, Send, UserCheck, PenLine } from "lucide-react";
+import { SiGoogle, SiApple } from "react-icons/si";
 
 function StepPanel({ 
   step, 
   title, 
   description, 
-  metric,
   children, 
   reversed = false,
   isLast = false
@@ -14,64 +14,53 @@ function StepPanel({
   step: number;
   title: string;
   description: string;
-  metric?: string;
   children: React.ReactNode;
   reversed?: boolean;
   isLast?: boolean;
 }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <div ref={ref} className="relative">
-      <div className={`grid lg:grid-cols-2 gap-8 lg:gap-16 items-center ${reversed ? 'lg:flex-row-reverse' : ''}`}>
-        {/* Text side */}
+    <div ref={ref} className="relative" data-testid={`step-panel-${step}`}>
+      <div className={`grid lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
         <motion.div 
           className={`${reversed ? 'lg:order-2' : 'lg:order-1'}`}
-          initial={{ opacity: 0, x: reversed ? 50 : -50 }}
-          animate={isInView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.6, ease: "easeOut" }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-8 rounded-full bg-gray-900 text-white text-sm flex items-center justify-center font-medium">
+          <div className="flex items-center gap-4 mb-6">
+            <span className="w-10 h-10 rounded-full bg-gray-900 text-white text-sm flex items-center justify-center font-medium" data-testid={`step-number-${step}`}>
               {step}
             </span>
-            <span className="text-sm text-gray-400 uppercase tracking-wide">Step {step}</span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-semibold text-gray-900 mb-4">{title}</h3>
-          <p className="text-lg text-gray-500 leading-relaxed mb-4">{description}</p>
-          {metric && (
-            <div className="inline-flex items-center gap-2 bg-green-50 text-green-700 px-4 py-2 rounded-full text-sm font-medium">
-              <Check className="w-4 h-4" />
-              {metric}
-            </div>
-          )}
+          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-gray-900 mb-4 tracking-tight" data-testid={`step-title-${step}`}>{title}</h3>
+          <p className="text-lg text-gray-500 leading-relaxed" data-testid={`step-description-${step}`}>{description}</p>
         </motion.div>
 
-        {/* Visual side */}
         <motion.div 
           className={`${reversed ? 'lg:order-1' : 'lg:order-2'}`}
-          initial={{ opacity: 0, x: reversed ? -50 : 50 }}
-          animate={isInView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: 0.15 }}
         >
           {children}
         </motion.div>
       </div>
 
-      {/* Connector arrow */}
       {!isLast && (
         <motion.div 
-          className="flex justify-center py-12"
+          className="flex justify-center py-16 lg:py-20"
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.4, delay: 0.6 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
         >
           <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           >
-            <ArrowDown className="w-6 h-6 text-gray-300" />
+            <ArrowDown className="w-5 h-5 text-gray-300" />
           </motion.div>
         </motion.div>
       )}
@@ -79,315 +68,449 @@ function StepPanel({
   );
 }
 
+function InboxVisual() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  return (
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm" data-testid="visual-inbox">
+      <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <Inbox className="w-4 h-4 text-gray-400" />
+          <span className="text-sm font-medium text-gray-600">Inbox</span>
+        </div>
+        <motion.span 
+          className="text-xs bg-gray-900 text-white px-2 py-0.5 rounded-full"
+          animate={isInView ? { scale: [1, 1.1, 1] } : {}}
+          transition={{ duration: 0.5, delay: 0.8 }}
+        >
+          1 new
+        </motion.span>
+      </div>
+      
+      <div className="p-5">
+        <motion.div 
+          className="rounded-xl p-4 border border-gray-100 bg-gray-50"
+          initial={{ opacity: 0, x: -20 }}
+          animate={isInView ? { opacity: 1, x: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center flex-shrink-0">
+              <span className="text-sm font-medium text-gray-600">JD</span>
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-sm font-medium text-gray-900">James Davis</span>
+                <span className="text-xs text-gray-400">now</span>
+              </div>
+              <p className="text-sm text-gray-600">"Hi, I'm interested in 142 Oak Street..."</p>
+            </div>
+          </div>
+        </motion.div>
+        
+        <motion.div 
+          className="mt-4 flex items-center gap-2"
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.4, delay: 1 }}
+        >
+          <motion.div 
+            className="w-2 h-2 rounded-full bg-green-500"
+            animate={{ scale: [1, 1.3, 1] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+          />
+          <span className="text-xs text-gray-500">AI responding...</span>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+function VerificationVisual() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  return (
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto" data-testid="visual-verification">
+      <div className="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
+        <Send className="w-4 h-4 text-gray-400" />
+        <span className="text-sm font-medium text-gray-600">Verification link sent</span>
+      </div>
+      
+      <div className="p-6">
+        <motion.div 
+          className="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-5"
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={isInView ? { scale: 1, opacity: 1 } : {}}
+          transition={{ duration: 0.5, delay: 0.3 }}
+        >
+          <Shield className="w-7 h-7 text-gray-600" />
+        </motion.div>
+        
+        <div className="text-center mb-6">
+          <h4 className="text-lg font-medium text-gray-900 mb-1">Verify you're real</h4>
+          <p className="text-sm text-gray-500">Quick verification to continue</p>
+        </div>
+        
+        <motion.div 
+          className="space-y-3"
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.4, delay: 0.6 }}
+        >
+          <motion.div 
+            className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-100"
+            animate={isInView ? { backgroundColor: ["#f9fafb", "#f0fdf4", "#f0fdf4"] } : {}}
+            transition={{ duration: 0.6, delay: 1 }}
+          >
+            <motion.div 
+              className="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center"
+              animate={isInView ? { borderColor: "#22c55e", backgroundColor: "#22c55e" } : {}}
+              transition={{ duration: 0.3, delay: 1 }}
+            >
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={isInView ? { scale: 1 } : {}}
+                transition={{ duration: 0.2, delay: 1.1 }}
+              >
+                <Check className="w-3 h-3 text-white" />
+              </motion.div>
+            </motion.div>
+            <span className="text-sm text-gray-700">I'm a real person</span>
+          </motion.div>
+          
+          <motion.div 
+            className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-100"
+            animate={isInView ? { backgroundColor: ["#f9fafb", "#f0fdf4", "#f0fdf4"] } : {}}
+            transition={{ duration: 0.6, delay: 1.4 }}
+          >
+            <motion.div 
+              className="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center"
+              animate={isInView ? { borderColor: "#22c55e", backgroundColor: "#22c55e" } : {}}
+              transition={{ duration: 0.3, delay: 1.4 }}
+            >
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={isInView ? { scale: 1 } : {}}
+                transition={{ duration: 0.2, delay: 1.5 }}
+              >
+                <Check className="w-3 h-3 text-white" />
+              </motion.div>
+            </motion.div>
+            <span className="text-sm text-gray-700">Ready within 60 days</span>
+          </motion.div>
+        </motion.div>
+        
+        <motion.div 
+          className="mt-6 flex items-center justify-center gap-2 text-green-600"
+          initial={{ opacity: 0, y: 10 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.4, delay: 1.8 }}
+        >
+          <UserCheck className="w-4 h-4" />
+          <span className="text-sm font-medium">Identity verified</span>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+function DocumentVisual() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  return (
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm" data-testid="visual-document">
+      <div className="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
+        <FileSignature className="w-4 h-4 text-gray-400" />
+        <span className="text-sm font-medium text-gray-600">Buyer Agreement</span>
+      </div>
+      
+      <div className="p-5">
+        <div className="bg-gray-50 rounded-lg p-5 mb-5 border border-gray-100">
+          <div className="space-y-2">
+            <div className="h-2 bg-gray-200 rounded w-full"></div>
+            <div className="h-2 bg-gray-200 rounded w-5/6"></div>
+            <div className="h-2 bg-gray-200 rounded w-4/6"></div>
+            <div className="h-8"></div>
+            <div className="h-2 bg-gray-200 rounded w-full"></div>
+            <div className="h-2 bg-gray-200 rounded w-3/4"></div>
+          </div>
+        </div>
+        
+        <div className="border-t border-gray-100 pt-5">
+          <p className="text-xs text-gray-400 uppercase tracking-wide mb-3">Signature</p>
+          <div className="border border-gray-200 rounded-xl p-4 bg-gray-50">
+            <svg viewBox="0 0 200 40" className="w-full h-10">
+              <motion.path
+                d="M 8 30 Q 25 8, 45 28 T 85 25 T 125 28 T 165 25"
+                fill="none"
+                stroke="#374151"
+                strokeWidth="2"
+                strokeLinecap="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
+                transition={{ duration: 1.5, delay: 0.5, ease: "easeOut" }}
+              />
+            </svg>
+          </div>
+        </div>
+        
+        <motion.div 
+          className="mt-5 flex items-center justify-center gap-2 text-green-600"
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.4, delay: 2.2 }}
+        >
+          <PenLine className="w-4 h-4" />
+          <span className="text-sm font-medium">Document signed</span>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+function CalendarVisual() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  return (
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto" data-testid="visual-calendar">
+      <div className="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
+        <CalendarCheck className="w-4 h-4 text-gray-400" />
+        <span className="text-sm font-medium text-gray-600">Schedule viewing</span>
+      </div>
+      
+      <div className="p-5">
+        <p className="text-sm text-gray-500 mb-4">Pick a time for 142 Oak Street</p>
+        
+        <div className="grid grid-cols-3 gap-2 mb-5">
+          {["Sat 28", "Sun 29", "Mon 30"].map((day, i) => (
+            <motion.div 
+              key={day}
+              className="text-center p-2 rounded-lg border border-gray-100 bg-gray-50"
+              initial={{ opacity: 0, y: 10 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.3, delay: 0.3 + i * 0.1 }}
+            >
+              <p className="text-xs text-gray-400">{day.split(" ")[0]}</p>
+              <p className="text-sm font-medium text-gray-900">{day.split(" ")[1]}</p>
+            </motion.div>
+          ))}
+        </div>
+        
+        <div className="space-y-2">
+          <motion.div 
+            className="p-3 rounded-lg border border-gray-200 bg-white flex items-center justify-between cursor-pointer"
+            initial={{ backgroundColor: "#ffffff" }}
+            animate={isInView ? { 
+              backgroundColor: ["#ffffff", "#f0fdf4"],
+              borderColor: ["#e5e7eb", "#86efac"]
+            } : {}}
+            transition={{ duration: 0.5, delay: 1 }}
+          >
+            <span className="text-sm text-gray-700">11:00 AM</span>
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={isInView ? { scale: 1 } : {}}
+              transition={{ duration: 0.3, delay: 1.3 }}
+            >
+              <Check className="w-4 h-4 text-green-600" />
+            </motion.div>
+          </motion.div>
+          <div className="p-3 rounded-lg border border-gray-100 bg-gray-50">
+            <span className="text-sm text-gray-500">2:00 PM</span>
+          </div>
+          <div className="p-3 rounded-lg border border-gray-100 bg-gray-50">
+            <span className="text-sm text-gray-500">4:00 PM</span>
+          </div>
+        </div>
+        
+        <motion.div 
+          className="mt-5 p-3 bg-gray-900 text-white rounded-lg text-center"
+          initial={{ opacity: 0.5 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.3, delay: 1.6 }}
+        >
+          <span className="text-sm font-medium">Viewing confirmed</span>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+function OutlookIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="#0078D4">
+      <path d="M7.88 12.04q0 .45-.11.87-.1.41-.33.74-.22.33-.58.52-.37.2-.87.2t-.85-.2q-.35-.21-.57-.55-.22-.33-.33-.75-.1-.42-.1-.86t.1-.87q.1-.43.34-.76.22-.34.59-.54.36-.2.87-.2t.86.2q.35.21.57.55.22.34.31.77.1.43.1.88zM24 12v9.38q0 .46-.33.8-.33.32-.8.32H7.13q-.46 0-.8-.33-.32-.33-.32-.8V18H1q-.41 0-.7-.3-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h6.13V2.62q0-.46.33-.8.32-.32.8-.32h14.87q.46 0 .8.33.32.33.32.8V12zM7.13 8H3.87v1.5h2.51V11H3.87v1.5h3.26V8zm7.26 4.04q0-.94-.26-1.69-.25-.74-.69-1.26-.44-.52-1.03-.79-.58-.28-1.29-.28-.69 0-1.27.28-.58.27-1.02.79-.44.52-.68 1.26-.25.74-.25 1.69 0 .95.25 1.69.24.74.68 1.27.44.51 1.02.78.58.28 1.27.28.71 0 1.29-.28.59-.27 1.03-.78.44-.53.69-1.27.26-.74.26-1.69zm-4.26-6.42L8.13 6.37v12.26l2-.63V5.62zM21.88 18V6h-8.42v12h8.42zM11.56 6.37l-1.18-.37v.63h1.18v-.26zm0 5.41v-.71H8.26v.71h3.3zm0 1.54H8.26v.72h3.3v-.72zm0-4.62H8.26v.72h3.3v-.72z"/>
+    </svg>
+  );
+}
+
+function SyncVisual() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  const calendarApps = [
+    { icon: SiGoogle, color: "#4285F4", name: "Google" },
+    { icon: OutlookIcon, color: "#0078D4", name: "Outlook", isCustom: true },
+    { icon: SiApple, color: "#000000", name: "Apple" },
+  ];
+
+  return (
+    <div ref={ref} className="space-y-5" data-testid="visual-sync">
+      <div className="flex items-center justify-center gap-4 mb-8" data-testid="calendar-logos">
+        {calendarApps.map((app, i) => (
+          <motion.div 
+            key={app.name}
+            className="w-14 h-14 bg-white rounded-xl border border-gray-200 flex items-center justify-center shadow-sm"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.4, delay: 0.2 + i * 0.1 }}
+            data-testid={`calendar-logo-${app.name.toLowerCase()}`}
+          >
+            {app.isCustom ? (
+              <app.icon className="w-6 h-6" />
+            ) : (
+              <app.icon className="w-6 h-6" style={{ color: app.color }} />
+            )}
+          </motion.div>
+        ))}
+      </div>
+      
+      <motion.div 
+        className="flex items-center justify-center gap-1 mb-4"
+        initial={{ opacity: 0 }}
+        animate={isInView ? { opacity: 1 } : {}}
+        transition={{ duration: 0.3, delay: 0.6 }}
+      >
+        {[0, 1, 2].map((i) => (
+          <motion.div
+            key={i}
+            className="w-1.5 h-1.5 rounded-full bg-green-500"
+            animate={{ 
+              y: [0, -6, 0],
+              opacity: [0.4, 1, 0.4]
+            }}
+            transition={{ 
+              duration: 0.8, 
+              repeat: Infinity, 
+              delay: i * 0.15,
+              repeatDelay: 0.5
+            }}
+          />
+        ))}
+      </motion.div>
+      
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
+        <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+          <span className="text-sm font-medium text-gray-600">Your Calendar</span>
+          <motion.div 
+            className="flex items-center gap-1.5 text-green-600"
+            animate={{ opacity: [1, 0.5, 1] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
+            <span className="text-xs font-medium">Live</span>
+          </motion.div>
+        </div>
+        
+        <div className="p-5">
+          <p className="text-xs text-gray-400 uppercase tracking-wide mb-3">Saturday, Dec 28</p>
+          
+          <motion.div 
+            className="bg-green-50 border border-green-100 rounded-xl p-4"
+            initial={{ opacity: 0, x: -20 }}
+            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.8 }}
+          >
+            <div className="flex items-start justify-between mb-3">
+              <div>
+                <p className="font-medium text-gray-900">142 Oak Street</p>
+                <p className="text-sm text-gray-500">11:00 AM - 11:30 AM</p>
+              </div>
+              <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-medium rounded-full">New</span>
+            </div>
+            
+            <div className="pt-3 border-t border-green-100">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                  <span className="text-xs font-medium text-gray-600">JD</span>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-gray-900">James Davis</p>
+                  <div className="flex items-center gap-3 mt-0.5">
+                    <span className="flex items-center gap-1 text-xs text-gray-500">
+                      <Check className="w-3 h-3 text-green-500" /> Verified
+                    </span>
+                    <span className="flex items-center gap-1 text-xs text-gray-500">
+                      <Check className="w-3 h-3 text-green-500" /> Signed
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function RealEstateHowItWorksSection() {
   return (
-    <section className="py-20 lg:py-28 bg-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16 lg:mb-24">
-          <p className="text-sm text-gray-400 uppercase tracking-widest mb-4">How it works</p>
+    <section className="py-24 lg:py-32 bg-white" data-testid="section-how-it-works">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-20 lg:mb-28">
+          <p className="text-sm text-gray-400 uppercase tracking-widest mb-4" data-testid="text-section-label">How it works</p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-gray-900 tracking-tight mb-6">
             From inquiry to viewing.<br />
             <span className="text-gray-400">Fully automated.</span>
           </h2>
         </div>
 
-        {/* Step 1: Lead comes in */}
         <StepPanel
           step={1}
           title="Lead sends an inquiry"
           description="A potential buyer messages about a property. Your AI instantly captures the lead and triggers the verification workflow."
-          metric="Captured in seconds"
         >
-          <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-6 border border-gray-200">
-            {/* Inbox mock */}
-            <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-lg">
-              <div className="bg-gray-50 px-4 py-3 border-b border-gray-100 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-gray-400" />
-                  <span className="text-sm font-medium text-gray-700">Inbox</span>
-                </div>
-                <span className="text-xs bg-red-500 text-white px-2 py-0.5 rounded-full">1 new</span>
-              </div>
-              <div className="p-4">
-                <motion.div 
-                  className="bg-blue-50 border border-blue-100 rounded-lg p-4"
-                  initial={{ scale: 0.95, opacity: 0.5 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.5, repeat: Infinity, repeatType: "reverse", repeatDelay: 2 }}
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-medium text-sm">JD</div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="font-medium text-gray-900">James Davis</span>
-                        <span className="text-xs text-gray-400">Just now</span>
-                      </div>
-                      <p className="text-sm text-gray-600">"Hi, I'm interested in 142 Oak Street. Is it still available?"</p>
-                    </div>
-                  </div>
-                </motion.div>
-                
-                <motion.div 
-                  className="mt-3 flex items-center gap-2 text-green-600"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1, duration: 0.4 }}
-                >
-                  <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
-                    <Check className="w-3 h-3 text-white" />
-                  </div>
-                  <span className="text-sm font-medium">Workflow triggered automatically</span>
-                </motion.div>
-              </div>
-            </div>
-          </div>
+          <InboxVisual />
         </StepPanel>
 
-        {/* Step 2: Verification */}
         <StepPanel
           step={2}
           title="Lead verifies their identity"
-          description="The system sends them a verification link. They click it, confirm they're real, and answer a few quick questions about their timeline."
-          metric="Filters out 73% of time-wasters"
+          description="They receive a verification link. One tap to confirm they're real and ready to buy—filtering out tire-kickers instantly."
           reversed
         >
-          <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-6 border border-gray-200">
-            {/* Phone mock with verification screen */}
-            <div className="bg-gray-900 rounded-[2rem] p-2 max-w-[280px] mx-auto shadow-2xl">
-              <div className="bg-white rounded-[1.5rem] overflow-hidden">
-                <div className="bg-gradient-to-b from-blue-500 to-blue-600 px-6 py-8 text-center">
-                  <motion.div 
-                    className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4"
-                    animate={{ scale: [1, 1.1, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  >
-                    <Shield className="w-8 h-8 text-white" />
-                  </motion.div>
-                  <h4 className="text-white font-semibold text-lg mb-1">Verify Your Identity</h4>
-                  <p className="text-blue-100 text-sm">Quick verification to continue</p>
-                </div>
-                
-                <div className="p-5 space-y-4">
-                  <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-100">
-                    <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <span className="text-sm text-gray-700">I am a real person</span>
-                  </div>
-                  
-                  <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-100">
-                    <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
-                      <Check className="w-4 h-4 text-white" />
-                    </div>
-                    <span className="text-sm text-gray-700">Ready within 60 days</span>
-                  </div>
-                  
-                  <motion.div 
-                    className="bg-blue-600 text-white text-center py-3 rounded-lg font-medium"
-                    animate={{ opacity: [1, 0.7, 1] }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
-                  >
-                    Verified ✓
-                  </motion.div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <VerificationVisual />
         </StepPanel>
 
-        {/* Step 3: Documents */}
         <StepPanel
           step={3}
           title="Documents get signed"
-          description="Once verified, they receive the buyer representation agreement. They sign it right from their phone—no printing, no delays."
-          metric="Signed in under 2 minutes"
+          description="Once verified, they receive the buyer representation agreement. Signed on their phone in under two minutes."
         >
-          <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-6 border border-gray-200">
-            {/* Document signing mock */}
-            <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-lg">
-              <div className="bg-gray-50 px-4 py-3 border-b border-gray-100 flex items-center gap-2">
-                <FileSignature className="w-4 h-4 text-gray-400" />
-                <span className="text-sm font-medium text-gray-700">Buyer Representation Agreement</span>
-              </div>
-              
-              <div className="p-5">
-                <div className="bg-gray-50 rounded-lg p-4 mb-4 border border-gray-100">
-                  <div className="h-2 bg-gray-200 rounded w-full mb-2"></div>
-                  <div className="h-2 bg-gray-200 rounded w-4/5 mb-2"></div>
-                  <div className="h-2 bg-gray-200 rounded w-3/5 mb-4"></div>
-                  <div className="h-2 bg-gray-200 rounded w-full mb-2"></div>
-                  <div className="h-2 bg-gray-200 rounded w-2/3"></div>
-                </div>
-                
-                <div className="border-t border-gray-200 pt-4">
-                  <p className="text-xs text-gray-400 mb-2">Sign below</p>
-                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 bg-gray-50">
-                    <motion.div
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 2, repeat: Infinity, repeatDelay: 1 }}
-                    >
-                      <svg viewBox="0 0 200 50" className="w-full h-12">
-                        <motion.path
-                          d="M 10 35 Q 30 10, 50 35 T 90 35 T 130 30 T 170 35"
-                          fill="none"
-                          stroke="#1f2937"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          initial={{ pathLength: 0 }}
-                          animate={{ pathLength: 1 }}
-                          transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2 }}
-                        />
-                      </svg>
-                    </motion.div>
-                    <p className="text-center text-sm text-gray-600 italic mt-1">James Davis</p>
-                  </div>
-                </div>
-                
-                <motion.div 
-                  className="mt-4 flex items-center justify-center gap-2 text-green-600"
-                  animate={{ opacity: [0, 1, 1, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, times: [0, 0.2, 0.8, 1] }}
-                >
-                  <Check className="w-5 h-5" />
-                  <span className="font-medium">Document signed successfully</span>
-                </motion.div>
-              </div>
-            </div>
-          </div>
+          <DocumentVisual />
         </StepPanel>
 
-        {/* Step 4: Schedule viewing */}
         <StepPanel
           step={4}
           title="Viewing gets scheduled"
-          description="They receive a calendar link and pick a time that works. The viewing is booked instantly—no back-and-forth emails needed."
-          metric="Booked in 30 seconds"
+          description="They pick a time from your availability. No emails, no calls, no back-and-forth. Just a confirmed appointment."
           reversed
         >
-          <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-6 border border-gray-200">
-            {/* Calendar mock */}
-            <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-lg">
-              <div className="bg-gray-50 px-4 py-3 border-b border-gray-100 flex items-center gap-2">
-                <CalendarCheck className="w-4 h-4 text-gray-400" />
-                <span className="text-sm font-medium text-gray-700">Schedule Viewing</span>
-              </div>
-              
-              <div className="p-5">
-                <p className="text-sm text-gray-600 mb-4">Select a time for 142 Oak Street</p>
-                
-                <div className="grid grid-cols-3 gap-2 mb-4">
-                  <div className="text-center p-2 bg-gray-50 rounded-lg border border-gray-100">
-                    <p className="text-xs text-gray-400">Sat</p>
-                    <p className="font-semibold text-gray-900">28</p>
-                  </div>
-                  <div className="text-center p-2 bg-gray-50 rounded-lg border border-gray-100">
-                    <p className="text-xs text-gray-400">Sun</p>
-                    <p className="font-semibold text-gray-900">29</p>
-                  </div>
-                  <div className="text-center p-2 bg-gray-50 rounded-lg border border-gray-100">
-                    <p className="text-xs text-gray-400">Mon</p>
-                    <p className="font-semibold text-gray-900">30</p>
-                  </div>
-                </div>
-                
-                <div className="space-y-2 mb-4">
-                  <motion.div 
-                    className="p-3 bg-green-100 border border-green-200 rounded-lg flex items-center justify-between"
-                    animate={{ scale: [1, 1.02, 1] }}
-                    transition={{ duration: 1, repeat: Infinity, repeatDelay: 1 }}
-                  >
-                    <span className="text-sm font-medium text-green-800">11:00 AM</span>
-                    <Check className="w-4 h-4 text-green-600" />
-                  </motion.div>
-                  <div className="p-3 bg-gray-50 border border-gray-100 rounded-lg">
-                    <span className="text-sm text-gray-600">2:00 PM</span>
-                  </div>
-                  <div className="p-3 bg-gray-50 border border-gray-100 rounded-lg">
-                    <span className="text-sm text-gray-600">4:00 PM</span>
-                  </div>
-                </div>
-                
-                <div className="bg-green-50 border border-green-100 rounded-lg p-3 flex items-center gap-3">
-                  <CalendarCheck className="w-5 h-5 text-green-600" />
-                  <div>
-                    <p className="text-sm font-medium text-gray-900">Confirmed</p>
-                    <p className="text-xs text-gray-500">Sat, Dec 28 at 11:00 AM</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <CalendarVisual />
         </StepPanel>
 
-        {/* Step 5: Synced to calendar */}
         <StepPanel
           step={5}
-          title="Everything syncs to your calendar"
-          description="The viewing appears on your calendar automatically. You get a notification with all the lead details—verified, docs signed, ready to tour."
-          metric="Zero manual data entry"
+          title="Everything syncs automatically"
+          description="The viewing appears on Google Calendar, Outlook, or Apple Calendar. Complete with lead details—verified and ready to tour."
           isLast
         >
-          <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-6 border border-gray-200">
-            {/* Agent dashboard/calendar sync mock */}
-            <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-lg">
-              <div className="bg-gray-900 px-4 py-3 flex items-center justify-between">
-                <span className="text-sm font-medium text-white">Your Calendar</span>
-                <motion.div 
-                  className="flex items-center gap-1 text-green-400"
-                  animate={{ opacity: [1, 0.5, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                >
-                  <RefreshCw className="w-3 h-3" />
-                  <span className="text-xs">Synced</span>
-                </motion.div>
-              </div>
-              
-              <div className="p-4">
-                <div className="text-sm text-gray-400 mb-3">Saturday, December 28</div>
-                
-                <motion.div 
-                  className="bg-green-50 border-l-4 border-green-500 rounded-r-lg p-4"
-                  initial={{ x: -20, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 3 }}
-                >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <p className="font-medium text-gray-900">Viewing: 142 Oak Street</p>
-                      <p className="text-sm text-gray-500">11:00 AM - 11:30 AM</p>
-                    </div>
-                    <span className="px-2 py-1 bg-green-100 text-green-700 text-xs font-medium rounded">New</span>
-                  </div>
-                  
-                  <div className="mt-3 pt-3 border-t border-green-100">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm font-medium">JD</div>
-                      <div>
-                        <p className="text-sm font-medium text-gray-900">James Davis</p>
-                        <div className="flex items-center gap-2 text-xs text-gray-500">
-                          <span className="flex items-center gap-1"><Check className="w-3 h-3 text-green-500" /> Verified</span>
-                          <span>•</span>
-                          <span className="flex items-center gap-1"><Check className="w-3 h-3 text-green-500" /> Docs signed</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-                
-                <div className="mt-4 bg-gray-50 rounded-lg p-3 flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
-                    <CalendarCheck className="w-5 h-5 text-gray-500" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500">2:00 PM</p>
-                    <p className="text-xs text-gray-400">Available</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <SyncVisual />
         </StepPanel>
       </div>
     </section>
