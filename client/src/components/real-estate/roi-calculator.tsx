@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { DollarSign, ArrowRight, CheckCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 import sadlerTeamImage from "@assets/sadlerrealestate_1765902949_3788988587929656216_1766402151600.jpg";
 
 export function RealEstateROICalculator() {
@@ -36,7 +38,7 @@ export function RealEstateROICalculator() {
           {/* Content side */}
           <div className="flex flex-col justify-center">
             <h3 className="text-2xl font-semibold text-gray-900 mb-6">
-              Opening the sales process with serious buyers—3x faster.
+              How we help Sadler's Team find serious buyers 3x faster.
             </h3>
 
             <p className="text-gray-600 leading-relaxed mb-6">
@@ -60,20 +62,13 @@ export function RealEstateROICalculator() {
               </div>
             </div>
 
-            {/* Financial Results */}
-            <div className="bg-gray-50 rounded-xl p-6">
-              <p className="text-sm text-gray-500 uppercase tracking-wider mb-4">Results</p>
-              <div className="grid grid-cols-2 gap-6">
-                <div>
-                  <p className="text-3xl font-semibold text-gray-900">$18,400</p>
-                  <p className="text-sm text-gray-500">recovered monthly from no-shows</p>
-                </div>
-                <div>
-                  <p className="text-3xl font-semibold text-gray-900">+2 deals</p>
-                  <p className="text-sm text-gray-500">closed per month</p>
-                </div>
-              </div>
-            </div>
+            {/* CTA */}
+            <Link href="/case-study/sadler">
+              <Button variant="outline" className="w-fit" data-testid="button-view-case-study">
+                Read the full case study
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
           </div>
         </div>
 
@@ -98,6 +93,7 @@ export function RealEstateROICalculator() {
                     onChange={(e) => setAverageCommission(Number(e.target.value))}
                     className="pl-9 h-11 bg-white border-gray-200"
                     min="0"
+                    data-testid="input-commission"
                   />
                 </div>
               </div>
@@ -107,12 +103,12 @@ export function RealEstateROICalculator() {
               {/* Results */}
               <div className="flex gap-4 w-full sm:w-auto">
                 <div className="flex-1 sm:flex-none text-center p-4 bg-white rounded-xl border border-gray-200">
-                  <p className="text-2xl font-semibold text-emerald-600">${profit.toLocaleString()}</p>
+                  <p className="text-2xl font-semibold text-emerald-600" data-testid="text-profit">${profit.toLocaleString()}</p>
                   <p className="text-xs text-gray-500">profit per deal</p>
                 </div>
                 
                 <div className="flex-1 sm:flex-none text-center p-4 bg-white rounded-xl border border-gray-200">
-                  <p className="text-2xl font-semibold text-gray-900">{roiMultiple}x</p>
+                  <p className="text-2xl font-semibold text-gray-900" data-testid="text-roi">{roiMultiple}x</p>
                   <p className="text-xs text-gray-500">return</p>
                 </div>
               </div>
