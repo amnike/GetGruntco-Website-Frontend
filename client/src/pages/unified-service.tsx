@@ -524,32 +524,80 @@ export default function UnifiedService() {
 
         {/* Case Study Teaser */}
         <section className="py-20 lg:py-28">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-white rounded-3xl p-8 lg:p-12 shadow-lg">
-              <div className="text-center mb-8">
-                <span className="text-sm font-medium text-amber-600 uppercase tracking-wider">Case Study</span>
-              </div>
-              <blockquote className="text-2xl sm:text-3xl font-medium text-gray-900 text-center leading-relaxed mb-8">
-                "Our support team went from 15-minute average resolution time to under 2 minutes. The ROI was visible in the first week."
-              </blockquote>
-              <div className="flex items-center justify-center gap-4">
-                <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
-                  D
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <span className="text-sm font-medium text-amber-600 uppercase tracking-wider">Case Study</span>
+              <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mt-4">
+                Real results from real enterprises
+              </h2>
+            </div>
+
+            <div className="bg-white rounded-3xl shadow-lg overflow-hidden">
+              <div className="grid grid-cols-1 lg:grid-cols-2">
+                {/* Image/Visual Side */}
+                <div className="bg-gradient-to-br from-blue-600 to-blue-800 p-8 lg:p-12 flex flex-col justify-center">
+                  <div className="flex items-center gap-4 mb-8">
+                    <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-blue-600 font-bold text-2xl shadow-lg">
+                      D
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-white">Digicel Caribbean</div>
+                      <div className="text-blue-200">Telecommunications • 2,500+ employees</div>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="bg-white/10 backdrop-blur rounded-xl p-4">
+                      <div className="text-3xl font-bold text-white">87%</div>
+                      <div className="text-sm text-blue-100">Faster response time</div>
+                    </div>
+                    <div className="bg-white/10 backdrop-blur rounded-xl p-4">
+                      <div className="text-3xl font-bold text-white">2 min</div>
+                      <div className="text-sm text-blue-100">Average resolution</div>
+                    </div>
+                    <div className="bg-white/10 backdrop-blur rounded-xl p-4">
+                      <div className="text-3xl font-bold text-white">$1.2M</div>
+                      <div className="text-sm text-blue-100">Annual savings</div>
+                    </div>
+                    <div className="bg-white/10 backdrop-blur rounded-xl p-4">
+                      <div className="text-3xl font-bold text-white">1 week</div>
+                      <div className="text-sm text-blue-100">To see ROI</div>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <div className="font-semibold text-gray-900">Digicel Caribbean</div>
-                  <div className="text-sm text-gray-500">Enterprise Deployment</div>
+
+                {/* Content Side */}
+                <div className="p-8 lg:p-12 flex flex-col justify-center">
+                  <div className="mb-6">
+                    <h3 className="text-xl font-semibold text-gray-900 mb-2">The Challenge</h3>
+                    <p className="text-gray-600">
+                      Support team spending 15+ minutes per ticket searching across 12 different systems for customer information and policy details.
+                    </p>
+                  </div>
+                  
+                  <div className="mb-6">
+                    <h3 className="text-xl font-semibold text-gray-900 mb-2">The Solution</h3>
+                    <p className="text-gray-600">
+                      Unified Assistant connected to CRM, billing, and knowledge base — giving agents instant answers without leaving their workflow.
+                    </p>
+                  </div>
+
+                  <blockquote className="border-l-4 border-amber-500 pl-4 py-2 mb-8">
+                    <p className="text-lg text-gray-700 italic">
+                      "Our support team went from 15-minute average resolution time to under 2 minutes. The ROI was visible in the first week."
+                    </p>
+                    <cite className="text-sm text-gray-500 mt-2 block">— VP of Customer Operations</cite>
+                  </blockquote>
+
+                  <Link 
+                    href="/case-study/digicel" 
+                    className="inline-flex items-center text-gray-900 font-medium hover:text-gray-600 group"
+                    data-testid="link-read-case-study"
+                  >
+                    Read the full case study
+                    <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                  </Link>
                 </div>
-              </div>
-              <div className="text-center mt-8">
-                <Link 
-                  href="/case-study/digicel" 
-                  className="inline-flex items-center text-gray-900 font-medium hover:text-gray-600 group"
-                  data-testid="link-read-case-study"
-                >
-                  Read the full case study
-                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Link>
               </div>
             </div>
           </div>
