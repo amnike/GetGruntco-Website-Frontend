@@ -32,7 +32,7 @@ export default function CaseStudySadler() {
             Sadler Real Estate
           </h1>
           <p className="text-xl text-gray-500 max-w-2xl">
-            How a 6-agent team cut their lead qualification time and closed $4.2M in property value last quarter.
+            How a 6-agent team cut their lead qualification time and closed $14.5M in property value last quarter.
           </p>
         </div>
       </section>
@@ -143,7 +143,7 @@ export default function CaseStudySadler() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
             <div className="bg-white rounded-xl p-6 border border-gray-200 text-center">
-              <p className="text-4xl font-semibold text-gray-900 mb-2">$4.2M</p>
+              <p className="text-4xl font-semibold text-gray-900 mb-2">$14.5M</p>
               <p className="text-sm text-gray-500">in property value closed last quarter</p>
             </div>
             
