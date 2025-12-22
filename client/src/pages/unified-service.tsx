@@ -5,6 +5,11 @@ import { UnifiedServicePreview } from "@/components/unified-service-preview";
 import { ConsultationModal } from "@/components/consultation-modal";
 import { ArrowRight, Database, MessageSquare, Zap, Shield, Clock, Users, CheckCircle2, Building2, TrendingUp, AlertTriangle, Phone, Mail, X, Check } from "lucide-react";
 import digicelImage from "@assets/image_1766438429879.png";
+import interCaribbeanLogo from "@assets/InterCaribbean_Airways_Logo.svg_(1)_1766440128863.png";
+import massyLogo from "@assets/Massy_Distribution_CMYK_1766440133373.png";
+import caribbeanAirlinesLogo from "@assets/Caribbean_Airlines_Logo_1766440141001.png";
+import barbadosLogo from "@assets/Barbados-Logo_Main-blue-1_1766440148146.webp";
+import digicelBusinessLogo from "@assets/1672707123-digicel-2520business-logo-horizontal-red_1766440253467.png";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 
@@ -85,6 +90,58 @@ export default function UnifiedService() {
               >
                 See It in Action
               </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* Trusted By Logo Slider */}
+        <section className="py-12 bg-white border-b border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-8">
+              <p className="text-sm font-medium text-gray-400 uppercase tracking-wider">
+                Trusted by leading enterprises
+              </p>
+            </div>
+            
+            <div className="relative overflow-hidden">
+              <div className="flex animate-continuous-scroll">
+                {[
+                  { name: "Digicel Business", image: digicelBusinessLogo },
+                  { name: "InterCaribbean Airways", image: interCaribbeanLogo },
+                  { name: "Massy Distribution", image: massyLogo },
+                  { name: "Caribbean Airlines", image: caribbeanAirlinesLogo },
+                  { name: "Barbados Tourism", image: barbadosLogo },
+                ].map((logo, index) => (
+                  <div 
+                    key={index}
+                    className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12"
+                  >
+                    <img
+                      src={logo.image}
+                      alt={logo.name}
+                      className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
+                    />
+                  </div>
+                ))}
+                {[
+                  { name: "Digicel Business", image: digicelBusinessLogo },
+                  { name: "InterCaribbean Airways", image: interCaribbeanLogo },
+                  { name: "Massy Distribution", image: massyLogo },
+                  { name: "Caribbean Airlines", image: caribbeanAirlinesLogo },
+                  { name: "Barbados Tourism", image: barbadosLogo },
+                ].map((logo, index) => (
+                  <div 
+                    key={`duplicate-${index}`}
+                    className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12"
+                  >
+                    <img
+                      src={logo.image}
+                      alt={logo.name}
+                      className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
