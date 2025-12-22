@@ -4,6 +4,8 @@ import { Navbar } from "@/components/navbar-general";
 
 import { HeroSectionGeneral } from "@/components/hero-section-general";
 import { ProblemSectionGeneral } from "@/components/problem-section-general";
+import { IndustriesHealthPreview } from "@/components/industries-health-preview";
+import { IndustriesRealEstatePreview } from "@/components/industries-realestate-preview";
 
 import { FooterGeneral } from "@/components/footer-general";
 import { ConsultationModal } from "@/components/consultation-modal";
@@ -38,47 +40,9 @@ export default function General() {
 
           {/* Health Care */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 mb-20 items-center">
-            {/* Mockup UI */}
+            {/* Animated Mockup UI */}
             <div className="order-2 lg:order-1">
-              <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="w-3 h-3 rounded-full bg-red-400"></div>
-                  <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
-                  <div className="w-3 h-3 rounded-full bg-green-400"></div>
-                </div>
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-100">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-xs font-medium text-emerald-600">SM</div>
-                      <div>
-                        <p className="text-sm font-medium text-gray-900">Sarah M.</p>
-                        <p className="text-xs text-gray-500">Teeth cleaning follow-up</p>
-                      </div>
-                    </div>
-                    <span className="text-xs px-2 py-1 bg-emerald-50 text-emerald-600 rounded-full">Scheduled</span>
-                  </div>
-                  <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-100">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-xs font-medium text-blue-600">JK</div>
-                      <div>
-                        <p className="text-sm font-medium text-gray-900">James K.</p>
-                        <p className="text-xs text-gray-500">Implant consultation</p>
-                      </div>
-                    </div>
-                    <span className="text-xs px-2 py-1 bg-yellow-50 text-yellow-600 rounded-full">Pending</span>
-                  </div>
-                  <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-100">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-xs font-medium text-purple-600">RL</div>
-                      <div>
-                        <p className="text-sm font-medium text-gray-900">Rachel L.</p>
-                        <p className="text-xs text-gray-500">Treatment plan sent</p>
-                      </div>
-                    </div>
-                    <span className="text-xs px-2 py-1 bg-emerald-50 text-emerald-600 rounded-full">Confirmed</span>
-                  </div>
-                </div>
-              </div>
+              <IndustriesHealthPreview />
             </div>
 
             {/* Content */}
@@ -119,47 +83,9 @@ export default function General() {
               </a>
             </div>
 
-            {/* Mockup UI */}
+            {/* Animated Mockup UI */}
             <div>
-              <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="w-3 h-3 rounded-full bg-red-400"></div>
-                  <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
-                  <div className="w-3 h-3 rounded-full bg-green-400"></div>
-                </div>
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-100">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-xs font-medium text-blue-600">JD</div>
-                      <div>
-                        <p className="text-sm font-medium text-gray-900">James D.</p>
-                        <p className="text-xs text-gray-500">142 Oak Street</p>
-                      </div>
-                    </div>
-                    <span className="text-xs px-2 py-1 bg-emerald-50 text-emerald-600 rounded-full">Pre-approved</span>
-                  </div>
-                  <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-100">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-xs font-medium text-orange-600">SK</div>
-                      <div>
-                        <p className="text-sm font-medium text-gray-900">Sarah K.</p>
-                        <p className="text-xs text-gray-500">88 Pine Avenue</p>
-                      </div>
-                    </div>
-                    <span className="text-xs px-2 py-1 bg-red-50 text-red-600 rounded-full">Has BRA</span>
-                  </div>
-                  <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-100">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-xs font-medium text-emerald-600">MR</div>
-                      <div>
-                        <p className="text-sm font-medium text-gray-900">Mike R.</p>
-                        <p className="text-xs text-gray-500">25 Elm Drive</p>
-                      </div>
-                    </div>
-                    <span className="text-xs px-2 py-1 bg-blue-50 text-blue-600 rounded-full">Viewing booked</span>
-                  </div>
-                </div>
-              </div>
+              <IndustriesRealEstatePreview />
             </div>
           </div>
         </div>
