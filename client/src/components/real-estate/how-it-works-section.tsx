@@ -167,7 +167,7 @@ function VerificationVisual() {
   }, [isInView, phase]);
 
   return (
-    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto" data-testid="visual-verification">
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto min-h-[280px]" data-testid="visual-verification">
       <AnimatePresence mode="wait">
         {phase === 1 && (
           <motion.div
@@ -360,7 +360,7 @@ function DocumentVisual() {
   }, [isInView, phase]);
 
   return (
-    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto" data-testid="visual-document">
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto min-h-[300px]" data-testid="visual-document">
       <AnimatePresence mode="wait">
         {phase === 1 && (
           <motion.div
