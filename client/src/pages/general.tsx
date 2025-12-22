@@ -40,11 +40,15 @@ export default function General() {
               data-testid="card-healthcare"
             >
               <div className="mb-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Health Care</h3>
-                <p className="text-sm text-gray-500 mb-4">Patient follow-up automation</p>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Health Care</h3>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <span className="text-xs px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full">Patient Reactivation</span>
+                  <span className="text-xs px-3 py-1 bg-blue-50 text-blue-700 rounded-full">No Show Detection</span>
+                  <span className="text-xs px-3 py-1 bg-purple-50 text-purple-700 rounded-full">Unscheduled Treatments</span>
+                  <span className="text-xs px-3 py-1 bg-orange-50 text-orange-700 rounded-full">Unfinished Treatments</span>
+                </div>
                 <p className="text-gray-600 text-sm leading-relaxed mb-6">
-                  Automate patient follow-ups, reduce no-shows, and fill your schedule with qualified appointments. 
-                  Handle treatment plan follow-ups, appointment reminders, and re-engagement automatically.
+                  Platform to help teams at hospitals and dental clinics struggling with patient churn, low case acceptance, no shows, high unscheduled and unfinished treatments.
                 </p>
                 <a 
                   href="/health-care" 
