@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckCircle, Clock, MessageSquare, ArrowRight, Sparkles } from "lucide-react";
+import { CheckCircle, MessageSquare, ArrowRight, Sparkles } from "lucide-react";
 
 export function FollowupAdvantageSection() {
   const [activeDay, setActiveDay] = useState(3);
@@ -32,35 +32,35 @@ export function FollowupAdvantageSection() {
   const currentMessage = messages[activeDay] || messages[3];
 
   return (
-    <section className="py-16 sm:py-20 bg-white overflow-hidden">
+    <section className="py-12 sm:py-16 bg-gradient-to-b from-slate-900 to-slate-800 overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 text-primary text-sm font-medium mb-4">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center gap-2 text-emerald-400 text-sm font-medium mb-3">
             <Sparkles className="w-4 h-4" />
             <span>Your Competitive Edge</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
             Bring them back automatically
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            While other practices forget, you follow up. Click through the timeline to see how the AI brings patients back.
+          <p className="text-slate-400 max-w-xl mx-auto">
+            Click through the timeline to see how the AI brings patients back
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
+        <div className="grid lg:grid-cols-2 gap-8 items-center">
           {/* Left - Interactive Timeline */}
           <div>
             {/* Timeline */}
-            <div className="relative mb-8">
-              <div className="absolute top-5 left-0 right-0 h-0.5 bg-gray-200"></div>
+            <div className="relative mb-6">
+              <div className="absolute top-4 left-0 right-0 h-0.5 bg-slate-700"></div>
               <div 
-                className="absolute top-5 left-0 h-0.5 bg-primary transition-all duration-500"
+                className="absolute top-4 left-0 h-0.5 bg-emerald-500 transition-all duration-500"
                 style={{ width: `${(timeline.findIndex(t => t.day === activeDay) / (timeline.length - 1)) * 100}%` }}
               ></div>
               
               <div className="relative flex justify-between">
-                {timeline.map((step, index) => (
+                {timeline.map((step) => (
                   <button
                     key={step.day}
                     onClick={() => step.day > 0 && setActiveDay(step.day)}
@@ -69,22 +69,19 @@ export function FollowupAdvantageSection() {
                       step.day === 0 ? 'cursor-default' : 'cursor-pointer hover:scale-105'
                     }`}
                   >
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium transition-all ${
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium transition-all ${
                       step.day === 0 
-                        ? 'bg-gray-200 text-gray-500'
+                        ? 'bg-slate-700 text-slate-500'
                         : activeDay >= step.day 
-                          ? 'bg-primary text-white shadow-lg shadow-primary/30' 
-                          : 'bg-gray-100 text-gray-400'
+                          ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/30' 
+                          : 'bg-slate-700 text-slate-400'
                     }`}>
                       {step.day === 0 ? '•' : step.day}
                     </div>
-                    <span className={`text-xs mt-2 font-medium ${
-                      activeDay === step.day ? 'text-primary' : 'text-gray-500'
+                    <span className={`text-xs mt-1.5 font-medium ${
+                      activeDay === step.day ? 'text-emerald-400' : 'text-slate-500'
                     }`}>
                       {step.label}
-                    </span>
-                    <span className="text-[10px] text-gray-400 max-w-[80px] text-center hidden sm:block">
-                      {step.description}
                     </span>
                   </button>
                 ))}
@@ -92,85 +89,68 @@ export function FollowupAdvantageSection() {
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-4 mb-8">
-              <div className="bg-gray-50 rounded-xl p-4 text-center">
-                <div className="text-2xl font-bold text-primary">67%</div>
-                <div className="text-xs text-gray-500">Come back</div>
+            <div className="grid grid-cols-3 gap-3 mb-6">
+              <div className="bg-slate-800/50 rounded-lg p-3 text-center border border-slate-700">
+                <div className="text-xl font-bold text-emerald-400">67%</div>
+                <div className="text-[10px] text-slate-400">Come back</div>
               </div>
-              <div className="bg-gray-50 rounded-xl p-4 text-center">
-                <div className="text-2xl font-bold text-green-600">$4.2K</div>
-                <div className="text-xs text-gray-500">Avg. recovered</div>
+              <div className="bg-slate-800/50 rounded-lg p-3 text-center border border-slate-700">
+                <div className="text-xl font-bold text-emerald-400">$4.2K</div>
+                <div className="text-[10px] text-slate-400">Avg. recovered</div>
               </div>
-              <div className="bg-gray-50 rounded-xl p-4 text-center">
-                <div className="text-2xl font-bold text-blue-600">0</div>
-                <div className="text-xs text-gray-500">Staff time</div>
+              <div className="bg-slate-800/50 rounded-lg p-3 text-center border border-slate-700">
+                <div className="text-xl font-bold text-emerald-400">0</div>
+                <div className="text-[10px] text-slate-400">Staff time</div>
               </div>
             </div>
 
             {/* How it works */}
-            <div className="space-y-3">
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <CheckCircle className="w-3.5 h-3.5 text-green-600" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-gray-900">Automatic, personalized follow-ups</p>
-                  <p className="text-xs text-gray-500">AI crafts natural messages based on their treatment plan</p>
-                </div>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                <p className="text-sm text-slate-300">Automatic, personalized follow-ups</p>
               </div>
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <CheckCircle className="w-3.5 h-3.5 text-green-600" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-gray-900">Non-pushy, relationship-first approach</p>
-                  <p className="text-xs text-gray-500">Checks in without pressure — just like you would</p>
-                </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                <p className="text-sm text-slate-300">Non-pushy, relationship-first approach</p>
               </div>
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <CheckCircle className="w-3.5 h-3.5 text-green-600" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-gray-900">Your diagnosis was right</p>
-                  <p className="text-xs text-gray-500">Most patients just need a nudge to come back</p>
-                </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                <p className="text-sm text-slate-300">Your diagnosis was right — they just need a nudge</p>
               </div>
             </div>
           </div>
 
           {/* Right - Phone Mock */}
           <div className="relative">
-            <div className="bg-white rounded-3xl shadow-2xl border border-gray-200 p-1.5 max-w-sm mx-auto">
-              <div className="bg-gray-900 rounded-[20px] p-4 pt-8">
+            <div className="bg-slate-700 rounded-2xl p-1 max-w-xs mx-auto">
+              <div className="bg-slate-900 rounded-xl p-3 pt-6">
                 {/* Status bar */}
-                <div className="flex justify-between items-center text-white text-xs mb-4 px-2">
+                <div className="flex justify-between items-center text-white text-[10px] mb-3 px-1">
                   <span>9:41</span>
-                  <div className="flex items-center gap-1">
-                    <div className="w-4 h-2 bg-white rounded-sm"></div>
-                  </div>
+                  <div className="w-3 h-1.5 bg-white rounded-sm"></div>
                 </div>
                 
                 {/* Chat header */}
-                <div className="bg-gray-800 rounded-t-2xl px-4 py-3 flex items-center gap-3">
-                  <div className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center">
-                    <span className="text-primary text-sm font-semibold">DC</span>
+                <div className="bg-slate-800 rounded-t-xl px-3 py-2 flex items-center gap-2">
+                  <div className="w-8 h-8 bg-emerald-500/20 rounded-full flex items-center justify-center">
+                    <span className="text-emerald-400 text-xs font-semibold">DC</span>
                   </div>
                   <div>
-                    <p className="text-white text-sm font-medium">Dr. Chen's Office</p>
-                    <p className="text-gray-400 text-xs">Day {activeDay}</p>
+                    <p className="text-white text-xs font-medium">Dr. Chen's Office</p>
+                    <p className="text-slate-400 text-[10px]">Day {activeDay}</p>
                   </div>
                 </div>
                 
                 {/* Messages */}
-                <div className="bg-gray-100 rounded-b-2xl p-4 space-y-3 min-h-[280px]">
+                <div className="bg-slate-100 rounded-b-xl p-3 space-y-2">
                   {/* AI Message */}
-                  <div className="flex gap-2">
-                    <div className="w-6 h-6 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                      <MessageSquare className="w-3 h-3 text-primary" />
+                  <div className="flex gap-1.5">
+                    <div className="w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <MessageSquare className="w-2.5 h-2.5 text-emerald-600" />
                     </div>
-                    <div className="bg-white rounded-2xl rounded-tl-md px-4 py-3 shadow-sm max-w-[85%]">
-                      <p className="text-sm text-gray-700 leading-relaxed">
+                    <div className="bg-white rounded-xl rounded-tl-sm px-3 py-2 shadow-sm max-w-[85%]">
+                      <p className="text-xs text-gray-700 leading-relaxed">
                         {currentMessage.ai}
                       </p>
                     </div>
@@ -178,55 +158,28 @@ export function FollowupAdvantageSection() {
                   
                   {/* Patient Response */}
                   <div className="flex justify-end">
-                    <div className="bg-primary text-white rounded-2xl rounded-tr-md px-4 py-3 max-w-[85%]">
-                      <p className="text-sm leading-relaxed">
+                    <div className="bg-emerald-600 text-white rounded-xl rounded-tr-sm px-3 py-2 max-w-[85%]">
+                      <p className="text-xs leading-relaxed">
                         {currentMessage.patient}
                       </p>
                     </div>
                   </div>
 
                   {/* Outcome badge */}
-                  <div className="flex justify-center pt-2">
-                    <div className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium ${
+                  <div className="flex justify-center pt-1">
+                    <div className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-medium ${
                       activeDay === 14 
                         ? 'bg-green-100 text-green-700' 
                         : activeDay === 7
                           ? 'bg-blue-100 text-blue-700'
                           : 'bg-gray-200 text-gray-600'
                     }`}>
-                      {activeDay === 14 && <CheckCircle className="w-3 h-3" />}
-                      {activeDay === 7 && <ArrowRight className="w-3 h-3" />}
-                      {activeDay === 3 && <MessageSquare className="w-3 h-3" />}
+                      {activeDay === 14 && <CheckCircle className="w-2.5 h-2.5" />}
+                      {activeDay === 7 && <ArrowRight className="w-2.5 h-2.5" />}
+                      {activeDay === 3 && <MessageSquare className="w-2.5 h-2.5" />}
                       {currentMessage.outcome}
                     </div>
                   </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Floating badges */}
-            <div className={`absolute -right-4 top-1/4 bg-white rounded-xl shadow-lg border border-gray-100 px-4 py-3 hidden sm:block transition-all duration-500 ${
-              activeDay === 14 ? 'opacity-100 translate-x-0' : 'opacity-50 translate-x-2'
-            }`}>
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                  <CheckCircle className="w-4 h-4 text-green-600" />
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500">Revenue recovered</p>
-                  <p className="text-sm font-semibold text-gray-900">+$4,200</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="absolute -left-4 bottom-1/4 bg-white rounded-xl shadow-lg border border-gray-100 px-4 py-3 hidden sm:block">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                  <Clock className="w-4 h-4 text-blue-600" />
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500">Follow-up sequence</p>
-                  <p className="text-sm font-semibold text-gray-900">Day 3, 7, 14</p>
                 </div>
               </div>
             </div>
