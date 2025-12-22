@@ -167,155 +167,160 @@ function VerificationVisual() {
   }, [isInView, phase]);
 
   return (
-    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto min-h-[280px]" data-testid="visual-verification">
-      <AnimatePresence mode="wait">
-        {phase === 1 && (
-          <motion.div
-            key="inbox"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
-              <Inbox className="w-4 h-4 text-gray-400" />
-              <span className="text-sm font-medium text-gray-600">Inbox</span>
-            </div>
-            <div className="p-4 relative">
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Shield className="w-4 h-4 text-blue-600" />
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto" data-testid="visual-verification">
+      <div className="relative h-[280px]">
+        <AnimatePresence mode="wait">
+          {phase === 1 && (
+            <motion.div
+              key="inbox"
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
+                <Inbox className="w-4 h-4 text-gray-400" />
+                <span className="text-sm font-medium text-gray-600">Inbox</span>
+              </div>
+              <div className="p-4 relative">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <Shield className="w-4 h-4 text-blue-600" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-sm font-medium text-gray-900 mb-1">Verify your identity</p>
+                    <p className="text-xs text-gray-500 mb-3">Tap to complete verification</p>
+                    <div className="inline-flex items-center gap-1.5 bg-blue-600 text-white text-xs font-medium px-3 py-1.5 rounded-full relative">
+                      <span>Verify Now →</span>
+                      <motion.div
+                        className="absolute -right-6 -bottom-1"
+                        initial={{ opacity: 0, x: -20, y: -10 }}
+                        animate={cursorVisible ? { opacity: 1, x: 0, y: 2 } : { opacity: 0, x: -20, y: -10 }}
+                        transition={{ duration: 0.5 }}
+                      >
+                        <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
+                          <path d="M1 1L1 14L5 10L8 17L10 16L7 9L12 9L1 1Z" fill="#374151" stroke="white" strokeWidth="1"/>
+                        </svg>
+                      </motion.div>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex-1">
-                  <p className="text-sm font-medium text-gray-900 mb-1">Verify your identity</p>
-                  <p className="text-xs text-gray-500 mb-3">Tap to complete verification</p>
-                  <div className="inline-flex items-center gap-1.5 bg-blue-600 text-white text-xs font-medium px-3 py-1.5 rounded-full relative">
-                    <span>Verify Now →</span>
+              </div>
+            </motion.div>
+          )}
+
+          {phase === 2 && (
+            <motion.div
+              key="selfie"
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
+                <Camera className="w-4 h-4 text-gray-400" />
+                <span className="text-sm font-medium text-gray-600">Take a selfie</span>
+              </div>
+              <div className="p-6">
+                <div className="relative mx-auto w-32 h-32 bg-gray-100 rounded-full border-4 border-dashed border-gray-300 flex items-center justify-center">
+                  <svg width="60" height="70" viewBox="0 0 60 70" fill="none" className="text-gray-300">
+                    <ellipse cx="30" cy="25" rx="18" ry="20" fill="currentColor"/>
+                    <path d="M10 65C10 50 20 42 30 42C40 42 50 50 50 65" fill="currentColor"/>
+                  </svg>
+                  {scanProgress >= 1 && scanProgress < 2 && (
                     <motion.div
-                      className="absolute -right-6 -bottom-1"
-                      initial={{ opacity: 0, x: -20, y: -10 }}
-                      animate={cursorVisible ? { opacity: 1, x: 0, y: 2 } : { opacity: 0, x: -20, y: -10 }}
-                      transition={{ duration: 0.5 }}
+                      className="absolute inset-0 rounded-full border-4 border-blue-500"
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1.05 }}
+                      transition={{ duration: 0.8, repeat: Infinity, repeatType: "reverse" }}
+                    />
+                  )}
+                  {scanProgress === 2 && (
+                    <motion.div
+                      className="absolute inset-0 rounded-full bg-green-500 flex items-center justify-center"
+                      initial={{ opacity: 0, scale: 0 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.3 }}
                     >
-                      <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
-                        <path d="M1 1L1 14L5 10L8 17L10 16L7 9L12 9L1 1Z" fill="#374151" stroke="white" strokeWidth="1"/>
-                      </svg>
+                      <Check className="w-12 h-12 text-white" />
                     </motion.div>
-                  </div>
+                  )}
                 </div>
+                <p className="text-center text-sm text-gray-500 mt-4">
+                  {scanProgress < 2 ? "Position your face in the frame" : "Photo captured!"}
+                </p>
               </div>
-            </div>
-          </motion.div>
-        )}
+            </motion.div>
+          )}
 
-        {phase === 2 && (
-          <motion.div
-            key="selfie"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
-              <Camera className="w-4 h-4 text-gray-400" />
-              <span className="text-sm font-medium text-gray-600">Take a selfie</span>
-            </div>
-            <div className="p-6">
-              <div className="relative mx-auto w-32 h-32 bg-gray-100 rounded-full border-4 border-dashed border-gray-300 flex items-center justify-center">
-                <svg width="60" height="70" viewBox="0 0 60 70" fill="none" className="text-gray-300">
-                  <ellipse cx="30" cy="25" rx="18" ry="20" fill="currentColor"/>
-                  <path d="M10 65C10 50 20 42 30 42C40 42 50 50 50 65" fill="currentColor"/>
-                </svg>
-                {scanProgress >= 1 && scanProgress < 2 && (
-                  <motion.div
-                    className="absolute inset-0 rounded-full border-4 border-blue-500"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1.05 }}
-                    transition={{ duration: 0.8, repeat: Infinity, repeatType: "reverse" }}
-                  />
-                )}
-                {scanProgress === 2 && (
-                  <motion.div
-                    className="absolute inset-0 rounded-full bg-green-500 flex items-center justify-center"
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.3 }}
+          {phase === 3 && (
+            <motion.div
+              key="complete"
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
+                <Shield className="w-4 h-4 text-green-500" />
+                <span className="text-sm font-medium text-gray-600">Verification Complete</span>
+              </div>
+              <div className="p-4">
+                <div className="space-y-2">
+                  <motion.div 
+                    className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: 0.1 }}
                   >
-                    <Check className="w-12 h-12 text-white" />
+                    <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
+                      <Check className="w-3.5 h-3.5 text-white" />
+                    </div>
+                    <span className="text-sm text-gray-700">ID Front</span>
                   </motion.div>
-                )}
-              </div>
-              <p className="text-center text-sm text-gray-500 mt-4">
-                {scanProgress < 2 ? "Position your face in the frame" : "Photo captured!"}
-              </p>
-            </div>
-          </motion.div>
-        )}
-
-        {phase === 3 && (
-          <motion.div
-            key="complete"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
-              <Shield className="w-4 h-4 text-green-500" />
-              <span className="text-sm font-medium text-gray-600">Verification Complete</span>
-            </div>
-            <div className="p-4">
-              <div className="space-y-2">
-                <motion.div 
-                  className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: 0.1 }}
-                >
-                  <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
-                    <Check className="w-3.5 h-3.5 text-white" />
-                  </div>
-                  <span className="text-sm text-gray-700">ID Front</span>
-                </motion.div>
+                  
+                  <motion.div 
+                    className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: 0.3 }}
+                  >
+                    <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
+                      <Check className="w-3.5 h-3.5 text-white" />
+                    </div>
+                    <span className="text-sm text-gray-700">ID Back</span>
+                  </motion.div>
+                  
+                  <motion.div 
+                    className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: 0.5 }}
+                  >
+                    <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
+                      <Check className="w-3.5 h-3.5 text-white" />
+                    </div>
+                    <span className="text-sm text-gray-700">Selfie</span>
+                  </motion.div>
+                </div>
                 
                 <motion.div 
-                  className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: 0.3 }}
+                  className="mt-4 flex items-center justify-center gap-2 text-green-600 bg-green-100 rounded-lg py-2.5 font-medium"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3, delay: 0.7 }}
                 >
-                  <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
-                    <Check className="w-3.5 h-3.5 text-white" />
-                  </div>
-                  <span className="text-sm text-gray-700">ID Back</span>
-                </motion.div>
-                
-                <motion.div 
-                  className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: 0.5 }}
-                >
-                  <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
-                    <Check className="w-3.5 h-3.5 text-white" />
-                  </div>
-                  <span className="text-sm text-gray-700">Selfie</span>
+                  <UserCheck className="w-4 h-4" />
+                  <span className="text-sm">Identity Verified</span>
                 </motion.div>
               </div>
-              
-              <motion.div 
-                className="mt-4 flex items-center justify-center gap-2 text-green-600 bg-green-100 rounded-lg py-2.5 font-medium"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: 0.7 }}
-              >
-                <UserCheck className="w-4 h-4" />
-                <span className="text-sm">Identity Verified</span>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
@@ -360,162 +365,167 @@ function DocumentVisual() {
   }, [isInView, phase]);
 
   return (
-    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto min-h-[300px]" data-testid="visual-document">
-      <AnimatePresence mode="wait">
-        {phase === 1 && (
-          <motion.div
-            key="inbox"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
-              <Inbox className="w-4 h-4 text-gray-400" />
-              <span className="text-sm font-medium text-gray-600">Inbox</span>
-            </div>
-            <div className="p-4 relative">
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
-                  <FileSignature className="w-4 h-4 text-amber-600" />
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto" data-testid="visual-document">
+      <div className="relative h-[300px]">
+        <AnimatePresence mode="wait">
+          {phase === 1 && (
+            <motion.div
+              key="inbox"
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
+                <Inbox className="w-4 h-4 text-gray-400" />
+                <span className="text-sm font-medium text-gray-600">Inbox</span>
+              </div>
+              <div className="p-4 relative">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <FileSignature className="w-4 h-4 text-amber-600" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-sm font-medium text-gray-900 mb-1">Buyer Agreement Ready</p>
+                    <p className="text-xs text-gray-500 mb-3">Please sign the purchase agreement</p>
+                    <div className="inline-flex items-center gap-1.5 bg-amber-500 text-white text-xs font-medium px-3 py-1.5 rounded-full relative">
+                      <span>Sign Document →</span>
+                      <motion.div
+                        className="absolute -right-6 -bottom-1"
+                        initial={{ opacity: 0, x: -20, y: -10 }}
+                        animate={cursorVisible ? { opacity: 1, x: 0, y: 2 } : { opacity: 0, x: -20, y: -10 }}
+                        transition={{ duration: 0.5 }}
+                      >
+                        <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
+                          <path d="M1 1L1 14L5 10L8 17L10 16L7 9L12 9L1 1Z" fill="#374151" stroke="white" strokeWidth="1"/>
+                        </svg>
+                      </motion.div>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex-1">
-                  <p className="text-sm font-medium text-gray-900 mb-1">Buyer Agreement Ready</p>
-                  <p className="text-xs text-gray-500 mb-3">Please sign the purchase agreement</p>
-                  <div className="inline-flex items-center gap-1.5 bg-amber-500 text-white text-xs font-medium px-3 py-1.5 rounded-full relative">
-                    <span>Sign Document →</span>
-                    <motion.div
-                      className="absolute -right-6 -bottom-1"
-                      initial={{ opacity: 0, x: -20, y: -10 }}
-                      animate={cursorVisible ? { opacity: 1, x: 0, y: 2 } : { opacity: 0, x: -20, y: -10 }}
-                      transition={{ duration: 0.5 }}
-                    >
-                      <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
-                        <path d="M1 1L1 14L5 10L8 17L10 16L7 9L12 9L1 1Z" fill="#374151" stroke="white" strokeWidth="1"/>
+              </div>
+            </motion.div>
+          )}
+
+          {phase === 2 && (
+            <motion.div
+              key="signing"
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
+                <FileSignature className="w-4 h-4 text-gray-400" />
+                <span className="text-sm font-medium text-gray-600">Buyer Agreement</span>
+              </div>
+              <div className="p-4">
+                <div className="bg-gray-50 rounded-lg p-4 mb-4 border border-gray-100">
+                  <div className="space-y-2">
+                    <div className="h-2 bg-gray-200 rounded w-full"></div>
+                    <div className="h-2 bg-gray-200 rounded w-5/6"></div>
+                    <div className="h-2 bg-gray-200 rounded w-4/6"></div>
+                  </div>
+                </div>
+                
+                <div className="border-t border-gray-100 pt-4">
+                  <p className="text-xs text-gray-400 uppercase tracking-wide mb-2">Your Signature</p>
+                  <div className="border-2 border-dashed border-gray-300 rounded-xl p-4 bg-gray-50 min-h-[60px] flex items-center justify-center">
+                    {signatureProgress >= 1 && (
+                      <svg viewBox="0 0 200 40" className="w-full h-10">
+                        <motion.path
+                          d="M 8 30 Q 25 8, 45 28 T 85 25 T 125 28 T 165 25"
+                          fill="none"
+                          stroke="#374151"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          initial={{ pathLength: 0, opacity: 0 }}
+                          animate={{ pathLength: 1, opacity: 1 }}
+                          transition={{ duration: 1.8, ease: "easeOut" }}
+                        />
                       </svg>
-                    </motion.div>
+                    )}
+                    {signatureProgress === 0 && (
+                      <span className="text-xs text-gray-400">Sign here</span>
+                    )}
                   </div>
                 </div>
+                
+                <p className="text-center text-sm text-gray-500 mt-3">
+                  {signatureProgress < 2 ? "Drawing signature..." : "Signature complete"}
+                </p>
               </div>
-            </div>
-          </motion.div>
-        )}
+            </motion.div>
+          )}
 
-        {phase === 2 && (
-          <motion.div
-            key="signing"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
-              <FileSignature className="w-4 h-4 text-gray-400" />
-              <span className="text-sm font-medium text-gray-600">Buyer Agreement</span>
-            </div>
-            <div className="p-4">
-              <div className="bg-gray-50 rounded-lg p-4 mb-4 border border-gray-100">
+          {phase === 3 && (
+            <motion.div
+              key="complete"
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
+                <Check className="w-4 h-4 text-green-500" />
+                <span className="text-sm font-medium text-gray-600">Document Complete</span>
+              </div>
+              <div className="p-4">
                 <div className="space-y-2">
-                  <div className="h-2 bg-gray-200 rounded w-full"></div>
-                  <div className="h-2 bg-gray-200 rounded w-5/6"></div>
-                  <div className="h-2 bg-gray-200 rounded w-4/6"></div>
+                  <motion.div 
+                    className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: 0.1 }}
+                  >
+                    <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
+                      <Check className="w-3.5 h-3.5 text-white" />
+                    </div>
+                    <span className="text-sm text-gray-700">Agreement reviewed</span>
+                  </motion.div>
+                  
+                  <motion.div 
+                    className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: 0.3 }}
+                  >
+                    <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
+                      <Check className="w-3.5 h-3.5 text-white" />
+                    </div>
+                    <span className="text-sm text-gray-700">Signature captured</span>
+                  </motion.div>
+                  
+                  <motion.div 
+                    className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: 0.5 }}
+                  >
+                    <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
+                      <Check className="w-3.5 h-3.5 text-white" />
+                    </div>
+                    <span className="text-sm text-gray-700">Copy sent to your email</span>
+                  </motion.div>
                 </div>
-              </div>
-              
-              <div className="border-t border-gray-100 pt-4">
-                <p className="text-xs text-gray-400 uppercase tracking-wide mb-2">Your Signature</p>
-                <div className="border-2 border-dashed border-gray-300 rounded-xl p-4 bg-gray-50 min-h-[60px] flex items-center justify-center">
-                  {signatureProgress >= 1 && (
-                    <svg viewBox="0 0 200 40" className="w-full h-10">
-                      <motion.path
-                        d="M 8 30 Q 25 8, 45 28 T 85 25 T 125 28 T 165 25"
-                        fill="none"
-                        stroke="#374151"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        initial={{ pathLength: 0, opacity: 0 }}
-                        animate={{ pathLength: 1, opacity: 1 }}
-                        transition={{ duration: 1.8, ease: "easeOut" }}
-                      />
-                    </svg>
-                  )}
-                  {signatureProgress === 0 && (
-                    <span className="text-xs text-gray-400">Sign here</span>
-                  )}
-                </div>
-              </div>
-              
-              <p className="text-center text-sm text-gray-500 mt-3">
-                {signatureProgress < 2 ? "Drawing signature..." : "Signature complete"}
-              </p>
-            </div>
-          </motion.div>
-        )}
-
-        {phase === 3 && (
-          <motion.div
-            key="complete"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
-              <Check className="w-4 h-4 text-green-500" />
-              <span className="text-sm font-medium text-gray-600">Document Complete</span>
-            </div>
-            <div className="p-4">
-              <div className="space-y-2">
-                <motion.div 
-                  className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: 0.1 }}
-                >
-                  <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
-                    <Check className="w-3.5 h-3.5 text-white" />
-                  </div>
-                  <span className="text-sm text-gray-700">Agreement reviewed</span>
-                </motion.div>
                 
                 <motion.div 
-                  className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: 0.3 }}
+                  className="mt-4 flex items-center justify-center gap-2 text-green-600 bg-green-100 rounded-lg py-2.5 font-medium"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3, delay: 0.7 }}
                 >
-                  <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
-                    <Check className="w-3.5 h-3.5 text-white" />
-                  </div>
-                  <span className="text-sm text-gray-700">Signature captured</span>
-                </motion.div>
-                
-                <motion.div 
-                  className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: 0.5 }}
-                >
-                  <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
-                    <Check className="w-3.5 h-3.5 text-white" />
-                  </div>
-                  <span className="text-sm text-gray-700">Copy sent to your email</span>
+                  <PenLine className="w-4 h-4" />
+                  <span className="text-sm">Document Signed</span>
                 </motion.div>
               </div>
-              
-              <motion.div 
-                className="mt-4 flex items-center justify-center gap-2 text-green-600 bg-green-100 rounded-lg py-2.5 font-medium"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: 0.7 }}
-              >
-                <PenLine className="w-4 h-4" />
-                <span className="text-sm">Document Signed</span>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
