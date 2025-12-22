@@ -3,7 +3,7 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { UnifiedServicePreview } from "@/components/unified-service-preview";
 import { ConsultationModal } from "@/components/consultation-modal";
-import { ArrowRight, Database, MessageSquare, Zap, Shield, Clock, Users, CheckCircle2, Building2 } from "lucide-react";
+import { ArrowRight, Database, MessageSquare, Zap, Shield, Clock, Users, CheckCircle2, Building2, TrendingUp, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 
@@ -113,6 +113,68 @@ export default function UnifiedService() {
                 <div className="text-4xl font-bold text-red-500 mb-3">$2.5M</div>
                 <p className="text-gray-600">Lost annually per 1,000 employees due to information silos</p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Speed Urgency Badge Section */}
+        <section className="py-16 lg:py-20 bg-gray-900">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-10">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-amber-500/20 rounded-full mb-6">
+                <AlertTriangle className="w-4 h-4 text-amber-400" />
+                <span className="text-sm font-medium text-amber-400">The Speed Gap</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-4">
+                Your competitors aren't waiting for data.
+              </h2>
+              <p className="text-gray-400 max-w-2xl mx-auto">
+                While you're hunting for answers, data-driven companies are making decisions 5x faster — and winning.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-emerald-500/20 rounded-xl flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5 text-emerald-400" />
+                  </div>
+                  <span className="text-3xl font-bold text-white">5x</span>
+                </div>
+                <p className="text-gray-300 text-sm">
+                  Companies using data analytics make decisions <span className="text-white font-medium">5x faster</span> than those relying on traditional methods
+                </p>
+              </div>
+
+              <div className="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-blue-500/20 rounded-xl flex items-center justify-center">
+                    <Database className="w-5 h-5 text-blue-400" />
+                  </div>
+                  <span className="text-3xl font-bold text-white">74%</span>
+                </div>
+                <p className="text-gray-300 text-sm">
+                  Of enterprises report their competitors are <span className="text-white font-medium">already using Big Data analytics</span> to gain competitive advantage
+                </p>
+              </div>
+
+              <div className="bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-red-500/20 rounded-xl flex items-center justify-center">
+                    <AlertTriangle className="w-5 h-5 text-red-400" />
+                  </div>
+                  <span className="text-3xl font-bold text-white">40%</span>
+                </div>
+                <p className="text-gray-300 text-sm">
+                  Of Fortune 500 companies <span className="text-white font-medium">will be replaced</span> in the next decade due to inability to adapt
+                </p>
+              </div>
+            </div>
+
+            <div className="text-center mt-10">
+              <p className="text-gray-400 text-sm">
+                Sources: PwC 2024 AI Business Survey, XLSCOUT Competitive Intelligence Report, Evalueserve Enterprise Data Analysis
+              </p>
             </div>
           </div>
         </section>
