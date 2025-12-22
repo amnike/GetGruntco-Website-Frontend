@@ -100,7 +100,7 @@ export function FollowupAdvantageSection() {
                   {step.label}
                 </span>
                 <span className={`text-[10px] hidden sm:block ${
-                  activeDay === step.day ? 'text-gray-500' : 'text-gray-300'
+                  activeDay === step.day ? 'text-gray-600' : 'text-gray-500'
                 }`}>
                   {step.description}
                 </span>
@@ -165,24 +165,6 @@ export function FollowupAdvantageSection() {
           </div>
         </div>
 
-        {/* Stats - Centered Grid */}
-        <div className="flex justify-center gap-6 sm:gap-10 mb-8">
-          <div className="text-center">
-            <div className="text-2xl sm:text-3xl font-bold text-indigo-600">67%</div>
-            <div className="text-xs text-gray-500">Come back</div>
-          </div>
-          <div className="w-px bg-gray-200"></div>
-          <div className="text-center">
-            <div className="text-2xl sm:text-3xl font-bold text-indigo-600">$4.2K</div>
-            <div className="text-xs text-gray-500">Avg. recovered</div>
-          </div>
-          <div className="w-px bg-gray-200"></div>
-          <div className="text-center">
-            <div className="text-2xl sm:text-3xl font-bold text-indigo-600">0</div>
-            <div className="text-xs text-gray-500">Staff time</div>
-          </div>
-        </div>
-
         {/* Benefits - Centered */}
         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-600">
           <div className="flex items-center gap-1.5">
@@ -192,10 +174,6 @@ export function FollowupAdvantageSection() {
           <div className="flex items-center gap-1.5">
             <CheckCircle className="w-4 h-4 text-indigo-500" />
             <span>Non-pushy, relationship-first</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <CheckCircle className="w-4 h-4 text-indigo-500" />
-            <span>Your diagnosis was right</span>
           </div>
         </div>
       </div>
