@@ -38,7 +38,6 @@ export default function RealEstate() {
 
       <RealEstateHeroSection onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
       <RealEstateProblemSection />
-      <RealEstatePainPointBadge />
       <RealEstateHowItWorksSection />
 
       <div ref={demoRef}>
@@ -46,6 +45,8 @@ export default function RealEstate() {
       </div>
 
       <RealEstateROICalculator />
+
+      <RealEstatePainPointBadge />
 
       <div ref={pricingRef}>
         <RealEstatePricingSection />
