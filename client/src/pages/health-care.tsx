@@ -11,6 +11,7 @@ import { ProblemSectionHealthcare } from "@/components/problem-section-healthcar
 import { FeaturesSectionHealthcare } from "@/components/features-section-healthcare";
 import { TrustSectionHealthcare } from "@/components/trust-section-healthcare";
 import { UrgencySectionHealthcare } from "@/components/urgency-section-healthcare";
+import { SecondOpinionUrgency } from "@/components/second-opinion-urgency";
 import heartlandImage from "@assets/image_1766270171947.png";
 
 import { DemoInterface } from "@/components/demo-interface";
@@ -63,6 +64,7 @@ export default function HealthCare() {
       <HeroSectionHealthcare onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
       <StatsSection />
       <ProblemSectionHealthcare />
+      <SecondOpinionUrgency />
       <FeaturesSectionHealthcare />
       <TrustSectionHealthcare />
 
