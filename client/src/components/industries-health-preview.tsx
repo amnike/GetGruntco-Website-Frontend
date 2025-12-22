@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 type Patient = {
@@ -34,29 +34,30 @@ interface IndustriesHealthPreviewProps {
 
 export function IndustriesHealthPreview({ isHovered = false }: IndustriesHealthPreviewProps) {
   const [patients, setPatients] = useState<Patient[]>(initialPatients);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const currentIndexRef = useRef(0);
 
   useEffect(() => {
     if (!isHovered) {
       setPatients(initialPatients);
-      setCurrentIndex(0);
+      currentIndexRef.current = 0;
       return;
     }
 
     const interval = setInterval(() => {
       setPatients(prev => {
         const updated = [...prev];
-        const patient = updated[currentIndex];
+        const idx = currentIndexRef.current;
+        const patient = updated[idx];
         
         if (patient.status === "pending") {
-          updated[currentIndex] = { ...patient, status: "contacted" };
+          updated[idx] = { ...patient, status: "contacted" };
         } else if (patient.status === "contacted") {
-          updated[currentIndex] = { ...patient, status: "scheduled" };
+          updated[idx] = { ...patient, status: "scheduled" };
         } else if (patient.status === "scheduled") {
-          updated[currentIndex] = { ...patient, status: "confirmed" };
+          updated[idx] = { ...patient, status: "confirmed" };
         } else {
-          updated[currentIndex] = { ...patient, status: "pending" };
-          setCurrentIndex((currentIndex + 1) % 3);
+          updated[idx] = { ...patient, status: "pending" };
+          currentIndexRef.current = (idx + 1) % 3;
         }
         
         return updated;
@@ -64,7 +65,7 @@ export function IndustriesHealthPreview({ isHovered = false }: IndustriesHealthP
     }, 1500);
 
     return () => clearInterval(interval);
-  }, [currentIndex, isHovered]);
+  }, [isHovered]);
 
   return (
     <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">

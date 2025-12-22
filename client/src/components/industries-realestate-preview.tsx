@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 type Lead = {
@@ -41,39 +41,35 @@ interface IndustriesRealEstatePreviewProps {
 
 export function IndustriesRealEstatePreview({ isHovered = false }: IndustriesRealEstatePreviewProps) {
   const [leads, setLeads] = useState<Lead[]>(initialLeads);
-  const [flowStep, setFlowStep] = useState([0, 0, 0]);
+  const flowStepRef = useRef([0, 0, 0]);
 
   useEffect(() => {
     if (!isHovered) {
       setLeads(initialLeads);
-      setFlowStep([0, 0, 0]);
+      flowStepRef.current = [0, 0, 0];
       return;
     }
 
     const interval = setInterval(() => {
+      const leadIndex = Math.floor(Math.random() * 3);
+      const currentFlow = leadFlows[leadIndex];
+      const currentStep = flowStepRef.current[leadIndex];
+      const nextStep = (currentStep + 1) % currentFlow.length;
+      
+      flowStepRef.current[leadIndex] = nextStep;
+      
       setLeads(prev => {
         const updated = [...prev];
-        const newFlowStep = [...flowStep];
-        
-        const leadIndex = Math.floor(Math.random() * 3);
-        const currentFlow = leadFlows[leadIndex];
-        const currentStep = newFlowStep[leadIndex];
-        const nextStep = (currentStep + 1) % currentFlow.length;
-        
         updated[leadIndex] = {
           ...updated[leadIndex],
           status: currentFlow[nextStep] as Lead["status"]
         };
-        
-        newFlowStep[leadIndex] = nextStep;
-        setFlowStep(newFlowStep);
-        
         return updated;
       });
     }, 1800);
 
     return () => clearInterval(interval);
-  }, [flowStep, isHovered]);
+  }, [isHovered]);
 
   return (
     <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
