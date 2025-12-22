@@ -74,7 +74,7 @@ export default function General() {
                   className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-gray-600 group"
                   data-testid="link-explore-healthcare"
                 >
-                  Explore Health Care
+                  See How It Works
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </a>
               </div>
@@ -105,7 +105,7 @@ export default function General() {
                   className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-gray-600 group"
                   data-testid="link-explore-realestate"
                 >
-                  Explore Real Estate
+                  Try For Free
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </a>
               </div>

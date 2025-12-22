@@ -84,7 +84,7 @@ export function HeroSectionHealthcare({ onScrollToDemo, onScrollToPricing }: Her
               className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 group"
             >
               <Play className="w-5 h-5 mr-2 group-hover:translate-x-1 transition-transform" />
-              See How It Works
+              Watch Demo
             </Button>
             <Button
               onClick={onScrollToPricing}

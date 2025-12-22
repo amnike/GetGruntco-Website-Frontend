@@ -29,7 +29,7 @@ export function RealEstateHeroSection({ onScrollToDemo, onScrollToPricing }: Her
               className="bg-gray-900 text-white px-8 py-6 font-medium text-base hover:bg-gray-800 transition-colors rounded-full inline-flex items-center gap-2"
               data-testid="button-start-trial"
             >
-              Try For Free
+              Start Free Trial
               <ArrowRight className="w-4 h-4" />
             </Button>
             <Button
