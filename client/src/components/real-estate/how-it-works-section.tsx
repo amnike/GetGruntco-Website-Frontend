@@ -1027,26 +1027,17 @@ export function RealEstateHowItWorksSection() {
 
         <StepPanel
           step={4}
-          title="Manage everything in one place"
-          description="Upload documents, track lead verification status, and see your pipeline at a glance. A simple dashboard that keeps everything organized."
-          reversed
-        >
-          <ManageConsoleVisual />
-        </StepPanel>
-
-        <StepPanel
-          step={5}
           title="Viewing gets scheduled"
           description="They pick a time from your availability. No emails, no calls, no back-and-forth. Just a confirmed appointment."
+          reversed
         >
           <CalendarVisual />
         </StepPanel>
 
         <StepPanel
-          step={6}
+          step={5}
           title="Everything syncs automatically"
           description="The viewing appears on Google Calendar, Outlook, or Apple Calendar. Complete with lead details—verified and ready to tour."
-          reversed
           isLast
         >
           <SyncVisual />
