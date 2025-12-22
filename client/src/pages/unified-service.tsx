@@ -91,56 +91,51 @@ export default function UnifiedService() {
                 See It in Action
               </Button>
             </div>
-          </div>
-        </section>
 
-        {/* Trusted By Logo Slider */}
-        <section className="py-12 bg-white border-b border-gray-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-8">
-              <p className="text-sm font-medium text-gray-400 uppercase tracking-wider">
+            {/* Trusted By Logo Slider - Inside Hero */}
+            <div className="mt-16">
+              <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-6">
                 Trusted by leading enterprises
               </p>
-            </div>
-            
-            <div className="relative overflow-hidden">
-              <div className="flex animate-continuous-scroll">
-                {[
-                  { name: "Digicel Business", image: digicelBusinessLogo },
-                  { name: "InterCaribbean Airways", image: interCaribbeanLogo },
-                  { name: "Massy Distribution", image: massyLogo },
-                  { name: "Caribbean Airlines", image: caribbeanAirlinesLogo },
-                  { name: "Barbados Tourism", image: barbadosLogo },
-                ].map((logo, index) => (
-                  <div 
-                    key={index}
-                    className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12"
-                  >
-                    <img
-                      src={logo.image}
-                      alt={logo.name}
-                      className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
-                    />
-                  </div>
-                ))}
-                {[
-                  { name: "Digicel Business", image: digicelBusinessLogo },
-                  { name: "InterCaribbean Airways", image: interCaribbeanLogo },
-                  { name: "Massy Distribution", image: massyLogo },
-                  { name: "Caribbean Airlines", image: caribbeanAirlinesLogo },
-                  { name: "Barbados Tourism", image: barbadosLogo },
-                ].map((logo, index) => (
-                  <div 
-                    key={`duplicate-${index}`}
-                    className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12"
-                  >
-                    <img
-                      src={logo.image}
-                      alt={logo.name}
-                      className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
-                    />
-                  </div>
-                ))}
+              <div className="max-w-2xl mx-auto relative overflow-hidden">
+                <div className="flex animate-continuous-scroll">
+                  {[
+                    { name: "Digicel Business", image: digicelBusinessLogo },
+                    { name: "InterCaribbean Airways", image: interCaribbeanLogo },
+                    { name: "Massy Distribution", image: massyLogo },
+                    { name: "Caribbean Airlines", image: caribbeanAirlinesLogo },
+                    { name: "Barbados Tourism", image: barbadosLogo },
+                  ].map((logo, index) => (
+                    <div 
+                      key={index}
+                      className="flex-shrink-0 flex items-center justify-center opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 mx-6"
+                    >
+                      <img
+                        src={logo.image}
+                        alt={logo.name}
+                        className="h-6 sm:h-7 w-auto object-contain"
+                      />
+                    </div>
+                  ))}
+                  {[
+                    { name: "Digicel Business", image: digicelBusinessLogo },
+                    { name: "InterCaribbean Airways", image: interCaribbeanLogo },
+                    { name: "Massy Distribution", image: massyLogo },
+                    { name: "Caribbean Airlines", image: caribbeanAirlinesLogo },
+                    { name: "Barbados Tourism", image: barbadosLogo },
+                  ].map((logo, index) => (
+                    <div 
+                      key={`duplicate-${index}`}
+                      className="flex-shrink-0 flex items-center justify-center opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 mx-6"
+                    >
+                      <img
+                        src={logo.image}
+                        alt={logo.name}
+                        className="h-6 sm:h-7 w-auto object-contain"
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
