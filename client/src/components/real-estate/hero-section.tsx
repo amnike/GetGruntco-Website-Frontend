@@ -1,6 +1,5 @@
-import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, Star, Shield, FileCheck, Clock } from "lucide-react";
+import { Check } from "lucide-react";
 
 interface HeroSectionProps {
   onScrollToDemo: () => void;
@@ -8,146 +7,134 @@ interface HeroSectionProps {
 }
 
 export function RealEstateHeroSection({ onScrollToDemo, onScrollToPricing }: HeroSectionProps) {
-  const { t } = useLanguage();
-
   return (
-    <section className="bg-gradient-to-b from-slate-50 to-white py-16 sm:py-20 lg:py-24">
+    <section className="bg-white py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left: Story-driven copy */}
-          <div className="text-left">
-            {/* Set the Stage */}
-            <p className="text-sm sm:text-base text-gray-500 mb-4 uppercase tracking-wide font-medium">
-              For Real Estate Agents Who Value Their Time
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+          {/* Left: Copy */}
+          <div>
+            <p className="text-sm text-gray-400 uppercase tracking-widest mb-6">
+              For agents who value their time
             </p>
             
-            {/* Tension + Hero framing */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 leading-tight text-gray-900">
-              Stop Chasing Leads.<br />
-              <span className="text-green-600">Start Closing Deals.</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold mb-8 leading-[1.1] text-gray-900 tracking-tight">
+              Know who's real<br />
+              <span className="text-gray-400">before you call.</span>
             </h1>
             
-            {/* Opportunity */}
-            <p className="text-lg sm:text-xl mb-8 text-gray-600 leading-relaxed">
-              Your AI assistant qualifies leads, gets buyer representation forms signed, and collects documents—all before you pick up the phone. Know exactly who's ready to buy.
+            <p className="text-lg text-gray-500 mb-10 leading-relaxed max-w-lg">
+              Your AI filters out tire-kickers, verifies intent, and collects signed documents—so you only spend time on buyers who are ready to move.
             </p>
             
-            {/* Key outcomes */}
-            <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 mb-10">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-                  <FileCheck className="w-5 h-5 text-green-600" />
-                </div>
-                <span className="text-gray-700 font-medium">Forms signed in minutes</span>
+            <div className="space-y-3 mb-10">
+              <div className="flex items-center gap-3 text-gray-600">
+                <Check className="w-5 h-5 text-green-600" />
+                <span>Verify real buyers in 90 seconds</span>
               </div>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-                  <Clock className="w-5 h-5 text-green-600" />
-                </div>
-                <span className="text-gray-700 font-medium">24/7 lead qualification</span>
+              <div className="flex items-center gap-3 text-gray-600">
+                <Check className="w-5 h-5 text-green-600" />
+                <span>Get documents signed before the first call</span>
+              </div>
+              <div className="flex items-center gap-3 text-gray-600">
+                <Check className="w-5 h-5 text-green-600" />
+                <span>Focus only on serious inquiries</span>
               </div>
             </div>
 
-            {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-4">
               <Button
                 onClick={onScrollToPricing}
                 size="lg"
-                className="bg-green-600 text-white px-8 py-4 font-semibold text-lg hover:bg-green-700 transition-colors duration-200 shadow-lg"
+                className="bg-gray-900 text-white px-8 py-6 font-medium text-base hover:bg-gray-800 transition-colors"
                 data-testid="button-start-trial"
               >
                 Start Free Trial
               </Button>
               <Button
                 onClick={onScrollToDemo}
-                variant="outline"
+                variant="ghost"
                 size="lg"
-                className="border-2 border-gray-300 text-gray-700 px-8 py-4 font-semibold text-lg hover:bg-gray-100 transition-colors duration-200"
+                className="text-gray-600 px-8 py-6 font-medium text-base hover:bg-gray-50"
                 data-testid="button-see-demo"
               >
-                See It In Action
+                See how it works
               </Button>
-            </div>
-            
-            {/* Trust Indicators */}
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6 mt-10 text-gray-500 text-sm">
-              <div className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4" />
-                <span>500+ Agencies</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Star className="w-4 h-4 text-yellow-500" />
-                <span>4.9/5 Rating</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Shield className="w-4 h-4" />
-                <span>Data Secure</span>
-              </div>
             </div>
           </div>
           
-          {/* Right: Visual preview - Lead conversation mock */}
+          {/* Right: Minimal visual - Lead verification flow */}
           <div className="relative">
-            <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
-              {/* Phone header */}
-              <div className="bg-green-600 px-4 py-3 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                  <span className="text-white font-semibold text-sm">AI</span>
+            <div className="bg-gray-50 rounded-3xl p-8 lg:p-10">
+              {/* Header */}
+              <div className="flex items-center justify-between mb-8">
+                <span className="text-xs text-gray-400 uppercase tracking-widest">Live verification</span>
+                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+              </div>
+              
+              {/* Verification steps - minimal timeline */}
+              <div className="space-y-6">
+                {/* Step 1 - Complete */}
+                <div className="flex items-start gap-4">
+                  <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-4 h-4 text-green-600" />
+                  </div>
+                  <div className="flex-1 pt-1">
+                    <p className="text-sm font-medium text-gray-900">Identity verified</p>
+                    <p className="text-xs text-gray-400 mt-1">Real person, not a bot</p>
+                  </div>
+                  <span className="text-xs text-gray-300">12s</span>
                 </div>
-                <div>
-                  <p className="text-white font-medium text-sm">Your AI Agent</p>
-                  <p className="text-green-100 text-xs">Qualifying lead...</p>
+                
+                {/* Step 2 - Complete */}
+                <div className="flex items-start gap-4">
+                  <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-4 h-4 text-green-600" />
+                  </div>
+                  <div className="flex-1 pt-1">
+                    <p className="text-sm font-medium text-gray-900">Intent confirmed</p>
+                    <p className="text-xs text-gray-400 mt-1">Ready to buy within 60 days</p>
+                  </div>
+                  <span className="text-xs text-gray-300">34s</span>
+                </div>
+                
+                {/* Step 3 - Complete */}
+                <div className="flex items-start gap-4">
+                  <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-4 h-4 text-green-600" />
+                  </div>
+                  <div className="flex-1 pt-1">
+                    <p className="text-sm font-medium text-gray-900">Agreement signed</p>
+                    <p className="text-xs text-gray-400 mt-1">Buyer representation form</p>
+                  </div>
+                  <span className="text-xs text-gray-300">68s</span>
+                </div>
+                
+                {/* Step 4 - Complete */}
+                <div className="flex items-start gap-4">
+                  <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-4 h-4 text-green-600" />
+                  </div>
+                  <div className="flex-1 pt-1">
+                    <p className="text-sm font-medium text-gray-900">Viewing scheduled</p>
+                    <p className="text-xs text-gray-400 mt-1">Saturday, 11:00 AM</p>
+                  </div>
+                  <span className="text-xs text-gray-300">89s</span>
                 </div>
               </div>
               
-              {/* Chat messages */}
-              <div className="p-4 space-y-4 bg-gray-50 min-h-[300px]">
-                {/* Lead message */}
-                <div className="flex justify-start">
-                  <div className="bg-white rounded-2xl rounded-tl-sm px-4 py-3 max-w-[80%] shadow-sm border border-gray-100">
-                    <p className="text-gray-800 text-sm">Hi, I saw your listing on Oak Street. Is it still available?</p>
+              {/* Result card */}
+              <div className="mt-8 pt-6 border-t border-gray-200">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Lead Score</p>
+                    <p className="text-2xl font-semibold text-gray-900">Verified Buyer</p>
+                  </div>
+                  <div className="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center">
+                    <Check className="w-6 h-6 text-white" />
                   </div>
                 </div>
-                
-                {/* AI response */}
-                <div className="flex justify-end">
-                  <div className="bg-green-600 rounded-2xl rounded-tr-sm px-4 py-3 max-w-[80%] text-white">
-                    <p className="text-sm">Hi! Yes, 142 Oak Street is available. Are you currently working with a real estate agent?</p>
-                  </div>
-                </div>
-                
-                {/* Lead message */}
-                <div className="flex justify-start">
-                  <div className="bg-white rounded-2xl rounded-tl-sm px-4 py-3 max-w-[80%] shadow-sm border border-gray-100">
-                    <p className="text-gray-800 text-sm">No, not yet. I'm pre-approved for $650K</p>
-                  </div>
-                </div>
-                
-                {/* AI response with document */}
-                <div className="flex justify-end">
-                  <div className="bg-green-600 rounded-2xl rounded-tr-sm px-4 py-3 max-w-[85%] text-white">
-                    <p className="text-sm mb-2">Perfect! To schedule a viewing, I'll need you to sign our buyer representation agreement. It only takes 2 minutes:</p>
-                    <div className="bg-white/20 rounded-lg px-3 py-2 flex items-center gap-2">
-                      <FileCheck className="w-4 h-4" />
-                      <span className="text-sm underline">Sign Agreement →</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Status badge */}
-              <div className="px-4 py-3 bg-white border-t border-gray-100 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
-                  <span className="text-xs text-gray-500">Lead qualified • Pre-approved $650K</span>
-                </div>
-                <span className="text-xs text-green-600 font-medium">Hot Lead</span>
               </div>
             </div>
-            
-            {/* Decorative elements */}
-            <div className="absolute -z-10 top-8 -right-8 w-72 h-72 bg-green-100 rounded-full blur-3xl opacity-40"></div>
-            <div className="absolute -z-10 -bottom-8 -left-8 w-48 h-48 bg-blue-100 rounded-full blur-3xl opacity-40"></div>
           </div>
         </div>
       </div>
