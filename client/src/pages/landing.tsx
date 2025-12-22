@@ -1,7 +1,7 @@
 import { useRef, useEffect } from "react";
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
-import { Navbar } from "@/components/navbar";
+import { Navbar } from "@/components/navbar-general";
 
 import { HeroSection } from "@/components/hero-section";
 import { StatsSection } from "@/components/stats-section";
@@ -53,7 +53,7 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden">
-      <Navbar onScrollToDemo={scrollToDemo} />
+      <Navbar onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} onScrollToIntegrations={scrollToIntegrations} />
 
       <HeroSection onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
       <StatsSection />

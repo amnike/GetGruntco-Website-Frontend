@@ -1,5 +1,5 @@
 import { useRef, useEffect } from "react";
-import { RealEstateNavbar } from "@/components/real-estate/navbar";
+import { Navbar } from "@/components/navbar-general";
 import { RealEstateHeroSection } from "@/components/real-estate/hero-section";
 import { RealEstateProblemSection } from "@/components/real-estate/problem-section";
 import { RealEstatePainPointBadge } from "@/components/real-estate/pain-point-badge";
@@ -34,7 +34,7 @@ export default function RealEstate() {
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden">
-      <RealEstateNavbar onScrollToDemo={scrollToDemo} />
+      <Navbar onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
 
       <RealEstateHeroSection onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
       <RealEstateProblemSection />

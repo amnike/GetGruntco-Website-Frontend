@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
-import { ArrowLeft, Phone, MessageSquare, TrendingUp, DollarSign } from "lucide-react";
+import { Phone, MessageSquare, TrendingUp, DollarSign } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Navbar } from "@/components/navbar-general";
+import { FooterGeneral } from "@/components/footer-general";
 
 export default function CaseStudyBrightSmile() {
   useEffect(() => {
@@ -11,16 +13,7 @@ export default function CaseStudyBrightSmile() {
 
   return (
     <div className="min-h-screen bg-white">
-      <header className="border-b border-gray-100">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <Link href="/case-studies">
-            <Button variant="ghost" className="text-gray-500 hover:text-gray-900 -ml-4" data-testid="button-back">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Case Studies
-            </Button>
-          </Link>
-        </div>
-      </header>
+      <Navbar />
 
       <section className="py-16 lg:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -183,15 +176,13 @@ export default function CaseStudyBrightSmile() {
         </div>
       </section>
 
-      <footer className="border-t border-gray-100 py-8">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Link href="/case-studies">
-            <span className="text-sm text-gray-400 hover:text-gray-600">
-              View All Case Studies
-            </span>
-          </Link>
-        </div>
-      </footer>
+      <FooterGeneral 
+        onScrollToIntegrations={() => {}}
+        onScrollToPricing={() => {}}
+        onScrollToDemo={() => {}}
+        onScrollToTestimonials={() => {}}
+        onScrollToFAQ={() => {}}
+      />
     </div>
   );
 }

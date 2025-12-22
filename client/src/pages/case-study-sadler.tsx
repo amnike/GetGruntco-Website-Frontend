@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
-import { ArrowLeft, CheckCircle, Calendar, Users, Clock } from "lucide-react";
+import { CheckCircle, Calendar, Users, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Navbar } from "@/components/navbar-general";
+import { FooterGeneral } from "@/components/footer-general";
 import sadlerTeamImage from "@assets/sadlerrealestate_1765902949_3788988587929656216_1766402151600.jpg";
 
 export default function CaseStudySadler() {
@@ -12,17 +14,7 @@ export default function CaseStudySadler() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Header */}
-      <header className="border-b border-gray-100">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <Link href="/real-estate">
-            <Button variant="ghost" className="text-gray-500 hover:text-gray-900 -ml-4" data-testid="button-back">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back
-            </Button>
-          </Link>
-        </div>
-      </header>
+      <Navbar />
 
       {/* Hero */}
       <section className="py-16 lg:py-20">
@@ -182,16 +174,13 @@ export default function CaseStudySadler() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-gray-100 py-8">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Link href="/real-estate">
-            <span className="text-sm text-gray-400 hover:text-gray-600">
-              Back to SalesAgent for Real Estate
-            </span>
-          </Link>
-        </div>
-      </footer>
+      <FooterGeneral 
+        onScrollToIntegrations={() => {}}
+        onScrollToPricing={() => {}}
+        onScrollToDemo={() => {}}
+        onScrollToTestimonials={() => {}}
+        onScrollToFAQ={() => {}}
+      />
     </div>
   );
 }
