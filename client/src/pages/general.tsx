@@ -1,5 +1,4 @@
 import { useRef, useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { ArrowRight } from "lucide-react";
 
@@ -23,26 +22,19 @@ export default function General() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#f5f5f5]">
       <Navbar onScrollToDemo={scrollToIndustries} onScrollToPricing={scrollToIndustries} onScrollToIntegrations={scrollToIndustries} />
 
       <HeroSectionGeneral onScrollToDemo={scrollToIndustries} onScrollToPricing={scrollToIndustries} />
 
-      {/* Products Section - Intercom Style */}
-      <section ref={integrationsRef} className="py-20 lg:py-28 bg-[#1a1a1a]">
+      {/* Products Section */}
+      <section ref={integrationsRef} className="pb-24 lg:pb-32">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <p className="text-sm text-gray-400 uppercase tracking-widest mb-4">Products</p>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-white tracking-tight">
-              Built for your industry
-            </h2>
-          </div>
-
           {/* Product Cards - Side by Side */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
             {/* Health Care Card */}
             <div 
-              className="bg-white rounded-2xl p-8 transition-all duration-300 hover:shadow-2xl cursor-pointer"
+              className="bg-white rounded-2xl p-8 transition-all duration-300 hover:shadow-xl cursor-pointer"
               onMouseEnter={() => setHealthHovered(true)}
               onMouseLeave={() => setHealthHovered(false)}
               data-testid="card-healthcare"
@@ -68,7 +60,7 @@ export default function General() {
 
             {/* Real Estate Card */}
             <div 
-              className="bg-white rounded-2xl p-8 transition-all duration-300 hover:shadow-2xl cursor-pointer"
+              className="bg-white rounded-2xl p-8 transition-all duration-300 hover:shadow-xl cursor-pointer"
               onMouseEnter={() => setRealEstateHovered(true)}
               onMouseLeave={() => setRealEstateHovered(false)}
               data-testid="card-realestate"
