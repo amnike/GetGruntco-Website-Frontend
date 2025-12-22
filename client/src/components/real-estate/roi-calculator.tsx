@@ -42,25 +42,13 @@ export function RealEstateROICalculator() {
             </h3>
 
             <div className="space-y-4 mb-8">
-              <div>
-                <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">The Team</p>
-                <p className="text-gray-600">A boutique 6-agent team in a competitive market handling first-time buyers to luxury listings.</p>
-              </div>
+              <p className="text-gray-600 leading-relaxed">
+                Sadler Real Estate is a 6-agent team that was losing hours every week to unqualified inquiries—tire-kickers, buyers with existing BRAs, and leads without financing.
+              </p>
 
-              <div>
-                <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">The Problem</p>
-                <p className="text-gray-600">Too many unqualified inquiries—tire-kickers, buyers with existing BRAs, and leads without financing—wasting hours every week.</p>
-              </div>
-
-              <div>
-                <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">The Approach</p>
-                <p className="text-gray-600">SalesAgent pre-screens every inquiry for pre-approval, BRA status, and timeline before anyone picks up the phone.</p>
-              </div>
-
-              <div>
-                <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">The Results</p>
-                <p className="text-gray-600">$14.5M in closed sales last quarter. 85% showing attendance. 3x faster to first qualified meeting.</p>
-              </div>
+              <p className="text-gray-600 leading-relaxed">
+                SalesAgent now pre-screens every inquiry for pre-approval, BRA status, and timeline before anyone picks up the phone. The result: $14.5M in closed sales last quarter, 85% showing attendance, and 3x faster to first qualified meeting.
+              </p>
             </div>
 
             {/* CTA */}
