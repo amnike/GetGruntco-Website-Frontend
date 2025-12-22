@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import { Navbar } from "@/components/navbar-general";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, HeartPulse, Home, Building2 } from "lucide-react";
 
 import { HeroSectionGeneral } from "@/components/hero-section-general";
 import { IndustriesHealthPreview } from "@/components/industries-health-preview";
@@ -54,7 +54,12 @@ export default function General() {
               data-testid="card-healthcare"
             >
               <div className="mb-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">Health Care</h3>
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center">
+                    <HeartPulse className="w-5 h-5 text-red-600" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-900">Health Care</h3>
+                </div>
                 <div className="flex flex-wrap gap-2 mb-4">
                   <span className="text-xs px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full">Patient Reactivation</span>
                   <span className="text-xs px-3 py-1 bg-blue-50 text-blue-700 rounded-full">No Show Detection</span>
@@ -84,7 +89,12 @@ export default function General() {
               data-testid="card-realestate"
             >
               <div className="mb-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">Real Estate</h3>
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+                    <Home className="w-5 h-5 text-green-600" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-900">Real Estate</h3>
+                </div>
                 <p className="text-sm text-gray-500 mb-4">Lead qualification automation</p>
                 <p className="text-gray-600 text-sm leading-relaxed mb-6">
                   Pre-qualify every lead before you pick up the phone. Verify pre-approval status, 
@@ -112,7 +122,12 @@ export default function General() {
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">Unified Internal Assistant</h3>
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
+                    <Building2 className="w-5 h-5 text-purple-600" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-900">Unified Internal Assistant</h3>
+                </div>
                 <p className="text-base font-medium text-gray-700 mb-4">Built for internal teams and customer service teams to access fragmented data in departmentalized organizations in minutes.</p>
                 <p className="text-gray-500 text-sm leading-relaxed mb-6">
                   Your team wastes hours hunting down answers scattered across HR, Finance, IT, and Facilities. One question means three emails and two days waiting. Our AI connects to all your internal systems—so employees get instant answers without the runaround.
