@@ -2,6 +2,7 @@ import { useRef, useEffect } from "react";
 import { RealEstateNavbar } from "@/components/real-estate/navbar";
 import { RealEstateHeroSection } from "@/components/real-estate/hero-section";
 import { RealEstateProblemSection } from "@/components/real-estate/problem-section";
+import { RealEstatePainPointBadge } from "@/components/real-estate/pain-point-badge";
 import { RealEstateHowItWorksSection } from "@/components/real-estate/how-it-works-section";
 import { RealEstateConsolePlaygroundSection } from "@/components/real-estate/console-playground-section";
 import { RealEstateROICalculator } from "@/components/real-estate/roi-calculator";
@@ -37,6 +38,7 @@ export default function RealEstate() {
 
       <RealEstateHeroSection onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
       <RealEstateProblemSection />
+      <RealEstatePainPointBadge />
       <RealEstateHowItWorksSection />
 
       <div ref={demoRef}>
