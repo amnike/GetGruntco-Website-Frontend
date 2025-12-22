@@ -126,7 +126,7 @@ export default function UnifiedService() {
                 <span className="text-sm font-medium text-amber-400">The New Reality</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-4">
-                Your competitors aren't waiting for department responses.
+                Legacy organizations are being left behind.
               </h2>
               <p className="text-gray-400 max-w-2xl mx-auto">
                 While you're sending emails and waiting days for HR, Finance, or Sales to respond — modern companies are getting answers in seconds and moving faster than ever.
