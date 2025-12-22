@@ -20,11 +20,9 @@ export default function CaseStudyHeartland() {
       {/* Hero Section */}
       <section className="pt-24 pb-16 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link href="/health-care">
-            <a className="inline-flex items-center gap-2 text-gray-500 hover:text-primary mb-8 transition-colors">
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to Healthcare</span>
-            </a>
+          <Link href="/case-studies" className="inline-flex items-center gap-2 text-gray-500 hover:text-gray-900 mb-8 transition-colors">
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Case Studies</span>
           </Link>
 
           <div className="grid lg:grid-cols-2 gap-12 items-center">

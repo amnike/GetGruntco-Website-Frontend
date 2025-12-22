@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
-import { CheckCircle, Calendar, Users, Clock } from "lucide-react";
+import { CheckCircle, Calendar, Users, Clock, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
@@ -19,6 +19,10 @@ export default function CaseStudySadler() {
       {/* Hero */}
       <section className="py-16 lg:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Link href="/case-studies" className="inline-flex items-center gap-2 text-gray-500 hover:text-gray-900 mb-6 transition-colors">
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Case Studies</span>
+          </Link>
           <p className="text-sm text-gray-400 uppercase tracking-widest mb-4">Case Study</p>
           <h1 className="text-4xl sm:text-5xl font-semibold text-gray-900 tracking-tight mb-6">
             Sadler Real Estate
