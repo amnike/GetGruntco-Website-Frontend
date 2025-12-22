@@ -12,6 +12,7 @@ import { FeaturesSectionHealthcare } from "@/components/features-section-healthc
 import { TrustSectionHealthcare } from "@/components/trust-section-healthcare";
 import { UrgencySectionHealthcare } from "@/components/urgency-section-healthcare";
 import { SecondOpinionUrgency } from "@/components/second-opinion-urgency";
+import { FollowupAdvantageSection } from "@/components/followup-advantage-section";
 import heartlandImage from "@assets/image_1766270171947.png";
 
 import { DemoInterface } from "@/components/demo-interface";
@@ -65,6 +66,7 @@ export default function HealthCare() {
       <StatsSection />
       <ProblemSectionHealthcare />
       <SecondOpinionUrgency />
+      <FollowupAdvantageSection />
       <FeaturesSectionHealthcare />
       <TrustSectionHealthcare />
 
