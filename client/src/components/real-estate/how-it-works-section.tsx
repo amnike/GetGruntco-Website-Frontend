@@ -132,129 +132,149 @@ function VerificationVisual() {
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <div ref={ref} className="space-y-4" data-testid="visual-verification">
-      {/* Email with verification link */}
-      <motion.div 
-        className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm"
-        initial={{ opacity: 1 }}
-        animate={isInView ? { opacity: [1, 1, 0.4] } : {}}
-        transition={{ duration: 0.3, delay: 1.5, times: [0, 0.9, 1] }}
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto" data-testid="visual-verification">
+      {/* Phase 1: Email in inbox (0-1.5s) */}
+      <motion.div
+        initial={{ opacity: 1, height: "auto" }}
+        animate={isInView ? { opacity: [1, 1, 0], height: [null, null, 0] } : {}}
+        transition={{ duration: 0.4, delay: 1.8, times: [0, 0.5, 1] }}
+        style={{ overflow: "hidden" }}
       >
         <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
-          <Mail className="w-4 h-4 text-gray-400" />
-          <span className="text-sm font-medium text-gray-600">Email</span>
+          <Inbox className="w-4 h-4 text-gray-400" />
+          <span className="text-sm font-medium text-gray-600">Inbox</span>
         </div>
-        <div className="p-4">
+        <div className="p-4 relative">
           <div className="flex items-start gap-3">
             <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
               <Shield className="w-4 h-4 text-blue-600" />
             </div>
             <div className="flex-1">
               <p className="text-sm font-medium text-gray-900 mb-1">Verify your identity</p>
-              <p className="text-xs text-gray-500 mb-3">Complete verification to schedule your viewing</p>
-              <motion.div 
-                className="inline-flex items-center gap-1.5 bg-blue-600 text-white text-xs font-medium px-3 py-1.5 rounded-full cursor-pointer"
-                animate={isInView ? { 
-                  scale: [1, 0.95, 1],
-                  backgroundColor: ["#2563eb", "#1d4ed8", "#2563eb"]
-                } : {}}
-                transition={{ duration: 0.3, delay: 1.2 }}
-              >
-                <span>Verify Now</span>
-                <ArrowDown className="w-3 h-3 rotate-[-90deg]" />
-              </motion.div>
+              <p className="text-xs text-gray-500 mb-3">Tap to complete verification</p>
+              <div className="inline-flex items-center gap-1.5 bg-blue-600 text-white text-xs font-medium px-3 py-1.5 rounded-full relative">
+                <span>Verify Now →</span>
+                {/* Animated cursor */}
+                <motion.div
+                  className="absolute -right-6 -bottom-1"
+                  initial={{ opacity: 0, x: -20, y: -10 }}
+                  animate={isInView ? { opacity: [0, 1, 1, 0], x: [-20, 0, 0, 0], y: [-10, 0, 2, 2] } : {}}
+                  transition={{ duration: 1, delay: 0.8, times: [0, 0.4, 0.7, 1] }}
+                >
+                  <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
+                    <path d="M1 1L1 14L5 10L8 17L10 16L7 9L12 9L1 1Z" fill="#374151" stroke="white" strokeWidth="1"/>
+                  </svg>
+                </motion.div>
+              </div>
             </div>
           </div>
         </div>
       </motion.div>
 
-      {/* Verification screen that appears after clicking */}
-      <motion.div 
-        className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm"
-        initial={{ opacity: 0, y: 20 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.5, delay: 1.8 }}
+      {/* Phase 2: Selfie camera frame (1.8-3.5s) */}
+      <motion.div
+        initial={{ opacity: 0, height: 0 }}
+        animate={isInView ? { opacity: [0, 1, 1, 0], height: ["0px", "auto", "auto", "0px"] } : {}}
+        transition={{ duration: 0.4, delay: 2.2, times: [0, 0.2, 0.8, 1] }}
+        style={{ overflow: "hidden" }}
       >
         <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
-          <Shield className="w-4 h-4 text-gray-400" />
-          <span className="text-sm font-medium text-gray-600">ID Verification</span>
+          <Camera className="w-4 h-4 text-gray-400" />
+          <span className="text-sm font-medium text-gray-600">Take a selfie</span>
         </div>
-        
-        <div className="p-4">
-          <div className="text-center mb-4">
-            <p className="text-sm text-gray-500">Upload ID and take a selfie</p>
+        <div className="p-6">
+          <div className="relative mx-auto w-32 h-32 bg-gray-100 rounded-full border-4 border-dashed border-gray-300 flex items-center justify-center">
+            {/* Face silhouette */}
+            <svg width="60" height="70" viewBox="0 0 60 70" fill="none" className="text-gray-300">
+              <ellipse cx="30" cy="25" rx="18" ry="20" fill="currentColor"/>
+              <path d="M10 65C10 50 20 42 30 42C40 42 50 50 50 65" fill="currentColor"/>
+            </svg>
+            {/* Scanning animation */}
+            <motion.div
+              className="absolute inset-0 rounded-full border-4 border-blue-500"
+              initial={{ opacity: 0 }}
+              animate={isInView ? { opacity: [0, 1, 1, 0], scale: [0.8, 1, 1.05, 1.1] } : {}}
+              transition={{ duration: 1.2, delay: 2.5, times: [0, 0.2, 0.6, 1] }}
+            />
+            {/* Success check */}
+            <motion.div
+              className="absolute inset-0 rounded-full bg-green-500 flex items-center justify-center"
+              initial={{ opacity: 0, scale: 0 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.3, delay: 3.5 }}
+            >
+              <Check className="w-12 h-12 text-white" />
+            </motion.div>
           </div>
-          
+          <motion.p 
+            className="text-center text-sm text-gray-500 mt-4"
+            initial={{ opacity: 1 }}
+            animate={isInView ? { opacity: [1, 1, 0] } : {}}
+            transition={{ duration: 0.2, delay: 3.4 }}
+          >
+            Position your face in the frame
+          </motion.p>
+        </div>
+      </motion.div>
+
+      {/* Phase 3: Completed checklist (3.8s+) */}
+      <motion.div
+        initial={{ opacity: 0, height: 0 }}
+        animate={isInView ? { opacity: 1, height: "auto" } : {}}
+        transition={{ duration: 0.4, delay: 4 }}
+        style={{ overflow: "hidden" }}
+      >
+        <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
+          <Shield className="w-4 h-4 text-green-500" />
+          <span className="text-sm font-medium text-gray-600">Verification Complete</span>
+        </div>
+        <div className="p-4">
           <div className="space-y-2">
-            {/* ID Front */}
             <motion.div 
-              className="flex items-center gap-3 p-2.5 bg-gray-50 rounded-lg border border-gray-100"
-              animate={isInView ? { backgroundColor: ["#f9fafb", "#f0fdf4"] } : {}}
-              transition={{ duration: 0.4, delay: 2.4 }}
+              className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
+              initial={{ opacity: 0, x: -10 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.3, delay: 4.2 }}
             >
-              <div className="w-7 h-7 rounded-lg bg-green-100 flex items-center justify-center">
-                <CreditCard className="w-3.5 h-3.5 text-green-600" />
+              <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
+                <Check className="w-3.5 h-3.5 text-white" />
               </div>
-              <span className="text-sm text-gray-700 flex-1">ID Front</span>
-              <motion.div 
-                className="w-4 h-4 rounded-full bg-green-500 flex items-center justify-center"
-                initial={{ scale: 0 }}
-                animate={isInView ? { scale: 1 } : {}}
-                transition={{ duration: 0.2, delay: 2.5 }}
-              >
-                <Check className="w-2.5 h-2.5 text-white" />
-              </motion.div>
+              <span className="text-sm text-gray-700">ID Front</span>
             </motion.div>
             
-            {/* ID Back */}
             <motion.div 
-              className="flex items-center gap-3 p-2.5 bg-gray-50 rounded-lg border border-gray-100"
-              animate={isInView ? { backgroundColor: ["#f9fafb", "#f0fdf4"] } : {}}
-              transition={{ duration: 0.4, delay: 2.8 }}
+              className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
+              initial={{ opacity: 0, x: -10 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.3, delay: 4.4 }}
             >
-              <div className="w-7 h-7 rounded-lg bg-green-100 flex items-center justify-center">
-                <CreditCard className="w-3.5 h-3.5 text-green-600 rotate-180" />
+              <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
+                <Check className="w-3.5 h-3.5 text-white" />
               </div>
-              <span className="text-sm text-gray-700 flex-1">ID Back</span>
-              <motion.div 
-                className="w-4 h-4 rounded-full bg-green-500 flex items-center justify-center"
-                initial={{ scale: 0 }}
-                animate={isInView ? { scale: 1 } : {}}
-                transition={{ duration: 0.2, delay: 2.9 }}
-              >
-                <Check className="w-2.5 h-2.5 text-white" />
-              </motion.div>
+              <span className="text-sm text-gray-700">ID Back</span>
             </motion.div>
             
-            {/* Selfie */}
             <motion.div 
-              className="flex items-center gap-3 p-2.5 bg-gray-50 rounded-lg border border-gray-100"
-              animate={isInView ? { backgroundColor: ["#f9fafb", "#f0fdf4"] } : {}}
-              transition={{ duration: 0.4, delay: 3.2 }}
+              className="flex items-center gap-3 p-2.5 bg-green-50 rounded-lg border border-green-100"
+              initial={{ opacity: 0, x: -10 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.3, delay: 4.6 }}
             >
-              <div className="w-7 h-7 rounded-lg bg-green-100 flex items-center justify-center">
-                <Camera className="w-3.5 h-3.5 text-green-600" />
+              <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
+                <Check className="w-3.5 h-3.5 text-white" />
               </div>
-              <span className="text-sm text-gray-700 flex-1">Selfie</span>
-              <motion.div 
-                className="w-4 h-4 rounded-full bg-green-500 flex items-center justify-center"
-                initial={{ scale: 0 }}
-                animate={isInView ? { scale: 1 } : {}}
-                transition={{ duration: 0.2, delay: 3.3 }}
-              >
-                <Check className="w-2.5 h-2.5 text-white" />
-              </motion.div>
+              <span className="text-sm text-gray-700">Selfie</span>
             </motion.div>
           </div>
           
           <motion.div 
-            className="mt-4 flex items-center justify-center gap-2 text-green-600 bg-green-50 rounded-lg py-2"
+            className="mt-4 flex items-center justify-center gap-2 text-green-600 bg-green-100 rounded-lg py-2.5 font-medium"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 0.4, delay: 3.6 }}
+            transition={{ duration: 0.3, delay: 4.9 }}
           >
             <UserCheck className="w-4 h-4" />
-            <span className="text-sm font-medium">Identity verified</span>
+            <span className="text-sm">Identity Verified</span>
           </motion.div>
         </div>
       </motion.div>
