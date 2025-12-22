@@ -9,7 +9,20 @@ import {
   Stethoscope,
   Check,
   Zap,
-  Link2
+  Link2,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  Calendar,
+  CreditCard,
+  FileText,
+  MessageSquare,
+  Database,
+  Users,
+  Mail,
+  Phone,
+  Activity,
+  Clipboard
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { 
@@ -29,9 +42,10 @@ import {
   SiIntercom,
   SiZendesk,
   SiMailchimp,
-  SiCalendly
+  SiCalendly,
+  SiQuickbooks
 } from "react-icons/si";
-import { FaMicrosoft } from "react-icons/fa";
+import { FaMicrosoft, FaTooth, FaHospital, FaNotesMedical, FaUserMd, FaFileMedical, FaHeartbeat, FaXRay, FaPrescriptionBottle } from "react-icons/fa";
 import { ConsultationModal } from "@/components/consultation-modal";
 
 type TabType = "all" | "healthcare" | "real-estate" | "assistant";
@@ -41,229 +55,368 @@ interface Integration {
   icon: React.ReactNode;
   category: string;
   products: ("healthcare" | "real-estate" | "assistant")[];
-  description: string;
+  bgColor: string;
 }
 
 const integrations: Integration[] = [
+  // Healthcare & Dental Practice Management
+  {
+    name: "Dentrix",
+    icon: <FaTooth className="w-6 h-6 text-white" />,
+    category: "Dental Practice Management",
+    products: ["healthcare"],
+    bgColor: "bg-teal-500"
+  },
+  {
+    name: "Eaglesoft",
+    icon: <FaTooth className="w-6 h-6 text-white" />,
+    category: "Dental Practice Management",
+    products: ["healthcare"],
+    bgColor: "bg-blue-500"
+  },
+  {
+    name: "Open Dental",
+    icon: <FaTooth className="w-6 h-6 text-white" />,
+    category: "Dental Practice Management",
+    products: ["healthcare"],
+    bgColor: "bg-green-500"
+  },
+  {
+    name: "Curve Dental",
+    icon: <FaTooth className="w-6 h-6 text-white" />,
+    category: "Dental Practice Management",
+    products: ["healthcare"],
+    bgColor: "bg-purple-500"
+  },
+  {
+    name: "Denticon",
+    icon: <FaTooth className="w-6 h-6 text-white" />,
+    category: "Dental Practice Management",
+    products: ["healthcare"],
+    bgColor: "bg-indigo-500"
+  },
+  {
+    name: "Carestream",
+    icon: <FaXRay className="w-6 h-6 text-white" />,
+    category: "Dental Imaging",
+    products: ["healthcare"],
+    bgColor: "bg-cyan-500"
+  },
+  {
+    name: "Dexis",
+    icon: <FaXRay className="w-6 h-6 text-white" />,
+    category: "Dental Imaging",
+    products: ["healthcare"],
+    bgColor: "bg-sky-500"
+  },
+  {
+    name: "Pearl",
+    icon: <Activity className="w-6 h-6 text-white" />,
+    category: "Dental AI",
+    products: ["healthcare"],
+    bgColor: "bg-violet-500"
+  },
+  // Healthcare EHR/EMR
+  {
+    name: "Epic",
+    icon: <FaHospital className="w-6 h-6 text-white" />,
+    category: "EHR/EMR",
+    products: ["healthcare"],
+    bgColor: "bg-red-500"
+  },
+  {
+    name: "Cerner",
+    icon: <FaHospital className="w-6 h-6 text-white" />,
+    category: "EHR/EMR",
+    products: ["healthcare"],
+    bgColor: "bg-orange-500"
+  },
+  {
+    name: "athenahealth",
+    icon: <FaNotesMedical className="w-6 h-6 text-white" />,
+    category: "EHR/EMR",
+    products: ["healthcare"],
+    bgColor: "bg-emerald-500"
+  },
+  {
+    name: "Allscripts",
+    icon: <FaFileMedical className="w-6 h-6 text-white" />,
+    category: "EHR/EMR",
+    products: ["healthcare"],
+    bgColor: "bg-blue-600"
+  },
+  {
+    name: "NextGen",
+    icon: <FaUserMd className="w-6 h-6 text-white" />,
+    category: "EHR/EMR",
+    products: ["healthcare"],
+    bgColor: "bg-teal-600"
+  },
+  {
+    name: "DrChrono",
+    icon: <FaHeartbeat className="w-6 h-6 text-white" />,
+    category: "EHR/EMR",
+    products: ["healthcare"],
+    bgColor: "bg-pink-500"
+  },
+  {
+    name: "Practice Fusion",
+    icon: <FaNotesMedical className="w-6 h-6 text-white" />,
+    category: "EHR/EMR",
+    products: ["healthcare"],
+    bgColor: "bg-amber-500"
+  },
+  {
+    name: "Kareo",
+    icon: <Clipboard className="w-6 h-6 text-white" />,
+    category: "Practice Management",
+    products: ["healthcare"],
+    bgColor: "bg-lime-500"
+  },
+  // CRM & Sales
   {
     name: "Salesforce",
-    icon: <SiSalesforce className="w-8 h-8 text-[#00A1E0]" />,
+    icon: <SiSalesforce className="w-6 h-6 text-white" />,
     category: "CRM",
     products: ["healthcare", "real-estate", "assistant"],
-    description: "Sync patient/client data and manage relationships"
+    bgColor: "bg-[#00A1E0]"
   },
   {
     name: "HubSpot",
-    icon: <SiHubspot className="w-8 h-8 text-[#FF7A59]" />,
+    icon: <SiHubspot className="w-6 h-6 text-white" />,
     category: "CRM",
     products: ["healthcare", "real-estate", "assistant"],
-    description: "Marketing automation and lead management"
+    bgColor: "bg-[#FF7A59]"
   },
+  // Communication
   {
     name: "Slack",
-    icon: <SiSlack className="w-8 h-8 text-[#4A154B]" />,
+    icon: <SiSlack className="w-6 h-6 text-white" />,
     category: "Communication",
     products: ["assistant"],
-    description: "Deploy assistant directly in team channels"
+    bgColor: "bg-[#4A154B]"
   },
   {
     name: "Microsoft Teams",
-    icon: <FaMicrosoft className="w-8 h-8 text-[#5059C9]" />,
+    icon: <FaMicrosoft className="w-6 h-6 text-white" />,
     category: "Communication",
     products: ["assistant"],
-    description: "Integrate with your Microsoft 365 workspace"
-  },
-  {
-    name: "Google Workspace",
-    icon: <SiGoogle className="w-8 h-8 text-[#4285F4]" />,
-    category: "Productivity",
-    products: ["healthcare", "real-estate", "assistant"],
-    description: "Calendar, Gmail, and Drive integration"
+    bgColor: "bg-[#5059C9]"
   },
   {
     name: "Zoom",
-    icon: <SiZoom className="w-8 h-8 text-[#2D8CFF]" />,
-    category: "Communication",
+    icon: <SiZoom className="w-6 h-6 text-white" />,
+    category: "Video Conferencing",
     products: ["healthcare", "real-estate"],
-    description: "Virtual consultations and property tours"
-  },
-  {
-    name: "Zapier",
-    icon: <SiZapier className="w-8 h-8 text-[#FF4A00]" />,
-    category: "Automation",
-    products: ["healthcare", "real-estate", "assistant"],
-    description: "Connect to 5,000+ apps automatically"
+    bgColor: "bg-[#2D8CFF]"
   },
   {
     name: "Twilio",
-    icon: <SiTwilio className="w-8 h-8 text-[#F22F46]" />,
-    category: "Communication",
+    icon: <SiTwilio className="w-6 h-6 text-white" />,
+    category: "SMS & WhatsApp",
     products: ["healthcare", "real-estate"],
-    description: "SMS and WhatsApp messaging"
+    bgColor: "bg-[#F22F46]"
   },
+  // Google & Microsoft
+  {
+    name: "Google Calendar",
+    icon: <Calendar className="w-6 h-6 text-white" />,
+    category: "Calendar, Google",
+    products: ["healthcare", "real-estate", "assistant"],
+    bgColor: "bg-[#4285F4]"
+  },
+  {
+    name: "Gmail",
+    icon: <Mail className="w-6 h-6 text-white" />,
+    category: "Email, Google",
+    products: ["healthcare", "real-estate", "assistant"],
+    bgColor: "bg-[#EA4335]"
+  },
+  {
+    name: "Google Sheets",
+    icon: <SiGoogle className="w-6 h-6 text-white" />,
+    category: "Google, Spreadsheets",
+    products: ["healthcare", "real-estate", "assistant"],
+    bgColor: "bg-[#0F9D58]"
+  },
+  // Scheduling
+  {
+    name: "Calendly",
+    icon: <SiCalendly className="w-6 h-6 text-white" />,
+    category: "Scheduling",
+    products: ["healthcare", "real-estate"],
+    bgColor: "bg-[#006BFF]"
+  },
+  // Payments
   {
     name: "Stripe",
-    icon: <SiStripe className="w-8 h-8 text-[#635BFF]" />,
+    icon: <SiStripe className="w-6 h-6 text-white" />,
     category: "Payments",
     products: ["healthcare", "real-estate"],
-    description: "Process payments and manage subscriptions"
+    bgColor: "bg-[#635BFF]"
   },
   {
+    name: "QuickBooks",
+    icon: <SiQuickbooks className="w-6 h-6 text-white" />,
+    category: "Accounting",
+    products: ["healthcare", "real-estate", "assistant"],
+    bgColor: "bg-[#2CA01C]"
+  },
+  // Automation
+  {
+    name: "Zapier",
+    icon: <SiZapier className="w-6 h-6 text-white" />,
+    category: "Automation",
+    products: ["healthcare", "real-estate", "assistant"],
+    bgColor: "bg-[#FF4A00]"
+  },
+  // Real Estate Specific
+  {
+    name: "MLS Systems",
+    icon: <Home className="w-6 h-6 text-white" />,
+    category: "Listings",
+    products: ["real-estate"],
+    bgColor: "bg-green-600"
+  },
+  {
+    name: "Zillow",
+    icon: <Home className="w-6 h-6 text-white" />,
+    category: "Listings",
+    products: ["real-estate"],
+    bgColor: "bg-blue-600"
+  },
+  {
+    name: "Follow Up Boss",
+    icon: <Users className="w-6 h-6 text-white" />,
+    category: "Real Estate CRM",
+    products: ["real-estate"],
+    bgColor: "bg-indigo-600"
+  },
+  {
+    name: "Chime",
+    icon: <MessageSquare className="w-6 h-6 text-white" />,
+    category: "Real Estate CRM",
+    products: ["real-estate"],
+    bgColor: "bg-purple-600"
+  },
+  {
+    name: "kvCORE",
+    icon: <Database className="w-6 h-6 text-white" />,
+    category: "Real Estate Platform",
+    products: ["real-estate"],
+    bgColor: "bg-gray-700"
+  },
+  // Enterprise/Assistant
+  {
     name: "Notion",
-    icon: <SiNotion className="w-8 h-8 text-gray-900" />,
+    icon: <SiNotion className="w-6 h-6 text-white" />,
     category: "Knowledge Base",
     products: ["assistant"],
-    description: "Connect your company wiki and docs"
+    bgColor: "bg-gray-900"
+  },
+  {
+    name: "Confluence",
+    icon: <FileText className="w-6 h-6 text-white" />,
+    category: "Wiki",
+    products: ["assistant"],
+    bgColor: "bg-blue-700"
   },
   {
     name: "Airtable",
-    icon: <SiAirtable className="w-8 h-8 text-[#18BFFF]" />,
+    icon: <SiAirtable className="w-6 h-6 text-white" />,
     category: "Database",
     products: ["real-estate", "assistant"],
-    description: "Sync property listings and databases"
+    bgColor: "bg-[#18BFFF]"
   },
   {
     name: "Dropbox",
-    icon: <SiDropbox className="w-8 h-8 text-[#0061FF]" />,
+    icon: <SiDropbox className="w-6 h-6 text-white" />,
     category: "Storage",
     products: ["healthcare", "assistant"],
-    description: "Access files and documents"
+    bgColor: "bg-[#0061FF]"
   },
   {
     name: "Asana",
-    icon: <SiAsana className="w-8 h-8 text-[#F06A6A]" />,
+    icon: <SiAsana className="w-6 h-6 text-white" />,
     category: "Project Management",
     products: ["assistant"],
-    description: "Track tasks and project progress"
+    bgColor: "bg-[#F06A6A]"
   },
   {
     name: "Jira",
-    icon: <SiJira className="w-8 h-8 text-[#0052CC]" />,
+    icon: <SiJira className="w-6 h-6 text-white" />,
     category: "Project Management",
     products: ["assistant"],
-    description: "Access tickets and development workflows"
+    bgColor: "bg-[#0052CC]"
   },
+  // Support
   {
     name: "Intercom",
-    icon: <SiIntercom className="w-8 h-8 text-[#1F8DED]" />,
+    icon: <SiIntercom className="w-6 h-6 text-white" />,
     category: "Support",
     products: ["healthcare", "real-estate"],
-    description: "Customer messaging and support"
+    bgColor: "bg-[#1F8DED]"
   },
   {
     name: "Zendesk",
-    icon: <SiZendesk className="w-8 h-8 text-[#03363D]" />,
+    icon: <SiZendesk className="w-6 h-6 text-white" />,
     category: "Support",
     products: ["healthcare", "real-estate", "assistant"],
-    description: "Help desk and ticket management"
+    bgColor: "bg-[#03363D]"
   },
+  // Marketing
   {
     name: "Mailchimp",
-    icon: <SiMailchimp className="w-8 h-8 text-[#FFE01B]" />,
-    category: "Marketing",
+    icon: <SiMailchimp className="w-6 h-6 text-white" />,
+    category: "Email Marketing",
     products: ["healthcare", "real-estate"],
-    description: "Email marketing campaigns"
+    bgColor: "bg-[#FFE01B]"
+  },
+  // HR/Enterprise
+  {
+    name: "Workday",
+    icon: <Users className="w-6 h-6 text-white" />,
+    category: "HR",
+    products: ["assistant"],
+    bgColor: "bg-orange-600"
   },
   {
-    name: "Calendly",
-    icon: <SiCalendly className="w-8 h-8 text-[#006BFF]" />,
-    category: "Scheduling",
-    products: ["healthcare", "real-estate"],
-    description: "Appointment and tour scheduling"
+    name: "BambooHR",
+    icon: <Users className="w-6 h-6 text-white" />,
+    category: "HR",
+    products: ["assistant"],
+    bgColor: "bg-green-700"
+  },
+  {
+    name: "SAP",
+    icon: <Database className="w-6 h-6 text-white" />,
+    category: "ERP",
+    products: ["assistant"],
+    bgColor: "bg-blue-800"
+  },
+  {
+    name: "Oracle",
+    icon: <Database className="w-6 h-6 text-white" />,
+    category: "ERP",
+    products: ["assistant"],
+    bgColor: "bg-red-700"
   }
 ];
 
-const industryIntegrations = {
-  healthcare: [
-    { name: "Dentrix", category: "Practice Management" },
-    { name: "Eaglesoft", category: "Practice Management" },
-    { name: "Open Dental", category: "Practice Management" },
-    { name: "Curve Dental", category: "Practice Management" },
-    { name: "Denticon", category: "Practice Management" },
-    { name: "Epic", category: "EHR" },
-    { name: "Cerner", category: "EHR" },
-    { name: "athenahealth", category: "EHR" }
-  ],
-  realEstate: [
-    { name: "MLS Systems", category: "Listings" },
-    { name: "Zillow", category: "Listings" },
-    { name: "Realtor.com", category: "Listings" },
-    { name: "Chime", category: "CRM" },
-    { name: "Follow Up Boss", category: "CRM" },
-    { name: "BoomTown", category: "CRM" },
-    { name: "kvCORE", category: "Platform" },
-    { name: "Propertybase", category: "Platform" }
-  ],
-  assistant: [
-    { name: "Workday", category: "HR" },
-    { name: "SAP", category: "ERP" },
-    { name: "Oracle", category: "ERP" },
-    { name: "NetSuite", category: "ERP" },
-    { name: "BambooHR", category: "HR" },
-    { name: "Gusto", category: "HR" },
-    { name: "Confluence", category: "Wiki" },
-    { name: "SharePoint", category: "Docs" }
-  ]
-};
+const ITEMS_PER_PAGE = 9;
 
 function IntegrationCard({ integration }: { integration: Integration }) {
   return (
     <div 
-      className="bg-white rounded-xl p-6 border border-gray-100 hover:border-gray-200 hover:shadow-lg transition-all duration-300 group"
+      className="bg-white rounded-xl p-4 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-200 flex items-center gap-4"
       data-testid={`integration-card-${integration.name.toLowerCase().replace(/\s+/g, '-')}`}
     >
-      <div className="flex items-start justify-between mb-4">
-        <div className="p-3 bg-gray-50 rounded-xl group-hover:bg-gray-100 transition-colors">
-          {integration.icon}
-        </div>
-        <div className="flex gap-1">
-          {integration.products.includes("healthcare") && (
-            <div className="w-6 h-6 rounded-full bg-emerald-50 flex items-center justify-center" title="Healthcare">
-              <Stethoscope className="w-3 h-3 text-emerald-600" />
-            </div>
-          )}
-          {integration.products.includes("real-estate") && (
-            <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center" title="Real Estate">
-              <Home className="w-3 h-3 text-blue-600" />
-            </div>
-          )}
-          {integration.products.includes("assistant") && (
-            <div className="w-6 h-6 rounded-full bg-purple-50 flex items-center justify-center" title="Internal Assistant">
-              <Building2 className="w-3 h-3 text-purple-600" />
-            </div>
-          )}
-        </div>
+      <div className={`w-12 h-12 ${integration.bgColor} rounded-xl flex items-center justify-center flex-shrink-0`}>
+        {integration.icon}
       </div>
-      <h3 className="font-semibold text-gray-900 mb-1">{integration.name}</h3>
-      <p className="text-sm text-gray-500 mb-3">{integration.description}</p>
-      <span className="text-xs font-medium text-gray-400 uppercase tracking-wide">{integration.category}</span>
-    </div>
-  );
-}
-
-function IndustrySpecificSection({ title, items, color }: { 
-  title: string; 
-  items: { name: string; category: string }[];
-  color: "emerald" | "blue" | "purple";
-}) {
-  const colorClasses = {
-    emerald: "bg-emerald-50 text-emerald-700 border-emerald-100",
-    blue: "bg-blue-50 text-blue-700 border-blue-100",
-    purple: "bg-purple-50 text-purple-700 border-purple-100"
-  };
-
-  return (
-    <div className="bg-white rounded-2xl p-8 border border-gray-100">
-      <h3 className="text-lg font-semibold text-gray-900 mb-6">{title}</h3>
-      <div className="flex flex-wrap gap-3">
-        {items.map((item, index) => (
-          <div 
-            key={index}
-            className={`px-4 py-2 rounded-full text-sm font-medium border ${colorClasses[color]}`}
-          >
-            {item.name}
-          </div>
-        ))}
+      <div className="min-w-0">
+        <h3 className="font-semibold text-gray-900 text-sm">{integration.name}</h3>
+        <p className="text-xs text-gray-500 truncate">{integration.category}</p>
       </div>
     </div>
   );
@@ -271,18 +424,34 @@ function IndustrySpecificSection({ title, items, color }: {
 
 export default function Integrations() {
   const [activeTab, setActiveTab] = useState<TabType>("all");
+  const [currentPage, setCurrentPage] = useState(0);
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     document.title = "Integrations | Connect Your Favorite Tools";
   }, []);
 
-  const filteredIntegrations = activeTab === "all" 
-    ? integrations 
-    : integrations.filter(i => i.products.includes(activeTab as "healthcare" | "real-estate" | "assistant"));
+  useEffect(() => {
+    setCurrentPage(0);
+  }, [activeTab, searchQuery]);
+
+  const filteredIntegrations = integrations.filter(i => {
+    const matchesTab = activeTab === "all" || i.products.includes(activeTab as "healthcare" | "real-estate" | "assistant");
+    const matchesSearch = searchQuery === "" || 
+      i.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      i.category.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesTab && matchesSearch;
+  });
+
+  const totalPages = Math.ceil(filteredIntegrations.length / ITEMS_PER_PAGE);
+  const paginatedIntegrations = filteredIntegrations.slice(
+    currentPage * ITEMS_PER_PAGE,
+    (currentPage + 1) * ITEMS_PER_PAGE
+  );
 
   const tabs: { id: TabType; label: string; icon: React.ReactNode }[] = [
     { id: "all", label: "All Integrations", icon: <Link2 className="w-4 h-4" /> },
-    { id: "healthcare", label: "Healthcare", icon: <Stethoscope className="w-4 h-4" /> },
+    { id: "healthcare", label: "Healthcare & Dental", icon: <Stethoscope className="w-4 h-4" /> },
     { id: "real-estate", label: "Real Estate", icon: <Home className="w-4 h-4" /> },
     { id: "assistant", label: "Internal Assistant", icon: <Building2 className="w-4 h-4" /> }
   ];
@@ -303,7 +472,7 @@ export default function Integrations() {
         <Navbar />
 
         {/* Hero Section */}
-        <section className="pt-32 pb-16 lg:pt-40 lg:pb-20">
+        <section className="pt-32 pb-12 lg:pt-40 lg:pb-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full border border-gray-200 mb-8">
               <Zap className="w-4 h-4 text-amber-500" />
@@ -355,52 +524,100 @@ export default function Integrations() {
         {/* Tabs Section */}
         <section className="pb-8">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap justify-center gap-2 bg-white p-2 rounded-2xl border border-gray-200 inline-flex mx-auto">
-              {tabs.map(tab => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium transition-all ${
-                    activeTab === tab.id 
-                      ? "bg-gray-900 text-white" 
-                      : "text-gray-600 hover:bg-gray-100"
-                  }`}
-                  data-testid={`tab-${tab.id}`}
-                >
-                  {tab.icon}
-                  {tab.label}
-                </button>
-              ))}
+            <div className="flex justify-center">
+              <div className="flex flex-wrap justify-center gap-2 bg-white p-2 rounded-2xl border border-gray-200">
+                {tabs.map(tab => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                      activeTab === tab.id 
+                        ? "bg-gray-900 text-white" 
+                        : "text-gray-600 hover:bg-gray-100"
+                    }`}
+                    data-testid={`tab-${tab.id}`}
+                  >
+                    {tab.icon}
+                    <span className="hidden sm:inline">{tab.label}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         {/* Integrations Grid */}
-        <section className="py-12">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filteredIntegrations.map((integration, index) => (
+        <section className="py-8">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Search Bar */}
+            <div className="flex justify-center mb-8">
+              <div className="relative w-full max-w-md">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <input
+                  type="text"
+                  placeholder="Search for pairing apps"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-12 pr-4 py-3 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gray-200 focus:border-gray-300"
+                  data-testid="input-search-integrations"
+                />
+              </div>
+            </div>
+
+            {/* Pick an app text */}
+            <p className="text-center text-gray-500 text-sm mb-6">
+              Or pick an app to pair with
+            </p>
+
+            {/* Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {paginatedIntegrations.map((integration, index) => (
                 <IntegrationCard key={index} integration={integration} />
               ))}
             </div>
 
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className="flex justify-center items-center gap-2 mt-8">
+                <button
+                  onClick={() => setCurrentPage(p => Math.max(0, p - 1))}
+                  disabled={currentPage === 0}
+                  className="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  data-testid="button-prev-page"
+                >
+                  <ChevronLeft className="w-5 h-5 text-gray-600" />
+                </button>
+                <span className="text-sm text-gray-500 mx-2">
+                  {currentPage + 1} / {totalPages}
+                </span>
+                <button
+                  onClick={() => setCurrentPage(p => Math.min(totalPages - 1, p + 1))}
+                  disabled={currentPage === totalPages - 1}
+                  className="w-10 h-10 flex items-center justify-center rounded-lg border border-gray-200 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  data-testid="button-next-page"
+                >
+                  <ChevronRight className="w-5 h-5 text-gray-600" />
+                </button>
+              </div>
+            )}
+
             {/* Count indicator */}
-            <div className="text-center mt-8">
-              <p className="text-sm text-gray-500">
-                Showing {filteredIntegrations.length} of {integrations.length} integrations
+            <div className="text-center mt-6">
+              <p className="text-sm text-gray-400">
+                {filteredIntegrations.length} integrations available
               </p>
             </div>
           </div>
         </section>
 
-        {/* Industry-Specific Integrations */}
-        <section className="py-16 lg:py-24">
+        {/* Storyboard Section - Integration Flow */}
+        <section className="py-16 lg:py-24 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
+            <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">
-                Industry-Specific{" "}
+                How it all{" "}
                 <span className="relative inline-block">
-                  <span className="relative z-10">Integrations</span>
+                  <span className="relative z-10">connects</span>
                   <svg 
                     className="absolute -bottom-1 left-0 w-full h-3 z-0" 
                     viewBox="0 0 200 12" 
@@ -418,38 +635,6 @@ export default function Integrations() {
                 </span>
               </h2>
               <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-                Deep integrations with the specialized software your industry relies on
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <IndustrySpecificSection 
-                title="Healthcare & Dental" 
-                items={industryIntegrations.healthcare}
-                color="emerald"
-              />
-              <IndustrySpecificSection 
-                title="Real Estate" 
-                items={industryIntegrations.realEstate}
-                color="blue"
-              />
-              <IndustrySpecificSection 
-                title="Enterprise Systems" 
-                items={industryIntegrations.assistant}
-                color="purple"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Storyboard Section - Integration Flow */}
-        <section className="py-16 lg:py-24 bg-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">
-                How it all connects
-              </h2>
-              <p className="text-lg text-gray-500 max-w-2xl mx-auto">
                 See how our AI unifies your entire tech stack into one intelligent experience
               </p>
             </div>
@@ -459,18 +644,24 @@ export default function Integrations() {
               {/* Connection Lines - Desktop */}
               <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-gray-200 via-amber-300 to-gray-200 -translate-y-1/2" />
               
-              <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 relative">
+              <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 relative">
                 {/* Step 1: Your Data Sources */}
                 <div className="bg-gray-50 rounded-2xl p-6 text-center relative z-10">
                   <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm border border-gray-100">
                     <span className="text-lg font-semibold text-gray-900">1</span>
                   </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">Your Data</h3>
-                  <p className="text-sm text-gray-500">CRMs, ERPs, HR systems, docs</p>
+                  <h3 className="font-semibold text-gray-900 mb-2 text-sm">Your Data</h3>
+                  <p className="text-xs text-gray-500">CRMs, EHRs, practice systems</p>
                   <div className="flex justify-center gap-2 mt-4">
-                    <SiSalesforce className="w-5 h-5 text-gray-400" />
-                    <SiGoogle className="w-5 h-5 text-gray-400" />
-                    <SiSlack className="w-5 h-5 text-gray-400" />
+                    <div className="w-8 h-8 bg-teal-500 rounded-lg flex items-center justify-center">
+                      <FaTooth className="w-4 h-4 text-white" />
+                    </div>
+                    <div className="w-8 h-8 bg-[#00A1E0] rounded-lg flex items-center justify-center">
+                      <SiSalesforce className="w-4 h-4 text-white" />
+                    </div>
+                    <div className="w-8 h-8 bg-[#4A154B] rounded-lg flex items-center justify-center">
+                      <SiSlack className="w-4 h-4 text-white" />
+                    </div>
                   </div>
                 </div>
 
@@ -479,11 +670,11 @@ export default function Integrations() {
                   <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm border border-gray-100">
                     <span className="text-lg font-semibold text-gray-900">2</span>
                   </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">Secure Sync</h3>
-                  <p className="text-sm text-gray-500">Encrypted, compliant data transfer</p>
+                  <h3 className="font-semibold text-gray-900 mb-2 text-sm">Secure Sync</h3>
+                  <p className="text-xs text-gray-500">HIPAA compliant transfer</p>
                   <div className="flex justify-center mt-4">
                     <div className="px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">
-                      SOC 2 Compliant
+                      SOC 2 + HIPAA
                     </div>
                   </div>
                 </div>
@@ -493,11 +684,11 @@ export default function Integrations() {
                   <div className="w-12 h-12 bg-amber-400 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm">
                     <Zap className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">AI Processing</h3>
-                  <p className="text-sm text-gray-500">Understands context & relationships</p>
+                  <h3 className="font-semibold text-gray-900 mb-2 text-sm">AI Processing</h3>
+                  <p className="text-xs text-gray-500">Understands context</p>
                   <div className="flex justify-center mt-4">
                     <div className="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-medium rounded-full">
-                      Real-time Analysis
+                      Real-time
                     </div>
                   </div>
                 </div>
@@ -507,8 +698,8 @@ export default function Integrations() {
                   <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm border border-gray-100">
                     <span className="text-lg font-semibold text-gray-900">4</span>
                   </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">Smart Response</h3>
-                  <p className="text-sm text-gray-500">Accurate, contextual answers</p>
+                  <h3 className="font-semibold text-gray-900 mb-2 text-sm">Smart Response</h3>
+                  <p className="text-xs text-gray-500">Accurate answers</p>
                   <div className="flex justify-center mt-4">
                     <div className="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">
                       &lt; 2s Response
@@ -521,11 +712,15 @@ export default function Integrations() {
                   <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-4 shadow-sm border border-gray-100">
                     <span className="text-lg font-semibold text-gray-900">5</span>
                   </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">Your Team</h3>
-                  <p className="text-sm text-gray-500">Access via Slack, Teams, or web</p>
+                  <h3 className="font-semibold text-gray-900 mb-2 text-sm">Your Team</h3>
+                  <p className="text-xs text-gray-500">Slack, Teams, or web</p>
                   <div className="flex justify-center gap-2 mt-4">
-                    <SiSlack className="w-5 h-5 text-gray-400" />
-                    <FaMicrosoft className="w-5 h-5 text-gray-400" />
+                    <div className="w-8 h-8 bg-[#4A154B] rounded-lg flex items-center justify-center">
+                      <SiSlack className="w-4 h-4 text-white" />
+                    </div>
+                    <div className="w-8 h-8 bg-[#5059C9] rounded-lg flex items-center justify-center">
+                      <FaMicrosoft className="w-4 h-4 text-white" />
+                    </div>
                   </div>
                 </div>
               </div>
