@@ -4,22 +4,23 @@ import { motion, AnimatePresence } from "framer-motion";
 type Message = {
   id: string;
   from: string;
-  dept: string;
+  dept?: string;
   content: string;
-  response?: string;
 };
 
-const initialMessages: Message[] = [
-  { id: "1", from: "Customer", dept: "", content: "What's the status of my refund?" },
-  { id: "2", from: "AI", dept: "Finance", content: "Your refund of $249 was processed on Dec 18 and should arrive in 2-3 business days." },
-  { id: "3", from: "Customer", dept: "", content: "And when will my replacement arrive?" },
-  { id: "4", from: "AI", dept: "Shipping", content: "Your replacement shipped today. Tracking: #TRK8847. Expected delivery: Dec 24." },
+const conversation: Message[] = [
+  { id: "1", from: "Customer", content: "I need to know if my visa application was approved" },
+  { id: "2", from: "AI", dept: "Immigration", content: "Your visa was approved on Dec 15. Reference: VIS-2024-8847. Valid for 90 days." },
+  { id: "3", from: "Customer", content: "What about my payment? Did it go through?" },
+  { id: "4", from: "AI", dept: "Finance", content: "Payment of $450 confirmed on Dec 14. Receipt #REC-9921 sent to your email." },
+  { id: "5", from: "Customer", content: "When is my appointment scheduled?" },
+  { id: "6", from: "AI", dept: "Scheduling", content: "Your appointment is Dec 28 at 10:00 AM, Room 204. Dr. Hassan will see you." },
 ];
 
 const deptColors: Record<string, { bg: string; text: string }> = {
-  "Finance": { bg: "bg-emerald-50", text: "text-emerald-600" },
-  "Shipping": { bg: "bg-blue-50", text: "text-blue-600" },
-  "Support": { bg: "bg-purple-50", text: "text-purple-600" },
+  "Immigration": { bg: "bg-amber-50", text: "text-amber-700" },
+  "Finance": { bg: "bg-emerald-50", text: "text-emerald-700" },
+  "Scheduling": { bg: "bg-blue-50", text: "text-blue-700" },
 };
 
 interface UnifiedServicePreviewProps {
@@ -27,30 +28,30 @@ interface UnifiedServicePreviewProps {
 }
 
 export function UnifiedServicePreview({ isHovered = false }: UnifiedServicePreviewProps) {
-  const [visibleCount, setVisibleCount] = useState(1);
-  const indexRef = useRef(1);
+  const [visibleCount, setVisibleCount] = useState(2);
+  const indexRef = useRef(2);
 
   useEffect(() => {
     if (!isHovered) {
-      setVisibleCount(1);
-      indexRef.current = 1;
+      setVisibleCount(2);
+      indexRef.current = 2;
       return;
     }
 
     const interval = setInterval(() => {
-      if (indexRef.current < initialMessages.length) {
+      if (indexRef.current < conversation.length) {
         indexRef.current += 1;
         setVisibleCount(indexRef.current);
       } else {
-        indexRef.current = 1;
-        setVisibleCount(1);
+        indexRef.current = 2;
+        setVisibleCount(2);
       }
-    }, 1200);
+    }, 1400);
 
     return () => clearInterval(interval);
   }, [isHovered]);
 
-  const visibleMessages = initialMessages.slice(0, visibleCount);
+  const visibleMessages = conversation.slice(0, visibleCount);
 
   return (
     <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
@@ -58,9 +59,9 @@ export function UnifiedServicePreview({ isHovered = false }: UnifiedServicePrevi
         <div className="w-3 h-3 rounded-full bg-red-400"></div>
         <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
         <div className="w-3 h-3 rounded-full bg-green-400"></div>
-        <span className="ml-2 text-xs text-gray-400">Unified Support Chat</span>
+        <span className="ml-2 text-xs text-gray-400">Unified Assistant</span>
       </div>
-      <div className="space-y-3 min-h-[180px]">
+      <div className="space-y-3 min-h-[200px]">
         <AnimatePresence mode="popLayout">
           {visibleMessages.map((msg) => {
             const isCustomer = msg.from === "Customer";
@@ -71,17 +72,17 @@ export function UnifiedServicePreview({ isHovered = false }: UnifiedServicePrevi
                 key={msg.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
+                exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
                 className={`flex ${isCustomer ? "justify-end" : "justify-start"}`}
               >
-                <div className={`max-w-[85%] p-3 rounded-lg ${isCustomer ? "bg-gray-900 text-white" : "bg-white border border-gray-100"}`}>
+                <div className={`max-w-[85%] p-3 rounded-xl ${isCustomer ? "bg-gray-900 text-white" : "bg-white border border-gray-200"}`}>
                   {!isCustomer && deptStyle && (
-                    <span className={`text-[10px] px-2 py-0.5 ${deptStyle.bg} ${deptStyle.text} rounded-full mb-2 inline-block`}>
-                      {msg.dept}
+                    <span className={`text-[10px] px-2 py-0.5 ${deptStyle.bg} ${deptStyle.text} rounded-full mb-2 inline-block font-medium`}>
+                      via {msg.dept}
                     </span>
                   )}
-                  <p className={`text-sm ${isCustomer ? "text-white" : "text-gray-900"}`}>{msg.content}</p>
+                  <p className={`text-sm leading-relaxed ${isCustomer ? "text-white" : "text-gray-800"}`}>{msg.content}</p>
                 </div>
               </motion.div>
             );
