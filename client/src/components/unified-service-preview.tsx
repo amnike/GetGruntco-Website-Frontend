@@ -12,16 +12,19 @@ type Message = {
 const script: Message[] = [
   { id: "1", from: "Employee", content: "What was the margin on the Apex deal last quarter?" },
   { id: "2", from: "AI", dept: "Sales Ops", content: "Apex Corp Q3: $847K revenue, 23.4% margin after the discount Omar approved on Sept 12." },
-  { id: "3", from: "Employee", content: "Did we ever resolve the warranty claim from BuildRight?" },
-  { id: "4", from: "AI", dept: "Legal", content: "Settled Oct 3 for $12K. Sarah signed off. Docs in Legal > Claims > 2024 > BuildRight." },
-  { id: "5", from: "Employee", content: "Who approved the server upgrade budget?" },
-  { id: "6", from: "AI", dept: "IT + Finance", content: "Mike (IT) requested $34K on Aug 8. CFO approved Aug 15. PO #4471." },
+  { id: "3", from: "Employee", content: "How many vacation days does Rachel in Marketing have left?" },
+  { id: "4", from: "AI", dept: "HR", content: "Rachel Torres has 6 days remaining. 2 pending approval for Dec 23-24." },
+  { id: "5", from: "Employee", content: "What insurance claims are still pending for 123 Kingston Ave?" },
+  { id: "6", from: "AI", dept: "Billing", content: "3 pending: Delta Dental $2,847 (45 days), Aetna $1,203 (32 days), BCBS $4,100 (28 days). Total: $8,150." },
+  { id: "7", from: "Employee", content: "How many unfinished treatments at the Dallas location this month?" },
+  { id: "8", from: "AI", dept: "Clinical Ops", content: "Dallas has 47 unfinished treatments. 12 crowns, 8 root canals, 27 restorative. $127K pending production." },
 ];
 
 const deptColors: Record<string, { bg: string; text: string }> = {
   "Sales Ops": { bg: "bg-emerald-50", text: "text-emerald-700" },
-  "Legal": { bg: "bg-amber-50", text: "text-amber-700" },
-  "IT + Finance": { bg: "bg-blue-50", text: "text-blue-700" },
+  "HR": { bg: "bg-blue-50", text: "text-blue-700" },
+  "Billing": { bg: "bg-amber-50", text: "text-amber-700" },
+  "Clinical Ops": { bg: "bg-purple-50", text: "text-purple-700" },
 };
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
