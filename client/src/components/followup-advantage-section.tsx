@@ -32,26 +32,30 @@ export function FollowupAdvantageSection() {
   const currentMessage = messages[activeDay] || messages[3];
 
   return (
-    <section className="py-14 sm:py-16 bg-gradient-to-b from-emerald-50 via-white to-white overflow-hidden border-y border-emerald-100 relative">
+    <section className="py-14 sm:py-16 bg-slate-50 overflow-hidden relative">
       {/* Grid background */}
       <div 
-        className="absolute inset-0 opacity-[0.4]"
+        className="absolute inset-0"
         style={{
           backgroundImage: `
-            linear-gradient(to right, rgb(16 185 129 / 0.1) 1px, transparent 1px),
-            linear-gradient(to bottom, rgb(16 185 129 / 0.1) 1px, transparent 1px)
+            linear-gradient(to right, #cbd5e1 1px, transparent 1px),
+            linear-gradient(to bottom, #cbd5e1 1px, transparent 1px)
           `,
-          backgroundSize: '40px 40px'
+          backgroundSize: '48px 48px'
         }}
       ></div>
-      {/* Fade out edges */}
-      <div className="absolute inset-0 bg-gradient-to-r from-white via-transparent to-white"></div>
-      <div className="absolute inset-0 bg-gradient-to-b from-emerald-50/80 via-transparent to-white"></div>
+      {/* Radial fade */}
+      <div 
+        className="absolute inset-0"
+        style={{
+          background: 'radial-gradient(circle at center, transparent 0%, rgb(248 250 252) 70%)'
+        }}
+      ></div>
       
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 text-emerald-600 text-sm font-medium mb-3">
+          <div className="inline-flex items-center gap-2 text-indigo-600 text-sm font-medium mb-3">
             <Sparkles className="w-4 h-4" />
             <span>Your Competitive Edge</span>
           </div>
@@ -67,7 +71,7 @@ export function FollowupAdvantageSection() {
         <div className="relative mb-8 max-w-md mx-auto">
           <div className="absolute top-4 left-0 right-0 h-0.5 bg-gray-200"></div>
           <div 
-            className="absolute top-4 left-0 h-0.5 bg-emerald-500 transition-all duration-500"
+            className="absolute top-4 left-0 h-0.5 bg-indigo-500 transition-all duration-500"
             style={{ width: `${(timeline.findIndex(t => t.day === activeDay) / (timeline.length - 1)) * 100}%` }}
           ></div>
           
@@ -85,13 +89,13 @@ export function FollowupAdvantageSection() {
                   step.day === 0 
                     ? 'bg-gray-200 text-gray-400'
                     : activeDay >= step.day 
-                      ? 'bg-emerald-500 text-white shadow-md shadow-emerald-200' 
+                      ? 'bg-indigo-500 text-white shadow-md shadow-indigo-200' 
                       : 'bg-gray-100 text-gray-400 hover:bg-gray-200'
                 }`}>
                   {step.day === 0 ? '•' : step.day}
                 </div>
                 <span className={`text-xs mt-2 font-medium ${
-                  activeDay === step.day ? 'text-emerald-600' : 'text-gray-400'
+                  activeDay === step.day ? 'text-indigo-600' : 'text-gray-400'
                 }`}>
                   {step.label}
                 </span>
@@ -110,8 +114,8 @@ export function FollowupAdvantageSection() {
           <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
             {/* Chat header */}
             <div className="bg-gray-50 px-4 py-3 flex items-center gap-3 border-b border-gray-100">
-              <div className="w-9 h-9 bg-emerald-100 rounded-full flex items-center justify-center">
-                <span className="text-emerald-600 text-xs font-semibold">DC</span>
+              <div className="w-9 h-9 bg-indigo-100 rounded-full flex items-center justify-center">
+                <span className="text-indigo-600 text-xs font-semibold">DC</span>
               </div>
               <div>
                 <p className="text-sm font-medium text-gray-900">Dr. Chen's Office</p>
@@ -123,8 +127,8 @@ export function FollowupAdvantageSection() {
             <div className="p-4 space-y-3 bg-gray-50/50">
               {/* AI Message */}
               <div className="flex gap-2">
-                <div className="w-6 h-6 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
-                  <MessageSquare className="w-3 h-3 text-emerald-600" />
+                <div className="w-6 h-6 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0">
+                  <MessageSquare className="w-3 h-3 text-indigo-600" />
                 </div>
                 <div className="bg-white rounded-2xl rounded-tl-sm px-4 py-2.5 shadow-sm border border-gray-100 max-w-[85%]">
                   <p className="text-sm text-gray-700 leading-relaxed">
@@ -135,7 +139,7 @@ export function FollowupAdvantageSection() {
               
               {/* Patient Response */}
               <div className="flex justify-end">
-                <div className="bg-emerald-500 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[85%]">
+                <div className="bg-indigo-500 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[85%]">
                   <p className="text-sm leading-relaxed">
                     {currentMessage.patient}
                   </p>
@@ -164,17 +168,17 @@ export function FollowupAdvantageSection() {
         {/* Stats - Centered Grid */}
         <div className="flex justify-center gap-6 sm:gap-10 mb-8">
           <div className="text-center">
-            <div className="text-2xl sm:text-3xl font-bold text-emerald-600">67%</div>
+            <div className="text-2xl sm:text-3xl font-bold text-indigo-600">67%</div>
             <div className="text-xs text-gray-500">Come back</div>
           </div>
           <div className="w-px bg-gray-200"></div>
           <div className="text-center">
-            <div className="text-2xl sm:text-3xl font-bold text-emerald-600">$4.2K</div>
+            <div className="text-2xl sm:text-3xl font-bold text-indigo-600">$4.2K</div>
             <div className="text-xs text-gray-500">Avg. recovered</div>
           </div>
           <div className="w-px bg-gray-200"></div>
           <div className="text-center">
-            <div className="text-2xl sm:text-3xl font-bold text-emerald-600">0</div>
+            <div className="text-2xl sm:text-3xl font-bold text-indigo-600">0</div>
             <div className="text-xs text-gray-500">Staff time</div>
           </div>
         </div>
@@ -182,15 +186,15 @@ export function FollowupAdvantageSection() {
         {/* Benefits - Centered */}
         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-600">
           <div className="flex items-center gap-1.5">
-            <CheckCircle className="w-4 h-4 text-emerald-500" />
+            <CheckCircle className="w-4 h-4 text-indigo-500" />
             <span>Automatic, personalized follow-ups</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <CheckCircle className="w-4 h-4 text-emerald-500" />
+            <CheckCircle className="w-4 h-4 text-indigo-500" />
             <span>Non-pushy, relationship-first</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <CheckCircle className="w-4 h-4 text-emerald-500" />
+            <CheckCircle className="w-4 h-4 text-indigo-500" />
             <span>Your diagnosis was right</span>
           </div>
         </div>
