@@ -24,7 +24,19 @@ export default function General() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#f5f5f5]">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#f5f5f5] relative">
+      {/* Subtle grid pattern overlay */}
+      <div 
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px)
+          `,
+          backgroundSize: '40px 40px'
+        }}
+      />
+      <div className="relative z-10">
       <Navbar onScrollToDemo={scrollToIndustries} onScrollToPricing={scrollToIndustries} onScrollToIntegrations={scrollToIndustries} />
 
       <HeroSectionGeneral onScrollToDemo={scrollToIndustries} onScrollToPricing={scrollToIndustries} />
@@ -137,6 +149,7 @@ export default function General() {
         onScrollToTestimonials={scrollToIndustries}
         onScrollToFAQ={scrollToIndustries}
       />
+      </div>
     </div>
   );
 }
