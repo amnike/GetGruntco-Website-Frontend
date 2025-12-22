@@ -3,7 +3,7 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { UnifiedServicePreview } from "@/components/unified-service-preview";
 import { ConsultationModal } from "@/components/consultation-modal";
-import { ArrowRight, Database, MessageSquare, Zap, Shield, Clock, Users, CheckCircle2, Building2, TrendingUp, AlertTriangle } from "lucide-react";
+import { ArrowRight, Database, MessageSquare, Zap, Shield, Clock, Users, CheckCircle2, Building2, TrendingUp, AlertTriangle, Phone, Mail, X, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 
@@ -182,64 +182,203 @@ export default function UnifiedService() {
           </div>
         </section>
 
-        {/* Why We Built It - The Story */}
+        {/* Why We Built It - Visual Story */}
         <section className="py-20 lg:py-28">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-              <div>
-                <span className="text-sm font-medium text-amber-600 uppercase tracking-wider mb-4 block">Why We Built This</span>
-                <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
-                  Born from frustration. Built for freedom.
-                </h2>
-                <div className="space-y-6 text-gray-600 leading-relaxed">
-                  <p>
-                    Picture this: Your best sales rep is on the phone with a prospect worth $50k a year. The prospect asks a specific compliance question: "Does your logistics handling meet ISO 27001 standards for our specific region?"
-                  </p>
-                  <p>
-                    Your rep doesn't know. They say, "Let me check with Legal and get back to you."
-                  </p>
-                  <p>
-                    They send an email. Legal is swamped. Two days pass.
-                  </p>
-                  <p>
-                    In those 48 hours, the prospect called your competitor. Your competitor's rep had an AI assistant that pulled the compliance doc instantly. They answered, "Yes, and here is the certificate."
-                  </p>
-                  <p className="font-medium text-gray-900">
-                    We built the Unified Assistant to end this chaos. One question. One answer. From anywhere in your organization.
-                  </p>
+            <div className="text-center mb-16">
+              <span className="text-sm font-medium text-amber-600 uppercase tracking-wider mb-4 block">Why We Built This</span>
+              <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">
+                A $50,000 deal. Lost in 48 hours.
+              </h2>
+              <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+                This happens every day. Here's how it unfolds.
+              </p>
+            </div>
+
+            {/* Visual Timeline */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+              {/* Without Unified Assistant */}
+              <div className="bg-white rounded-3xl p-8 border-2 border-red-100">
+                <div className="flex items-center gap-2 mb-6">
+                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                  <span className="text-sm font-semibold text-red-600 uppercase tracking-wider">Without Unified Assistant</span>
                 </div>
-              </div>
-              <div className="bg-gray-100 rounded-3xl p-8 lg:p-10">
+
                 <div className="space-y-4">
-                  <div className="flex items-start gap-4 p-4 bg-white rounded-xl">
-                    <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Clock className="w-5 h-5 text-red-600" />
+                  {/* Step 1 */}
+                  <div className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                        <Phone className="w-5 h-5 text-blue-600" />
+                      </div>
+                      <div className="w-0.5 h-full bg-gray-200 mt-2"></div>
                     </div>
-                    <div>
-                      <h4 className="font-medium text-gray-900 mb-1">Before: The waiting game</h4>
-                      <p className="text-sm text-gray-500">"Let me check with HR and get back to you... sometime next week."</p>
+                    <div className="pb-6">
+                      <div className="text-xs text-gray-400 mb-1">10:00 AM</div>
+                      <p className="text-sm text-gray-700">
+                        <span className="font-medium">Sales rep on call</span> with $50k/year prospect
+                      </p>
+                      <div className="mt-2 bg-gray-50 rounded-lg p-3 text-sm italic text-gray-600">
+                        "Does your logistics meet ISO 27001 for our region?"
+                      </div>
                     </div>
                   </div>
-                  <div className="flex items-start gap-4 p-4 bg-white rounded-xl">
-                    <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Users className="w-5 h-5 text-red-600" />
+
+                  {/* Step 2 */}
+                  <div className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <div className="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
+                        <Mail className="w-5 h-5 text-amber-600" />
+                      </div>
+                      <div className="w-0.5 h-full bg-gray-200 mt-2"></div>
                     </div>
-                    <div>
-                      <h4 className="font-medium text-gray-900 mb-1">Before: The interruption chain</h4>
-                      <p className="text-sm text-gray-500">One question = 5 people interrupted = 2 hours of lost productivity</p>
+                    <div className="pb-6">
+                      <div className="text-xs text-gray-400 mb-1">10:05 AM</div>
+                      <p className="text-sm text-gray-700">
+                        Rep doesn't know. <span className="font-medium">Emails Legal team.</span>
+                      </p>
+                      <div className="mt-2 bg-gray-50 rounded-lg p-3 text-sm italic text-gray-600">
+                        "Let me check and get back to you..."
+                      </div>
                     </div>
                   </div>
-                  <div className="flex items-start gap-4 p-4 bg-emerald-50 rounded-xl border-2 border-emerald-200">
-                    <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Zap className="w-5 h-5 text-emerald-600" />
+
+                  {/* Step 3 */}
+                  <div className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
+                        <Clock className="w-5 h-5 text-gray-500" />
+                      </div>
+                      <div className="w-0.5 h-full bg-gray-200 mt-2"></div>
+                    </div>
+                    <div className="pb-6">
+                      <div className="text-xs text-gray-400 mb-1">48 hours later...</div>
+                      <p className="text-sm text-gray-700">
+                        Legal is swamped. <span className="font-medium">Still no response.</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Step 4 - Lost */}
+                  <div className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
+                        <X className="w-5 h-5 text-red-600" />
+                      </div>
                     </div>
                     <div>
-                      <h4 className="font-medium text-gray-900 mb-1">After: Instant clarity</h4>
-                      <p className="text-sm text-gray-500">"Apex Corp Q3: $847K revenue, 23.4% margin. Discount approved by Omar on Sept 12."</p>
+                      <div className="text-xs text-red-500 font-medium mb-1">DEAL LOST</div>
+                      <p className="text-sm text-gray-700">
+                        Prospect signed with competitor who <span className="font-medium">answered instantly.</span>
+                      </p>
                     </div>
                   </div>
                 </div>
+
+                <div className="mt-6 pt-6 border-t border-gray-100">
+                  <div className="text-center">
+                    <span className="text-2xl font-bold text-red-500">-$50,000</span>
+                    <p className="text-sm text-gray-500 mt-1">Annual revenue lost</p>
+                  </div>
+                </div>
               </div>
+
+              {/* With Unified Assistant */}
+              <div className="bg-white rounded-3xl p-8 border-2 border-emerald-200">
+                <div className="flex items-center gap-2 mb-6">
+                  <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
+                  <span className="text-sm font-semibold text-emerald-600 uppercase tracking-wider">With Unified Assistant</span>
+                </div>
+
+                <div className="space-y-4">
+                  {/* Step 1 */}
+                  <div className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                        <Phone className="w-5 h-5 text-blue-600" />
+                      </div>
+                      <div className="w-0.5 h-full bg-gray-200 mt-2"></div>
+                    </div>
+                    <div className="pb-6">
+                      <div className="text-xs text-gray-400 mb-1">10:00 AM</div>
+                      <p className="text-sm text-gray-700">
+                        <span className="font-medium">Sales rep on call</span> with $50k/year prospect
+                      </p>
+                      <div className="mt-2 bg-gray-50 rounded-lg p-3 text-sm italic text-gray-600">
+                        "Does your logistics meet ISO 27001 for our region?"
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Step 2 */}
+                  <div className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                        <MessageSquare className="w-5 h-5 text-purple-600" />
+                      </div>
+                      <div className="w-0.5 h-full bg-gray-200 mt-2"></div>
+                    </div>
+                    <div className="pb-6">
+                      <div className="text-xs text-gray-400 mb-1">10:00 AM</div>
+                      <p className="text-sm text-gray-700">
+                        Rep asks <span className="font-medium">Unified Assistant</span> while on call
+                      </p>
+                      <div className="mt-2 bg-purple-50 rounded-lg p-3 text-sm text-purple-700">
+                        "ISO 27001 compliance for EMEA region?"
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Step 3 */}
+                  <div className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+                        <Zap className="w-5 h-5 text-emerald-600" />
+                      </div>
+                      <div className="w-0.5 h-full bg-gray-200 mt-2"></div>
+                    </div>
+                    <div className="pb-6">
+                      <div className="text-xs text-emerald-500 font-medium mb-1">3 SECONDS LATER</div>
+                      <p className="text-sm text-gray-700">
+                        AI pulls from Legal's compliance docs instantly
+                      </p>
+                      <div className="mt-2 bg-emerald-50 rounded-lg p-3 text-sm text-emerald-700">
+                        "Yes, certified. Here's the certificate link."
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Step 4 - Won */}
+                  <div className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <div className="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center">
+                        <Check className="w-5 h-5 text-white" />
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-xs text-emerald-600 font-medium mb-1">DEAL CLOSED</div>
+                      <p className="text-sm text-gray-700">
+                        Prospect impressed. <span className="font-medium">Signs on the call.</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-6 border-t border-gray-100">
+                  <div className="text-center">
+                    <span className="text-2xl font-bold text-emerald-500">+$50,000</span>
+                    <p className="text-sm text-gray-500 mt-1">Annual revenue secured</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom statement */}
+            <div className="text-center">
+              <p className="text-xl font-medium text-gray-900">
+                We built the Unified Assistant to end this chaos.<br />
+                <span className="text-gray-500">One question. One answer. From anywhere in your organization.</span>
+              </p>
             </div>
           </div>
         </section>
