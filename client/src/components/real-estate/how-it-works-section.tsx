@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Mail, Shield, FileSignature, CalendarCheck, Check, ArrowDown, Inbox, Send, UserCheck, PenLine } from "lucide-react";
+import { Mail, Shield, FileSignature, CalendarCheck, Check, ArrowDown, Inbox, Send, UserCheck, PenLine, CreditCard, Camera } from "lucide-react";
 import { SiGoogle, SiApple } from "react-icons/si";
 
 function StepPanel({ 
@@ -134,71 +134,113 @@ function VerificationVisual() {
   return (
     <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto" data-testid="visual-verification">
       <div className="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
-        <Send className="w-4 h-4 text-gray-400" />
-        <span className="text-sm font-medium text-gray-600">Verification link sent</span>
+        <Shield className="w-4 h-4 text-gray-400" />
+        <span className="text-sm font-medium text-gray-600">ID Verification</span>
       </div>
       
       <div className="p-6">
-        <motion.div 
-          className="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-5"
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={isInView ? { scale: 1, opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <Shield className="w-7 h-7 text-gray-600" />
-        </motion.div>
-        
         <div className="text-center mb-6">
-          <h4 className="text-lg font-medium text-gray-900 mb-1">Verify you're real</h4>
-          <p className="text-sm text-gray-500">Quick verification to continue</p>
+          <h4 className="text-lg font-medium text-gray-900 mb-1">Verify your identity</h4>
+          <p className="text-sm text-gray-500">Upload ID and take a selfie</p>
         </div>
         
         <motion.div 
           className="space-y-3"
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.4, delay: 0.6 }}
+          transition={{ duration: 0.4, delay: 0.3 }}
         >
           <motion.div 
             className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-100"
             animate={isInView ? { backgroundColor: ["#f9fafb", "#f0fdf4", "#f0fdf4"] } : {}}
-            transition={{ duration: 0.6, delay: 1 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
           >
+            <motion.div 
+              className="w-8 h-8 rounded-lg bg-gray-200 flex items-center justify-center"
+              animate={isInView ? { backgroundColor: "#dcfce7" } : {}}
+              transition={{ duration: 0.3, delay: 0.8 }}
+            >
+              <CreditCard className="w-4 h-4 text-gray-600" />
+            </motion.div>
+            <div className="flex-1">
+              <span className="text-sm text-gray-700 font-medium">ID Front</span>
+              <p className="text-xs text-gray-400">Driver's license or passport</p>
+            </div>
             <motion.div 
               className="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center"
               animate={isInView ? { borderColor: "#22c55e", backgroundColor: "#22c55e" } : {}}
-              transition={{ duration: 0.3, delay: 1 }}
+              transition={{ duration: 0.3, delay: 0.9 }}
             >
               <motion.div
                 initial={{ scale: 0 }}
                 animate={isInView ? { scale: 1 } : {}}
-                transition={{ duration: 0.2, delay: 1.1 }}
+                transition={{ duration: 0.2, delay: 1 }}
               >
                 <Check className="w-3 h-3 text-white" />
               </motion.div>
             </motion.div>
-            <span className="text-sm text-gray-700">I'm a real person</span>
           </motion.div>
           
           <motion.div 
             className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-100"
             animate={isInView ? { backgroundColor: ["#f9fafb", "#f0fdf4", "#f0fdf4"] } : {}}
-            transition={{ duration: 0.6, delay: 1.4 }}
+            transition={{ duration: 0.6, delay: 1.2 }}
           >
+            <motion.div 
+              className="w-8 h-8 rounded-lg bg-gray-200 flex items-center justify-center"
+              animate={isInView ? { backgroundColor: "#dcfce7" } : {}}
+              transition={{ duration: 0.3, delay: 1.2 }}
+            >
+              <CreditCard className="w-4 h-4 text-gray-600 rotate-180" />
+            </motion.div>
+            <div className="flex-1">
+              <span className="text-sm text-gray-700 font-medium">ID Back</span>
+              <p className="text-xs text-gray-400">Back of your ID</p>
+            </div>
             <motion.div 
               className="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center"
               animate={isInView ? { borderColor: "#22c55e", backgroundColor: "#22c55e" } : {}}
-              transition={{ duration: 0.3, delay: 1.4 }}
+              transition={{ duration: 0.3, delay: 1.3 }}
             >
               <motion.div
                 initial={{ scale: 0 }}
                 animate={isInView ? { scale: 1 } : {}}
-                transition={{ duration: 0.2, delay: 1.5 }}
+                transition={{ duration: 0.2, delay: 1.4 }}
               >
                 <Check className="w-3 h-3 text-white" />
               </motion.div>
             </motion.div>
-            <span className="text-sm text-gray-700">Ready within 60 days</span>
+          </motion.div>
+          
+          <motion.div 
+            className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-100"
+            animate={isInView ? { backgroundColor: ["#f9fafb", "#f0fdf4", "#f0fdf4"] } : {}}
+            transition={{ duration: 0.6, delay: 1.6 }}
+          >
+            <motion.div 
+              className="w-8 h-8 rounded-lg bg-gray-200 flex items-center justify-center"
+              animate={isInView ? { backgroundColor: "#dcfce7" } : {}}
+              transition={{ duration: 0.3, delay: 1.6 }}
+            >
+              <Camera className="w-4 h-4 text-gray-600" />
+            </motion.div>
+            <div className="flex-1">
+              <span className="text-sm text-gray-700 font-medium">Selfie</span>
+              <p className="text-xs text-gray-400">Match your face to ID</p>
+            </div>
+            <motion.div 
+              className="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center"
+              animate={isInView ? { borderColor: "#22c55e", backgroundColor: "#22c55e" } : {}}
+              transition={{ duration: 0.3, delay: 1.7 }}
+            >
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={isInView ? { scale: 1 } : {}}
+                transition={{ duration: 0.2, delay: 1.8 }}
+              >
+                <Check className="w-3 h-3 text-white" />
+              </motion.div>
+            </motion.div>
           </motion.div>
         </motion.div>
         
@@ -206,7 +248,7 @@ function VerificationVisual() {
           className="mt-6 flex items-center justify-center gap-2 text-green-600"
           initial={{ opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.4, delay: 1.8 }}
+          transition={{ duration: 0.4, delay: 2.2 }}
         >
           <UserCheck className="w-4 h-4" />
           <span className="text-sm font-medium">Identity verified</span>
@@ -481,7 +523,7 @@ export function RealEstateHowItWorksSection() {
         <StepPanel
           step={2}
           title="Lead verifies their identity"
-          description="They receive a verification link. One tap to confirm they're real and ready to buy—filtering out tire-kickers instantly."
+          description="They receive a verification link and upload their ID (front & back) plus a selfie. Real buyers only—no more time-wasters."
           reversed
         >
           <VerificationVisual />
