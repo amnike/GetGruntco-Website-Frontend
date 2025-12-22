@@ -9,6 +9,8 @@ import { HeroSectionHealthcare } from "@/components/hero-section-healthcare";
 import { StatsSection } from "@/components/stats-section";
 import { ProblemSectionHealthcare } from "@/components/problem-section-healthcare";
 import { FeaturesSectionHealthcare } from "@/components/features-section-healthcare";
+import { TrustSectionHealthcare } from "@/components/trust-section-healthcare";
+import { UrgencySectionHealthcare } from "@/components/urgency-section-healthcare";
 import heartlandImage from "@assets/image_1766270171947.png";
 
 import { DemoInterface } from "@/components/demo-interface";
@@ -62,6 +64,7 @@ export default function HealthCare() {
       <StatsSection />
       <ProblemSectionHealthcare />
       <FeaturesSectionHealthcare />
+      <TrustSectionHealthcare />
 
       {/* Heartland Dental Case Study Teaser */}
       <section ref={integrationsRef} className="py-16 sm:py-20 bg-gradient-to-b from-gray-50 to-white overflow-hidden">
@@ -109,11 +112,9 @@ export default function HealthCare() {
                   </div>
                 </div>
 
-                <Link href="/case-study/heartland-dental">
-                  <a className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all group">
-                    <span>Read the Full Case Study</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </a>
+                <Link href="/case-study/heartland-dental" className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all group">
+                  <span>Read the Full Case Study</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -130,6 +131,7 @@ export default function HealthCare() {
       <div ref={testimonialsRef}>
         <TransformationSectionHealthcare />
       </div>
+      <UrgencySectionHealthcare />
       <div ref={pricingRef}>
         <PricingSectionGeneral />
       </div>
