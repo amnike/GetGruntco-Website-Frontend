@@ -83,7 +83,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     </div>
                   </Link>
                   
-                  <Link href="/unified-service" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                  <Link href="/assistant" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
                     <div className="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
                       <Building2 className="w-4 h-4 text-amber-600" />
                     </div>
@@ -189,7 +189,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 <Link href="/health-care" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
                   ❤️ Healthcare
                 </Link>
-                <Link href="/unified-service" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                <Link href="/assistant" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
                   🏢 Internal Assistant
                 </Link>
               </div>

@@ -143,7 +143,7 @@ export default function General() {
                     <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                   </Link>
                   <Link 
-                    href="/unified-service" 
+                    href="/assistant" 
                     className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-gray-600 group"
                     data-testid="link-learn-more-unified"
                   >

@@ -49,7 +49,7 @@ function Router() {
       <Route path="/case-study/bright-smile" component={CaseStudyBrightSmile} />
       <Route path="/case-study/metro-health" component={CaseStudyMetroHealth} />
       <Route path="/case-study/digicel" component={CaseStudyDigicel} />
-      <Route path="/unified-service" component={UnifiedService} />
+      <Route path="/assistant" component={UnifiedService} />
       <Route component={NotFound} />
     </Switch>
   );
