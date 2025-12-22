@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DollarSign, ArrowRight, CheckCircle } from "lucide-react";
+import { DollarSign, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -41,26 +41,18 @@ export function RealEstateROICalculator() {
               How a 6-agent team cut their lead qualification time and closed $14.5M in property sales last quarter.
             </h3>
 
-            <p className="text-gray-600 leading-relaxed mb-6">
-              SalesAgent pre-screens every inquiry: pre-approval status, BRA status, 
-              buying timeline, and budget—before the team picks up the phone.
+            <p className="text-gray-600 leading-relaxed mb-4">
+              Sadler Real Estate was fielding dozens of inquiries each week. Some were serious. 
+              Most weren't—buyers who were just browsing, already had representation, or couldn't get financing.
             </p>
 
-            {/* What we do - bullet points */}
-            <div className="space-y-3 mb-8">
-              <div className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0" />
-                <p className="text-gray-600">Confirms pre-approval before scheduling viewings</p>
-              </div>
-              <div className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0" />
-                <p className="text-gray-600">Filters out buyers locked into other BRAs</p>
-              </div>
-              <div className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0" />
-                <p className="text-gray-600">Books qualified meetings directly on the calendar</p>
-              </div>
-            </div>
+            <p className="text-gray-600 leading-relaxed mb-4">
+              Every showing scheduled with an unqualified buyer meant time away from deals that could actually close.
+            </p>
+
+            <p className="text-gray-600 leading-relaxed mb-8">
+              They needed a way to know who was real before picking up the phone.
+            </p>
 
             {/* CTA */}
             <Link href="/case-study/sadler">
