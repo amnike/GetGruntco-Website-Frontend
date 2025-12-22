@@ -38,7 +38,7 @@ export function RealEstateROICalculator() {
           {/* Content side */}
           <div className="flex flex-col justify-center">
             <h3 className="text-2xl font-semibold text-gray-900 mb-6">
-              How a 6-agent team cut their lead qualification time and closed $14.5M in property value last quarter.
+              How a 6-agent team cut their lead qualification time and closed $14.5M in property sales last quarter.
             </h3>
 
             <p className="text-gray-600 leading-relaxed mb-6">
