@@ -6,6 +6,7 @@ import { RealEstateNavbar } from "@/components/real-estate/navbar";
 import { RealEstateHeroSection } from "@/components/real-estate/hero-section";
 import { RealEstateStatsSection } from "@/components/real-estate/stats-section";
 import { RealEstateProblemSection } from "@/components/real-estate/problem-section";
+import { RealEstateDualPerspectiveSection } from "@/components/real-estate/dual-perspective-section";
 import { RealEstateLiveChatPreview } from "@/components/real-estate/live-chat-preview";
 
 import { RealEstateDemoInterface } from "@/components/real-estate/demo-interface";
@@ -58,6 +59,7 @@ export default function RealEstate() {
       <RealEstateHeroSection onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
       <RealEstateStatsSection />
       <RealEstateProblemSection />
+      <RealEstateDualPerspectiveSection />
       <RealEstateLiveChatPreview onScrollToDemo={scrollToDemo} />
 
       {/* Multi-Platform Support Section */}
