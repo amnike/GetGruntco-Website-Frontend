@@ -91,7 +91,7 @@ export default function General() {
             </div>
           </div>
 
-          {/* Unified Customer Service - Full Width */}
+          {/* Unified Internal Assistant - Full Width */}
           <div 
             className="mt-6 lg:mt-8 bg-white rounded-2xl p-8 transition-all duration-300 hover:shadow-xl cursor-pointer"
             onMouseEnter={() => setUnifiedHovered(true)}
@@ -100,7 +100,8 @@ export default function General() {
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">Unified Customer Service</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">Unified Internal Assistant</h3>
+                <p className="text-sm text-gray-500 mb-4">Built for internal teams and customer service teams to access fragmented data in departmentalized organizations in minutes.</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   <span className="text-xs px-3 py-1 bg-blue-50 text-blue-700 rounded-full">Cross-Department</span>
                   <span className="text-xs px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full">Instant Access</span>
@@ -109,14 +110,24 @@ export default function General() {
                 <p className="text-gray-600 text-sm leading-relaxed mb-6">
                   Your team wastes hours hunting down answers scattered across HR, Finance, IT, and Facilities. One question means three emails and two days waiting. Our AI connects to all your internal systems—so employees get instant answers without the runaround.
                 </p>
-                <a 
-                  href="/unified-service" 
-                  className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-gray-600 group"
-                  data-testid="link-explore-unified"
-                >
-                  Explore Unified Service
-                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </a>
+                <div className="flex items-center gap-4">
+                  <a 
+                    href="/unified-demo" 
+                    className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-gray-600 group"
+                    data-testid="link-try-demo-unified"
+                  >
+                    Try Demo
+                    <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                  <a 
+                    href="/unified-service" 
+                    className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-gray-600 group"
+                    data-testid="link-learn-more-unified"
+                  >
+                    Learn More
+                    <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                </div>
               </div>
               <UnifiedServicePreview isHovered={unifiedHovered} />
             </div>
