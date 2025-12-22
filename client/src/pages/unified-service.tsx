@@ -409,7 +409,7 @@ export default function UnifiedService() {
                   </div>
                 </div>
               </div>
-              <div className="bg-white rounded-3xl p-6 shadow-xl">
+              <div className="bg-white rounded-3xl p-6 shadow-xl border border-gray-200">
                 <UnifiedServicePreview />
               </div>
             </div>
