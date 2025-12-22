@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { HeroSectionGeneral } from "@/components/hero-section-general";
 import { IndustriesHealthPreview } from "@/components/industries-health-preview";
 import { IndustriesRealEstatePreview } from "@/components/industries-realestate-preview";
+import { UnifiedServicePreview } from "@/components/unified-service-preview";
 
 import { FooterGeneral } from "@/components/footer-general";
 
@@ -12,6 +13,7 @@ export default function General() {
   const integrationsRef = useRef<HTMLDivElement>(null);
   const [healthHovered, setHealthHovered] = useState(false);
   const [realEstateHovered, setRealEstateHovered] = useState(false);
+  const [unifiedHovered, setUnifiedHovered] = useState(false);
 
   useEffect(() => {
     document.title = "WhatsApp AI Agent for Any Business | Sales AI by Grunt";
@@ -86,6 +88,37 @@ export default function General() {
                 </a>
               </div>
               <IndustriesRealEstatePreview isHovered={realEstateHovered} />
+            </div>
+          </div>
+
+          {/* Unified Customer Service - Full Width */}
+          <div 
+            className="mt-6 lg:mt-8 bg-white rounded-2xl p-8 transition-all duration-300 hover:shadow-xl cursor-pointer"
+            onMouseEnter={() => setUnifiedHovered(true)}
+            onMouseLeave={() => setUnifiedHovered(false)}
+            data-testid="card-unified-service"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Unified Customer Service</h3>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <span className="text-xs px-3 py-1 bg-blue-50 text-blue-700 rounded-full">Cross-Department</span>
+                  <span className="text-xs px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full">Instant Access</span>
+                  <span className="text-xs px-3 py-1 bg-purple-50 text-purple-700 rounded-full">Unified Data</span>
+                </div>
+                <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                  Break down organizational silos. When departments operate in isolation, customer requests get lost, relayed inaccurately, or go unanswered. Our unified platform connects all your data sources so customers get accurate answers instantly—no matter which department holds the information.
+                </p>
+                <a 
+                  href="/unified-service" 
+                  className="inline-flex items-center text-sm font-medium text-gray-900 hover:text-gray-600 group"
+                  data-testid="link-explore-unified"
+                >
+                  Explore Unified Service
+                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                </a>
+              </div>
+              <UnifiedServicePreview isHovered={unifiedHovered} />
             </div>
           </div>
         </div>
