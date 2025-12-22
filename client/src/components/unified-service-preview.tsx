@@ -38,16 +38,11 @@ export function UnifiedServicePreview({ isHovered = false }: UnifiedServicePrevi
   const [typingText, setTypingText] = useState("");
   const cancelRef = useRef(false);
   const runningRef = useRef(false);
+  const hasStartedRef = useRef(false);
 
   useEffect(() => {
-    if (!isHovered) {
-      cancelRef.current = true;
-      runningRef.current = false;
-      setMessages([]);
-      setTypingText("");
-      return;
-    }
-
+    if (hasStartedRef.current) return;
+    hasStartedRef.current = true;
     cancelRef.current = false;
 
     const runConversation = async () => {
@@ -95,7 +90,7 @@ export function UnifiedServicePreview({ isHovered = false }: UnifiedServicePrevi
     return () => {
       cancelRef.current = true;
     };
-  }, [isHovered]);
+  }, []);
 
   const displayMessages = messages.slice(-4);
 
