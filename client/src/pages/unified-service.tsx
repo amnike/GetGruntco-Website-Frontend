@@ -547,22 +547,18 @@ export default function UnifiedService() {
                     <div className="text-2xl font-bold text-white mb-1">Digicel Caribbean</div>
                     <div className="text-gray-300 mb-6">Telecommunications • 2,500+ employees</div>
                     
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-3 gap-3">
                       <div className="bg-white/10 backdrop-blur rounded-xl p-3">
-                        <div className="text-2xl font-bold text-white">87%</div>
-                        <div className="text-xs text-gray-200">Faster response</div>
+                        <div className="text-2xl font-bold text-white">67%</div>
+                        <div className="text-xs text-gray-200">Faster answers</div>
                       </div>
                       <div className="bg-white/10 backdrop-blur rounded-xl p-3">
-                        <div className="text-2xl font-bold text-white">2 min</div>
-                        <div className="text-xs text-gray-200">Avg resolution</div>
-                      </div>
-                      <div className="bg-white/10 backdrop-blur rounded-xl p-3">
-                        <div className="text-2xl font-bold text-white">$1.2M</div>
+                        <div className="text-2xl font-bold text-white">$2.3M</div>
                         <div className="text-xs text-gray-200">Annual savings</div>
                       </div>
                       <div className="bg-white/10 backdrop-blur rounded-xl p-3">
-                        <div className="text-2xl font-bold text-white">1 week</div>
-                        <div className="text-xs text-gray-200">To see ROI</div>
+                        <div className="text-2xl font-bold text-white">41%</div>
+                        <div className="text-xs text-gray-200">Faster onboarding</div>
                       </div>
                     </div>
                   </div>
@@ -573,22 +569,22 @@ export default function UnifiedService() {
                   <div className="mb-6">
                     <h3 className="text-xl font-semibold text-gray-900 mb-2">The Challenge</h3>
                     <p className="text-gray-600">
-                      Support team spending 15+ minutes per ticket searching across 12 different systems for customer information and policy details.
+                      2,500+ employees across 25 Caribbean markets, each with siloed knowledge trapped in local SharePoint sites, outdated wikis, and departmental drives.
                     </p>
                   </div>
                   
                   <div className="mb-6">
                     <h3 className="text-xl font-semibold text-gray-900 mb-2">The Solution</h3>
                     <p className="text-gray-600">
-                      Unified Assistant connected to CRM, billing, and knowledge base — giving agents instant answers without leaving their workflow.
+                      Unified Assistant connected to all internal systems — giving employees instant answers with sources they can verify, across all departments.
                     </p>
                   </div>
 
                   <blockquote className="border-l-4 border-amber-500 pl-4 py-2 mb-8">
                     <p className="text-lg text-gray-700 italic">
-                      "Our support team went from 15-minute average resolution time to under 2 minutes. The ROI was visible in the first week."
+                      "Before, finding the right information was like archaeology. Now our people ask a question and get an answer in seconds—with sources they can verify."
                     </p>
-                    <cite className="text-sm text-gray-500 mt-2 block">— VP of Customer Operations</cite>
+                    <cite className="text-sm text-gray-500 mt-2 block">— Carlos Mendez, VP of Digital Transformation, Digicel Group</cite>
                   </blockquote>
 
                   <Link 
