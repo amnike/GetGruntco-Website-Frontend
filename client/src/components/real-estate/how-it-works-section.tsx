@@ -740,7 +740,7 @@ export function RealEstateHowItWorksSection() {
         <StepPanel
           step={2}
           title="Lead verifies their identity"
-          description="They receive a verification link and upload their ID (front & back) plus a selfie. Real buyers only—no more time-wasters."
+          description="They automatically receive a verification link to their Email, Whatsapp or SMS and upload their ID (front & back) plus a selfie. Real buyers only—no more time-wasters."
           reversed
         >
           <VerificationVisual />
