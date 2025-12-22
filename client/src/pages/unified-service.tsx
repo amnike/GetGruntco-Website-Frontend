@@ -193,10 +193,16 @@ export default function UnifiedService() {
                 </h2>
                 <div className="space-y-6 text-gray-600 leading-relaxed">
                   <p>
-                    Picture this: You need one simple answer. "What was the margin on the Apex deal?" But your CRM has partial data. Finance has the rest in a spreadsheet. And Omar who approved the discount is on vacation.
+                    Picture this: Your best sales rep is on the phone with a prospect worth $50k a year. The prospect asks a specific compliance question: "Does your logistics handling meet ISO 27001 standards for our specific region?"
                   </p>
                   <p>
-                    What should take 30 seconds becomes a 2-hour treasure hunt across Slack threads, email chains, and awkward "quick questions" that interrupt three different teams.
+                    Your rep doesn't know. They say, "Let me check with Legal and get back to you."
+                  </p>
+                  <p>
+                    They send an email. Legal is swamped. Two days pass.
+                  </p>
+                  <p>
+                    In those 48 hours, the prospect called your competitor. Your competitor's rep had an AI assistant that pulled the compliance doc instantly. They answered, "Yes, and here is the certificate."
                   </p>
                   <p className="font-medium text-gray-900">
                     We built the Unified Assistant to end this chaos. One question. One answer. From anywhere in your organization.
