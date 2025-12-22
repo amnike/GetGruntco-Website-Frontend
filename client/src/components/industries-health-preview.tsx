@@ -28,11 +28,21 @@ const avatarColors = [
   { bg: "bg-purple-100", text: "text-purple-600" },
 ];
 
-export function IndustriesHealthPreview() {
+interface IndustriesHealthPreviewProps {
+  isHovered?: boolean;
+}
+
+export function IndustriesHealthPreview({ isHovered = false }: IndustriesHealthPreviewProps) {
   const [patients, setPatients] = useState<Patient[]>(initialPatients);
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
+    if (!isHovered) {
+      setPatients(initialPatients);
+      setCurrentIndex(0);
+      return;
+    }
+
     const interval = setInterval(() => {
       setPatients(prev => {
         const updated = [...prev];
@@ -54,7 +64,7 @@ export function IndustriesHealthPreview() {
     }, 1500);
 
     return () => clearInterval(interval);
-  }, [currentIndex]);
+  }, [currentIndex, isHovered]);
 
   return (
     <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">

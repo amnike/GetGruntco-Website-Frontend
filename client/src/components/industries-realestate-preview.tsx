@@ -35,11 +35,21 @@ const leadFlows = [
   ["new", "qualifying", "pre-approved"],
 ];
 
-export function IndustriesRealEstatePreview() {
+interface IndustriesRealEstatePreviewProps {
+  isHovered?: boolean;
+}
+
+export function IndustriesRealEstatePreview({ isHovered = false }: IndustriesRealEstatePreviewProps) {
   const [leads, setLeads] = useState<Lead[]>(initialLeads);
   const [flowStep, setFlowStep] = useState([0, 0, 0]);
 
   useEffect(() => {
+    if (!isHovered) {
+      setLeads(initialLeads);
+      setFlowStep([0, 0, 0]);
+      return;
+    }
+
     const interval = setInterval(() => {
       setLeads(prev => {
         const updated = [...prev];
@@ -63,7 +73,7 @@ export function IndustriesRealEstatePreview() {
     }, 1800);
 
     return () => clearInterval(interval);
-  }, [flowStep]);
+  }, [flowStep, isHovered]);
 
   return (
     <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
