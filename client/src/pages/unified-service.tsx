@@ -142,10 +142,10 @@ export default function UnifiedService() {
         </section>
 
         {/* Why We Built This - Compact Teaser */}
-        <section className="py-12 lg:py-16">
+        <section className="py-16 lg:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <Link href="/case-study/airline-boarding" className="block group">
-              <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 hover:border-gray-300 hover:shadow-lg transition-all duration-300">
+              <div className="bg-gray-50 rounded-2xl border border-gray-200 p-6 sm:p-8 hover:border-gray-300 hover:shadow-lg transition-all duration-300">
                 <div className="flex flex-col sm:flex-row sm:items-center gap-6">
                   <div className="flex-shrink-0">
                     <div className="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center border border-red-100">
