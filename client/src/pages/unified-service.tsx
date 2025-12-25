@@ -141,6 +141,86 @@ export default function UnifiedService() {
           </div>
         </section>
 
+        {/* Why We Built This - Story Trailer */}
+        <section className="py-20 lg:py-28 bg-white border-b border-gray-100">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-50 rounded-full border border-red-200 mb-6">
+                <AlertTriangle className="w-4 h-4 text-red-600" />
+                <span className="text-sm font-medium text-red-700">Why We Built This</span>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-b from-gray-50 to-white rounded-3xl border border-gray-200 overflow-hidden">
+              {/* The Scene */}
+              <div className="p-8 sm:p-12">
+                <p className="text-2xl sm:text-3xl font-light text-gray-400 mb-6 italic">
+                  "Picture this..."
+                </p>
+                
+                <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
+                  <p>
+                    <span className="font-semibold text-gray-900">December 23, 2024. Gate B47. 6:42 AM.</span>
+                  </p>
+                  
+                  <p>
+                    Our CTO stood at the boarding gate with his family. Bags checked. Passports ready. His wife — a legal Canadian permanent resident — held her boarding pass for a holiday flight to visit family abroad.
+                  </p>
+                  
+                  <div className="bg-red-50 rounded-xl p-6 border-l-4 border-red-500">
+                    <p className="font-semibold text-red-800 mb-2">
+                      "I'm sorry, ma'am. You can't board."
+                    </p>
+                    <p className="text-gray-600">
+                      The airline's system showed outdated visa requirements. According to their screen, she couldn't enter the destination country. Except — the destination's immigration authority had updated that policy <span className="font-medium">months ago</span>.
+                    </p>
+                  </div>
+
+                  <p>
+                    The correct information existed. In an internal memo. Sent to regional managers. But it was Christmas week. That manager? <span className="font-medium text-gray-900">Off duty.</span> The gate agent? <span className="font-medium text-gray-900">No access.</span>
+                  </p>
+
+                  <p className="text-xl font-medium text-gray-900">
+                    The answer existed. It just lived in the wrong inbox.
+                  </p>
+                </div>
+
+                {/* The Investigation Stats */}
+                <div className="mt-10 pt-8 border-t border-gray-200">
+                  <p className="text-sm text-gray-500 uppercase tracking-wider mb-6">What we found investigating</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-red-600 mb-1">3 in 10</div>
+                      <p className="text-sm text-gray-500">Long-haul passengers face similar issues</p>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-red-600 mb-1">$5.2M</div>
+                      <p className="text-sm text-gray-500">Legal claims in just 3 months</p>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-red-600 mb-1">89%</div>
+                      <p className="text-sm text-gray-500">Said correct info existed — but was inaccessible</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* CTA to Full Story */}
+                <div className="mt-10 text-center">
+                  <Link href="/case-study/airline-boarding">
+                    <Button 
+                      variant="outline"
+                      className="border-gray-300 text-gray-700 font-semibold px-6 py-5 text-base rounded-xl hover:bg-gray-50 group"
+                    >
+                      Read the Full Investigation
+                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* The Problem Section */}
         <section className="py-20 lg:py-28 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
