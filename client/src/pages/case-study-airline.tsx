@@ -248,46 +248,47 @@ export default function CaseStudyAirline() {
 
               {/* Chatbot UI Demo - Platform Style */}
               <div className="max-w-2xl mx-auto mb-12">
-                <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+                <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200 shadow-xl">
                   {/* macOS Window Header */}
-                  <div className="px-5 py-4 flex items-center gap-3">
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                      <div className="w-3 h-3 bg-amber-400 rounded-full"></div>
-                      <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                    </div>
-                    <span className="text-gray-700 font-medium ml-2">Internal Assistant</span>
+                  <div className="flex items-center gap-2 mb-6">
+                    <div className="w-3 h-3 rounded-full bg-red-400"></div>
+                    <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+                    <div className="w-3 h-3 rounded-full bg-green-400"></div>
+                    <span className="ml-2 text-sm text-gray-600 font-medium">Internal Assistant</span>
                   </div>
                   
                   {/* Chat Messages */}
-                  <div className="px-6 pb-6 pt-12 space-y-6 min-h-[280px]">
+                  <div className="space-y-4 mb-6 min-h-[200px] flex flex-col justify-end">
                     {/* User Message */}
                     <div className="flex justify-end">
-                      <div className="bg-gray-900 text-white px-5 py-3 rounded-2xl max-w-[85%] text-base">
-                        Can a Canadian PR with an Iranian passport board a flight to Dubai without a pre-approved visa?
+                      <div className="max-w-[85%] px-4 py-3 rounded-xl bg-gray-900 text-white">
+                        <p className="text-sm leading-relaxed">Can a Canadian PR with an Iranian passport board a flight to Dubai without a pre-approved visa?</p>
                       </div>
                     </div>
                     
                     {/* AI Response */}
-                    <div className="text-left px-2">
-                      <span className="inline-block px-2 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded mb-2">Immigration Policy</span>
-                      <p className="text-base text-gray-800 leading-relaxed">
-                        Yes. As of October 2024, Canadian Permanent Residents holding Iranian passports are eligible for visa-on-arrival in the UAE for up to 30 days. This policy update supersedes the previous requirement for pre-approved visas.
-                      </p>
+                    <div className="flex justify-start">
+                      <div className="max-w-[88%] px-4 py-3 rounded-xl bg-white border border-gray-200">
+                        <span className="text-xs px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-full mb-2 inline-block font-medium">Immigration Policy</span>
+                        <p className="text-sm leading-relaxed text-gray-800">
+                          Yes. As of October 2024, Canadian Permanent Residents holding Iranian passports are eligible for visa-on-arrival in the UAE for up to 30 days. This policy update supersedes the previous requirement for pre-approved visas.
+                        </p>
+                      </div>
                     </div>
                   </div>
                   
                   {/* Input Area */}
-                  <div className="px-5 py-4 border-t border-gray-100">
-                    <div className="flex items-center gap-3">
-                      <div className="flex-1 bg-gray-100 rounded-xl px-4 py-3 text-gray-400 text-base border border-gray-200">
-                        Ask anything...
-                      </div>
-                      <button className="w-10 h-10 bg-gray-900 rounded-xl flex items-center justify-center">
-                        <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                          <path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                      </button>
+                  <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-3">
+                    <input 
+                      type="text"
+                      placeholder="Ask anything..."
+                      className="flex-1 text-sm bg-transparent outline-none text-gray-800 placeholder-gray-400"
+                      disabled
+                    />
+                    <div className="w-8 h-8 bg-gray-900 rounded-lg flex items-center justify-center">
+                      <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
                     </div>
                   </div>
                 </div>
