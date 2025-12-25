@@ -15,6 +15,7 @@ import { Link } from "wouter";
 
 export default function UnifiedService() {
   useEffect(() => {
+    window.scrollTo(0, 0);
     document.title = "Unified Internal Assistant | One AI for All Your Company Data";
   }, []);
 
