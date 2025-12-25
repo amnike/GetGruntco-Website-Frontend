@@ -248,9 +248,9 @@ export default function CaseStudyAirline() {
 
               {/* Chatbot UI Demo - Platform Style */}
               <div className="max-w-2xl mx-auto mb-12">
-                <div className="bg-[#f8fafb] rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+                <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
                   {/* macOS Window Header */}
-                  <div className="px-5 py-4 flex items-center gap-3 border-b border-gray-100">
+                  <div className="px-5 py-4 flex items-center gap-3">
                     <div className="flex items-center gap-2">
                       <div className="w-3 h-3 bg-red-500 rounded-full"></div>
                       <div className="w-3 h-3 bg-amber-400 rounded-full"></div>
@@ -260,36 +260,33 @@ export default function CaseStudyAirline() {
                   </div>
                   
                   {/* Chat Messages */}
-                  <div className="p-6 space-y-6 min-h-[320px]">
+                  <div className="px-6 pb-6 pt-12 space-y-6 min-h-[280px]">
                     {/* User Message */}
                     <div className="flex justify-end">
-                      <div className="bg-gray-900 text-white px-5 py-3 rounded-2xl rounded-br-sm max-w-[85%] text-base">
+                      <div className="bg-gray-900 text-white px-5 py-3 rounded-2xl max-w-[85%] text-base">
                         Can a Canadian PR with an Iranian passport board a flight to Dubai without a pre-approved visa?
                       </div>
                     </div>
                     
                     {/* AI Response */}
-                    <div className="flex justify-start">
-                      <div className="bg-white border border-gray-200 px-5 py-4 rounded-2xl rounded-bl-sm max-w-[90%] text-left shadow-sm">
-                        <span className="inline-block px-2 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded mb-3">Immigration Policy</span>
-                        <p className="text-base text-gray-800 leading-relaxed">
-                          <span className="font-semibold">Yes.</span> As of October 2024, Canadian Permanent Residents holding Iranian passports are eligible for visa-on-arrival in the UAE for up to 30 days. This policy update supersedes the previous requirement for pre-approved visas.
-                        </p>
-                        <p className="text-sm text-gray-500 mt-3">
-                          Source: UAE Immigration Authority Memo #2024-1847 • Updated: Oct 15, 2024
-                        </p>
-                      </div>
+                    <div className="text-left px-2">
+                      <span className="inline-block px-2 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded mb-2">Immigration Policy</span>
+                      <p className="text-base text-gray-800 leading-relaxed">
+                        Yes. As of October 2024, Canadian Permanent Residents holding Iranian passports are eligible for visa-on-arrival in the UAE for up to 30 days. This policy update supersedes the previous requirement for pre-approved visas.
+                      </p>
                     </div>
                   </div>
                   
                   {/* Input Area */}
-                  <div className="px-5 py-4 border-t border-gray-100 bg-white">
+                  <div className="px-5 py-4 border-t border-gray-100">
                     <div className="flex items-center gap-3">
-                      <div className="flex-1 bg-gray-100 rounded-xl px-4 py-3 text-gray-500 text-base">
-                        What documents does she need at the gate?
+                      <div className="flex-1 bg-gray-100 rounded-xl px-4 py-3 text-gray-400 text-base border border-gray-200">
+                        Ask anything...
                       </div>
-                      <button className="w-10 h-10 bg-gray-900 rounded-xl flex items-center justify-center hover:bg-gray-800 transition-colors">
-                        <Plane className="w-5 h-5 text-white" />
+                      <button className="w-10 h-10 bg-gray-900 rounded-xl flex items-center justify-center">
+                        <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
                       </button>
                     </div>
                   </div>
