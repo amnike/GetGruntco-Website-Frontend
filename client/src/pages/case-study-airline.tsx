@@ -47,8 +47,6 @@ export default function CaseStudyAirline() {
             
             <h1 className="text-4xl sm:text-5xl font-semibold text-gray-900 tracking-tight leading-tight mb-6">
               December 23, 2024.
-              <br />
-              <span className="text-gray-400">Gate B47. 6:42 AM.</span>
             </h1>
             
             <p className="text-xl text-gray-600 leading-relaxed">
@@ -244,9 +242,62 @@ export default function CaseStudyAirline() {
                 <span className="text-gray-400">Across every department.</span>
               </h2>
               
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-12">
                 We built an AI that connects to every system, every document, every policy — and gives frontline staff instant access to the right answer. No more hunting. No more "I'll have to check with my manager." No more wrongful denials.
               </p>
+
+              {/* Chatbot UI Demo */}
+              <div className="max-w-md mx-auto mb-12">
+                <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+                  {/* Chat Header */}
+                  <div className="bg-gray-900 px-4 py-3 flex items-center gap-3">
+                    <div className="w-8 h-8 bg-amber-500 rounded-full flex items-center justify-center">
+                      <Building2 className="w-4 h-4 text-white" />
+                    </div>
+                    <div className="text-left">
+                      <div className="text-white font-medium text-sm">Internal Assistant</div>
+                      <div className="text-gray-400 text-xs">Always available</div>
+                    </div>
+                  </div>
+                  
+                  {/* Chat Messages */}
+                  <div className="p-4 space-y-4 bg-gray-50">
+                    {/* User Message */}
+                    <div className="flex justify-end">
+                      <div className="bg-gray-900 text-white px-4 py-2 rounded-2xl rounded-br-md max-w-[85%] text-sm">
+                        What are the entry requirements for Canadian PRs traveling to Dubai?
+                      </div>
+                    </div>
+                    
+                    {/* AI Response */}
+                    <div className="flex justify-start">
+                      <div className="bg-white border border-gray-200 px-4 py-3 rounded-2xl rounded-bl-md max-w-[85%] text-left">
+                        <p className="text-sm text-gray-700 mb-2">
+                          <span className="font-semibold text-gray-900">Canadian Permanent Residents</span> can enter Dubai visa-free for up to 30 days, regardless of nationality.
+                        </p>
+                        <p className="text-xs text-gray-500">
+                          Source: UAE Immigration Policy Update • Last verified: Today
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Input Area */}
+                  <div className="px-4 py-3 border-t border-gray-200 bg-white">
+                    <div className="flex items-center gap-2">
+                      <input 
+                        type="text" 
+                        placeholder="Ask anything..." 
+                        className="flex-1 px-4 py-2 bg-gray-100 rounded-full text-sm border-0 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        disabled
+                      />
+                      <button className="w-8 h-8 bg-gray-900 rounded-full flex items-center justify-center">
+                        <ArrowRight className="w-4 h-4 text-white" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
               <ConsultationModal>
                 <Button 
