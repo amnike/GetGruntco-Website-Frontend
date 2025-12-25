@@ -243,7 +243,7 @@ export default function CaseStudyAirline() {
               </h2>
               
               <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-12">
-                We built an Internal Assistant that integrates directly into an organization's data layers — HR systems, policy documents, immigration databases, operational memos — giving frontline staff instant access to verified answers. No more hunting. No more "I'll have to check with my manager." No more wrongful denials.
+                We built an Internal Assistant that integrated directly into the company organization's data layers from their HR systems, policy documents to operational memos, giving frontline staff instant access to verified answers. No more hunting. No more "I'll have to check with my manager." No more wrongful denials.
               </p>
 
               {/* Chatbot UI Demo - Platform Style */}
