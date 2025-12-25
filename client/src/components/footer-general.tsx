@@ -39,7 +39,7 @@ export function FooterGeneral({
             </p>
             <div className="mt-4 sm:mt-6">
               <p className="text-xs sm:text-sm text-gray-500">
-                © 2025 Sales AI by Grunt. All rights reserved.
+                © {new Date().getFullYear()} Move Technologies Inc. All rights reserved.
               </p>
             </div>
           </div>

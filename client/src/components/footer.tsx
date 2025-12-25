@@ -145,7 +145,7 @@ export function Footer({
         </div>
         
         <div className="border-t border-gray-600 mt-12 pt-8 text-center text-gray-400">
-          <p dir="ltr">{t("footer-copyright")}</p>
+          <p dir="ltr">© {new Date().getFullYear()} Move Technologies Inc. All rights reserved.</p>
         </div>
       </div>
     </footer>

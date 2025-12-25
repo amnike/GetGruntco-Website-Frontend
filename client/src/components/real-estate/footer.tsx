@@ -75,7 +75,7 @@ export function RealEstateFooter({
         </div>
 
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-          <p>© 2025 SalesAgent AI by Grunt. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Move Technologies Inc. All rights reserved.</p>
         </div>
       </div>
     </footer>
