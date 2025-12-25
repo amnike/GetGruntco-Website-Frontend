@@ -37,11 +37,6 @@ export function FooterGeneral({
             <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
               AI-powered sales agents that work 24/7 to capture every customer opportunity across all platforms.
             </p>
-            <div className="mt-4 sm:mt-6">
-              <p className="text-xs sm:text-sm text-gray-500">
-                © {new Date().getFullYear()} Move Technologies Inc. All rights reserved.
-              </p>
-            </div>
           </div>
 
           {/* Product */}
@@ -164,7 +159,7 @@ export function FooterGeneral({
               </Link>
             </div>
             <div className="text-xs sm:text-sm text-gray-500">
-              Made with ❤️ by the Grunt team
+              © {new Date().getFullYear()} Move Technologies Inc. All rights reserved.
             </div>
           </div>
         </div>
