@@ -141,34 +141,45 @@ export default function UnifiedService() {
           </div>
         </section>
 
-        {/* Why We Built This - Compact Teaser */}
-        <section className="py-16 lg:py-20 bg-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Link href="/case-study/airline-boarding" className="block group">
-              <div className="bg-gray-50 rounded-2xl border border-gray-200 p-6 sm:p-8 hover:border-gray-300 hover:shadow-lg transition-all duration-300">
-                <div className="flex flex-col sm:flex-row sm:items-center gap-6">
-                  <div className="flex-shrink-0">
-                    <div className="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center border border-red-100">
-                      <AlertTriangle className="w-7 h-7 text-red-500" />
-                    </div>
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="text-xs font-medium text-red-600 uppercase tracking-wider">Why We Built This</span>
-                    </div>
-                    <p className="text-lg sm:text-xl text-gray-900 font-medium mb-1">
-                      December 2024. A family denied boarding because the right information was in the wrong inbox.
-                    </p>
-                    <p className="text-gray-500">
-                      The data existed. It just wasn't accessible. This is the true story that started everything.
-                    </p>
-                  </div>
-                  <div className="flex-shrink-0 hidden sm:block">
-                    <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-gray-600 group-hover:translate-x-1 transition-all" />
-                  </div>
-                </div>
-              </div>
-            </Link>
+        {/* Why We Built This - Cinematic Teaser */}
+        <section className="py-20 lg:py-28 bg-gray-900 relative overflow-hidden">
+          {/* Subtle grid overlay */}
+          <div 
+            className="absolute inset-0 opacity-5"
+            style={{
+              backgroundImage: `
+                linear-gradient(to right, white 1px, transparent 1px),
+                linear-gradient(to bottom, white 1px, transparent 1px)
+              `,
+              backgroundSize: '60px 60px'
+            }}
+          />
+          
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="text-center mb-10">
+              <span className="text-xs font-medium text-amber-400 uppercase tracking-[0.2em]">Why We Built This</span>
+            </div>
+            
+            <div className="text-center mb-10">
+              <p className="text-gray-500 text-lg mb-4 font-light italic">"Picture this..."</p>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-tight mb-6">
+                December 23, 2024.
+                <br />
+                <span className="text-gray-500">Gate B47. 6:42 AM.</span>
+              </h2>
+              <p className="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                A family denied boarding. The correct information existed — in a manager's inbox who was off for the holidays.
+              </p>
+            </div>
+
+            <div className="flex justify-center">
+              <Link href="/case-study/airline-boarding">
+                <button className="group inline-flex items-center gap-3 px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/20 rounded-full text-white font-medium transition-all duration-300">
+                  <span>Read the full story</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </Link>
+            </div>
           </div>
         </section>
 
