@@ -163,13 +163,13 @@ export default function UnifiedService() {
               {/* Main Content */}
               <div className="text-center">
                 <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-                  They missed Christmas
+                  Founded out of frustration.
                   <br />
-                  <span className="text-gray-500">because of one email no one could find.</span>
+                  <span className="text-gray-500">Built from experience.</span>
                 </h2>
                 
                 <p className="text-xl sm:text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed mb-12">
-                  A family denied boarding. The airline's system was outdated. The correct policy existed — in a manager's inbox. That manager was home for the holidays.
+                  Our CTO's family was denied boarding because the airline's system was outdated. The correct policy existed — in a manager's inbox. That manager was home for the holidays. We lived it. So we fixed it.
                 </p>
 
                 {/* CTA */}
