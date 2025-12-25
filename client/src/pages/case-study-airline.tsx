@@ -246,53 +246,50 @@ export default function CaseStudyAirline() {
                 We built an AI that connects to every system, every document, every policy — and gives frontline staff instant access to the right answer. No more hunting. No more "I'll have to check with my manager." No more wrongful denials.
               </p>
 
-              {/* Chatbot UI Demo */}
-              <div className="max-w-md mx-auto mb-12">
-                <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
-                  {/* Chat Header */}
-                  <div className="bg-gray-900 px-4 py-3 flex items-center gap-3">
-                    <div className="w-8 h-8 bg-amber-500 rounded-full flex items-center justify-center">
-                      <Building2 className="w-4 h-4 text-white" />
+              {/* Chatbot UI Demo - Platform Style */}
+              <div className="max-w-2xl mx-auto mb-12">
+                <div className="bg-[#f8fafb] rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+                  {/* macOS Window Header */}
+                  <div className="px-5 py-4 flex items-center gap-3 border-b border-gray-100">
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                      <div className="w-3 h-3 bg-amber-400 rounded-full"></div>
+                      <div className="w-3 h-3 bg-green-500 rounded-full"></div>
                     </div>
-                    <div className="text-left">
-                      <div className="text-white font-medium text-sm">Internal Assistant</div>
-                      <div className="text-gray-400 text-xs">Always available</div>
-                    </div>
+                    <span className="text-gray-700 font-medium ml-2">Internal Assistant</span>
                   </div>
                   
                   {/* Chat Messages */}
-                  <div className="p-4 space-y-4 bg-gray-50">
+                  <div className="p-6 space-y-6 min-h-[320px]">
                     {/* User Message */}
                     <div className="flex justify-end">
-                      <div className="bg-gray-900 text-white px-4 py-2 rounded-2xl rounded-br-md max-w-[85%] text-sm">
-                        What are the entry requirements for Canadian PRs traveling to Dubai?
+                      <div className="bg-gray-900 text-white px-5 py-3 rounded-2xl rounded-br-sm max-w-[85%] text-base">
+                        Can a Canadian PR with an Iranian passport board a flight to Dubai without a pre-approved visa?
                       </div>
                     </div>
                     
                     {/* AI Response */}
                     <div className="flex justify-start">
-                      <div className="bg-white border border-gray-200 px-4 py-3 rounded-2xl rounded-bl-md max-w-[85%] text-left">
-                        <p className="text-sm text-gray-700 mb-2">
-                          <span className="font-semibold text-gray-900">Canadian Permanent Residents</span> can enter Dubai visa-free for up to 30 days, regardless of nationality.
+                      <div className="bg-white border border-gray-200 px-5 py-4 rounded-2xl rounded-bl-sm max-w-[90%] text-left shadow-sm">
+                        <span className="inline-block px-2 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded mb-3">Immigration Policy</span>
+                        <p className="text-base text-gray-800 leading-relaxed">
+                          <span className="font-semibold">Yes.</span> As of October 2024, Canadian Permanent Residents holding Iranian passports are eligible for visa-on-arrival in the UAE for up to 30 days. This policy update supersedes the previous requirement for pre-approved visas.
                         </p>
-                        <p className="text-xs text-gray-500">
-                          Source: UAE Immigration Policy Update • Last verified: Today
+                        <p className="text-sm text-gray-500 mt-3">
+                          Source: UAE Immigration Authority Memo #2024-1847 • Updated: Oct 15, 2024
                         </p>
                       </div>
                     </div>
                   </div>
                   
                   {/* Input Area */}
-                  <div className="px-4 py-3 border-t border-gray-200 bg-white">
-                    <div className="flex items-center gap-2">
-                      <input 
-                        type="text" 
-                        placeholder="Ask anything..." 
-                        className="flex-1 px-4 py-2 bg-gray-100 rounded-full text-sm border-0 focus:outline-none focus:ring-2 focus:ring-amber-500"
-                        disabled
-                      />
-                      <button className="w-8 h-8 bg-gray-900 rounded-full flex items-center justify-center">
-                        <ArrowRight className="w-4 h-4 text-white" />
+                  <div className="px-5 py-4 border-t border-gray-100 bg-white">
+                    <div className="flex items-center gap-3">
+                      <div className="flex-1 bg-gray-100 rounded-xl px-4 py-3 text-gray-500 text-base">
+                        What documents does she need at the gate?
+                      </div>
+                      <button className="w-10 h-10 bg-gray-900 rounded-xl flex items-center justify-center hover:bg-gray-800 transition-colors">
+                        <Plane className="w-5 h-5 text-white" />
                       </button>
                     </div>
                   </div>
