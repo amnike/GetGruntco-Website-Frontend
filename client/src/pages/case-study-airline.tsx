@@ -247,7 +247,7 @@ export default function CaseStudyAirline() {
               </p>
 
               {/* Chatbot UI Demo - Platform Style */}
-              <div className="max-w-2xl mx-auto mb-12">
+              <div className="max-w-2xl mx-auto mb-12 text-left">
                 <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200 shadow-xl">
                   {/* macOS Window Header */}
                   <div className="flex items-center gap-2 mb-6">
