@@ -162,13 +162,12 @@ export default function UnifiedService() {
               
               {/* Main Content */}
               <div className="text-center">
-                <p className="text-gray-500 text-xl mb-6 font-light italic">"Picture this..."</p>
-                
-                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
-                  December 23, 2024
+                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                  "Picture this..."
                 </h2>
-                <p className="text-2xl sm:text-3xl text-gray-600 font-light mb-10">
-                  Gate B47 · 6:42 AM
+                
+                <p className="text-lg text-gray-500 mb-8">
+                  December 2024
                 </p>
                 
                 <p className="text-xl sm:text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed mb-12">
