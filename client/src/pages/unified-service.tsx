@@ -15,8 +15,14 @@ import { Link } from "wouter";
 
 export default function UnifiedService() {
   useEffect(() => {
+    // Immediate scroll to top
     window.scrollTo(0, 0);
+    // Delayed scroll to ensure it overrides any other scroll events
+    const timer = setTimeout(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }, 50);
     document.title = "Unified Internal Assistant | One AI for All Your Company Data";
+    return () => clearTimeout(timer);
   }, []);
 
   const scrollToDemo = () => {
