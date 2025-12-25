@@ -141,46 +141,54 @@ export default function UnifiedService() {
           </div>
         </section>
 
-        {/* Why We Built This - Cinematic Teaser */}
-        <section className="py-20 lg:py-28 bg-gray-900 relative overflow-hidden">
-          {/* Subtle grid overlay */}
-          <div 
-            className="absolute inset-0 opacity-5"
-            style={{
-              backgroundImage: `
-                linear-gradient(to right, white 1px, transparent 1px),
-                linear-gradient(to bottom, white 1px, transparent 1px)
-              `,
-              backgroundSize: '60px 60px'
-            }}
-          />
+        {/* Why We Built This - Full Width Cinematic Section */}
+        <section className="relative">
+          {/* Full-width dark background */}
+          <div className="absolute inset-0 bg-gradient-to-b from-gray-900 via-gray-900 to-black" />
           
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="text-center mb-10">
-              <span className="text-xs font-medium text-amber-400 uppercase tracking-[0.2em]">Why We Built This</span>
-            </div>
-            
-            <div className="text-center mb-10">
-              <p className="text-gray-500 text-lg mb-4 font-light italic">"Picture this..."</p>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-tight mb-6">
-                December 23, 2024.
-                <br />
-                <span className="text-gray-500">Gate B47. 6:42 AM.</span>
-              </h2>
-              <p className="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
-                A family denied boarding. The correct information existed — in a manager's inbox who was off for the holidays.
-              </p>
-            </div>
+          {/* Accent line at top */}
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent" />
+          
+          <div className="relative z-10 py-24 lg:py-32">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              
+              {/* Badge */}
+              <div className="flex justify-center mb-12">
+                <div className="inline-flex items-center gap-2 px-5 py-2 bg-amber-500/10 border border-amber-500/30 rounded-full">
+                  <div className="w-2 h-2 bg-amber-500 rounded-full animate-pulse" />
+                  <span className="text-sm font-medium text-amber-400 uppercase tracking-widest">Why We Built This</span>
+                </div>
+              </div>
+              
+              {/* Main Content */}
+              <div className="text-center">
+                <p className="text-gray-500 text-xl mb-6 font-light italic">"Picture this..."</p>
+                
+                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
+                  December 23, 2024
+                </h2>
+                <p className="text-2xl sm:text-3xl text-gray-600 font-light mb-10">
+                  Gate B47 · 6:42 AM
+                </p>
+                
+                <p className="text-xl sm:text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed mb-12">
+                  A family denied boarding because the airline's system had outdated information. The correct policy existed — buried in a manager's inbox. That manager was off for the holidays.
+                </p>
 
-            <div className="flex justify-center">
-              <Link href="/case-study/airline-boarding">
-                <button className="group inline-flex items-center gap-3 px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/20 rounded-full text-white font-medium transition-all duration-300">
-                  <span>Read the full story</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
-              </Link>
+                {/* CTA */}
+                <Link href="/case-study/airline-boarding">
+                  <button className="group inline-flex items-center gap-3 px-8 py-4 bg-white text-gray-900 hover:bg-gray-100 rounded-xl font-semibold text-lg transition-all duration-300 shadow-lg shadow-white/10">
+                    <span>Read the Full Story</span>
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </button>
+                </Link>
+              </div>
+              
             </div>
           </div>
+          
+          {/* Accent line at bottom */}
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent" />
         </section>
 
         {/* The Problem Section */}
