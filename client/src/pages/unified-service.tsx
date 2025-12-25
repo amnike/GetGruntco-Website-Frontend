@@ -163,15 +163,13 @@ export default function UnifiedService() {
               {/* Main Content */}
               <div className="text-center">
                 <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-                  "Picture this..."
+                  The answer existed.
+                  <br />
+                  <span className="text-gray-500">It just lived in the wrong inbox.</span>
                 </h2>
                 
-                <p className="text-lg text-gray-500 mb-8">
-                  December 2024
-                </p>
-                
                 <p className="text-xl sm:text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed mb-12">
-                  A family denied boarding because the airline's system had outdated information. The correct policy existed — buried in a manager's inbox. That manager was off for the holidays.
+                  December 2024. A family denied boarding because the airline's system had outdated information. The correct policy existed — but the manager who knew was off for the holidays.
                 </p>
 
                 {/* CTA */}
