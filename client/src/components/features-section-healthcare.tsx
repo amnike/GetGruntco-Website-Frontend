@@ -34,7 +34,7 @@ export function FeaturesSectionHealthcare() {
             
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-3xl blur-3xl"></div>
-              <div className="relative bg-white rounded-2xl shadow-2xl p-6 border border-gray-100">
+              <div className="relative bg-white rounded-2xl shadow-2xl p-6 border border-gray-100 select-none">
                 <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
                   <div className="w-3 h-3 bg-red-400 rounded-full"></div>
                   <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
@@ -102,7 +102,7 @@ export function FeaturesSectionHealthcare() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div className="order-2 lg:order-1 relative">
               <div className="absolute inset-0 bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-3xl blur-3xl"></div>
-              <div className="relative bg-white rounded-2xl shadow-2xl p-6 border border-gray-100">
+              <div className="relative bg-white rounded-2xl shadow-2xl p-6 border border-gray-100 select-none">
                 <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
                   <div className="w-3 h-3 bg-red-400 rounded-full"></div>
                   <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
@@ -169,7 +169,7 @@ export function FeaturesSectionHealthcare() {
             
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-r from-orange-500/20 to-red-500/20 rounded-3xl blur-3xl"></div>
-              <div className="relative bg-white rounded-2xl shadow-2xl p-6 border border-gray-100">
+              <div className="relative bg-white rounded-2xl shadow-2xl p-6 border border-gray-100 select-none">
                 <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
                   <div className="w-3 h-3 bg-red-400 rounded-full"></div>
                   <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
@@ -223,7 +223,7 @@ export function FeaturesSectionHealthcare() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div className="order-2 lg:order-1 relative">
               <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-indigo-500/20 rounded-3xl blur-3xl"></div>
-              <div className="relative bg-white rounded-2xl shadow-2xl p-6 border border-gray-100">
+              <div className="relative bg-white rounded-2xl shadow-2xl p-6 border border-gray-100 select-none">
                 <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
                   <div className="w-3 h-3 bg-red-400 rounded-full"></div>
                   <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>

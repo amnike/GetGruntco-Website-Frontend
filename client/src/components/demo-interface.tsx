@@ -327,7 +327,7 @@ export function DemoInterface() {
         {messages.length > 0 && demoPath === "inbound" && (
           <div className="mt-8 max-w-4xl mx-auto">
             <div className="lg:sticky lg:top-8">
-              <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+              <div className="bg-white rounded-3xl shadow-2xl overflow-hidden select-none">
                 {/* WhatsApp Header */}
                 <div className="bg-green-600 text-white p-4 flex items-center space-x-3">
                   <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
