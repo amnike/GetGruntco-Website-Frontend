@@ -97,7 +97,7 @@ export function BenefitsSectionGeneral() {
         <div className="text-center mb-12 sm:mb-16">
           <Badge className="mb-4 sm:mb-6 bg-primary/10 text-primary border-primary/20 px-4 py-2 text-sm font-medium">
             <MessageSquare className="w-4 h-4 mr-2" />
-            Why Choose Sales AI
+            Why Choose Grunt
           </Badge>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 sm:mb-6">
             Transform Your Business Communication
@@ -133,10 +133,10 @@ export function BenefitsSectionGeneral() {
         <div className="text-center mt-12 sm:mt-16">
           <div className="bg-gradient-to-r from-primary/10 to-blue-50 rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto">
             <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
-              Ready to See the Difference AI Can Make?
+              Ready to See the Difference?
             </h3>
             <p className="text-gray-600 text-base sm:text-lg mb-6">
-              Join thousands of businesses already using Sales AI to grow their revenue
+              Join thousands of businesses already growing their revenue
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <div className="flex items-center gap-2 text-green-600 font-medium">

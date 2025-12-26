@@ -151,7 +151,7 @@ export function PricingSectionGeneral() {
               30-Day Money-Back Guarantee
             </h3>
             <p className="text-gray-600 text-sm sm:text-base">
-              Try Sales AI risk-free. If you're not completely satisfied within 30 days, 
+              Try Grunt risk-free. If you're not completely satisfied within 30 days, 
               we'll refund every penny. No questions asked.
             </p>
           </div>

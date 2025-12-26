@@ -13,7 +13,7 @@ export function TestimonialsSectionGeneral() {
       business: "FashionForward Boutique",
       avatar: "SC",
       rating: 5,
-      text: "Sales AI transformed our customer service overnight. We went from missing 40% of inquiries to answering everything instantly. Revenue is up 65% in just 3 months!",
+      text: "Grunt transformed our customer service overnight. We went from missing 40% of inquiries to answering everything instantly. Revenue is up 65% in just 3 months!",
       metric: "65% revenue increase"
     },
     {
@@ -72,7 +72,7 @@ export function TestimonialsSectionGeneral() {
             Customer Success Stories
           </Badge>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 sm:mb-6">
-            Businesses Love Sales AI
+            Businesses Love Grunt
           </h2>
           <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
             See how companies across different industries are transforming their customer communication
