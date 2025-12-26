@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Inbox, Shield, FileSignature, Check, Camera, UserCheck, PenLine } from "lucide-react";
 
@@ -14,15 +14,6 @@ export function IndustriesRealEstatePreview({ isHovered = false }: IndustriesRea
   const [signatureProgress, setSignatureProgress] = useState(0);
 
   useEffect(() => {
-    if (!isHovered) {
-      setActiveView("inbox");
-      setPhase(1);
-      setCursorVisible(false);
-      setScanProgress(0);
-      setSignatureProgress(0);
-      return;
-    }
-
     const views: Array<"inbox" | "verify" | "sign"> = ["inbox", "verify", "sign"];
     let viewIndex = 0;
     let phaseIndex = 1;
@@ -43,35 +34,34 @@ export function IndustriesRealEstatePreview({ isHovered = false }: IndustriesRea
 
     const timer = setInterval(advancePhase, 2500);
     return () => clearInterval(timer);
-  }, [isHovered]);
+  }, []);
 
   useEffect(() => {
-    if (!isHovered) return;
     if (phase === 1) {
       const cursorTimer = setTimeout(() => setCursorVisible(true), 600);
       return () => clearTimeout(cursorTimer);
     }
-  }, [isHovered, phase, activeView]);
+  }, [phase, activeView]);
 
   useEffect(() => {
-    if (!isHovered || activeView !== "verify" || phase !== 2) return;
+    if (activeView !== "verify" || phase !== 2) return;
     const scanTimer = setTimeout(() => setScanProgress(1), 400);
     const completeTimer = setTimeout(() => setScanProgress(2), 1800);
     return () => {
       clearTimeout(scanTimer);
       clearTimeout(completeTimer);
     };
-  }, [isHovered, phase, activeView]);
+  }, [phase, activeView]);
 
   useEffect(() => {
-    if (!isHovered || activeView !== "sign" || phase !== 2) return;
+    if (activeView !== "sign" || phase !== 2) return;
     const startSign = setTimeout(() => setSignatureProgress(1), 300);
     const completeSign = setTimeout(() => setSignatureProgress(2), 2000);
     return () => {
       clearTimeout(startSign);
       clearTimeout(completeSign);
     };
-  }, [isHovered, phase, activeView]);
+  }, [phase, activeView]);
 
   return (
     <div className="bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden">
@@ -100,7 +90,7 @@ export function IndustriesRealEstatePreview({ isHovered = false }: IndustriesRea
                     <span className="text-xs font-medium text-gray-500">New Inquiry</span>
                     <motion.span 
                       className="text-xs bg-gray-900 text-white px-2 py-0.5 rounded-full ml-auto"
-                      animate={isHovered ? { scale: [1, 1.1, 1] } : {}}
+                      animate={{ scale: [1, 1.1, 1] }}
                       transition={{ duration: 0.5 }}
                     >
                       1 new
