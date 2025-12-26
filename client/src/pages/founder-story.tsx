@@ -16,14 +16,14 @@ export default function FounderStory() {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-32 sm:pt-40 pb-20 sm:pb-32">
+      <section className="pt-32 sm:pt-40 pb-12 sm:pb-16">
         <div className="max-w-5xl mx-auto px-6 sm:px-8">
-          <div className="grid lg:grid-cols-5 gap-16 items-start">
+          <div className="grid lg:grid-cols-5 gap-12 items-start">
             <div className="lg:col-span-3 order-2 lg:order-1">
-              <p className="text-sm uppercase tracking-widest text-gray-400 mb-6">
+              <p className="text-sm uppercase tracking-widest text-gray-400 mb-4">
                 About the Founder
               </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light text-gray-900 leading-[1.1] mb-8">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light text-gray-900 leading-[1.1] mb-4">
                 Nick
               </h1>
               <p className="text-xl text-gray-500 leading-relaxed max-w-xl">
@@ -34,7 +34,7 @@ export default function FounderStory() {
               <img 
                 src={founderImage} 
                 alt="Nick - Founder & CEO"
-                className="w-48 h-48 sm:w-64 sm:h-64 lg:w-full lg:h-auto object-cover rounded-2xl"
+                className="w-40 h-40 sm:w-56 sm:h-56 lg:w-72 lg:h-72 object-cover rounded-2xl"
                 data-testid="img-founder"
               />
             </div>
@@ -42,13 +42,8 @@ export default function FounderStory() {
         </div>
       </section>
 
-      {/* Divider */}
-      <div className="max-w-5xl mx-auto px-6 sm:px-8">
-        <div className="h-px bg-gray-100"></div>
-      </div>
-
       {/* Bio */}
-      <section className="py-20 sm:py-32">
+      <section className="py-12 sm:py-16">
         <div className="max-w-3xl mx-auto px-6 sm:px-8">
           
           <div className="space-y-8 text-lg text-gray-600 leading-relaxed">
