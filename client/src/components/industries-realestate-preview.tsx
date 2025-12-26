@@ -64,7 +64,7 @@ export function IndustriesRealEstatePreview({ isHovered = false }: IndustriesRea
   }, [phase, activeView]);
 
   return (
-    <div className="bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden">
+    <div className="bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden select-none">
       <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
         <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
         <div className="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>

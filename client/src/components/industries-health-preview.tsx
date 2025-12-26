@@ -6,7 +6,7 @@ interface IndustriesHealthPreviewProps {
 
 export function IndustriesHealthPreview({ isHovered = false }: IndustriesHealthPreviewProps) {
   return (
-    <div className="bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden">
+    <div className="bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden select-none pointer-events-none">
       <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
         <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
         <div className="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
@@ -16,7 +16,7 @@ export function IndustriesHealthPreview({ isHovered = false }: IndustriesHealthP
       
       <div className="p-3 space-y-2">
         <div className="flex items-center gap-3 p-2.5 bg-green-50 rounded-xl">
-          <Calendar className="w-4 h-4 text-green-600" />
+          <Calendar className="w-4 h-4 text-green-600 flex-shrink-0" />
           <div className="flex-1">
             <span className="font-medium text-gray-900 text-xs">Sarah M.</span>
             <span className="text-gray-400 text-xs ml-2">9:00 AM</span>
@@ -25,7 +25,7 @@ export function IndustriesHealthPreview({ isHovered = false }: IndustriesHealthP
         </div>
         
         <div className="flex items-center gap-3 p-2.5 bg-red-50 rounded-xl border border-red-200">
-          <Calendar className="w-4 h-4 text-red-600" />
+          <Calendar className="w-4 h-4 text-red-600 flex-shrink-0" />
           <div className="flex-1">
             <span className="font-medium text-gray-900 text-xs">Mike R.</span>
             <span className="text-gray-400 text-xs ml-2">2:00 PM</span>
@@ -51,7 +51,7 @@ export function IndustriesHealthPreview({ isHovered = false }: IndustriesHealthP
 
         <div className="p-2.5 bg-green-50 rounded-xl border border-green-200">
           <div className="flex items-center gap-2">
-            <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
+            <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
               <Check className="w-3 h-3 text-white" />
             </div>
             <span className="text-[11px] text-green-700 font-medium">Lisa T. confirmed for 2:00 PM</span>
