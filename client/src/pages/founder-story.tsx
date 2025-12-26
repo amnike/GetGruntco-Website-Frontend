@@ -31,7 +31,7 @@ export default function FounderStory() {
                 <span className="text-gray-400">Building again.</span>
               </h1>
               <p className="text-xl text-gray-500 leading-relaxed max-w-xl">
-                From hacking video cards in the Caribbean to raising venture capital in San Francisco.
+                A two-time founder with an insatiable appetite for startups—and the scars to prove it.
               </p>
             </div>
             <div className="lg:col-span-2 order-1 lg:order-2">
@@ -66,10 +66,10 @@ export default function FounderStory() {
               The beginning
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-6">
-              It started with a Dell CRT monitor and an insatiable curiosity. While other kids played games, I was building them. Joomla websites. Flash games. Even a Paltalk clone.
+              Nick started building software on a Dell CRT monitor in the Caribbean. Joomla community sites. Flash games. Even an attempt at cloning Paltalk. It wasn't glamorous, but it was the start.
             </p>
             <p className="text-lg text-gray-600 leading-relaxed">
-              Software wasn't enough. I wanted to understand the machines themselves. I started hacking inside AMD chips and NVIDIA video cards, learning how hardware and software dance together.
+              Over the next few years, Nick got deep into hardware—overclocking rigs, modifying GPU BIOS, and figuring out how to squeeze more performance out of machines that weren't designed for it.
             </p>
           </div>
 
@@ -80,10 +80,10 @@ export default function FounderStory() {
               The move
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-6">
-              At 19, I packed everything and moved to Canada. No safety net. No connections. Just belief.
+              At 19, Nick moved to Canada with not much more than a laptop and ambition.
             </p>
             <p className="text-lg text-gray-600 leading-relaxed">
-              I paid for college by selling custom software to healthcare clinics and building websites for real estate agents. Every client taught me what businesses actually need. This wasn't just tuition money—it was my real education.
+              To pay for college, he started building custom software for healthcare clinics and websites for real estate agents. That freelance hustle turned out to be more valuable than any course—it taught him what businesses actually needed, not what textbooks said they should need.
             </p>
           </div>
 
@@ -91,10 +91,10 @@ export default function FounderStory() {
           <div className="mb-24">
             <p className="text-xs uppercase tracking-widest text-gray-400 mb-4">2018</p>
             <h2 className="text-2xl sm:text-3xl font-light text-gray-900 mb-6">
-              First failure
+              First startup, first lessons
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed">
-              Rainbow—a compatibility app. We raised $150K, hit 80,000 monthly users. But we couldn't find product-market fit. It hurt. But failure teaches if you're willing to listen.
+              Rainbow was a compatibility app designed to connect people based on shared interests. The team raised $150K and grew to 80,000 monthly active users. But product-market fit remained elusive, and the capital ran out before they could find it. It was a painful lesson in timing and market saturation.
             </p>
           </div>
 
@@ -102,10 +102,10 @@ export default function FounderStory() {
           <div className="mb-24">
             <p className="text-xs uppercase tracking-widest text-gray-400 mb-4">2019</p>
             <h2 className="text-2xl sm:text-3xl font-light text-gray-900 mb-6">
-              First exit
+              Something that worked
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed">
-              CompareAI was born from helping a client. Insurance adjustors spent days comparing hundreds of line items. I built a tool that did it in minutes. Grew to $21K MRR. Sold it in 2022.
+              CompareAI came from a real problem. An insurance adjustor client was spending days manually comparing hundreds of line items in property claims. Nick built a tool that reduced that to minutes. It grew to $21K MRR and was sold in 2022 to a claims adjustor group.
             </p>
           </div>
 
@@ -113,13 +113,13 @@ export default function FounderStory() {
           <div className="mb-24">
             <p className="text-xs uppercase tracking-widest text-gray-400 mb-4">2022</p>
             <h2 className="text-2xl sm:text-3xl font-light text-gray-900 mb-6">
-              Latin America
+              Central America
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-6">
-              Took the exit money and bet it on electric scooters in Central America. $120K MRR in 11 months. Then reality hit—government restrictions, market size concerns, no VC appetite.
+              With capital from the exit, Nick raised a $300K pre-seed to build a mobility startup in Central America. The team hit $120K MRR in 11 months—but the market was too small, government regulations were unpredictable, and venture capital wasn't interested in the region.
             </p>
             <p className="text-lg text-gray-600 leading-relaxed">
-              We pivoted to delivery. Got acquired by a Caribbean grocery chain.
+              They pivoted to delivery logistics. A Caribbean grocery chain eventually acquired the team.
             </p>
           </div>
 
@@ -127,13 +127,13 @@ export default function FounderStory() {
           <div className="mb-24">
             <p className="text-xs uppercase tracking-widest text-gray-400 mb-4">2023</p>
             <h2 className="text-2xl sm:text-3xl font-light text-gray-900 mb-6">
-              The insight
+              A new perspective
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-6">
-              I married a dentist. She became my co-founder and my window into healthcare.
+              Nick married a dentist who joined as co-founder. Working alongside her in dental practices revealed a pattern: most clinics are run by skilled clinicians with little business training. They don't have CFOs. They struggle to grow. And private equity has noticed—rolling independent practices into DSOs with promises of operational efficiency.
             </p>
             <p className="text-lg text-gray-600 leading-relaxed">
-              Most dental clinics are run by brilliant doctors with zero business experience. They lack CFOs. They lack talent to help them grow. Private equity noticed—rolling them into DSOs with promises of efficiency.
+              The problem wasn't unique to dental. Real estate agents were losing deals because they couldn't respond fast enough. Enterprises were losing money because data lived in silos across departments.
             </p>
           </div>
 
@@ -144,7 +144,7 @@ export default function FounderStory() {
       <section className="py-20 sm:py-32 bg-gray-50">
         <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center">
           <blockquote className="text-2xl sm:text-3xl lg:text-4xl font-light text-gray-900 leading-relaxed">
-            "The problem isn't just dental. Real estate agents lose deals because they can't respond fast enough. Enterprises lose millions because information is fragmented."
+            "Over $30B is lost annually in healthcare alone due to patient retention issues, unscheduled treatments, and no-shows. That's the problem we're solving."
           </blockquote>
         </div>
       </section>
@@ -157,10 +157,10 @@ export default function FounderStory() {
             Building Grunt AI
           </h2>
           <p className="text-lg text-gray-600 leading-relaxed mb-6">
-            Over $30B is lost annually in healthcare alone due to patient retention issues, unscheduled treatments, and no-shows.
+            The team raised their first round of institutional venture capital and launched Grunt AI—a platform designed to help businesses capture opportunities they're currently missing.
           </p>
           <p className="text-lg text-gray-600 leading-relaxed mb-12">
-            We raised our first round of professional venture capital. Now we're getting pulled into multiple industries—because missed opportunities aren't just a healthcare problem.
+            What started as a healthcare focus has expanded. Businesses across industries have the same fundamental problem: fragmented information and too few people to respond to every opportunity.
           </p>
 
           <div className="flex flex-wrap gap-4">
