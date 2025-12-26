@@ -30,8 +30,8 @@ export function FooterGeneral({
                 <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
               </div>
               <div className="flex items-center space-x-1">
-                <span className="text-lg sm:text-xl font-bold">Sales AI</span>
-                <span className="text-xs sm:text-sm text-gray-400 font-medium">by Grunt</span>
+                <span className="text-lg sm:text-xl font-bold">Grunt</span>
+                <span className="text-xs sm:text-sm text-gray-400 font-medium">by Move Technologies</span>
               </div>
             </div>
             <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
