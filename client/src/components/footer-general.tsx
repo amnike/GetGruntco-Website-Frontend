@@ -39,68 +39,56 @@ export function FooterGeneral({
             </p>
           </div>
 
-          {/* Product */}
+          {/* Solutions */}
           <div>
-            <h3 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">Product</h3>
+            <h3 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">Solutions</h3>
             <ul className="space-y-2 sm:space-y-3">
-              <li>
-                <button 
-                  onClick={onScrollToDemo}
-                  className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
-                >
-                  Demo
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={onScrollToPricing}
-                  className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
-                >
-                  Pricing
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={onScrollToIntegrations}
-                  className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
-                >
-                  Integrations
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={onScrollToFAQ}
-                  className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
-                >
-                  FAQ
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Industries */}
-          <div>
-            <h3 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">Industries</h3>
-            <ul className="space-y-2 sm:space-y-3">
-              <li>
-                <Link href="/restaurants" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
-                  Restaurants
-                </Link>
-              </li>
               <li>
                 <Link href="/real-estate" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
                   Real Estate
                 </Link>
               </li>
               <li>
-                <Link href="/" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                <Link href="/health-care" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
                   Healthcare
                 </Link>
               </li>
               <li>
-                <Link href="/resellers" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
-                  White Label
+                <Link href="/assistant" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  Internal Assistant
                 </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Resources */}
+          <div>
+            <h3 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">Resources</h3>
+            <ul className="space-y-2 sm:space-y-3">
+              <li>
+                <Link href="/case-study-airline" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  Founders Story
+                </Link>
+              </li>
+              <li>
+                <Link href="/case-studies" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  Case Studies
+                </Link>
+              </li>
+              <li>
+                <Link href="/integrations" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  Integrations
+                </Link>
+              </li>
+              <li>
+                <a 
+                  href="https://calendly.com/grunt-ai/demo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
+                >
+                  Schedule Demo
+                </a>
               </li>
             </ul>
           </div>
@@ -111,27 +99,16 @@ export function FooterGeneral({
             <ul className="space-y-2 sm:space-y-3">
               <li>
                 <a 
-                  href="mailto:support@grunt.co"
+                  href="mailto:nick@getgrunt.co"
                   className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
                 >
-                  Contact Us
+                  Speak With Us
                 </a>
               </li>
               <li>
-                <a 
-                  href="mailto:help@grunt.co"
-                  className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
-                >
+                <Link href="/help-center" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
                   Help Center
-                </a>
-              </li>
-              <li>
-                <button 
-                  onClick={onScrollToTestimonials}
-                  className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
-                >
-                  Customer Stories
-                </button>
+                </Link>
               </li>
               <li>
                 <a 
@@ -140,7 +117,7 @@ export function FooterGeneral({
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
                 >
-                  System Status
+                  Systems Status
                 </a>
               </li>
             </ul>
