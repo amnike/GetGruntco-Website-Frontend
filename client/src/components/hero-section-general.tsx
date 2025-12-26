@@ -8,9 +8,9 @@ export function HeroSectionGeneral({ onScrollToDemo, onScrollToPricing }: HeroSe
     <section className="pt-32 pb-16 lg:pt-40 lg:pb-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-gray-900 tracking-tight leading-tight mb-6">
-          Tools to help your{" "}
+          AI Sales Agents That Work{" "}
           <span className="relative inline-block">
-            <span className="relative z-10">business grow</span>
+            <span className="relative z-10">24/7</span>
             <svg 
               className="absolute -bottom-2 left-0 w-full h-4 z-0" 
               viewBox="0 0 300 12" 
@@ -29,7 +29,7 @@ export function HeroSectionGeneral({ onScrollToDemo, onScrollToPricing }: HeroSe
         </h1>
 
         <p className="text-lg sm:text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed">
-          We build ready to use tools to solve challenges that prevents your business from growing.
+          Capture every customer opportunity across all platforms with AI-powered sales agents that never sleep, never miss a lead, and always close.
         </p>
       </div>
     </section>
