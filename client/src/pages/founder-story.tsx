@@ -16,7 +16,7 @@ export default function FounderStory() {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-32 sm:pt-40 pb-12 sm:pb-16">
+      <section className="pt-32 sm:pt-40 pb-6 sm:pb-8">
         <div className="max-w-5xl mx-auto px-6 sm:px-8">
           <div className="grid lg:grid-cols-5 gap-12 items-start">
             <div className="lg:col-span-3 order-2 lg:order-1">
@@ -43,7 +43,7 @@ export default function FounderStory() {
       </section>
 
       {/* Bio */}
-      <section className="py-12 sm:py-16">
+      <section className="pt-4 sm:pt-6 pb-12 sm:pb-16">
         <div className="max-w-3xl mx-auto px-6 sm:px-8">
           
           <div className="space-y-8 text-lg text-gray-600 leading-relaxed">
