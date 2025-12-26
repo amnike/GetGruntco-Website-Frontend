@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight, Plane, Clock, AlertTriangle, Users, DollarSign, 
 import evidenceEmailPath from "@assets/Frame_1_1766708604033.png";
 import evidenceEmail2Path from "@assets/Frame_2_1766709339138.png";
 import evidenceEmail3Path from "@assets/Frame_4_1766710084989.png";
+import evidenceDueDiligencePath from "@assets/image_1766710200433.png";
 
 export default function CaseStudyAirline() {
   useEffect(() => {
@@ -141,7 +142,35 @@ export default function CaseStudyAirline() {
                   </div>
                 </div>
                 
-                {/* Evidence Document 1 */}
+                {/* Evidence Document 1 - Due Diligence */}
+                <div className="mt-8">
+                  <div className="flex items-start gap-2 mb-4">
+                    <FileText className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <p className="text-sm text-amber-800 leading-relaxed">
+                      They did their due diligence before booking the ticket to ensure they could travel without issues.
+                    </p>
+                  </div>
+                  <div className="relative">
+                    <div className="absolute -inset-1 bg-gradient-to-r from-amber-200 via-amber-100 to-amber-200 rounded-lg opacity-50 blur-sm"></div>
+                    <div className="relative bg-white rounded-lg p-3 border-2 border-amber-300 shadow-lg transform rotate-[0.3deg]">
+                      <div className="absolute top-2 right-2 bg-red-500 text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
+                        Exhibit A
+                      </div>
+                      <img 
+                        src={evidenceDueDiligencePath}
+                        alt="Email confirming visa eligibility from Egyptian Consulate"
+                        className="w-full rounded opacity-95"
+                      />
+                      <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-white to-transparent"></div>
+                    </div>
+                    <div className="absolute -bottom-2 -right-2 w-16 h-16 bg-amber-200/30 rounded-full blur-xl"></div>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-4 italic text-center">
+                    Redacted to protect current client reputation
+                  </p>
+                </div>
+
+                {/* Evidence Document 2 - Airline Response */}
                 <div className="mt-8">
                   <div className="flex items-start gap-2 mb-4">
                     <FileText className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
@@ -153,7 +182,7 @@ export default function CaseStudyAirline() {
                     <div className="absolute -inset-1 bg-gradient-to-r from-amber-200 via-amber-100 to-amber-200 rounded-lg opacity-50 blur-sm"></div>
                     <div className="relative bg-white rounded-lg p-3 border-2 border-amber-300 shadow-lg transform rotate-[-0.5deg]">
                       <div className="absolute top-2 right-2 bg-red-500 text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
-                        Exhibit A
+                        Exhibit B
                       </div>
                       <img 
                         src={evidenceEmail2Path}
@@ -169,7 +198,7 @@ export default function CaseStudyAirline() {
                   </p>
                 </div>
 
-                {/* Evidence Document 2 */}
+                {/* Evidence Document 3 - Visa Company */}
                 <div className="mt-8">
                   <div className="flex items-start gap-2 mb-4">
                     <FileText className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
@@ -181,7 +210,7 @@ export default function CaseStudyAirline() {
                     <div className="absolute -inset-1 bg-gradient-to-r from-amber-200 via-amber-100 to-amber-200 rounded-lg opacity-50 blur-sm"></div>
                     <div className="relative bg-white rounded-lg p-3 border-2 border-amber-300 shadow-lg transform rotate-[0.5deg]">
                       <div className="absolute top-2 right-2 bg-red-500 text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
-                        Exhibit B
+                        Exhibit C
                       </div>
                       <img 
                         src={evidenceEmailPath}
@@ -197,7 +226,7 @@ export default function CaseStudyAirline() {
                   </p>
                 </div>
 
-                {/* Evidence Document 3 */}
+                {/* Evidence Document 4 - Closed Ticket */}
                 <div className="mt-8">
                   <div className="flex items-start gap-2 mb-4">
                     <FileText className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
@@ -209,7 +238,7 @@ export default function CaseStudyAirline() {
                     <div className="absolute -inset-1 bg-gradient-to-r from-amber-200 via-amber-100 to-amber-200 rounded-lg opacity-50 blur-sm"></div>
                     <div className="relative bg-white rounded-lg p-3 border-2 border-amber-300 shadow-lg transform rotate-[-0.3deg]">
                       <div className="absolute top-2 right-2 bg-red-500 text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
-                        Exhibit C
+                        Exhibit D
                       </div>
                       <img 
                         src={evidenceEmail3Path}
