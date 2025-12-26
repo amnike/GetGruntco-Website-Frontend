@@ -54,11 +54,11 @@ export default function FounderStory() {
           <div className="space-y-8 text-lg text-gray-600 leading-relaxed">
             
             <p>
-              Nick is a two-time founder with over 15 years of experience building software. He started writing code as a teenager in the Caribbean—building community websites, experimenting with hardware, and taking on freelance projects long before he had any formal training.
+              Nick is a two-time founder with over 15 years of experience building software. He started writing code as a teenager in the Caribbean, building community websites, experimenting with hardware, and taking on freelance projects long before he had any formal training.
             </p>
 
             <p>
-              At 19, he moved to Canada and enrolled in college. To pay tuition, he built custom software for healthcare clinics and websites for real estate agents. That work gave him a firsthand look at how small businesses actually operate—and where they struggle.
+              At 19, he moved to Canada and enrolled in college. To pay tuition, he built custom software for healthcare clinics and websites for real estate agents. That work gave him a firsthand look at how small businesses actually operate and where they struggle.
             </p>
 
             <p>
@@ -70,15 +70,15 @@ export default function FounderStory() {
             </p>
 
             <p>
-              Nick married a dentist who later joined as co-founder. Working alongside her in dental practices, he saw a pattern that defined the next chapter: highly skilled practitioners drowning in operations they were never trained to manage. Most solo practices don't have a CFO, a marketing team, or the infrastructure to grow. Private equity has taken notice—rolling these practices into DSOs at scale.
+              Nick married a dentist and onboarded her employer as a client. That's when he realized most dentists don't have business experience. They just want to be dentists. Private equity was catching on quickly, buying up DSOs and rolling solo clinics under them. These doctors were spending thousands on business coaching just to learn how to grow their practice.
             </p>
 
             <p>
-              But the problem wasn't unique to healthcare. Real estate agents were losing deals because they couldn't respond fast enough. Large organizations were bleeding money because critical information lived in silos across departments. The common thread was clear: businesses lose when they can't act on information quickly.
+              So the team started building software that uses AI to give them the tools and insights they need to grow their business. The problem wasn't unique to healthcare. Real estate agents were losing deals because they couldn't respond fast enough. Large organizations were bleeding money because critical information lived in silos across departments.
             </p>
 
             <p>
-              That insight led to Grunt AI. The company raised its first round of institutional venture capital and now serves businesses across healthcare, real estate, and enterprise—helping them capture opportunities they'd otherwise miss.
+              That insight led to Grunt AI. The company raised its first round of institutional venture capital and now serves businesses across healthcare, real estate, and enterprise, helping them capture opportunities they'd otherwise miss.
             </p>
 
           </div>
