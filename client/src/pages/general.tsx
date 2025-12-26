@@ -55,17 +55,11 @@ export default function General() {
               data-testid="card-healthcare"
             >
               <div className="mb-6">
-                <div className="flex items-center gap-3 mb-3">
+                <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center">
                     <HeartPulse className="w-5 h-5 text-red-600" />
                   </div>
                   <h3 className="text-xl font-semibold text-gray-900">Health Care</h3>
-                </div>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <span className="text-xs px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full">Patient Reactivation</span>
-                  <span className="text-xs px-3 py-1 bg-blue-50 text-blue-700 rounded-full">No Show Detection</span>
-                  <span className="text-xs px-3 py-1 bg-purple-50 text-purple-700 rounded-full">Unscheduled Treatments</span>
-                  <span className="text-xs px-3 py-1 bg-orange-50 text-orange-700 rounded-full">Unfinished Treatments</span>
                 </div>
                 <p className="text-gray-600 text-sm leading-relaxed mb-6">
                   Platform to help teams at hospitals and dental clinics struggling with patient churn, low case acceptance, no shows, high unscheduled and unfinished treatments.
