@@ -30,7 +30,7 @@ export function Navbar({ onScrollToDemo }: NavbarProps) {
                 <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
               </div>
               <div className="flex items-center space-x-1">
-                <span className="text-lg sm:text-xl font-bold text-gray-900">Grunt</span>
+                <span className="text-lg sm:text-xl font-bold text-gray-900">Grunt AI</span>
                 <span className="text-xs sm:text-sm text-gray-500 font-medium">by Move Technologies</span>
               </div>
             </Link>
