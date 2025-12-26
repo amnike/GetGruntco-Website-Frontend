@@ -151,7 +151,7 @@ export default function HealthCare() {
             Ready to Transform Your Business?
           </h2>
           <p className="text-xl mb-8 text-green-100">
-            Join thousands of businesses using AI to never miss a customer again
+            Join thousands of businesses that never miss a customer
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">

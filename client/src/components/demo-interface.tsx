@@ -426,7 +426,7 @@ export function DemoInterface() {
                 <div>
                   <p className="font-semibold text-blue-900 mb-1">You're Now the Patient!</p>
                   <p className="text-sm text-blue-700 mb-3">
-                    Our AI agent will interact with you as if you're a real patient. Experience firsthand how we engage, educate, and convert prospects into appointments.
+                    Our sales agent will interact with you as if you're a real patient. Experience firsthand how we engage, educate, and convert prospects into appointments.
                   </p>
                   <p className="text-xs text-blue-600 font-medium">
                     This is exactly how your patients will experience our service.
@@ -481,7 +481,7 @@ export function DemoInterface() {
               <div>
                 <p className="font-semibold text-gray-900 mb-1">You're Now the Patient!</p>
                 <p className="text-sm text-gray-600">
-                  Experience our AI agent from a real patient's perspective
+                  Experience our sales agent from a real patient's perspective
                 </p>
               </div>
             </div>
@@ -494,7 +494,7 @@ export function DemoInterface() {
                 <ul className="text-sm text-blue-700 space-y-1">
                   <li>• Click "Open WhatsApp" to send your message</li>
                   <li>• Act as a real patient seeking dental care</li>
-                  <li>• Our AI will respond just like it would to your patients</li>
+                  <li>• We respond just like we would to your patients</li>
                   <li>• Experience the full conversation flow</li>
                 </ul>
               </div>

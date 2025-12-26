@@ -22,7 +22,7 @@ export const translations = {
     'problem-3-title': 'Dormant Patients',
     'problem-3-desc': 'Have thousands of patients in your patient database but less than 50% actively showing up',
     'demo-title': 'Test It Yourself!',
-    'demo-subtitle': 'Choose a demo path below to see how our AI agent converts inquiries into booked appointments',
+    'demo-subtitle': 'Choose a demo path below to see how our sales agent works',
     'inbound-title': 'Inbound Demo',
     'inbound-desc': 'Watch how our agent turns inbound inquiries into confirmed appointments and sales.',
     'try-inbound': 'Try Inbound Demo',

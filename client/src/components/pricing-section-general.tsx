@@ -17,7 +17,7 @@ export function PricingSectionGeneral() {
       features: [
         "1,000 conversations/month",
         "WhatsApp & SMS integration",
-        "Basic AI responses",
+        "Smart responses",
         "Email support",
         "Dashboard analytics"
       ],
@@ -33,7 +33,7 @@ export function PricingSectionGeneral() {
       features: [
         "5,000 conversations/month",
         "All platform integrations",
-        "Advanced AI with learning",
+        "Advanced learning",
         "Priority support",
         "Custom workflows",
         "Lead scoring",
@@ -53,7 +53,7 @@ export function PricingSectionGeneral() {
         "Custom integrations",
         "Dedicated account manager",
         "24/7 phone support",
-        "Custom AI training",
+        "Custom training",
         "White-label option",
         "API access",
         "Multiple team seats"
@@ -72,7 +72,7 @@ export function PricingSectionGeneral() {
             Simple, Transparent Pricing
           </Badge>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4 sm:mb-6">
-            Choose Your AI Sales Agent Plan
+            Choose Your Plan
           </h2>
           <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
             No setup fees, no long-term contracts. Start free and scale as you grow.

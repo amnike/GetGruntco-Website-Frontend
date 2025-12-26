@@ -15,24 +15,24 @@ export function FAQSectionGeneral() {
 
   const faqs = [
     {
-      question: "How does the AI sales agent work?",
-      answer: "Our AI connects to your business across WhatsApp, Instagram, Facebook, SMS, and other platforms. It uses advanced natural language processing to understand customer inquiries and provides instant, accurate responses based on your business information, products, and services."
+      question: "How does the sales agent work?",
+      answer: "Our agent connects to your business across WhatsApp, Instagram, Facebook, SMS, and other platforms. It understands customer inquiries and provides instant, accurate responses based on your business information, products, and services."
     },
     {
-      question: "What platforms does Sales AI support?",
-      answer: "Sales AI works with WhatsApp Business, Instagram Direct Messages, Facebook Messenger, SMS, website live chat, and more. We're constantly adding new platforms based on customer requests."
+      question: "What platforms do you support?",
+      answer: "We work with WhatsApp Business, Instagram Direct Messages, Facebook Messenger, SMS, website live chat, and more. We're constantly adding new platforms based on customer requests."
     },
     {
       question: "How quickly can I get started?",
-      answer: "You can be up and running in under 5 minutes. Simply connect your messaging platforms, upload your business information, and our AI will start handling customer conversations immediately. No technical skills required."
+      answer: "You can be up and running in under 5 minutes. Simply connect your messaging platforms, upload your business information, and we'll start handling customer conversations immediately. No technical skills required."
     },
     {
-      question: "Can the AI handle complex business-specific questions?",
-      answer: "Yes! Our AI learns about your specific business, products, services, policies, and procedures. It can handle pricing inquiries, appointment scheduling, product recommendations, and even complex troubleshooting - all tailored to your business."
+      question: "Can you handle complex business-specific questions?",
+      answer: "Yes! Our system learns about your specific business, products, services, policies, and procedures. It can handle pricing inquiries, appointment scheduling, product recommendations, and even complex troubleshooting - all tailored to your business."
     },
     {
-      question: "What if the AI can't answer a question?",
-      answer: "When the AI encounters a question it can't confidently answer, it seamlessly transfers the conversation to a human team member while providing full context of the conversation. This ensures no customer inquiry goes unanswered."
+      question: "What if a question can't be answered?",
+      answer: "When we encounter a question that can't be confidently answered, the conversation seamlessly transfers to a human team member with full context. This ensures no customer inquiry goes unanswered."
     },
     {
       question: "Is my customer data secure?",
@@ -43,12 +43,12 @@ export function FAQSectionGeneral() {
       answer: "Our plans start at $97/month for small businesses with basic needs. We offer transparent pricing with no setup fees, no long-term contracts, and a 7-day free trial. Pricing scales with your business size and needs."
     },
     {
-      question: "Can I customize the AI's responses?",
-      answer: "Yes! You can train the AI on your brand voice, customize responses, set up specific workflows, and even create industry-specific conversation paths. The AI adapts to match your business personality."
+      question: "Can I customize the responses?",
+      answer: "Yes! You can train on your brand voice, customize responses, set up specific workflows, and even create industry-specific conversation paths. The system adapts to match your business personality."
     },
     {
-      question: "What kind of businesses use Sales AI?",
-      answer: "Sales AI works for any business that communicates with customers - restaurants, retail stores, service businesses, healthcare practices, real estate agencies, e-commerce stores, and more. If you have customers, Sales AI can help."
+      question: "What kind of businesses use Grunt?",
+      answer: "We work for any business that communicates with customers - restaurants, retail stores, service businesses, healthcare practices, real estate agencies, e-commerce stores, and more. If you have customers, we can help."
     },
     {
       question: "Do you offer support and training?",
@@ -68,7 +68,7 @@ export function FAQSectionGeneral() {
             Frequently Asked Questions
           </h2>
           <p className="text-lg sm:text-xl text-gray-600">
-            Everything you need to know about Sales AI
+            Everything you need to know about Grunt
           </p>
         </div>
 
@@ -113,7 +113,7 @@ export function FAQSectionGeneral() {
               Still have questions?
             </h3>
             <p className="text-gray-600 text-sm sm:text-base mb-6">
-              Our team is here to help you get started with Sales AI
+              Our team is here to help you get started
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
