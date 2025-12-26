@@ -52,11 +52,14 @@ export function Footer({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-4 gap-8">
           <div>
-            <div className="flex items-center space-x-3 mb-4" dir="ltr">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <MessageSquare className="text-white w-5 h-5" />
+            <div className="flex items-center space-x-2 sm:space-x-3 mb-4" dir="ltr">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center">
+                <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <span className="text-lg font-bold">{t("brand")}</span>
+              <div className="flex items-center space-x-1">
+                <span className="text-lg sm:text-xl font-bold">Grunt AI</span>
+                <span className="text-xs sm:text-sm text-gray-400 font-medium">by Move Technologies</span>
+              </div>
             </div>
             <p className="text-gray-400">
               {t("footer-description")}

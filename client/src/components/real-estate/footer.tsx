@@ -20,11 +20,14 @@ export function RealEstateFooter({
           {/* Company Info */}
           <div className="col-span-1 md:col-span-2">
             <div className="mb-4">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
-                  <MessageSquare className="text-white w-6 h-6" />
+              <div className="flex items-center space-x-2 sm:space-x-3">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center">
+                  <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
                 </div>
-                <span className="text-2xl font-bold">SalesAgent AI</span>
+                <div className="flex items-center space-x-1">
+                  <span className="text-lg sm:text-xl font-bold">Grunt AI</span>
+                  <span className="text-xs sm:text-sm text-gray-400 font-medium">by Move Technologies</span>
+                </div>
               </div>
             </div>
             <p className="text-gray-400 mb-4 max-w-md">
