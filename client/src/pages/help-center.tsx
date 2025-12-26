@@ -1,5 +1,5 @@
 import { Navbar } from "@/components/navbar-general";
-import { ChevronDown, ChevronRight, MessageSquare, Shield, Zap, Users, Phone, Download, FileText, Settings, Globe, CreditCard, BarChart } from "lucide-react";
+import { ChevronDown, MessageSquare, Shield, Zap, Users, Settings, Globe, CreditCard, BarChart, HeartPulse, Home, Building2, HelpCircle } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
 import { ContactModal } from "@/components/contact-modal";
@@ -11,315 +11,284 @@ interface FAQItem {
   category: string;
 }
 
-const popularQuestions: FAQItem[] = [
+interface Product {
+  id: string;
+  name: string;
+  icon: typeof HeartPulse;
+  color: string;
+  bgColor: string;
+  description: string;
+  href: string;
+}
+
+const products: Product[] = [
   {
-    id: "ai-vs-human",
-    question: "Won't customers know they're talking to AI instead of a real person?",
-    answer: "We're not replacing you - we're empowering you. The AI is designed to do the selling for you to get customers lined up for you to pull the trigger. You have full control of every conversation and can take it over whenever you want. This is built to sell your products and services for you even when you're too busy traveling, sleeping, or taking personal time off. You just sit back and watch your AI agents sell to hundreds of potential customers at once, sounding exactly like the best version of yourself.",
-    category: "Popular"
+    id: "healthcare",
+    name: "Healthcare",
+    icon: HeartPulse,
+    color: "text-red-600",
+    bgColor: "bg-red-100",
+    description: "For dental practices, clinics, and healthcare providers",
+    href: "/health-care"
   },
   {
-    id: "replace-human-touch",
-    question: "Can AI really replace the human touch my customers expect?",
-    answer: "Sales AI doesn't replace human connection - it enhances it. The AI handles initial inquiries, qualifies leads, and books appointments so you can focus your human time on high-value conversations and closing deals. You can take over any conversation at any time. Think of it as your most reliable team member who handles the repetitive work so you can focus on building relationships.",
-    category: "Popular"
+    id: "real-estate",
+    name: "Real Estate",
+    icon: Home,
+    color: "text-green-600",
+    bgColor: "bg-green-100",
+    description: "For real estate agents, brokers, and property teams",
+    href: "/real-estate"
   },
   {
-    id: "ai-mistakes",
-    question: "What if the AI makes mistakes or says something wrong?",
-    answer: "Our AI is trained specifically for your business with your approved responses. You can review and update all AI responses before launch. The AI stays within defined guidelines and escalates complex situations to you. You can monitor all conversations in real-time and jump in anytime. We also provide continuous optimization to improve responses based on your feedback.",
-    category: "Popular"
-  },
-  {
-    id: "too-expensive",
-    question: "Isn't this just another expensive tool I don't really need?",
-    answer: "Consider this: how much revenue do you lose from missed calls, delayed responses, and leads that go cold? Most businesses see ROI within the first month. You're not buying a tool - you're hiring a sales team member who works 24/7 for less than minimum wage, never takes breaks, and consistently follows your sales process. The real question is: can you afford NOT to capture every opportunity?",
-    category: "Popular"
-  },
-  {
-    id: "too-complicated",
-    question: "I'm not tech-savvy. Will this be too complicated for me?",
-    answer: "If you can use WhatsApp, you can use our platform. We handle all the technical setup, integration, and training. You get a simple dashboard that's as easy as checking your messages. Our team provides hands-on setup, training, and ongoing support. You don't need any technical knowledge - we make it completely turnkey for you.",
-    category: "Popular"
-  },
-  {
-    id: "lose-control",
-    question: "I don't want to lose control of my customer conversations.",
-    answer: "You maintain complete control. You can monitor all conversations, update responses anytime, take over any chat instantly, and set exactly what the AI can and cannot do. You get real-time notifications for important conversations. The AI follows your rules and escalates when needed. It's like having an assistant who asks for guidance - you're always in charge.",
-    category: "Popular"
-  },
-  {
-    id: "customers-prefer-humans",
-    question: "My customers prefer talking to real people, not robots.",
-    answer: "Your customers prefer getting quick, helpful answers to their questions. When they message at 9 PM and get instant help booking their appointment, they're thrilled. The AI doesn't replace human interaction - it makes sure humans are available when customers actually need them. Many customers actually prefer the efficiency and availability of AI for simple inquiries.",
-    category: "Popular"
-  },
-  {
-    id: "what-if-breaks",
-    question: "What happens if the system goes down or breaks?",
-    answer: "We have enterprise-grade reliability with 99.9% uptime. If there's ever an issue, messages automatically route to you directly so you never miss anything. We monitor the system 24/7 and have instant backup systems. You also get real-time alerts if anything needs attention. Your business never stops, even if technology hiccups.",
-    category: "Popular"
-  },
-  {
-    id: "need-speak-person",
-    question: "I need to speak with someone before making this decision.",
-    answer: "We understand this is an important decision for your business. While our Help Center answers most questions, you can always contact our team directly. However, many business owners find they get faster answers here and can try our demo immediately to see exactly how it works for their industry. Why not try the demo first, then contact us with any specific questions?",
-    category: "Popular"
-  },
-  {
-    id: "too-busy-learn",
-    question: "I'm too busy running my business to learn another system.",
-    answer: "That's exactly why you need this. You're too busy to manually respond to every inquiry, but too busy to miss opportunities. Setup takes one conversation with our team - we do everything for you. Once it's running, it saves you hours every week by handling repetitive customer questions automatically. It's designed for busy business owners who want results without the work.",
-    category: "Popular"
+    id: "internal-assistant",
+    name: "Internal Assistant",
+    icon: Building2,
+    color: "text-amber-600",
+    bgColor: "bg-amber-100",
+    description: "For enterprise teams and internal knowledge management",
+    href: "/assistant"
   }
 ];
 
-const faqData: FAQItem[] = [
-  // What is Grunt
+const healthcareFAQs: FAQItem[] = [
   {
-    id: "what-is-grunt",
-    question: "What is Sales AI by Grunt?",
-    answer: "Sales AI by Grunt is an intelligent WhatsApp automation platform that acts as your 24/7 sales representative. It engages with potential customers, qualifies leads, books appointments, and follows up automatically using advanced AI technology. Think of it as having a dedicated sales team member who never sleeps, never takes sick days, and consistently follows your sales process.",
+    id: "hc-what-is",
+    question: "What does Grunt do for healthcare practices?",
+    answer: "Grunt acts as your 24/7 patient communication assistant. It reactivates dormant patients, books appointments, answers common questions about treatments and insurance, detects potential no-shows before they happen, and follows up on unfinished treatment plans - all automatically.",
     category: "Getting Started"
   },
   {
-    id: "how-it-works",
-    question: "How does Sales AI by Grunt work?",
-    answer: "Our AI integrates directly with your business WhatsApp number. When customers message you, our AI responds instantly using your customized sales scripts and knowledge base. It can handle inquiries, book appointments in your calendar, collect customer information, send follow-up messages, and escalate complex issues to you when needed. The AI learns from every conversation to get better over time.",
+    id: "hc-patient-reactivation",
+    question: "How does patient reactivation work?",
+    answer: "We analyze your patient database to identify patients who haven't visited in a while or have unfinished treatments. Then we reach out via WhatsApp, SMS, or email with personalized messages to bring them back. Many practices recover tens of thousands of dollars in the first month.",
     category: "Getting Started"
   },
   {
-    id: "what-makes-different",
-    question: "What makes Sales AI by Grunt different from other AI solutions?",
-    answer: "Unlike generic chatbots, Sales AI by Grunt is specifically built for sales. We focus on converting conversations into revenue. Our AI understands sales psychology, can handle objections, knows when to be persistent vs. when to back off, and seamlessly integrates with WhatsApp - the platform your customers are already using. Plus, you get dedicated support and industry-specific customization.",
-    category: "Getting Started"
+    id: "hc-no-show-detection",
+    question: "How do you detect no-shows before they happen?",
+    answer: "We monitor patient engagement patterns and communication signals to identify appointments at risk of being missed. When we detect a potential no-show, we proactively reach out to confirm or reschedule, reducing empty chair time significantly.",
+    category: "Features"
   },
   {
-    id: "industries-supported",
-    question: "What industries do you support?",
-    answer: "We specialize in service-based businesses including dental practices, real estate agents, restaurants, home services, consultants, coaches, and many more. Each industry gets customized AI responses, specific sales workflows, and industry-relevant features. If you don't see your industry listed, contact us - we can customize the AI for almost any business type.",
-    category: "Getting Started"
+    id: "hc-insurance-questions",
+    question: "Can it handle insurance and pricing questions?",
+    answer: "Yes! The system can explain coverage, check eligibility, break down costs, and present payment plan options. This removes a major barrier to treatment acceptance by giving patients clear, instant answers about affordability.",
+    category: "Features"
   },
+  {
+    id: "hc-hipaa",
+    question: "Is it HIPAA compliant?",
+    answer: "Yes, we take patient privacy seriously. Our platform is built with HIPAA compliance in mind, with enterprise-grade encryption, secure data handling, and proper safeguards for protected health information.",
+    category: "Security"
+  },
+  {
+    id: "hc-pms-integration",
+    question: "Does it integrate with my practice management system?",
+    answer: "We integrate with most major PMS platforms including Dentrix, Eaglesoft, Open Dental, and many others. This allows seamless appointment booking, patient data sync, and treatment plan access.",
+    category: "Technical"
+  },
+  {
+    id: "hc-treatment-followup",
+    question: "How does treatment follow-up work?",
+    answer: "When a patient leaves with an unscheduled treatment or incomplete plan, we automatically follow up with educational content about their recommended treatment, answer questions, address concerns, and make it easy to book their next appointment.",
+    category: "Features"
+  },
+  {
+    id: "hc-results",
+    question: "What results can I expect?",
+    answer: "Healthcare practices typically see: 30-50% reduction in no-shows, significant revenue recovery from dormant patients, higher treatment acceptance rates, and freed-up front desk time. Results vary based on practice size and patient database.",
+    category: "Results"
+  }
+];
 
-  // Technical Questions
+const realEstateFAQs: FAQItem[] = [
   {
-    id: "whatsapp-integration",
-    question: "How does the WhatsApp integration work?",
-    answer: "We integrate with WhatsApp Business API, which is the official business solution from WhatsApp. This ensures reliability, compliance, and access to advanced features. You can use your existing business number or get a new one. The integration is seamless - customers won't even know they're talking to AI initially, and you can take over any conversation at any time.",
+    id: "re-what-is",
+    question: "What does Grunt do for real estate agents?",
+    answer: "Grunt qualifies leads automatically, verifies buyer identity (with ID and selfie), gets documents signed digitally, and schedules property viewings - all before you spend a minute on the phone. You only talk to serious, verified buyers.",
+    category: "Getting Started"
+  },
+  {
+    id: "re-lead-qualification",
+    question: "How does lead qualification work?",
+    answer: "When a lead inquires about a property, we engage them in conversation to understand their timeline, budget, financing status, and buying criteria. Leads are scored so you know who's ready to buy and who's just browsing.",
+    category: "Features"
+  },
+  {
+    id: "re-identity-verification",
+    question: "How does identity verification work?",
+    answer: "Serious buyers verify themselves by uploading their ID (front and back) plus a selfie. This filters out time-wasters and ensures you're meeting with real, verified prospects. The whole process takes under 2 minutes on their phone.",
+    category: "Features"
+  },
+  {
+    id: "re-document-signing",
+    question: "Can it handle document signing?",
+    answer: "Yes! Once a lead is verified, they can sign buyer representation agreements and other documents right from their phone. You can add multiple documents and they'll sign them in sequence. No more chasing signatures.",
+    category: "Features"
+  },
+  {
+    id: "re-viewing-scheduling",
+    question: "How does viewing scheduling work?",
+    answer: "Verified buyers pick a time from your availability, synced with your calendar. No emails, no phone tag, no back-and-forth. You get a confirmed appointment with a verified buyer, complete with their contact details and preferences.",
+    category: "Features"
+  },
+  {
+    id: "re-calendar-sync",
+    question: "Does it sync with my calendar?",
+    answer: "Yes, we integrate with Google Calendar, Outlook, and Apple Calendar. Viewings appear automatically with all the lead details attached. Your schedule stays organized without manual entry.",
     category: "Technical"
   },
   {
-    id: "existing-number",
-    question: "Can I use my existing WhatsApp number?",
-    answer: "Yes! In most cases, you can use your existing WhatsApp Business number. We'll help you migrate it to WhatsApp Business API without losing your chat history or contacts. If you're currently using regular WhatsApp, we'll guide you through the upgrade process. You own your number and all your data throughout the process.",
+    id: "re-crm-integration",
+    question: "Does it integrate with my CRM?",
+    answer: "We integrate with popular real estate CRMs and can push lead data, conversation history, and qualification scores directly into your existing workflow. Ask us about your specific CRM.",
     category: "Technical"
   },
   {
-    id: "data-security",
-    question: "Is my data secure and private?",
-    answer: "Absolutely. We use enterprise-grade security with end-to-end encryption. Your customer data is stored securely and never shared with third parties. We're GDPR compliant and follow strict data protection protocols. You maintain full ownership of your customer data and can export it anytime. Our servers are hosted on secure cloud infrastructure with regular security audits.",
-    category: "Technical"
-  },
-  {
-    id: "ai-intelligence",
-    question: "How intelligent is the AI? Can it handle complex conversations?",
-    answer: "Our AI uses advanced natural language processing and is specifically trained for sales conversations. It can handle multiple topics, remember conversation context, manage objections, and adapt its tone based on customer responses. For complex issues it can't handle, it smoothly transfers to you with a full conversation summary. The AI continuously learns from your feedback and successful conversations.",
-    category: "Technical"
-  },
-  {
-    id: "languages-supported",
-    question: "What languages does the AI support?",
-    answer: "The AI currently supports English and Arabic, with more languages coming soon. It can automatically detect the customer's language and respond accordingly. For businesses serving multilingual customers, this eliminates language barriers and allows you to serve customers in their preferred language 24/7.",
-    category: "Technical"
-  },
-  {
-    id: "system-compatibility",
-    question: "What systems does it integrate with?",
-    answer: "Sales AI by Grunt integrates with popular calendar systems (Google Calendar, Outlook), CRM platforms, booking systems, and payment processors. We also offer webhook integrations for custom systems. If you have specific integration needs, our team can work with you to connect your existing tools seamlessly.",
-    category: "Technical"
-  },
+    id: "re-results",
+    question: "What results can I expect?",
+    answer: "Real estate professionals typically see: 70%+ reduction in time wasted on unqualified leads, faster time to first showing, higher conversion rates from showing to offer, and more commission from the same lead volume.",
+    category: "Results"
+  }
+];
 
-  // Setup and Implementation
+const internalAssistantFAQs: FAQItem[] = [
   {
-    id: "setup-time",
+    id: "ia-what-is",
+    question: "What is the Internal Assistant?",
+    answer: "The Internal Assistant unifies your company knowledge across HR, Sales, Finance, and Operations into one searchable, conversational interface. Employees get instant answers instead of hunting through documents or waiting for someone to respond.",
+    category: "Getting Started"
+  },
+  {
+    id: "ia-knowledge-sources",
+    question: "What knowledge sources can it access?",
+    answer: "We can connect to your existing documentation - Google Drive, Notion, Confluence, SharePoint, internal wikis, policy documents, and more. The assistant learns from all your sources and provides unified answers.",
+    category: "Features"
+  },
+  {
+    id: "ia-use-cases",
+    question: "What questions can employees ask?",
+    answer: "Anything your documents can answer: HR policies, benefits questions, sales playbooks, product specs, company procedures, onboarding info, IT troubleshooting guides, and more. If it's documented somewhere, employees can find it instantly.",
+    category: "Features"
+  },
+  {
+    id: "ia-onboarding",
+    question: "How does it help with onboarding?",
+    answer: "New hires can ask questions and get instant answers instead of constantly interrupting their manager or searching through unfamiliar systems. This dramatically accelerates time-to-productivity and reduces onboarding burden on existing staff.",
+    category: "Features"
+  },
+  {
+    id: "ia-security",
+    question: "How is company data secured?",
+    answer: "Enterprise-grade security with role-based access controls. Employees only see information they're authorized to access. All data is encrypted in transit and at rest. We never train on or share your company data.",
+    category: "Security"
+  },
+  {
+    id: "ia-setup",
     question: "How long does setup take?",
-    answer: "Basic setup takes 24-48 hours after you provide your business information. This includes WhatsApp integration, AI training with your business knowledge, and initial testing. Advanced customizations may take 3-5 business days. We handle all technical aspects - you just need to provide your business details, common customer questions, and preferred responses.",
+    answer: "Basic setup can be done in a few days. We connect to your knowledge sources, index your documents, and configure access controls. More complex deployments with multiple departments may take 1-2 weeks.",
     category: "Setup"
   },
   {
-    id: "what-need-provide",
-    question: "What information do I need to provide for setup?",
-    answer: "We need: your business details (services, pricing, location), common customer questions and your preferred answers, your appointment booking preferences, your sales process and typical customer journey, any specific terminology or industry jargon, and your brand voice/tone preferences. Our onboarding team guides you through this step-by-step.",
-    category: "Setup"
+    id: "ia-accuracy",
+    question: "How accurate are the answers?",
+    answer: "The assistant only answers based on your actual documentation and cites its sources. If it doesn't know something, it says so and can direct employees to the right person. This prevents hallucination and misinformation.",
+    category: "Features"
   },
   {
-    id: "technical-knowledge-required",
-    question: "Do I need technical knowledge to use this?",
-    answer: "Not at all! Sales AI by Grunt is designed for business owners, not tech experts. We handle all the technical setup, integration, and maintenance. You'll get a simple dashboard to monitor conversations, update AI responses, and view analytics. If you can use WhatsApp, you can use our platform.",
-    category: "Setup"
-  },
-  {
-    id: "customization-options",
-    question: "How do I customize the AI responses?",
-    answer: "You get a user-friendly dashboard where you can easily update AI responses, add new product information, modify pricing, change availability, and adjust the AI's personality. You can also set up different responses for different scenarios (new customers vs. returning customers, different services, etc.). Changes take effect immediately.",
-    category: "Setup"
-  },
+    id: "ia-results",
+    question: "What results can I expect?",
+    answer: "Companies typically see: 60-80% reduction in repetitive questions to HR/IT/managers, faster onboarding, improved policy compliance, and better knowledge retention. Employees spend less time searching and more time doing.",
+    category: "Results"
+  }
+];
 
-  // Pricing and Plans
+const generalFAQs: FAQItem[] = [
   {
-    id: "pricing-structure",
-    question: "What are your pricing options?",
-    answer: "We offer flexible pricing based on your business size and needs. Plans typically include a one-time setup fee and a monthly subscription. Pricing varies by industry and features included. All plans include unlimited conversations, 24/7 AI responses, analytics dashboard, and ongoing support. Contact us for custom pricing based on your specific requirements.",
+    id: "gen-pricing",
+    question: "What does Grunt cost?",
+    answer: "Pricing varies by product and business size. We offer flexible plans starting at $97/month with no long-term contracts. All plans include a free trial period. Contact us for a custom quote based on your specific needs.",
     category: "Pricing"
   },
   {
-    id: "setup-fees",
-    question: "Are there any setup fees?",
-    answer: "Yes, there's a one-time setup fee that covers WhatsApp Business API integration, AI training with your business knowledge, custom response creation, testing, and launch support. This ensures your AI is perfectly tailored to your business from day one. The setup fee varies by complexity and customization level.",
-    category: "Pricing"
+    id: "gen-setup-time",
+    question: "How long does setup take?",
+    answer: "Most setups are complete within 24-48 hours. We handle the technical integration, you provide your business information and preferences. More complex enterprise deployments may take 1-2 weeks.",
+    category: "Setup"
   },
   {
-    id: "cancellation-policy",
+    id: "gen-cancel",
     question: "Can I cancel anytime?",
-    answer: "Yes, you can cancel your subscription anytime with 30 days notice. There are no long-term contracts or cancellation fees. If you cancel, you can still access your conversation history and download all your data. Your WhatsApp number remains yours, and you can continue using it with other services or your regular WhatsApp Business account.",
+    answer: "Yes, you can cancel your subscription anytime with 30 days notice. No long-term contracts, no cancellation fees. You own all your data and can export it when you leave.",
     category: "Pricing"
   },
   {
-    id: "money-back-guarantee",
-    question: "Do you offer a money-back guarantee?",
-    answer: "We offer a 30-day satisfaction guarantee. If you're not completely satisfied with the results within the first 30 days, we'll refund your first month's subscription fee. The setup fee is non-refundable as it covers the custom work done to integrate and train your AI, but we're confident you'll see the value immediately.",
-    category: "Pricing"
-  },
-
-  // Performance and Results
-  {
-    id: "expected-results",
-    question: "What kind of results can I expect?",
-    answer: "Most customers see immediate improvements in response time (instant vs. hours/days) and lead capture. Typical results include 30-50% increase in appointment bookings, 40-60% reduction in missed opportunities, 70% decrease in repetitive customer service time, and improved customer satisfaction due to instant responses. Results vary by industry and implementation quality.",
-    category: "Results"
-  },
-  {
-    id: "roi-measurement",
-    question: "How do you measure ROI and success?",
-    answer: "We provide detailed analytics including: number of conversations handled, leads generated, appointments booked, response time improvements, customer satisfaction scores, and revenue attributed to AI conversations. You'll get weekly reports showing exactly how the AI is impacting your business, making ROI calculation straightforward.",
-    category: "Results"
-  },
-  {
-    id: "analytics-reporting",
-    question: "What kind of reporting and analytics do I get?",
-    answer: "Your dashboard includes real-time conversation monitoring, lead generation reports, appointment booking statistics, most common customer questions, AI performance metrics, response time analytics, customer satisfaction scores, and revenue tracking. You can export reports for your own analysis or share with your team.",
-    category: "Results"
-  },
-
-  // Support and Training
-  {
-    id: "support-included",
+    id: "gen-support",
     question: "What kind of support do you provide?",
-    answer: "You get dedicated support including: initial setup and training, ongoing AI optimization, technical support via WhatsApp and email, regular performance reviews, updates and improvements, and access to our knowledge base. Premium plans include phone support and priority assistance. Our team actively monitors your AI's performance and suggests improvements.",
+    answer: "All plans include email support and access to our help center. Professional and Enterprise plans include priority support, dedicated account management, and phone support.",
     category: "Support"
   },
   {
-    id: "training-included",
-    question: "Is training included?",
-    answer: "Yes! We provide comprehensive training including: how to use your dashboard, how to monitor and improve AI conversations, how to update responses and information, how to analyze performance reports, and best practices for maximizing results. We also provide ongoing training as new features are released.",
-    category: "Support"
+    id: "gen-data-ownership",
+    question: "Who owns my data?",
+    answer: "You do. Your customer conversations, contact information, and business data belong to you. We never share it with third parties. You can export everything at any time.",
+    category: "Security"
   },
   {
-    id: "ongoing-optimization",
-    question: "Do you help optimize the AI over time?",
-    answer: "Absolutely! We continuously monitor your AI's performance and suggest improvements. This includes analyzing conversation patterns, identifying areas for better responses, updating AI knowledge based on new customer questions, seasonal adjustments, and implementing new features. Think of us as your ongoing AI optimization partner.",
-    category: "Support"
-  },
-
-  // Data Ownership and Migration
-  {
-    id: "data-ownership",
-    question: "Who owns the conversation data and customer contacts?",
-    answer: "You own all your data - conversations, customer contacts, and any information collected. This data is never shared with other customers or third parties. You can export your complete conversation history, contact lists, and analytics data anytime. If you ever leave our platform, all your data comes with you.",
-    category: "Data"
+    id: "gen-security",
+    question: "Is my data secure?",
+    answer: "Yes. We use enterprise-grade encryption, comply with GDPR and other privacy regulations, and follow security best practices. Your data is protected with the same standards used by major financial institutions.",
+    category: "Security"
   },
   {
-    id: "data-export",
-    question: "Can I download my conversation history and contacts?",
-    answer: "Yes! You can export all your data including: complete conversation transcripts, customer contact information, lead details and notes, appointment history, AI performance analytics, and any custom fields you've created. Data is exported in standard formats (CSV, JSON) that can be imported into other systems easily.",
-    category: "Data"
+    id: "gen-human-takeover",
+    question: "Can I take over conversations manually?",
+    answer: "Absolutely. You have full control and can jump into any conversation at any time. The system is designed to handle routine tasks so you can focus on high-value interactions.",
+    category: "Features"
   },
   {
-    id: "stop-using-grunt",
-    question: "What happens if I don't want to use Sales AI by Grunt anymore?",
-    answer: "You're completely free to leave anytime! Your WhatsApp number belongs to you - you can register it with another service or return to using regular WhatsApp Business. We'll help you export all your data, provide transition assistance, and ensure a smooth handover. There are no penalties or restrictions on using your number elsewhere.",
-    category: "Data"
-  },
-  {
-    id: "competitor-migration",
-    question: "Can I migrate to a competitor or build my own solution?",
-    answer: "Of course! We believe in customer freedom. You can take your phone number, all conversation history, customer contacts, and any insights you've gained to any other platform or your own custom solution. We'll even provide guidance on the transition process to ensure continuity for your business.",
-    category: "Data"
-  },
-
-  // Specific Industry Questions
-  {
-    id: "dental-specific",
-    question: "How does it work specifically for dental practices?",
-    answer: "For dental practices, the AI handles appointment bookings, insurance verifications, treatment explanations, post-treatment follow-ups, recall reminders, emergency triage, and treatment plan discussions. It knows dental terminology, can explain procedures, handle insurance questions, and book appointments directly in your practice management system. It's like having a knowledgeable front desk person available 24/7.",
-    category: "Industry Specific"
-  },
-  {
-    id: "real-estate-specific",
-    question: "What about real estate agents?",
-    answer: "For real estate, the AI qualifies leads, schedules property viewings, provides property information, handles initial buyer/seller questions, follows up on leads, nurtures prospects through the sales cycle, and can even handle basic market analysis questions. It integrates with MLS systems and can send property listings based on customer preferences.",
-    category: "Industry Specific"
-  },
-  {
-    id: "restaurant-specific",
-    question: "How does it help restaurants?",
-    answer: "Restaurant AI handles table reservations, answers menu questions, takes delivery orders, provides hours and location info, manages waitlists, handles special dietary requests, processes catering inquiries, and can integrate with your POS system for seamless order processing. It's like having a dedicated phone operator and host combined.",
-    category: "Industry Specific"
-  },
-
-  // Advanced Features
-  {
-    id: "multiple-locations",
-    question: "Can it handle multiple business locations?",
-    answer: "Yes! The AI can manage multiple locations with location-specific information, hours, services, and staff. Customers can specify their preferred location, and the AI will provide relevant information and book appointments accordingly. You get consolidated reporting across all locations with location-specific breakdowns.",
-    category: "Advanced"
-  },
-  {
-    id: "team-collaboration",
-    question: "Can my team access and use the system?",
-    answer: "Absolutely! You can add team members with different permission levels. Staff can monitor conversations, take over from AI when needed, update responses, view analytics, and manage appointments. The AI can also route conversations to specific team members based on the type of inquiry or customer preference.",
-    category: "Advanced"
-  },
-  {
-    id: "seasonal-adjustments",
-    question: "Can the AI handle seasonal changes or promotions?",
-    answer: "Yes! The AI can be programmed for seasonal hours, holiday schedules, promotional campaigns, special offers, and event-based messaging. You can schedule changes in advance or update them in real-time. The AI automatically adapts its responses based on current promotions and availability.",
-    category: "Advanced"
+    id: "gen-platforms",
+    question: "What communication platforms do you support?",
+    answer: "We support WhatsApp, SMS, Facebook Messenger, Instagram DMs, and website chat. Platform availability varies by product - contact us for specifics.",
+    category: "Technical"
   }
 ];
 
 const categories = [
-  { id: "Popular", icon: MessageSquare, color: "bg-red-500" },
   { id: "Getting Started", icon: MessageSquare, color: "bg-blue-500" },
+  { id: "Features", icon: Zap, color: "bg-green-500" },
   { id: "Technical", icon: Settings, color: "bg-purple-500" },
-  { id: "Setup", icon: Zap, color: "bg-green-500" },
+  { id: "Security", icon: Shield, color: "bg-gray-500" },
+  { id: "Setup", icon: Globe, color: "bg-indigo-500" },
   { id: "Pricing", icon: CreditCard, color: "bg-orange-500" },
   { id: "Results", icon: BarChart, color: "bg-red-500" },
-  { id: "Support", icon: Users, color: "bg-teal-500" },
-  { id: "Data", icon: Shield, color: "bg-gray-500" },
-  { id: "Industry Specific", icon: Globe, color: "bg-indigo-500" },
-  { id: "Advanced", icon: FileText, color: "bg-pink-500" }
+  { id: "Support", icon: Users, color: "bg-teal-500" }
 ];
 
 export default function HelpCenter() {
+  const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [openFAQ, setOpenFAQ] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
-  const allFAQs = [...popularQuestions, ...faqData];
+  const getProductFAQs = () => {
+    switch (selectedProduct) {
+      case "healthcare":
+        return healthcareFAQs;
+      case "real-estate":
+        return realEstateFAQs;
+      case "internal-assistant":
+        return internalAssistantFAQs;
+      default:
+        return generalFAQs;
+    }
+  };
+
+  const currentFAQs = getProductFAQs();
   
-  const filteredFAQs = allFAQs.filter(faq => {
+  const filteredFAQs = currentFAQs.filter(faq => {
     const matchesCategory = !selectedCategory || faq.category === selectedCategory;
     const matchesSearch = !searchTerm || 
       faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -331,6 +300,8 @@ export default function HelpCenter() {
     setOpenFAQ(openFAQ === id ? null : id);
   };
 
+  const currentCategories = Array.from(new Set(currentFAQs.map(faq => faq.category)));
+
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
@@ -340,16 +311,14 @@ export default function HelpCenter() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex justify-center mb-6">
             <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center">
-              <MessageSquare className="text-white w-8 h-8" />
+              <HelpCircle className="text-white w-8 h-8" />
             </div>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
-            Sales AI by Grunt
-            <span className="block text-3xl sm:text-4xl text-primary mt-2">Help Center</span>
+          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+            Help Center
           </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Everything you need to know about Sales AI by Grunt. Find answers to common questions, 
-            learn how to get the most from your AI sales assistant, and discover how to grow your business with intelligent automation.
+          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+            Find answers, get support, and learn how to get the most from Grunt.
           </p>
           
           {/* Search Bar */}
@@ -360,227 +329,240 @@ export default function HelpCenter() {
                 placeholder="Search for answers..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full px-6 py-4 text-lg border border-gray-300 rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none shadow-sm"
+                className="w-full px-6 py-4 text-lg rounded-2xl border-2 border-gray-200 focus:border-primary focus:outline-none shadow-lg"
+                data-testid="input-search"
               />
-              <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
-                <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </div>
+              <MessageSquare className="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 text-gray-400" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Quick Stats */}
-      <section className="py-12 bg-white border-b border-gray-200">
+      {/* Product Selector */}
+      <section className="py-12 bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div className="flex flex-col items-center">
-              <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-4">
-                <MessageSquare className="w-6 h-6 text-green-600" />
-              </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">24/7 Support</h3>
-              <p className="text-gray-600">Your AI never sleeps, handling inquiries around the clock</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
-                <Zap className="w-6 h-6 text-blue-600" />
-              </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">Instant Setup</h3>
-              <p className="text-gray-600">Get up and running in 24-48 hours with full support</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
-                <Shield className="w-6 h-6 text-purple-600" />
-              </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">Your Data</h3>
-              <p className="text-gray-600">You own all conversations and can export everything anytime</p>
-            </div>
+          <h2 className="text-center text-lg font-semibold text-gray-500 mb-8">
+            Choose a product for specific help
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {products.map((product) => {
+              const Icon = product.icon;
+              const isSelected = selectedProduct === product.id;
+              return (
+                <button
+                  key={product.id}
+                  onClick={() => {
+                    setSelectedProduct(isSelected ? null : product.id);
+                    setSelectedCategory(null);
+                    setOpenFAQ(null);
+                  }}
+                  className={`p-6 rounded-2xl border-2 transition-all text-left ${
+                    isSelected 
+                      ? 'border-primary bg-primary/5 shadow-lg' 
+                      : 'border-gray-200 hover:border-gray-300 hover:shadow-md'
+                  }`}
+                  data-testid={`button-product-${product.id}`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className={`w-12 h-12 ${product.bgColor} rounded-xl flex items-center justify-center flex-shrink-0`}>
+                      <Icon className={`w-6 h-6 ${product.color}`} />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900 text-lg mb-1">{product.name}</h3>
+                      <p className="text-sm text-gray-500">{product.description}</p>
+                    </div>
+                  </div>
+                  {isSelected && (
+                    <div className="mt-4 pt-4 border-t border-gray-200">
+                      <Link 
+                        href={product.href}
+                        className="text-sm text-primary font-medium hover:underline"
+                      >
+                        Learn more about {product.name} →
+                      </Link>
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          
+          {/* General FAQ option */}
+          <div className="text-center mt-8">
+            <button
+              onClick={() => {
+                setSelectedProduct(null);
+                setSelectedCategory(null);
+                setOpenFAQ(null);
+              }}
+              className={`inline-flex items-center gap-2 px-6 py-3 rounded-full transition-all ${
+                selectedProduct === null
+                  ? 'bg-gray-900 text-white'
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              }`}
+              data-testid="button-general-faq"
+            >
+              <HelpCircle className="w-4 h-4" />
+              General Questions
+            </button>
           </div>
         </div>
       </section>
 
-      {/* Main Content */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row gap-12">
-            
-            {/* Sidebar - Categories */}
-            <div className="lg:w-80">
-              <div className="sticky top-24">
-                <h2 className="text-xl font-semibold text-gray-900 mb-6">Browse by Category</h2>
-                <div className="space-y-2">
+      {/* Category Filter */}
+      <section className="py-8 bg-gray-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap justify-center gap-3">
+            <button
+              onClick={() => setSelectedCategory(null)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                !selectedCategory 
+                  ? 'bg-gray-900 text-white' 
+                  : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
+              }`}
+              data-testid="button-category-all"
+            >
+              All Topics
+            </button>
+            {currentCategories.map((cat) => {
+              const categoryInfo = categories.find(c => c.id === cat);
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                    selectedCategory === cat 
+                      ? 'bg-gray-900 text-white' 
+                      : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
+                  }`}
+                  data-testid={`button-category-${cat.toLowerCase().replace(' ', '-')}`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ List */}
+      <section className="py-12">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Section Title */}
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-gray-900">
+              {selectedProduct 
+                ? `${products.find(p => p.id === selectedProduct)?.name} Help`
+                : 'General Questions'
+              }
+            </h2>
+            <p className="text-gray-500 mt-1">
+              {filteredFAQs.length} {filteredFAQs.length === 1 ? 'article' : 'articles'} found
+            </p>
+          </div>
+
+          {filteredFAQs.length === 0 ? (
+            <div className="text-center py-12">
+              <p className="text-gray-500 text-lg">No results found. Try a different search term or category.</p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {filteredFAQs.map((faq) => (
+                <div
+                  key={faq.id}
+                  className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
+                >
                   <button
-                    onClick={() => setSelectedCategory(null)}
-                    className={`w-full flex items-center px-4 py-3 text-left rounded-xl transition-colors ${
-                      !selectedCategory 
-                        ? 'bg-primary text-white' 
-                        : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
-                    }`}
+                    onClick={() => toggleFAQ(faq.id)}
+                    className="w-full px-6 py-5 text-left flex items-center justify-between"
+                    data-testid={`button-faq-${faq.id}`}
                   >
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center mr-3 ${
-                      !selectedCategory ? 'bg-white/20' : 'bg-gray-200'
-                    }`}>
-                      <MessageSquare className={`w-4 h-4 ${!selectedCategory ? 'text-white' : 'text-gray-600'}`} />
+                    <div className="flex-1 pr-4">
+                      <span className="text-xs font-medium text-primary uppercase tracking-wide">
+                        {faq.category}
+                      </span>
+                      <h3 className="text-lg font-semibold text-gray-900 mt-1">
+                        {faq.question}
+                      </h3>
                     </div>
-                    <span className="font-medium">All Questions</span>
-                    <span className={`ml-auto text-sm ${!selectedCategory ? 'text-white/80' : 'text-gray-500'}`}>
-                      {allFAQs.length}
-                    </span>
+                    <ChevronDown 
+                      className={`w-5 h-5 text-gray-400 transition-transform flex-shrink-0 ${
+                        openFAQ === faq.id ? 'rotate-180' : ''
+                      }`}
+                    />
                   </button>
                   
-                  {categories.map((category) => {
-                    const count = allFAQs.filter(faq => faq.category === category.id).length;
-                    const isSelected = selectedCategory === category.id;
-                    const IconComponent = category.icon;
-                    
-                    return (
-                      <button
-                        key={category.id}
-                        onClick={() => setSelectedCategory(category.id)}
-                        className={`w-full flex items-center px-4 py-3 text-left rounded-xl transition-colors ${
-                          isSelected 
-                            ? 'bg-primary text-white' 
-                            : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
-                        }`}
-                      >
-                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center mr-3 ${
-                          isSelected ? 'bg-white/20' : category.color
-                        }`}>
-                          <IconComponent className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-white'}`} />
-                        </div>
-                        <span className="font-medium">{category.id}</span>
-                        <span className={`ml-auto text-sm ${isSelected ? 'text-white/80' : 'text-gray-500'}`}>
-                          {count}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Main Content - FAQs */}
-            <div className="flex-1">
-              <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl font-bold text-gray-900">
-                  {selectedCategory || "All Questions"}
-                </h2>
-                <span className="text-gray-500 text-sm">
-                  {filteredFAQs.length} {filteredFAQs.length === 1 ? 'question' : 'questions'}
-                </span>
-              </div>
-
-              {filteredFAQs.length === 0 ? (
-                <div className="text-center py-12">
-                  <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <MessageSquare className="w-8 h-8 text-gray-400" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">No questions found</h3>
-                  <p className="text-gray-600">Try adjusting your search or selecting a different category.</p>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  {filteredFAQs.map((faq) => (
-                    <div
-                      key={faq.id}
-                      className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
-                    >
-                      <button
-                        onClick={() => toggleFAQ(faq.id)}
-                        className="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                      >
-                        <span className="font-semibold text-gray-900 text-lg pr-4">
-                          {faq.question}
-                        </span>
-                        <div className="flex items-center space-x-3 flex-shrink-0">
-                          <span className="text-xs font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-                            {faq.category}
-                          </span>
-                          {openFAQ === faq.id ? (
-                            <ChevronDown className="w-5 h-5 text-gray-400" />
-                          ) : (
-                            <ChevronRight className="w-5 h-5 text-gray-400" />
-                          )}
-                        </div>
-                      </button>
-                      {openFAQ === faq.id && (
-                        <div className="px-6 pb-6 border-t border-gray-100">
-                          <div className="pt-4 text-gray-700 leading-relaxed">
-                            {faq.answer}
-                          </div>
-                        </div>
-                      )}
+                  {openFAQ === faq.id && (
+                    <div className="px-6 pb-5">
+                      <div className="pt-4 border-t border-gray-100">
+                        <p className="text-gray-600 leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </div>
                     </div>
-                  ))}
+                  )}
                 </div>
-              )}
+              ))}
             </div>
-          </div>
+          )}
         </div>
       </section>
 
-      {/* Still Need Help Section */}
-      <section className="py-16 bg-gradient-to-br from-gray-50 to-gray-100">
+      {/* Contact CTA */}
+      <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center">
-              <Users className="text-white w-8 h-8" />
+          <div className="bg-white rounded-2xl p-8 shadow-lg">
+            <h3 className="text-2xl font-bold text-gray-900 mb-4">
+              Still have questions?
+            </h3>
+            <p className="text-gray-600 mb-6">
+              Our team is here to help you get started.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a 
+                href="mailto:nick@getgrunt.co"
+                className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-primary hover:bg-primary/90 transition-colors"
+                data-testid="link-contact-support"
+              >
+                Contact Support
+              </a>
+              <Link
+                href="/" 
+                className="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-base font-medium rounded-xl text-gray-700 bg-white hover:bg-gray-50 transition-colors"
+                data-testid="link-try-demo"
+              >
+                Try Demo First
+              </Link>
             </div>
-          </div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Still need help?</h2>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Can't find what you're looking for? Our team is here to help you succeed with Sales AI by Grunt.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button
-              onClick={() => setIsContactModalOpen(true)}
-              className="bg-primary hover:bg-primary/90 text-white font-semibold px-8 py-4 rounded-xl text-lg transition-colors"
-              data-testid="button-contact-support"
-            >
-              Contact Support
-            </button>
-            <button
-              onClick={() => window.location.href = '/#demo-section'}
-              className="bg-white hover:bg-gray-50 text-gray-900 font-semibold px-8 py-4 rounded-xl text-lg border border-gray-300 transition-colors"
-            >
-              Try Demo
-            </button>
           </div>
         </div>
       </section>
 
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between">
-            <div className="flex items-center space-x-3 mb-4 md:mb-0">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <div className="flex items-center space-x-3 mb-6 md:mb-0">
               <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
                 <MessageSquare className="text-white w-6 h-6" />
               </div>
-              <div className="flex items-center space-x-1">
-                <span className="text-xl font-bold">Sales AI</span>
-                <span className="text-sm text-gray-400 font-medium">by Grunt</span>
-              </div>
+              <span className="text-xl font-bold">Grunt</span>
             </div>
-            <div className="flex items-center space-x-6 text-sm text-gray-400">
-              <Link href="/" className="hover:text-white transition-colors">Home</Link>
-              <Link href="/help-center" className="hover:text-white transition-colors">Help Center</Link>
-              <a href="https://app.trygrunt.co/" className="hover:text-white transition-colors">Contact</a>
+            <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+              <Link href="/health-care" className="hover:text-white transition-colors">Healthcare</Link>
+              <Link href="/real-estate" className="hover:text-white transition-colors">Real Estate</Link>
+              <Link href="/assistant" className="hover:text-white transition-colors">Internal Assistant</Link>
+              <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+              <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
             </div>
           </div>
-          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400 text-sm">
-            <p>&copy; 2025 Sales AI by Grunt. All rights reserved.</p>
+          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-500">
+            © {new Date().getFullYear()} Move Technologies Inc. All rights reserved.
           </div>
         </div>
       </footer>
 
-      {/* Contact Modal */}
-      <ContactModal 
-        isOpen={isContactModalOpen} 
-        onClose={() => setIsContactModalOpen(false)} 
-      />
+      <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
     </div>
   );
 }
