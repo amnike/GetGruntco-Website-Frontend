@@ -7,7 +7,7 @@ import { FooterGeneral } from "@/components/footer-general";
 
 export default function CaseStudyBrightSmile() {
   useEffect(() => {
-    document.title = "Case Study: Bright Smile Dental Group | Grunt";
+    document.title = "Grunt AI - Case Study: Bright Smile Dental Group";
     window.scrollTo(0, 0);
   }, []);
 

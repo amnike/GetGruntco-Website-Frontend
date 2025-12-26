@@ -9,7 +9,7 @@ import heartlandImage from "@assets/image_1766270171947.png";
 
 export default function CaseStudyHeartland() {
   useEffect(() => {
-    document.title = "Heartland Dental Case Study | Sales AI by Grunt";
+    document.title = "Grunt AI - Heartland Dental Case Study";
     window.scrollTo(0, 0);
   }, []);
 

@@ -24,7 +24,7 @@ export default function Landing() {
   const demoRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.title = "WhatsApp AI Agent for Dental Clinics | DentalSales AI";
+    document.title = "Grunt AI - WhatsApp AI Agent for Dental Clinics";
   }, []);
   const integrationsRef = useRef<HTMLDivElement>(null);
   const pricingRef = useRef<HTMLDivElement>(null);

@@ -17,7 +17,7 @@ export default function General() {
   const [unifiedHovered, setUnifiedHovered] = useState(false);
 
   useEffect(() => {
-    document.title = "WhatsApp AI Agent for Any Business | Sales AI by Grunt";
+    document.title = "Grunt AI - Conversational AI tools for your team to grow your business";
   }, []);
 
   const scrollToIndustries = () => {

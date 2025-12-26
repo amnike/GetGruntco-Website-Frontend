@@ -8,7 +8,7 @@ import digicelImage from "@assets/image_1766412071659.png";
 
 export default function CaseStudyDigicel() {
   useEffect(() => {
-    document.title = "Case Study: Digicel Group | Grunt";
+    document.title = "Grunt AI - Case Study: Digicel Group";
     window.scrollTo(0, 0);
   }, []);
 

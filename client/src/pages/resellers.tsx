@@ -38,7 +38,7 @@ export default function ResellersPage() {
   const { language, t } = useLanguage();
 
   useEffect(() => {
-    document.title = "Partner Program | White-Label AI Sales Agents | Resellers";
+    document.title = "Grunt AI - Partner Program | White-Label AI Sales Agents";
   }, []);
 
   const [calculatorData, setCalculatorData] = useState({

@@ -243,7 +243,7 @@ export default function StatusPage() {
   const uptimeData = generateUptimeData(incidents, 90);
   
   useEffect(() => {
-    document.title = "Grunt Status - Service Status and Uptime";
+    document.title = "Grunt AI - Service Status and Uptime";
   }, []);
 
   const getCurrentStatus = () => {

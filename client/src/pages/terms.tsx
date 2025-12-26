@@ -4,7 +4,7 @@ import { MessageSquare, ArrowLeft } from "lucide-react";
 
 export default function Terms() {
   useEffect(() => {
-    document.title = "Terms of Service | Sales AI by Grunt";
+    document.title = "Grunt AI - Terms of Service";
     window.scrollTo(0, 0);
   }, []);
 
@@ -18,8 +18,8 @@ export default function Terms() {
                 <MessageSquare className="text-white w-4 h-4" />
               </div>
               <div className="flex items-center space-x-1">
-                <span className="text-lg font-bold text-gray-900">Sales AI</span>
-                <span className="text-sm text-gray-500 font-medium">by Grunt</span>
+                <span className="text-lg font-bold text-gray-900">Grunt AI</span>
+                <span className="text-sm text-gray-500 font-medium">by Move Technologies</span>
               </div>
             </Link>
             <Link href="/" className="flex items-center text-gray-600 hover:text-gray-900 transition-colors" data-testid="link-back-home">

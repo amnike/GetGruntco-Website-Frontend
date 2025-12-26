@@ -19,7 +19,7 @@ export default function LandingV2() {
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
 
   useEffect(() => {
-    document.title = "WhatsApp AI Agent for Restaurants | FoodService AI";
+    document.title = "Grunt AI - WhatsApp AI Agent for Restaurants";
   }, []);
 
   const scrollToDemo = () => {

@@ -7,7 +7,7 @@ import { FooterGeneral } from "@/components/footer-general";
 
 export default function CaseStudyMetroHealth() {
   useEffect(() => {
-    document.title = "Case Study: Metro Health Clinic | Grunt";
+    document.title = "Grunt AI - Case Study: Metro Health Clinic";
     window.scrollTo(0, 0);
   }, []);
 

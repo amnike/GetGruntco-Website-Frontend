@@ -154,7 +154,7 @@ export default function CheckoutV2() {
 
   // Set page title and ensure page starts at top on initial load
   useEffect(() => {
-    document.title = "Checkout | WhatsApp AI Agent for Restaurants";
+    document.title = "Grunt AI - Checkout | Restaurants";
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
   }, []);

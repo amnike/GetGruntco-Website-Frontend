@@ -12,7 +12,7 @@ import evidenceDueDiligencePath from "@assets/image_1766710200433.png";
 
 export default function CaseStudyAirline() {
   useEffect(() => {
-    document.title = "The Boarding Gate Incident | Why We Built This";
+    document.title = "Grunt AI - The Boarding Gate Incident | Why We Built This";
     window.scrollTo(0, 0);
   }, []);
 

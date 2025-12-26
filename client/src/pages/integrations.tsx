@@ -428,7 +428,7 @@ export default function Integrations() {
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
-    document.title = "Integrations | Connect Your Favorite Tools";
+    document.title = "Grunt AI - Integrations | Connect Your Favorite Tools";
   }, []);
 
   useEffect(() => {

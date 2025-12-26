@@ -21,7 +21,7 @@ export default function UnifiedService() {
     const timer = setTimeout(() => {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }, 50);
-    document.title = "Unified Internal Assistant | One AI for All Your Company Data";
+    document.title = "Grunt AI - Helping teams at departmentalized companies find fragmented data and information quickly";
     return () => clearTimeout(timer);
   }, []);
 

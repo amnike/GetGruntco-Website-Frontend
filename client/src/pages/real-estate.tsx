@@ -16,7 +16,7 @@ export default function RealEstate() {
   const pricingRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.title = "SalesAgent AI for Real Estate | Win More Commission With AI";
+    document.title = "Grunt AI - Find, Separate, Serious. Win more commissions";
   }, []);
 
   const scrollToDemo = () => {

@@ -8,7 +8,7 @@ import sadlerTeamImage from "@assets/sadlerrealestate_1765902949_378898858792965
 
 export default function CaseStudySadler() {
   useEffect(() => {
-    document.title = "Case Study: Sadler Real Estate | SalesAgent";
+    document.title = "Grunt AI - Case Study: Sadler Real Estate";
     window.scrollTo(0, 0);
   }, []);
 

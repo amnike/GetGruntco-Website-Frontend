@@ -31,7 +31,7 @@ export default function HealthCare() {
   const demoRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.title = "AI Agent for Healthcare | Sales AI by Grunt";
+    document.title = "Grunt AI - Reactivate Patients, Detect No Shows, Recover Abandoned Treatments & Boost Case Acceptance";
   }, []);
   const integrationsRef = useRef<HTMLDivElement>(null);
   const pricingRef = useRef<HTMLDivElement>(null);

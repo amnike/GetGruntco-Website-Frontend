@@ -53,7 +53,7 @@ const caseStudies = [
 
 export default function CaseStudies() {
   useEffect(() => {
-    document.title = "Case Studies | Sales AI by Grunt";
+    document.title = "Grunt AI - Case Studies";
   }, []);
 
   return (
