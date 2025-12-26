@@ -4,7 +4,8 @@ import { FooterGeneral } from "@/components/footer-general";
 import { ConsultationModal } from "@/components/consultation-modal";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowLeft, ArrowRight, Plane, Clock, AlertTriangle, Users, DollarSign, Scale, CheckCircle2, XCircle, Building2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Plane, Clock, AlertTriangle, Users, DollarSign, Scale, CheckCircle2, XCircle, Building2, FileText } from "lucide-react";
+import evidenceEmailPath from "@assets/Frame_1_1766708604033.png";
 
 export default function CaseStudyAirline() {
   useEffect(() => {
@@ -124,15 +125,44 @@ export default function CaseStudyAirline() {
                   </div>
                   <div>
                     <p className="text-lg text-gray-700 leading-relaxed mb-4">
-                      The correct information existed. It sat in an internal memo. Sent to regional managers three months prior.
+                      Days before the flight, after tickets were already booked, a family friend who worked in travel reached out with a warning: <span className="font-semibold text-amber-800">"The airline's system has outdated information. You might have a problem at the gate."</span>
                     </p>
                     <p className="text-lg text-gray-700 leading-relaxed mb-4">
-                      But it was Christmas week. The manager who knew? Off duty. The gate agent? No access to that memo. The system she used? Never updated.
+                      They raised the issue directly to the airline. The correct information existed. It sat in an internal memo, sent to regional managers three months prior. But nothing changed before their flight.
+                    </p>
+                    <p className="text-lg text-gray-700 leading-relaxed mb-4">
+                      It was Christmas week. The manager who knew? Off duty. The gate agent? No access to that memo. The system she used? Never updated.
                     </p>
                     <p className="text-lg text-gray-900 font-semibold">
                       The answer existed. It just lived in the wrong inbox.
                     </p>
                   </div>
+                </div>
+                
+                {/* Evidence Document */}
+                <div className="mt-8">
+                  <div className="flex items-center gap-2 mb-4">
+                    <FileText className="w-4 h-4 text-amber-600" />
+                    <span className="text-xs text-amber-700 font-semibold uppercase tracking-wider">Evidence Document</span>
+                  </div>
+                  <div className="relative">
+                    <div className="absolute -inset-1 bg-gradient-to-r from-amber-200 via-amber-100 to-amber-200 rounded-lg opacity-50 blur-sm"></div>
+                    <div className="relative bg-white rounded-lg p-3 border-2 border-amber-300 shadow-lg transform rotate-[-0.5deg]">
+                      <div className="absolute top-2 right-2 bg-red-500 text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
+                        Exhibit A
+                      </div>
+                      <img 
+                        src={evidenceEmailPath}
+                        alt="Email evidence showing airline's outdated information response"
+                        className="w-full rounded opacity-95"
+                      />
+                      <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-white to-transparent"></div>
+                    </div>
+                    <div className="absolute -bottom-2 -right-2 w-16 h-16 bg-amber-200/30 rounded-full blur-xl"></div>
+                  </div>
+                  <p className="text-xs text-amber-600 mt-4 italic text-center">
+                    Airline's response acknowledging their sources may have been outdated
+                  </p>
                 </div>
               </div>
             </div>
