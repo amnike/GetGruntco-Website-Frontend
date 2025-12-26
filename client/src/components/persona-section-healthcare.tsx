@@ -39,7 +39,7 @@ export function PersonaSectionHealthcare() {
               </div>
               
               <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 flex items-center justify-center">
-                <div className="w-full max-w-xs">
+                <div className="w-full max-w-xs select-none">
                   <div className="bg-white rounded-xl shadow-lg p-4 border border-gray-100">
                     <div className="text-xs text-gray-400 mb-3 flex items-center gap-2">
                       <Clock className="w-3 h-3" />
@@ -76,7 +76,7 @@ export function PersonaSectionHealthcare() {
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden">
             <div className="grid lg:grid-cols-2 gap-0">
               <div className="order-2 lg:order-1 bg-gradient-to-br from-emerald-50 to-teal-50 p-6 flex items-center justify-center">
-                <div className="w-full max-w-xs">
+                <div className="w-full max-w-xs select-none">
                   <div className="bg-white rounded-xl shadow-lg p-4 border border-gray-100">
                     <div className="text-xs text-gray-400 mb-3 flex items-center gap-2">
                       <TrendingUp className="w-3 h-3" />
@@ -169,7 +169,7 @@ export function PersonaSectionHealthcare() {
               </div>
               
               <div className="bg-gradient-to-br from-purple-50 to-pink-50 p-6 flex items-center justify-center">
-                <div className="w-full max-w-xs">
+                <div className="w-full max-w-xs select-none">
                   <div className="bg-white rounded-xl shadow-lg p-4 border border-gray-100">
                     <div className="text-xs text-gray-400 mb-3 flex items-center gap-2">
                       <Users className="w-3 h-3" />

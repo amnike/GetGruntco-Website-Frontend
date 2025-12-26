@@ -164,7 +164,7 @@ export function RealEstateConsolePlaygroundSection() {
         </div>
 
         {/* Console Card */}
-        <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl overflow-hidden border border-white/20 max-w-4xl mx-auto" data-testid="console-playground">
+        <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl overflow-hidden border border-white/20 max-w-4xl mx-auto select-none" data-testid="console-playground">
           {/* Browser Chrome */}
           <div className="bg-slate-100 px-4 py-3 flex items-center gap-3 border-b border-slate-200">
             <div className="flex gap-1.5">

@@ -238,7 +238,7 @@ export function LiveChatPreview() {
         </div>
 
         <div className="max-w-sm sm:max-w-md mx-auto px-4 sm:px-0">
-          <Card className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+          <Card className="bg-white rounded-3xl shadow-2xl overflow-hidden select-none">
             {/* Phone Header */}
             <div className="bg-green-600 text-white p-4 flex items-center space-x-3">
               <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">

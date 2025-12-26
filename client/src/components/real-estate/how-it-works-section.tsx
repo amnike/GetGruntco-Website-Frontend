@@ -73,7 +73,7 @@ function InboxVisual() {
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm" data-testid="visual-inbox">
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm select-none" data-testid="visual-inbox">
       <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Inbox className="w-4 h-4 text-gray-400" />
@@ -167,7 +167,7 @@ function VerificationVisual() {
   }, [isInView, phase]);
 
   return (
-    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto" data-testid="visual-verification">
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto select-none" data-testid="visual-verification">
       <div className="relative h-[280px]">
         <AnimatePresence mode="wait">
           {phase === 1 && (
@@ -365,7 +365,7 @@ function DocumentVisual() {
   }, [isInView, phase]);
 
   return (
-    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto" data-testid="visual-document">
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto select-none" data-testid="visual-document">
       <div className="relative h-[300px]">
         <AnimatePresence mode="wait">
           {phase === 1 && (
@@ -561,7 +561,7 @@ function ManageConsoleVisual() {
   };
 
   return (
-    <div ref={ref} className="bg-gray-100 rounded-2xl overflow-hidden shadow-lg max-w-md mx-auto" data-testid="visual-console">
+    <div ref={ref} className="bg-gray-100 rounded-2xl overflow-hidden shadow-lg max-w-md mx-auto select-none" data-testid="visual-console">
       {/* Browser chrome */}
       <div className="bg-gray-200 px-4 py-2 flex items-center gap-2">
         <div className="flex gap-1.5">
@@ -806,7 +806,7 @@ function CalendarVisual() {
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto" data-testid="visual-calendar">
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm max-w-sm mx-auto select-none" data-testid="visual-calendar">
       <div className="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
         <CalendarCheck className="w-4 h-4 text-gray-400" />
         <span className="text-sm font-medium text-gray-600">Schedule viewing</span>
@@ -889,7 +889,7 @@ function SyncVisual() {
   ];
 
   return (
-    <div ref={ref} className="space-y-5" data-testid="visual-sync">
+    <div ref={ref} className="space-y-5 select-none" data-testid="visual-sync">
       <div className="flex items-center justify-center gap-4 mb-8" data-testid="calendar-logos">
         {calendarApps.map((app, i) => (
           <motion.div 
@@ -933,7 +933,7 @@ function SyncVisual() {
         ))}
       </motion.div>
       
-      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm select-none">
         <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
           <span className="text-sm font-medium text-gray-600">Your Calendar</span>
           <motion.div 

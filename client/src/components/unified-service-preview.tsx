@@ -95,7 +95,7 @@ export function UnifiedServicePreview({ isHovered = false }: UnifiedServicePrevi
   const displayMessages = messages.slice(-4);
 
   return (
-    <div className="bg-gray-50 rounded-2xl p-5 border border-gray-200">
+    <div className="bg-gray-50 rounded-2xl p-5 border border-gray-200 select-none">
       <div className="flex items-center gap-2 mb-4">
         <div className="w-3 h-3 rounded-full bg-red-400"></div>
         <div className="w-3 h-3 rounded-full bg-yellow-400"></div>

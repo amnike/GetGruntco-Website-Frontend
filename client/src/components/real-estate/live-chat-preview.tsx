@@ -216,7 +216,7 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
 
             {/* Right - Mock Phone Preview */}
             <div className="relative">
-              <div className="bg-gray-900 rounded-3xl p-3 mx-auto max-w-sm">
+              <div className="bg-gray-900 rounded-3xl p-3 mx-auto max-w-sm select-none">
                 <div className="bg-white rounded-2xl p-4 h-96 flex flex-col">
                   {/* Phone Header */}
                   <div className="flex items-center space-x-3 pb-3 border-b border-gray-200">
@@ -352,7 +352,7 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
             </DialogTitle>
           </DialogHeader>
 
-          <div className="bg-gray-50 rounded-lg p-4 max-h-96 overflow-y-auto">
+          <div className="bg-gray-50 rounded-lg p-4 max-h-96 overflow-y-auto select-none">
             <div className="space-y-4">
               {conversation.slice(0, currentStep).map((msg, index) => (
                 <div

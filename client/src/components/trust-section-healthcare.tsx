@@ -17,7 +17,7 @@ export function TrustSectionHealthcare() {
           {/* Left Column - Message Quality + HIPAA */}
           <div className="space-y-6">
             {/* Human-Like Messages Mock UI */}
-            <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+            <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 select-none">
               <div className="flex items-center gap-2 mb-4">
                 <MessageSquare className="w-5 h-5 text-primary" />
                 <span className="font-semibold text-gray-900">Message Preview</span>
@@ -87,7 +87,7 @@ export function TrustSectionHealthcare() {
           {/* Right Column - Control Panel + Integrations */}
           <div className="space-y-6">
             {/* Approval Control Mock UI */}
-            <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+            <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 select-none">
               <div className="flex items-center gap-2 mb-4">
                 <Eye className="w-5 h-5 text-primary" />
                 <span className="font-semibold text-gray-900">You Approve Everything</span>
@@ -152,7 +152,7 @@ export function TrustSectionHealthcare() {
             </div>
 
             {/* Integrations */}
-            <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+            <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 select-none">
               <div className="flex items-center gap-2 mb-4">
                 <Zap className="w-5 h-5 text-primary" />
                 <span className="font-semibold text-gray-900">Works with Your PMS</span>
