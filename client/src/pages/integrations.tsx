@@ -288,7 +288,7 @@ function IntegrationLogo({ integration }: { integration: Integration }) {
   const [imgError, setImgError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   
-  const logoUrl = `https://www.google.com/s2/favicons?domain=${integration.domain}&sz=128`;
+  const logoUrl = `https://img.logo.dev/${integration.domain}?token=pk_X-1ZO13GSgeOoUrIuJ6GMQ`;
   const initials = integration.name.slice(0, 2).toUpperCase();
   
   if (imgError) {
