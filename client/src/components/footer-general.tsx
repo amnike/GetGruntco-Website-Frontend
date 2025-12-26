@@ -1,6 +1,7 @@
 import { useLanguage } from "@/hooks/use-language";
 import { MessageSquare } from "lucide-react";
 import { Link } from "wouter";
+import { ConsultationModal } from "@/components/consultation-modal";
 
 interface FooterProps {
   onScrollToIntegrations: () => void;
@@ -81,14 +82,11 @@ export function FooterGeneral({
                 </Link>
               </li>
               <li>
-                <a 
-                  href="https://calendly.com/grunt-ai/demo"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
-                >
-                  Schedule Demo
-                </a>
+                <ConsultationModal>
+                  <button className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200 text-left">
+                    Schedule Demo
+                  </button>
+                </ConsultationModal>
               </li>
             </ul>
           </div>
