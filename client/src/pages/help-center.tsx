@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/navbar-general";
+import { FooterGeneral } from "@/components/footer-general";
 import { ChevronDown, MessageSquare, Shield, Zap, Users, Settings, Globe, CreditCard, BarChart, HeartPulse, Home, Building2, HelpCircle } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
@@ -282,7 +283,7 @@ export default function HelpCenter() {
       case "internal-assistant":
         return internalAssistantFAQs;
       default:
-        return generalFAQs;
+        return [];
     }
   };
 
@@ -387,126 +388,125 @@ export default function HelpCenter() {
             })}
           </div>
           
-          {/* General FAQ option */}
-          <div className="text-center mt-8">
-            <button
-              onClick={() => {
-                setSelectedProduct(null);
-                setSelectedCategory(null);
-                setOpenFAQ(null);
-              }}
-              className={`inline-flex items-center gap-2 px-6 py-3 rounded-full transition-all ${
-                selectedProduct === null
-                  ? 'bg-gray-900 text-white'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
-              data-testid="button-general-faq"
-            >
-              <HelpCircle className="w-4 h-4" />
-              General Questions
-            </button>
-          </div>
         </div>
       </section>
 
-      {/* Category Filter */}
-      <section className="py-8 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap justify-center gap-3">
-            <button
-              onClick={() => setSelectedCategory(null)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                !selectedCategory 
-                  ? 'bg-gray-900 text-white' 
-                  : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
-              }`}
-              data-testid="button-category-all"
-            >
-              All Topics
-            </button>
-            {currentCategories.map((cat) => {
-              const categoryInfo = categories.find(c => c.id === cat);
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                    selectedCategory === cat 
-                      ? 'bg-gray-900 text-white' 
-                      : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
-                  }`}
-                  data-testid={`button-category-${cat.toLowerCase().replace(' ', '-')}`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ List */}
-      <section className="py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Section Title */}
-          <div className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900">
-              {selectedProduct 
-                ? `${products.find(p => p.id === selectedProduct)?.name} Help`
-                : 'General Questions'
-              }
-            </h2>
-            <p className="text-gray-500 mt-1">
-              {filteredFAQs.length} {filteredFAQs.length === 1 ? 'article' : 'articles'} found
-            </p>
-          </div>
-
-          {filteredFAQs.length === 0 ? (
-            <div className="text-center py-12">
-              <p className="text-gray-500 text-lg">No results found. Try a different search term or category.</p>
+      {/* Show prompt to select product if none selected */}
+      {!selectedProduct && (
+        <section className="py-16">
+          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="bg-gray-50 rounded-2xl p-12 border border-gray-200">
+              <HelpCircle className="w-16 h-16 text-gray-300 mx-auto mb-6" />
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+                Select a product to get started
+              </h2>
+              <p className="text-gray-500">
+                Choose one of the products above to see relevant help articles and FAQs.
+              </p>
             </div>
-          ) : (
-            <div className="space-y-4">
-              {filteredFAQs.map((faq) => (
-                <div
-                  key={faq.id}
-                  className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
-                >
+          </div>
+        </section>
+      )}
+
+      {/* Category Filter - only show when product is selected */}
+      {selectedProduct && (
+        <section className="py-8 bg-gray-50">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap justify-center gap-3">
+              <button
+                onClick={() => setSelectedCategory(null)}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                  !selectedCategory 
+                    ? 'bg-gray-900 text-white' 
+                    : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
+                }`}
+                data-testid="button-category-all"
+              >
+                All Topics
+              </button>
+              {currentCategories.map((cat) => {
+                const categoryInfo = categories.find(c => c.id === cat);
+                return (
                   <button
-                    onClick={() => toggleFAQ(faq.id)}
-                    className="w-full px-6 py-5 text-left flex items-center justify-between"
-                    data-testid={`button-faq-${faq.id}`}
+                    key={cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                      selectedCategory === cat 
+                        ? 'bg-gray-900 text-white' 
+                        : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
+                    }`}
+                    data-testid={`button-category-${cat.toLowerCase().replace(' ', '-')}`}
                   >
-                    <div className="flex-1 pr-4">
-                      <span className="text-xs font-medium text-primary uppercase tracking-wide">
-                        {faq.category}
-                      </span>
-                      <h3 className="text-lg font-semibold text-gray-900 mt-1">
-                        {faq.question}
-                      </h3>
-                    </div>
-                    <ChevronDown 
-                      className={`w-5 h-5 text-gray-400 transition-transform flex-shrink-0 ${
-                        openFAQ === faq.id ? 'rotate-180' : ''
-                      }`}
-                    />
+                    {cat}
                   </button>
-                  
-                  {openFAQ === faq.id && (
-                    <div className="px-6 pb-5">
-                      <div className="pt-4 border-t border-gray-100">
-                        <p className="text-gray-600 leading-relaxed">
-                          {faq.answer}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
+                );
+              })}
             </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
+
+      {/* FAQ List - only show when product is selected */}
+      {selectedProduct && (
+        <section className="py-12">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Section Title */}
+            <div className="mb-8">
+              <h2 className="text-2xl font-bold text-gray-900">
+                {products.find(p => p.id === selectedProduct)?.name} Help
+              </h2>
+              <p className="text-gray-500 mt-1">
+                {filteredFAQs.length} {filteredFAQs.length === 1 ? 'article' : 'articles'} found
+              </p>
+            </div>
+
+            {filteredFAQs.length === 0 ? (
+              <div className="text-center py-12">
+                <p className="text-gray-500 text-lg">No results found. Try a different search term or category.</p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {filteredFAQs.map((faq) => (
+                  <div
+                    key={faq.id}
+                    className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
+                  >
+                    <button
+                      onClick={() => toggleFAQ(faq.id)}
+                      className="w-full px-6 py-5 text-left flex items-center justify-between"
+                      data-testid={`button-faq-${faq.id}`}
+                    >
+                      <div className="flex-1 pr-4">
+                        <span className="text-xs font-medium text-primary uppercase tracking-wide">
+                          {faq.category}
+                        </span>
+                        <h3 className="text-lg font-semibold text-gray-900 mt-1">
+                          {faq.question}
+                        </h3>
+                      </div>
+                      <ChevronDown 
+                        className={`w-5 h-5 text-gray-400 transition-transform flex-shrink-0 ${
+                          openFAQ === faq.id ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    
+                    {openFAQ === faq.id && (
+                      <div className="px-6 pb-5">
+                        <div className="pt-4 border-t border-gray-100">
+                          <p className="text-gray-600 leading-relaxed">
+                            {faq.answer}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Contact CTA */}
       <section className="py-16 bg-gray-50">
@@ -538,29 +538,7 @@ export default function HelpCenter() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="flex items-center space-x-3 mb-6 md:mb-0">
-              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
-                <MessageSquare className="text-white w-6 h-6" />
-              </div>
-              <span className="text-xl font-bold">Grunt</span>
-            </div>
-            <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
-              <Link href="/health-care" className="hover:text-white transition-colors">Healthcare</Link>
-              <Link href="/real-estate" className="hover:text-white transition-colors">Real Estate</Link>
-              <Link href="/assistant" className="hover:text-white transition-colors">Internal Assistant</Link>
-              <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-              <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
-            </div>
-          </div>
-          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-500">
-            © {new Date().getFullYear()} Move Technologies Inc. All rights reserved.
-          </div>
-        </div>
-      </footer>
+      <FooterGeneral />
 
       <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
     </div>

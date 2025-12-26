@@ -4,11 +4,11 @@ import { Link } from "wouter";
 import { ConsultationModal } from "@/components/consultation-modal";
 
 interface FooterProps {
-  onScrollToIntegrations: () => void;
-  onScrollToPricing: () => void;
-  onScrollToDemo: () => void;
-  onScrollToTestimonials: () => void;
-  onScrollToFAQ: () => void;
+  onScrollToIntegrations?: () => void;
+  onScrollToPricing?: () => void;
+  onScrollToDemo?: () => void;
+  onScrollToTestimonials?: () => void;
+  onScrollToFAQ?: () => void;
 }
 
 export function FooterGeneral({ 
@@ -17,7 +17,7 @@ export function FooterGeneral({
   onScrollToDemo, 
   onScrollToTestimonials, 
   onScrollToFAQ 
-}: FooterProps) {
+}: FooterProps = {}) {
   const { t } = useLanguage();
 
   return (

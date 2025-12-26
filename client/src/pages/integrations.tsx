@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navbar } from "@/components/navbar-general";
+import { FooterGeneral } from "@/components/footer-general";
 import { Link } from "wouter";
 import { 
   ArrowRight, 
@@ -532,29 +533,7 @@ export default function Integrations() {
           </div>
         </section>
 
-        {/* Footer */}
-        <footer className="bg-gray-900 text-white py-12">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row justify-between items-center">
-              <div className="flex items-center space-x-3 mb-6 md:mb-0">
-                <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
-                  <MessageSquare className="text-white w-6 h-6" />
-                </div>
-                <span className="text-xl font-bold">Grunt</span>
-              </div>
-              <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
-                <Link href="/health-care" className="hover:text-white transition-colors">Healthcare</Link>
-                <Link href="/real-estate" className="hover:text-white transition-colors">Real Estate</Link>
-                <Link href="/assistant" className="hover:text-white transition-colors">Internal Assistant</Link>
-                <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-                <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
-              </div>
-            </div>
-            <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-500">
-              © {new Date().getFullYear()} Move Technologies Inc. All rights reserved.
-            </div>
-          </div>
-        </footer>
+        <FooterGeneral />
       </div>
     </div>
   );
