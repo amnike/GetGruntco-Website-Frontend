@@ -25,6 +25,7 @@ import CaseStudyMetroHealth from "@/pages/case-study-metro-health";
 import CaseStudyDigicel from "@/pages/case-study-digicel";
 import CaseStudyAirline from "@/pages/case-study-airline";
 import CaseStudies from "@/pages/case-studies";
+import FounderStory from "@/pages/founder-story";
 import UnifiedService from "@/pages/unified-service";
 import Integrations from "@/pages/integrations";
 import NotFound from "@/pages/not-found";
@@ -52,6 +53,7 @@ function Router() {
       <Route path="/case-study/metro-health" component={CaseStudyMetroHealth} />
       <Route path="/case-study/digicel" component={CaseStudyDigicel} />
       <Route path="/case-study/airline-boarding" component={CaseStudyAirline} />
+      <Route path="/founder" component={FounderStory} />
       <Route path="/assistant" component={UnifiedService} />
       <Route path="/integrations" component={Integrations} />
       <Route component={NotFound} />

@@ -66,7 +66,7 @@ export function FooterGeneral({
             <h3 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">Resources</h3>
             <ul className="space-y-2 sm:space-y-3">
               <li>
-                <Link href="/case-study-airline" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                <Link href="/founder" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
                   Founders Story
                 </Link>
               </li>
