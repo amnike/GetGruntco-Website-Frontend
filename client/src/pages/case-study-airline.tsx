@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, Plane, Clock, AlertTriangle, Users, DollarSign, Scale, CheckCircle2, XCircle, Building2, FileText } from "lucide-react";
 import evidenceEmailPath from "@assets/Frame_1_1766708604033.png";
+import evidenceEmail2Path from "@assets/Frame_2_1766709339138.png";
 
 export default function CaseStudyAirline() {
   useEffect(() => {
@@ -139,12 +140,12 @@ export default function CaseStudyAirline() {
                   </div>
                 </div>
                 
-                {/* Evidence Document */}
+                {/* Evidence Document 1 */}
                 <div className="mt-8">
                   <div className="flex items-start gap-2 mb-4">
                     <FileText className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
                     <p className="text-sm text-amber-800 leading-relaxed">
-                      They were notified days before the flight after booking the ticket and made aware by a family friend of the airline's outdated information and raised the issue to company responsible for passenger regulation.
+                      They were notified days before the flight after booking the ticket and made aware by a family friend of the airline's outdated information and raised the issue to company responsible for passenger regulation. The airline immediately shifted blame to the third-party vendor for the outdated information.
                     </p>
                   </div>
                   <div className="relative">
@@ -161,6 +162,34 @@ export default function CaseStudyAirline() {
                       <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-white to-transparent"></div>
                     </div>
                     <div className="absolute -bottom-2 -right-2 w-16 h-16 bg-amber-200/30 rounded-full blur-xl"></div>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-4 italic text-center">
+                    Redacted to protect current client reputation
+                  </p>
+                </div>
+
+                {/* Evidence Document 2 */}
+                <div className="mt-8">
+                  <div className="flex items-start gap-2 mb-4">
+                    <FileText className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <p className="text-sm text-amber-800 leading-relaxed">
+                      So they reached out to the company responsible for the tool that verifies passenger visa regulations.
+                    </p>
+                  </div>
+                  <div className="relative">
+                    <div className="absolute -inset-1 bg-gradient-to-r from-amber-200 via-amber-100 to-amber-200 rounded-lg opacity-50 blur-sm"></div>
+                    <div className="relative bg-white rounded-lg p-3 border-2 border-amber-300 shadow-lg transform rotate-[0.5deg]">
+                      <div className="absolute top-2 right-2 bg-red-500 text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
+                        Exhibit B
+                      </div>
+                      <img 
+                        src={evidenceEmail2Path}
+                        alt="Email response from visa verification company"
+                        className="w-full rounded opacity-95"
+                      />
+                      <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-white to-transparent"></div>
+                    </div>
+                    <div className="absolute -bottom-2 -left-2 w-16 h-16 bg-amber-200/30 rounded-full blur-xl"></div>
                   </div>
                   <p className="text-xs text-gray-500 mt-4 italic text-center">
                     Redacted to protect current client reputation
