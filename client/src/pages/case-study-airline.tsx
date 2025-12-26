@@ -155,7 +155,7 @@ export default function CaseStudyAirline() {
                         Exhibit A
                       </div>
                       <img 
-                        src={evidenceEmailPath}
+                        src={evidenceEmail2Path}
                         alt="Email evidence showing airline's outdated information response"
                         className="w-full rounded opacity-95"
                       />
@@ -183,7 +183,7 @@ export default function CaseStudyAirline() {
                         Exhibit B
                       </div>
                       <img 
-                        src={evidenceEmail2Path}
+                        src={evidenceEmailPath}
                         alt="Email response from visa verification company"
                         className="w-full rounded opacity-95"
                       />
