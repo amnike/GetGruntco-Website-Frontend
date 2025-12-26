@@ -105,7 +105,7 @@ export function TransformationSectionHealthcare() {
         <div className="text-center mb-10">
           <p className="text-primary font-semibold text-sm uppercase tracking-wider mb-2">The Transformation</p>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            It's Not About AI. It's About Revenue.
+            A Superhuman Sales Agent for Healthcare Providers.
           </h2>
           <p className="text-base text-gray-500 max-w-2xl mx-auto">
             Every day, patients walk out with unfinished treatments, unanswered questions, and money you'll never see. Here's how that changes.
