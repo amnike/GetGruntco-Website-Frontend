@@ -141,9 +141,11 @@ export default function CaseStudyAirline() {
                 
                 {/* Evidence Document */}
                 <div className="mt-8">
-                  <div className="flex items-center gap-2 mb-4">
-                    <FileText className="w-4 h-4 text-amber-600" />
-                    <span className="text-xs text-amber-700 font-semibold uppercase tracking-wider">Evidence Document</span>
+                  <div className="flex items-start gap-2 mb-4">
+                    <FileText className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+                    <p className="text-sm text-amber-800 leading-relaxed">
+                      They were notified days before the flight after booking the ticket and made aware by a family friend of the airline's outdated information and raised the issue to company responsible for passenger regulation.
+                    </p>
                   </div>
                   <div className="relative">
                     <div className="absolute -inset-1 bg-gradient-to-r from-amber-200 via-amber-100 to-amber-200 rounded-lg opacity-50 blur-sm"></div>
@@ -160,8 +162,8 @@ export default function CaseStudyAirline() {
                     </div>
                     <div className="absolute -bottom-2 -right-2 w-16 h-16 bg-amber-200/30 rounded-full blur-xl"></div>
                   </div>
-                  <p className="text-xs text-amber-600 mt-4 italic text-center">
-                    Airline's response acknowledging their sources may have been outdated
+                  <p className="text-xs text-gray-500 mt-4 italic text-center">
+                    Redacted to protect current client reputation
                   </p>
                 </div>
               </div>
