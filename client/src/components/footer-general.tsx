@@ -35,7 +35,7 @@ export function FooterGeneral({
               </div>
             </div>
             <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
-              AI-powered sales agents that work 24/7 to capture every customer opportunity across all platforms.
+              AI tools to help your business grow.
             </p>
           </div>
 
