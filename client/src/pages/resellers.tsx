@@ -10,7 +10,7 @@ import { Navbar } from "@/components/navbar";
 import { DemoModal } from "@/components/demo-modal";
 import { ResellerConsultationModal } from "@/components/reseller-consultation-modal";
 import { ContactFormModal } from "@/components/contact-form-modal";
-import { Footer } from "@/components/footer";
+import { FooterGeneral } from "@/components/footer-general";
 import { 
   Calculator, 
   DollarSign, 
@@ -915,7 +915,7 @@ export default function ResellersPage() {
         </div>
       </section>
 
-      <Footer 
+      <FooterGeneral 
         onScrollToIntegrations={() => {}}
         onScrollToPricing={() => {}}
         onScrollToDemo={() => {}}

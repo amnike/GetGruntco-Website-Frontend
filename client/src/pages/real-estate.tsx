@@ -8,7 +8,7 @@ import { RealEstateConsolePlaygroundSection } from "@/components/real-estate/con
 import { RealEstateROICalculator } from "@/components/real-estate/roi-calculator";
 import RealEstatePricingSection from "@/components/real-estate/pricing-section";
 import { RealEstateFAQSection } from "@/components/real-estate/faq-section";
-import { RealEstateFooter } from "@/components/real-estate/footer";
+import { FooterGeneral } from "@/components/footer-general";
 import { RealEstateConsultationModal } from "@/components/real-estate/consultation-modal";
 
 export default function RealEstate() {
@@ -54,7 +54,13 @@ export default function RealEstate() {
 
       <RealEstateFAQSection />
 
-      <RealEstateFooter onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} onScrollToFAQ={scrollToFAQ} />
+      <FooterGeneral 
+        onScrollToDemo={scrollToDemo} 
+        onScrollToPricing={scrollToPricing} 
+        onScrollToIntegrations={scrollToDemo}
+        onScrollToTestimonials={scrollToDemo}
+        onScrollToFAQ={scrollToFAQ} 
+      />
 
       <RealEstateConsultationModal />
     </div>

@@ -16,7 +16,7 @@ import ROICalculator from "@/components/roi-calculator";
 import { PricingSection } from "@/components/pricing-section";
 import { FAQSection } from "@/components/faq-section";
 
-import { Footer } from "@/components/footer";
+import { FooterGeneral } from "@/components/footer-general";
 import { ConsultationModal } from "@/components/consultation-modal";
 
 export default function Landing() {
@@ -212,7 +212,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <Footer 
+      <FooterGeneral 
         onScrollToIntegrations={scrollToIntegrations}
         onScrollToPricing={scrollToPricing}
         onScrollToDemo={scrollToDemo}
