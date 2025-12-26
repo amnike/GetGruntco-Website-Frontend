@@ -1,0 +1,163 @@
+owing 28 of 28 launched companies- more will be added as Winter 2026 launches!
+
+ChasiNew York, NY, USA
+AI Concierge for Equipment sales, service & rentals
+Winter 2026
+B2B
+
+o11San Francisco, CA, USA
+The AI Platform for Capital Market Firms
+Winter 2026
+B2B
+Finance and Accounting
+
+Bubble Lab
+Open-source, Typescript-native agentic workflow builder
+Winter 2026
+B2B
+Engineering, Product and Design
+
+PocketSan Francisco, CA, USA
+The world's best AI note-taking device and app
+Winter 2026
+B2B
+Productivity
+
+ConstellationSeattle, WA, USA
+AI for satellite mission assurance.
+Winter 2026
+B2B
+Analytics
+
+AxionOrbital SpaceSan Francisco, CA, USA
+Foundation models for 24/7 Earth Observation
+Winter 2026
+Industrials
+Aviation and Space
+
+CarettaSan Francisco, CA, USA
+24/7 Sales Intelligence
+Winter 2026
+B2B
+Sales
+
+Ressl AISan Francisco, CA, USA
+AI Agents for ERP / CRM Configuration, starting with Salesforce
+Winter 2026
+B2B
+
+Patientdesk.ai
+AI voice agent for patient calls & admin workflows
+Winter 2026
+Healthcare
+Healthcare IT
+
+PranaSan Francisco, CA, USA
+An AI primary care doctor in your pocket
+Winter 2026
+Healthcare
+Consumer Health and Wellness
+
+Pax HistoriaSan Francisco, CA, USA
+The first AI-powered grand strategy platform
+Winter 2026
+Consumer
+Gaming
+
+OctaPulseRemote
+Computer vision to automate fish farming from hatchery to harvest
+Winter 2026
+Industrials
+Climate
+
+LuelSan Francisco, CA, USA
+Turning everyday words and actions into usable training data.
+Winter 2026
+B2B
+Infrastructure
+
+SkillsyncSan Francisco, CA, USA
+Find anyone in open source
+Winter 2026
+B2B
+Human Resources
+
+MirageDoodle, Inc.
+AI-native workspace for municipal development review
+Winter 2026
+B2B
+Legal
+
+21stSan Francisco, CA, USA
+Ai programming tools
+Winter 2026
+B2B
+Engineering, Product and Design
+
+AvoiceSan Francisco, CA, USA
+The AI Workspace For Architects
+Winter 2026
+B2B
+
+LegalOSSan Francisco, CA, USA
+The AI-powered immigration law firm for complex work visas
+Winter 2026
+B2B
+Legal
+
+SonarlySan Francisco, CA, USA
+Production-bug context for AI agents
+Winter 2026
+B2B
+Engineering, Product and Design
+
+DiditSan Francisco, CA, USA
+AI-native, developer-first identity verification platform
+Winter 2026
+B2B
+Infrastructure
+
+HlabsAustin, TX, USA
+Developer friendly robotics
+Winter 2026
+Industrials
+
+ValgoSan Mateo, CA, USA
+Algorithmic safety validation tools for autonomy.
+Winter 2026
+B2B
+Engineering, Product and Design
+
+Sarah AI
+AI Agents for CPG ops
+Winter 2026
+B2B
+Operations
+
+Mantis BiotechnologyNew York, NY, USA
+The Infrastructure Powering Human-In-Computer Models
+Winter 2026
+B2B
+Infrastructure
+
+HaladirSan Francisco, CA, USA
+Rooting Formal Methods into CodeGen RL & Data
+Winter 2026
+B2B
+Infrastructure
+
+VoltairSan Francisco, CA, USA
+Self Charging Drones
+Winter 2026
+Industrials
+Drones
+
+OxusSan Francisco, CA, USA
+AI-powered automation for internal audit workflows
+Winter 2026
+B2B
+
+TravoSan Francisco, CA, USA
+We use AI to collect and analyze real estate data
+Winter 2026
+Real Estate and Construction
