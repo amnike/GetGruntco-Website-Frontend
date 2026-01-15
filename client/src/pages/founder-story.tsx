@@ -86,7 +86,7 @@ export default function FounderStory() {
         <div className="max-w-3xl mx-auto px-6 sm:px-8">
           <div className="flex flex-wrap gap-4">
             <a 
-              href="https://www.linkedin.com/in/nickcaribhive/" 
+              href="https://www.linkedin.com/in/amnike/" 
               target="_blank" 
               rel="noopener noreferrer"
             >
