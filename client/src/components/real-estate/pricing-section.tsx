@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { CheckCircle } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
+import { DemoModal } from "@/components/demo-modal";
 
 export default function RealEstatePricingSection() {
   const [, setLocation] = useLocation();
@@ -114,22 +115,27 @@ export default function RealEstatePricingSection() {
                   ))}
                 </div>
                 
-                <Button 
-                  variant="outline"
-                  className={`w-full ${plan.popular 
-                    ? 'bg-blue-600 hover:bg-blue-700 text-white border-blue-600' 
-                    : 'bg-black text-white hover:bg-gray-800 border-black'
-                  }`}
-                  onClick={() => {
-                    if (plan.contactForPricing) {
-                      (window as any).openRealEstateConsultation?.();
-                    } else {
-                      handleSelectPlan(plan.id);
-                    }
-                  }}
-                >
-                  {plan.contactForPricing ? "Chat With Sales" : "Start Free Trial"}
-                </Button>
+                {plan.contactForPricing ? (
+                  <DemoModal>
+                    <Button 
+                      variant="outline"
+                      className="w-full bg-black text-white hover:bg-gray-800 border-black"
+                    >
+                      Chat With Sales
+                    </Button>
+                  </DemoModal>
+                ) : (
+                  <Button 
+                    variant="outline"
+                    className={`w-full ${plan.popular 
+                      ? 'bg-blue-600 hover:bg-blue-700 text-white border-blue-600' 
+                      : 'bg-black text-white hover:bg-gray-800 border-black'
+                    }`}
+                    onClick={() => handleSelectPlan(plan.id)}
+                  >
+                    Start Free Trial
+                  </Button>
+                )}
               </CardContent>
             </Card>
           ))}
