@@ -89,7 +89,7 @@ export default function RealEstatePricingSection() {
                       <span className="text-4xl font-bold text-gray-900">
                         ${plan.price}
                       </span>
-                      <span className="text-gray-600 ml-2">/{plan.period_key}</span>
+                      <span className="text-gray-600 ml-2">/month</span>
                     </div>
                   ) : (
                     <div className="text-2xl font-bold text-gray-900">
