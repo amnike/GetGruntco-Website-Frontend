@@ -1,0 +1,69 @@
+Real Estate Free Trial Registration API
+Endpoint
+POST https://app.trygrunt.co/api/auth/register/real-estate-trial
+Description
+Creates a free trial account for real estate professionals. This endpoint is designed for integration with external landing pages and supports CORS.
+
+Headers
+Content-Type: application/json
+Request Body
+Field	Type	Required	Description
+firstName	string	Yes	User's first name (min 2 characters)
+lastName	string	Yes	User's last name (min 2 characters)
+email	string	Yes	Valid email address
+password	string	Yes	Password (min 8 characters)
+businessName	string	Yes	Business/company name (min 2 characters)
+phoneNumber	string	No	Contact phone number (optional)
+Example Request
+fetch('https://app.trygrunt.co/api/auth/register/real-estate-trial', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    firstName: 'John',
+    lastName: 'Smith',
+    email: 'john@example.com',
+    password: 'securepassword123',
+    businessName: 'Smith Realty'
+  })
+})
+Success Response (201)
+{
+  "success": true,
+  "message": "Real estate free trial account created successfully!",
+  "data": {
+    "user": {
+      "id": "user-uuid",
+      "email": "john@example.com",
+      "firstName": "John",
+      "lastName": "Smith",
+      "accountId": "account-uuid",
+      "role": "owner",
+      "industry": "real_estate"
+    },
+    "accessToken": "jwt-token-here",
+    "loginUrl": "https://app.trygrunt.co/login",
+    "dashboardUrl": "https://app.trygrunt.co/dashboard"
+  }
+}
+Error Responses
+Email Already Exists (409)
+
+{
+  "success": false,
+  "message": "An account with this email already exists. Please log in instead.",
+  "code": "EMAIL_EXISTS",
+  "loginUrl": "https://app.trygrunt.co/login"
+}
+Validation Error (400)
+
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": [...],
+  "code": "VALIDATION_ERROR"
+}
+After Registration
+After successful registration, you can either:
+
+Redirect to loginUrl for manual login
+Use the accessToken to automatically authenticate and redirect to the dashboard

@@ -3,12 +3,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { useLocation } from "wouter";
 import { ConsultationModal } from "@/components/consultation-modal";
+import { FreeTrialModal } from "@/components/real-estate/free-trial-modal";
 
 export default function RealEstatePricingSection() {
-  const [, setLocation] = useLocation();
-
   const { data: pricingPlans, isLoading } = useQuery({
     queryKey: ['/api/pricing-plans'],
     queryFn: async () => {
@@ -20,18 +18,10 @@ export default function RealEstatePricingSection() {
 
   const realEstatePlans = pricingPlans?.filter((plan: any) => plan.variant === 'real_estate') || [];
   
-  // Debug logging
-  console.log('Real estate plans:', realEstatePlans);
-
-  const handleSelectPlan = (planId: string) => {
-    // Map database ID to clean plan name for URL
-    const planName = planId === '83cc0c16-84f2-44d0-9240-83dafee46453' ? 'basic' :
-                    planId === 'a4272b5c-9be7-4429-b36d-3e6913b0536d' ? 'growth' :
-                    planId === '6c50411c-6aef-4bcb-8a34-06a732ab4adf' ? 'custom' : 'plan';
-    
-    localStorage.setItem('selectedPlan', planId);
-    localStorage.setItem('planSource', 'real_estate');
-    setLocation(`/re-checkout?plan=${planName}`);
+  const getPlanDisplayName = (planId: string) => {
+    return planId === '83cc0c16-84f2-44d0-9240-83dafee46453' ? 'Basic' :
+           planId === 'a4272b5c-9be7-4429-b36d-3e6913b0536d' ? 'Growth' :
+           planId === '6c50411c-6aef-4bcb-8a34-06a732ab4adf' ? 'Custom' : 'Plan';
   };
 
   if (isLoading) {
@@ -125,16 +115,17 @@ export default function RealEstatePricingSection() {
                     </Button>
                   </ConsultationModal>
                 ) : (
-                  <Button 
-                    variant="outline"
-                    className={`w-full ${plan.popular 
-                      ? 'bg-blue-600 hover:bg-blue-700 text-white border-blue-600' 
-                      : 'bg-black text-white hover:bg-gray-800 border-black'
-                    }`}
-                    onClick={() => handleSelectPlan(plan.id)}
-                  >
-                    Start Free Trial
-                  </Button>
+                  <FreeTrialModal planName={getPlanDisplayName(plan.id)}>
+                    <Button 
+                      variant="outline"
+                      className={`w-full ${plan.popular 
+                        ? 'bg-blue-600 hover:bg-blue-700 text-white border-blue-600' 
+                        : 'bg-black text-white hover:bg-gray-800 border-black'
+                      }`}
+                    >
+                      Start Free Trial
+                    </Button>
+                  </FreeTrialModal>
                 )}
               </CardContent>
             </Card>
