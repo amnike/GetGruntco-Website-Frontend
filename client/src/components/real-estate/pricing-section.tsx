@@ -120,9 +120,15 @@ export default function RealEstatePricingSection() {
                     ? 'bg-blue-600 hover:bg-blue-700 text-white border-blue-600' 
                     : 'bg-black text-white hover:bg-gray-800 border-black'
                   }`}
-                  onClick={() => handleSelectPlan(plan.id)}
+                  onClick={() => {
+                    if (plan.contact_for_pricing) {
+                      (window as any).openRealEstateConsultation?.();
+                    } else {
+                      handleSelectPlan(plan.id);
+                    }
+                  }}
                 >
-                  {plan.contact_for_pricing ? "Contact for Pricing" : "Start Free Trial"}
+                  {plan.contact_for_pricing ? "Chat With Sales" : "Start Free Trial"}
                 </Button>
               </CardContent>
             </Card>
