@@ -39,6 +39,7 @@ import CaseStudies from "@/pages/case-studies";
 import FounderStory from "@/pages/founder-story";
 import UnifiedService from "@/pages/unified-service";
 import Integrations from "@/pages/integrations";
+import RealEstateSignup from "@/pages/real-estate-signup";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -67,6 +68,7 @@ function Router() {
       <Route path="/founder" component={FounderStory} />
       <Route path="/assistant" component={UnifiedService} />
       <Route path="/integrations" component={Integrations} />
+      <Route path="/real-estate/signup" component={RealEstateSignup} />
       <Route component={NotFound} />
     </Switch>
   );

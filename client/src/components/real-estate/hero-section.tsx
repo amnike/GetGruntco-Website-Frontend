@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MessageSquare, Shield, FileSignature, CalendarCheck, Bell } from "lucide-react";
-import { FreeTrialModal } from "@/components/real-estate/free-trial-modal";
+import { Link } from "wouter";
 
 interface HeroSectionProps {
   onScrollToDemo: () => void;
@@ -24,7 +24,7 @@ export function RealEstateHeroSection({ onScrollToDemo, onScrollToPricing }: Her
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <FreeTrialModal>
+            <Link href="/real-estate/signup">
               <Button
                 size="lg"
                 className="bg-gray-900 text-white px-8 py-6 font-medium text-base hover:bg-gray-800 transition-colors rounded-full inline-flex items-center gap-2"
@@ -33,7 +33,7 @@ export function RealEstateHeroSection({ onScrollToDemo, onScrollToPricing }: Her
                 Start Free Trial
                 <ArrowRight className="w-4 h-4" />
               </Button>
-            </FreeTrialModal>
+            </Link>
             <Button
               onClick={onScrollToDemo}
               variant="outline"

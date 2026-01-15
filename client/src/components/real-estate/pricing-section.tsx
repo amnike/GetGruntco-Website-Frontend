@@ -3,8 +3,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "wouter";
 import { ConsultationModal } from "@/components/consultation-modal";
-import { FreeTrialModal } from "@/components/real-estate/free-trial-modal";
 
 export default function RealEstatePricingSection() {
   const { data: pricingPlans, isLoading } = useQuery({
@@ -115,7 +115,7 @@ export default function RealEstatePricingSection() {
                     </Button>
                   </ConsultationModal>
                 ) : (
-                  <FreeTrialModal planName={getPlanDisplayName(plan.id)}>
+                  <Link href="/real-estate/signup">
                     <Button 
                       variant="outline"
                       className={`w-full ${plan.popular 
@@ -125,7 +125,7 @@ export default function RealEstatePricingSection() {
                     >
                       Start Free Trial
                     </Button>
-                  </FreeTrialModal>
+                  </Link>
                 )}
               </CardContent>
             </Card>

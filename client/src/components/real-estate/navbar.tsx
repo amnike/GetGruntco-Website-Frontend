@@ -3,7 +3,6 @@ import { Link } from "wouter";
 import { useLanguage } from "@/hooks/use-language";
 import { Button } from "@/components/ui/button";
 import { Menu, X, MessageSquare } from "lucide-react";
-import { FreeTrialModal } from "@/components/real-estate/free-trial-modal";
 
 interface NavbarProps {
   onScrollToDemo: () => void;
@@ -62,11 +61,11 @@ export function RealEstateNavbar({ onScrollToDemo }: NavbarProps) {
             >
               Partners
             </Link>
-            <FreeTrialModal>
+            <Link href="/real-estate/signup">
               <Button className="bg-green-600 text-white hover:bg-green-700">
                 Start Free Trial
               </Button>
-            </FreeTrialModal>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -106,11 +105,11 @@ export function RealEstateNavbar({ onScrollToDemo }: NavbarProps) {
                 Partners
               </Link>
               <div className="px-3 py-2">
-                <FreeTrialModal>
+                <Link href="/real-estate/signup">
                   <Button className="w-full bg-green-600 text-white hover:bg-green-700">
                     Start Free Trial
                   </Button>
-                </FreeTrialModal>
+                </Link>
               </div>
             </div>
           </div>
