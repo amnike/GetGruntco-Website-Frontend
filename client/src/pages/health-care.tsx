@@ -65,9 +65,40 @@ export default function HealthCare() {
       <HeroSectionHealthcare onScrollToDemo={scrollToDemo} onScrollToPricing={scrollToPricing} />
       <StatsSection />
       <ProblemSectionHealthcare />
+      
+      {/* CTA after Problem Section */}
+      <div className="py-8 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <ConsultationModal>
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold">
+              Get Started Today
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Button>
+          </ConsultationModal>
+        </div>
+      </div>
       <SecondOpinionUrgency />
       <FollowupAdvantageSection />
       <FeaturesSectionHealthcare />
+      
+      {/* CTA after Features Section */}
+      <div className="py-12 bg-white">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <p className="text-lg text-gray-600 mb-6">Ready to see these features in action?</p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <ConsultationModal>
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold">
+                Schedule a Demo
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </ConsultationModal>
+            <Button size="lg" variant="outline" onClick={scrollToDemo} className="border-2 border-gray-300 px-8 py-4 text-lg font-semibold">
+              Watch Demo First
+            </Button>
+          </div>
+        </div>
+      </div>
+      
       <TrustSectionHealthcare />
 
       {/* Heartland Dental Case Study Teaser */}
@@ -116,10 +147,20 @@ export default function HealthCare() {
                   </div>
                 </div>
 
-                <Link href="/case-study/heartland-dental" className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all group">
-                  <span>Read the Full Case Study</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
+                <div className="flex flex-col sm:flex-row gap-4 mt-6">
+                  <Link href="/case-study/heartland-dental" className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all group">
+                    <span>Read the Full Case Study</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </div>
+                <div className="mt-6">
+                  <ConsultationModal>
+                    <Button className="bg-primary hover:bg-primary/90 text-white px-6 py-3 font-semibold">
+                      Get Results Like This
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </ConsultationModal>
+                </div>
               </div>
             </div>
           </div>
@@ -132,12 +173,41 @@ export default function HealthCare() {
       
 
       <PersonaSectionHealthcare />
+      
+      {/* CTA after Persona Section */}
+      <div className="py-10 bg-gradient-to-r from-primary/5 to-primary/10">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <p className="text-xl font-semibold text-gray-900 mb-4">See how Grunt AI works for your practice</p>
+          <ConsultationModal>
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold">
+              Book Your Free Demo
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Button>
+          </ConsultationModal>
+        </div>
+      </div>
+      
       <div ref={testimonialsRef}>
         <TransformationSectionHealthcare />
       </div>
       <UrgencySectionHealthcare />
       {/* Pricing section hidden for now */}
       <ROICalculator />
+      
+      {/* CTA after ROI Calculator */}
+      <div className="py-12 bg-white border-t border-gray-100">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <p className="text-xl font-semibold text-gray-900 mb-2">Like what you see?</p>
+          <p className="text-gray-600 mb-6">Get a personalized ROI projection for your practice</p>
+          <ConsultationModal>
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold">
+              Talk to Our Team
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Button>
+          </ConsultationModal>
+        </div>
+      </div>
+      
       <div id="faq-section">
         <FAQSectionGeneral />
       </div>
