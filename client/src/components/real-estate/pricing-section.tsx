@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { CheckCircle } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
-import { DemoModal } from "@/components/demo-modal";
+import { ConsultationModal } from "@/components/consultation-modal";
 
 export default function RealEstatePricingSection() {
   const [, setLocation] = useLocation();
@@ -116,14 +116,14 @@ export default function RealEstatePricingSection() {
                 </div>
                 
                 {plan.contactForPricing ? (
-                  <DemoModal>
+                  <ConsultationModal>
                     <Button 
                       variant="outline"
                       className="w-full bg-black text-white hover:bg-gray-800 border-black"
                     >
                       Chat With Sales
                     </Button>
-                  </DemoModal>
+                  </ConsultationModal>
                 ) : (
                   <Button 
                     variant="outline"
