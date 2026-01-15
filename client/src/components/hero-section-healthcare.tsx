@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Play, Users, CheckCircle } from "lucide-react";
+import { ConsultationModal } from "@/components/consultation-modal";
 
 interface HeroSectionProps {
   onScrollToDemo: () => void;
@@ -86,15 +87,16 @@ export function HeroSectionHealthcare({ onScrollToDemo, onScrollToPricing }: Her
               <Play className="w-5 h-5 mr-2 group-hover:translate-x-1 transition-transform" />
               Watch Demo
             </Button>
-            <Button
-              onClick={onScrollToPricing}
-              variant="outline"
-              size="lg"
-              className="w-full sm:w-auto border-2 border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-4 text-lg font-semibold rounded-xl transition-all duration-200 group"
-            >
-              View Pricing
-              <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-            </Button>
+            <ConsultationModal>
+              <Button
+                variant="outline"
+                size="lg"
+                className="w-full sm:w-auto border-2 border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-4 text-lg font-semibold rounded-xl transition-all duration-200 group"
+              >
+                Get Started Today
+                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </ConsultationModal>
           </div>
 
           <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-8 text-gray-500 text-sm">
