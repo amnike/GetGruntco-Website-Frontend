@@ -136,9 +136,7 @@ export default function HealthCare() {
         <TransformationSectionHealthcare />
       </div>
       <UrgencySectionHealthcare />
-      <div ref={pricingRef}>
-        <PricingSectionGeneral />
-      </div>
+      {/* Pricing section hidden for now */}
       <ROICalculator />
       <div id="faq-section">
         <FAQSectionGeneral />
@@ -155,12 +153,13 @@ export default function HealthCare() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Button 
-              onClick={scrollToPricing}
-              className="bg-white text-primary px-8 py-4 font-semibold text-lg hover:bg-gray-100 shadow-lg"
-            >
-              Get Started Today
-            </Button>
+            <ConsultationModal>
+              <Button 
+                className="bg-white text-primary px-8 py-4 font-semibold text-lg hover:bg-gray-100 shadow-lg"
+              >
+                Get Started Today
+              </Button>
+            </ConsultationModal>
             <ConsultationModal>
               <Button 
                 variant="outline"
