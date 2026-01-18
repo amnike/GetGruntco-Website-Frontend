@@ -92,7 +92,7 @@ export default function UnifiedService() {
                 onClick={scrollToDemo}
                 variant="outline"
                 size="lg"
-                className="border-gray-300 text-gray-700 font-semibold px-8 py-6 text-lg rounded-xl hover:bg-gray-50 hover:text-gray-700"
+                className="border-gray-300 bg-white text-gray-700 font-semibold px-8 py-6 text-lg rounded-xl hover:bg-gray-100 hover:text-gray-900 hover:border-gray-400"
                 data-testid="button-see-it-work"
               >
                 See It in Action
