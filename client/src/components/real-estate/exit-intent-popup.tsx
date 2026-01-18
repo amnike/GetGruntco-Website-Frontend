@@ -6,20 +6,20 @@ import { Link } from "wouter";
 
 export function RealEstateExitIntentPopup() {
   const [isVisible, setIsVisible] = useState(false);
-  const [hasShown, setHasShown] = useState(false);
+  const hasShownRef = useRef(false);
   const hasClickedCTA = useRef(false);
 
   useEffect(() => {
     const hasSeenPopup = sessionStorage.getItem('re-exit-popup-shown');
     if (hasSeenPopup) {
-      setHasShown(true);
+      hasShownRef.current = true;
       return;
     }
 
     const showPopup = () => {
-      if (!hasShown && !hasClickedCTA.current) {
+      if (!hasShownRef.current && !hasClickedCTA.current) {
         setIsVisible(true);
-        setHasShown(true);
+        hasShownRef.current = true;
         sessionStorage.setItem('re-exit-popup-shown', 'true');
       }
     };
@@ -35,7 +35,7 @@ export function RealEstateExitIntentPopup() {
       const scrollTop = window.scrollY;
       const clientHeight = window.innerHeight;
       
-      if (scrollTop + clientHeight >= scrollHeight - 100) {
+      if (scrollTop + clientHeight >= scrollHeight - 200) {
         showPopup();
       }
     };
@@ -46,19 +46,24 @@ export function RealEstateExitIntentPopup() {
           target.closest('button[data-testid*="signup"]') ||
           target.closest('button[data-testid*="trial"]')) {
         hasClickedCTA.current = true;
+        sessionStorage.setItem('re-exit-popup-shown', 'true');
       }
     };
 
-    document.addEventListener('mouseleave', handleMouseLeave);
-    window.addEventListener('scroll', handleScroll);
+    const timer = setTimeout(() => {
+      document.addEventListener('mouseleave', handleMouseLeave);
+      window.addEventListener('scroll', handleScroll);
+    }, 3000);
+    
     document.addEventListener('click', trackCTAClicks);
     
     return () => {
+      clearTimeout(timer);
       document.removeEventListener('mouseleave', handleMouseLeave);
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('click', trackCTAClicks);
     };
-  }, [hasShown]);
+  }, []);
 
   const handleClose = () => {
     setIsVisible(false);
