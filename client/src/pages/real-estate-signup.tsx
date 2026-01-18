@@ -72,13 +72,17 @@ export default function RealEstateSignup() {
 
       if (response.ok && data.success) {
         const redirectUrl = data.data.autoLoginUrl || data.data.dashboardUrl || "https://app.trygrunt.co/dashboard";
+        setDashboardUrl(redirectUrl);
+        setIsSuccess(true);
         
         toast({
           title: "Account created!",
-          description: "Redirecting to your dashboard...",
+          description: "Your free trial is ready. Redirecting to your dashboard...",
         });
         
-        window.location.href = redirectUrl;
+        setTimeout(() => {
+          window.location.href = redirectUrl;
+        }, 2000);
       } else if (data.code === "EMAIL_EXISTS") {
         setErrors({ email: "An account with this email already exists." });
         toast({
