@@ -38,7 +38,7 @@ export function RealEstateHeroSection({ onScrollToDemo, onScrollToPricing }: Her
               onClick={onScrollToDemo}
               variant="outline"
               size="lg"
-              className="border border-gray-300 text-gray-700 px-8 py-6 font-medium text-base hover:bg-gray-50 transition-colors rounded-full inline-flex items-center gap-2"
+              className="border border-gray-300 bg-white text-gray-700 px-8 py-6 font-medium text-base hover:bg-gray-100 hover:text-gray-900 hover:border-gray-400 transition-colors rounded-full inline-flex items-center gap-2"
               data-testid="button-see-demo"
             >
               See In Action
