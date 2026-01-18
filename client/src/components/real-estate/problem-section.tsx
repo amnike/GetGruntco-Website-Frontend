@@ -1,3 +1,7 @@
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import { Link } from "wouter";
+
 export function RealEstateProblemSection() {
   return (
     <section className="py-20 lg:py-24 bg-gray-50">
@@ -32,7 +36,13 @@ export function RealEstateProblemSection() {
 
         {/* Subtle transition */}
         <div className="mt-16 text-center">
-          <p className="text-gray-400">What if you could know—before the first call—who's real?</p>
+          <p className="text-gray-400 mb-6">What if you could know—before the first call—who's real?</p>
+          <Link href="/real-estate/signup">
+            <Button size="lg" className="bg-gray-900 text-white hover:bg-gray-800">
+              Stop Wasting Time on Tire-Kickers
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

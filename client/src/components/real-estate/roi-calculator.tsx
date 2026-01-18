@@ -103,9 +103,18 @@ export function RealEstateROICalculator() {
               </div>
             </div>
 
-            <p className="text-center text-sm text-gray-400 mt-6">
+            <p className="text-center text-sm text-gray-400 mt-4">
               Based on ${agentCost}/month
             </p>
+            
+            <div className="mt-6 text-center">
+              <Link href="/real-estate/signup">
+                <Button size="lg" className="bg-emerald-600 text-white hover:bg-emerald-700">
+                  Start Making More Money
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -1,4 +1,6 @@
-import { AlertTriangle, Clock, DollarSign, CheckCircle, TrendingUp, Shield } from "lucide-react";
+import { AlertTriangle, Clock, DollarSign, CheckCircle, TrendingUp, Shield, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 
 export function RealEstatePainPointBadge() {
   return (
@@ -112,6 +114,16 @@ export function RealEstatePainPointBadge() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* CTA */}
+        <div className="mt-12 text-center">
+          <Link href="/real-estate/signup">
+            <Button size="lg" className="bg-gray-900 text-white hover:bg-gray-800">
+              Get Pre-Qualified Leads Only
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>
