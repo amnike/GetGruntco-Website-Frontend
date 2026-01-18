@@ -47,7 +47,7 @@ export default function RealEstatePricingSection() {
             Choose Your Plan
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Start with a 7-day trial. Setup assistance included.
+            Start with a 30-day trial. Setup assistance included.
           </p>
         </div>
         
@@ -134,7 +134,7 @@ export default function RealEstatePricingSection() {
         
         <div className="text-center mt-12">
           <p className="text-sm text-gray-600 mb-2">
-            All plans include 7-day free trial • Setup assistance included
+            All plans include 30-day free trial • Setup assistance included
           </p>
           <p className="text-sm text-gray-600">
             Cancel anytime • No long-term contracts

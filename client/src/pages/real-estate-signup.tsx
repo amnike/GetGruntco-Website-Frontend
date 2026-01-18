@@ -77,7 +77,7 @@ export default function RealEstateSignup() {
         
         toast({
           title: "Account created!",
-          description: "Your free trial is ready. Redirecting to your dashboard...",
+          description: "Your 30-day free trial is ready. Redirecting to your dashboard...",
         });
         
         setTimeout(() => {
@@ -124,7 +124,7 @@ export default function RealEstateSignup() {
               <CheckCircle className="w-10 h-10 text-green-600" />
             </div>
             <h1 className="text-2xl font-bold text-gray-900 mb-3">You're all set!</h1>
-            <p className="text-gray-600 mb-8">Your 7-day free trial is ready. Redirecting you to your dashboard...</p>
+            <p className="text-gray-600 mb-8">Your 30-day free trial is ready. Redirecting you to your dashboard...</p>
             <Button
               onClick={() => window.location.href = dashboardUrl}
               className="w-full bg-blue-600 hover:bg-blue-700 text-white py-6 text-lg font-semibold"
@@ -159,7 +159,7 @@ export default function RealEstateSignup() {
             </div>
 
             <h1 className="text-3xl font-bold text-gray-900 mb-2">Start your free trial</h1>
-            <p className="text-gray-600 mb-8">7 days free. No credit card required. Cancel anytime.</p>
+            <p className="text-gray-600 mb-8">30 days free. No credit card required. Cancel anytime.</p>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-2 gap-4">

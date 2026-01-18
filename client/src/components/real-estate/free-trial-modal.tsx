@@ -152,7 +152,7 @@ export function FreeTrialModal({ children, planName = "Basic" }: FreeTrialModalP
               <CheckCircle className="w-8 h-8 text-green-600" />
             </div>
             <h3 className="text-xl font-bold text-gray-900 mb-2">You're all set!</h3>
-            <p className="text-gray-600 mb-6">Your 7-day free trial is ready. Redirecting you to your dashboard...</p>
+            <p className="text-gray-600 mb-6">Your 30-day free trial is ready. Redirecting you to your dashboard...</p>
             <Button
               onClick={() => window.location.href = dashboardUrl}
               className="bg-blue-600 hover:bg-blue-700 text-white"
@@ -163,7 +163,7 @@ export function FreeTrialModal({ children, planName = "Basic" }: FreeTrialModalP
         ) : (
           <>
             <DialogHeader>
-              <DialogTitle className="text-xl">Start Your 7-Day Free Trial</DialogTitle>
+              <DialogTitle className="text-xl">Start Your 30-Day Free Trial</DialogTitle>
               <DialogDescription>
                 Create your account and start converting more leads today.
               </DialogDescription>
