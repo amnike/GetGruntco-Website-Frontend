@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Link } from "wouter";
 
 type Lead = {
   id: string;
@@ -607,14 +608,16 @@ export function RealEstateConsolePlaygroundSection() {
         {/* CTA */}
         <div className="text-center mt-12">
           <p className="text-slate-400 mb-4">Ready to experience the full platform?</p>
-          <Button 
-            size="lg" 
-            className="bg-white text-slate-900 hover:bg-slate-100"
-            data-testid="button-get-started"
-          >
-            Get Started Free
-            <ChevronRight className="w-4 h-4 ml-1" />
-          </Button>
+          <Link href="/real-estate/signup">
+            <Button 
+              size="lg" 
+              className="bg-white text-slate-900 hover:bg-slate-100"
+              data-testid="button-get-started"
+            >
+              Get Started Free
+              <ChevronRight className="w-4 h-4 ml-1" />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>
