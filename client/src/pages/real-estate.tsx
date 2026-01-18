@@ -9,6 +9,7 @@ import { RealEstateROICalculator } from "@/components/real-estate/roi-calculator
 import { RealEstateFAQSection } from "@/components/real-estate/faq-section";
 import { FooterGeneral } from "@/components/footer-general";
 import { RealEstateConsultationModal } from "@/components/real-estate/consultation-modal";
+import { RealEstateExitIntentPopup } from "@/components/real-estate/exit-intent-popup";
 
 export default function RealEstate() {
   const demoRef = useRef<HTMLDivElement>(null);
@@ -60,6 +61,7 @@ export default function RealEstate() {
       />
 
       <RealEstateConsultationModal />
+      <RealEstateExitIntentPopup />
     </div>
   );
 }
