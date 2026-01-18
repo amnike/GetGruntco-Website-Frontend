@@ -7,11 +7,21 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/hooks/use-language";
 import FacebookPixel from "@/components/facebook-pixel";
 
+declare global {
+  interface Window {
+    mixpanel: any;
+  }
+}
+
 function ScrollToTop() {
   const [location] = useLocation();
   
   useEffect(() => {
     window.scrollTo(0, 0);
+    
+    if (window.mixpanel) {
+      window.mixpanel.track_pageview({ page: location });
+    }
   }, [location]);
   
   return null;
