@@ -6,7 +6,6 @@ import { RealEstatePainPointBadge } from "@/components/real-estate/pain-point-ba
 import { RealEstateHowItWorksSection } from "@/components/real-estate/how-it-works-section";
 import { RealEstateConsolePlaygroundSection } from "@/components/real-estate/console-playground-section";
 import { RealEstateROICalculator } from "@/components/real-estate/roi-calculator";
-import RealEstatePricingSection from "@/components/real-estate/pricing-section";
 import { RealEstateFAQSection } from "@/components/real-estate/faq-section";
 import { FooterGeneral } from "@/components/footer-general";
 import { RealEstateConsultationModal } from "@/components/real-estate/consultation-modal";
@@ -49,10 +48,8 @@ export default function RealEstate() {
       <RealEstatePainPointBadge />
 
       <div ref={pricingRef}>
-        <RealEstatePricingSection />
+        <RealEstateFAQSection />
       </div>
-
-      <RealEstateFAQSection />
 
       <FooterGeneral 
         onScrollToDemo={scrollToDemo} 
