@@ -49,6 +49,17 @@ const caseStudies = [
     color: "bg-red-50",
     textColor: "text-red-700",
   },
+  {
+    id: "airline-boarding",
+    title: "The Boarding Gate Incident",
+    industry: "Internal Assistant",
+    metric: "100%",
+    metricLabel: "preventable",
+    description: "The true story of how fragmented information cost one family their Christmas vacation — and why we built what we built.",
+    href: "/case-study/airline-boarding",
+    color: "bg-amber-50",
+    textColor: "text-amber-700",
+  },
 ];
 
 export default function CaseStudies() {
