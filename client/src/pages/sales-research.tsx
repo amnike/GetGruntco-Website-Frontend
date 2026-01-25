@@ -3,16 +3,7 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { ConsultationModal } from "@/components/consultation-modal";
-import { 
-  ArrowRight, 
-  MessageSquare, 
-  Users, 
-  BarChart3, 
-  Zap,
-  CheckCircle,
-  Play
-} from "lucide-react";
-import { Link } from "wouter";
+import { ArrowRight } from "lucide-react";
 import platformImage1 from "@assets/image_1769379550641.png";
 import platformImage2 from "@assets/image_1769379713753.png";
 import platformImage3 from "@assets/image_1769379725393.png";
@@ -30,179 +21,100 @@ export default function SalesResearch() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#fafafa]">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#f8f6f1]">
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 lg:pt-40 lg:pb-28">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 rounded-full border border-emerald-200 mb-8">
-            <Zap className="w-4 h-4 text-emerald-600" />
-            <span className="text-sm font-medium text-emerald-700">AI-Powered Research</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-gray-900 tracking-tight leading-[1.1] mb-6">
-            Talking to customers<br />
-            <span className="text-gray-400">is hard.</span>
+      {/* Hero Section - Clay inspired */}
+      <section className="pt-32 pb-16 lg:pt-44 lg:pb-24 relative overflow-hidden">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-gray-900 tracking-tight leading-[1.15] mb-6">
+            Talking to customers is hard
+            <br />
+            <span className="text-gray-400">— we made it effortless</span>
           </h1>
 
-          <p className="text-lg sm:text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed mb-10">
-            Grunt lets you run agentic sales and marketing research at scale with real customer conversations.
+          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed mb-10">
+            Run agentic sales and marketing research at scale with real customer conversations. Turn insights into action.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <ConsultationModal>
-              <Button 
-                size="lg"
-                className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-8 py-6 text-base rounded-full inline-flex items-center gap-2"
-              >
-                Get Early Access
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </ConsultationModal>
-            <Button
-              onClick={scrollToDemo}
-              variant="outline"
+          <ConsultationModal>
+            <Button 
               size="lg"
-              className="border border-gray-300 bg-white text-gray-700 px-8 py-6 font-medium text-base hover:bg-gray-100 hover:text-gray-900 hover:border-gray-400 transition-colors rounded-full inline-flex items-center gap-2"
+              className="bg-gray-900 hover:bg-gray-800 text-white font-medium px-8 py-6 text-base rounded-full inline-flex items-center gap-2"
             >
-              <Play className="w-4 h-4" />
-              See How It Works
+              Start building for free
+              <ArrowRight className="w-4 h-4" />
             </Button>
-          </div>
+          </ConsultationModal>
+        </div>
 
-          <p className="text-sm text-gray-400 mt-8">
-            Trusted by 10,000+ businesses worldwide
+        {/* Trust Section */}
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 text-center">
+          <p className="text-xs font-medium text-gray-500 uppercase tracking-widest mb-2">
+            Trusted by more than 10,000 leading teams of all sizes.
           </p>
+          <p className="text-xs text-gray-400 uppercase tracking-widest mb-8">
+            Built with care, shaped by people
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-gray-400">
+            <span className="text-sm font-semibold">Decathlon</span>
+            <span className="text-sm font-semibold">FEMSA</span>
+            <span className="text-sm font-semibold">Alemania</span>
+            <span className="text-sm font-semibold">Zing Health</span>
+            <span className="text-sm font-semibold">ODA Pro</span>
+          </div>
         </div>
       </section>
 
-      {/* Platform Preview */}
-      <section ref={demoRef} className="py-16 lg:py-24">
+      {/* Logo Strip */}
+      <section className="py-8 bg-white border-y border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl shadow-2xl shadow-gray-200/50 overflow-hidden border border-gray-100">
-            <img 
-              src={platformImage1} 
-              alt="Grunt AI Platform" 
-              className="w-full h-auto"
-            />
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 text-gray-900">
+            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">BankTech</span>
+            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">CloudPay</span>
+            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">LatamFinance</span>
+            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">MoneyTech</span>
+            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">FastPago</span>
+            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">PayLatam</span>
+            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">NeoBank</span>
+            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">PaySmart</span>
           </div>
         </div>
       </section>
 
-      {/* Value Props */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 tracking-tight mb-4">
-              Research at scale, insights in minutes
-            </h2>
-            <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-              Stop spending weeks on customer interviews. Get actionable insights from real conversations.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center p-6">
-              <div className="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
-                <MessageSquare className="w-7 h-7 text-emerald-600" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Real Conversations</h3>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                AI agents conduct natural conversations with your prospects via WhatsApp, email, or phone.
-              </p>
-            </div>
-
-            <div className="text-center p-6">
-              <div className="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
-                <Users className="w-7 h-7 text-blue-600" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Scale Effortlessly</h3>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                Reach thousands of contacts simultaneously. No more one-by-one outreach.
-              </p>
-            </div>
-
-            <div className="text-center p-6">
-              <div className="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
-                <BarChart3 className="w-7 h-7 text-purple-600" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Actionable Insights</h3>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                AI analyzes responses and surfaces patterns, pain points, and opportunities.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Campaign Management */}
-      <section className="py-16 lg:py-24">
+      {/* Feature 1 - Campaign Dashboard */}
+      <section ref={demoRef} className="py-20 lg:py-32 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 tracking-tight mb-6">
-                Manage campaigns<br />with ease
-              </h2>
-              <p className="text-lg text-gray-500 mb-8 leading-relaxed">
-                Create, launch, and monitor research campaigns from a single dashboard. Track progress, responses, and conversions in real-time.
-              </p>
-              <ul className="space-y-4">
-                <li className="flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-emerald-500 flex-shrink-0" />
-                  <span className="text-gray-700">Multi-channel outreach (WhatsApp, Email, SMS)</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-emerald-500 flex-shrink-0" />
-                  <span className="text-gray-700">Real-time campaign analytics</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-emerald-500 flex-shrink-0" />
-                  <span className="text-gray-700">Automated follow-ups and reminders</span>
-                </li>
-              </ul>
-            </div>
-            <div className="bg-white rounded-2xl shadow-xl shadow-gray-200/50 overflow-hidden border border-gray-100">
-              <img 
-                src={platformImage2} 
-                alt="Campaign Management Dashboard" 
-                className="w-full h-auto"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* AI Analyst */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="order-2 lg:order-1 bg-gray-50 rounded-2xl shadow-xl shadow-gray-200/50 overflow-hidden border border-gray-100">
-              <img 
-                src={platformImage3} 
-                alt="AI Analyst Interface" 
-                className="w-full h-auto"
-              />
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div className="order-2 lg:order-1">
+              <div className="bg-gray-50 rounded-2xl p-2 shadow-xl">
+                <img 
+                  src={platformImage2} 
+                  alt="Campaign Dashboard" 
+                  className="w-full h-auto rounded-xl"
+                />
+              </div>
             </div>
             <div className="order-1 lg:order-2">
-              <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 tracking-tight mb-6">
-                Your AI analyst,<br />always ready
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
+                Every conversation,<br />in one place
               </h2>
-              <p className="text-lg text-gray-500 mb-8 leading-relaxed">
-                Chat with your AI analyst to build campaigns, analyze performance, and create outreach strategies. It learns from every conversation.
+              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+                Launch campaigns, track responses, and see who's converting — all from a single dashboard.
               </p>
-              <ul className="space-y-4">
-                <li className="flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-emerald-500 flex-shrink-0" />
-                  <span className="text-gray-700">Natural language campaign building</span>
+              <ul className="space-y-4 text-gray-700">
+                <li className="flex items-start gap-3">
+                  <span className="text-gray-900 font-medium">•</span>
+                  <span><strong className="text-gray-900">Multi-channel outreach:</strong> WhatsApp, Email, SMS — all in one workflow.</span>
                 </li>
-                <li className="flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-emerald-500 flex-shrink-0" />
-                  <span className="text-gray-700">Intelligent contact management</span>
+                <li className="flex items-start gap-3">
+                  <span className="text-gray-900 font-medium">•</span>
+                  <span><strong className="text-gray-900">Real-time analytics:</strong> Track progress, responses, and conversions live.</span>
                 </li>
-                <li className="flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-emerald-500 flex-shrink-0" />
-                  <span className="text-gray-700">Switch between Analyst and Outreach agents</span>
+                <li className="flex items-start gap-3">
+                  <span className="text-gray-900 font-medium">•</span>
+                  <span><strong className="text-gray-900">Smart follow-ups:</strong> Automated reminders based on engagement signals.</span>
                 </li>
               </ul>
             </div>
@@ -210,38 +122,139 @@ export default function SalesResearch() {
         </div>
       </section>
 
-      {/* Use Cases */}
-      <section className="py-16 lg:py-24">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 tracking-tight mb-4">
-              Built for research that matters
-            </h2>
+      {/* Feature 2 - AI Analyst */}
+      <section className="py-20 lg:py-32 bg-[#f8f6f1]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
+                AI that's contextual,<br />consistent, and scalable
+              </h2>
+              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+                Chat with your AI analyst to build campaigns, analyze performance, and create outreach strategies effortlessly.
+              </p>
+              <ul className="space-y-4 text-gray-700">
+                <li className="flex items-start gap-3">
+                  <span className="text-gray-900 font-medium">•</span>
+                  <span><strong className="text-gray-900">From idea to workflow:</strong> Chat to create campaigns, analyze data, and manage contacts.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-gray-900 font-medium">•</span>
+                  <span><strong className="text-gray-900">Switch agents:</strong> Move between Analyst and Outreach agents seamlessly.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-gray-900 font-medium">•</span>
+                  <span><strong className="text-gray-900">Bring your context:</strong> Connect to your CRM, spreadsheets, or any data source.</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <div className="bg-white rounded-2xl p-2 shadow-xl">
+                <img 
+                  src={platformImage3} 
+                  alt="AI Analyst Interface" 
+                  className="w-full h-auto rounded-xl"
+                />
+              </div>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <div className="grid sm:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl p-8 border border-gray-100">
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">Sales Research</h3>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                Understand why prospects aren't converting. Identify objections, pain points, and buying signals at scale.
+      {/* Feature 3 - Full Platform */}
+      <section className="py-20 lg:py-32 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div className="order-2 lg:order-1">
+              <div className="bg-gray-50 rounded-2xl p-2 shadow-xl">
+                <img 
+                  src={platformImage1} 
+                  alt="Grunt AI Platform" 
+                  className="w-full h-auto rounded-xl"
+                />
+              </div>
+            </div>
+            <div className="order-1 lg:order-2">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
+                Orchestrate and act on<br />your data, at scale
+              </h2>
+              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+                Bring together contacts, conversations, and CRM data. Decide who to reach, and trigger action automatically.
+              </p>
+              <ul className="space-y-4 text-gray-700">
+                <li className="flex items-start gap-3">
+                  <span className="text-gray-900 font-medium">•</span>
+                  <span><strong className="text-gray-900">Act on data at scale:</strong> Sync thousands of contacts with signals from real conversations.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-gray-900 font-medium">•</span>
+                  <span><strong className="text-gray-900">Build dynamic audiences:</strong> Combine signals and create high-intent buyer segments.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-gray-900 font-medium">•</span>
+                  <span><strong className="text-gray-900">Time outreach perfectly:</strong> Alert reps or launch campaigns based on buying signals.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Two Column Features */}
+      <section className="py-20 lg:py-32 bg-[#f8f6f1]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Card 1 */}
+            <div className="bg-gradient-to-br from-indigo-50 to-blue-50 rounded-3xl p-8 lg:p-10">
+              <div className="bg-white rounded-2xl p-4 shadow-lg mb-8">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                    <div className="w-4 h-4 rounded bg-blue-500"></div>
+                    <span>Identify decision makers</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                    <div className="w-4 h-4 rounded bg-purple-500"></div>
+                    <span>Qualify buying intent</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                    <div className="w-4 h-4 rounded bg-green-500"></div>
+                    <span>Route to sales team</span>
+                  </div>
+                </div>
+              </div>
+              <p className="text-xs text-gray-500 uppercase tracking-widest mb-3">Sales Research</p>
+              <h3 className="text-2xl lg:text-3xl font-serif font-normal text-gray-900 mb-4">
+                Qualify leads with<br />AI in seconds
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Use AI to identify decision makers, understand pain points, and route high-intent leads to your team automatically.
               </p>
             </div>
-            <div className="bg-white rounded-2xl p-8 border border-gray-100">
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">Market Research</h3>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                Validate product ideas, test messaging, and gather competitive intelligence through real conversations.
-              </p>
-            </div>
-            <div className="bg-white rounded-2xl p-8 border border-gray-100">
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">Customer Discovery</h3>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                Find out what customers really want. Uncover hidden needs and opportunities others miss.
-              </p>
-            </div>
-            <div className="bg-white rounded-2xl p-8 border border-gray-100">
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">Win/Loss Analysis</h3>
-              <p className="text-gray-500 text-sm leading-relaxed">
-                Understand why you win or lose deals. Get honest feedback from prospects automatically.
+
+            {/* Card 2 */}
+            <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl p-8 lg:p-10">
+              <div className="bg-white rounded-2xl p-4 shadow-lg mb-8">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                    <div className="w-4 h-4 rounded bg-orange-500"></div>
+                    <span>Run conditional workflows</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                    <div className="w-4 h-4 rounded bg-red-500"></div>
+                    <span>No engineering needed</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                    <div className="w-4 h-4 rounded bg-yellow-500"></div>
+                    <span>Built-in fallbacks</span>
+                  </div>
+                </div>
+              </div>
+              <p className="text-xs text-gray-500 uppercase tracking-widest mb-3">AI Automation</p>
+              <h3 className="text-2xl lg:text-3xl font-serif font-normal text-gray-900 mb-4">
+                Run action steps conditionally —<br />no engineering needed
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Conditionally run workflows based on any logic. Use different strategies for different companies, with built-in fallbacks.
               </p>
             </div>
           </div>
@@ -249,20 +262,20 @@ export default function SalesResearch() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 lg:py-24 bg-gray-900">
+      <section className="py-24 lg:py-32 bg-gray-900">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl font-semibold text-white tracking-tight mb-6">
-            Stop guessing. Start knowing.
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-white tracking-tight leading-tight mb-6">
+            Stop guessing.<br />Start knowing.
           </h2>
           <p className="text-lg text-gray-400 mb-10 max-w-xl mx-auto">
-            Join the companies using Grunt to unlock customer insights at scale.
+            Join the teams using Grunt to unlock customer insights at scale.
           </p>
           <ConsultationModal>
             <Button 
               size="lg"
-              className="bg-emerald-500 hover:bg-emerald-600 text-white font-medium px-10 py-6 text-lg rounded-full"
+              className="bg-white hover:bg-gray-100 text-gray-900 font-medium px-10 py-6 text-lg rounded-full"
             >
-              Get Early Access
+              Start building for free
               <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
           </ConsultationModal>
