@@ -50,6 +50,7 @@ import FounderStory from "@/pages/founder-story";
 import UnifiedService from "@/pages/unified-service";
 import Integrations from "@/pages/integrations";
 import RealEstateSignup from "@/pages/real-estate-signup";
+import SalesResearch from "@/pages/sales-research";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -79,6 +80,7 @@ function Router() {
       <Route path="/assistant" component={UnifiedService} />
       <Route path="/integrations" component={Integrations} />
       <Route path="/real-estate/signup" component={RealEstateSignup} />
+      <Route path="/research" component={SalesResearch} />
       <Route component={NotFound} />
     </Switch>
   );
