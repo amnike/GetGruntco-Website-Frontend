@@ -35,11 +35,11 @@ type Message = {
 };
 
 const conversationFlow: Message[] = [
-  { id: "1", from: "agent", content: "Hey there! I'm your SDR agent. Tell me about your goals or give me some instructions — I'm here to help you find and reach the right prospects.", time: "10:32 AM" },
-  { id: "2", from: "human", content: "We're a Series B fintech selling treasury management software. I need to find CFOs at mid-market SaaS companies doing $10-50M ARR.", time: "10:33 AM" },
-  { id: "3", from: "agent", content: "On it. I found 847 companies in that revenue range. I've pulled 100 verified CFO contacts with direct emails and LinkedIn profiles. Should I prioritize by recent funding activity or companies showing buying signals?", time: "10:33 AM" },
-  { id: "4", from: "human", content: "Prioritize recent funding. Also filter for ones still using legacy banking integrations.", time: "10:34 AM" },
-  { id: "5", from: "agent", content: "Done! Narrowed to 100 high-intent contacts — 23 raised Series A/B in the last 6 months, 41 are using outdated banking APIs. I've drafted personalized outreach for each. Ready to launch the campaign?", time: "10:34 AM" },
+  { id: "1", from: "agent", content: "Hi Mike! Thanks for connecting. I'm reaching out from Vertex — we help fintech companies streamline their treasury operations. Do you have a few minutes to chat about how you're currently managing cash flow?", time: "10:32 AM" },
+  { id: "2", from: "human", content: "Sure, we're using a mix of spreadsheets and our bank's portal. It's pretty manual right now.", time: "10:33 AM" },
+  { id: "3", from: "agent", content: "Got it — that's really common at your stage. How much time does your team spend each week reconciling accounts and moving funds between banks?", time: "10:33 AM" },
+  { id: "4", from: "human", content: "Probably 8-10 hours a week. Our controller handles most of it but it's becoming a bottleneck as we scale.", time: "10:34 AM" },
+  { id: "5", from: "agent", content: "That's a lot of valuable time. Our clients typically cut that down to under an hour. Would it make sense to schedule 15 minutes with our team to show you how? I can send over some times.", time: "10:34 AM" },
 ];
 
 export function SDRCommandMockup() {
