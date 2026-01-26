@@ -200,34 +200,31 @@ export function SDRCommandMockup() {
   }, []);
 
   return (
-    <div className="w-full overflow-x-auto pb-4">
-      <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden min-w-[800px] max-w-6xl mx-auto">
+    <div className="w-full overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden max-w-6xl mx-auto">
       {/* Top Header Bar */}
-      <div className="flex items-center border-b border-gray-100 bg-white">
-        <div style={{ width: '48px' }} className="flex items-center justify-center py-2.5 border-r border-gray-100 bg-gray-50 flex-shrink-0">
+      <div className="flex items-center border-b border-gray-100 bg-white overflow-hidden">
+        <div className="hidden md:flex items-center justify-center py-2.5 border-r border-gray-100 bg-gray-50 flex-shrink-0" style={{ width: '48px' }}>
           <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center">
             <MessageSquare className="w-4 h-4 text-white" />
           </div>
         </div>
         
-        <div className="flex items-center gap-3 px-4 py-2.5 flex-1">
-          <ChevronLeft className="w-4 h-4 text-gray-400" />
-          <div className="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
-            <Zap className="w-4 h-4 text-emerald-600" />
+        <div className="flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2.5 flex-1 min-w-0">
+          <div className="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-emerald-100 flex items-center justify-center flex-shrink-0">
+            <Zap className="w-3.5 h-3.5 md:w-4 md:h-4 text-emerald-600" />
           </div>
-          <div>
-            <p className="text-sm font-semibold text-gray-900">Q4 Outbound Campaign</p>
-            <p className="text-[10px] text-gray-500">Payment Software • CFO Outreach</p>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs md:text-sm font-semibold text-gray-900 truncate">Q4 Outbound Campaign</p>
+            <p className="text-[9px] md:text-[10px] text-gray-500 truncate">Payment Software • CFO Outreach</p>
           </div>
-          <div className="flex items-center gap-1 ml-2">
-            <span className="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Active
-            </span>
-          </div>
+          <span className="text-[9px] md:text-[10px] px-1.5 md:px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full flex items-center gap-1 flex-shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            Active
+          </span>
         </div>
 
-        <div className="flex items-center gap-2 px-4">
+        <div className="hidden md:flex items-center gap-2 px-4">
           <button className="p-1.5 hover:bg-gray-100 rounded-lg">
             <Pause className="w-4 h-4 text-gray-400" />
           </button>
@@ -240,8 +237,8 @@ export function SDRCommandMockup() {
 
       {/* Main Content */}
       <div className="flex">
-        {/* Sidebar */}
-        <div style={{ width: '48px' }} className="bg-gray-50 border-r border-gray-100 flex flex-col items-center py-3 gap-4 h-[480px] flex-shrink-0">
+        {/* Sidebar - Hidden on mobile */}
+        <div className="hidden md:flex bg-gray-50 border-r border-gray-100 flex-col items-center py-3 gap-4 h-[350px] md:h-[480px] flex-shrink-0" style={{ width: '48px' }}>
           <button className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
             <Home className="w-5 h-5" strokeWidth={1.5} />
           </button>
@@ -266,8 +263,8 @@ export function SDRCommandMockup() {
           </button>
         </div>
 
-        {/* Chat Panel */}
-        <div className="w-[340px] border-r border-gray-100 p-4 bg-gray-50/50 h-[480px] flex flex-col">
+        {/* Chat Panel - Full width on mobile */}
+        <div className="w-full md:w-[340px] border-r border-gray-100 p-4 bg-gray-50/50 h-[350px] md:h-[480px] flex flex-col">
           <div className="flex items-start gap-3 mb-4 flex-shrink-0">
             <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center flex-shrink-0">
               <span className="text-lg">🤖</span>
@@ -381,8 +378,8 @@ export function SDRCommandMockup() {
           </div>
         </div>
 
-        {/* Right Panel - Contacts Table */}
-        <div className="flex-1 p-4 bg-white h-[480px] flex flex-col">
+        {/* Right Panel - Contacts Table - Hidden on mobile */}
+        <div className="hidden md:flex flex-1 p-4 bg-white h-[480px] flex-col">
           <div className="flex items-center justify-between mb-4 flex-shrink-0">
             <div className="flex items-center gap-1">
               <div className="flex items-center gap-2 bg-gray-100 rounded-lg px-3 py-1.5">

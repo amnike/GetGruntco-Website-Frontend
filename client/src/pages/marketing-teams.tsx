@@ -7,7 +7,7 @@ import { Link } from "wouter";
 
 export default function MarketingTeams() {
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#f8f6f1" }}>
+    <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }}>
       <Navbar />
       
       {/* Hero Section */}

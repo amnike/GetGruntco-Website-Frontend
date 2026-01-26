@@ -11,7 +11,7 @@ import cencosudLogo from "@assets/logo-cencosud_1769455703982.png";
 
 export default function SalesTeams() {
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#f8f6f1" }}>
+    <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }}>
       <Navbar />
       
       {/* Hero Section */}

@@ -101,10 +101,10 @@ export function ExpertProfilesMockup() {
   }, [messages, isTyping]);
 
   return (
-    <div className="w-full overflow-x-auto pb-4">
-      <div className="bg-[#faf9f7] rounded-2xl shadow-xl border border-gray-200 overflow-hidden flex h-[400px] md:h-[480px] min-w-[600px]">
-        {/* Sidebar */}
-        <div className="w-12 bg-white border-r border-gray-200 flex flex-col items-center py-4 gap-3">
+    <div className="w-full overflow-hidden">
+      <div className="bg-[#faf9f7] rounded-2xl shadow-xl border border-gray-200 overflow-hidden flex h-[320px] md:h-[480px] max-w-full md:max-w-2xl mx-auto md:mx-0">
+        {/* Sidebar - Hidden on mobile */}
+        <div className="hidden md:flex w-12 bg-white border-r border-gray-200 flex-col items-center py-4 gap-3">
         <div className="w-7 h-7 rounded-lg bg-purple-600 flex items-center justify-center">
           <Users className="w-4 h-4 text-white" />
         </div>
@@ -121,8 +121,8 @@ export function ExpertProfilesMockup() {
         </div>
       </div>
 
-      {/* Left Panel - Chat */}
-      <div className="w-[320px] bg-[#faf9f7] border-r border-gray-200 flex flex-col p-4">
+        {/* Left Panel - Chat - Full width on mobile */}
+        <div className="w-full md:w-[320px] bg-[#faf9f7] border-r border-gray-200 flex flex-col p-4">
         <div className="flex items-center gap-2 mb-4">
           <div className="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center">
             <Sparkles className="w-4 h-4 text-purple-600" />
@@ -189,8 +189,8 @@ export function ExpertProfilesMockup() {
         </div>
       </div>
 
-      {/* Right Panel - Expert Grid */}
-      <div className="flex-1 p-4 bg-white flex flex-col">
+        {/* Right Panel - Expert Grid - Hidden on mobile */}
+        <div className="hidden md:flex flex-1 p-4 bg-white flex-col">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-[13px] font-semibold text-gray-900">Expert Panel</h3>
           <div className="flex items-center gap-2">
