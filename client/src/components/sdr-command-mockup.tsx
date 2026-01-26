@@ -145,16 +145,20 @@ export function SDRCommandMockup() {
 
       <div className="flex">
         {/* Left Sidebar Icons */}
-        <div className="w-12 bg-gray-50 border-r border-gray-100 py-4 flex flex-col items-center gap-4">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center">
-            <Zap className="w-4 h-4 text-white" />
+        <div className="w-14 bg-gray-50 border-r border-gray-100 py-4 flex flex-col items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center mb-2">
+            <Zap className="w-5 h-5 text-white" />
           </div>
-          <Home className="w-5 h-5 text-gray-400" />
-          <BarChart3 className="w-5 h-5 text-gray-400" />
-          <div className="w-5 h-5 rounded bg-gray-200" />
-          <div className="flex-1" />
-          <Lightbulb className="w-5 h-5 text-gray-400" />
-          <Settings className="w-5 h-5 text-gray-400" />
+          <div className="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center">
+            <Zap className="w-5 h-5 text-white" />
+          </div>
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-gray-100">
+            <Home className="w-5 h-5 text-gray-400" />
+          </div>
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-gray-100">
+            <BarChart3 className="w-5 h-5 text-gray-400" />
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-gray-100" />
         </div>
 
         {/* Left Panel - AI Analyst */}
