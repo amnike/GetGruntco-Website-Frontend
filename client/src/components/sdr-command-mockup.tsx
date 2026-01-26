@@ -35,11 +35,11 @@ type Message = {
 };
 
 const conversationFlow: Message[] = [
-  { id: "1", from: "agent", content: "Hey! I see you're at Vertex Capital, a Series B fintech. What kind of prospects are you looking to connect with today?", time: "10:32 AM" },
-  { id: "2", from: "human", content: "CFOs at mid-market SaaS companies doing $10-50M ARR who might need our treasury management platform", time: "10:33 AM" },
-  { id: "3", from: "agent", content: "Got it. I found 847 companies matching that criteria. I've enriched 100 decision-makers with direct emails and LinkedIn. Want me to prioritize by recent funding rounds or tech stack signals?", time: "10:33 AM" },
-  { id: "4", from: "human", content: "Recent funding. And filter for companies using legacy banking APIs", time: "10:34 AM" },
-  { id: "5", from: "agent", content: "Done. Narrowed to 100 high-intent contacts. 23 raised Series A/B in the last 6 months, 41 still using Plaid v1 or legacy bank integrations. I've drafted personalized sequences. Ready to launch?", time: "10:34 AM" },
+  { id: "1", from: "agent", content: "Hey there! I'm your SDR agent. Tell me about your goals or give me some instructions — I'm here to help you find and reach the right prospects.", time: "10:32 AM" },
+  { id: "2", from: "human", content: "We're a Series B fintech selling treasury management software. I need to find CFOs at mid-market SaaS companies doing $10-50M ARR.", time: "10:33 AM" },
+  { id: "3", from: "agent", content: "On it. I found 847 companies in that revenue range. I've pulled 100 verified CFO contacts with direct emails and LinkedIn profiles. Should I prioritize by recent funding activity or companies showing buying signals?", time: "10:33 AM" },
+  { id: "4", from: "human", content: "Prioritize recent funding. Also filter for ones still using legacy banking integrations.", time: "10:34 AM" },
+  { id: "5", from: "agent", content: "Done! Narrowed to 100 high-intent contacts — 23 raised Series A/B in the last 6 months, 41 are using outdated banking APIs. I've drafted personalized outreach for each. Ready to launch the campaign?", time: "10:34 AM" },
 ];
 
 export function SDRCommandMockup() {
