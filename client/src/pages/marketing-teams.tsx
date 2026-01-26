@@ -140,7 +140,7 @@ export default function MarketingTeams() {
                 </div>
               </div>
             </div>
-            <div className="lg:order-2">
+            <div className="lg:order-2 min-w-0 overflow-hidden">
               <MarketingCampaignMockup />
             </div>
           </div>
