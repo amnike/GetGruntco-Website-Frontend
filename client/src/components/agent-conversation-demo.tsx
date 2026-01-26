@@ -22,7 +22,7 @@ const conversationFlow: Message[] = [
   },
   {
     type: "action",
-    text: "Logged: Pain point identified — lead qualification speed",
+    text: "Logged: Pain point — lead qualification speed",
     time: "10:33 AM"
   },
   {
@@ -38,7 +38,7 @@ const conversationFlow: Message[] = [
   },
   {
     type: "action",
-    text: "Logged: Quantified impact — 3-4 hrs/day on outreach",
+    text: "Logged: Quantified impact — 3-4 hrs/day",
     time: "10:34 AM"
   },
   {
@@ -54,8 +54,56 @@ const conversationFlow: Message[] = [
   },
   {
     type: "action",
-    text: "Logged: Desired outcome — focus on high-value activities",
+    text: "Logged: Desired outcome — high-value activities",
     time: "10:35 AM"
+  },
+  {
+    type: "agent",
+    text: "Got it. And what's been the biggest blocker preventing that so far?",
+    time: "10:35 AM"
+  },
+  {
+    type: "customer",
+    name: "Clara · OpenAI",
+    text: "Honestly, we didn't have the right tools. Everything was manual — spreadsheets, copy-pasting, no automation.",
+    time: "10:36 AM"
+  },
+  {
+    type: "action",
+    text: "Logged: Current tools — manual, no automation",
+    time: "10:36 AM"
+  },
+  {
+    type: "agent",
+    text: "Makes sense. If you could wave a magic wand, what would the ideal solution look like?",
+    time: "10:36 AM"
+  },
+  {
+    type: "customer",
+    name: "Clara · OpenAI",
+    text: "Something that handles the first touch automatically, qualifies leads, and only sends us the good ones.",
+    time: "10:37 AM"
+  },
+  {
+    type: "action",
+    text: "Logged: Ideal solution — automated qualification",
+    time: "10:37 AM"
+  },
+  {
+    type: "agent",
+    text: "Perfect. One last question — what would success look like 6 months from now?",
+    time: "10:37 AM"
+  },
+  {
+    type: "customer",
+    name: "Clara · OpenAI",
+    text: "Double the qualified pipeline without adding headcount. That's the goal.",
+    time: "10:38 AM"
+  },
+  {
+    type: "action",
+    text: "Logged: Success metric — 2x pipeline, same team",
+    time: "10:38 AM"
   }
 ];
 
@@ -78,19 +126,19 @@ export function AgentConversationDemo() {
 
         for (const msg of conversationFlow) {
           if (msg.type === "action") {
-            await sleep(300);
+            await sleep(400);
             setMessages(prev => [...prev, msg]);
-            await sleep(1500);
+            await sleep(1800);
           } else {
             setIsTyping(true);
-            await sleep(msg.type === "agent" ? 1200 : 800);
+            await sleep(msg.type === "agent" ? 1600 : 1100);
             setIsTyping(false);
             setMessages(prev => [...prev, msg]);
-            await sleep(1000);
+            await sleep(1400);
           }
         }
 
-        await sleep(4000);
+        await sleep(5000);
       }
     };
 
