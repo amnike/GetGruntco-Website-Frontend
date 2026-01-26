@@ -84,6 +84,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               )}
             </div>
 
+            {/* Case Studies */}
+            <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
+              Case Studies
+            </Link>
+
             {/* Marketplace */}
             <Link href="/marketplace" className="text-gray-700 hover:text-gray-900 font-medium">
               Marketplace
@@ -139,6 +144,14 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 </Link>
               </div>
             </div>
+            
+            <Link 
+              href="/case-studies" 
+              className="block py-2 text-gray-700 font-medium"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Case Studies
+            </Link>
             
             <Link 
               href="/marketplace" 
