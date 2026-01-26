@@ -44,8 +44,8 @@ export default function MarketingTeams() {
 
       {/* Demo Section with Explanation */}
       <section className="py-12 px-6 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <div className="grid lg:grid-cols-[1fr,1.2fr] gap-6 items-center">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div>
               <MarketingConversationDemo />
             </div>
@@ -91,8 +91,8 @@ export default function MarketingTeams() {
 
       {/* Campaign Setup Section */}
       <section className="py-12 px-6" style={{ backgroundColor: "#f8f6f1" }}>
-        <div className="max-w-4xl mx-auto">
-          <div className="grid lg:grid-cols-[1.2fr,1fr] gap-6 items-center">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div className="space-y-5 lg:order-1">
               <div>
                 <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
