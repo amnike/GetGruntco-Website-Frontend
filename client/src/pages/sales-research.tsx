@@ -7,6 +7,10 @@ import { AgentConversationDemo } from "@/components/agent-conversation-demo";
 import { ArrowRight } from "lucide-react";
 import platformImage1 from "@assets/image_1769379550641.png";
 import platformImage3 from "@assets/image_1769379725393.png";
+import decathlonLogo from "@assets/logo-decathlon_1769455711249.png";
+import femsaLogo from "@assets/logo-femsa_1769455714789.png";
+import clinicaAlemanaLogo from "@assets/logo-clinica-alemana_1769455707713.png";
+import cencosudLogo from "@assets/logo-cencosud_1769455703982.png";
 
 export default function SalesResearch() {
   const demoRef = useRef<HTMLDivElement>(null);
@@ -64,12 +68,11 @@ export default function SalesResearch() {
             Trusted by leading sales and marketing teams
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-gray-400">
-            <span className="text-sm font-semibold">Decathlon</span>
-            <span className="text-sm font-semibold">FEMSA</span>
-            <span className="text-sm font-semibold">Alemania</span>
-            <span className="text-sm font-semibold">Zing Health</span>
-            <span className="text-sm font-semibold">ODA Pro</span>
+          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
+            <img src={decathlonLogo} alt="Decathlon" className="h-8 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all" />
+            <img src={femsaLogo} alt="FEMSA" className="h-7 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all" />
+            <img src={clinicaAlemanaLogo} alt="Clinica Alemana" className="h-8 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all" />
+            <img src={cencosudLogo} alt="Cencosud" className="h-10 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all" />
           </div>
         </div>
       </section>
