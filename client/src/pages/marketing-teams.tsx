@@ -11,7 +11,7 @@ export default function MarketingTeams() {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-16 px-6">
+      <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For Marketing Teams</p>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
@@ -54,7 +54,7 @@ export default function MarketingTeams() {
       </section>
 
       {/* Demo Section with Explanation */}
-      <section className="py-12 px-6 bg-white">
+      <section className="py-12 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div>
@@ -101,7 +101,7 @@ export default function MarketingTeams() {
       </section>
 
       {/* Campaign Setup Section */}
-      <section className="py-12 px-6" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-12 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-[1fr,1.4fr] gap-10 items-center">
             <div className="space-y-5 lg:order-1">
@@ -148,7 +148,7 @@ export default function MarketingTeams() {
       </section>
 
       {/* Problem Section */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-20 px-8 bg-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
             The old way doesn't work anymore
@@ -178,7 +178,7 @@ export default function MarketingTeams() {
       </section>
 
       {/* Solution Section */}
-      <section className="py-20 px-6" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
@@ -260,7 +260,7 @@ export default function MarketingTeams() {
       </section>
 
       {/* Use Cases */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-20 px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
@@ -317,7 +317,7 @@ export default function MarketingTeams() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 px-6" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
@@ -362,7 +362,7 @@ export default function MarketingTeams() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 px-6 bg-gray-900 text-white">
+      <section className="py-16 px-8 bg-gray-900 text-white">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div>
@@ -382,7 +382,7 @@ export default function MarketingTeams() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
             Stop guessing. Start knowing.
@@ -405,7 +405,7 @@ export default function MarketingTeams() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 bg-white border-t border-gray-200">
+      <footer className="py-12 px-8 bg-white border-t border-gray-200">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-2">
             <span className="text-xl font-semibold text-gray-900">Grunt</span>

@@ -15,7 +15,7 @@ export default function SalesTeams() {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-16 px-6">
+      <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             Selling is hard
@@ -46,14 +46,14 @@ export default function SalesTeams() {
       </section>
 
       {/* SDR Command Demo */}
-      <section className="pb-16 px-6 -mt-8" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="pb-16 px-8 -mt-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-5xl mx-auto">
           <SDRCommandMockup />
         </div>
       </section>
 
       {/* Trust Bar */}
-      <section className="py-12 px-6" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-12 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-4xl mx-auto text-center">
           <div className="pt-8 border-t border-gray-300">
             <p className="text-xs uppercase tracking-wider text-gray-400 mb-6">Trusted by leading sales teams</p>
@@ -68,7 +68,7 @@ export default function SalesTeams() {
       </section>
 
       {/* What We Do */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-20 px-8 bg-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
             AI that finds your ready-to-buy customers
@@ -106,7 +106,7 @@ export default function SalesTeams() {
       </section>
 
       {/* Action Panel Demo */}
-      <section className="py-20 px-6" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
@@ -122,7 +122,7 @@ export default function SalesTeams() {
       </section>
 
       {/* Capabilities */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-20 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
@@ -179,7 +179,7 @@ export default function SalesTeams() {
       </section>
 
       {/* Simple Flow */}
-      <section className="py-20 px-6" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-12">
             How it works
@@ -210,7 +210,7 @@ export default function SalesTeams() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 px-6 bg-gray-900 text-white">
+      <section className="py-16 px-8 bg-gray-900 text-white">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div>
@@ -230,7 +230,7 @@ export default function SalesTeams() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
             Stop guessing. Start closing.
@@ -253,7 +253,7 @@ export default function SalesTeams() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 bg-white border-t border-gray-200">
+      <footer className="py-12 px-8 bg-white border-t border-gray-200">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-2">
             <span className="text-xl font-semibold text-gray-900">Grunt</span>

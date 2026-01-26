@@ -30,7 +30,7 @@ export default function SalesResearch() {
 
       {/* Hero Section - Clay inspired */}
       <section className="pt-32 pb-16 lg:pt-44 lg:pb-24 relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-8 text-center relative z-10">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-gray-900 tracking-tight leading-[1.15] mb-6">
             Talking to customers is hard
             <br />
@@ -63,7 +63,7 @@ export default function SalesResearch() {
         </div>
 
         {/* Trust Section */}
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 text-center">
+        <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-8 mt-20 text-center">
           <p className="text-xs font-medium text-gray-500 uppercase tracking-widest mb-8">
             Trusted by leading sales and marketing teams
           </p>
@@ -79,7 +79,7 @@ export default function SalesResearch() {
 
       {/* Did You Know Section */}
       <section className="py-16 bg-white border-y border-gray-100 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8">
           <div className="flex items-center justify-center gap-8 lg:gap-16">
             {/* Left decorative icons */}
             <div className="hidden md:flex items-end gap-3">
@@ -121,7 +121,7 @@ export default function SalesResearch() {
 
       {/* Feature 1 - Campaign Dashboard */}
       <section ref={demoRef} className="py-20 lg:py-32 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-stretch">
             <div className="order-2 lg:order-1 min-h-[400px]">
               <AgentConversationDemo />
@@ -154,7 +154,7 @@ export default function SalesResearch() {
 
       {/* Feature 2 - AI Analyst */}
       <section className="py-20 lg:py-32 bg-[#f8f6f1]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
@@ -193,7 +193,7 @@ export default function SalesResearch() {
 
       {/* Feature 3 - Full Platform */}
       <section className="py-20 lg:py-32 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div className="order-2 lg:order-1">
               <div className="bg-gray-50 rounded-2xl p-2 shadow-xl">
@@ -232,7 +232,7 @@ export default function SalesResearch() {
 
       {/* Two Column Features */}
       <section className="py-20 lg:py-32 bg-[#f8f6f1]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8">
             {/* Card 1 */}
             <div className="bg-gradient-to-br from-indigo-50 to-blue-50 rounded-3xl p-8 lg:p-10">
@@ -293,7 +293,7 @@ export default function SalesResearch() {
 
       {/* CTA Section */}
       <section className="py-24 lg:py-32 bg-gray-900">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-3xl mx-auto px-6 sm:px-8 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-white tracking-tight leading-tight mb-6">
             Stop guessing.<br />Start knowing.
           </h2>
