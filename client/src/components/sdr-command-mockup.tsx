@@ -44,6 +44,27 @@ export function SDRCommandMockup() {
   const [highlightedRows, setHighlightedRows] = useState<number[]>([]);
   const [cautionRow, setCautionRow] = useState<number | null>(null);
   const cancelRef = useRef(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const userScrolledRef = useRef(false);
+
+  const scrollToBottom = () => {
+    if (!userScrolledRef.current && messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const handleScroll = () => {
+    if (messagesContainerRef.current) {
+      const { scrollTop, scrollHeight, clientHeight } = messagesContainerRef.current;
+      const isAtBottom = scrollHeight - scrollTop - clientHeight < 50;
+      userScrolledRef.current = !isAtBottom;
+    }
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [visibleMessages, isAgentTyping]);
 
   useEffect(() => {
     const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -54,13 +75,13 @@ export function SDRCommandMockup() {
         setTypingText(text.slice(0, i));
         await sleep(speed);
       }
-      await sleep(300);
+      await sleep(400);
       setTypingText("");
     };
 
     const addAgentMessage = async (content: string, time: string, id: string) => {
       setIsAgentTyping(true);
-      await sleep(1500);
+      await sleep(2000);
       setIsAgentTyping(false);
       setVisibleMessages(prev => [...prev, { id, from: "agent", content, time }]);
     };
@@ -77,8 +98,9 @@ export function SDRCommandMockup() {
         setHighlightedRows([]);
         setCautionRow(null);
         setIsAgentTyping(false);
+        userScrolledRef.current = false;
 
-        await sleep(800);
+        await sleep(1500);
 
         await addAgentMessage(
           "Hey! I'm ready to help. What would you like me to find out from your contacts today?",
@@ -86,7 +108,7 @@ export function SDRCommandMockup() {
           "1"
         );
 
-        await sleep(1500);
+        await sleep(2500);
 
         await addHumanMessage(
           "We sell payment processing software. Reach out to these CFOs and find out who's unhappy with their current processor and looking to switch.",
@@ -95,7 +117,7 @@ export function SDRCommandMockup() {
           25
         );
 
-        await sleep(1000);
+        await sleep(2000);
 
         await addAgentMessage(
           "Got it. Any specific pain points I should dig into? Like high fees, slow settlements, or integration issues?",
@@ -103,7 +125,7 @@ export function SDRCommandMockup() {
           "3"
         );
 
-        await sleep(1500);
+        await sleep(2500);
 
         await addHumanMessage(
           "Focus on fees and integration problems. Also check if they're planning any software changes soon.",
@@ -112,7 +134,7 @@ export function SDRCommandMockup() {
           30
         );
 
-        await sleep(1000);
+        await sleep(2000);
 
         await addAgentMessage(
           "Perfect. I'll start conversations with all 100 contacts now. Give me a moment...",
@@ -120,15 +142,15 @@ export function SDRCommandMockup() {
           "5"
         );
 
-        await sleep(3000);
+        await sleep(4000);
 
         for (const rowIndex of HIGH_INTENT_ROWS) {
           if (cancelRef.current) break;
           setHighlightedRows(prev => [...prev, rowIndex]);
-          await sleep(400);
+          await sleep(600);
         }
 
-        await sleep(800);
+        await sleep(1500);
 
         await addAgentMessage(
           "Done! I've spoken with 30 contacts so far. I've highlighted 5 with high intent — they're frustrated with fees and open to switching. Want me to send this list to your sales team, or should I take it further and start selling them on your product?",
@@ -136,7 +158,7 @@ export function SDRCommandMockup() {
           "6"
         );
 
-        await sleep(2000);
+        await sleep(3000);
 
         await addHumanMessage(
           "This is an experiment project. I don't mind you handling the sales for us.",
@@ -145,7 +167,7 @@ export function SDRCommandMockup() {
           35
         );
 
-        await sleep(1000);
+        await sleep(2000);
 
         await addAgentMessage(
           "I'll get on it right away. Starting sales conversations with the high-intent prospects now...",
@@ -153,11 +175,11 @@ export function SDRCommandMockup() {
           "8"
         );
 
-        await sleep(3500);
+        await sleep(5000);
 
         setCautionRow(DISCOUNT_ROW);
 
-        await sleep(500);
+        await sleep(1000);
 
         const discountContact = contacts[DISCOUNT_ROW];
         await addAgentMessage(
@@ -166,7 +188,7 @@ export function SDRCommandMockup() {
           "9"
         );
 
-        await sleep(6000);
+        await sleep(8000);
       }
     };
 
@@ -261,7 +283,11 @@ export function SDRCommandMockup() {
             </div>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto overflow-x-hidden min-h-0">
+          <div 
+            ref={messagesContainerRef}
+            onScroll={handleScroll}
+            className="flex-1 space-y-3 overflow-y-auto overflow-x-hidden min-h-0"
+          >
             <AnimatePresence mode="popLayout">
               {visibleMessages.map((msg) => (
                 <motion.div
@@ -325,6 +351,7 @@ export function SDRCommandMockup() {
                 </motion.div>
               )}
             </AnimatePresence>
+            <div ref={messagesEndRef} />
           </div>
 
           <div className="mt-3 flex-shrink-0">
