@@ -35,9 +35,11 @@ type Message = {
 };
 
 const conversationFlow: Message[] = [
-  { id: "1", from: "agent", content: "Hey Test! Before we begin, could you tell me a little more about your campaign goals and objectives?", time: "10:55 PM" },
-  { id: "2", from: "human", content: "Find fintech companies struggling with payment costs", time: "10:56 PM" },
-  { id: "3", from: "agent", content: "I can help create a strategic campaign plan to identify fintech companies dealing with payment cost challenges. Looking at your contact list, you have 100 contacts", time: "10:56 PM" },
+  { id: "1", from: "agent", content: "Hey! I see you're at Vertex Capital, a Series B fintech. What kind of prospects are you looking to connect with today?", time: "10:32 AM" },
+  { id: "2", from: "human", content: "CFOs at mid-market SaaS companies doing $10-50M ARR who might need our treasury management platform", time: "10:33 AM" },
+  { id: "3", from: "agent", content: "Got it. I found 847 companies matching that criteria. I've enriched 100 decision-makers with direct emails and LinkedIn. Want me to prioritize by recent funding rounds or tech stack signals?", time: "10:33 AM" },
+  { id: "4", from: "human", content: "Recent funding. And filter for companies using legacy banking APIs", time: "10:34 AM" },
+  { id: "5", from: "agent", content: "Done. Narrowed to 100 high-intent contacts. 23 raised Series A/B in the last 6 months, 41 still using Plaid v1 or legacy bank integrations. I've drafted personalized sequences. Ready to launch?", time: "10:34 AM" },
 ];
 
 export function SDRCommandMockup() {
@@ -60,35 +62,56 @@ export function SDRCommandMockup() {
         setPhase("start");
         setIsAgentTyping(false);
 
-        await sleep(1500);
+        await sleep(1000);
 
         // Agent asks first question
         setIsAgentTyping(true);
-        await sleep(1500);
+        await sleep(1200);
         setIsAgentTyping(false);
         setVisibleMessages([conversationFlow[0]]);
         setPhase("conversation");
 
-        await sleep(2000);
+        await sleep(1800);
 
-        // Human types response
-        const humanMsg = conversationFlow[1].content;
-        for (let i = 0; i <= humanMsg.length; i++) {
+        // Human types first response
+        const humanMsg1 = conversationFlow[1].content;
+        for (let i = 0; i <= humanMsg1.length; i++) {
           if (cancelRef.current) break;
-          setTypingText(humanMsg.slice(0, i));
-          await sleep(50);
+          setTypingText(humanMsg1.slice(0, i));
+          await sleep(35);
         }
-        await sleep(500);
+        await sleep(400);
         setTypingText("");
         setVisibleMessages([conversationFlow[0], conversationFlow[1]]);
 
-        await sleep(1500);
+        await sleep(1200);
 
-        // Agent responds
+        // Agent responds with research results
+        setIsAgentTyping(true);
+        await sleep(1800);
+        setIsAgentTyping(false);
+        setVisibleMessages([conversationFlow[0], conversationFlow[1], conversationFlow[2]]);
+
+        await sleep(2000);
+
+        // Human types second response
+        const humanMsg2 = conversationFlow[3].content;
+        for (let i = 0; i <= humanMsg2.length; i++) {
+          if (cancelRef.current) break;
+          setTypingText(humanMsg2.slice(0, i));
+          await sleep(40);
+        }
+        await sleep(400);
+        setTypingText("");
+        setVisibleMessages([conversationFlow[0], conversationFlow[1], conversationFlow[2], conversationFlow[3]]);
+
+        await sleep(1200);
+
+        // Agent final response
         setIsAgentTyping(true);
         await sleep(2000);
         setIsAgentTyping(false);
-        setVisibleMessages([conversationFlow[0], conversationFlow[1], conversationFlow[2]]);
+        setVisibleMessages(conversationFlow);
 
         await sleep(1500);
 
@@ -96,7 +119,7 @@ export function SDRCommandMockup() {
         setShowCampaignLive(true);
         setPhase("live");
 
-        await sleep(8000);
+        await sleep(6000);
       }
     };
 
