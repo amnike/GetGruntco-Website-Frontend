@@ -139,15 +139,15 @@ export default function SalesResearch() {
               <ul className="space-y-4 text-gray-700">
                 <li className="flex items-start gap-3">
                   <span className="text-gray-900 font-medium">•</span>
-                  <span><strong className="text-gray-900">Ask follow-up questions:</strong> Dig deeper when something interesting comes up — just like a real interview.</span>
+                  <span><strong className="text-gray-900">AI that asks follow-ups:</strong> Our agent digs deeper automatically when something interesting comes up.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-gray-900 font-medium">•</span>
-                  <span><strong className="text-gray-900">Uncover the "why":</strong> Go beyond yes/no answers to understand what customers really think.</span>
+                  <span><strong className="text-gray-900">Uncovers the "why" for you:</strong> Goes beyond yes/no to understand what customers really think.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-gray-900 font-medium">•</span>
-                  <span><strong className="text-gray-900">Scale without losing depth:</strong> Run hundreds of conversations without sacrificing quality.</span>
+                  <span><strong className="text-gray-900">Hundreds of conversations, zero effort:</strong> Scale your research without lifting a finger.</span>
                 </li>
               </ul>
             </div>
