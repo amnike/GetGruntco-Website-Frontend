@@ -113,8 +113,8 @@ export function SDRCommandMockup() {
       <div className="flex items-center border-b border-gray-100 bg-white">
         {/* Logo section - aligned with sidebar (48px = w-12) */}
         <div style={{ width: '48px' }} className="flex items-center justify-center py-2.5 border-r border-gray-100 bg-gray-50 flex-shrink-0">
-          <div className="w-8 h-8 rounded-lg bg-orange-500 flex items-center justify-center">
-            <Zap className="w-4 h-4 text-white" />
+          <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center">
+            <MessageSquare className="w-4 h-4 text-white" />
           </div>
         </div>
         
