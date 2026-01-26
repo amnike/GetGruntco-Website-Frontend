@@ -111,9 +111,9 @@ export function SDRCommandMockup() {
     <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden max-w-6xl mx-auto">
       {/* Top Header Bar */}
       <div className="flex items-center border-b border-gray-100 bg-white">
-        {/* Logo section - aligned with sidebar */}
-        <div className="w-12 flex items-center justify-center py-2.5 border-r border-gray-100 bg-gray-50 flex-shrink-0">
-          <div className="w-7 h-7 rounded-lg bg-orange-500 flex items-center justify-center">
+        {/* Logo section - aligned with sidebar (48px = w-12) */}
+        <div style={{ width: '48px' }} className="flex items-center justify-center py-2.5 border-r border-gray-100 bg-gray-50 flex-shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-orange-500 flex items-center justify-center">
             <Zap className="w-4 h-4 text-white" />
           </div>
         </div>
@@ -149,8 +149,8 @@ export function SDRCommandMockup() {
       </div>
 
       <div className="flex">
-        {/* Left Sidebar Icons */}
-        <div className="w-12 bg-gray-50 border-r border-gray-100 flex flex-col items-center py-3 gap-1">
+        {/* Left Sidebar Icons (48px = w-12, matching header) */}
+        <div style={{ width: '48px' }} className="bg-gray-50 border-r border-gray-100 flex flex-col items-center py-3 gap-1 flex-shrink-0">
           <div className="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-gray-100 cursor-pointer">
             <Home className="w-5 h-5 text-gray-400" strokeWidth={1.5} />
           </div>
