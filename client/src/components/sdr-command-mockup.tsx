@@ -49,8 +49,8 @@ export function SDRCommandMockup() {
   const userScrolledRef = useRef(false);
 
   const scrollToBottom = () => {
-    if (!userScrolledRef.current && messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
+    if (!userScrolledRef.current && messagesContainerRef.current) {
+      messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
     }
   };
 
