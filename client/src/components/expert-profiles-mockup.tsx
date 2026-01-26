@@ -143,16 +143,16 @@ export function ExpertProfilesMockup() {
               >
                 {msg.from === "ai" ? (
                   <>
-                    <div className="bg-purple-100 text-gray-800 rounded-2xl rounded-tl-sm p-3">
-                      <p className="text-[12px] leading-relaxed">{msg.text}</p>
+                    <div className="bg-purple-100 text-gray-800 rounded-2xl rounded-tl-sm p-3 max-w-full">
+                      <p className="text-[12px] leading-relaxed break-words whitespace-pre-wrap">{msg.text}</p>
                     </div>
                     <p className="text-[10px] text-gray-400 mt-1">{msg.time}</p>
                   </>
                 ) : (
                   <>
                     <div className="flex justify-end">
-                      <div className="bg-emerald-500 text-white rounded-2xl rounded-tr-sm p-3 max-w-[85%]">
-                        <p className="text-[12px] leading-relaxed">{msg.text}</p>
+                      <div className="bg-emerald-500 text-white rounded-2xl rounded-tr-sm p-3 max-w-[95%]">
+                        <p className="text-[12px] leading-relaxed break-words whitespace-pre-wrap">{msg.text}</p>
                       </div>
                     </div>
                     <p className="text-[10px] text-gray-400 text-right mt-1">{msg.time}</p>

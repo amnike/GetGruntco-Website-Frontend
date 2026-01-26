@@ -296,16 +296,16 @@ export function SDRCommandMockup() {
                 >
                   {msg.from === "agent" ? (
                     <>
-                      <div className="bg-purple-100 text-gray-800 rounded-2xl rounded-tl-sm p-3 mb-1">
-                        <p className="text-[12px] leading-relaxed">{msg.content}</p>
+                      <div className="bg-purple-100 text-gray-800 rounded-2xl rounded-tl-sm p-3 mb-1 max-w-full">
+                        <p className="text-[12px] leading-relaxed break-words whitespace-pre-wrap">{msg.content}</p>
                       </div>
                       <p className="text-[10px] text-gray-400 mb-3">{msg.time}</p>
                     </>
                   ) : (
                     <>
                       <div className="flex justify-end">
-                        <div className="bg-emerald-500 text-white rounded-2xl rounded-tr-sm p-3 max-w-[90%] relative">
-                          <p className="text-[12px] leading-relaxed pr-6">{msg.content}</p>
+                        <div className="bg-emerald-500 text-white rounded-2xl rounded-tr-sm p-3 max-w-[95%] relative">
+                          <p className="text-[12px] leading-relaxed break-words whitespace-pre-wrap pr-6">{msg.content}</p>
                           <div className="absolute top-2 right-2">
                             <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">
                               <span className="text-[9px]">👤</span>
