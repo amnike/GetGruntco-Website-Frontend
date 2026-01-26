@@ -2,6 +2,7 @@ import { Navbar } from "@/components/navbar-general";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MessageSquare, TrendingUp, Lightbulb, Target, Users, Zap } from "lucide-react";
 import { MarketingConversationDemo } from "@/components/marketing-conversation-demo";
+import { MarketingCampaignMockup } from "@/components/marketing-campaign-mockup";
 import { Link } from "wouter";
 
 export default function MarketingTeams() {
@@ -88,8 +89,55 @@ export default function MarketingTeams() {
         </div>
       </section>
 
-      {/* Problem Section */}
+      {/* Campaign Setup Section */}
       <section className="py-20 px-6" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
+            <div className="space-y-8 lg:order-1">
+              <div>
+                <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
+                  Set up a campaign in minutes
+                </h2>
+                <p className="text-lg text-gray-600">
+                  Tell the AI what you want to learn. It handles the rest—reaching thousands of consumers and synthesizing their responses.
+                </p>
+              </div>
+              
+              <div className="space-y-6">
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center text-sm font-semibold">1</div>
+                  <div>
+                    <p className="font-semibold text-gray-900">Define your research question</p>
+                    <p className="text-gray-600">What product are you launching? What do you need to understand? Just describe it in plain language.</p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center text-sm font-semibold">2</div>
+                  <div>
+                    <p className="font-semibold text-gray-900">Select your audience</p>
+                    <p className="text-gray-600">Target by demographics, interests, or use your own customer list. We have access to millions of consumers.</p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center text-sm font-semibold">3</div>
+                  <div>
+                    <p className="font-semibold text-gray-900">Get actionable insights</p>
+                    <p className="text-gray-600">Within hours, receive synthesized findings with key themes, quotes, and quantified sentiment.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="lg:order-2">
+              <MarketingCampaignMockup />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Problem Section */}
+      <section className="py-20 px-6 bg-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
             The old way doesn't work anymore
