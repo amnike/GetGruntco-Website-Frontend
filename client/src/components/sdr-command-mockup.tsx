@@ -352,15 +352,15 @@ export function SDRCommandMockup() {
           {/* Table */}
           <div className="border border-gray-100 rounded-xl overflow-hidden flex-1 flex flex-col min-h-0">
             {/* Table Header */}
-            <div className="grid grid-cols-12 gap-1 text-[10px] text-gray-400 uppercase tracking-wider bg-gray-50 px-3 py-2 border-b border-gray-100 flex-shrink-0">
+            <div className="grid grid-cols-12 gap-3 text-[10px] text-gray-400 uppercase tracking-wider bg-gray-50 px-3 py-2 border-b border-gray-100 flex-shrink-0">
               <div className="col-span-1 flex items-center gap-2">
                 <div className="w-4 h-4 rounded border border-gray-300" />
                 <span>#</span>
               </div>
               <div className="col-span-2">Name</div>
               <div className="col-span-2">🏢 Company</div>
-              <div className="col-span-3">✉️ Email</div>
-              <div className="col-span-2">📞 Phone</div>
+              <div className="col-span-2">✉️ Email</div>
+              <div className="col-span-3">📞 Phone</div>
               <div className="col-span-2">Status</div>
             </div>
 
@@ -369,7 +369,7 @@ export function SDRCommandMockup() {
               {contacts.map((contact, i) => (
                 <div 
                   key={i}
-                  className="grid grid-cols-12 gap-1 text-[11px] text-gray-700 px-3 py-2 border-b border-gray-50 hover:bg-gray-50 items-center"
+                  className="grid grid-cols-12 gap-3 text-[11px] text-gray-700 px-3 py-2 border-b border-gray-50 hover:bg-gray-50 items-center"
                 >
                   <div className="col-span-1 flex items-center gap-2">
                     <div className="w-4 h-4 rounded-full border border-gray-300" />
@@ -377,8 +377,8 @@ export function SDRCommandMockup() {
                   </div>
                   <div className="col-span-2 font-medium truncate">{contact.name}</div>
                   <div className="col-span-2 text-gray-500 truncate">{contact.company}</div>
-                  <div className="col-span-3 text-emerald-600 truncate max-w-[140px]">{contact.email}</div>
-                  <div className="col-span-2 text-gray-500 flex items-center gap-1">
+                  <div className="col-span-2 text-emerald-600 truncate">{contact.email}</div>
+                  <div className="col-span-3 text-gray-500 flex items-center gap-1">
                     {contact.hasWarning && <AlertTriangle className="w-3 h-3 text-amber-500" />}
                     {contact.phone}
                   </div>
