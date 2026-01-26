@@ -377,8 +377,8 @@ export function SDRCommandMockup() {
                   </div>
                   <div className="col-span-2 font-medium truncate">{contact.name}</div>
                   <div className="col-span-2 text-gray-500 truncate">{contact.company}</div>
-                  <div className="col-span-3 text-emerald-600 truncate">{contact.email}</div>
-                  <div className="col-span-2 text-gray-500 truncate flex items-center gap-1">
+                  <div className="col-span-3 text-emerald-600 truncate max-w-[140px]">{contact.email}</div>
+                  <div className="col-span-2 text-gray-500 flex items-center gap-1">
                     {contact.hasWarning && <AlertTriangle className="w-3 h-3 text-amber-500" />}
                     {contact.phone}
                   </div>
