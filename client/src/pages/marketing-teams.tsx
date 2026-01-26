@@ -43,44 +43,44 @@ export default function MarketingTeams() {
       </section>
 
       {/* Demo Section with Explanation */}
-      <section className="py-20 px-6 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            <div className="lg:sticky lg:top-24">
+      <section className="py-12 px-6 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            <div>
               <MarketingConversationDemo />
             </div>
-            <div className="space-y-8">
+            <div className="space-y-5">
               <div>
-                <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
                   Real conversations, real insights
                 </h2>
-                <p className="text-lg text-gray-600">
+                <p className="text-gray-600">
                   Our AI reaches out via the channels your customers already use. No surveys. No forms. Just natural conversation.
                 </p>
               </div>
               
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-2 h-2 rounded-full bg-emerald-500 mt-2"></div>
+              <div className="space-y-4">
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
                   <div>
-                    <p className="font-semibold text-gray-900">Deep qualitative insights at scale</p>
-                    <p className="text-gray-600">Talk to 10,000 customers with the same depth as a 1-on-1 interview. Every response gets follow-up questions.</p>
+                    <p className="font-medium text-gray-900 text-sm">Deep qualitative insights at scale</p>
+                    <p className="text-gray-600 text-sm">Talk to 10,000 customers with the same depth as a 1-on-1 interview.</p>
                   </div>
                 </div>
                 
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-2 h-2 rounded-full bg-emerald-500 mt-2"></div>
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
                   <div>
-                    <p className="font-semibold text-gray-900">Automatic insight extraction</p>
-                    <p className="text-gray-600">The AI logs key signals like willingness to pay, feature requests, and pain points—all structured and searchable.</p>
+                    <p className="font-medium text-gray-900 text-sm">Automatic insight extraction</p>
+                    <p className="text-gray-600 text-sm">The AI logs signals like willingness to pay, feature requests, and pain points.</p>
                   </div>
                 </div>
                 
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-2 h-2 rounded-full bg-emerald-500 mt-2"></div>
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
                   <div>
-                    <p className="font-semibold text-gray-900">WhatsApp, SMS, Instagram</p>
-                    <p className="text-gray-600">Meet customers where they are. 90%+ open rates because it's a real conversation, not another email.</p>
+                    <p className="font-medium text-gray-900 text-sm">WhatsApp, SMS, Instagram</p>
+                    <p className="text-gray-600 text-sm">90%+ open rates because it's a real conversation, not another email.</p>
                   </div>
                 </div>
               </div>
@@ -90,41 +90,41 @@ export default function MarketingTeams() {
       </section>
 
       {/* Campaign Setup Section */}
-      <section className="py-20 px-6" style={{ backgroundColor: "#f8f6f1" }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            <div className="space-y-8 lg:order-1">
+      <section className="py-12 px-6" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            <div className="space-y-5 lg:order-1">
               <div>
-                <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
                   Set up a campaign in minutes
                 </h2>
-                <p className="text-lg text-gray-600">
+                <p className="text-gray-600">
                   Tell the AI what you want to learn. It handles the rest—reaching thousands of consumers and synthesizing their responses.
                 </p>
               </div>
               
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center text-sm font-semibold">1</div>
+              <div className="space-y-4">
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">1</div>
                   <div>
-                    <p className="font-semibold text-gray-900">Define your research question</p>
-                    <p className="text-gray-600">What product are you launching? What do you need to understand? Just describe it in plain language.</p>
+                    <p className="font-medium text-gray-900 text-sm">Define your research question</p>
+                    <p className="text-gray-600 text-sm">What do you need to understand? Just describe it in plain language.</p>
                   </div>
                 </div>
                 
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center text-sm font-semibold">2</div>
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">2</div>
                   <div>
-                    <p className="font-semibold text-gray-900">Select your audience</p>
-                    <p className="text-gray-600">Target by demographics, interests, or use your own customer list. We have access to millions of consumers.</p>
+                    <p className="font-medium text-gray-900 text-sm">Select your audience</p>
+                    <p className="text-gray-600 text-sm">Target by demographics, interests, or use your own customer list.</p>
                   </div>
                 </div>
                 
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center text-sm font-semibold">3</div>
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">3</div>
                   <div>
-                    <p className="font-semibold text-gray-900">Get actionable insights</p>
-                    <p className="text-gray-600">Within hours, receive synthesized findings with key themes, quotes, and quantified sentiment.</p>
+                    <p className="font-medium text-gray-900 text-sm">Get actionable insights</p>
+                    <p className="text-gray-600 text-sm">Synthesized findings with key themes, quotes, and quantified sentiment.</p>
                   </div>
                 </div>
               </div>
