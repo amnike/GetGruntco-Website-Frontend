@@ -110,11 +110,16 @@ export function SDRCommandMockup() {
   return (
     <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden max-w-6xl mx-auto">
       {/* Top Header Bar */}
-      <div className="flex items-center gap-3 px-4 py-2.5 border-b border-gray-100 bg-white">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center">
-            <Zap className="w-4 h-4 text-white" />
+      <div className="flex items-center border-b border-gray-100 bg-white">
+        {/* Logo section - aligned with sidebar */}
+        <div className="w-12 flex items-center justify-center py-2.5 border-r border-gray-100 bg-gray-50 flex-shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-orange-500 flex items-center justify-center">
+            <Zap className="w-5 h-5 text-white" />
           </div>
+        </div>
+        
+        {/* Rest of header */}
+        <div className="flex items-center gap-3 px-4 py-2.5 flex-1">
           <ChevronLeft className="w-4 h-4 text-gray-400" />
           <div className="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
             <Zap className="w-4 h-4 text-emerald-600" />
@@ -123,23 +128,23 @@ export function SDRCommandMockup() {
             <p className="text-sm font-semibold text-gray-900">Fintech Final Test</p>
             <p className="text-[10px] text-gray-500">WhatsApp • Sales Research</p>
           </div>
-        </div>
-        <span className="ml-2 text-[10px] px-2.5 py-1 bg-emerald-500 text-white rounded font-medium">
-          Running
-        </span>
-        <div className="ml-auto flex items-center gap-4 text-xs text-gray-500">
-          <span>247 / 5,000 actions</span>
-          <span className="flex items-center gap-1">
-            <Users className="w-3.5 h-3.5" />
-            20/75
+          <span className="ml-2 text-[10px] px-2.5 py-1 bg-emerald-500 text-white rounded font-medium">
+            Running
           </span>
-          <span>☐ 0</span>
-          <span>☐ 0</span>
-          <button className="flex items-center gap-1 text-gray-600 hover:text-gray-800">
-            <Pause className="w-3.5 h-3.5" />
-            Pause
-          </button>
-          <Settings className="w-4 h-4 text-gray-400" />
+          <div className="ml-auto flex items-center gap-4 text-xs text-gray-500">
+            <span>247 / 5,000 actions</span>
+            <span className="flex items-center gap-1">
+              <Users className="w-3.5 h-3.5" />
+              20/75
+            </span>
+            <span>☐ 0</span>
+            <span>☐ 0</span>
+            <button className="flex items-center gap-1 text-gray-600 hover:text-gray-800">
+              <Pause className="w-3.5 h-3.5" />
+              Pause
+            </button>
+            <Settings className="w-4 h-4 text-gray-400" />
+          </div>
         </div>
       </div>
 
