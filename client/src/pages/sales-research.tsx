@@ -130,7 +130,7 @@ export default function SalesResearch() {
               </div>
             </div>
             <div className="order-1 lg:order-2">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6 whitespace-nowrap">
                 What's better than talking to actual customers?
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
