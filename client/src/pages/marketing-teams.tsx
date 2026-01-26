@@ -102,8 +102,8 @@ export default function MarketingTeams() {
 
       {/* Campaign Setup Section */}
       <section className="py-12 px-6" style={{ backgroundColor: "#f8f6f1" }}>
-        <div className="max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-[1fr,1.4fr] gap-10 items-center">
             <div className="space-y-5 lg:order-1">
               <div>
                 <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">

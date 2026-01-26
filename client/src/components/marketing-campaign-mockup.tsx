@@ -151,7 +151,7 @@ export function MarketingCampaignMockup() {
   }, []);
 
   return (
-    <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 overflow-hidden flex h-[380px]">
+    <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 overflow-hidden flex h-[400px] w-full max-w-2xl">
       {/* Sidebar */}
       <div className="w-10 bg-white border-r border-gray-200 flex flex-col items-center py-3 gap-2">
         <div className="w-6 h-6 rounded-md bg-purple-600 flex items-center justify-center">
@@ -174,7 +174,7 @@ export function MarketingCampaignMockup() {
       </div>
 
       {/* Left Panel - Chat */}
-      <div className="w-[240px] bg-[#faf9f7] border-r border-gray-200 flex flex-col p-2.5">
+      <div className="w-[280px] bg-[#faf9f7] border-r border-gray-200 flex flex-col p-2.5">
         <div className="flex items-center gap-2 mb-2 pb-2 border-b border-gray-200">
           <div className="w-6 h-6 rounded-md bg-red-100 flex items-center justify-center">
             <Sparkles className="w-3 h-3 text-red-600" />
