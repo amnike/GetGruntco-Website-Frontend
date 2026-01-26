@@ -51,7 +51,7 @@ export default function SalesResearch() {
               size="lg"
               variant="outline"
               onClick={scrollToDemo}
-              className="bg-transparent hover:bg-gray-100 text-gray-900 border-gray-300 font-medium px-8 py-6 text-base rounded-full"
+              className="bg-white hover:bg-gray-100 text-gray-900 hover:text-gray-900 border-gray-300 font-medium px-8 py-6 text-base rounded-full"
             >
               See it in action
             </Button>
