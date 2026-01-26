@@ -249,8 +249,8 @@ export default function MarketingTeams() {
                 <div className="flex items-start gap-3">
                   <div className="w-2 h-2 rounded-full bg-purple-500 mt-2"></div>
                   <div>
-                    <p className="font-medium text-gray-900">Friction points in the journey</p>
-                    <p className="text-sm text-gray-500">Understand the "why" behind your analytics data</p>
+                    <p className="font-medium text-gray-900">Learn what to build</p>
+                    <p className="text-sm text-gray-500">Talk to users before writing code—validate ideas fast</p>
                   </div>
                 </div>
               </div>
