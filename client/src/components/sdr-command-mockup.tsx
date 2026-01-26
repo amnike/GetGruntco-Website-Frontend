@@ -201,7 +201,7 @@ export function SDRCommandMockup() {
 
   return (
     <div className="w-full overflow-hidden">
-      <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden max-w-6xl mx-auto">
+      <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 overflow-hidden md:max-w-2xl mx-auto md:mx-0" style={{ width: '100%', maxWidth: '100%' }}>
       {/* Top Header Bar */}
       <div className="flex items-center border-b border-gray-100 bg-white overflow-hidden">
         <div className="hidden md:flex items-center justify-center py-2.5 border-r border-gray-100 bg-gray-50 flex-shrink-0" style={{ width: '48px' }}>
