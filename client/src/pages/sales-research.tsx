@@ -153,10 +153,10 @@ export default function SalesResearch() {
       </section>
 
       {/* Feature 2 - AI Analyst */}
-      <section className="py-20 lg:py-32 bg-[#f8f6f1]">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div>
+      <section className="py-20 lg:py-32 bg-[#f8f6f1] overflow-hidden">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8 overflow-hidden">
+          <div className="grid lg:grid-cols-[1fr,1.4fr] gap-10 items-center overflow-hidden">
+            <div className="lg:order-1">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
                 Get real actionable sales & marketing data.
               </h2>
@@ -178,7 +178,7 @@ export default function SalesResearch() {
                 </li>
               </ul>
             </div>
-            <div className="min-w-0 overflow-hidden">
+            <div className="lg:order-2 min-w-0 overflow-hidden">
               <MarketingCampaignMockup />
             </div>
           </div>
@@ -186,9 +186,9 @@ export default function SalesResearch() {
       </section>
 
       {/* Feature 3 - Full Platform */}
-      <section className="py-20 lg:py-32 bg-white">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <section className="py-20 lg:py-32 bg-white overflow-hidden">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8 overflow-hidden">
+          <div className="grid lg:grid-cols-[1.4fr,1fr] gap-10 items-center overflow-hidden">
             <div className="order-2 lg:order-1 min-w-0 overflow-hidden">
               <SDRCommandMockup />
             </div>
