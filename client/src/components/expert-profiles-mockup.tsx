@@ -190,7 +190,7 @@ export function ExpertProfilesMockup() {
       </div>
 
         {/* Right Panel - Expert Grid - Stacked below on mobile */}
-        <div className="flex flex-1 p-3 md:p-4 bg-white flex-col h-[180px] md:h-auto">
+        <div className="flex flex-1 p-3 md:p-4 bg-white flex-col min-h-[280px] md:min-h-0 md:h-auto">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-[13px] font-semibold text-gray-900">Expert Panel</h3>
           <div className="flex items-center gap-2">

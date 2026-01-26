@@ -255,7 +255,7 @@ export function MarketingCampaignMockup() {
       </div>
 
         {/* Right Panel - Respondent Table - Stacked below on mobile */}
-        <div className="flex flex-1 flex-col bg-white h-[160px] md:h-auto">
+        <div className="flex flex-1 flex-col bg-white min-h-[280px] md:min-h-0 md:h-auto">
         <div className="px-2.5 py-2 border-b border-gray-200 flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <FileText className="w-3.5 h-3.5 text-gray-500" />
