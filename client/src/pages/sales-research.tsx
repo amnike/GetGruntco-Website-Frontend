@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 import { ConsultationModal } from "@/components/consultation-modal";
 import { AgentConversationDemo } from "@/components/agent-conversation-demo";
 import { MarketingCampaignMockup } from "@/components/marketing-campaign-mockup";
+import { SDRCommandMockup } from "@/components/sdr-command-mockup";
 import { ArrowRight } from "lucide-react";
-import platformImage1 from "@assets/image_1769379550641.png";
 import decathlonLogo from "@assets/logo-decathlon_1769455711249.png";
 import femsaLogo from "@assets/logo-femsa_1769455714789.png";
 import clinicaAlemanaLogo from "@assets/logo-clinica-alemana_1769455707713.png";
@@ -189,14 +189,8 @@ export default function SalesResearch() {
       <section className="py-20 lg:py-32 bg-white">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div className="order-2 lg:order-1">
-              <div className="bg-gray-50 rounded-2xl p-2 shadow-xl">
-                <img 
-                  src={platformImage1} 
-                  alt="Grunt AI Platform" 
-                  className="w-full h-auto rounded-xl"
-                />
-              </div>
+            <div className="order-2 lg:order-1 min-w-0 overflow-hidden">
+              <SDRCommandMockup />
             </div>
             <div className="order-1 lg:order-2">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
