@@ -92,15 +92,16 @@ export function SDRCommandMockup() {
     };
 
     const runAnimation = async () => {
-      while (!cancelRef.current) {
-        setVisibleMessages([]);
-        setTypingText("");
-        setHighlightedRows([]);
-        setCautionRow(null);
-        setIsAgentTyping(false);
-        userScrolledRef.current = false;
+      if (cancelRef.current) return;
+      
+      setVisibleMessages([]);
+      setTypingText("");
+      setHighlightedRows([]);
+      setCautionRow(null);
+      setIsAgentTyping(false);
+      userScrolledRef.current = false;
 
-        await sleep(1500);
+      await sleep(1500);
 
         await addAgentMessage(
           "Hey! I'm ready to help. What would you like me to find out from your contacts today?",
@@ -188,8 +189,7 @@ export function SDRCommandMockup() {
           "9"
         );
 
-        await sleep(8000);
-      }
+      await sleep(8000);
     };
 
     runAnimation();
