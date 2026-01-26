@@ -41,15 +41,55 @@ export default function MarketingTeams() {
         </div>
       </section>
 
-      {/* Demo Section */}
-      <section className="pb-16 px-6 -mt-8" style={{ backgroundColor: "#f8f6f1" }}>
-        <div className="max-w-3xl mx-auto">
-          <MarketingConversationDemo />
+      {/* Demo Section with Explanation */}
+      <section className="py-20 px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
+            <div className="lg:sticky lg:top-24">
+              <MarketingConversationDemo />
+            </div>
+            <div className="space-y-8">
+              <div>
+                <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
+                  Real conversations, real insights
+                </h2>
+                <p className="text-lg text-gray-600">
+                  Our AI reaches out via the channels your customers already use. No surveys. No forms. Just natural conversation.
+                </p>
+              </div>
+              
+              <div className="space-y-6">
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 w-2 h-2 rounded-full bg-emerald-500 mt-2"></div>
+                  <div>
+                    <p className="font-semibold text-gray-900">Deep qualitative insights at scale</p>
+                    <p className="text-gray-600">Talk to 10,000 customers with the same depth as a 1-on-1 interview. Every response gets follow-up questions.</p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 w-2 h-2 rounded-full bg-emerald-500 mt-2"></div>
+                  <div>
+                    <p className="font-semibold text-gray-900">Automatic insight extraction</p>
+                    <p className="text-gray-600">The AI logs key signals like willingness to pay, feature requests, and pain points—all structured and searchable.</p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 w-2 h-2 rounded-full bg-emerald-500 mt-2"></div>
+                  <div>
+                    <p className="font-semibold text-gray-900">WhatsApp, SMS, Instagram</p>
+                    <p className="text-gray-600">Meet customers where they are. 90%+ open rates because it's a real conversation, not another email.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Problem Section */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-20 px-6" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
             The old way doesn't work anymore
