@@ -264,9 +264,9 @@ export function SDRCommandMockup() {
         </div>
 
         {/* Chat Panel - Full width on mobile, stacked */}
-        <div className="w-full md:w-[340px] border-b md:border-b-0 md:border-r border-gray-100 p-3 md:p-4 bg-gray-50/50 h-[280px] md:h-[480px] flex flex-col">
-          <div className="flex items-start gap-3 mb-4 flex-shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center flex-shrink-0">
+        <div className="w-full md:w-[340px] border-b md:border-b-0 md:border-r border-gray-100 p-3 md:p-4 bg-white h-[280px] md:h-[480px] flex flex-col">
+          <div className="flex items-start gap-3 mb-3 pb-3 border-b-2 border-gray-300 flex-shrink-0 bg-gray-100 -mx-3 -mt-3 md:-mx-4 md:-mt-4 px-3 pt-3 md:px-4 md:pt-4 rounded-t-xl">
+            <div className="w-10 h-10 rounded-xl bg-white border border-gray-300 shadow-sm flex items-center justify-center flex-shrink-0">
               <span className="text-lg">🤖</span>
             </div>
             <div className="flex-1">
@@ -379,7 +379,7 @@ export function SDRCommandMockup() {
         </div>
 
         {/* Right Panel - Contacts Table - Stacked below on mobile */}
-        <div className="flex flex-1 p-3 md:p-4 bg-white min-h-[320px] md:min-h-0 md:h-[480px] flex-col">
+        <div className="flex flex-1 p-3 md:p-4 bg-white h-[250px] md:h-[480px] flex-col overflow-hidden">
           <div className="flex items-center justify-between mb-4 flex-shrink-0">
             <div className="flex items-center gap-1">
               <div className="flex items-center gap-2 bg-gray-100 rounded-lg px-3 py-1.5">
