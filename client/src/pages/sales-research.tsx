@@ -74,19 +74,14 @@ export default function SalesResearch() {
         </div>
       </section>
 
-      {/* Logo Strip */}
-      <section className="py-8 bg-white border-y border-gray-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 text-gray-900">
-            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">BankTech</span>
-            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">CloudPay</span>
-            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">LatamFinance</span>
-            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">MoneyTech</span>
-            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">FastPago</span>
-            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">PayLatam</span>
-            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">NeoBank</span>
-            <span className="text-lg font-semibold opacity-70 hover:opacity-100 transition-opacity">PaySmart</span>
-          </div>
+      {/* Did You Know Section */}
+      <section className="py-12 bg-white border-y border-gray-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-lg sm:text-xl text-gray-600 leading-relaxed">
+            <span className="font-semibold text-gray-900">Did you know?</span> 80% of global commerce happens on WhatsApp, SMS, and Instagram.
+            <br className="hidden sm:block" />
+            <span className="text-gray-500">So why is your team still doing sales the old way?</span>
+          </p>
         </div>
       </section>
 
