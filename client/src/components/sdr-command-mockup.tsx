@@ -200,7 +200,8 @@ export function SDRCommandMockup() {
   }, []);
 
   return (
-    <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden max-w-6xl mx-auto">
+    <div className="w-full overflow-x-auto pb-4">
+      <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden min-w-[800px] max-w-6xl mx-auto">
       {/* Top Header Bar */}
       <div className="flex items-center border-b border-gray-100 bg-white">
         <div style={{ width: '48px' }} className="flex items-center justify-center py-2.5 border-r border-gray-100 bg-gray-50 flex-shrink-0">
@@ -497,6 +498,7 @@ export function SDRCommandMockup() {
             <span>{cautionRow !== null ? '1 needs action' : '0 needs action'}</span>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

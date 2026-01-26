@@ -101,9 +101,10 @@ export function ExpertProfilesMockup() {
   }, [messages, isTyping]);
 
   return (
-    <div className="bg-[#faf9f7] rounded-2xl shadow-xl border border-gray-200 overflow-hidden flex h-[480px]">
-      {/* Sidebar */}
-      <div className="w-12 bg-white border-r border-gray-200 flex flex-col items-center py-4 gap-3">
+    <div className="w-full overflow-x-auto pb-4">
+      <div className="bg-[#faf9f7] rounded-2xl shadow-xl border border-gray-200 overflow-hidden flex h-[400px] md:h-[480px] min-w-[600px]">
+        {/* Sidebar */}
+        <div className="w-12 bg-white border-r border-gray-200 flex flex-col items-center py-4 gap-3">
         <div className="w-7 h-7 rounded-lg bg-purple-600 flex items-center justify-center">
           <Users className="w-4 h-4 text-white" />
         </div>
@@ -262,6 +263,7 @@ export function ExpertProfilesMockup() {
           <span><strong className="text-gray-900">{selectedExperts.length}</strong> selected</span>
           <span>72,500+ experts available</span>
         </div>
+      </div>
       </div>
     </div>
   );

@@ -151,7 +151,8 @@ export function MarketingCampaignMockup() {
   }, []);
 
   return (
-    <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 overflow-hidden flex h-[400px] w-full max-w-2xl">
+    <div className="w-full overflow-x-auto pb-4">
+      <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 overflow-hidden flex h-[350px] md:h-[400px] min-w-[550px] max-w-2xl">
       {/* Sidebar */}
       <div className="w-10 bg-white border-r border-gray-200 flex flex-col items-center py-3 gap-2">
         <div className="w-6 h-6 rounded-md bg-purple-600 flex items-center justify-center">
@@ -301,6 +302,7 @@ export function MarketingCampaignMockup() {
           <span className="text-gray-500"><strong className="text-gray-900">{highlightedRows.length * 500}</strong> responses</span>
           <span className="text-gray-500">Avg: <strong className="text-gray-900">4.2 min</strong></span>
         </div>
+      </div>
       </div>
     </div>
   );
