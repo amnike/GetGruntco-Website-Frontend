@@ -151,8 +151,8 @@ export function MarketingCampaignMockup() {
   }, []);
 
   return (
-    <div className="w-full max-w-full overflow-hidden">
-      <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 overflow-hidden flex flex-col md:flex-row h-auto md:h-[400px] w-full max-w-full md:max-w-2xl mx-auto md:mx-0">
+    <div style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
+      <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 flex flex-col md:flex-row h-auto md:h-[400px] md:max-w-2xl mx-auto md:mx-0" style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
         {/* Sidebar - Hidden on mobile */}
         <div className="hidden md:flex w-10 bg-white border-r border-gray-200 flex-col items-center py-3 gap-2">
         <div className="w-6 h-6 rounded-md bg-purple-600 flex items-center justify-center">
@@ -175,7 +175,7 @@ export function MarketingCampaignMockup() {
       </div>
 
         {/* Left Panel - Chat - Full width on mobile, stacked */}
-        <div className="w-full max-w-full md:w-[280px] md:max-w-[280px] bg-[#faf9f7] border-b md:border-b-0 md:border-r border-gray-200 flex flex-col p-2.5 min-h-[220px] md:min-h-0 md:h-auto overflow-hidden">
+        <div className="bg-[#faf9f7] border-b md:border-b-0 md:border-r border-gray-200 flex flex-col p-2.5 min-h-[220px] md:min-h-0 md:h-auto overflow-hidden min-w-0" style={{ width: '100%', maxWidth: '100%' }}>
         <div className="flex items-center gap-2 mb-2 pb-2 border-b border-gray-200">
           <div className="w-6 h-6 rounded-md bg-red-100 flex items-center justify-center">
             <Sparkles className="w-3 h-3 text-red-600" />
@@ -207,16 +207,16 @@ export function MarketingCampaignMockup() {
               >
                 {msg.from === "agent" ? (
                   <>
-                    <div className="bg-purple-100 text-gray-800 rounded-2xl rounded-tl-sm p-2.5 max-w-full">
-                      <p className="text-[11px] leading-relaxed break-words [word-break:break-word]">{msg.content}</p>
+                    <div className="bg-purple-100 text-gray-800 rounded-2xl rounded-tl-sm p-2.5" style={{ maxWidth: '100%', wordWrap: 'break-word', overflowWrap: 'break-word' }}>
+                      <p className="text-[11px] leading-relaxed" style={{ wordBreak: 'break-word', overflowWrap: 'break-word', whiteSpace: 'normal' }}>{msg.content}</p>
                     </div>
                     <p className="text-[9px] text-gray-400 mt-0.5">{msg.time}</p>
                   </>
                 ) : (
                   <>
                     <div className="flex justify-end">
-                      <div className="bg-emerald-500 text-white rounded-2xl rounded-tr-sm p-2.5 max-w-[95%]">
-                        <p className="text-[11px] leading-relaxed break-words [word-break:break-word]">{msg.content}</p>
+                      <div className="bg-emerald-500 text-white rounded-2xl rounded-tr-sm p-2.5" style={{ maxWidth: '95%', wordWrap: 'break-word', overflowWrap: 'break-word' }}>
+                        <p className="text-[11px] leading-relaxed" style={{ wordBreak: 'break-word', overflowWrap: 'break-word', whiteSpace: 'normal' }}>{msg.content}</p>
                       </div>
                     </div>
                     <p className="text-[9px] text-gray-400 text-right mt-0.5">{msg.time}</p>
