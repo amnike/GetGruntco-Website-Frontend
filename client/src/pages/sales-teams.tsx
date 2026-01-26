@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/navbar-general";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Upload, MessageSquare, CheckCircle2, DollarSign, Users, Zap, Send } from "lucide-react";
+import { ArrowRight, MessageSquare, CheckCircle2, Users, Zap, CreditCard, Percent } from "lucide-react";
 import { SalesAgentDemo } from "@/components/sales-agent-demo";
 import { SalesActionPanel } from "@/components/sales-action-panel";
 import { Link } from "wouter";
@@ -17,13 +17,13 @@ export default function SalesTeams() {
             <div>
               <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For Sales Teams</p>
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
-                An AI that sells for you, then asks for your approval
+                Selling is hard.<br />We get it.
               </h1>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                Upload a product. Upload your contacts. The AI has real sales conversations with each person—building interest, handling objections, and coming back with deals ready to close.
+              <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+                You've got thousands of leads and no idea who's actually ready to buy. Cold calls. Dead ends. Wasted time.
               </p>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                You approve. They pay. In the same chat.
+                We help sales teams run <span className="font-semibold text-gray-900">agentic SDR campaigns</span> on WhatsApp, SMS, and Instagram to find the high-intent buyers hiding in your lead jungle.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/checkout">
@@ -31,7 +31,7 @@ export default function SalesTeams() {
                     size="lg" 
                     className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
                   >
-                    Start selling with AI
+                    Find your buyers
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </Link>
@@ -51,44 +51,39 @@ export default function SalesTeams() {
         </div>
       </section>
 
-      {/* How It Works */}
+      {/* What We Do */}
       <section className="py-20 px-6 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
-              Tell it what to sell. It handles the rest.
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center mx-auto mb-4">
-                <Upload className="w-8 h-8 text-blue-600" />
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+            AI that finds your ready-to-buy customers
+          </h2>
+          <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
+            Our agents have real conversations with your leads—on the channels they already use—to surface who's interested, what they want, and when they're ready to move.
+          </p>
+          
+          <div className="grid md:grid-cols-3 gap-8 text-left">
+            <div className="bg-gray-50 rounded-2xl p-6">
+              <div className="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center mb-4">
+                <MessageSquare className="w-6 h-6 text-emerald-700" />
               </div>
-              <h3 className="font-semibold text-gray-900 mb-2">1. Give it a mission</h3>
-              <p className="text-gray-600 text-sm">
-                "Sell this product to my contact list" — paste a link, upload an image, or describe what you're selling.
-              </p>
+              <h3 className="font-semibold text-gray-900 mb-2">Real conversations</h3>
+              <p className="text-gray-600 text-sm">Not surveys. Not blasts. Natural back-and-forth that builds interest and uncovers intent.</p>
             </div>
             
-            <div className="text-center">
-              <div className="w-16 h-16 rounded-2xl bg-emerald-50 flex items-center justify-center mx-auto mb-4">
-                <MessageSquare className="w-8 h-8 text-emerald-600" />
+            <div className="bg-gray-50 rounded-2xl p-6">
+              <div className="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center mb-4">
+                <Users className="w-6 h-6 text-blue-700" />
               </div>
-              <h3 className="font-semibold text-gray-900 mb-2">2. It has real conversations</h3>
-              <p className="text-gray-600 text-sm">
-                The AI reaches out like a friend, builds interest, answers questions, handles objections—all naturally.
-              </p>
+              <h3 className="font-semibold text-gray-900 mb-2">At massive scale</h3>
+              <p className="text-gray-600 text-sm">10, 1,000, or 100,000 leads. Each gets a personalized conversation. All at once.</p>
             </div>
             
-            <div className="text-center">
-              <div className="w-16 h-16 rounded-2xl bg-amber-50 flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-8 h-8 text-amber-600" />
+            <div className="bg-gray-50 rounded-2xl p-6">
+              <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center mb-4">
+                <Zap className="w-6 h-6 text-amber-700" />
               </div>
-              <h3 className="font-semibold text-gray-900 mb-2">3. You approve the deals</h3>
-              <p className="text-gray-600 text-sm">
-                It comes back with warm leads ready to buy. You approve, it sends the payment link. Done.
-              </p>
+              <h3 className="font-semibold text-gray-900 mb-2">Actionable outcomes</h3>
+              <p className="text-gray-600 text-sm">Not just data. You get prioritized lists, payment-ready buyers, and deals to close.</p>
             </div>
           </div>
         </div>
@@ -99,10 +94,10 @@ export default function SalesTeams() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
-              It reports back. You make the call.
+              It comes back with deals, not spreadsheets
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              The AI doesn't just collect data—it comes back with actionable recommendations and waits for your go-ahead.
+              The AI does the work, then reports back with actionable next steps. You approve. It executes.
             </p>
           </div>
 
@@ -112,124 +107,87 @@ export default function SalesTeams() {
 
       {/* Capabilities */}
       <section className="py-20 px-6 bg-white">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
-              More than a sales assistant
+              From lead chaos to closed deals
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Selling */}
-            <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-8 border border-emerald-100">
-              <div className="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center mb-4">
-                <DollarSign className="w-6 h-6 text-emerald-700" />
-              </div>
-              <h3 className="font-serif text-xl text-gray-900 mb-3">Active selling</h3>
-              <p className="text-gray-600 mb-4">
-                Not just research. The AI pitches, handles objections, creates urgency, and moves conversations toward a close.
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-6 border border-emerald-100">
+              <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                <CreditCard className="w-5 h-5 text-emerald-600" />
+                Close in-chat
+              </h3>
+              <p className="text-gray-600 text-sm mb-3">
+                When someone's ready, the AI can send a payment link right there in the conversation.
               </p>
-              <div className="space-y-2 text-sm text-gray-700">
-                <p>• "12 users expressed buying interest — send payment links?"</p>
-                <p>• "Sarah wants to buy but needs approval from her boss"</p>
-                <p>• "Mike is comparing us to competitors — should I highlight X?"</p>
-              </div>
+              <p className="text-xs text-gray-500 italic">"12 users want to buy — send payment links?"</p>
             </div>
 
-            {/* Negotiating */}
-            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8 border border-blue-100">
-              <div className="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center mb-4">
-                <Zap className="w-6 h-6 text-blue-700" />
-              </div>
-              <h3 className="font-serif text-xl text-gray-900 mb-3">Smart negotiation</h3>
-              <p className="text-gray-600 mb-4">
-                When deals stall, it knows how to unstick them. It comes to you with a plan before offering discounts.
+            <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 border border-amber-100">
+              <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                <Percent className="w-5 h-5 text-amber-600" />
+                Smart negotiation
+              </h3>
+              <p className="text-gray-600 text-sm mb-3">
+                Stalled deals? It asks permission before offering discounts, with your limits.
               </p>
-              <div className="space-y-2 text-sm text-gray-700">
-                <p>• "20 users are stalled — offer up to 5% discount?"</p>
-                <p>• "I'll start at 2% and only go higher if needed"</p>
-                <p>• "3 users said price is too high — should I offer a payment plan?"</p>
-              </div>
+              <p className="text-xs text-gray-500 italic">"Offer up to 5%? I'll start at 2% and only go higher if needed."</p>
             </div>
 
-            {/* Research */}
-            <div className="bg-gradient-to-br from-purple-50 to-fuchsia-50 rounded-2xl p-8 border border-purple-100">
-              <div className="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center mb-4">
-                <Users className="w-6 h-6 text-purple-700" />
-              </div>
-              <h3 className="font-serif text-xl text-gray-900 mb-3">Deep research</h3>
-              <p className="text-gray-600 mb-4">
-                Understands who wants what. Segments your list by product interest, buying timeline, and budget.
+            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border border-blue-100">
+              <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                <Users className="w-5 h-5 text-blue-600" />
+                Lead segmentation
+              </h3>
+              <p className="text-gray-600 text-sm mb-3">
+                Different products? It figures out who wants what and organizes your lists.
               </p>
-              <div className="space-y-2 text-sm text-gray-700">
-                <p>• "47 users prefer Product A, 23 want Product B"</p>
-                <p>• "15 are ready to buy this week"</p>
-                <p>• "8 have budget constraints — best for your entry tier"</p>
-              </div>
+              <p className="text-xs text-gray-500 italic">"47 want Product A, 23 want Product B, 15 are ready now."</p>
             </div>
 
-            {/* Human handoff */}
-            <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-8 border border-amber-100">
-              <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center mb-4">
-                <Send className="w-6 h-6 text-amber-700" />
-              </div>
-              <h3 className="font-serif text-xl text-gray-900 mb-3">Seamless handoff</h3>
-              <p className="text-gray-600 mb-4">
-                When a deal needs a human touch, it flags it and gives you everything you need to close.
+            <div className="bg-gradient-to-br from-purple-50 to-fuchsia-50 rounded-2xl p-6 border border-purple-100">
+              <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-purple-600" />
+                Human handoff
+              </h3>
+              <p className="text-gray-600 text-sm mb-3">
+                Enterprise deal? Complex question? It flags it for you to take over.
               </p>
-              <div className="space-y-2 text-sm text-gray-700">
-                <p>• "High-value lead wants a call — here's what we discussed"</p>
-                <p>• "Enterprise deal needs custom pricing — take over?"</p>
-                <p>• "Customer has a complex question about X"</p>
-              </div>
+              <p className="text-xs text-gray-500 italic">"High-value lead wants a call — here's everything we discussed."</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* The Flow */}
+      {/* Simple Flow */}
       <section className="py-20 px-6" style={{ backgroundColor: "#f8f6f1" }}>
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
-              You stay in control
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              The AI does the legwork. You make the decisions that matter.
-            </p>
-          </div>
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-12">
+            How it works
+          </h2>
 
-          <div className="space-y-6">
-            <div className="bg-white rounded-2xl p-6 border border-gray-200 flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold flex-shrink-0">1</div>
-              <div>
-                <h3 className="font-semibold text-gray-900 mb-1">You set the campaign</h3>
-                <p className="text-gray-600">"Sell this new product to my list of 5,000 contacts. Budget-conscious messaging. Max 10% discount if needed."</p>
-              </div>
+          <div className="space-y-6 text-left">
+            <div className="bg-white rounded-xl p-5 border border-gray-200 flex items-center gap-4">
+              <div className="w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold text-sm flex-shrink-0">1</div>
+              <p className="text-gray-700">Upload your leads and tell the AI what you're selling</p>
             </div>
             
-            <div className="bg-white rounded-2xl p-6 border border-gray-200 flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold flex-shrink-0">2</div>
-              <div>
-                <h3 className="font-semibold text-gray-900 mb-1">AI runs thousands of conversations</h3>
-                <p className="text-gray-600">Each one personalized. Builds interest, handles questions, gauges intent. All via WhatsApp, SMS, or Instagram.</p>
-              </div>
+            <div className="bg-white rounded-xl p-5 border border-gray-200 flex items-center gap-4">
+              <div className="w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold text-sm flex-shrink-0">2</div>
+              <p className="text-gray-700">AI reaches out on WhatsApp, SMS, or Instagram and has real sales conversations</p>
             </div>
             
-            <div className="bg-white rounded-2xl p-6 border border-gray-200 flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold flex-shrink-0">3</div>
-              <div>
-                <h3 className="font-semibold text-gray-900 mb-1">It reports back with opportunities</h3>
-                <p className="text-gray-600">"142 interested. 38 ready to buy now. 24 need a small nudge. 12 want to talk to a human."</p>
-              </div>
+            <div className="bg-white rounded-xl p-5 border border-gray-200 flex items-center gap-4">
+              <div className="w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold text-sm flex-shrink-0">3</div>
+              <p className="text-gray-700">You get a list of ready buyers, stalled deals, and recommended next steps</p>
             </div>
             
-            <div className="bg-white rounded-2xl p-6 border border-gray-200 flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold flex-shrink-0">4</div>
-              <div>
-                <h3 className="font-semibold text-gray-900 mb-1">You approve, it closes</h3>
-                <p className="text-gray-600">One click to send payment links. One click to approve discounts. Or take over any conversation yourself.</p>
-              </div>
+            <div className="bg-white rounded-xl p-5 border border-gray-200 flex items-center gap-4">
+              <div className="w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold text-sm flex-shrink-0">4</div>
+              <p className="text-gray-700">Approve, take over, or let the AI close — your call</p>
             </div>
           </div>
         </div>
@@ -240,16 +198,16 @@ export default function SalesTeams() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">5,000+</p>
-              <p className="text-gray-400">conversations at once<br /><span className="text-sm">(one AI, infinite reach)</span></p>
+              <p className="text-4xl md:text-5xl font-serif mb-2">1000s</p>
+              <p className="text-gray-400">of conversations<br /><span className="text-sm">running simultaneously</span></p>
             </div>
             <div>
               <p className="text-4xl md:text-5xl font-serif mb-2">24/7</p>
-              <p className="text-gray-400">always selling<br /><span className="text-sm">(across time zones)</span></p>
+              <p className="text-gray-400">always on<br /><span className="text-sm">across time zones</span></p>
             </div>
             <div>
               <p className="text-4xl md:text-5xl font-serif mb-2">You</p>
-              <p className="text-gray-400">approve every deal<br /><span className="text-sm">(AI proposes, you decide)</span></p>
+              <p className="text-gray-400">stay in control<br /><span className="text-sm">approve every deal</span></p>
             </div>
           </div>
         </div>
@@ -259,10 +217,10 @@ export default function SalesTeams() {
       <section className="py-20 px-6" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
-            Let your AI sell while you sleep
+            Stop guessing. Start closing.
           </h2>
           <p className="text-lg text-gray-600 mb-8">
-            Wake up to deals ready to close. Approve with one click.
+            Let the AI find your buyers. You focus on closing.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/checkout">
@@ -270,7 +228,7 @@ export default function SalesTeams() {
                 size="lg" 
                 className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
               >
-                Start selling with AI
+                Find your buyers
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
