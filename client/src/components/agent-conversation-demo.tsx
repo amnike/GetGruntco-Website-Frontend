@@ -1,233 +1,170 @@
 import { useState, useEffect, useRef } from "react";
-import { Bot, User, Database } from "lucide-react";
+import { motion } from "framer-motion";
+import { Send, Database } from "lucide-react";
 
-interface Message {
-  type: "agent" | "customer" | "action";
-  name?: string;
-  text: string;
-  time: string;
-}
+type Message = {
+  id: string;
+  from: string;
+  label?: string;
+  content: string;
+  isAction?: boolean;
+};
 
-const conversationFlow: Message[] = [
-  {
-    type: "agent",
-    text: "Hi Clara! Thanks for taking the time. What made you decide to try our product initially?",
-    time: "10:32 AM"
-  },
-  {
-    type: "customer",
-    name: "Clara · OpenAI",
-    text: "We were looking for a faster way to qualify leads. The manual process was taking too long.",
-    time: "10:33 AM"
-  },
-  {
-    type: "action",
-    text: "Logged: Pain point — lead qualification speed",
-    time: "10:33 AM"
-  },
-  {
-    type: "agent",
-    text: "Interesting — when you say 'too long', what does that look like for your team?",
-    time: "10:33 AM"
-  },
-  {
-    type: "customer",
-    name: "Clara · OpenAI",
-    text: "Our SDRs were spending 3-4 hours daily just on initial outreach. We needed that time back.",
-    time: "10:34 AM"
-  },
-  {
-    type: "action",
-    text: "Logged: Quantified impact — 3-4 hrs/day",
-    time: "10:34 AM"
-  },
-  {
-    type: "agent",
-    text: "That's significant. What would your team do with those extra hours?",
-    time: "10:34 AM"
-  },
-  {
-    type: "customer",
-    name: "Clara · OpenAI",
-    text: "More demos, better follow-ups. The high-value stuff that actually closes deals.",
-    time: "10:35 AM"
-  },
-  {
-    type: "action",
-    text: "Logged: Desired outcome — high-value activities",
-    time: "10:35 AM"
-  },
-  {
-    type: "agent",
-    text: "Got it. And what's been the biggest blocker preventing that so far?",
-    time: "10:35 AM"
-  },
-  {
-    type: "customer",
-    name: "Clara · OpenAI",
-    text: "Honestly, we didn't have the right tools. Everything was manual — spreadsheets, copy-pasting, no automation.",
-    time: "10:36 AM"
-  },
-  {
-    type: "action",
-    text: "Logged: Current tools — manual, no automation",
-    time: "10:36 AM"
-  },
-  {
-    type: "agent",
-    text: "Makes sense. If you could wave a magic wand, what would the ideal solution look like?",
-    time: "10:36 AM"
-  },
-  {
-    type: "customer",
-    name: "Clara · OpenAI",
-    text: "Something that handles the first touch automatically, qualifies leads, and only sends us the good ones.",
-    time: "10:37 AM"
-  },
-  {
-    type: "action",
-    text: "Logged: Ideal solution — automated qualification",
-    time: "10:37 AM"
-  },
-  {
-    type: "agent",
-    text: "Perfect. One last question — what would success look like 6 months from now?",
-    time: "10:37 AM"
-  },
-  {
-    type: "customer",
-    name: "Clara · OpenAI",
-    text: "Double the qualified pipeline without adding headcount. That's the goal.",
-    time: "10:38 AM"
-  },
-  {
-    type: "action",
-    text: "Logged: Success metric — 2x pipeline, same team",
-    time: "10:38 AM"
-  }
+const script: Message[] = [
+  { id: "1", from: "Agent", content: "Hi Clara! What made you decide to try our product initially?" },
+  { id: "2", from: "Customer", label: "Clara · OpenAI", content: "We were looking for a faster way to qualify leads. The manual process was taking too long." },
+  { id: "3", from: "Action", content: "Logged: Pain point — lead qualification speed", isAction: true },
+  { id: "4", from: "Agent", content: "Interesting — when you say 'too long', what does that look like?" },
+  { id: "5", from: "Customer", label: "Clara · OpenAI", content: "Our SDRs were spending 3-4 hours daily just on initial outreach." },
+  { id: "6", from: "Action", content: "Logged: Quantified impact — 3-4 hrs/day", isAction: true },
+  { id: "7", from: "Agent", content: "What would your team do with those extra hours?" },
+  { id: "8", from: "Customer", label: "Clara · OpenAI", content: "More demos, better follow-ups. The stuff that actually closes deals." },
+  { id: "9", from: "Action", content: "Logged: Desired outcome — high-value activities", isAction: true },
+  { id: "10", from: "Agent", content: "What's been the biggest blocker preventing that?" },
+  { id: "11", from: "Customer", label: "Clara · OpenAI", content: "No automation. Everything was manual — spreadsheets, copy-pasting." },
+  { id: "12", from: "Action", content: "Logged: Current state — manual, no automation", isAction: true },
+  { id: "13", from: "Agent", content: "If you could wave a magic wand, what's the ideal solution?" },
+  { id: "14", from: "Customer", label: "Clara · OpenAI", content: "Something that qualifies leads automatically and only sends us the good ones." },
+  { id: "15", from: "Action", content: "Logged: Ideal solution — automated qualification", isAction: true },
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 export function AgentConversationDemo() {
   const [messages, setMessages] = useState<Message[]>([]);
-  const [isTyping, setIsTyping] = useState(false);
-  const chatRef = useRef<HTMLDivElement>(null);
+  const [typingText, setTypingText] = useState("");
+  const cancelRef = useRef(false);
   const runningRef = useRef(false);
+  const hasStartedRef = useRef(false);
 
   useEffect(() => {
-    if (runningRef.current) return;
-    runningRef.current = true;
+    if (hasStartedRef.current) return;
+    hasStartedRef.current = true;
+    cancelRef.current = false;
 
     const runConversation = async () => {
-      while (true) {
-        setMessages([]);
-        await sleep(1000);
+      if (runningRef.current) return;
+      runningRef.current = true;
 
-        for (const msg of conversationFlow) {
-          if (msg.type === "action") {
+      while (!cancelRef.current) {
+        setMessages([]);
+        setTypingText("");
+
+        for (const msg of script) {
+          if (cancelRef.current) break;
+
+          if (msg.isAction) {
             await sleep(400);
             setMessages(prev => [...prev, msg]);
-            await sleep(1800);
-          } else {
-            setIsTyping(true);
-            await sleep(msg.type === "agent" ? 1600 : 1100);
-            setIsTyping(false);
+            await sleep(1200);
+          } else if (msg.from === "Agent") {
+            for (let i = 0; i <= msg.content.length; i++) {
+              if (cancelRef.current) break;
+              setTypingText(msg.content.slice(0, i));
+              await sleep(35);
+            }
+            
+            if (cancelRef.current) break;
+            await sleep(400);
+            
+            setTypingText("");
             setMessages(prev => [...prev, msg]);
-            await sleep(1400);
+            await sleep(800);
+          } else {
+            if (cancelRef.current) break;
+            await sleep(1000);
+            setMessages(prev => [...prev, msg]);
+            await sleep(1200);
           }
         }
 
-        await sleep(5000);
+        if (!cancelRef.current) {
+          await sleep(4000);
+        }
       }
+
+      runningRef.current = false;
     };
 
     runConversation();
+
+    return () => {
+      cancelRef.current = true;
+    };
   }, []);
 
-  useEffect(() => {
-    if (chatRef.current) {
-      chatRef.current.scrollTop = chatRef.current.scrollHeight;
-    }
-  }, [messages, isTyping]);
+  const displayMessages = messages.slice(-5);
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden h-full flex flex-col" style={{ minHeight: "420px", maxHeight: "420px" }}>
-      {/* Header */}
-      <div className="bg-gray-900 px-4 py-3 flex items-center gap-3 flex-shrink-0">
-        <div className="flex items-center gap-1.5">
-          <div className="w-3 h-3 rounded-full bg-red-500"></div>
-          <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-          <div className="w-3 h-3 rounded-full bg-green-500"></div>
-        </div>
-        <div className="flex-1 text-center">
-          <span className="text-white text-sm font-medium">Research Agent</span>
-          <span className="text-emerald-400 text-xs ml-2">● Live</span>
-        </div>
+    <div className="bg-gray-50 rounded-2xl p-5 border border-gray-200 select-none h-full flex flex-col">
+      <div className="flex items-center gap-2 mb-4">
+        <div className="w-3 h-3 rounded-full bg-red-400"></div>
+        <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+        <div className="w-3 h-3 rounded-full bg-green-400"></div>
+        <span className="ml-2 text-xs text-gray-400">Research Agent</span>
+        <span className="text-emerald-500 text-xs ml-1">● Live</span>
       </div>
+      
+      <div className="flex-1 flex flex-col justify-end overflow-hidden mb-4 min-h-[280px]">
+        <div className="space-y-2.5">
+          {displayMessages.map((msg) => {
+            if (msg.isAction) {
+              return (
+                <motion.div
+                  key={msg.id}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.2 }}
+                  className="flex justify-center"
+                >
+                  <div className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-700 text-[10px] px-2.5 py-1 rounded-full">
+                    <Database className="w-3 h-3" />
+                    <span>{msg.content}</span>
+                  </div>
+                </motion.div>
+              );
+            }
 
-      {/* Chat area - fixed height with scroll */}
-      <div ref={chatRef} className="flex-1 p-4 space-y-3 bg-gray-50 overflow-y-auto">
-        {messages.map((msg, idx) => {
-          if (msg.type === "action") {
+            const isAgent = msg.from === "Agent";
+            
             return (
-              <div key={idx} className="flex justify-center">
-                <div className="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-700 text-xs px-3 py-1.5 rounded-full">
-                  <Database className="w-3 h-3" />
-                  <span>{msg.text}</span>
+              <motion.div
+                key={msg.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className={`flex ${isAgent ? "justify-start" : "justify-end"}`}
+              >
+                <div className={`max-w-[88%] px-3 py-2 rounded-xl ${isAgent ? "bg-white border border-gray-200" : "bg-gray-900 text-white"}`}>
+                  {isAgent && (
+                    <span className="text-[10px] px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-full mb-1.5 inline-block font-medium">
+                      Grunt AI
+                    </span>
+                  )}
+                  {!isAgent && msg.label && (
+                    <span className="text-[10px] text-gray-400 mb-1 block">
+                      {msg.label}
+                    </span>
+                  )}
+                  <p className={`text-xs leading-relaxed ${isAgent ? "text-gray-800" : "text-white"}`}>{msg.content}</p>
                 </div>
-              </div>
+              </motion.div>
             );
-          }
-
-          return (
-            <div key={idx} className={`flex gap-2.5 ${msg.type === "agent" ? "" : "justify-end"}`}>
-              {msg.type === "agent" && (
-                <div className="w-7 h-7 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0">
-                  <Bot className="w-3.5 h-3.5 text-white" />
-                </div>
-              )}
-              <div className={`max-w-[75%] ${msg.type === "agent" ? "bg-white border border-gray-200" : "bg-blue-500 text-white"} rounded-2xl px-3.5 py-2 shadow-sm`}>
-                {msg.type === "customer" && msg.name && (
-                  <p className="text-[10px] text-blue-200 mb-0.5 font-medium">{msg.name}</p>
-                )}
-                <p className="text-sm leading-relaxed">{msg.text}</p>
-                <p className={`text-[10px] mt-1 ${msg.type === "agent" ? "text-gray-400" : "text-blue-200"}`}>{msg.time}</p>
-              </div>
-              {msg.type === "customer" && (
-                <div className="w-7 h-7 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0">
-                  <User className="w-3.5 h-3.5 text-white" />
-                </div>
-              )}
-            </div>
-          );
-        })}
-
-        {/* Typing indicator */}
-        {isTyping && (
-          <div className="flex gap-2.5">
-            <div className="w-7 h-7 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0">
-              <Bot className="w-3.5 h-3.5 text-white" />
-            </div>
-            <div className="bg-white border border-gray-200 rounded-2xl px-4 py-2.5 shadow-sm">
-              <div className="flex gap-1">
-                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }}></div>
-                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }}></div>
-                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }}></div>
-              </div>
-            </div>
-          </div>
-        )}
+          })}
+        </div>
       </div>
 
-      {/* Footer */}
-      <div className="border-t border-gray-200 px-4 py-2.5 bg-white flex-shrink-0">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs text-gray-500">
-            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-            <span>Conducting interview with Clara...</span>
-          </div>
-          <span className="text-[10px] text-gray-400">Campaign: Product Research Q1</span>
+      {/* Chat Input */}
+      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2">
+        <input 
+          type="text"
+          value={typingText}
+          readOnly
+          placeholder="Agent is conducting interview..."
+          className="flex-1 text-xs bg-transparent outline-none text-gray-800 placeholder-gray-400"
+        />
+        <div className="w-6 h-6 bg-gray-900 rounded-lg flex items-center justify-center">
+          <Send className="w-3 h-3 text-white" />
         </div>
       </div>
     </div>
