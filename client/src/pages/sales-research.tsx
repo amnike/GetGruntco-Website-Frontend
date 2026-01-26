@@ -134,7 +134,7 @@ export default function SalesResearch() {
                 <span className="whitespace-nowrap">What's better than talking</span><br />to real customers?
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                No more guessing. Build products and services your customers will actually pay for.
+                Surveys and polls are misleading. You need real, dynamic conversations where you can dig deeper based on what customers actually say.
               </p>
               <ul className="space-y-4 text-gray-700">
                 <li className="flex items-start gap-3">
