@@ -151,43 +151,43 @@ export function MarketingCampaignMockup() {
   }, []);
 
   return (
-    <div className="bg-[#faf9f7] rounded-2xl shadow-xl border border-gray-200 overflow-hidden flex h-[480px]">
+    <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 overflow-hidden flex h-[380px]">
       {/* Sidebar */}
-      <div className="w-12 bg-white border-r border-gray-200 flex flex-col items-center py-4 gap-3">
-        <div className="w-7 h-7 rounded-lg bg-purple-600 flex items-center justify-center">
-          <Target className="w-4 h-4 text-white" />
+      <div className="w-10 bg-white border-r border-gray-200 flex flex-col items-center py-3 gap-2">
+        <div className="w-6 h-6 rounded-md bg-purple-600 flex items-center justify-center">
+          <Target className="w-3 h-3 text-white" />
         </div>
-        <div className="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center text-gray-400">
-          <MessageSquare className="w-4 h-4" />
+        <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+          <MessageSquare className="w-3 h-3" />
         </div>
-        <div className="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center text-gray-400">
-          <BarChart3 className="w-4 h-4" />
+        <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+          <BarChart3 className="w-3 h-3" />
         </div>
-        <div className="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center text-gray-400">
-          <Users className="w-4 h-4" />
+        <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+          <Users className="w-3 h-3" />
         </div>
         <div className="mt-auto">
-          <div className="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center text-gray-400">
-            <Settings className="w-4 h-4" />
+          <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+            <Settings className="w-3 h-3" />
           </div>
         </div>
       </div>
 
       {/* Left Panel - Chat */}
-      <div className="w-[280px] bg-[#faf9f7] border-r border-gray-200 flex flex-col p-3">
-        <div className="flex items-center gap-2 mb-3 pb-3 border-b border-gray-200">
-          <div className="w-7 h-7 rounded-lg bg-red-100 flex items-center justify-center">
-            <Sparkles className="w-4 h-4 text-red-600" />
+      <div className="w-[240px] bg-[#faf9f7] border-r border-gray-200 flex flex-col p-2.5">
+        <div className="flex items-center gap-2 mb-2 pb-2 border-b border-gray-200">
+          <div className="w-6 h-6 rounded-md bg-red-100 flex items-center justify-center">
+            <Sparkles className="w-3 h-3 text-red-600" />
           </div>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2">
-              <h3 className="text-[12px] font-semibold text-gray-900 truncate">Coca-Cola Research</h3>
-              <span className="flex items-center gap-1 text-[9px] text-green-600 bg-green-50 px-1.5 py-0.5 rounded-full">
-                <Radio className="w-2.5 h-2.5" />
+            <div className="flex items-center gap-1.5">
+              <h3 className="text-[11px] font-semibold text-gray-900 truncate">Coca-Cola Research</h3>
+              <span className="flex items-center gap-0.5 text-[8px] text-green-600 bg-green-50 px-1 py-0.5 rounded-full">
+                <Radio className="w-2 h-2" />
                 Live
               </span>
             </div>
-            <p className="text-[10px] text-gray-500 truncate">New product launch research</p>
+            <p className="text-[9px] text-gray-500 truncate">New product launch</p>
           </div>
         </div>
 
@@ -254,28 +254,25 @@ export function MarketingCampaignMockup() {
 
       {/* Right Panel - Respondent Table */}
       <div className="flex-1 flex flex-col bg-white">
-        <div className="px-3 py-2.5 border-b border-gray-200 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <FileText className="w-4 h-4 text-gray-500" />
-            <span className="text-[12px] font-medium text-gray-900">Consumer Panel</span>
-            <span className="text-[10px] text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded">2,500 respondents</span>
-          </div>
+        <div className="px-2.5 py-2 border-b border-gray-200 flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <div className="relative">
-              <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-gray-400" />
-              <input className="w-24 pl-6 pr-2 py-1 text-[10px] border border-gray-200 rounded-lg bg-gray-50" placeholder="Search..." />
-            </div>
+            <FileText className="w-3.5 h-3.5 text-gray-500" />
+            <span className="text-[11px] font-medium text-gray-900">Consumer Panel</span>
+            <span className="text-[9px] text-gray-500 bg-gray-100 px-1 py-0.5 rounded">2,500</span>
+          </div>
+          <div className="relative">
+            <Search className="absolute left-1.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5 text-gray-400" />
+            <input className="w-20 pl-5 pr-1.5 py-0.5 text-[9px] border border-gray-200 rounded bg-gray-50" placeholder="Search..." />
           </div>
         </div>
 
         <div className="flex-1 overflow-auto">
-          <table className="w-full text-[10px]">
+          <table className="w-full text-[9px]">
             <thead className="bg-gray-50 sticky top-0">
               <tr className="text-left text-gray-500">
-                <th className="px-3 py-2 font-medium">Name</th>
-                <th className="px-3 py-2 font-medium">Segment</th>
-                <th className="px-3 py-2 font-medium">Location</th>
-                <th className="px-3 py-2 font-medium">Status</th>
+                <th className="px-2 py-1.5 font-medium">Name</th>
+                <th className="px-2 py-1.5 font-medium">Segment</th>
+                <th className="px-2 py-1.5 font-medium">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -285,14 +282,13 @@ export function MarketingCampaignMockup() {
                   className={`border-b border-gray-100 ${highlightedRows.includes(i) ? "bg-green-50" : ""}`}
                   animate={{ backgroundColor: highlightedRows.includes(i) ? "#f0fdf4" : "#ffffff" }}
                 >
-                  <td className="px-3 py-2 text-gray-900">{respondent.name}</td>
-                  <td className="px-3 py-2 text-gray-600">{respondent.segment}</td>
-                  <td className="px-3 py-2 text-gray-600">{respondent.location}</td>
-                  <td className="px-3 py-2">
+                  <td className="px-2 py-1 text-gray-900">{respondent.name}</td>
+                  <td className="px-2 py-1 text-gray-600">{respondent.segment}</td>
+                  <td className="px-2 py-1">
                     {highlightedRows.includes(i) ? (
-                      <span className="text-green-600 bg-green-100 px-1.5 py-0.5 rounded text-[9px]">Responded</span>
+                      <span className="text-green-600 bg-green-100 px-1 py-0.5 rounded text-[8px]">Responded</span>
                     ) : (
-                      <span className="text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded text-[9px]">Pending</span>
+                      <span className="text-gray-500 bg-gray-100 px-1 py-0.5 rounded text-[8px]">Pending</span>
                     )}
                   </td>
                 </motion.tr>
@@ -301,9 +297,9 @@ export function MarketingCampaignMockup() {
           </table>
         </div>
 
-        <div className="px-3 py-2 border-t border-gray-200 bg-gray-50 flex items-center justify-between text-[10px]">
-          <span className="text-gray-500"><strong className="text-gray-900">{highlightedRows.length * 500}</strong> responses collected</span>
-          <span className="text-gray-500">Avg response time: <strong className="text-gray-900">4.2 min</strong></span>
+        <div className="px-2 py-1.5 border-t border-gray-200 bg-gray-50 flex items-center justify-between text-[9px]">
+          <span className="text-gray-500"><strong className="text-gray-900">{highlightedRows.length * 500}</strong> responses</span>
+          <span className="text-gray-500">Avg: <strong className="text-gray-900">4.2 min</strong></span>
         </div>
       </div>
     </div>

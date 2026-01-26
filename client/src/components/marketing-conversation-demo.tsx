@@ -96,16 +96,16 @@ export function MarketingConversationDemo() {
   const displayMessages = messages.slice(-5);
 
   return (
-    <div className="bg-gray-50 rounded-2xl p-5 border border-gray-200 select-none h-full flex flex-col">
-      <div className="flex items-center gap-2 mb-4">
-        <div className="w-3 h-3 rounded-full bg-red-400"></div>
-        <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
-        <div className="w-3 h-3 rounded-full bg-green-400"></div>
-        <span className="ml-2 text-xs text-gray-400">Marketing Research</span>
-        <span className="text-emerald-500 text-xs ml-1">● Live</span>
+    <div className="bg-gray-50 rounded-xl p-4 border border-gray-200 select-none h-full flex flex-col max-w-sm">
+      <div className="flex items-center gap-1.5 mb-3">
+        <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+        <div className="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+        <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+        <span className="ml-2 text-[10px] text-gray-400">Marketing Research</span>
+        <span className="text-emerald-500 text-[10px] ml-1">● Live</span>
       </div>
       
-      <div className="flex-1 flex flex-col justify-end overflow-hidden mb-4 min-h-[280px]">
+      <div className="flex-1 flex flex-col justify-end overflow-hidden mb-3 min-h-[220px]">
         <div className="space-y-2.5">
           {displayMessages.map((msg) => {
             if (msg.isAction) {
@@ -130,23 +130,23 @@ export function MarketingConversationDemo() {
             return (
               <motion.div
                 key={msg.id}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
                 className={`flex ${isAgent ? "justify-start" : "justify-end"}`}
               >
-                <div className={`max-w-[88%] px-3 py-2 rounded-xl ${isAgent ? "bg-white border border-gray-200" : "bg-gray-900 text-white"}`}>
+                <div className={`max-w-[88%] px-2.5 py-1.5 rounded-lg ${isAgent ? "bg-white border border-gray-200" : "bg-gray-900 text-white"}`}>
                   {isAgent && (
-                    <span className="text-[10px] px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-full mb-1.5 inline-block font-medium">
+                    <span className="text-[9px] px-1.5 py-0.5 bg-emerald-50 text-emerald-700 rounded-full mb-1 inline-block font-medium">
                       Grunt AI
                     </span>
                   )}
                   {!isAgent && msg.label && (
-                    <span className="text-[10px] text-gray-400 mb-1 block">
+                    <span className="text-[9px] text-gray-400 mb-0.5 block">
                       {msg.label}
                     </span>
                   )}
-                  <p className={`text-xs leading-relaxed ${isAgent ? "text-gray-800" : "text-white"}`}>{msg.content}</p>
+                  <p className={`text-[11px] leading-relaxed ${isAgent ? "text-gray-800" : "text-white"}`}>{msg.content}</p>
                 </div>
               </motion.div>
             );
@@ -155,16 +155,16 @@ export function MarketingConversationDemo() {
       </div>
 
       {/* Chat Input */}
-      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2">
+      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-2.5 py-1.5">
         <input 
           type="text"
           value={typingText}
           readOnly
           placeholder="Agent is conducting interview..."
-          className="flex-1 text-xs bg-transparent outline-none text-gray-800 placeholder-gray-400"
+          className="flex-1 text-[10px] bg-transparent outline-none text-gray-800 placeholder-gray-400"
         />
-        <div className="w-6 h-6 bg-gray-900 rounded-lg flex items-center justify-center">
-          <Send className="w-3 h-3 text-white" />
+        <div className="w-5 h-5 bg-gray-900 rounded flex items-center justify-center">
+          <Send className="w-2.5 h-2.5 text-white" />
         </div>
       </div>
     </div>
