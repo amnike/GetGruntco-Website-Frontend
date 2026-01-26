@@ -154,28 +154,28 @@ export function MarketingCampaignMockup() {
     <div style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
       <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 flex flex-col md:flex-row h-auto md:h-[400px] md:max-w-2xl mx-auto md:mx-0" style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
         {/* Sidebar - Hidden on mobile */}
-        <div className="hidden md:flex w-10 bg-white border-r border-gray-200 flex-col items-center py-3 gap-2">
-        <div className="w-6 h-6 rounded-md bg-purple-600 flex items-center justify-center">
-          <Target className="w-3 h-3 text-white" />
-        </div>
-        <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
-          <MessageSquare className="w-3 h-3" />
-        </div>
-        <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
-          <BarChart3 className="w-3 h-3" />
-        </div>
-        <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
-          <Users className="w-3 h-3" />
-        </div>
-        <div className="mt-auto">
+        <div className="hidden md:flex bg-white border-r border-gray-200 flex-col items-center py-3 gap-2 flex-shrink-0" style={{ width: '40px' }}>
+          <div className="w-6 h-6 rounded-md bg-purple-600 flex items-center justify-center">
+            <Target className="w-3 h-3 text-white" />
+          </div>
           <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
-            <Settings className="w-3 h-3" />
+            <MessageSquare className="w-3 h-3" />
+          </div>
+          <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+            <BarChart3 className="w-3 h-3" />
+          </div>
+          <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+            <Users className="w-3 h-3" />
+          </div>
+          <div className="mt-auto">
+            <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+              <Settings className="w-3 h-3" />
+            </div>
           </div>
         </div>
-      </div>
 
-        {/* Left Panel - Chat - Full width on mobile, stacked */}
-        <div className="bg-[#faf9f7] border-b md:border-b-0 md:border-r border-gray-200 flex flex-col p-2.5 min-h-[220px] md:min-h-0 md:h-auto overflow-hidden min-w-0" style={{ width: '100%', maxWidth: '100%' }}>
+        {/* Left Panel - Chat - Full width on mobile, fixed width on desktop */}
+        <div className="bg-[#faf9f7] border-b md:border-b-0 md:border-r border-gray-200 flex flex-col p-2.5 min-h-[220px] md:min-h-0 md:h-auto overflow-hidden min-w-0 w-full md:w-[280px] md:flex-shrink-0">
         <div className="flex items-center gap-2 mb-2 pb-2 border-b border-gray-200">
           <div className="w-6 h-6 rounded-md bg-red-100 flex items-center justify-center">
             <Sparkles className="w-3 h-3 text-red-600" />
