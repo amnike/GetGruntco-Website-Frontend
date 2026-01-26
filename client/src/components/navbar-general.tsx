@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronDown, Home, Menu, X, HeartPulse, Building2 } from "lucide-react";
+import { MessageSquare, ChevronDown, Menu, X, Users, Megaphone, Layers, Plug } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 
@@ -61,52 +61,37 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               
               {isDropdownOpen && (
                 <div className="absolute top-full left-0 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
-                  <Link href="/real-estate" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
-                    <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <Home className="w-4 h-4 text-green-600" />
+                  <Link href="/sales" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <Users className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
-                      <div className="font-medium text-sm text-gray-900">Real Estate</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">Make more commission and close more deals</div>
+                      <div className="font-medium text-sm text-gray-900">For Sales Teams</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">AI-powered SDRs that research, qualify, and engage prospects 24/7</div>
                     </div>
                   </Link>
                   
-                  <Link href="/health-care" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
-                    <div className="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <HeartPulse className="w-4 h-4 text-red-600" />
+                  <Link href="/marketing" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <Megaphone className="w-4 h-4 text-purple-600" />
                     </div>
                     <div>
-                      <div className="font-medium text-sm text-gray-900">Healthcare</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">Streamline patient communication and appointment scheduling</div>
-                    </div>
-                  </Link>
-                  
-                  <Link href="/assistant" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
-                    <div className="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <Building2 className="w-4 h-4 text-amber-600" />
-                    </div>
-                    <div>
-                      <div className="font-medium text-sm text-gray-900">Internal Assistant</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">Unified knowledge access across all departments</div>
+                      <div className="font-medium text-sm text-gray-900">For Marketing Teams</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">Automate lead nurturing, campaigns, and market research at scale</div>
                     </div>
                   </Link>
                 </div>
               )}
             </div>
 
-            {/* Case Studies */}
-            <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
-              Case Studies
+            {/* Marketplace */}
+            <Link href="/marketplace" className="text-gray-700 hover:text-gray-900 font-medium">
+              Marketplace
             </Link>
 
             {/* Integrations */}
             <Link href="/integrations" className="text-gray-700 hover:text-gray-900 font-medium">
               Integrations
-            </Link>
-
-            {/* Help Center */}
-            <Link href="/help-center" className="text-gray-700 hover:text-gray-900 font-medium">
-              Help Center
             </Link>
           </div>
           
@@ -144,24 +129,23 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             <div>
               <div className="font-medium text-gray-900 mb-2">Solutions</div>
               <div className="pl-4 space-y-2">
-                <Link href="/real-estate" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                  🏠 Real Estate
+                <Link href="/sales" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Users className="w-4 h-4 text-blue-600" />
+                  For Sales Teams
                 </Link>
-                <Link href="/health-care" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                  ❤️ Healthcare
-                </Link>
-                <Link href="/assistant" className="block py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                  🏢 Internal Assistant
+                <Link href="/marketing" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Megaphone className="w-4 h-4 text-purple-600" />
+                  For Marketing Teams
                 </Link>
               </div>
             </div>
             
             <Link 
-              href="/case-studies" 
+              href="/marketplace" 
               className="block py-2 text-gray-700 font-medium"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Case Studies
+              Marketplace
             </Link>
             
             <Link 
@@ -170,14 +154,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Integrations
-            </Link>
-            
-            <Link 
-              href="/help-center" 
-              className="block py-2 text-gray-700 font-medium"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Help Center
             </Link>
             
             <button
