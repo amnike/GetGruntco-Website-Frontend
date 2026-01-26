@@ -139,15 +139,15 @@ export default function SalesResearch() {
               <ul className="space-y-4 text-gray-700">
                 <li className="flex items-start gap-3">
                   <span className="text-gray-900 font-medium">•</span>
-                  <span><strong className="text-gray-900">Multi-channel outreach:</strong> WhatsApp, Email, SMS — all in one workflow.</span>
+                  <span><strong className="text-gray-900">Ask follow-up questions:</strong> Dig deeper when something interesting comes up — just like a real interview.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-gray-900 font-medium">•</span>
-                  <span><strong className="text-gray-900">Real-time analytics:</strong> Track progress, responses, and conversions live.</span>
+                  <span><strong className="text-gray-900">Uncover the "why":</strong> Go beyond yes/no answers to understand what customers really think.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-gray-900 font-medium">•</span>
-                  <span><strong className="text-gray-900">Smart follow-ups:</strong> Automated reminders based on engagement signals.</span>
+                  <span><strong className="text-gray-900">Scale without losing depth:</strong> Run hundreds of conversations without sacrificing quality.</span>
                 </li>
               </ul>
             </div>
