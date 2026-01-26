@@ -4,9 +4,9 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { ConsultationModal } from "@/components/consultation-modal";
 import { AgentConversationDemo } from "@/components/agent-conversation-demo";
+import { MarketingCampaignMockup } from "@/components/marketing-campaign-mockup";
 import { ArrowRight } from "lucide-react";
 import platformImage1 from "@assets/image_1769379550641.png";
-import platformImage3 from "@assets/image_1769379725393.png";
 import decathlonLogo from "@assets/logo-decathlon_1769455711249.png";
 import femsaLogo from "@assets/logo-femsa_1769455714789.png";
 import clinicaAlemanaLogo from "@assets/logo-clinica-alemana_1769455707713.png";
@@ -178,14 +178,8 @@ export default function SalesResearch() {
                 </li>
               </ul>
             </div>
-            <div>
-              <div className="bg-white rounded-2xl p-2 shadow-xl">
-                <img 
-                  src={platformImage3} 
-                  alt="AI Analyst Interface" 
-                  className="w-full h-auto rounded-xl"
-                />
-              </div>
+            <div className="min-w-0 overflow-hidden">
+              <MarketingCampaignMockup />
             </div>
           </div>
         </div>
