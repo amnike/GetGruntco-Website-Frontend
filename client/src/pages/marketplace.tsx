@@ -148,9 +148,9 @@ export default function Marketplace() {
         </div>
       </section>
 
-      {/* Expert Profiles Mockup */}
-      <section className="pb-20 -mt-4">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Expert Profiles */}
+      <section className="py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <ExpertProfilesMockup />
         </div>
       </section>
