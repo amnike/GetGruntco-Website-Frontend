@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
+import { ExpertProfilesMockup } from "@/components/expert-profiles-mockup";
 import { 
   Users, 
   MessageCircle, 
@@ -144,6 +145,13 @@ export default function Marketplace() {
               Browse Audiences
             </Button>
           </div>
+        </div>
+      </section>
+
+      {/* Expert Profiles Mockup */}
+      <section className="pb-20 -mt-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ExpertProfilesMockup />
         </div>
       </section>
 
