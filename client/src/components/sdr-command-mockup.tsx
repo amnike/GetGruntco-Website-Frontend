@@ -35,11 +35,11 @@ type Message = {
 };
 
 const conversationFlow: Message[] = [
-  { id: "1", from: "agent", content: "Hi Mike! Thanks for connecting. I'm reaching out from Vertex — we help fintech companies streamline their treasury operations. Do you have a few minutes to chat about how you're currently managing cash flow?", time: "10:32 AM" },
-  { id: "2", from: "human", content: "Sure, we're using a mix of spreadsheets and our bank's portal. It's pretty manual right now.", time: "10:33 AM" },
-  { id: "3", from: "agent", content: "Got it — that's really common at your stage. How much time does your team spend each week reconciling accounts and moving funds between banks?", time: "10:33 AM" },
-  { id: "4", from: "human", content: "Probably 8-10 hours a week. Our controller handles most of it but it's becoming a bottleneck as we scale.", time: "10:34 AM" },
-  { id: "5", from: "agent", content: "That's a lot of valuable time. Our clients typically cut that down to under an hour. Would it make sense to schedule 15 minutes with our team to show you how? I can send over some times.", time: "10:34 AM" },
+  { id: "1", from: "agent", content: "Hey! I'm ready to help. What would you like me to find out from your contacts today?", time: "10:32 AM" },
+  { id: "2", from: "human", content: "We sell payment processing software. I need you to reach out to these CFOs and find out who's unhappy with their current payment processor and might be looking to switch.", time: "10:33 AM" },
+  { id: "3", from: "agent", content: "Got it. Any specific pain points I should dig into? Like high fees, slow settlements, poor integrations, or something else?", time: "10:33 AM" },
+  { id: "4", from: "human", content: "Focus on fees and integration issues. Also ask if they're planning any accounting software changes in the next 6 months.", time: "10:34 AM" },
+  { id: "5", from: "agent", content: "Perfect. I'll reach out to all 100 contacts, ask about their payment processor satisfaction, dig into fee and integration pain points, and check on accounting software plans. I'll flag anyone showing buying signals. Starting now.", time: "10:34 AM" },
 ];
 
 export function SDRCommandMockup() {
