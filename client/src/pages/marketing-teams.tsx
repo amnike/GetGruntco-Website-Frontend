@@ -10,43 +10,41 @@ export default function MarketingTeams() {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-24 pb-16 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For Marketing Teams</p>
-              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
-                Stop guessing what your customers want
-              </h1>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                Traditional marketing is trial and error. Run a campaign, hope it lands. Build a feature, hope people use it. What if you could just... ask everyone?
-              </p>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                Our AI agents have deep conversations with your entire customer base—at scale—to uncover exactly what to build and how to sell it.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/checkout">
-                  <Button 
-                    size="lg" 
-                    className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
-                  >
-                    Start talking to customers
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </Link>
-                <Button 
-                  size="lg" 
-                  variant="outline"
-                  className="border-gray-300 text-gray-700 rounded-full px-8 bg-white hover:bg-gray-100"
-                >
-                  See it in action
-                </Button>
-              </div>
-            </div>
-            <div className="lg:pl-8">
-              <MarketingConversationDemo />
-            </div>
+      <section className="pt-32 pb-16 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For Marketing Teams</p>
+          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+            Stop guessing
+            <span className="block text-gray-400 italic">what your customers want</span>
+          </h1>
+          <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+            Our AI agents have deep conversations with your entire customer base—at scale—to uncover exactly what to build and how to sell it.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+            <Link href="/checkout">
+              <Button 
+                size="lg" 
+                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+              >
+                Start talking to customers
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+            <Button 
+              size="lg" 
+              variant="outline"
+              className="border-gray-300 text-gray-700 rounded-full px-8 bg-white hover:bg-gray-100"
+            >
+              See it in action
+            </Button>
           </div>
+        </div>
+      </section>
+
+      {/* Demo Section */}
+      <section className="pb-16 px-6 -mt-8" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-3xl mx-auto">
+          <MarketingConversationDemo />
         </div>
       </section>
 
