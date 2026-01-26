@@ -105,10 +105,10 @@ export default function SalesResearch() {
             </div>
             <div className="order-1 lg:order-2">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
-                Every conversation,<br />in one place
+                What's better than talking<br />to actual customers?
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                Launch campaigns, track responses, and see who's converting — all from a single dashboard.
+                No more guessing. Build products and services your customers will actually pay for.
               </p>
               <ul className="space-y-4 text-gray-700">
                 <li className="flex items-start gap-3">
