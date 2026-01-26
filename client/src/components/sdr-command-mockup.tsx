@@ -180,9 +180,9 @@ export function SDRCommandMockup() {
         </div>
 
         {/* Left Panel - AI Analyst */}
-        <div className="w-80 border-r border-gray-100 p-4 flex flex-col min-h-[480px] bg-white">
+        <div className="w-80 border-r border-gray-100 p-4 flex flex-col h-[480px] bg-white">
           {/* AI Analyst Header */}
-          <div className="flex items-start gap-3 mb-4">
+          <div className="flex items-start gap-3 mb-4 flex-shrink-0">
             <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center flex-shrink-0">
               <span className="text-lg">🤖</span>
             </div>
@@ -198,8 +198,8 @@ export function SDRCommandMockup() {
             </div>
           </div>
 
-          {/* Messages */}
-          <div className="flex-1 space-y-3 overflow-hidden">
+          {/* Messages - fixed height with scroll */}
+          <div className="flex-1 space-y-3 overflow-y-auto overflow-x-hidden min-h-0">
             <AnimatePresence mode="popLayout">
               {visibleMessages.map((msg) => (
                 <motion.div
@@ -288,7 +288,7 @@ export function SDRCommandMockup() {
           </div>
 
           {/* Input */}
-          <div className="mt-4 pt-3 border-t border-gray-100">
+          <div className="mt-4 pt-3 border-t border-gray-100 flex-shrink-0">
             <div className="flex items-center gap-2 border border-gray-200 rounded-xl px-3 py-2.5 bg-white mb-3">
               <span className="text-xs text-gray-400 flex-1">{typingText || "Talk to the Analyst..."}</span>
             </div>
@@ -316,9 +316,9 @@ export function SDRCommandMockup() {
         </div>
 
         {/* Right Panel - Contacts Table */}
-        <div className="flex-1 p-4 bg-white min-h-[480px]">
+        <div className="flex-1 p-4 bg-white h-[480px] flex flex-col">
           {/* Tabs */}
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-4 flex-shrink-0">
             <div className="flex items-center gap-1">
               <div className="flex items-center gap-2 bg-gray-100 rounded-lg px-3 py-1.5">
                 <Users className="w-3.5 h-3.5 text-gray-600" />
@@ -355,9 +355,9 @@ export function SDRCommandMockup() {
           </div>
 
           {/* Table */}
-          <div className="border border-gray-100 rounded-xl overflow-hidden">
+          <div className="border border-gray-100 rounded-xl overflow-hidden flex-1 flex flex-col min-h-0">
             {/* Table Header */}
-            <div className="grid grid-cols-12 gap-1 text-[10px] text-gray-400 uppercase tracking-wider bg-gray-50 px-3 py-2 border-b border-gray-100">
+            <div className="grid grid-cols-12 gap-1 text-[10px] text-gray-400 uppercase tracking-wider bg-gray-50 px-3 py-2 border-b border-gray-100 flex-shrink-0">
               <div className="col-span-1 flex items-center gap-2">
                 <div className="w-4 h-4 rounded border border-gray-300" />
                 <span>#</span>
@@ -370,7 +370,7 @@ export function SDRCommandMockup() {
             </div>
 
             {/* Contact Rows */}
-            <div className="max-h-[340px] overflow-hidden">
+            <div className="flex-1 overflow-y-auto overflow-x-hidden">
               {contacts.map((contact, i) => (
                 <div 
                   key={i}
@@ -398,7 +398,7 @@ export function SDRCommandMockup() {
           </div>
 
           {/* Footer Actions */}
-          <div className="flex items-center gap-6 mt-3 text-xs text-gray-500">
+          <div className="flex items-center gap-6 mt-3 text-xs text-gray-500 flex-shrink-0">
             <button className="flex items-center gap-1.5 hover:text-gray-700">
               <Plus className="w-3.5 h-3.5" />
               Add contact
