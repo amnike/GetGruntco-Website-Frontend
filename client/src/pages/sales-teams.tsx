@@ -1,7 +1,6 @@
 import { Navbar } from "@/components/navbar-general";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MessageSquare, CheckCircle2, Users, Zap, CreditCard, Percent } from "lucide-react";
-import { SalesAgentDemo } from "@/components/sales-agent-demo";
 import { SalesActionPanel } from "@/components/sales-action-panel";
 import { Link } from "wouter";
 
@@ -11,41 +10,43 @@ export default function SalesTeams() {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-24 pb-16 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For Sales Teams</p>
-              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
-                Selling is hard.<br />We get it.
-              </h1>
-              <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                You've got thousands of leads and no idea who's actually ready to buy. Cold calls. Dead ends. Wasted time.
-              </p>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                We help sales teams run <span className="font-semibold text-gray-900">agentic SDR campaigns</span> on WhatsApp, SMS, and Instagram to find the high-intent buyers hiding in your lead jungle.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/checkout">
-                  <Button 
-                    size="lg" 
-                    className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
-                  >
-                    Find your buyers
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </Link>
-                <Button 
-                  size="lg" 
-                  variant="outline"
-                  className="border-gray-300 text-gray-700 rounded-full px-8 bg-white hover:bg-gray-100"
-                >
-                  See it in action
-                </Button>
-              </div>
-            </div>
-            <div className="lg:pl-8">
-              <SalesAgentDemo />
+      <section className="pt-32 pb-16 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+            Selling is hard
+            <span className="block text-gray-400">— we made it effortless</span>
+          </h1>
+          <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+            Run agentic SDR campaigns at scale via WhatsApp, SMS, and Instagram. Find the ready-to-buy customers hiding in your lead list.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+            <Link href="/checkout">
+              <Button 
+                size="lg" 
+                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+              >
+                Start building for free
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+            <Button 
+              size="lg" 
+              variant="outline"
+              className="border-gray-300 text-gray-700 rounded-full px-8 bg-white hover:bg-gray-100"
+            >
+              See it in action
+            </Button>
+          </div>
+          
+          {/* Trust Bar */}
+          <div className="pt-8 border-t border-gray-200">
+            <p className="text-xs uppercase tracking-wider text-gray-400 mb-6">Trusted by leading sales teams</p>
+            <div className="flex flex-wrap justify-center gap-8 md:gap-12 text-gray-400">
+              <span className="text-sm font-medium">Decathlon</span>
+              <span className="text-sm font-medium">FEMSA</span>
+              <span className="text-sm font-medium">Alemania</span>
+              <span className="text-sm font-medium">Zing Health</span>
+              <span className="text-sm font-medium">ODA Pro</span>
             </div>
           </div>
         </div>
