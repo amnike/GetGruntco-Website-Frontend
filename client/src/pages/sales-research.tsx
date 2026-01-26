@@ -186,33 +186,34 @@ export default function SalesResearch() {
       </section>
 
       {/* Feature 3 - Full Platform */}
-      <section className="py-20 lg:py-32 bg-white overflow-hidden">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8 overflow-hidden">
-          <div className="grid lg:grid-cols-[1.4fr,1fr] gap-10 items-center overflow-hidden">
+      <section className="py-12 px-8 bg-white overflow-hidden">
+        <div className="max-w-6xl mx-auto overflow-hidden">
+          <div className="grid lg:grid-cols-[1.5fr,1fr] gap-10 items-center overflow-hidden">
             <div className="order-2 lg:order-1 min-w-0 overflow-hidden">
-              <div className="origin-top-left lg:scale-[0.85] xl:scale-90">
-                <SDRCommandMockup />
-              </div>
+              <SDRCommandMockup />
             </div>
-            <div className="order-1 lg:order-2">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
-                Run sales and marketing campaigns at scale.
-              </h2>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                Bring together contacts, conversations, and CRM data. Decide who to reach, and trigger action automatically.
-              </p>
-              <ul className="space-y-4 text-gray-700">
-                <li className="flex items-start gap-3">
+            <div className="order-1 lg:order-2 space-y-5">
+              <div>
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                  Run sales and marketing campaigns at scale.
+                </h2>
+                <p className="text-gray-600">
+                  Bring together contacts, conversations, and CRM data. Decide who to reach, and trigger action automatically.
+                </p>
+              </div>
+              
+              <ul className="space-y-3">
+                <li className="flex items-start gap-2">
                   <span className="text-gray-900 font-medium">•</span>
-                  <span><strong className="text-gray-900">Act on data at scale:</strong> Sync thousands of contacts with signals from real conversations.</span>
+                  <span className="text-sm"><strong className="text-gray-900">Act on data at scale:</strong> Sync thousands of contacts with signals from real conversations.</span>
                 </li>
-                <li className="flex items-start gap-3">
+                <li className="flex items-start gap-2">
                   <span className="text-gray-900 font-medium">•</span>
-                  <span><strong className="text-gray-900">Build dynamic audiences:</strong> Combine signals and create high-intent buyer segments.</span>
+                  <span className="text-sm"><strong className="text-gray-900">Build dynamic audiences:</strong> Combine signals and create high-intent buyer segments.</span>
                 </li>
-                <li className="flex items-start gap-3">
+                <li className="flex items-start gap-2">
                   <span className="text-gray-900 font-medium">•</span>
-                  <span><strong className="text-gray-900">Time outreach perfectly:</strong> Alert reps or launch campaigns based on buying signals.</span>
+                  <span className="text-sm"><strong className="text-gray-900">Time outreach perfectly:</strong> Alert reps or launch campaigns based on buying signals.</span>
                 </li>
               </ul>
             </div>
