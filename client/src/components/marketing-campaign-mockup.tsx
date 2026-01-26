@@ -175,7 +175,7 @@ export function MarketingCampaignMockup() {
       </div>
 
         {/* Left Panel - Chat - Full width on mobile, stacked */}
-        <div className="w-full md:w-[280px] bg-[#faf9f7] border-b md:border-b-0 md:border-r border-gray-200 flex flex-col p-2.5 min-h-[220px] md:min-h-0 md:h-auto">
+        <div className="w-full md:w-[280px] bg-[#faf9f7] border-b md:border-b-0 md:border-r border-gray-200 flex flex-col p-2.5 min-h-[220px] md:min-h-0 md:h-auto overflow-hidden">
         <div className="flex items-center gap-2 mb-2 pb-2 border-b border-gray-200">
           <div className="w-6 h-6 rounded-md bg-red-100 flex items-center justify-center">
             <Sparkles className="w-3 h-3 text-red-600" />
@@ -195,7 +195,7 @@ export function MarketingCampaignMockup() {
         <div 
           ref={messagesContainerRef}
           onScroll={handleScroll}
-          className="flex-1 space-y-2.5 overflow-y-auto min-h-0"
+          className="flex-1 space-y-2.5 overflow-y-auto overflow-x-hidden min-h-0 w-full"
         >
           <AnimatePresence mode="popLayout">
             {visibleMessages.map((msg) => (
@@ -203,11 +203,12 @@ export function MarketingCampaignMockup() {
                 key={msg.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
+                className="w-full overflow-hidden"
               >
                 {msg.from === "agent" ? (
                   <>
-                    <div className="bg-purple-100 text-gray-800 rounded-2xl rounded-tl-sm p-2.5 max-w-full">
-                      <p className="text-[11px] leading-relaxed break-words whitespace-pre-wrap">{msg.content}</p>
+                    <div className="bg-purple-100 text-gray-800 rounded-2xl rounded-tl-sm p-2.5 w-full">
+                      <p className="text-[11px] leading-relaxed break-words whitespace-pre-wrap overflow-hidden">{msg.content}</p>
                     </div>
                     <p className="text-[9px] text-gray-400 mt-0.5">{msg.time}</p>
                   </>
