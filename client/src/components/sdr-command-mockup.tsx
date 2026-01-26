@@ -356,17 +356,17 @@ export function SDRCommandMockup() {
 
           <div className="mt-3 flex-shrink-0">
             <div className="bg-white rounded-xl border border-gray-200 px-3 py-2 flex items-center gap-2">
-              <div className="flex-1 relative">
+              <div className="flex-1">
                 <p className="text-[12px] text-gray-400 min-h-[20px]">
                   {typingText || "Give instructions to your SDR agent..."}
+                  {typingText && (
+                    <motion.span
+                      className="inline-block w-0.5 h-3 bg-gray-800 ml-0.5 align-middle"
+                      animate={{ opacity: [1, 0] }}
+                      transition={{ duration: 0.5, repeat: Infinity }}
+                    />
+                  )}
                 </p>
-                {typingText && (
-                  <motion.span
-                    className="inline-block w-0.5 h-4 bg-gray-800 ml-0.5 absolute"
-                    animate={{ opacity: [1, 0] }}
-                    transition={{ duration: 0.5, repeat: Infinity }}
-                  />
-                )}
               </div>
               <div className="flex items-center gap-2">
                 <button className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200">
