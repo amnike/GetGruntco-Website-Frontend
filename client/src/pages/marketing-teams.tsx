@@ -21,7 +21,7 @@ export default function MarketingTeams() {
           <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
             Traditional marketing is trial and error. Run a campaign, hope it lands. Build a feature, hope people use it. What if you could just... ask everyone?
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <Link href="/checkout">
               <Button 
                 size="lg" 
@@ -38,6 +38,17 @@ export default function MarketingTeams() {
             >
               See it in action
             </Button>
+          </div>
+          
+          {/* Trust Bar */}
+          <div className="pt-6 border-t border-gray-200">
+            <p className="text-xs uppercase tracking-wider text-gray-400 mb-4">Trusted by Caribbean manufacturing companies</p>
+            <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10 opacity-60">
+              <span className="text-gray-500 font-medium">Carib Brewery</span>
+              <span className="text-gray-500 font-medium">Grace Kennedy</span>
+              <span className="text-gray-500 font-medium">Angostura</span>
+              <span className="text-gray-500 font-medium">WIBISCO</span>
+            </div>
           </div>
         </div>
       </section>
