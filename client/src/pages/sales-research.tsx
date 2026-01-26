@@ -135,7 +135,7 @@ export default function SalesResearch() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
-                Get real actionable sales & marketing data in no time.
+                Get real actionable sales & marketing data.
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
                 Chat with your AI analyst to build campaigns, analyze performance, and create outreach strategies effortlessly.
