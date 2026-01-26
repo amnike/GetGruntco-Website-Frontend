@@ -89,11 +89,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               Case Studies
             </Link>
 
-            {/* Marketplace */}
-            <Link href="/marketplace" className="text-gray-700 hover:text-gray-900 font-medium">
-              Marketplace
-            </Link>
-
             {/* Integrations */}
             <Link href="/integrations" className="text-gray-700 hover:text-gray-900 font-medium">
               Integrations
@@ -151,14 +146,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Case Studies
-            </Link>
-            
-            <Link 
-              href="/marketplace" 
-              className="block py-2 text-gray-700 font-medium"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Marketplace
             </Link>
             
             <Link 
