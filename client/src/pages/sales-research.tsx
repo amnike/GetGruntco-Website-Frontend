@@ -183,7 +183,7 @@ export default function SalesResearch() {
             </div>
             <div className="order-1 lg:order-2">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
-                Scale your outreach without scaling your team.
+                Run sales and marketing campaigns at scale.
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
                 Bring together contacts, conversations, and CRM data. Decide who to reach, and trigger action automatically.
