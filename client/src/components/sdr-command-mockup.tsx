@@ -12,19 +12,19 @@ type Contact = {
 };
 
 const contacts: Contact[] = [
-  { name: "Ana Lopez", company: "BankTech", email: "ana3@test.com", phone: "+5215554003333", status: "pending" },
-  { name: "Ana Lopez", company: "CloudPay", email: "ana33@test.com", phone: "+5215554036663", status: "pending" },
-  { name: "Ana Lopez", company: "BankTech", email: "ana63@test.com", phone: "+5215554069993", status: "pending" },
-  { name: "Ana Lopez", company: "BankTech", email: "ana78@test.com", phone: "—", status: "pending", hasWarning: true },
-  { name: "Ana Ramirez", company: "LatamFinance", email: "ana18@test.com", phone: "+5215554019998", status: "pending" },
-  { name: "Ana Ramirez", company: "MoneyTech", email: "ana48@test.com", phone: "+5215554053328", status: "pending" },
-  { name: "Ana Ramirez", company: "LatamFinance", email: "ana93@test.com", phone: "—", status: "pending", hasWarning: true },
-  { name: "Carlos Garcia", company: "FastPago", email: "carlos30@test.com", phone: "+5215554033330", status: "pending" },
-  { name: "Carlos Garcia", company: "PayLatam", email: "carlos60@test.com", phone: "+5215554066660", status: "pending" },
-  { name: "Carlos Gonzalez", company: "PaySmart", email: "carlos15@test.com", phone: "+5215554016665", status: "pending" },
-  { name: "Carlos Gonzalez", company: "NeoBank", email: "carlos45@test.com", phone: "+5215554049995", status: "pending" },
-  { name: "Carlos Gonzalez", company: "PaySmart", email: "carlos75@test.com", phone: "+5215554083325", status: "pending" },
-  { name: "Carlos Gonzalez", company: "PaySmart", email: "carlos90@test.com", phone: "—", status: "pending", hasWarning: true },
+  { name: "Mike Thompson", company: "Heartland Payment", email: "mthompson@heartland.com", phone: "+1 402-555-0147", status: "pending" },
+  { name: "Sarah Mitchell", company: "Greenlight Financial", email: "s.mitchell@greenlight.io", phone: "+1 678-555-0234", status: "pending" },
+  { name: "David Chen", company: "TrustBank Midwest", email: "dchen@trustbankmw.com", phone: "+1 312-555-0189", status: "pending" },
+  { name: "Jennifer Walsh", company: "Cornerstone Credit", email: "jwalsh@cornerstonecr.com", phone: "—", status: "pending", hasWarning: true },
+  { name: "Brian Foster", company: "Summit Payments", email: "bfoster@summitpay.com", phone: "+1 614-555-0276", status: "pending" },
+  { name: "Lisa Rodriguez", company: "Bluestone Finance", email: "lrodriguez@bluestone.co", phone: "+1 512-555-0198", status: "pending" },
+  { name: "Kevin O'Brien", company: "Clearpath Solutions", email: "kobrien@clearpath.io", phone: "—", status: "pending", hasWarning: true },
+  { name: "Amanda Price", company: "Riverfront Banking", email: "aprice@riverfrontbnk.com", phone: "+1 816-555-0342", status: "pending" },
+  { name: "Robert Kim", company: "Pacific Coast Pay", email: "rkim@pacificcoastpay.com", phone: "+1 503-555-0156", status: "pending" },
+  { name: "Michelle Adams", company: "Gateway Merchant", email: "madams@gatewaymerch.com", phone: "+1 314-555-0287", status: "pending" },
+  { name: "James Wilson", company: "Prairie State Fin", email: "jwilson@prairiestatefin.com", phone: "+1 217-555-0423", status: "pending" },
+  { name: "Emily Carter", company: "Horizon Payments", email: "ecarter@horizonpay.co", phone: "+1 602-555-0198", status: "pending" },
+  { name: "Daniel Murphy", company: "Keystone Financial", email: "dmurphy@keystonefin.com", phone: "—", status: "pending", hasWarning: true },
 ];
 
 type Message = {
