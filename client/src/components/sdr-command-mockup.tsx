@@ -236,9 +236,9 @@ export function SDRCommandMockup() {
       </div>
 
       {/* Main Content */}
-      <div className="flex">
+      <div className="flex flex-col md:flex-row">
         {/* Sidebar - Hidden on mobile */}
-        <div className="hidden md:flex bg-gray-50 border-r border-gray-100 flex-col items-center py-3 gap-4 h-[350px] md:h-[480px] flex-shrink-0" style={{ width: '48px' }}>
+        <div className="hidden md:flex bg-gray-50 border-r border-gray-100 flex-col items-center py-3 gap-4 h-[480px] flex-shrink-0" style={{ width: '48px' }}>
           <button className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
             <Home className="w-5 h-5" strokeWidth={1.5} />
           </button>
@@ -263,8 +263,8 @@ export function SDRCommandMockup() {
           </button>
         </div>
 
-        {/* Chat Panel - Full width on mobile */}
-        <div className="w-full md:w-[340px] border-r border-gray-100 p-4 bg-gray-50/50 h-[350px] md:h-[480px] flex flex-col">
+        {/* Chat Panel - Full width on mobile, stacked */}
+        <div className="w-full md:w-[340px] border-b md:border-b-0 md:border-r border-gray-100 p-3 md:p-4 bg-gray-50/50 h-[280px] md:h-[480px] flex flex-col">
           <div className="flex items-start gap-3 mb-4 flex-shrink-0">
             <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center flex-shrink-0">
               <span className="text-lg">🤖</span>
@@ -378,8 +378,8 @@ export function SDRCommandMockup() {
           </div>
         </div>
 
-        {/* Right Panel - Contacts Table - Hidden on mobile */}
-        <div className="hidden md:flex flex-1 p-4 bg-white h-[480px] flex-col">
+        {/* Right Panel - Contacts Table - Stacked below on mobile */}
+        <div className="flex flex-1 p-3 md:p-4 bg-white h-[200px] md:h-[480px] flex-col">
           <div className="flex items-center justify-between mb-4 flex-shrink-0">
             <div className="flex items-center gap-1">
               <div className="flex items-center gap-2 bg-gray-100 rounded-lg px-3 py-1.5">

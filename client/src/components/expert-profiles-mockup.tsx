@@ -102,7 +102,7 @@ export function ExpertProfilesMockup() {
 
   return (
     <div className="w-full overflow-hidden">
-      <div className="bg-[#faf9f7] rounded-2xl shadow-xl border border-gray-200 overflow-hidden flex h-[320px] md:h-[480px] max-w-full md:max-w-2xl mx-auto md:mx-0">
+      <div className="bg-[#faf9f7] rounded-2xl shadow-xl border border-gray-200 overflow-hidden flex flex-col md:flex-row h-auto md:h-[480px] max-w-full md:max-w-2xl mx-auto md:mx-0">
         {/* Sidebar - Hidden on mobile */}
         <div className="hidden md:flex w-12 bg-white border-r border-gray-200 flex-col items-center py-4 gap-3">
         <div className="w-7 h-7 rounded-lg bg-purple-600 flex items-center justify-center">
@@ -121,8 +121,8 @@ export function ExpertProfilesMockup() {
         </div>
       </div>
 
-        {/* Left Panel - Chat - Full width on mobile */}
-        <div className="w-full md:w-[320px] bg-[#faf9f7] border-r border-gray-200 flex flex-col p-4">
+        {/* Left Panel - Chat - Full width on mobile, stacked */}
+        <div className="w-full md:w-[320px] bg-[#faf9f7] border-b md:border-b-0 md:border-r border-gray-200 flex flex-col p-3 md:p-4 h-[220px] md:h-auto">
         <div className="flex items-center gap-2 mb-4">
           <div className="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center">
             <Sparkles className="w-4 h-4 text-purple-600" />
@@ -189,8 +189,8 @@ export function ExpertProfilesMockup() {
         </div>
       </div>
 
-        {/* Right Panel - Expert Grid - Hidden on mobile */}
-        <div className="hidden md:flex flex-1 p-4 bg-white flex-col">
+        {/* Right Panel - Expert Grid - Stacked below on mobile */}
+        <div className="flex flex-1 p-3 md:p-4 bg-white flex-col h-[180px] md:h-auto">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-[13px] font-semibold text-gray-900">Expert Panel</h3>
           <div className="flex items-center gap-2">
