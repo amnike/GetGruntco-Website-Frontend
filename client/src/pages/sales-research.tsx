@@ -3,9 +3,9 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { ConsultationModal } from "@/components/consultation-modal";
+import { AgentConversationDemo } from "@/components/agent-conversation-demo";
 import { ArrowRight } from "lucide-react";
 import platformImage1 from "@assets/image_1769379550641.png";
-import platformImage2 from "@assets/image_1769379713753.png";
 import platformImage3 from "@assets/image_1769379725393.png";
 
 export default function SalesResearch() {
@@ -119,17 +119,11 @@ export default function SalesResearch() {
       {/* Feature 1 - Campaign Dashboard */}
       <section ref={demoRef} className="py-20 lg:py-32 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div className="order-2 lg:order-1">
-              <div className="bg-gray-50 rounded-2xl p-2 shadow-xl">
-                <img 
-                  src={platformImage2} 
-                  alt="Campaign Dashboard" 
-                  className="w-full h-auto rounded-xl"
-                />
-              </div>
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-stretch">
+            <div className="order-2 lg:order-1 min-h-[400px]">
+              <AgentConversationDemo />
             </div>
-            <div className="order-1 lg:order-2">
+            <div className="order-1 lg:order-2 flex flex-col justify-center">
               <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
                 <span className="whitespace-nowrap">What's better than talking</span><br />to real customers?
               </h2>
