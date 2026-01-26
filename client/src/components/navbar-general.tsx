@@ -67,7 +67,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     </div>
                     <div>
                       <div className="font-medium text-sm text-gray-900">For Sales Teams</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">AI-powered SDRs that research, qualify, and engage prospects 24/7</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">Insights from real conversations with prospects</div>
                     </div>
                   </Link>
                   
@@ -77,7 +77,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     </div>
                     <div>
                       <div className="font-medium text-sm text-gray-900">For Marketing Teams</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">Automate lead nurturing, campaigns, and market research at scale</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">Market research from real customer conversations</div>
                     </div>
                   </Link>
                 </div>
