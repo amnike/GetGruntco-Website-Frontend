@@ -52,6 +52,7 @@ import Integrations from "@/pages/integrations";
 import RealEstateSignup from "@/pages/real-estate-signup";
 import SalesResearch from "@/pages/sales-research";
 import MarketingTeams from "@/pages/marketing-teams";
+import SalesTeams from "@/pages/sales-teams";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -83,6 +84,7 @@ function Router() {
       <Route path="/integrations" component={Integrations} />
       <Route path="/real-estate/signup" component={RealEstateSignup} />
       <Route path="/marketing" component={MarketingTeams} />
+      <Route path="/sales" component={SalesTeams} />
       <Route component={NotFound} />
     </Switch>
   );
