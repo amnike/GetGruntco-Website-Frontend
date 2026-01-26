@@ -239,9 +239,9 @@ export function MarketingCampaignMockup() {
         </div>
 
         <div className="mt-2">
-          <div className="bg-white rounded-xl border border-gray-200 px-2.5 py-1.5 flex items-center gap-2">
-            <p className="flex-1 text-[11px] text-gray-400 truncate">
-              {typingText || "Describe your research goals..."}
+          <div className="bg-white rounded-xl border border-gray-200 px-2.5 py-1.5 flex items-start gap-2">
+            <p className="flex-1 text-[11px] text-gray-800 min-w-0" style={{ wordBreak: 'break-word', overflowWrap: 'break-word', whiteSpace: 'pre-wrap' }}>
+              {typingText || <span className="text-gray-400">Describe your research goals...</span>}
               {typingText && <motion.span className="inline-block w-0.5 h-3 bg-gray-800 ml-0.5 align-middle" animate={{ opacity: [1, 0] }} transition={{ duration: 0.5, repeat: Infinity }} />}
             </p>
             <button className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0">
