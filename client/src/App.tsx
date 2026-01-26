@@ -56,7 +56,8 @@ import NotFound from "@/pages/not-found";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={General} />
+      <Route path="/" component={SalesResearch} />
+      <Route path="/old-home" component={General} />
       <Route path="/dental" component={Landing} />
       <Route path="/restaurants" component={LandingV2} />
       <Route path="/real-estate" component={RealEstate} />
@@ -80,7 +81,6 @@ function Router() {
       <Route path="/assistant" component={UnifiedService} />
       <Route path="/integrations" component={Integrations} />
       <Route path="/real-estate/signup" component={RealEstateSignup} />
-      <Route path="/research" component={SalesResearch} />
       <Route component={NotFound} />
     </Switch>
   );
