@@ -190,7 +190,9 @@ export default function SalesResearch() {
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8 overflow-hidden">
           <div className="grid lg:grid-cols-[1.4fr,1fr] gap-10 items-center overflow-hidden">
             <div className="order-2 lg:order-1 min-w-0 overflow-hidden">
-              <SDRCommandMockup />
+              <div className="origin-top-left lg:scale-[0.85] xl:scale-90">
+                <SDRCommandMockup />
+              </div>
             </div>
             <div className="order-1 lg:order-2">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
