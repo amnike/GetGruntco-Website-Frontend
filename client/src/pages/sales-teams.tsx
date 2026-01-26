@@ -4,6 +4,10 @@ import { ArrowRight, MessageSquare, CheckCircle2, Users, Zap, CreditCard, Percen
 import { SalesActionPanel } from "@/components/sales-action-panel";
 import { SDRCommandMockup } from "@/components/sdr-command-mockup";
 import { Link } from "wouter";
+import decathlonLogo from "@assets/logo-decathlon_1769455711249.png";
+import femsaLogo from "@assets/logo-femsa_1769455714789.png";
+import clinicaAlemanaLogo from "@assets/logo-clinica-alemana_1769455707713.png";
+import cencosudLogo from "@assets/logo-cencosud_1769455703982.png";
 
 export default function SalesTeams() {
   return (
@@ -53,12 +57,11 @@ export default function SalesTeams() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="pt-8 border-t border-gray-300">
             <p className="text-xs uppercase tracking-wider text-gray-400 mb-6">Trusted by leading sales teams</p>
-            <div className="flex flex-wrap justify-center gap-8 md:gap-12 text-gray-400">
-              <span className="text-sm font-medium">Decathlon</span>
-              <span className="text-sm font-medium">FEMSA</span>
-              <span className="text-sm font-medium">Alemania</span>
-              <span className="text-sm font-medium">Zing Health</span>
-              <span className="text-sm font-medium">ODA Pro</span>
+            <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
+              <img src={decathlonLogo} alt="Decathlon" className="h-8 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all" />
+              <img src={femsaLogo} alt="FEMSA" className="h-7 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all" />
+              <img src={clinicaAlemanaLogo} alt="Clinica Alemana" className="h-8 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all" />
+              <img src={cencosudLogo} alt="Cencosud" className="h-10 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all" />
             </div>
           </div>
         </div>
