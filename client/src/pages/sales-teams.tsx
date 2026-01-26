@@ -2,6 +2,7 @@ import { Navbar } from "@/components/navbar-general";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MessageSquare, CheckCircle2, Users, Zap, CreditCard, Percent } from "lucide-react";
 import { SalesActionPanel } from "@/components/sales-action-panel";
+import { SDRCommandMockup } from "@/components/sdr-command-mockup";
 import { Link } from "wouter";
 
 export default function SalesTeams() {
@@ -19,7 +20,7 @@ export default function SalesTeams() {
           <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
             Run agentic SDR campaigns at scale via WhatsApp, SMS, and Instagram. Find the ready-to-buy customers hiding in your lead list.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Link href="/checkout">
               <Button 
                 size="lg" 
@@ -37,9 +38,20 @@ export default function SalesTeams() {
               See it in action
             </Button>
           </div>
-          
-          {/* Trust Bar */}
-          <div className="pt-8 border-t border-gray-200">
+        </div>
+      </section>
+
+      {/* SDR Command Demo */}
+      <section className="pb-16 px-6 -mt-8" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-5xl mx-auto">
+          <SDRCommandMockup />
+        </div>
+      </section>
+
+      {/* Trust Bar */}
+      <section className="py-12 px-6" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="pt-8 border-t border-gray-300">
             <p className="text-xs uppercase tracking-wider text-gray-400 mb-6">Trusted by leading sales teams</p>
             <div className="flex flex-wrap justify-center gap-8 md:gap-12 text-gray-400">
               <span className="text-sm font-medium">Decathlon</span>
