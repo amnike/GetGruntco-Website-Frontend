@@ -130,8 +130,8 @@ export default function SalesResearch() {
               </div>
             </div>
             <div className="order-1 lg:order-2">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
-                What's better than talking<br />to real customers?
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
+                <span className="whitespace-nowrap">What's better than talking</span><br />to real customers?
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
                 No more guessing. Build products and services your customers will actually pay for.
