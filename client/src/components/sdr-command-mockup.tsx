@@ -378,7 +378,7 @@ export function SDRCommandMockup() {
         </div>
 
         {/* Right Panel - Contacts Table - Stacked below on mobile */}
-        <div className="flex flex-1 p-3 md:p-4 bg-white h-[180px] md:h-[480px] flex-col overflow-hidden">
+        <div className="p-2 md:p-4 bg-white flex flex-col" style={{ height: '220px', maxHeight: '220px', overflow: 'hidden' }}>
           <div className="flex items-center justify-between mb-4 flex-shrink-0">
             <div className="flex items-center gap-1">
               <div className="flex items-center gap-2 bg-gray-100 rounded-lg px-3 py-1.5">
@@ -417,7 +417,7 @@ export function SDRCommandMockup() {
             </div>
           </div>
 
-          <div className="border border-gray-100 rounded-xl overflow-hidden flex-1 flex flex-col min-h-0">
+          <div className="border border-gray-100 rounded-xl flex-1 flex flex-col min-h-0 overflow-hidden">
             <div className="grid grid-cols-12 gap-3 text-[10px] text-gray-400 uppercase tracking-wider bg-gray-50 px-3 py-2 border-b border-gray-100 flex-shrink-0">
               <div className="col-span-1 flex items-center gap-2">
                 <div className="w-4 h-4 rounded border border-gray-300" />
