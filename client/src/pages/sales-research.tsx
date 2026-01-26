@@ -92,7 +92,7 @@ export default function SalesResearch() {
             </div>
 
             {/* Text content */}
-            <div className="text-center max-w-xl">
+            <div className="text-center max-w-2xl">
               <p className="text-lg sm:text-xl text-gray-600 leading-relaxed">
                 <span className="font-semibold text-gray-900">Did you know?</span> 80% of global commerce happens on WhatsApp, SMS, and Instagram.
                 <br className="hidden sm:block" />
