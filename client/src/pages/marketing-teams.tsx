@@ -18,7 +18,7 @@ export default function MarketingTeams() {
             <span className="block text-gray-400 italic">what your customers want</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
-            Our AI agents have deep conversations with your entire customer base—at scale—to uncover exactly what to build and how to sell it.
+            Traditional marketing is trial and error. Run a campaign, hope it lands. Build a feature, hope people use it. What if you could just... ask everyone?
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Link href="/checkout">
