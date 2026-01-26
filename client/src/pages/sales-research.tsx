@@ -37,24 +37,31 @@ export default function SalesResearch() {
             Run agentic sales and marketing research at scale with real customer conversations. Turn insights into action.
           </p>
 
-          <ConsultationModal>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <ConsultationModal>
+              <Button 
+                size="lg"
+                className="bg-gray-900 hover:bg-gray-800 text-white font-medium px-8 py-6 text-base rounded-full inline-flex items-center gap-2"
+              >
+                Start building for free
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </ConsultationModal>
             <Button 
               size="lg"
-              className="bg-gray-900 hover:bg-gray-800 text-white font-medium px-8 py-6 text-base rounded-full inline-flex items-center gap-2"
+              variant="outline"
+              onClick={scrollToDemo}
+              className="bg-transparent hover:bg-gray-100 text-gray-900 border-gray-300 font-medium px-8 py-6 text-base rounded-full"
             >
-              Start building for free
-              <ArrowRight className="w-4 h-4" />
+              See it in action
             </Button>
-          </ConsultationModal>
+          </div>
         </div>
 
         {/* Trust Section */}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 text-center">
-          <p className="text-xs font-medium text-gray-500 uppercase tracking-widest mb-2">
-            Trusted by more than 10,000 leading teams of all sizes.
-          </p>
-          <p className="text-xs text-gray-400 uppercase tracking-widest mb-8">
-            Built with care, shaped by people
+          <p className="text-xs font-medium text-gray-500 uppercase tracking-widest mb-8">
+            Trusted by leading sales and marketing teams
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-gray-400">
