@@ -250,7 +250,7 @@ export default function MarketingTeams() {
                   <div className="w-2 h-2 rounded-full bg-purple-500 mt-2"></div>
                   <div>
                     <p className="font-medium text-gray-900">Learn what to build</p>
-                    <p className="text-sm text-gray-500">Talk to users before writing code—validate ideas fast</p>
+                    <p className="text-sm text-gray-500">Talk to customers before you invest—validate ideas fast</p>
                   </div>
                 </div>
               </div>
