@@ -46,6 +46,10 @@ import CaseStudyMetroHealth from "@/pages/case-study-metro-health";
 import CaseStudyDigicel from "@/pages/case-study-digicel";
 import CaseStudyAirline from "@/pages/case-study-airline";
 import CaseStudies from "@/pages/case-studies";
+import CaseStudyGrupoExito from "@/pages/case-study-grupo-exito";
+import CaseStudyCaribbeanFoods from "@/pages/case-study-caribbean-foods";
+import CaseStudySupermercadosNacional from "@/pages/case-study-supermercados-nacional";
+import CaseStudyAzureBay from "@/pages/case-study-azure-bay";
 import FounderStory from "@/pages/founder-story";
 import UnifiedService from "@/pages/unified-service";
 import Integrations from "@/pages/integrations";
@@ -84,6 +88,10 @@ function Router() {
       <Route path="/case-study/metro-health" component={CaseStudyMetroHealth} />
       <Route path="/case-study/digicel" component={CaseStudyDigicel} />
       <Route path="/case-study/airline-boarding" component={CaseStudyAirline} />
+      <Route path="/case-study/grupo-exito" component={CaseStudyGrupoExito} />
+      <Route path="/case-study/caribbean-foods" component={CaseStudyCaribbeanFoods} />
+      <Route path="/case-study/supermercados-nacional" component={CaseStudySupermercadosNacional} />
+      <Route path="/case-study/azure-bay" component={CaseStudyAzureBay} />
       <Route path="/founder" component={FounderStory} />
       <Route path="/assistant" component={UnifiedService} />
       <Route path="/integrations" component={Integrations} />

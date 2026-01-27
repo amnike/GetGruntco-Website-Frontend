@@ -6,59 +6,48 @@ import { Link } from "wouter";
 
 const caseStudies = [
   {
-    id: "sadler-real-estate",
-    title: "Sadler Real Estate Group",
-    industry: "Real Estate",
-    metric: "$14.5M",
-    metricLabel: "in closed deals",
-    description: "How a top-producing team used AI lead qualification to focus only on pre-approved buyers ready to move.",
-    href: "/case-study/sadler",
-    color: "bg-green-50",
-    textColor: "text-green-700",
+    id: "grupo-exito",
+    title: "Grupo Éxito",
+    industry: "Market Research",
+    metric: "12,000+",
+    metricLabel: "customer conversations",
+    description: "How Colombia's largest grocery retailer uncovered why shoppers were switching to discount stores — and won them back.",
+    href: "/case-study/grupo-exito",
+    color: "bg-emerald-50",
+    textColor: "text-emerald-700",
   },
   {
-    id: "bright-smile-dental",
-    title: "Bright Smile Dental Group",
-    industry: "Healthcare",
-    metric: "47%",
-    metricLabel: "reduction in no-shows",
-    description: "A multi-location dental practice automated patient follow-ups and recovered $127K in unfinished treatments.",
-    href: "/case-study/bright-smile",
+    id: "caribbean-foods",
+    title: "Caribbean Foods Co.",
+    industry: "Market Research",
+    metric: "3 weeks",
+    metricLabel: "vs 6 months traditional",
+    description: "A CPG brand discovered why their new hot sauce wasn't selling in Trinidad — and pivoted before losing the market.",
+    href: "/case-study/caribbean-foods",
+    color: "bg-orange-50",
+    textColor: "text-orange-700",
+  },
+  {
+    id: "supermercados-nacional",
+    title: "Supermercados Nacional",
+    industry: "Market Research",
+    metric: "340%",
+    metricLabel: "more insights per dollar",
+    description: "How a Dominican grocery chain used AI conversations to understand why customers abandoned their loyalty program.",
+    href: "/case-study/supermercados-nacional",
     color: "bg-blue-50",
     textColor: "text-blue-700",
   },
   {
-    id: "metro-health-clinic",
-    title: "Metro Health Clinic",
-    industry: "Healthcare",
-    metric: "3x",
-    metricLabel: "more reactivations",
-    description: "How a busy clinic brought back inactive patients and filled their schedule without hiring additional staff.",
-    href: "/case-study/metro-health",
-    color: "bg-purple-50",
-    textColor: "text-purple-700",
-  },
-  {
-    id: "digicel-group",
-    title: "Digicel Group",
-    industry: "Enterprise",
-    metric: "$2.3M",
-    metricLabel: "annual productivity savings",
-    description: "How a Caribbean telecom unified internal knowledge across 31 markets and 4,200 employees with AI.",
-    href: "/case-study/digicel",
-    color: "bg-red-50",
-    textColor: "text-red-700",
-  },
-  {
-    id: "airline-boarding",
-    title: "The Boarding Gate Incident",
-    industry: "Internal Assistant",
-    metric: "100%",
-    metricLabel: "preventable",
-    description: "The true story of how fragmented information cost one family their Christmas vacation — and why we built what we built.",
-    href: "/case-study/airline-boarding",
-    color: "bg-amber-50",
-    textColor: "text-amber-700",
+    id: "azure-bay-developments",
+    title: "Azure Bay Developments",
+    industry: "Sales",
+    metric: "$8.2M",
+    metricLabel: "in qualified pipeline",
+    description: "A Barbados real estate developer re-engaged cold leads and closed 3 luxury properties in 90 days.",
+    href: "/case-study/azure-bay",
+    color: "bg-violet-50",
+    textColor: "text-violet-700",
   },
 ];
 
@@ -68,16 +57,16 @@ export default function CaseStudies() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#f5f5f5]">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#f8f6f1]">
       <Navbar />
 
       <section className="pt-32 pb-16 lg:pt-40 lg:pb-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl sm:text-5xl font-semibold text-gray-900 tracking-tight leading-tight mb-6">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-gray-900 tracking-tight leading-tight mb-6" style={{ fontFamily: 'Georgia, serif' }}>
             Case Studies
           </h1>
           <p className="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
-            See how businesses across industries are using Grunt to grow revenue and save time.
+            See how businesses across Latin America and the Caribbean are using Grunt to understand their customers and drive revenue.
           </p>
         </div>
       </section>
@@ -89,7 +78,7 @@ export default function CaseStudies() {
               <Link 
                 key={study.id}
                 href={study.href}
-                className="block bg-white rounded-2xl p-8 transition-all duration-300 hover:shadow-xl group"
+                className="block bg-white rounded-2xl p-8 border border-gray-200 transition-all duration-300 hover:shadow-lg group"
                 data-testid={`card-case-study-${study.id}`}
               >
                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
