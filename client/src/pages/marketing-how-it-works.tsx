@@ -318,33 +318,29 @@ export default function MarketingHowItWorks() {
     <div className="min-h-screen bg-[#f8f6f1]">
       <Navbar />
       
-      <main className="pt-24 pb-16">
+      <main className="pt-32 pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <section className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
+          <section className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium mb-8">
               <Megaphone className="w-4 h-4" />
               For Marketing Teams
             </div>
             <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
-              Your customers know why they buy.<br />Grunt asks them for you.
+              Most teams suck at talking to customers.<br />Grunt talks to them for you.
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               Grunt has real conversations with your customers at scale - understanding why they chose you, what they love, what frustrates them, and what would make them stay.
             </p>
           </section>
 
+          {/* Hidden for now
           <section className="mb-16">
             <SimpleFlowDiagram />
           </section>
+          */}
 
           <section className="mb-20">
-            <div className="text-center mb-10">
-              <h2 className="font-serif text-2xl text-gray-900 mb-3">See the research loop in action</h2>
-              <p className="text-gray-600 max-w-xl mx-auto">
-                Customer data flows in. Grunt has hundreds of conversations. Insights come out that you could never get from surveys.
-              </p>
-            </div>
             <AgenticResearchFlow />
           </section>
 
@@ -376,6 +372,7 @@ export default function MarketingHowItWorks() {
             <ConversationExample />
           </section>
 
+          {/* Hidden for now
           <section className="mb-20 bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 md:p-12 text-white">
             <h2 className="font-serif text-3xl mb-6">We learned this building Grunt</h2>
             <p className="text-gray-300 max-w-3xl mb-6 leading-relaxed">
@@ -388,6 +385,7 @@ export default function MarketingHowItWorks() {
               That's Grunt. An agentic platform for understanding your customers through real conversation.
             </p>
           </section>
+          */}
 
           <section className="mb-20">
             <h2 className="font-serif text-2xl text-gray-900 mb-8 text-center">Before and after Grunt</h2>
