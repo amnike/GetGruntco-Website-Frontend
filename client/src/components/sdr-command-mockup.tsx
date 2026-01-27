@@ -200,84 +200,44 @@ export function SDRCommandMockup() {
   }, []);
 
   return (
-    <div className="w-full overflow-hidden">
-      <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 overflow-hidden md:max-w-2xl mx-auto md:mx-0" style={{ width: '100%', maxWidth: '100%' }}>
-      {/* Top Header Bar */}
-      <div className="flex items-center border-b border-gray-100 bg-white overflow-hidden">
-        <div className="hidden md:flex items-center justify-center py-2.5 border-r border-gray-100 bg-gray-50 flex-shrink-0" style={{ width: '48px' }}>
-          <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center">
-            <MessageSquare className="w-4 h-4 text-white" />
-          </div>
-        </div>
-        
-        <div className="flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2.5 flex-1 min-w-0">
-          <div className="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-emerald-100 flex items-center justify-center flex-shrink-0">
-            <Zap className="w-3.5 h-3.5 md:w-4 md:h-4 text-emerald-600" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-xs md:text-sm font-semibold text-gray-900 truncate">Q4 Outbound Campaign</p>
-            <p className="text-[9px] md:text-[10px] text-gray-500 truncate">Payment Software • CFO Outreach</p>
-          </div>
-          <span className="text-[9px] md:text-[10px] px-1.5 md:px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full flex items-center gap-1 flex-shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            Active
-          </span>
-        </div>
-
-        <div className="hidden md:flex items-center gap-2 px-4">
-          <button className="p-1.5 hover:bg-gray-100 rounded-lg">
-            <Pause className="w-4 h-4 text-gray-400" />
-          </button>
-          <button className="flex items-center gap-1 px-3 py-1.5 bg-gray-900 text-white rounded-lg text-xs font-medium">
-            <Plus className="w-3.5 h-3.5" />
-            New Campaign
-          </button>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="flex flex-col md:flex-row">
+    <div style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
+      <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 flex flex-col md:flex-row h-auto md:h-[400px] md:max-w-2xl mx-auto md:mx-0" style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
         {/* Sidebar - Hidden on mobile */}
-        <div className="hidden md:flex bg-gray-50 border-r border-gray-100 flex-col items-center py-3 gap-4 h-[480px] flex-shrink-0" style={{ width: '48px' }}>
-          <button className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
-            <Home className="w-5 h-5" strokeWidth={1.5} />
-          </button>
-          <button className="p-2 text-primary bg-primary/10 rounded-lg">
-            <Rocket className="w-5 h-5" strokeWidth={1.5} />
-          </button>
-          <button className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
-            <Radio className="w-5 h-5" strokeWidth={1.5} />
-          </button>
-          <button className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
-            <Lightbulb className="w-5 h-5" strokeWidth={1.5} />
-          </button>
-          <button className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
-            <FileText className="w-5 h-5" strokeWidth={1.5} />
-          </button>
-          <button className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
-            <CreditCard className="w-5 h-5" strokeWidth={1.5} />
-          </button>
-          <div className="flex-1" />
-          <button className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
-            <Settings className="w-5 h-5" strokeWidth={1.5} />
-          </button>
+        <div className="hidden md:flex bg-white border-r border-gray-200 flex-col items-center py-3 gap-2 flex-shrink-0" style={{ width: '40px' }}>
+          <div className="w-6 h-6 rounded-md bg-emerald-600 flex items-center justify-center">
+            <Zap className="w-3 h-3 text-white" />
+          </div>
+          <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+            <MessageSquare className="w-3 h-3" />
+          </div>
+          <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+            <BarChart3 className="w-3 h-3" />
+          </div>
+          <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+            <Users className="w-3 h-3" />
+          </div>
+          <div className="mt-auto">
+            <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+              <Settings className="w-3 h-3" />
+            </div>
+          </div>
         </div>
 
-        {/* Chat Panel - Full width on mobile, stacked */}
-        <div className="w-full md:w-[340px] border-b md:border-b-0 md:border-r border-gray-100 p-3 md:p-4 bg-gray-50/50 h-[280px] md:h-[480px] flex flex-col">
-          <div className="flex items-start gap-3 mb-4 flex-shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center flex-shrink-0">
-              <span className="text-lg">🤖</span>
+        {/* Chat Panel - Full width on mobile, fixed width on desktop */}
+        <div className="bg-[#faf9f7] border-b md:border-b-0 md:border-r border-gray-200 flex flex-col p-2.5 h-[280px] md:h-auto overflow-hidden min-w-0 w-full md:w-[280px] md:flex-shrink-0">
+          <div className="flex items-center gap-2 mb-2 pb-2 border-b border-gray-200">
+            <div className="w-6 h-6 rounded-md bg-emerald-100 flex items-center justify-center">
+              <Zap className="w-3 h-3 text-emerald-600" />
             </div>
-            <div className="flex-1">
-              <div className="flex items-center gap-2">
-                <p className="text-sm font-semibold text-gray-900">SDR Agent</p>
-                <span className="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Working
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-1.5">
+                <h3 className="text-[11px] font-semibold text-gray-900 truncate">Q4 Outbound Campaign</h3>
+                <span className="flex items-center gap-0.5 text-[8px] text-green-600 bg-green-50 px-1 py-0.5 rounded-full">
+                  <Radio className="w-2 h-2" />
+                  Live
                 </span>
               </div>
-              <p className="text-[11px] text-gray-500 leading-tight mt-0.5">Conversations, qualification, and sales outreach.</p>
+              <p className="text-[9px] text-gray-500 truncate">Payment Software • CFO Outreach</p>
             </div>
           </div>
 
@@ -379,123 +339,70 @@ export function SDRCommandMockup() {
         </div>
 
         {/* Right Panel - Contacts Table - Stacked below on mobile */}
-        <div className="flex flex-1 p-3 md:p-4 bg-white min-h-[320px] md:min-h-0 md:h-[480px] flex-col">
-          <div className="flex items-center justify-between mb-4 flex-shrink-0">
-            <div className="flex items-center gap-1">
-              <div className="flex items-center gap-2 bg-gray-100 rounded-lg px-3 py-1.5">
-                <Users className="w-3.5 h-3.5 text-gray-600" />
-                <span className="text-xs font-medium text-gray-700">Contacts (100)</span>
-              </div>
-              <div className="flex items-center gap-2 px-3 py-1.5 text-gray-400">
-                <MessageSquare className="w-3.5 h-3.5" />
-                <span className="text-xs">Conversations</span>
-              </div>
-              <div className="flex items-center gap-2 px-3 py-1.5 text-gray-400 relative">
-                <AlertTriangle className="w-3.5 h-3.5" />
-                <span className="text-xs">Needs Action</span>
-                {cautionRow !== null && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-amber-500 text-white text-[9px] rounded-full flex items-center justify-center">1</span>
-                )}
-              </div>
-              <div className="flex items-center gap-2 px-3 py-1.5 text-gray-400">
-                <BarChart3 className="w-3.5 h-3.5" />
-                <span className="text-xs">Analytics</span>
-              </div>
+        <div className="flex flex-1 flex-col bg-white min-h-[280px] md:min-h-0 md:h-auto">
+          <div className="px-2.5 py-2 border-b border-gray-200 flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5 text-gray-500" />
+              <span className="text-[11px] font-medium text-gray-900">Contacts</span>
+              <span className="text-[9px] text-gray-500 bg-gray-100 px-1 py-0.5 rounded">100</span>
             </div>
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-2 border border-gray-200 rounded-lg px-3 py-1.5">
-                <Search className="w-3.5 h-3.5 text-gray-400" />
-                <span className="text-xs text-gray-400">Search...</span>
-              </div>
-              <button className="flex items-center gap-1.5 border border-gray-200 rounded-lg px-3 py-1.5 text-xs text-gray-600">
-                <SlidersHorizontal className="w-3.5 h-3.5" />
-                Filter
-              </button>
-              <button className="flex items-center gap-1.5 border border-gray-200 rounded-lg px-3 py-1.5 text-xs text-gray-600">
-                Sort
-                <ChevronDown className="w-3 h-3" />
-              </button>
+            <div className="relative">
+              <Search className="absolute left-1.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5 text-gray-400" />
+              <input className="w-20 pl-5 pr-1.5 py-0.5 text-[9px] border border-gray-200 rounded bg-gray-50" placeholder="Search..." />
             </div>
           </div>
 
-          <div className="border border-gray-100 rounded-xl overflow-hidden flex-1 flex flex-col min-h-0">
-            <div className="grid grid-cols-12 gap-3 text-[10px] text-gray-400 uppercase tracking-wider bg-gray-50 px-3 py-2 border-b border-gray-100 flex-shrink-0">
-              <div className="col-span-1 flex items-center gap-2">
-                <div className="w-4 h-4 rounded border border-gray-300" />
-                <span>#</span>
-              </div>
-              <div className="col-span-2">Name</div>
-              <div className="col-span-2">🏢 Company</div>
-              <div className="col-span-2">✉️ Email</div>
-              <div className="col-span-3">📞 Phone</div>
-              <div className="col-span-2">Status</div>
-            </div>
-
-            <div className="flex-1 overflow-y-auto overflow-x-hidden">
-              {contacts.map((contact, i) => {
-                const isHighIntent = highlightedRows.includes(i);
-                const isCaution = cautionRow === i;
-                
-                return (
-                  <motion.div 
-                    key={i}
-                    className={`grid grid-cols-12 gap-3 text-[11px] text-gray-700 px-3 py-2 border-b border-gray-50 items-center transition-colors ${
-                      isCaution 
-                        ? 'bg-amber-50' 
-                        : isHighIntent 
-                          ? 'bg-emerald-50' 
-                          : 'hover:bg-gray-50'
-                    }`}
-                    animate={isCaution ? { 
-                      backgroundColor: ['rgb(255 251 235)', 'rgb(254 243 199)', 'rgb(255 251 235)']
-                    } : {}}
-                    transition={isCaution ? { duration: 1.5, repeat: Infinity } : {}}
-                  >
-                    <div className="col-span-1 flex items-center gap-2">
-                      <div className={`w-4 h-4 rounded-full border ${
-                        isCaution 
-                          ? 'border-amber-400 bg-amber-100' 
+          <div className="flex-1 overflow-auto">
+            <table className="w-full text-[9px]">
+              <thead className="bg-gray-50 sticky top-0">
+                <tr className="text-left text-gray-500">
+                  <th className="px-2 py-1.5 font-medium">Name</th>
+                  <th className="px-2 py-1.5 font-medium">Company</th>
+                  <th className="px-2 py-1.5 font-medium">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {contacts.map((contact, i) => {
+                  const isHighIntent = highlightedRows.includes(i);
+                  const isCaution = cautionRow === i;
+                  
+                  return (
+                    <motion.tr
+                      key={i}
+                      className={`border-b border-gray-100 ${
+                        isCaution ? "bg-amber-50" : isHighIntent ? "bg-green-50" : ""
+                      }`}
+                      animate={{ 
+                        backgroundColor: isCaution 
+                          ? "#fffbeb" 
                           : isHighIntent 
-                            ? 'border-emerald-400 bg-emerald-100' 
-                            : 'border-gray-300'
-                      }`} />
-                      <span className="text-gray-400">{i + 1}</span>
-                    </div>
-                    <div className="col-span-2 font-medium truncate">{contact.name}</div>
-                    <div className="col-span-2 text-gray-500 truncate">{contact.company}</div>
-                    <div className="col-span-2 text-emerald-600 truncate">{contact.email}</div>
-                    <div className="col-span-3 text-gray-500 flex items-center gap-1">
-                      {contact.phone}
-                    </div>
-                    <div className="col-span-2">
-                      <span className={`text-[10px] px-2 py-0.5 rounded font-medium ${
-                        isCaution 
-                          ? 'bg-amber-100 text-amber-700' 
-                          : isHighIntent 
-                            ? 'bg-emerald-100 text-emerald-700' 
-                            : 'bg-gray-100 text-gray-600'
-                      }`}>
-                        {isCaution ? 'needs action' : isHighIntent ? 'high intent' : 'pending'}
-                      </span>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
+                            ? "#f0fdf4" 
+                            : "#ffffff" 
+                      }}
+                    >
+                      <td className="px-2 py-1 text-gray-900">{contact.name}</td>
+                      <td className="px-2 py-1 text-gray-600">{contact.company}</td>
+                      <td className="px-2 py-1">
+                        {isCaution ? (
+                          <span className="text-amber-600 bg-amber-100 px-1 py-0.5 rounded text-[8px]">Action</span>
+                        ) : isHighIntent ? (
+                          <span className="text-green-600 bg-green-100 px-1 py-0.5 rounded text-[8px]">High Intent</span>
+                        ) : (
+                          <span className="text-gray-500 bg-gray-100 px-1 py-0.5 rounded text-[8px]">Pending</span>
+                        )}
+                      </td>
+                    </motion.tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
 
-          <div className="flex items-center gap-6 mt-3 text-xs text-gray-500 flex-shrink-0">
-            <button className="flex items-center gap-1.5 hover:text-gray-700">
-              <Download className="w-3.5 h-3.5" />
-              Export
-            </button>
-            <span className="text-gray-300">|</span>
-            <span>{highlightedRows.length} high intent</span>
-            <span className="text-gray-300">|</span>
-            <span>{cautionRow !== null ? '1 needs action' : '0 needs action'}</span>
+          <div className="px-2 py-1.5 border-t border-gray-200 bg-gray-50 flex items-center justify-between text-[9px]">
+            <span className="text-gray-500"><strong className="text-gray-900">{highlightedRows.length}</strong> high intent</span>
+            <span className="text-gray-500">{cautionRow !== null ? '1' : '0'} needs action</span>
           </div>
         </div>
-      </div>
       </div>
     </div>
   );
