@@ -5,7 +5,7 @@ import { Link } from "wouter";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Users, ArrowRight, ArrowDown, MessageSquare, Zap, CheckCircle, XCircle, ShoppingCart, Send, Calendar, Sparkles, MessageCircle, RefreshCw, Lightbulb, TrendingUp } from "lucide-react";
-import { SiShopify, SiWoo, SiHubspot, SiSalesforce, SiStripe } from "react-icons/si";
+import { SiShopify, SiWoo, SiHubspot, SiSalesforce } from "react-icons/si";
 
 function BrandLogoPill({ name, Logo, bgColor, delay }: { name: string; Logo: any; bgColor: string; delay: number }) {
   return (
@@ -42,10 +42,8 @@ function CampaignGoalTyping() {
   const [createdGoals, setCreatedGoals] = useState<string[]>([]);
   
   const campaignGoals = [
-    "Find out why product xyz isn't selling",
-    "Why did 4 customers abandon cart yesterday?",
-    "What do customers think about the new landing page?",
-    "Where should I market product xyz based on visitor data?",
+    "Why are customers abandoning checkout at the shipping step?",
+    "What's stopping people from buying our premium plan?",
   ];
   
   const goalColors = [
@@ -141,16 +139,16 @@ function AgenticFlowVisualization() {
   }, []);
 
   const conversations = [
-    { from: "grunt", text: "Hey! Quick question - you checked out Product XYZ but didn't buy. What held you back?" },
-    { from: "customer", text: "The description said it was for pros, I'm just starting out" },
-    { from: "grunt", text: "Ah got it! Actually it's perfect for beginners too. What project are you working on?" },
-    { from: "customer", text: "Just learning the basics honestly" },
+    { from: "grunt", text: "Hey! Noticed you left some items at checkout. Was there something about shipping that gave you pause?" },
+    { from: "customer", text: "Yeah $12 shipping for a $25 order felt steep" },
+    { from: "grunt", text: "Totally get that. Would free shipping over $35 change things for you?" },
+    { from: "customer", text: "Definitely, I'd probably add something else" },
   ];
 
   const insights = [
-    { icon: Lightbulb, text: "74% said 'XYZ' positioning doesn't match their skill level", color: "text-amber-600 bg-amber-50" },
-    { icon: TrendingUp, text: "Customers want 'beginner-friendly' - same product, different language", color: "text-emerald-600 bg-emerald-50" },
-    { icon: CheckCircle, text: "Recommended: Update copy to emphasize 'easy to start'", color: "text-blue-600 bg-blue-50" },
+    { icon: Lightbulb, text: "68% abandoned due to shipping costs being too high relative to order value", color: "text-amber-600 bg-amber-50" },
+    { icon: TrendingUp, text: "Customers would add more items if free shipping threshold was clear upfront", color: "text-emerald-600 bg-emerald-50" },
+    { icon: CheckCircle, text: "Recommended: Show 'Add $X for free shipping' banner in cart", color: "text-blue-600 bg-blue-50" },
   ];
 
   return (
@@ -184,7 +182,6 @@ function AgenticFlowVisualization() {
               <BrandLogoPill name="WooCommerce" Logo={SiWoo} bgColor="bg-purple-50" delay={0.1} />
               <BrandLogoPill name="HubSpot" Logo={SiHubspot} bgColor="bg-orange-50" delay={0.2} />
               <BrandLogoPill name="Salesforce" Logo={SiSalesforce} bgColor="bg-blue-50" delay={0.3} />
-              <BrandLogoPill name="Stripe" Logo={SiStripe} bgColor="bg-indigo-50" delay={0.4} />
             </div>
             <div className="pt-4 border-t border-gray-100">
               <p className="text-xs text-gray-500 font-medium mb-2">Campaign Goals</p>
@@ -200,7 +197,7 @@ function AgenticFlowVisualization() {
             <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-200">
               <div className="flex items-center gap-2 mb-3">
                 <Sparkles className="w-4 h-4 text-blue-600" />
-                <span className="text-xs font-medium text-blue-700">Investigating: Why isn't XYZ selling?</span>
+                <span className="text-xs font-medium text-blue-700">Investigating: Checkout abandonment</span>
               </div>
               <div className="space-y-2 max-h-48 overflow-hidden">
                 {conversations.slice(0, conversationStep + 1).map((msg, i) => (
@@ -225,6 +222,12 @@ function AgenticFlowVisualization() {
                 </p>
               </div>
             </div>
+            <div className="pt-3">
+              <div className="flex flex-wrap gap-2">
+                <OutboundChannelPill name="WhatsApp" icon={MessageCircle} color="bg-green-100 text-green-700" delay={0} />
+                <OutboundChannelPill name="SMS" icon={MessageSquare} color="bg-blue-100 text-blue-700" delay={0.1} />
+              </div>
+            </div>
           </div>
 
           <div className="space-y-4">
@@ -245,12 +248,6 @@ function AgenticFlowVisualization() {
                   <span>{insight.text}</span>
                 </motion.div>
               ))}
-            </div>
-            <div className="pt-4 border-t border-gray-100">
-              <div className="flex flex-wrap gap-2">
-                <OutboundChannelPill name="WhatsApp" icon={MessageCircle} color="bg-green-100 text-green-700" delay={0} />
-                <OutboundChannelPill name="SMS" icon={MessageSquare} color="bg-blue-100 text-blue-700" delay={0.1} />
-              </div>
             </div>
           </div>
         </div>
