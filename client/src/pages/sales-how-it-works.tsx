@@ -101,7 +101,7 @@ function CampaignGoalTyping() {
         </div>
       </div>
       
-      <div className="space-y-2">
+      <div className="space-y-2 max-h-24 overflow-y-auto">
         <AnimatePresence>
           {createdGoals.map((goal, i) => (
             <motion.div
@@ -199,7 +199,7 @@ function AgenticFlowVisualization() {
                 <Sparkles className="w-4 h-4 text-blue-600" />
                 <span className="text-xs font-medium text-blue-700">Digging deeper: Why browsers don't buy</span>
               </div>
-              <div className="space-y-2 max-h-48 overflow-hidden">
+              <div className="space-y-2 h-36 overflow-y-auto">
                 {conversations.slice(0, conversationStep + 1).map((msg, i) => (
                   <motion.div
                     key={i}
@@ -339,7 +339,7 @@ function ConversationExample() {
         </span>
       </div>
       
-      <div className="space-y-4">
+      <div className="space-y-3 h-64 overflow-y-auto">
         {messages.slice(0, step + 1).map((msg, i) => (
           <motion.div
             key={i}
@@ -347,12 +347,12 @@ function ConversationExample() {
             animate={{ opacity: 1, y: 0 }}
           >
             {msg.from === 'grunt' ? (
-              <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
+              <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
                 <span className="text-xs font-medium text-green-600 mb-1 block">Grunt AI</span>
                 <p className="text-sm text-gray-800">{msg.text}</p>
               </div>
             ) : (
-              <div className="bg-gray-800 rounded-xl p-4 ml-6">
+              <div className="bg-gray-800 rounded-xl p-3 ml-6">
                 <span className="text-xs text-gray-400 mb-1 block">{msg.name}</span>
                 <p className="text-sm text-white">{msg.text}</p>
               </div>
