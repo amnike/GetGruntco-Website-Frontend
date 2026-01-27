@@ -276,7 +276,7 @@ function AgenticFlowVisualization() {
           </div>
         </div>
 
-        <div className="lg:hidden">
+        <div className="lg:hidden h-[380px] overflow-hidden">
           <AnimatePresence mode="wait">
             {mobilePhase === 0 && (
               <motion.div
@@ -284,13 +284,14 @@ function AgenticFlowVisualization() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="space-y-4"
+                className="h-[360px] overflow-y-auto scrollbar-hide"
+                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
                 <div className="flex items-center gap-2 text-sm font-medium text-gray-500 mb-4">
                   <div className="w-8 h-8 rounded-full flex items-center justify-center bg-blue-600 text-white">1</div>
                   <span>Data Sources</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 mb-4">
                   <BrandLogoPill name="Shopify" Logo={SiShopify} bgColor="bg-green-50" delay={0} />
                   <BrandLogoPill name="WooCommerce" Logo={SiWoo} bgColor="bg-purple-50" delay={0.1} />
                   <BrandLogoPill name="HubSpot" Logo={SiHubspot} bgColor="bg-orange-50" delay={0.2} />
@@ -309,7 +310,8 @@ function AgenticFlowVisualization() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="space-y-4"
+                className="h-[360px] overflow-y-auto scrollbar-hide"
+                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
                 <div className="flex items-center gap-2 text-sm font-medium text-gray-500 mb-4">
                   <div className="w-8 h-8 rounded-full flex items-center justify-center bg-blue-600 text-white">2</div>
@@ -320,7 +322,7 @@ function AgenticFlowVisualization() {
                     <Sparkles className="w-4 h-4 text-blue-600" />
                     <span className="text-xs font-medium text-blue-700">Digging deeper: Why browsers don't buy</span>
                   </div>
-                  <div className="space-y-2 min-h-[180px]">
+                  <div className="space-y-2 h-[180px] overflow-y-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
                     {conversations.slice(0, conversationStep + 1).map((msg, i) => (
                       <motion.div
                         key={i}
@@ -358,7 +360,7 @@ function AgenticFlowVisualization() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="space-y-4"
+                className="h-[360px]"
               >
                 <div className="flex items-center gap-2 text-sm font-medium text-gray-500 mb-4">
                   <div className="w-8 h-8 rounded-full flex items-center justify-center bg-blue-600 text-white">3</div>
