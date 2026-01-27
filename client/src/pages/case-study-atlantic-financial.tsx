@@ -4,10 +4,11 @@ import { MessageSquare, Landmark, TrendingUp, CreditCard, ArrowLeft, Users, Doll
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
+import sagicorImage from "@assets/image_1769554875635.png";
 
-export default function CaseStudyAtlanticFinancial() {
+export default function CaseStudySagicor() {
   useEffect(() => {
-    document.title = "Grunt AI - Case Study: Atlantic Financial Group";
+    document.title = "Grunt AI - Case Study: Sagicor Bank";
     window.scrollTo(0, 0);
   }, []);
 
@@ -23,7 +24,7 @@ export default function CaseStudyAtlanticFinancial() {
           </Link>
           <p className="text-sm text-gray-400 uppercase tracking-widest mb-4">Case Study • Enterprise Sales</p>
           <h1 className="text-4xl sm:text-5xl font-semibold text-gray-900 tracking-tight mb-6" style={{ fontFamily: 'Georgia, serif' }}>
-            Atlantic Financial Group
+            Sagicor Bank
           </h1>
           <p className="text-xl text-gray-500 max-w-2xl">
             How a Caribbean bank converted 23,000 pre-approved credit offers into $47M in new loan originations using AI-powered conversations.
@@ -33,12 +34,12 @@ export default function CaseStudyAtlanticFinancial() {
 
       <section className="pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center">
-            <div className="text-center">
-              <Landmark className="w-20 h-20 text-amber-400 mx-auto mb-4" />
-              <p className="text-white font-medium text-lg">Atlantic Financial Group</p>
-              <p className="text-slate-400 text-sm">Regional Banking • 340,000 Customers</p>
-            </div>
+          <div className="aspect-[16/9] rounded-2xl overflow-hidden">
+            <img 
+              src={sagicorImage} 
+              alt="Sagicor Bank" 
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
       </section>
@@ -48,7 +49,7 @@ export default function CaseStudyAtlanticFinancial() {
           <h2 className="text-2xl font-semibold text-gray-900 mb-6" style={{ fontFamily: 'Georgia, serif' }}>The Challenge</h2>
           <div className="prose prose-gray max-w-none">
             <p className="text-gray-600 leading-relaxed mb-4">
-              Atlantic Financial Group, a regional bank with operations across Jamaica, Trinidad, Barbados, and the Eastern 
+              Sagicor Bank, a leading financial institution with operations across Jamaica, Trinidad, Barbados, and the Eastern 
               Caribbean, had a problem every bank wishes they had: too many pre-approved customers not taking their offers.
             </p>
             <p className="text-gray-600 leading-relaxed mb-4">
@@ -69,7 +70,7 @@ export default function CaseStudyAtlanticFinancial() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-semibold text-gray-900 mb-6" style={{ fontFamily: 'Georgia, serif' }}>The Approach</h2>
           <p className="text-gray-600 leading-relaxed mb-8">
-            Atlantic Financial deployed Grunt to reach pre-approved customers via WhatsApp — the dominant messaging 
+            Sagicor deployed Grunt to reach pre-approved customers via WhatsApp — the dominant messaging 
             platform across the Caribbean. But instead of broadcasting offers, the AI engaged in genuine conversations 
             to understand each customer's current financial situation and match them with the right product.
           </p>
@@ -162,7 +163,7 @@ export default function CaseStudyAtlanticFinancial() {
             6x higher than email. 3,266 customers activated their offers, generating $47M in new loan originations.
           </p>
           <p className="text-gray-600 leading-relaxed">
-            But the impact went beyond immediate revenue. Atlantic now understood <em>why</em> their offers weren't converting. 
+            But the impact went beyond immediate revenue. Sagicor now understood <em>why</em> their offers weren't converting. 
             They redesigned their verification process, added trust signals to their communications, and saw organic 
             conversion rates increase 34% even without AI outreach. The key insight: customers trusted a conversation 
             more than a letter.
