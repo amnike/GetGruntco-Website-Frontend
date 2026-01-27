@@ -417,9 +417,11 @@ export default function SalesHowItWorks() {
             <AgenticFlowVisualization />
           </section>
 
+          {/* Hidden for now
           <section className="mb-16">
             <SimpleFlowDiagram />
           </section>
+          */}
 
           <section className="mb-20 grid lg:grid-cols-2 gap-8 items-center">
             <div>
