@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronDown, Menu, X, Users, Megaphone, Layers, Plug } from "lucide-react";
+import { MessageSquare, ChevronDown, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 
@@ -11,23 +11,17 @@ interface NavbarProps {
 
 export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegrations }: NavbarProps) {
   const [location] = useLocation();
-  const isResellersPage = location === '/resellers';
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isSalesDropdownOpen, setIsSalesDropdownOpen] = useState(false);
+  const [isMarketingDropdownOpen, setIsMarketingDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [mobileSalesExpanded, setMobileSalesExpanded] = useState(false);
+  const [mobileMarketingExpanded, setMobileMarketingExpanded] = useState(false);
 
   const handleDemoClick = () => {
     if (location === '/') {
       onScrollToDemo?.();
     } else {
       window.location.href = '/#demo-section';
-    }
-  };
-
-  const handleIntegrationsClick = () => {
-    if (location === '/') {
-      onScrollToIntegrations?.();
-    } else {
-      window.location.href = '/#integrations-section';
     }
   };
 
@@ -48,36 +42,94 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
           </div>
           
           <div className="hidden md:flex items-center space-x-6">
-            {/* Solutions Dropdown */}
+            {/* For Sales Teams Dropdown */}
             <div 
               className="relative"
-              onMouseEnter={() => setIsDropdownOpen(true)}
-              onMouseLeave={() => setIsDropdownOpen(false)}
+              onMouseEnter={() => setIsSalesDropdownOpen(true)}
+              onMouseLeave={() => setIsSalesDropdownOpen(false)}
             >
               <button className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium">
-                <span>Solutions</span>
+                <Users className="w-4 h-4 text-blue-600" />
+                <span>For Sales Teams</span>
                 <ChevronDown className="w-4 h-4" />
               </button>
               
-              {isDropdownOpen && (
+              {isSalesDropdownOpen && (
                 <div className="absolute top-full left-0 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
                   <Link href="/sales" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
                     <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <Users className="w-4 h-4 text-blue-600" />
+                      <Eye className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
-                      <div className="font-medium text-sm text-gray-900">For Sales Teams</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">Agentic SDR to find buyers ready to buy now</div>
+                      <div className="font-medium text-sm text-gray-900">Overview</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">Understand how Grunt helps sales teams find ready buyers</div>
                     </div>
                   </Link>
                   
-                  <Link href="/marketing" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
-                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <Megaphone className="w-4 h-4 text-purple-600" />
+                  <Link href="/sales/how-it-works" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <Cog className="w-4 h-4 text-blue-600" />
                     </div>
                     <div>
-                      <div className="font-medium text-sm text-gray-900">For Marketing Teams</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">Talk to customers to get real actionable insights</div>
+                      <div className="font-medium text-sm text-gray-900">How It Works</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">Step-by-step breakdown of the AI SDR process</div>
+                    </div>
+                  </Link>
+                  
+                  <Link href="/sales/use-cases" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <Lightbulb className="w-4 h-4 text-blue-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">Use Cases</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">Real scenarios where sales teams use Grunt</div>
+                    </div>
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* For Marketing Teams Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={() => setIsMarketingDropdownOpen(true)}
+              onMouseLeave={() => setIsMarketingDropdownOpen(false)}
+            >
+              <button className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium">
+                <Megaphone className="w-4 h-4 text-purple-600" />
+                <span>For Marketing Teams</span>
+                <ChevronDown className="w-4 h-4" />
+              </button>
+              
+              {isMarketingDropdownOpen && (
+                <div className="absolute top-full left-0 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
+                  <Link href="/marketing" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <Eye className="w-4 h-4 text-purple-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">Overview</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">Understand how Grunt helps marketing teams get real insights</div>
+                    </div>
+                  </Link>
+                  
+                  <Link href="/marketing/how-it-works" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <Cog className="w-4 h-4 text-purple-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">How It Works</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">Step-by-step breakdown of customer research automation</div>
+                    </div>
+                  </Link>
+                  
+                  <Link href="/marketing/use-cases" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <Lightbulb className="w-4 h-4 text-purple-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">Use Cases</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">Real scenarios where marketing teams use Grunt</div>
                     </div>
                   </Link>
                 </div>
@@ -125,19 +177,64 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
       {isMobileMenuOpen && (
         <div className="md:hidden bg-white border-t border-gray-200 shadow-lg">
           <div className="px-4 py-3 space-y-3">
-            {/* Solutions Mobile */}
+            {/* For Sales Teams Mobile */}
             <div>
-              <div className="font-medium text-gray-900 mb-2">Solutions</div>
-              <div className="pl-4 space-y-2">
-                <Link href="/sales" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+              <button 
+                onClick={() => setMobileSalesExpanded(!mobileSalesExpanded)}
+                className="flex items-center justify-between w-full py-2"
+              >
+                <div className="flex items-center gap-2 font-medium text-gray-900">
                   <Users className="w-4 h-4 text-blue-600" />
                   For Sales Teams
-                </Link>
-                <Link href="/marketing" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                </div>
+                <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform ${mobileSalesExpanded ? 'rotate-180' : ''}`} />
+              </button>
+              {mobileSalesExpanded && (
+                <div className="pl-6 space-y-2 pb-2">
+                  <Link href="/sales" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Eye className="w-4 h-4 text-blue-600" />
+                    Overview
+                  </Link>
+                  <Link href="/sales/how-it-works" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Cog className="w-4 h-4 text-blue-600" />
+                    How It Works
+                  </Link>
+                  <Link href="/sales/use-cases" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Lightbulb className="w-4 h-4 text-blue-600" />
+                    Use Cases
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* For Marketing Teams Mobile */}
+            <div>
+              <button 
+                onClick={() => setMobileMarketingExpanded(!mobileMarketingExpanded)}
+                className="flex items-center justify-between w-full py-2"
+              >
+                <div className="flex items-center gap-2 font-medium text-gray-900">
                   <Megaphone className="w-4 h-4 text-purple-600" />
                   For Marketing Teams
-                </Link>
-              </div>
+                </div>
+                <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform ${mobileMarketingExpanded ? 'rotate-180' : ''}`} />
+              </button>
+              {mobileMarketingExpanded && (
+                <div className="pl-6 space-y-2 pb-2">
+                  <Link href="/marketing" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Eye className="w-4 h-4 text-purple-600" />
+                    Overview
+                  </Link>
+                  <Link href="/marketing/how-it-works" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Cog className="w-4 h-4 text-purple-600" />
+                    How It Works
+                  </Link>
+                  <Link href="/marketing/use-cases" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Lightbulb className="w-4 h-4 text-purple-600" />
+                    Use Cases
+                  </Link>
+                </div>
+              )}
             </div>
             
             <Link 
