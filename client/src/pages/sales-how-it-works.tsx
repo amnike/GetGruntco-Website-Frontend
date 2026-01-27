@@ -43,7 +43,7 @@ function CampaignGoalTyping() {
   
   const campaignGoals = [
     "Why do people browse for 10 minutes then leave without buying?",
-    "What made customers who returned items lose confidence?",
+    "What's the one thing missing from our product page that would've closed the sale?",
   ];
   
   const goalColors = [
