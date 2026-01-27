@@ -42,7 +42,7 @@ const caseStudies = [
     id: "sagicor",
     title: "Sagicor Bank",
     industry: "Enterprise Sales",
-    metric: "$7.8M",
+    metric: "$6.8M",
     metricLabel: "in credit activated",
     description: "How a Caribbean bank converted 12,000 pre-approved credit offers into new customers using AI conversations.",
     href: "/case-study/sagicor",
