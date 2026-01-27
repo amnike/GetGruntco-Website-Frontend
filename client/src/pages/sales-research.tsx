@@ -78,11 +78,27 @@ export default function SalesResearch() {
       </section>
 
       {/* Did You Know Section */}
-      <section className="py-16 bg-white border-y border-gray-100 overflow-hidden">
+      <section className="py-12 sm:py-16 bg-white border-y border-gray-100 overflow-hidden">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8">
-          <div className="flex items-center justify-center gap-8 lg:gap-16">
+          {/* Mobile: Simple centered layout */}
+          <div className="md:hidden text-center">
+            <div className="flex justify-center gap-2 mb-4">
+              <div className="w-6 h-6 rounded-lg bg-green-500 shadow-md"></div>
+              <div className="w-6 h-6 rounded-full bg-yellow-400 shadow-md"></div>
+              <div className="w-6 h-6 rounded-lg bg-blue-500 shadow-md"></div>
+              <div className="w-6 h-6 rounded-lg bg-pink-400 shadow-md"></div>
+              <div className="w-6 h-6 rounded-full bg-purple-500 shadow-md"></div>
+            </div>
+            <p className="text-base text-gray-600 leading-relaxed">
+              <span className="font-semibold text-gray-900">Did you know?</span> 80% of global commerce happens on WhatsApp, SMS, and Instagram.
+            </p>
+            <p className="text-sm text-gray-500 mt-2">So why is your team still doing sales the old way?</p>
+          </div>
+
+          {/* Desktop: Full layout with side icons */}
+          <div className="hidden md:flex items-center justify-center gap-8 lg:gap-16">
             {/* Left decorative icons */}
-            <div className="hidden md:flex items-end gap-3">
+            <div className="flex items-end gap-3">
               <div className="flex flex-col items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-green-500 shadow-lg"></div>
                 <div className="w-10 h-10 rounded-lg bg-blue-500 shadow-lg"></div>
@@ -97,14 +113,14 @@ export default function SalesResearch() {
             {/* Text content */}
             <div className="text-center flex-1">
               <p className="text-lg sm:text-xl text-gray-600 leading-relaxed">
-                <span className="whitespace-nowrap"><span className="font-semibold text-gray-900">Did you know?</span> 80% of global commerce happens on WhatsApp, SMS, and Instagram.</span>
-                <br className="hidden sm:block" />
+                <span className="font-semibold text-gray-900">Did you know?</span> 80% of global commerce happens on WhatsApp, SMS, and Instagram.
+                <br />
                 <span className="text-gray-500">So why is your team still doing sales the old way?</span>
               </p>
             </div>
 
             {/* Right decorative icons */}
-            <div className="hidden md:flex items-end gap-3">
+            <div className="flex items-end gap-3">
               <div className="flex flex-col items-center gap-2 mb-4">
                 <div className="w-8 h-8 rounded-lg bg-orange-400 shadow-lg"></div>
                 <div className="w-6 h-6 rounded-full bg-cyan-400 shadow-lg"></div>
@@ -128,7 +144,7 @@ export default function SalesResearch() {
             </div>
             <div className="order-1 lg:order-2 flex flex-col justify-center">
               <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
-                <span className="whitespace-nowrap">What's better than talking</span><br />to real customers?
+                What's better than talking<br className="hidden sm:block" /> to real customers?
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
                 Surveys and polls are misleading. You need real, dynamic conversations where you can dig deeper based on what customers actually say.
