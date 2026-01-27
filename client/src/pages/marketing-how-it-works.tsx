@@ -42,8 +42,8 @@ function ResearchGoalTyping() {
   const [createdGoals, setCreatedGoals] = useState<string[]>([]);
   
   const researchGoals = [
-    "What feature should we build next that customers actually want?",
-    "Why did customers choose us over competitors?",
+    "Why do people switch away from their current protein bar?",
+    "What moments trigger a snack purchase decision?",
   ];
   
   const goalColors = [
@@ -146,16 +146,16 @@ function AgenticResearchFlow() {
   }, [conversationStep]);
 
   const conversations = [
-    { from: "grunt", text: "Hey! Quick question - if we could add one feature, what would make the biggest difference for you?" },
-    { from: "customer", text: "Honestly, I wish I could bulk edit multiple items at once. Right now it takes forever." },
-    { from: "grunt", text: "That makes sense. How often do you run into this problem?" },
-    { from: "customer", text: "Every week when I update inventory. I have 200+ products and have to do them one by one." },
+    { from: "grunt", text: "Hey! Saw you grabbed a protein bar at checkout last week. What was going on that day?" },
+    { from: "customer", text: "I was running late and skipped breakfast. Needed something quick before my 10am meeting." },
+    { from: "grunt", text: "Makes sense. Did you consider anything else or was it pretty automatic?" },
+    { from: "customer", text: "I almost grabbed a banana but they looked gross. The bar was right there and I knew the calories." },
   ];
 
   const insights = [
-    { icon: Lightbulb, text: "68% of power users requested bulk editing - not on our roadmap", color: "text-amber-600 bg-amber-50" },
-    { icon: TrendingUp, text: "Inventory management pain: weekly time sink causing frustration", color: "text-emerald-600 bg-emerald-50" },
-    { icon: CheckCircle, text: "Build bulk editor → would reduce churn by addressing #1 complaint", color: "text-purple-600 bg-purple-50" },
+    { icon: Lightbulb, text: "Morning rush = impulse buy. 73% purchased within 2hrs of waking", color: "text-amber-600 bg-amber-50" },
+    { icon: TrendingUp, text: "'Knew the calories' - nutritional transparency beats taste claims", color: "text-emerald-600 bg-emerald-50" },
+    { icon: CheckCircle, text: "Placement opportunity: position near coffee, not candy aisle", color: "text-purple-600 bg-purple-50" },
   ];
 
   return (
@@ -204,7 +204,7 @@ function AgenticResearchFlow() {
             <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-200">
               <div className="flex items-center gap-2 mb-3">
                 <Sparkles className="w-4 h-4 text-purple-600" />
-                <span className="text-xs font-medium text-purple-700">Discovering what to build next</span>
+                <span className="text-xs font-medium text-purple-700">Understanding purchase moments</span>
               </div>
               <div ref={convoRef} className="space-y-2 h-48 overflow-y-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
                 {conversations.slice(0, conversationStep + 1).map((msg, i) => (
