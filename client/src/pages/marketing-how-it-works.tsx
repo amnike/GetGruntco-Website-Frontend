@@ -3,19 +3,20 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Megaphone, ArrowRight, ArrowDown, CheckCircle, XCircle, Lightbulb, Target, Users, Sparkles, TrendingUp, ShoppingCart, MessageCircle, Send, MessageSquare, RefreshCw, Heart } from "lucide-react";
+import { SiShopify, SiWoo, SiHubspot, SiSalesforce } from "react-icons/si";
 
-function DataSourcePill({ name, color, delay }: { name: string; color: string; delay: number }) {
+function BrandLogoPill({ name, Logo, bgColor, delay }: { name: string; Logo: any; bgColor: string; delay: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
       transition={{ delay, duration: 0.3 }}
-      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium ${color} shadow-sm`}
+      className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl ${bgColor} shadow-sm border border-gray-100`}
     >
-      <ShoppingCart className="w-4 h-4" />
-      {name}
+      <Logo className="w-5 h-5" />
+      <span className="text-xs font-medium text-gray-700">{name}</span>
     </motion.div>
   );
 }
@@ -31,6 +32,91 @@ function OutboundChannelPill({ name, icon: Icon, color, delay }: { name: string;
       <Icon className="w-4 h-4" />
       {name}
     </motion.div>
+  );
+}
+
+function ResearchGoalTyping() {
+  const [currentGoalIndex, setCurrentGoalIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState("");
+  const [isTyping, setIsTyping] = useState(true);
+  const [createdGoals, setCreatedGoals] = useState<string[]>([]);
+  
+  const researchGoals = [
+    "What feature should we build next that customers actually want?",
+    "Why did customers choose us over competitors?",
+  ];
+  
+  const goalColors = [
+    "bg-purple-50 text-purple-800 border-purple-200",
+    "bg-pink-50 text-pink-800 border-pink-200",
+    "bg-amber-50 text-amber-800 border-amber-200",
+    "bg-emerald-50 text-emerald-800 border-emerald-200",
+  ];
+
+  useEffect(() => {
+    if (currentGoalIndex >= researchGoals.length) {
+      const resetTimer = setTimeout(() => {
+        setCreatedGoals([]);
+        setCurrentGoalIndex(0);
+        setDisplayedText("");
+        setIsTyping(true);
+      }, 3000);
+      return () => clearTimeout(resetTimer);
+    }
+
+    const currentGoal = researchGoals[currentGoalIndex];
+    
+    if (isTyping && displayedText.length < currentGoal.length) {
+      const typingTimer = setTimeout(() => {
+        setDisplayedText(currentGoal.slice(0, displayedText.length + 1));
+      }, 40);
+      return () => clearTimeout(typingTimer);
+    } else if (isTyping && displayedText.length === currentGoal.length) {
+      const pauseTimer = setTimeout(() => {
+        setCreatedGoals(prev => [...prev, currentGoal]);
+        setIsTyping(false);
+      }, 500);
+      return () => clearTimeout(pauseTimer);
+    } else if (!isTyping) {
+      const nextTimer = setTimeout(() => {
+        setCurrentGoalIndex(prev => prev + 1);
+        setDisplayedText("");
+        setIsTyping(true);
+      }, 800);
+      return () => clearTimeout(nextTimer);
+    }
+  }, [displayedText, isTyping, currentGoalIndex]);
+
+  return (
+    <div className="space-y-3">
+      <div className="bg-gray-50 rounded-xl p-3 border border-gray-200">
+        <div className="flex items-start gap-2">
+          <MessageSquare className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />
+          <div className="flex-1 min-h-[20px]">
+            <span className="text-sm text-gray-700">{displayedText}</span>
+            {isTyping && currentGoalIndex < researchGoals.length && (
+              <span className="inline-block w-0.5 h-4 bg-purple-500 animate-pulse ml-0.5"></span>
+            )}
+          </div>
+        </div>
+      </div>
+      
+      <div className="space-y-2 max-h-32 overflow-y-auto">
+        <AnimatePresence>
+          {createdGoals.map((goal, i) => (
+            <motion.div
+              key={goal}
+              initial={{ opacity: 0, x: -20, scale: 0.9 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              className={`text-xs px-3 py-2 rounded-lg border ${goalColors[i % goalColors.length]}`}
+            >
+              {goal}
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
+    </div>
   );
 }
 
@@ -60,10 +146,16 @@ function AgenticResearchFlow() {
   }, [conversationStep]);
 
   const conversations = [
-    { from: "grunt", text: "Hey! Thanks for being a customer. Quick question - what made you choose us over other options?" },
-    { from: "customer", text: "Honestly, your onboarding was so much easier than the others I tried" },
-    { from: "grunt", text: "That's great to hear! What specifically made it easier?" },
-    { from: "customer", text: "The video tutorials. I could actually see what to do instead of reading docs" },
+    { from: "grunt", text: "Hey! Quick question - if we could add one feature, what would make the biggest difference for you?" },
+    { from: "customer", text: "Honestly, I wish I could bulk edit multiple items at once. Right now it takes forever." },
+    { from: "grunt", text: "That makes sense. How often do you run into this problem?" },
+    { from: "customer", text: "Every week when I update inventory. I have 200+ products and have to do them one by one." },
+  ];
+
+  const insights = [
+    { icon: Lightbulb, text: "68% of power users requested bulk editing - not on our roadmap", color: "text-amber-600 bg-amber-50" },
+    { icon: TrendingUp, text: "Inventory management pain: weekly time sink causing frustration", color: "text-emerald-600 bg-emerald-50" },
+    { icon: CheckCircle, text: "Build bulk editor → would reduce churn by addressing #1 complaint", color: "text-purple-600 bg-purple-50" },
   ];
 
   return (
@@ -75,11 +167,11 @@ function AgenticResearchFlow() {
             <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
             <div className="w-3 h-3 rounded-full bg-green-400"></div>
           </div>
-          <span className="text-sm font-medium text-white">Grunt Customer Research</span>
+          <span className="text-sm font-medium text-white">Grunt Agentic Platform</span>
         </div>
         <div className="flex items-center gap-2 text-xs text-gray-400">
           <span className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
             892 conversations active
           </span>
         </div>
@@ -90,39 +182,29 @@ function AgenticResearchFlow() {
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-sm font-medium text-gray-500 mb-4">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center ${activePhase === 0 ? 'bg-purple-600 text-white' : 'bg-gray-200 text-gray-500'}`}>1</div>
-              <span>Customer Data</span>
+              <span>Data Sources</span>
             </div>
             <div className="flex flex-wrap gap-2">
-              <DataSourcePill name="Shopify" color="bg-green-100 text-green-700" delay={0} />
-              <DataSourcePill name="Stripe" color="bg-indigo-100 text-indigo-700" delay={0.1} />
-              <DataSourcePill name="Klaviyo" color="bg-pink-100 text-pink-700" delay={0.2} />
-              <DataSourcePill name="HubSpot" color="bg-orange-100 text-orange-700" delay={0.3} />
+              <BrandLogoPill name="Shopify" Logo={SiShopify} bgColor="bg-green-50" delay={0} />
+              <BrandLogoPill name="WooCommerce" Logo={SiWoo} bgColor="bg-purple-50" delay={0.1} />
+              <BrandLogoPill name="HubSpot" Logo={SiHubspot} bgColor="bg-orange-50" delay={0.2} />
+              <BrandLogoPill name="Salesforce" Logo={SiSalesforce} bgColor="bg-blue-50" delay={0.3} />
             </div>
             <div className="pt-4 border-t border-gray-100">
-              <p className="text-xs text-gray-500">Customers to understand:</p>
-              <div className="mt-2 space-y-1">
-                <div className="text-xs bg-purple-50 text-purple-700 px-3 py-2 rounded-lg">
-                  <span className="font-medium">Power users</span> - Why do they love us?
-                </div>
-                <div className="text-xs bg-yellow-50 text-yellow-700 px-3 py-2 rounded-lg">
-                  <span className="font-medium">One-time buyers</span> - Why didn't they return?
-                </div>
-                <div className="text-xs bg-red-50 text-red-700 px-3 py-2 rounded-lg">
-                  <span className="font-medium">Churned</span> - What went wrong?
-                </div>
-              </div>
+              <p className="text-xs text-gray-500 font-medium mb-2">Research Goals</p>
+              <ResearchGoalTyping />
             </div>
           </div>
 
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-sm font-medium text-gray-500 mb-4">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center ${activePhase === 1 || activePhase === 2 ? 'bg-purple-600 text-white' : 'bg-gray-200 text-gray-500'}`}>2</div>
-              <span>Grunt Learns Why</span>
+              <span>Grunt Understands & Learns</span>
             </div>
             <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-200">
               <div className="flex items-center gap-2 mb-3">
                 <Sparkles className="w-4 h-4 text-purple-600" />
-                <span className="text-xs font-medium text-purple-700">Research Conversations</span>
+                <span className="text-xs font-medium text-purple-700">Discovering what to build next</span>
               </div>
               <div ref={convoRef} className="space-y-2 h-48 overflow-y-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
                 {conversations.slice(0, conversationStep + 1).map((msg, i) => (
@@ -132,8 +214,8 @@ function AgenticResearchFlow() {
                     animate={{ opacity: 1, y: 0 }}
                     className={`text-xs px-3 py-2 rounded-lg ${
                       msg.from === 'grunt' 
-                        ? 'bg-purple-600 text-white ml-0 mr-8' 
-                        : 'bg-white text-gray-700 ml-8 mr-0 border border-gray-200'
+                        ? 'bg-purple-600 text-white ml-0 mr-6' 
+                        : 'bg-white text-gray-700 ml-6 mr-0 border border-gray-200'
                     }`}
                   >
                     {msg.text}
@@ -143,8 +225,14 @@ function AgenticResearchFlow() {
               <div className="mt-3 pt-3 border-t border-purple-200">
                 <p className="text-xs text-purple-600 flex items-center gap-1">
                   <RefreshCw className="w-3 h-3 animate-spin" />
-                  Learning from 892 customers simultaneously
+                  Talking to 892 customers about this...
                 </p>
+              </div>
+            </div>
+            <div className="pt-3">
+              <div className="flex flex-wrap gap-2">
+                <OutboundChannelPill name="WhatsApp" icon={MessageCircle} color="bg-green-100 text-green-700" delay={0} />
+                <OutboundChannelPill name="SMS" icon={MessageSquare} color="bg-blue-100 text-blue-700" delay={0.1} />
               </div>
             </div>
           </div>
@@ -152,30 +240,21 @@ function AgenticResearchFlow() {
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-sm font-medium text-gray-500 mb-4">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center ${activePhase === 3 ? 'bg-purple-600 text-white' : 'bg-gray-200 text-gray-500'}`}>3</div>
-              <span>Insights Extracted</span>
+              <span>Research Results</span>
             </div>
-            <div className="space-y-3">
-              <div className="bg-white border border-gray-200 rounded-lg p-3 shadow-sm">
-                <div className="flex items-center gap-2 mb-2">
-                  <Lightbulb className="w-4 h-4 text-yellow-500" />
-                  <span className="text-xs font-medium text-gray-700">Top Discovery</span>
-                </div>
-                <p className="text-sm text-gray-900">"Video tutorials" mentioned 4x more than docs</p>
-              </div>
-              <div className="bg-white border border-gray-200 rounded-lg p-3 shadow-sm">
-                <div className="flex items-center gap-2 mb-2">
-                  <Target className="w-4 h-4 text-purple-500" />
-                  <span className="text-xs font-medium text-gray-700">Positioning</span>
-                </div>
-                <p className="text-sm text-gray-900">Customers say "easy" - we say "powerful"</p>
-              </div>
-              <div className="bg-white border border-gray-200 rounded-lg p-3 shadow-sm">
-                <div className="flex items-center gap-2 mb-2">
-                  <Heart className="w-4 h-4 text-red-500" />
-                  <span className="text-xs font-medium text-gray-700">Churn Signal</span>
-                </div>
-                <p className="text-sm text-gray-900">Mobile experience frustrating churned users</p>
-              </div>
+            <div className="space-y-2">
+              {insights.map((insight, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.2 }}
+                  className={`text-xs px-3 py-3 rounded-xl flex items-start gap-2 ${insight.color}`}
+                >
+                  <insight.icon className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                  <span>{insight.text}</span>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
