@@ -166,7 +166,7 @@ function AgenticFlowVisualization() {
   const mobilePhase = activePhase === 0 ? 0 : activePhase <= 2 ? 1 : 2;
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div className="bg-white rounded-2xl shadow-sm border border-gray-300 overflow-hidden">
       <div className="bg-gradient-to-r from-gray-900 to-gray-800 px-4 sm:px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-2 sm:gap-3">
           <div className="flex items-center gap-1.5">
