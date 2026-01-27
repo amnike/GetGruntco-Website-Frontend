@@ -199,7 +199,7 @@ function AgenticFlowVisualization() {
                 <Sparkles className="w-4 h-4 text-blue-600" />
                 <span className="text-xs font-medium text-blue-700">Digging deeper: Why browsers don't buy</span>
               </div>
-              <div className="space-y-2 h-48 overflow-y-auto">
+              <div className="space-y-2 h-48 overflow-y-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
                 {conversations.slice(0, conversationStep + 1).map((msg, i) => (
                   <motion.div
                     key={i}
@@ -214,6 +214,7 @@ function AgenticFlowVisualization() {
                     {msg.text}
                   </motion.div>
                 ))}
+                <div className="h-0" ref={(el) => el?.scrollIntoView({ behavior: 'smooth' })} />
               </div>
               <div className="mt-3 pt-3 border-t border-blue-200">
                 <p className="text-xs text-blue-600 flex items-center gap-1">
@@ -339,7 +340,7 @@ function ConversationExample() {
         </span>
       </div>
       
-      <div className="space-y-3 h-64 overflow-y-auto">
+      <div className="space-y-3 h-64 overflow-y-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
         {messages.slice(0, step + 1).map((msg, i) => (
           <motion.div
             key={i}
@@ -359,6 +360,7 @@ function ConversationExample() {
             )}
           </motion.div>
         ))}
+        <div className="h-0" ref={(el) => el?.scrollIntoView({ behavior: 'smooth' })} />
       </div>
       
       <div className="mt-5 pt-4 border-t border-gray-100">
