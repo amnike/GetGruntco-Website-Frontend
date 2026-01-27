@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, Users, MessageSquare, BarChart3, Settings, Paperclip, Search, Radio, Zap } from "lucide-react";
+import { Send, Users, MessageSquare, BarChart3, Settings, Paperclip, Search, Radio, Zap, Download } from "lucide-react";
 
 type Contact = {
   name: string;
@@ -22,6 +22,7 @@ const contacts: Contact[] = [
 ];
 
 const HIGH_INTENT_ROWS = [0, 2, 5, 8];
+const CAUTION_ROW = 5;
 
 type Message = {
   id: string;
@@ -35,6 +36,8 @@ export function SDRSimpleMockup() {
   const [typingText, setTypingText] = useState("");
   const [isAgentTyping, setIsAgentTyping] = useState(false);
   const [highlightedRows, setHighlightedRows] = useState<number[]>([]);
+  const [cautionRow, setCautionRow] = useState<number | null>(null);
+  const cancelRef = useRef(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const userScrolledRef = useRef(false);
@@ -48,60 +51,146 @@ export function SDRSimpleMockup() {
   const handleScroll = () => {
     if (messagesContainerRef.current) {
       const { scrollTop, scrollHeight, clientHeight } = messagesContainerRef.current;
-      userScrolledRef.current = scrollHeight - scrollTop - clientHeight > 50;
+      const isAtBottom = scrollHeight - scrollTop - clientHeight < 50;
+      userScrolledRef.current = !isAtBottom;
     }
   };
 
   useEffect(() => {
-    const messages: Message[] = [
-      { id: "1", from: "agent", content: "Hey! I'm ready to help. What would you like me to do?", time: "10:33 AM" },
-      { id: "2", from: "human", content: "We sell payment processing software. Reach out to these CFOs and find out who's unhappy with their current processor.", time: "10:34 AM" },
-      { id: "3", from: "agent", content: "Got it! I'll qualify these leads and flag high-intent prospects.", time: "10:34 AM" },
-    ];
+    scrollToBottom();
+  }, [visibleMessages, isAgentTyping]);
 
-    let cancelled = false;
+  useEffect(() => {
+    const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+    const typeMessage = async (text: string, speed: number = 30) => {
+      for (let i = 0; i <= text.length; i++) {
+        if (cancelRef.current) break;
+        setTypingText(text.slice(0, i));
+        await sleep(speed);
+      }
+      await sleep(400);
+      setTypingText("");
+    };
+
+    const addAgentMessage = async (content: string, time: string, id: string) => {
+      setIsAgentTyping(true);
+      await sleep(2000);
+      setIsAgentTyping(false);
+      setVisibleMessages(prev => [...prev, { id, from: "agent", content, time }]);
+    };
+
+    const addHumanMessage = async (content: string, time: string, id: string, typeSpeed: number = 30) => {
+      await typeMessage(content, typeSpeed);
+      setVisibleMessages(prev => [...prev, { id, from: "human", content, time }]);
+    };
 
     const runAnimation = async () => {
-      await new Promise(r => setTimeout(r, 800));
-      if (cancelled) return;
+      if (cancelRef.current) return;
+      
+      setVisibleMessages([]);
+      setTypingText("");
+      setHighlightedRows([]);
+      setCautionRow(null);
+      setIsAgentTyping(false);
+      userScrolledRef.current = false;
 
-      for (let i = 0; i < messages.length; i++) {
-        if (cancelled) return;
-        
-        if (messages[i].from === "agent") {
-          setIsAgentTyping(true);
-          await new Promise(r => setTimeout(r, 1200));
-          if (cancelled) return;
-          setIsAgentTyping(false);
-        }
+      await sleep(1500);
 
-        setVisibleMessages(prev => [...prev, messages[i]]);
-        scrollToBottom();
-        await new Promise(r => setTimeout(r, 1500));
+      await addAgentMessage(
+        "Hey! I'm ready to help. What would you like me to find out from your contacts today?",
+        "10:32 AM",
+        "1"
+      );
+
+      await sleep(2500);
+
+      await addHumanMessage(
+        "We sell payment processing software. Reach out to these CFOs and find out who's unhappy with their current processor and looking to switch.",
+        "10:33 AM",
+        "2",
+        25
+      );
+
+      await sleep(2000);
+
+      await addAgentMessage(
+        "Got it. Any specific pain points I should dig into? Like high fees, slow settlements, or integration issues?",
+        "10:33 AM",
+        "3"
+      );
+
+      await sleep(2500);
+
+      await addHumanMessage(
+        "Focus on fees and integration problems. Also check if they're planning any software changes soon.",
+        "10:34 AM",
+        "4",
+        30
+      );
+
+      await sleep(2000);
+
+      await addAgentMessage(
+        "Perfect. I'll start conversations with all 100 contacts now. Give me a moment...",
+        "10:34 AM",
+        "5"
+      );
+
+      await sleep(4000);
+
+      for (const rowIndex of HIGH_INTENT_ROWS) {
+        if (cancelRef.current) break;
+        setHighlightedRows(prev => [...prev, rowIndex]);
+        await sleep(600);
       }
 
-      await new Promise(r => setTimeout(r, 800));
-      if (cancelled) return;
+      await sleep(1500);
 
-      for (const rowIdx of HIGH_INTENT_ROWS) {
-        if (cancelled) return;
-        setHighlightedRows(prev => [...prev, rowIdx]);
-        await new Promise(r => setTimeout(r, 400));
-      }
+      await addAgentMessage(
+        "Done! I've spoken with 30 contacts so far. I've highlighted 4 with high intent — they're frustrated with fees and open to switching.",
+        "10:41 AM",
+        "6"
+      );
 
-      await new Promise(r => setTimeout(r, 1500));
-      if (cancelled) return;
+      await sleep(3000);
 
-      const userMessage = "Focus on fees and integration problems.";
-      for (let i = 0; i <= userMessage.length; i++) {
-        if (cancelled) return;
-        setTypingText(userMessage.slice(0, i));
-        await new Promise(r => setTimeout(r, 40));
-      }
+      await addHumanMessage(
+        "This is an experiment project. I don't mind you handling the sales for us.",
+        "10:42 AM",
+        "7",
+        35
+      );
+
+      await sleep(2000);
+
+      await addAgentMessage(
+        "I'll get on it right away. Starting sales conversations with the high-intent prospects now...",
+        "10:42 AM",
+        "8"
+      );
+
+      await sleep(5000);
+
+      setCautionRow(CAUTION_ROW);
+
+      await sleep(1000);
+
+      const discountContact = contacts[CAUTION_ROW];
+      await addAgentMessage(
+        `${discountContact.name} at ${discountContact.company} wants to commit, but they're asking for a discount. What's the maximum % discount I'm allowed to offer?`,
+        "10:48 AM",
+        "9"
+      );
+
+      await sleep(8000);
     };
 
     runAnimation();
-    return () => { cancelled = true; };
+
+    return () => {
+      cancelRef.current = true;
+    };
   }, []);
 
   return (
@@ -232,30 +321,51 @@ export function SDRSimpleMockup() {
                 </tr>
               </thead>
               <tbody>
-                {contacts.map((contact, i) => (
-                  <motion.tr
-                    key={i}
-                    className={`border-b border-gray-100 ${highlightedRows.includes(i) ? "bg-green-50" : ""}`}
-                    animate={{ backgroundColor: highlightedRows.includes(i) ? "#f0fdf4" : "#ffffff" }}
-                  >
-                    <td className="px-2 py-1 text-gray-900">{contact.name}</td>
-                    <td className="px-2 py-1 text-gray-600">{contact.company}</td>
-                    <td className="px-2 py-1">
-                      {highlightedRows.includes(i) ? (
-                        <span className="text-green-600 bg-green-100 px-1 py-0.5 rounded text-[8px]">High Intent</span>
-                      ) : (
-                        <span className="text-gray-500 bg-gray-100 px-1 py-0.5 rounded text-[8px]">Pending</span>
-                      )}
-                    </td>
-                  </motion.tr>
-                ))}
+                {contacts.map((contact, i) => {
+                  const isHighIntent = highlightedRows.includes(i);
+                  const isCaution = cautionRow === i;
+                  
+                  return (
+                    <motion.tr
+                      key={i}
+                      className={`border-b border-gray-100 ${
+                        isCaution ? "bg-amber-50" : isHighIntent ? "bg-green-50" : ""
+                      }`}
+                      animate={{ 
+                        backgroundColor: isCaution 
+                          ? "#fffbeb" 
+                          : isHighIntent 
+                            ? "#f0fdf4" 
+                            : "#ffffff" 
+                      }}
+                    >
+                      <td className="px-2 py-1 text-gray-900">{contact.name}</td>
+                      <td className="px-2 py-1 text-gray-600">{contact.company}</td>
+                      <td className="px-2 py-1">
+                        {isCaution ? (
+                          <span className="text-amber-600 bg-amber-100 px-1 py-0.5 rounded text-[8px]">needs action</span>
+                        ) : isHighIntent ? (
+                          <span className="text-green-600 bg-green-100 px-1 py-0.5 rounded text-[8px]">high intent</span>
+                        ) : (
+                          <span className="text-gray-500 bg-gray-100 px-1 py-0.5 rounded text-[8px]">pending</span>
+                        )}
+                      </td>
+                    </motion.tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
 
-          <div className="px-2 py-1.5 border-t border-gray-200 bg-gray-50 flex items-center justify-between text-[9px]">
-            <span className="text-gray-500"><strong className="text-gray-900">{highlightedRows.length}</strong> high intent</span>
-            <span className="text-gray-500">Avg: <strong className="text-gray-900">3.5 min</strong></span>
+          <div className="px-2 py-1.5 border-t border-gray-200 bg-gray-50 flex items-center gap-4 text-[9px] text-gray-500">
+            <button className="flex items-center gap-1 hover:text-gray-700">
+              <Download className="w-3 h-3" />
+              Export
+            </button>
+            <span className="text-gray-300">|</span>
+            <span>{highlightedRows.length} high intent</span>
+            <span className="text-gray-300">|</span>
+            <span>{cautionRow !== null ? '1 needs action' : '0 needs action'}</span>
           </div>
         </div>
       </div>
