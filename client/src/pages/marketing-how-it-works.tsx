@@ -126,18 +126,23 @@ function AgenticResearchFlow() {
   const convoRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
-    const timer = setInterval(() => {
+    const phaseDurations = [10000, 12000, 12000, 6000];
+    const timer = setTimeout(() => {
       setActivePhase(prev => (prev + 1) % 4);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
+    }, phaseDurations[activePhase]);
+    return () => clearTimeout(timer);
+  }, [activePhase]);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setConversationStep(prev => (prev + 1) % 4);
-    }, 2500);
-    return () => clearInterval(timer);
-  }, []);
+    if (activePhase === 1 || activePhase === 2) {
+      const timer = setInterval(() => {
+        setConversationStep(prev => Math.min(prev + 1, 3));
+      }, 3000);
+      return () => clearInterval(timer);
+    } else {
+      setConversationStep(0);
+    }
+  }, [activePhase]);
 
   useEffect(() => {
     if (convoRef.current) {
