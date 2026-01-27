@@ -187,31 +187,17 @@ export default function SalesUseCases() {
           </section>
 
           <section className="mb-16">
-            <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-gray-200">
-              <h2 className="font-serif text-3xl text-gray-900 mb-6 text-center">The pattern is always the same</h2>
-              <div className="grid md:grid-cols-3 gap-8">
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl font-bold text-red-600">1</span>
-                  </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">You have leads</h3>
-                  <p className="text-gray-600 text-sm">Hundreds or thousands of contacts. Some are ready to buy. Most aren't.</p>
-                </div>
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl font-bold text-yellow-600">2</span>
-                  </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">You can't find the buyers</h3>
-                  <p className="text-gray-600 text-sm">There's no way to know who's ready without talking to everyone. And you can't talk to everyone.</p>
-                </div>
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl font-bold text-green-600">3</span>
-                  </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">Grunt finds them for you</h3>
-                  <p className="text-gray-600 text-sm">It has the conversations your team doesn't have time for. It surfaces the buyers who are actually ready.</p>
-                </div>
-              </div>
+            <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-8 md:p-12 text-white">
+              <h2 className="font-serif text-3xl mb-6">We built this because we needed it</h2>
+              <p className="text-blue-100 max-w-3xl mb-6 leading-relaxed">
+                We had the same problem. Lists of leads going stale. SDRs burning out. Deals lost to competitors who just happened to call at the right moment. We knew buyers were hiding in our pipeline - we just couldn't find them fast enough.
+              </p>
+              <p className="text-blue-100 max-w-3xl mb-6 leading-relaxed">
+                So we built something to have those conversations for us. Not to replace our sales team - but to find the people worth talking to. To stop wasting time on leads that were never going to convert, and focus on the ones who were ready.
+              </p>
+              <p className="text-white font-medium max-w-3xl">
+                That's what Grunt does. And we think it can help you too.
+              </p>
             </div>
           </section>
 

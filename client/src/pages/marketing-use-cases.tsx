@@ -245,25 +245,17 @@ export default function MarketingUseCases() {
           </section>
 
           <section className="mb-16">
-            <div className="bg-gradient-to-br from-purple-600 to-purple-800 rounded-3xl p-8 md:p-12 text-white text-center">
-              <h2 className="font-serif text-3xl mb-4">The best marketing doesn't come from creativity</h2>
-              <p className="text-purple-100 max-w-2xl mx-auto mb-8">
-                It comes from understanding. When you know what customers actually want - in their own words - the marketing writes itself. The product decisions become obvious. The positioning clicks into place.
+            <div className="bg-gradient-to-br from-purple-600 to-purple-800 rounded-3xl p-8 md:p-12 text-white">
+              <h2 className="font-serif text-3xl mb-6">We get it because we lived it</h2>
+              <p className="text-purple-100 max-w-3xl mb-6 leading-relaxed">
+                We spent years building products people didn't want. Running campaigns that didn't convert. Trying positioning that didn't stick. We thought we were smart. Turns out we just weren't listening.
               </p>
-              <div className="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-                <div className="bg-white/10 rounded-xl p-6">
-                  <Lightbulb className="w-8 h-8 mx-auto mb-3 text-purple-200" />
-                  <p className="text-sm">Stop guessing what they want</p>
-                </div>
-                <div className="bg-white/10 rounded-xl p-6">
-                  <Target className="w-8 h-8 mx-auto mb-3 text-purple-200" />
-                  <p className="text-sm">Use their exact words</p>
-                </div>
-                <div className="bg-white/10 rounded-xl p-6">
-                  <TrendingUp className="w-8 h-8 mx-auto mb-3 text-purple-200" />
-                  <p className="text-sm">Build what they'll buy</p>
-                </div>
-              </div>
+              <p className="text-purple-100 max-w-3xl mb-6 leading-relaxed">
+                The moment we started having real conversations with customers - hundreds of them - everything clicked. We finally understood what they actually cared about. Not what we assumed. Not what the data suggested. What they told us, in their own words.
+              </p>
+              <p className="text-white font-medium max-w-3xl">
+                That's what we want to give you. The understanding that only comes from conversation. Without the months it would take to have those conversations yourself.
+              </p>
             </div>
           </section>
 

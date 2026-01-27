@@ -83,10 +83,10 @@ function InsightAnimation() {
 
 function InsightSynthesis() {
   const insights = [
-    { count: "73%", label: "care about sourcing transparency" },
-    { count: "52%", label: "distrust 'organic' marketing" },
-    { count: "41%", label: "would pay more for local" },
-    { count: "28%", label: "use honey for health reasons" },
+    { quote: "I just want to know where it actually comes from", theme: "Transparency" },
+    { quote: "Tired of labels that don't mean anything", theme: "Authenticity" },
+    { quote: "I'd pay more if I knew the story", theme: "Connection" },
+    { quote: "Every brand says the same thing now", theme: "Differentiation" },
   ];
   
   return (
@@ -95,19 +95,19 @@ function InsightSynthesis() {
         <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
           <Target className="w-4 h-4 text-purple-600" />
         </div>
-        <h3 className="font-semibold text-gray-900">What 200 customers told us</h3>
+        <h3 className="font-semibold text-gray-900">What customers actually say</h3>
       </div>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="space-y-3">
         {insights.map((insight, i) => (
           <motion.div 
             key={i}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.15 }}
-            className="bg-gray-50 rounded-xl p-4"
+            className="bg-purple-50 rounded-xl p-4 border-l-4 border-purple-400"
           >
-            <p className="text-2xl font-bold text-purple-600">{insight.count}</p>
-            <p className="text-xs text-gray-600">{insight.label}</p>
+            <p className="text-sm text-gray-700 italic">"{insight.quote}"</p>
+            <p className="text-xs text-purple-600 mt-1 font-medium">{insight.theme}</p>
           </motion.div>
         ))}
       </div>
@@ -159,12 +159,15 @@ export default function MarketingHowItWorks() {
 
           <section className="mb-20 bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 md:p-12 text-white">
             <div className="max-w-3xl">
-              <p className="text-gray-400 text-sm mb-4">Here's the truth nobody talks about...</p>
-              <blockquote className="font-serif text-2xl md:text-3xl leading-relaxed mb-6">
-                "The difference between a company that grows and one that stalls is usually one thing: understanding what customers actually want. Not what you assume. Not what a survey says. What they actually tell you in conversation."
-              </blockquote>
-              <p className="text-gray-400">
-                The best marketers talk to customers constantly. But most don't have time. So they guess. And guessing is expensive.
+              <h2 className="font-serif text-2xl mb-6">We learned this the hard way</h2>
+              <p className="text-gray-300 mb-6 leading-relaxed">
+                We built five versions of Grunt before we got it right. Each time we thought we knew what customers wanted. Each time we were wrong. We'd build features nobody used. Write copy that didn't land. Chase markets that didn't exist.
+              </p>
+              <p className="text-gray-300 mb-6 leading-relaxed">
+                The breakthrough came when we finally just... asked. Not a survey. Not a form. Real conversations. Hundreds of them. And everything changed. We stopped guessing. We started knowing.
+              </p>
+              <p className="text-white font-medium">
+                That's why we built this. So you don't have to go through five versions to find your customers.
               </p>
             </div>
           </section>

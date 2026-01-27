@@ -217,25 +217,17 @@ export default function SalesHowItWorks() {
           </section>
 
           <section className="mb-20">
-            <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-8 md:p-12 text-white text-center">
-              <h2 className="font-serif text-3xl mb-4">This isn't magic. It's just having more conversations than humanly possible.</h2>
-              <p className="text-blue-100 max-w-2xl mx-auto mb-8">
-                One SDR can make maybe 50 calls a day. Grunt can have 1,000 conversations in the same time. It finds the needles in your haystack so your team can close them.
+            <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-8 md:p-12 text-white">
+              <h2 className="font-serif text-3xl mb-6">We've been there</h2>
+              <p className="text-blue-100 max-w-3xl mb-8 leading-relaxed">
+                We built Grunt because we lived this pain ourselves. We had lists of leads. We knew buyers were hiding in there somewhere. But our team couldn't possibly call everyone. So we watched deals go to competitors who just happened to reach out at the right time.
               </p>
-              <div className="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-                <div className="bg-white/10 rounded-xl p-6">
-                  <p className="text-4xl font-bold mb-2">1,000+</p>
-                  <p className="text-blue-200 text-sm">Conversations per campaign</p>
-                </div>
-                <div className="bg-white/10 rounded-xl p-6">
-                  <p className="text-4xl font-bold mb-2">3-5%</p>
-                  <p className="text-blue-200 text-sm">Typical high-intent rate</p>
-                </div>
-                <div className="bg-white/10 rounded-xl p-6">
-                  <p className="text-4xl font-bold mb-2">30-50</p>
-                  <p className="text-blue-200 text-sm">Qualified leads per campaign</p>
-                </div>
-              </div>
+              <p className="text-blue-100 max-w-3xl mb-8 leading-relaxed">
+                The insight was simple: what if we could have all those conversations at once? Not blast emails. Not automated sequences. Real back-and-forth conversations that actually uncover who's ready to buy.
+              </p>
+              <p className="text-white font-medium">
+                That's what Grunt does. It has the conversations your team doesn't have time for, and surfaces the people who actually want to talk to you.
+              </p>
             </div>
           </section>
 
