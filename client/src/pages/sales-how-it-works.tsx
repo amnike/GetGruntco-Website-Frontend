@@ -101,7 +101,7 @@ function CampaignGoalTyping() {
         </div>
       </div>
       
-      <div className="space-y-2 max-h-24 overflow-y-auto">
+      <div className="space-y-2 max-h-32 overflow-y-auto">
         <AnimatePresence>
           {createdGoals.map((goal, i) => (
             <motion.div
@@ -199,7 +199,7 @@ function AgenticFlowVisualization() {
                 <Sparkles className="w-4 h-4 text-blue-600" />
                 <span className="text-xs font-medium text-blue-700">Digging deeper: Why browsers don't buy</span>
               </div>
-              <div className="space-y-2 h-36 overflow-y-auto">
+              <div className="space-y-2 h-48 overflow-y-auto">
                 {conversations.slice(0, conversationStep + 1).map((msg, i) => (
                   <motion.div
                     key={i}
