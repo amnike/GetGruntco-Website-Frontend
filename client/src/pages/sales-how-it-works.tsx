@@ -4,18 +4,19 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Users, ArrowRight, ArrowDown, MessageSquare, Zap, CheckCircle, XCircle, ShoppingCart, Send, Calendar, Sparkles, MessageCircle, RefreshCw } from "lucide-react";
+import { Users, ArrowRight, ArrowDown, MessageSquare, Zap, CheckCircle, XCircle, ShoppingCart, Send, Calendar, Sparkles, MessageCircle, RefreshCw, Lightbulb, TrendingUp } from "lucide-react";
+import { SiShopify, SiWoo, SiHubspot, SiSalesforce, SiStripe } from "react-icons/si";
 
-function DataSourcePill({ name, color, delay }: { name: string; color: string; delay: number }) {
+function BrandLogoPill({ name, Logo, bgColor, delay }: { name: string; Logo: any; bgColor: string; delay: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
       transition={{ delay, duration: 0.3 }}
-      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium ${color} shadow-sm`}
+      className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl ${bgColor} shadow-sm border border-gray-100`}
     >
-      <ShoppingCart className="w-4 h-4" />
-      {name}
+      <Logo className="w-5 h-5" />
+      <span className="text-xs font-medium text-gray-700">{name}</span>
     </motion.div>
   );
 }
@@ -34,6 +35,93 @@ function OutboundChannelPill({ name, icon: Icon, color, delay }: { name: string;
   );
 }
 
+function CampaignGoalTyping() {
+  const [currentGoalIndex, setCurrentGoalIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState("");
+  const [isTyping, setIsTyping] = useState(true);
+  const [createdGoals, setCreatedGoals] = useState<string[]>([]);
+  
+  const campaignGoals = [
+    "Find out why product xyz isn't selling",
+    "Why did 4 customers abandon cart yesterday?",
+    "What do customers think about the new landing page?",
+    "Where should I market product xyz based on visitor data?",
+  ];
+  
+  const goalColors = [
+    "bg-amber-50 text-amber-800 border-amber-200",
+    "bg-rose-50 text-rose-800 border-rose-200",
+    "bg-emerald-50 text-emerald-800 border-emerald-200",
+    "bg-violet-50 text-violet-800 border-violet-200",
+  ];
+
+  useEffect(() => {
+    if (currentGoalIndex >= campaignGoals.length) {
+      const resetTimer = setTimeout(() => {
+        setCreatedGoals([]);
+        setCurrentGoalIndex(0);
+        setDisplayedText("");
+        setIsTyping(true);
+      }, 3000);
+      return () => clearTimeout(resetTimer);
+    }
+
+    const currentGoal = campaignGoals[currentGoalIndex];
+    
+    if (isTyping && displayedText.length < currentGoal.length) {
+      const typingTimer = setTimeout(() => {
+        setDisplayedText(currentGoal.slice(0, displayedText.length + 1));
+      }, 40);
+      return () => clearTimeout(typingTimer);
+    } else if (isTyping && displayedText.length === currentGoal.length) {
+      const pauseTimer = setTimeout(() => {
+        setCreatedGoals(prev => [...prev, currentGoal]);
+        setIsTyping(false);
+      }, 500);
+      return () => clearTimeout(pauseTimer);
+    } else if (!isTyping) {
+      const nextTimer = setTimeout(() => {
+        setCurrentGoalIndex(prev => prev + 1);
+        setDisplayedText("");
+        setIsTyping(true);
+      }, 800);
+      return () => clearTimeout(nextTimer);
+    }
+  }, [displayedText, isTyping, currentGoalIndex]);
+
+  return (
+    <div className="space-y-3">
+      <div className="bg-gray-50 rounded-xl p-3 border border-gray-200">
+        <div className="flex items-start gap-2">
+          <MessageSquare className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />
+          <div className="flex-1 min-h-[20px]">
+            <span className="text-sm text-gray-700">{displayedText}</span>
+            {isTyping && currentGoalIndex < campaignGoals.length && (
+              <span className="inline-block w-0.5 h-4 bg-blue-500 animate-pulse ml-0.5"></span>
+            )}
+          </div>
+        </div>
+      </div>
+      
+      <div className="space-y-2">
+        <AnimatePresence>
+          {createdGoals.map((goal, i) => (
+            <motion.div
+              key={goal}
+              initial={{ opacity: 0, x: -20, scale: 0.9 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              className={`text-xs px-3 py-2 rounded-lg border ${goalColors[i % goalColors.length]}`}
+            >
+              {goal}
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
 function AgenticFlowVisualization() {
   const [activePhase, setActivePhase] = useState(0);
   const [conversationStep, setConversationStep] = useState(0);
@@ -48,15 +136,21 @@ function AgenticFlowVisualization() {
   useEffect(() => {
     const timer = setInterval(() => {
       setConversationStep(prev => (prev + 1) % 4);
-    }, 2000);
+    }, 2500);
     return () => clearInterval(timer);
   }, []);
 
   const conversations = [
-    { from: "grunt", text: "Hey Sarah! Noticed you left some items in your cart. Anything I can help with?" },
-    { from: "customer", text: "Yeah, I wasn't sure about the sizing" },
-    { from: "grunt", text: "Totally get it! Most customers find our medium fits like a large. Want me to send the size guide?" },
-    { from: "customer", text: "That would be great, thanks!" },
+    { from: "grunt", text: "Hey! Quick question - you checked out Product XYZ but didn't buy. What held you back?" },
+    { from: "customer", text: "The description said it was for pros, I'm just starting out" },
+    { from: "grunt", text: "Ah got it! Actually it's perfect for beginners too. What project are you working on?" },
+    { from: "customer", text: "Just learning the basics honestly" },
+  ];
+
+  const insights = [
+    { icon: Lightbulb, text: "74% said 'XYZ' positioning doesn't match their skill level", color: "text-amber-600 bg-amber-50" },
+    { icon: TrendingUp, text: "Customers want 'beginner-friendly' - same product, different language", color: "text-emerald-600 bg-emerald-50" },
+    { icon: CheckCircle, text: "Recommended: Update copy to emphasize 'easy to start'", color: "text-blue-600 bg-blue-50" },
   ];
 
   return (
@@ -86,25 +180,15 @@ function AgenticFlowVisualization() {
               <span>Data Sources</span>
             </div>
             <div className="flex flex-wrap gap-2">
-              <DataSourcePill name="Shopify" color="bg-green-100 text-green-700" delay={0} />
-              <DataSourcePill name="WooCommerce" color="bg-purple-100 text-purple-700" delay={0.1} />
-              <DataSourcePill name="HubSpot" color="bg-orange-100 text-orange-700" delay={0.2} />
-              <DataSourcePill name="Salesforce" color="bg-blue-100 text-blue-700" delay={0.3} />
-              <DataSourcePill name="Stripe" color="bg-indigo-100 text-indigo-700" delay={0.4} />
+              <BrandLogoPill name="Shopify" Logo={SiShopify} bgColor="bg-green-50" delay={0} />
+              <BrandLogoPill name="WooCommerce" Logo={SiWoo} bgColor="bg-purple-50" delay={0.1} />
+              <BrandLogoPill name="HubSpot" Logo={SiHubspot} bgColor="bg-orange-50" delay={0.2} />
+              <BrandLogoPill name="Salesforce" Logo={SiSalesforce} bgColor="bg-blue-50" delay={0.3} />
+              <BrandLogoPill name="Stripe" Logo={SiStripe} bgColor="bg-indigo-50" delay={0.4} />
             </div>
             <div className="pt-4 border-t border-gray-100">
-              <p className="text-xs text-gray-500">Stalled customers detected:</p>
-              <div className="mt-2 space-y-1">
-                <div className="text-xs bg-yellow-50 text-yellow-700 px-3 py-2 rounded-lg">
-                  <span className="font-medium">Sarah M.</span> - Cart abandoned 2 days ago
-                </div>
-                <div className="text-xs bg-yellow-50 text-yellow-700 px-3 py-2 rounded-lg">
-                  <span className="font-medium">Mike T.</span> - Browsing, no purchase in 5 visits
-                </div>
-                <div className="text-xs bg-yellow-50 text-yellow-700 px-3 py-2 rounded-lg">
-                  <span className="font-medium">Lisa K.</span> - Quote requested, went quiet
-                </div>
-              </div>
+              <p className="text-xs text-gray-500 font-medium mb-2">Campaign Goals</p>
+              <CampaignGoalTyping />
             </div>
           </div>
 
@@ -116,7 +200,7 @@ function AgenticFlowVisualization() {
             <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-200">
               <div className="flex items-center gap-2 mb-3">
                 <Sparkles className="w-4 h-4 text-blue-600" />
-                <span className="text-xs font-medium text-blue-700">Agentic Conversation Engine</span>
+                <span className="text-xs font-medium text-blue-700">Investigating: Why isn't XYZ selling?</span>
               </div>
               <div className="space-y-2 max-h-48 overflow-hidden">
                 {conversations.slice(0, conversationStep + 1).map((msg, i) => (
@@ -126,8 +210,8 @@ function AgenticFlowVisualization() {
                     animate={{ opacity: 1, y: 0 }}
                     className={`text-xs px-3 py-2 rounded-lg ${
                       msg.from === 'grunt' 
-                        ? 'bg-blue-600 text-white ml-0 mr-8' 
-                        : 'bg-white text-gray-700 ml-8 mr-0 border border-gray-200'
+                        ? 'bg-blue-600 text-white ml-0 mr-6' 
+                        : 'bg-white text-gray-700 ml-6 mr-0 border border-gray-200'
                     }`}
                   >
                     {msg.text}
@@ -137,7 +221,7 @@ function AgenticFlowVisualization() {
               <div className="mt-3 pt-3 border-t border-blue-200">
                 <p className="text-xs text-blue-600 flex items-center gap-1">
                   <RefreshCw className="w-3 h-3 animate-spin" />
-                  Running 347 conversations simultaneously
+                  Talking to 347 customers about this...
                 </p>
               </div>
             </div>
@@ -146,29 +230,26 @@ function AgenticFlowVisualization() {
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-sm font-medium text-gray-500 mb-4">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center ${activePhase === 3 ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-500'}`}>3</div>
-              <span>Outreach Channels</span>
+              <span>Campaign Results</span>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <OutboundChannelPill name="WhatsApp" icon={MessageCircle} color="bg-green-100 text-green-700" delay={0} />
-              <OutboundChannelPill name="SMS" icon={MessageSquare} color="bg-blue-100 text-blue-700" delay={0.1} />
-              <OutboundChannelPill name="Email" icon={Send} color="bg-purple-100 text-purple-700" delay={0.2} />
-              <OutboundChannelPill name="Messenger" icon={MessageCircle} color="bg-indigo-100 text-indigo-700" delay={0.3} />
+            <div className="space-y-2">
+              {insights.map((insight, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.2 }}
+                  className={`text-xs px-3 py-3 rounded-xl flex items-start gap-2 ${insight.color}`}
+                >
+                  <insight.icon className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                  <span>{insight.text}</span>
+                </motion.div>
+              ))}
             </div>
             <div className="pt-4 border-t border-gray-100">
-              <p className="text-xs text-gray-500">Re-engaged customers:</p>
-              <div className="mt-2 space-y-1">
-                <div className="text-xs bg-green-50 text-green-700 px-3 py-2 rounded-lg flex items-center gap-2">
-                  <CheckCircle className="w-3 h-3" />
-                  <span><span className="font-medium">Sarah M.</span> - Completed purchase</span>
-                </div>
-                <div className="text-xs bg-green-50 text-green-700 px-3 py-2 rounded-lg flex items-center gap-2">
-                  <CheckCircle className="w-3 h-3" />
-                  <span><span className="font-medium">Mike T.</span> - Booked demo call</span>
-                </div>
-                <div className="text-xs bg-blue-50 text-blue-700 px-3 py-2 rounded-lg flex items-center gap-2">
-                  <MessageCircle className="w-3 h-3" />
-                  <span><span className="font-medium">Lisa K.</span> - In conversation...</span>
-                </div>
+              <div className="flex flex-wrap gap-2">
+                <OutboundChannelPill name="WhatsApp" icon={MessageCircle} color="bg-green-100 text-green-700" delay={0} />
+                <OutboundChannelPill name="SMS" icon={MessageSquare} color="bg-blue-100 text-blue-700" delay={0.1} />
               </div>
             </div>
           </div>
