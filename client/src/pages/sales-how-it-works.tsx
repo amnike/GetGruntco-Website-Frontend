@@ -2,7 +2,7 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Users, ArrowRight, ArrowDown, MessageSquare, Zap, CheckCircle, XCircle, ShoppingCart, Send, Calendar, Sparkles, MessageCircle, RefreshCw, Lightbulb, TrendingUp } from "lucide-react";
 import { SiShopify, SiWoo, SiHubspot, SiSalesforce } from "react-icons/si";
@@ -123,6 +123,7 @@ function CampaignGoalTyping() {
 function AgenticFlowVisualization() {
   const [activePhase, setActivePhase] = useState(0);
   const [conversationStep, setConversationStep] = useState(0);
+  const convoRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
     const timer = setInterval(() => {
@@ -137,6 +138,12 @@ function AgenticFlowVisualization() {
     }, 2500);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (convoRef.current) {
+      convoRef.current.scrollTop = convoRef.current.scrollHeight;
+    }
+  }, [conversationStep]);
 
   const conversations = [
     { from: "grunt", text: "Hey! You spent a while looking at the leather weekender bag. What was going through your mind?" },
@@ -199,7 +206,7 @@ function AgenticFlowVisualization() {
                 <Sparkles className="w-4 h-4 text-blue-600" />
                 <span className="text-xs font-medium text-blue-700">Digging deeper: Why browsers don't buy</span>
               </div>
-              <div className="space-y-2 h-48 overflow-y-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+              <div ref={convoRef} className="space-y-2 h-48 overflow-y-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
                 {conversations.slice(0, conversationStep + 1).map((msg, i) => (
                   <motion.div
                     key={i}
@@ -214,7 +221,6 @@ function AgenticFlowVisualization() {
                     {msg.text}
                   </motion.div>
                 ))}
-                <div className="h-0" ref={(el) => el?.scrollIntoView({ behavior: 'smooth' })} />
               </div>
               <div className="mt-3 pt-3 border-t border-blue-200">
                 <p className="text-xs text-blue-600 flex items-center gap-1">
@@ -308,6 +314,7 @@ function SimpleFlowDiagram() {
 
 function ConversationExample() {
   const [step, setStep] = useState(0);
+  const chatRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
     const timer = setInterval(() => {
@@ -315,6 +322,12 @@ function ConversationExample() {
     }, 3500);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (chatRef.current) {
+      chatRef.current.scrollTop = chatRef.current.scrollHeight;
+    }
+  }, [step]);
 
   const messages = [
     { from: "grunt", text: "It fits perfectly as a carry-on! Most customers use it for 3-4 day trips." },
@@ -340,7 +353,7 @@ function ConversationExample() {
         </span>
       </div>
       
-      <div className="space-y-3 h-64 overflow-y-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+      <div ref={chatRef} className="space-y-3 h-64 overflow-y-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
         {messages.slice(0, step + 1).map((msg, i) => (
           <motion.div
             key={i}
@@ -360,7 +373,6 @@ function ConversationExample() {
             )}
           </motion.div>
         ))}
-        <div className="h-0" ref={(el) => el?.scrollIntoView({ behavior: 'smooth' })} />
       </div>
       
       <div className="mt-5 pt-4 border-t border-gray-100">
