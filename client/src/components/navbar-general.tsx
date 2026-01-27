@@ -49,7 +49,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               onMouseLeave={() => setIsSalesDropdownOpen(false)}
             >
               <Link href="/sales" className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium">
-                <Users className="w-4 h-4 text-blue-600" />
                 <span>For Sales Teams</span>
                 <ChevronDown className="w-4 h-4" />
               </Link>
@@ -96,7 +95,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               onMouseLeave={() => setIsMarketingDropdownOpen(false)}
             >
               <Link href="/marketing" className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium">
-                <Megaphone className="w-4 h-4 text-purple-600" />
                 <span>For Marketing Teams</span>
                 <ChevronDown className="w-4 h-4" />
               </Link>
@@ -139,11 +137,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             {/* Case Studies */}
             <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
               Case Studies
-            </Link>
-
-            {/* Integrations */}
-            <Link href="/integrations" className="text-gray-700 hover:text-gray-900 font-medium">
-              Integrations
             </Link>
           </div>
           
