@@ -27,7 +27,7 @@ export default function CaseStudySagicor() {
             Sagicor Bank
           </h1>
           <p className="text-xl text-gray-500 max-w-2xl">
-            How a Caribbean bank converted 23,000 pre-approved credit offers into $47M in new loan originations using AI-powered conversations.
+            How a Caribbean bank converted 12,000 pre-approved credit offers into $18M in new loan originations using AI-powered conversations.
           </p>
         </div>
       </section>
@@ -53,14 +53,14 @@ export default function CaseStudySagicor() {
               Caribbean, had a problem every bank wishes they had: too many pre-approved customers not taking their offers.
             </p>
             <p className="text-gray-600 leading-relaxed mb-4">
-              Their data science team had identified 23,000 existing customers pre-approved for personal loans, credit 
+              Their data science team had identified 12,000 existing customers pre-approved for personal loans, credit 
               cards, or credit line increases. The offers were sitting in customer portals, sent via email, even mailed 
-              physically. Conversion rate: 2.3%.
+              physically. Conversion rate: 2.8%.
             </p>
             <p className="text-gray-600 leading-relaxed">
               The challenge wasn't qualification — these customers were already approved. The challenge was activation. 
-              Their call center couldn't handle 23,000 outbound calls, customers weren't answering unknown numbers, 
-              and email open rates sat at just 11%. They were leaving tens of millions on the table.
+              Their call center couldn't handle 12,000 outbound calls, customers weren't answering unknown numbers, 
+              and email open rates sat at just 11%. They were leaving millions on the table.
             </p>
           </div>
         </div>
@@ -123,15 +123,11 @@ export default function CaseStudySagicor() {
               The conversations revealed something the bank hadn't considered: <strong>customers didn't believe the offers were real</strong>. 
               Years of phishing scams had trained them to ignore messages about pre-approved credit.
             </p>
-            <p className="text-gray-600 leading-relaxed mb-4">
-              When the AI asked why they hadn't activated their $15,000 pre-approved loan, response after response 
-              revealed the same pattern: skepticism. Customers thought the offers were scams — years of phishing attempts 
-              had trained them to ignore legitimate messages about pre-approved credit.
-            </p>
             <p className="text-gray-600 leading-relaxed">
-              The AI learned to proactively address trust concerns — referencing the last four digits of account numbers, 
-              recent transactions, and inviting customers to verify through the official app before proceeding. Once trust 
-              was established, customers were eager to activate offers they'd previously dismissed.
+              When the AI asked why they hadn't activated their pre-approved loan, response after response 
+              revealed the same pattern: skepticism. Customers assumed the offers were too good to be true, or simply 
+              didn't realize they'd been approved. A conversational approach cut through the noise where emails and 
+              letters had failed.
             </p>
           </div>
         </div>
@@ -142,31 +138,29 @@ export default function CaseStudySagicor() {
           <h2 className="text-2xl font-semibold text-gray-900 mb-6" style={{ fontFamily: 'Georgia, serif' }}>The Results</h2>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
             <div className="text-center p-6 bg-[#f8f6f1] rounded-xl">
-              <div className="text-4xl font-bold text-amber-600 mb-2">$47M</div>
+              <div className="text-4xl font-bold text-amber-600 mb-2">$18M</div>
               <div className="text-sm text-gray-500">New loan originations</div>
             </div>
             <div className="text-center p-6 bg-[#f8f6f1] rounded-xl">
-              <div className="text-4xl font-bold text-amber-600 mb-2">14.2%</div>
-              <div className="text-sm text-gray-500">Conversion rate (vs 2.3%)</div>
+              <div className="text-4xl font-bold text-amber-600 mb-2">11.4%</div>
+              <div className="text-sm text-gray-500">Conversion rate (vs 2.8%)</div>
             </div>
             <div className="text-center p-6 bg-[#f8f6f1] rounded-xl">
-              <div className="text-4xl font-bold text-amber-600 mb-2">23,000</div>
+              <div className="text-4xl font-bold text-amber-600 mb-2">12,000</div>
               <div className="text-sm text-gray-500">Customers reached</div>
             </div>
             <div className="text-center p-6 bg-[#f8f6f1] rounded-xl">
-              <div className="text-4xl font-bold text-amber-600 mb-2">6 weeks</div>
+              <div className="text-4xl font-bold text-amber-600 mb-2">8 weeks</div>
               <div className="text-sm text-gray-500">Campaign duration</div>
             </div>
           </div>
           <p className="text-gray-600 leading-relaxed mb-4">
-            Over six weeks, Grunt reached all 23,000 pre-approved customers. 67% responded to the WhatsApp outreach — 
-            6x higher than email. 3,266 customers activated their offers, generating $47M in new loan originations.
+            Over eight weeks, Grunt reached all 12,000 pre-approved customers. 58% responded to the WhatsApp outreach — 
+            5x higher than email. 1,368 customers activated their offers, generating $18M in new loan originations.
           </p>
           <p className="text-gray-600 leading-relaxed">
-            But the impact went beyond immediate revenue. Sagicor now understood <em>why</em> their offers weren't converting. 
-            They redesigned their verification process, added trust signals to their communications, and saw organic 
-            conversion rates increase 34% even without AI outreach. The key insight: customers trusted a conversation 
-            more than a letter.
+            The key insight: customers trusted a conversation more than a letter. Many simply hadn't realized they 
+            were pre-approved, or assumed the offers weren't meant for them. A personal touch made all the difference.
           </p>
         </div>
       </section>
