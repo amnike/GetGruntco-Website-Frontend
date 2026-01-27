@@ -27,7 +27,7 @@ export default function CaseStudySagicor() {
             Sagicor Bank
           </h1>
           <p className="text-xl text-gray-500 max-w-2xl">
-            How a Caribbean bank converted pre-approved credit offers into $8.2M in new loan originations using AI-powered conversations.
+            How a Caribbean bank converted pre-approved credit offers into $2.8M in new activations using AI-powered conversations.
           </p>
         </div>
       </section>
@@ -138,8 +138,8 @@ export default function CaseStudySagicor() {
           <h2 className="text-2xl font-semibold text-gray-900 mb-6" style={{ fontFamily: 'Georgia, serif' }}>The Results</h2>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
             <div className="text-center p-6 bg-[#f8f6f1] rounded-xl">
-              <div className="text-4xl font-bold text-amber-600 mb-2">$8.2M</div>
-              <div className="text-sm text-gray-500">New loan originations</div>
+              <div className="text-4xl font-bold text-amber-600 mb-2">$2.8M</div>
+              <div className="text-sm text-gray-500">New credit activated</div>
             </div>
             <div className="text-center p-6 bg-[#f8f6f1] rounded-xl">
               <div className="text-4xl font-bold text-amber-600 mb-2">9.2%</div>
@@ -156,8 +156,8 @@ export default function CaseStudySagicor() {
           </div>
           <p className="text-gray-600 leading-relaxed mb-4">
             Over eight weeks, Grunt reached all 12,000 pre-approved customers. 52% responded to the WhatsApp outreach — 
-            4x higher than email. 1,104 customers activated their offers, generating $8.2M in new loan originations 
-            with an average offer value of $7,400.
+            4x higher than email. 1,104 customers activated their offers, generating $2.8M in new credit activations 
+            with an average offer value of $2,500.
           </p>
           <p className="text-gray-600 leading-relaxed">
             The key insight: customers trusted a conversation more than a letter. Many simply hadn't realized they 
