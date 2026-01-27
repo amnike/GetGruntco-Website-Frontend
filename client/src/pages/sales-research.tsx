@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ConsultationModal } from "@/components/consultation-modal";
 import { AgentConversationDemo } from "@/components/agent-conversation-demo";
 import { MarketingCampaignMockup } from "@/components/marketing-campaign-mockup";
-import { SDRCommandMockup } from "@/components/sdr-command-mockup";
+import { SDRSimpleMockup } from "@/components/sdr-simple-mockup";
 import { ArrowRight } from "lucide-react";
 import decathlonLogo from "@assets/logo-decathlon_1769455711249.png";
 import femsaLogo from "@assets/logo-femsa_1769455714789.png";
@@ -190,9 +190,7 @@ export default function SalesResearch() {
         <div className="max-w-6xl mx-auto overflow-hidden">
           <div className="grid lg:grid-cols-[1.5fr,1fr] gap-10 items-center overflow-hidden">
             <div className="order-2 lg:order-1 min-w-0 overflow-hidden">
-              <div className="origin-top-left transform scale-[0.65] lg:scale-[0.7] xl:scale-[0.75]" style={{ width: '140%' }}>
-                <SDRCommandMockup />
-              </div>
+              <SDRSimpleMockup />
             </div>
             <div className="order-1 lg:order-2 space-y-5">
               <div>

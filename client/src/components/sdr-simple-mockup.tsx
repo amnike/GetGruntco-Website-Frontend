@@ -1,0 +1,264 @@
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Send, Users, MessageSquare, BarChart3, Settings, Paperclip, Search, Radio, Zap } from "lucide-react";
+
+type Contact = {
+  name: string;
+  company: string;
+  status: "pending" | "high_intent" | "action";
+};
+
+const contacts: Contact[] = [
+  { name: "Mike Thompson", company: "Heartland Payment", status: "pending" },
+  { name: "Sarah Mitchell", company: "Greenlight Financial", status: "pending" },
+  { name: "David Chen", company: "TrustBank Midwest", status: "pending" },
+  { name: "Jennifer Walsh", company: "Cornerstone Credit", status: "pending" },
+  { name: "Brian Foster", company: "Summit Payments", status: "pending" },
+  { name: "Lisa Rodriguez", company: "Bluestone Finance", status: "pending" },
+  { name: "Kevin O'Brien", company: "Clearpath Solutions", status: "pending" },
+  { name: "Amanda Price", company: "Riverfront Banking", status: "pending" },
+  { name: "Robert Kim", company: "Pacific Coast Pay", status: "pending" },
+  { name: "Michelle Adams", company: "Gateway Merchant", status: "pending" },
+];
+
+const HIGH_INTENT_ROWS = [0, 2, 5, 8];
+
+type Message = {
+  id: string;
+  from: "human" | "agent";
+  content: string;
+  time: string;
+};
+
+export function SDRSimpleMockup() {
+  const [visibleMessages, setVisibleMessages] = useState<Message[]>([]);
+  const [typingText, setTypingText] = useState("");
+  const [isAgentTyping, setIsAgentTyping] = useState(false);
+  const [highlightedRows, setHighlightedRows] = useState<number[]>([]);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const userScrolledRef = useRef(false);
+
+  const scrollToBottom = () => {
+    if (!userScrolledRef.current && messagesContainerRef.current) {
+      messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
+    }
+  };
+
+  const handleScroll = () => {
+    if (messagesContainerRef.current) {
+      const { scrollTop, scrollHeight, clientHeight } = messagesContainerRef.current;
+      userScrolledRef.current = scrollHeight - scrollTop - clientHeight > 50;
+    }
+  };
+
+  useEffect(() => {
+    const messages: Message[] = [
+      { id: "1", from: "agent", content: "Hey! I'm ready to help. What would you like me to do?", time: "10:33 AM" },
+      { id: "2", from: "human", content: "We sell payment processing software. Reach out to these CFOs and find out who's unhappy with their current processor.", time: "10:34 AM" },
+      { id: "3", from: "agent", content: "Got it! I'll qualify these leads and flag high-intent prospects.", time: "10:34 AM" },
+    ];
+
+    let cancelled = false;
+
+    const runAnimation = async () => {
+      await new Promise(r => setTimeout(r, 800));
+      if (cancelled) return;
+
+      for (let i = 0; i < messages.length; i++) {
+        if (cancelled) return;
+        
+        if (messages[i].from === "agent") {
+          setIsAgentTyping(true);
+          await new Promise(r => setTimeout(r, 1200));
+          if (cancelled) return;
+          setIsAgentTyping(false);
+        }
+
+        setVisibleMessages(prev => [...prev, messages[i]]);
+        scrollToBottom();
+        await new Promise(r => setTimeout(r, 1500));
+      }
+
+      await new Promise(r => setTimeout(r, 800));
+      if (cancelled) return;
+
+      for (const rowIdx of HIGH_INTENT_ROWS) {
+        if (cancelled) return;
+        setHighlightedRows(prev => [...prev, rowIdx]);
+        await new Promise(r => setTimeout(r, 400));
+      }
+
+      await new Promise(r => setTimeout(r, 1500));
+      if (cancelled) return;
+
+      const userMessage = "Focus on fees and integration problems.";
+      for (let i = 0; i <= userMessage.length; i++) {
+        if (cancelled) return;
+        setTypingText(userMessage.slice(0, i));
+        await new Promise(r => setTimeout(r, 40));
+      }
+    };
+
+    runAnimation();
+    return () => { cancelled = true; };
+  }, []);
+
+  return (
+    <div style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
+      <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 flex flex-col md:flex-row h-auto md:h-[400px] md:max-w-2xl mx-auto md:mx-0" style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
+        {/* Sidebar - Hidden on mobile */}
+        <div className="hidden md:flex bg-white border-r border-gray-200 flex-col items-center py-3 gap-2 flex-shrink-0" style={{ width: '40px' }}>
+          <div className="w-6 h-6 rounded-md bg-emerald-600 flex items-center justify-center">
+            <Zap className="w-3 h-3 text-white" />
+          </div>
+          <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+            <MessageSquare className="w-3 h-3" />
+          </div>
+          <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+            <BarChart3 className="w-3 h-3" />
+          </div>
+          <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+            <Users className="w-3 h-3" />
+          </div>
+          <div className="mt-auto">
+            <div className="w-6 h-6 rounded-md bg-gray-100 flex items-center justify-center text-gray-400">
+              <Settings className="w-3 h-3" />
+            </div>
+          </div>
+        </div>
+
+        {/* Left Panel - Chat */}
+        <div className="bg-[#faf9f7] border-b md:border-b-0 md:border-r border-gray-200 flex flex-col p-2.5 h-[280px] md:h-auto overflow-hidden min-w-0 w-full md:w-[280px] md:flex-shrink-0">
+          <div className="flex items-center gap-2 mb-2 pb-2 border-b border-gray-200">
+            <div className="w-6 h-6 rounded-md bg-emerald-100 flex items-center justify-center">
+              <Zap className="w-3 h-3 text-emerald-600" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-1.5">
+                <h3 className="text-[11px] font-semibold text-gray-900 truncate">Q4 Outbound Campaign</h3>
+                <span className="flex items-center gap-0.5 text-[8px] text-green-600 bg-green-50 px-1 py-0.5 rounded-full">
+                  <Radio className="w-2 h-2" />
+                  Live
+                </span>
+              </div>
+              <p className="text-[9px] text-gray-500 truncate">Payment Software • CFO Outreach</p>
+            </div>
+          </div>
+
+          <div 
+            ref={messagesContainerRef}
+            onScroll={handleScroll}
+            className="flex-1 space-y-2.5 overflow-y-auto overflow-x-hidden min-h-0 max-h-full w-full"
+          >
+            <AnimatePresence mode="popLayout">
+              {visibleMessages.map((msg) => (
+                <motion.div
+                  key={msg.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="w-full overflow-hidden"
+                >
+                  {msg.from === "agent" ? (
+                    <>
+                      <div className="bg-purple-100 text-gray-800 rounded-2xl rounded-tl-sm p-2.5" style={{ maxWidth: '100%', wordWrap: 'break-word', overflowWrap: 'break-word' }}>
+                        <p className="text-[11px] leading-relaxed" style={{ wordBreak: 'break-word', overflowWrap: 'break-word', whiteSpace: 'normal' }}>{msg.content}</p>
+                      </div>
+                      <p className="text-[9px] text-gray-400 mt-0.5">{msg.time}</p>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex justify-end">
+                        <div className="bg-emerald-500 text-white rounded-2xl rounded-tr-sm p-2.5" style={{ maxWidth: '95%', wordWrap: 'break-word', overflowWrap: 'break-word' }}>
+                          <p className="text-[11px] leading-relaxed" style={{ wordBreak: 'break-word', overflowWrap: 'break-word', whiteSpace: 'normal' }}>{msg.content}</p>
+                        </div>
+                      </div>
+                      <p className="text-[9px] text-gray-400 text-right mt-0.5">{msg.time}</p>
+                    </>
+                  )}
+                </motion.div>
+              ))}
+            </AnimatePresence>
+
+            {isAgentTyping && (
+              <div className="bg-purple-100 rounded-2xl rounded-tl-sm px-3 py-2 inline-block">
+                <div className="flex gap-1">
+                  <motion.div className="w-1.5 h-1.5 rounded-full bg-purple-400" animate={{ y: [0, -3, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: 0 }} />
+                  <motion.div className="w-1.5 h-1.5 rounded-full bg-purple-400" animate={{ y: [0, -3, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: 0.15 }} />
+                  <motion.div className="w-1.5 h-1.5 rounded-full bg-purple-400" animate={{ y: [0, -3, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: 0.3 }} />
+                </div>
+              </div>
+            )}
+            <div ref={messagesEndRef} />
+          </div>
+
+          <div className="mt-2">
+            <div className="bg-white rounded-xl border border-gray-200 px-2.5 py-1.5 flex items-start gap-2">
+              <p className="flex-1 text-[11px] text-gray-800 min-w-0" style={{ wordBreak: 'break-word', overflowWrap: 'break-word', whiteSpace: 'pre-wrap' }}>
+                {typingText || <span className="text-gray-400">Give instructions to your SDR agent...</span>}
+                {typingText && <motion.span className="inline-block w-0.5 h-3 bg-gray-800 ml-0.5 align-middle" animate={{ opacity: [1, 0] }} transition={{ duration: 0.5, repeat: Infinity }} />}
+              </p>
+              <button className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0">
+                <Paperclip className="w-3 h-3 text-gray-500" />
+              </button>
+              <button className="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                <Send className="w-3 h-3 text-white" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Panel - Contacts Table */}
+        <div className="flex flex-1 flex-col bg-white min-h-[280px] md:min-h-0 md:h-auto">
+          <div className="px-2.5 py-2 border-b border-gray-200 flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5 text-gray-500" />
+              <span className="text-[11px] font-medium text-gray-900">Contacts</span>
+              <span className="text-[9px] text-gray-500 bg-gray-100 px-1 py-0.5 rounded">100</span>
+            </div>
+            <div className="relative">
+              <Search className="absolute left-1.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5 text-gray-400" />
+              <input className="w-20 pl-5 pr-1.5 py-0.5 text-[9px] border border-gray-200 rounded bg-gray-50" placeholder="Search..." />
+            </div>
+          </div>
+
+          <div className="flex-1 overflow-auto">
+            <table className="w-full text-[9px]">
+              <thead className="bg-gray-50 sticky top-0">
+                <tr className="text-left text-gray-500">
+                  <th className="px-2 py-1.5 font-medium">Name</th>
+                  <th className="px-2 py-1.5 font-medium">Company</th>
+                  <th className="px-2 py-1.5 font-medium">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {contacts.map((contact, i) => (
+                  <motion.tr
+                    key={i}
+                    className={`border-b border-gray-100 ${highlightedRows.includes(i) ? "bg-green-50" : ""}`}
+                    animate={{ backgroundColor: highlightedRows.includes(i) ? "#f0fdf4" : "#ffffff" }}
+                  >
+                    <td className="px-2 py-1 text-gray-900">{contact.name}</td>
+                    <td className="px-2 py-1 text-gray-600">{contact.company}</td>
+                    <td className="px-2 py-1">
+                      {highlightedRows.includes(i) ? (
+                        <span className="text-green-600 bg-green-100 px-1 py-0.5 rounded text-[8px]">High Intent</span>
+                      ) : (
+                        <span className="text-gray-500 bg-gray-100 px-1 py-0.5 rounded text-[8px]">Pending</span>
+                      )}
+                    </td>
+                  </motion.tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="px-2 py-1.5 border-t border-gray-200 bg-gray-50 flex items-center justify-between text-[9px]">
+            <span className="text-gray-500"><strong className="text-gray-900">{highlightedRows.length}</strong> high intent</span>
+            <span className="text-gray-500">Avg: <strong className="text-gray-900">3.5 min</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
