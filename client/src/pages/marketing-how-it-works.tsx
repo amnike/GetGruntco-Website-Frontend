@@ -2,7 +2,7 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Megaphone, ArrowRight, ArrowDown, CheckCircle, XCircle, Lightbulb, Target, Users, Sparkles, TrendingUp, ShoppingCart, MessageCircle, Send, MessageSquare, RefreshCw, Heart } from "lucide-react";
 
@@ -37,6 +37,7 @@ function OutboundChannelPill({ name, icon: Icon, color, delay }: { name: string;
 function AgenticResearchFlow() {
   const [activePhase, setActivePhase] = useState(0);
   const [conversationStep, setConversationStep] = useState(0);
+  const convoRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
     const timer = setInterval(() => {
@@ -51,6 +52,12 @@ function AgenticResearchFlow() {
     }, 2500);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (convoRef.current) {
+      convoRef.current.scrollTop = convoRef.current.scrollHeight;
+    }
+  }, [conversationStep]);
 
   const conversations = [
     { from: "grunt", text: "Hey! Thanks for being a customer. Quick question - what made you choose us over other options?" },
@@ -117,7 +124,7 @@ function AgenticResearchFlow() {
                 <Sparkles className="w-4 h-4 text-purple-600" />
                 <span className="text-xs font-medium text-purple-700">Research Conversations</span>
               </div>
-              <div className="space-y-2 max-h-48 overflow-hidden">
+              <div ref={convoRef} className="space-y-2 h-48 overflow-y-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
                 {conversations.slice(0, conversationStep + 1).map((msg, i) => (
                   <motion.div
                     key={i}
@@ -228,52 +235,79 @@ function SimpleFlowDiagram() {
 
 function ConversationExample() {
   const [step, setStep] = useState(0);
+  const chatRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
     const timer = setInterval(() => {
       setStep(prev => (prev + 1) % 6);
-    }, 2500);
+    }, 3500);
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    if (chatRef.current) {
+      chatRef.current.scrollTop = chatRef.current.scrollHeight;
+    }
+  }, [step]);
+
   const messages = [
     { from: "grunt", text: "Hey! I saw you cancelled last week. Totally understand - but I'm curious what happened?" },
-    { from: "customer", text: "The mobile app kept crashing and I couldn't do anything on my phone" },
+    { from: "customer", name: "Alex", text: "The mobile app kept crashing and I couldn't do anything on my phone" },
     { from: "grunt", text: "Ugh, that's frustrating. Was that the main issue or were there other things?" },
-    { from: "customer", text: "Also the pricing went up and I wasn't using enough features to justify it" },
+    { from: "customer", name: "Alex", text: "Also the pricing went up and I wasn't using enough features to justify it" },
     { from: "grunt", text: "Got it. If the mobile experience improved and we had a lighter plan, would you consider coming back?" },
-    { from: "customer", text: "Honestly, yes. I liked the product otherwise" },
+    { from: "customer", name: "Alex", text: "Honestly, yes. I liked the product otherwise" },
   ];
 
   return (
-    <div className="bg-gray-900 rounded-2xl p-6 text-white">
-      <div className="flex items-center gap-2 mb-4">
-        <MessageCircle className="w-5 h-5 text-purple-400" />
-        <span className="text-sm font-medium">Churned Customer Conversation</span>
-        <span className="text-xs text-gray-500 ml-auto">5 min ago</span>
+    <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-5 max-w-md">
+      <div className="flex items-center gap-3 mb-6">
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded-full bg-red-400"></div>
+          <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+          <div className="w-3 h-3 rounded-full bg-green-400"></div>
+        </div>
+        <span className="text-sm font-medium text-gray-700">Research Agent</span>
+        <span className="flex items-center gap-1 text-xs text-green-600">
+          <span className="w-2 h-2 rounded-full bg-green-500"></span>
+          Live
+        </span>
       </div>
-      <div className="space-y-3 min-h-[200px]">
+      
+      <div ref={chatRef} className="space-y-3 h-64 overflow-y-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
         {messages.slice(0, step + 1).map((msg, i) => (
           <motion.div
             key={i}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`text-sm px-4 py-3 rounded-2xl ${
-              msg.from === 'grunt' 
-                ? 'bg-purple-600 text-white mr-12' 
-                : 'bg-gray-700 text-gray-100 ml-12'
-            }`}
           >
-            {msg.text}
+            {msg.from === 'grunt' ? (
+              <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
+                <span className="text-xs font-medium text-purple-600 mb-1 block">Grunt AI</span>
+                <p className="text-sm text-gray-800">{msg.text}</p>
+              </div>
+            ) : (
+              <div className="bg-gray-800 rounded-xl p-3 ml-6">
+                <span className="text-xs text-gray-400 mb-1 block">{msg.name}</span>
+                <p className="text-sm text-white">{msg.text}</p>
+              </div>
+            )}
           </motion.div>
         ))}
       </div>
-      <div className="mt-4 pt-4 border-t border-gray-700 flex items-center justify-between">
-        <span className="text-xs text-gray-500">Insight captured</span>
-        <span className="text-xs text-purple-400 flex items-center gap-1">
-          <Lightbulb className="w-3 h-3" />
-          Mobile + pricing = churn driver
-        </span>
+      
+      <div className="mt-5 pt-4 border-t border-gray-100">
+        {step >= 5 ? (
+          <span className="text-sm text-purple-600 flex items-center gap-2">
+            <Lightbulb className="w-4 h-4" />
+            Insight: Mobile + pricing = churn driver
+          </span>
+        ) : (
+          <div className="flex items-center justify-between text-gray-400">
+            <span className="text-sm">Agent is learning...</span>
+            <Send className="w-4 h-4" />
+          </div>
+        )}
       </div>
     </div>
   );
