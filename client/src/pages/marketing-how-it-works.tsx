@@ -276,7 +276,7 @@ function AgenticResearchFlow() {
           </div>
         </div>
 
-        <div className="lg:hidden h-[380px] overflow-hidden">
+        <div className="lg:hidden h-[480px] overflow-hidden">
           <AnimatePresence mode="wait">
             {mobilePhase === 0 && (
               <motion.div
@@ -284,7 +284,7 @@ function AgenticResearchFlow() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="h-[360px] overflow-y-auto scrollbar-hide"
+                className="h-[460px] overflow-y-auto scrollbar-hide"
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
                 <div className="flex items-center gap-2 text-sm font-medium text-gray-500 mb-4">
@@ -310,7 +310,7 @@ function AgenticResearchFlow() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="h-[360px] overflow-y-auto scrollbar-hide"
+                className="h-[460px] overflow-y-auto scrollbar-hide"
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
                 <div className="flex items-center gap-2 text-sm font-medium text-gray-500 mb-4">
@@ -360,7 +360,7 @@ function AgenticResearchFlow() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="h-[360px]"
+                className="h-[460px]"
               >
                 <div className="flex items-center gap-2 text-sm font-medium text-gray-500 mb-4">
                   <div className="w-8 h-8 rounded-full flex items-center justify-center bg-purple-600 text-white">3</div>
