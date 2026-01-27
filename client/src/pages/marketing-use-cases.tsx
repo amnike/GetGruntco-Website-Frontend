@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Megaphone, ShoppingBag, Rocket, RefreshCw, Target, Sparkles, ArrowRight, CheckCircle, AlertTriangle, Lightbulb, TrendingUp, Zap, BarChart3 } from "lucide-react";
+import { Megaphone, ShoppingBag, Rocket, RefreshCw, Target, Sparkles, ArrowRight, CheckCircle, AlertTriangle, Lightbulb, TrendingUp, Zap, MessageCircle, Users } from "lucide-react";
 
 function UseCaseCard({ 
   icon: Icon, 
@@ -84,44 +84,39 @@ function UseCaseCard({
   );
 }
 
-function MiniInsightsDemo() {
+function MiniConversationDemo() {
   const [step, setStep] = useState(0);
   
   useEffect(() => {
     const timer = setInterval(() => {
-      setStep(prev => (prev + 1) % 5);
-    }, 1500);
+      setStep(prev => (prev + 1) % 4);
+    }, 2000);
     return () => clearInterval(timer);
   }, []);
 
-  const insights = [
-    { text: "Analyzing 4,018 responses", status: "pending" },
-    { text: "Sentiment: Mixed → Transparency", status: "active" },
-    { text: "Key theme: 'Where does it come from?'", status: "found" },
-    { text: "Opportunity: Story-based messaging", status: "insight" },
-    { text: "→ Positioning recommendation", status: "action" },
+  const flow = [
+    { icon: Users, text: "Customer: Just purchased", color: "bg-green-100 text-green-700" },
+    { icon: MessageCircle, text: "Grunt: 'What made you choose us?'", color: "bg-purple-100 text-purple-700" },
+    { icon: MessageCircle, text: "Customer: 'The video tutorials!'", color: "bg-gray-100 text-gray-700" },
+    { icon: Lightbulb, text: "Insight: Lead with tutorials", color: "bg-yellow-100 text-yellow-700" },
   ];
 
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
       <div className="flex items-center gap-2 mb-4">
-        <BarChart3 className="w-4 h-4 text-purple-600" />
-        <span className="text-xs font-medium text-gray-600">Insight Engine</span>
+        <MessageCircle className="w-4 h-4 text-purple-600" />
+        <span className="text-xs font-medium text-gray-600">Live Research</span>
       </div>
       <div className="space-y-2">
-        {insights.slice(0, step + 1).map((insight, i) => (
+        {flow.slice(0, step + 1).map((item, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
-            className={`text-xs px-3 py-2 rounded-lg flex items-center justify-between ${
-              i === step ? 'bg-purple-50 text-purple-700 border border-purple-200' : 
-              i < step ? 'bg-gray-50 text-gray-600' : ''
-            }`}
+            className={`text-xs px-3 py-2 rounded-lg flex items-center gap-2 ${item.color}`}
           >
-            <span>{insight.text}</span>
-            {i < step && <CheckCircle className="w-3 h-3 text-green-500" />}
-            {i === step && <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>}
+            <item.icon className="w-3 h-3" />
+            <span>{item.text}</span>
           </motion.div>
         ))}
       </div>
@@ -149,7 +144,7 @@ function FounderStory() {
           </div>
         </div>
         <div className="lg:col-span-2">
-          <MiniInsightsDemo />
+          <MiniConversationDemo />
         </div>
       </div>
     </div>

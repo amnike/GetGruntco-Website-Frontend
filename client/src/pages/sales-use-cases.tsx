@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Users, Building2, Briefcase, Landmark, Heart, ArrowRight, CheckCircle, TrendingUp, AlertTriangle, Zap, Target, Database, Filter, Sparkles, Calendar } from "lucide-react";
+import { Users, Building2, Briefcase, Landmark, Heart, ArrowRight, CheckCircle, TrendingUp, AlertTriangle, Zap, Target, MessageCircle, ShoppingCart, Send } from "lucide-react";
 
 function UseCaseCard({ 
   icon: Icon, 
@@ -84,44 +84,39 @@ function UseCaseCard({
   );
 }
 
-function MiniPipelineDemo() {
+function MiniConversationDemo() {
   const [step, setStep] = useState(0);
   
   useEffect(() => {
     const timer = setInterval(() => {
-      setStep(prev => (prev + 1) % 5);
-    }, 1500);
+      setStep(prev => (prev + 1) % 4);
+    }, 2000);
     return () => clearInterval(timer);
   }, []);
 
-  const leads = [
-    { name: "2,847 raw leads", status: "pending" },
-    { name: "Processing...", status: "active" },
-    { name: "143 high-intent", status: "filtered" },
-    { name: "89 ready now", status: "ready" },
-    { name: "→ Your calendar", status: "booked" },
+  const flow = [
+    { icon: ShoppingCart, text: "Shopify: Cart abandoned", color: "bg-yellow-100 text-yellow-700" },
+    { icon: MessageCircle, text: "Grunt: 'Hey, need help?'", color: "bg-blue-100 text-blue-700" },
+    { icon: MessageCircle, text: "Customer: 'Sizing question'", color: "bg-gray-100 text-gray-700" },
+    { icon: CheckCircle, text: "Purchase completed!", color: "bg-green-100 text-green-700" },
   ];
 
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
       <div className="flex items-center gap-2 mb-4">
-        <Database className="w-4 h-4 text-blue-600" />
-        <span className="text-xs font-medium text-gray-600">Live Pipeline</span>
+        <MessageCircle className="w-4 h-4 text-blue-600" />
+        <span className="text-xs font-medium text-gray-600">Live Re-engagement</span>
       </div>
       <div className="space-y-2">
-        {leads.slice(0, step + 1).map((lead, i) => (
+        {flow.slice(0, step + 1).map((item, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
-            className={`text-xs px-3 py-2 rounded-lg flex items-center justify-between ${
-              i === step ? 'bg-blue-50 text-blue-700 border border-blue-200' : 
-              i < step ? 'bg-gray-50 text-gray-600' : ''
-            }`}
+            className={`text-xs px-3 py-2 rounded-lg flex items-center gap-2 ${item.color}`}
           >
-            <span>{lead.name}</span>
-            {i < step && <CheckCircle className="w-3 h-3 text-green-500" />}
-            {i === step && <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>}
+            <item.icon className="w-3 h-3" />
+            <span>{item.text}</span>
           </motion.div>
         ))}
       </div>
@@ -149,7 +144,7 @@ function StoryBlock() {
           </div>
         </div>
         <div className="lg:col-span-2">
-          <MiniPipelineDemo />
+          <MiniConversationDemo />
         </div>
       </div>
     </div>
@@ -190,7 +185,7 @@ export default function SalesUseCases() {
                 title="The Trade Show Lead Graveyard"
                 frustration="You came back from a conference with 500 business cards. Three months later, they're still sitting in a drawer because nobody has time to follow up."
                 reality="Your team cherry-picks the 'best looking' leads and ignores the rest. But the real buyers are often the ones who didn't seem exciting at first glance. You'll never know what you missed."
-                withGrunt="Grunt processes all 500 contacts and enriches them with intent data, pain points, and timeline. Within days, you know exactly which 15-20 are actively looking."
+                withGrunt="Grunt reaches out to all 500 contacts via WhatsApp or SMS. It has real conversations, asks what they're looking for, and identifies the 15-20 who are actively in-market."
                 result="You stop losing deals to competitors who followed up faster. The leads you paid thousands to acquire actually turn into pipeline."
               />
               
@@ -200,7 +195,7 @@ export default function SalesUseCases() {
                 title="The Dead CRM Full of 'Maybes'"
                 frustration="Your CRM has 10,000 contacts. Most are marked 'nurture' or 'not now.' But you have no idea which ones have changed their minds."
                 reality="Those contacts are going stale. Some of them are ready to buy RIGHT NOW but you don't know it. And you can't have your team manually work through 10,000 old leads when they have fresh ones."
-                withGrunt="Grunt re-processes your entire database. It enriches each contact with current signals - company changes, new challenges, buying indicators - and surfaces who's finally ready."
+                withGrunt="Grunt re-engages your entire database with personalized conversations. It asks what's changed, what challenges they're facing now, and surfaces who's finally ready to talk."
                 result="Your dormant database becomes your best source of qualified leads. These people already know you - they're easier to close than cold outreach."
               />
               
@@ -210,18 +205,18 @@ export default function SalesUseCases() {
                 title="The Competitor's Customer List"
                 frustration="You know exactly which companies use your competitor. But you have no way to identify which ones are unhappy or looking to switch."
                 reality="Your team sends generic outreach that gets ignored. The prospects who ARE frustrated don't respond because your message sounds like everyone else's."
-                withGrunt="Grunt gathers intelligence on their current situation - challenges, frustrations, contract timing. It identifies the 5% who are genuinely looking to switch and tells you exactly why."
-                result="You get intel you couldn't get any other way. And the prospects you approach already have pain points you can address directly."
+                withGrunt="Grunt has genuine conversations about their current situation - asking about challenges, frustrations, and what they wish was different. It finds the 5% who are actually open to alternatives."
+                result="You get intel you couldn't get any other way. And the prospects you approach already told you exactly what they're frustrated about."
               />
               
               <UseCaseCard 
                 icon={Target}
                 iconColor="bg-orange-100 text-orange-600"
-                title="The LinkedIn Scrape That Goes Nowhere"
-                frustration="You scraped 2,000 perfect-fit prospects from LinkedIn. On paper, they're your ideal customer. But most won't respond to anything."
-                reality="You send the same sequences everyone else sends. 'Hope you're doing well!' and 'Just checking in!' get deleted. You have no idea which of these 2,000 people actually has a problem you can solve."
-                withGrunt="Grunt enriches your list with real buying signals. It identifies who has pain, who's evaluating options, and who's happy where they are. No more guessing."
-                result="Instead of blasting 2,000 people and hoping, you focus on the 40 who are actually in-market and ready to engage."
+                title="The Abandoned Cart Mountain"
+                frustration="Hundreds of customers add items to their cart every week but never complete the purchase. You're leaving money on the table."
+                reality="Your automated emails get ignored. You have no idea WHY they abandoned - was it price? Shipping? They just got distracted? Each one is a mystery."
+                withGrunt="Grunt reaches out on WhatsApp or SMS and asks what happened. It answers their questions, addresses concerns, and helps them complete the purchase - all through natural conversation."
+                result="Carts that would have been abandoned forever turn into completed sales. And you learn exactly why customers hesitate."
               />
               
               <UseCaseCard 
@@ -230,7 +225,7 @@ export default function SalesUseCases() {
                 title="The Renewal Risk List"
                 frustration="You know which customers are up for renewal in 90 days. But you don't know which ones are actually at risk of churning."
                 reality="Your CSMs treat everyone the same way. They miss the warning signs. By the time a customer says 'we're leaving,' it's too late to save them."
-                withGrunt="Grunt analyzes customer signals before renewal - sentiment, engagement patterns, competitive mentions. It surfaces who's at risk and why, so you can act before it's too late."
+                withGrunt="Grunt checks in with customers before renewal - having real conversations about how things are going, what's frustrating them, what they wish was different. It surfaces risks before they become cancellations."
                 result="You save accounts that would have churned. You upsell accounts that are actually happy. You know who needs attention before it's a crisis."
               />
             </div>
