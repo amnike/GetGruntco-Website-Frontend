@@ -158,27 +158,39 @@ function AgenticFlowVisualization() {
     { icon: CheckCircle, text: "Add lifestyle sizing: 'Replaces your gym duffel. Fits under any airplane seat.'", color: "text-blue-600 bg-blue-50" },
   ];
 
+  const mobilePhase = activePhase === 0 ? 0 : activePhase <= 2 ? 1 : 2;
+
   return (
     <div className="bg-white rounded-3xl shadow-xl border border-gray-200 overflow-hidden">
-      <div className="bg-gradient-to-r from-gray-900 to-gray-800 px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-red-400"></div>
-            <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
-            <div className="w-3 h-3 rounded-full bg-green-400"></div>
+      <div className="bg-gradient-to-r from-gray-900 to-gray-800 px-4 sm:px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5">
+            <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-400"></div>
+            <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-yellow-400"></div>
+            <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-400"></div>
           </div>
-          <span className="text-sm font-medium text-white">Grunt Agentic Platform</span>
+          <span className="text-xs sm:text-sm font-medium text-white">Grunt Agentic Platform</span>
         </div>
         <div className="flex items-center gap-2 text-xs text-gray-400">
           <span className="flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-            347 conversations active
+            <span className="hidden sm:inline">347 conversations active</span>
+            <span className="sm:hidden">347 active</span>
           </span>
         </div>
       </div>
       
-      <div className="p-8">
-        <div className="grid lg:grid-cols-3 gap-8">
+      <div className="p-4 sm:p-8">
+        <div className="lg:hidden flex justify-center gap-2 mb-6">
+          {[0, 1, 2].map((phase) => (
+            <div
+              key={phase}
+              className={`w-3 h-3 rounded-full transition-colors ${mobilePhase === phase ? 'bg-blue-600' : 'bg-gray-200'}`}
+            />
+          ))}
+        </div>
+        
+        <div className="hidden lg:grid lg:grid-cols-3 gap-8">
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-sm font-medium text-gray-500 mb-4">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center ${activePhase === 0 ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-500'}`}>1</div>
@@ -257,6 +269,113 @@ function AgenticFlowVisualization() {
               ))}
             </div>
           </div>
+        </div>
+
+        <div className="lg:hidden">
+          <AnimatePresence mode="wait">
+            {mobilePhase === 0 && (
+              <motion.div
+                key="phase1"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                className="space-y-4"
+              >
+                <div className="flex items-center gap-2 text-sm font-medium text-gray-500 mb-4">
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center bg-blue-600 text-white">1</div>
+                  <span>Data Sources</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <BrandLogoPill name="Shopify" Logo={SiShopify} bgColor="bg-green-50" delay={0} />
+                  <BrandLogoPill name="WooCommerce" Logo={SiWoo} bgColor="bg-purple-50" delay={0.1} />
+                  <BrandLogoPill name="HubSpot" Logo={SiHubspot} bgColor="bg-orange-50" delay={0.2} />
+                  <BrandLogoPill name="Salesforce" Logo={SiSalesforce} bgColor="bg-blue-50" delay={0.3} />
+                </div>
+                <div className="pt-4 border-t border-gray-100">
+                  <p className="text-xs text-gray-500 font-medium mb-2">Campaign Goals</p>
+                  <CampaignGoalTyping />
+                </div>
+              </motion.div>
+            )}
+
+            {mobilePhase === 1 && (
+              <motion.div
+                key="phase2"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                className="space-y-4"
+              >
+                <div className="flex items-center gap-2 text-sm font-medium text-gray-500 mb-4">
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center bg-blue-600 text-white">2</div>
+                  <span>Grunt Understands & Acts</span>
+                </div>
+                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-200">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Sparkles className="w-4 h-4 text-blue-600" />
+                    <span className="text-xs font-medium text-blue-700">Digging deeper: Why browsers don't buy</span>
+                  </div>
+                  <div className="space-y-2 min-h-[180px]">
+                    {conversations.slice(0, conversationStep + 1).map((msg, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className={`text-xs px-3 py-2 rounded-lg ${
+                          msg.from === 'grunt' 
+                            ? 'bg-blue-600 text-white ml-0 mr-6' 
+                            : 'bg-white text-gray-700 ml-6 mr-0 border border-gray-200'
+                        }`}
+                      >
+                        {msg.text}
+                      </motion.div>
+                    ))}
+                  </div>
+                  <div className="mt-3 pt-3 border-t border-blue-200">
+                    <p className="text-xs text-blue-600 flex items-center gap-1">
+                      <RefreshCw className="w-3 h-3 animate-spin" />
+                      Talking to 347 customers...
+                    </p>
+                  </div>
+                </div>
+                <div className="pt-3">
+                  <div className="flex flex-wrap gap-2">
+                    <OutboundChannelPill name="WhatsApp" icon={MessageCircle} color="bg-green-100 text-green-700" delay={0} />
+                    <OutboundChannelPill name="SMS" icon={MessageSquare} color="bg-blue-100 text-blue-700" delay={0.1} />
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {mobilePhase === 2 && (
+              <motion.div
+                key="phase3"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                className="space-y-4"
+              >
+                <div className="flex items-center gap-2 text-sm font-medium text-gray-500 mb-4">
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center bg-blue-600 text-white">3</div>
+                  <span>Campaign Results</span>
+                </div>
+                <div className="space-y-2">
+                  {insights.map((insight, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, x: 10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.2 }}
+                      className={`text-xs px-3 py-3 rounded-xl flex items-start gap-2 ${insight.color}`}
+                    >
+                      <insight.icon className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                      <span>{insight.text}</span>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </div>
