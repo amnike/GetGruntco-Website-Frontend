@@ -532,7 +532,7 @@ export default function MarketingHowItWorks() {
               For Marketing Teams
             </div>
             <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
-              Most teams suck at talking to customers.<br />Grunt talks to them for you.
+              Most teams suck at talking to customers.
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               Grunt has real conversations with your customers at scale - understanding why they chose you, what they love, what frustrates them, and what would make them stay.
