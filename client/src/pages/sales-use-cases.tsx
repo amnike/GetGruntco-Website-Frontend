@@ -2,9 +2,9 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Users, Building2, Briefcase, Landmark, Heart, ArrowRight, CheckCircle, Clock, TrendingUp, AlertTriangle, Zap, Target } from "lucide-react";
+import { Users, Building2, Briefcase, Landmark, Heart, ArrowRight, CheckCircle, TrendingUp, AlertTriangle, Zap, Target, Database, Filter, Sparkles, Calendar } from "lucide-react";
 
 function UseCaseCard({ 
   icon: Icon, 
@@ -84,22 +84,72 @@ function UseCaseCard({
   );
 }
 
+function MiniPipelineDemo() {
+  const [step, setStep] = useState(0);
+  
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setStep(prev => (prev + 1) % 5);
+    }, 1500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const leads = [
+    { name: "2,847 raw leads", status: "pending" },
+    { name: "Processing...", status: "active" },
+    { name: "143 high-intent", status: "filtered" },
+    { name: "89 ready now", status: "ready" },
+    { name: "→ Your calendar", status: "booked" },
+  ];
+
+  return (
+    <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
+      <div className="flex items-center gap-2 mb-4">
+        <Database className="w-4 h-4 text-blue-600" />
+        <span className="text-xs font-medium text-gray-600">Live Pipeline</span>
+      </div>
+      <div className="space-y-2">
+        {leads.slice(0, step + 1).map((lead, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            className={`text-xs px-3 py-2 rounded-lg flex items-center justify-between ${
+              i === step ? 'bg-blue-50 text-blue-700 border border-blue-200' : 
+              i < step ? 'bg-gray-50 text-gray-600' : ''
+            }`}
+          >
+            <span>{lead.name}</span>
+            {i < step && <CheckCircle className="w-3 h-3 text-green-500" />}
+            {i === step && <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>}
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function StoryBlock() {
   return (
     <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 md:p-12 text-white mb-16">
-      <div className="max-w-3xl">
-        <p className="text-gray-400 text-sm mb-4">A story you might recognize...</p>
-        <blockquote className="font-serif text-2xl md:text-3xl leading-relaxed mb-6">
-          "We had 2,000 leads from a trade show. Our 3 SDRs spent 4 months calling through them. We closed 6 deals. Six. Out of 2,000. We knew there had to be more buyers in there, but we couldn't find them fast enough."
-        </blockquote>
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
-            <span className="text-lg font-bold">VP</span>
+      <div className="grid lg:grid-cols-5 gap-8 items-center">
+        <div className="lg:col-span-3">
+          <p className="text-gray-400 text-sm mb-4">A story you might recognize...</p>
+          <blockquote className="font-serif text-2xl md:text-3xl leading-relaxed mb-6">
+            "We had 2,000 leads from a trade show. Our team spent 4 months working through them. We closed 6 deals. Six. Out of 2,000. We knew there had to be more buyers in there, but we couldn't find them fast enough."
+          </blockquote>
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
+              <span className="text-lg font-bold">VP</span>
+            </div>
+            <div>
+              <p className="font-medium">VP of Sales</p>
+              <p className="text-gray-400 text-sm">B2B Software Company</p>
+            </div>
           </div>
-          <div>
-            <p className="font-medium">VP of Sales</p>
-            <p className="text-gray-400 text-sm">B2B Software Company</p>
-          </div>
+        </div>
+        <div className="lg:col-span-2">
+          <MiniPipelineDemo />
         </div>
       </div>
     </div>
@@ -123,7 +173,7 @@ export default function SalesUseCases() {
               You're not alone in this struggle
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Every sales team has the same problem: a mountain of leads, no idea which ones are ready, and not enough hours in the day to call them all.
+              Every sales team has the same problem: a mountain of leads, no idea which ones are ready, and no way to process them all fast enough.
             </p>
           </section>
 
@@ -139,8 +189,8 @@ export default function SalesUseCases() {
                 iconColor="bg-blue-100 text-blue-600"
                 title="The Trade Show Lead Graveyard"
                 frustration="You came back from a conference with 500 business cards. Three months later, they're still sitting in a drawer because nobody has time to follow up."
-                reality="Your SDRs cherry-pick the 'best looking' leads and ignore the rest. But the real buyers are often the ones who didn't seem exciting at first glance. You'll never know what you missed."
-                withGrunt="Grunt reaches out to all 500 contacts within a week. It has natural conversations, uncovers who's actively looking, and surfaces the 15-20 hot leads hiding in that stack."
+                reality="Your team cherry-picks the 'best looking' leads and ignores the rest. But the real buyers are often the ones who didn't seem exciting at first glance. You'll never know what you missed."
+                withGrunt="Grunt processes all 500 contacts and enriches them with intent data, pain points, and timeline. Within days, you know exactly which 15-20 are actively looking."
                 result="You stop losing deals to competitors who followed up faster. The leads you paid thousands to acquire actually turn into pipeline."
               />
               
@@ -149,8 +199,8 @@ export default function SalesUseCases() {
                 iconColor="bg-purple-100 text-purple-600"
                 title="The Dead CRM Full of 'Maybes'"
                 frustration="Your CRM has 10,000 contacts. Most are marked 'nurture' or 'not now.' But you have no idea which ones have changed their minds."
-                reality="Those contacts are rotting. Some of them are ready to buy RIGHT NOW but you don't know it. And you can't have your team call through 10,000 old leads when they have fresh ones to work."
-                withGrunt="Grunt re-engages your entire database. It finds out who's still at the same company, who's facing new challenges, and who's finally ready to have a real conversation."
+                reality="Those contacts are going stale. Some of them are ready to buy RIGHT NOW but you don't know it. And you can't have your team manually work through 10,000 old leads when they have fresh ones."
+                withGrunt="Grunt re-processes your entire database. It enriches each contact with current signals - company changes, new challenges, buying indicators - and surfaces who's finally ready."
                 result="Your dormant database becomes your best source of qualified leads. These people already know you - they're easier to close than cold outreach."
               />
               
@@ -158,10 +208,10 @@ export default function SalesUseCases() {
                 icon={Landmark}
                 iconColor="bg-green-100 text-green-600"
                 title="The Competitor's Customer List"
-                frustration="You know exactly which companies use your competitor. But you can't just cold call and ask 'hey, are you unhappy with them?'"
-                reality="Your SDRs make generic pitches that get ignored. The prospects who ARE frustrated don't respond because your message sounds like everyone else's."
-                withGrunt="Grunt has genuine conversations about their current situation. It asks about challenges, frustrations, and future plans. It finds the 5% who are genuinely looking to switch."
-                result="You get intel you couldn't get any other way. And the prospects you approach already told you exactly what they're frustrated about."
+                frustration="You know exactly which companies use your competitor. But you have no way to identify which ones are unhappy or looking to switch."
+                reality="Your team sends generic outreach that gets ignored. The prospects who ARE frustrated don't respond because your message sounds like everyone else's."
+                withGrunt="Grunt gathers intelligence on their current situation - challenges, frustrations, contract timing. It identifies the 5% who are genuinely looking to switch and tells you exactly why."
+                result="You get intel you couldn't get any other way. And the prospects you approach already have pain points you can address directly."
               />
               
               <UseCaseCard 
@@ -170,8 +220,8 @@ export default function SalesUseCases() {
                 title="The LinkedIn Scrape That Goes Nowhere"
                 frustration="You scraped 2,000 perfect-fit prospects from LinkedIn. On paper, they're your ideal customer. But most won't respond to anything."
                 reality="You send the same sequences everyone else sends. 'Hope you're doing well!' and 'Just checking in!' get deleted. You have no idea which of these 2,000 people actually has a problem you can solve."
-                withGrunt="Grunt cuts through the noise with real conversation. It finds out who has pain, who's evaluating options, and who's happy where they are. No more guessing."
-                result="Instead of blasting 2,000 people and hoping, you call 40 people who already told Grunt they're interested in hearing from you."
+                withGrunt="Grunt enriches your list with real buying signals. It identifies who has pain, who's evaluating options, and who's happy where they are. No more guessing."
+                result="Instead of blasting 2,000 people and hoping, you focus on the 40 who are actually in-market and ready to engage."
               />
               
               <UseCaseCard 
@@ -179,8 +229,8 @@ export default function SalesUseCases() {
                 iconColor="bg-pink-100 text-pink-600"
                 title="The Renewal Risk List"
                 frustration="You know which customers are up for renewal in 90 days. But you don't know which ones are actually at risk of churning."
-                reality="Your CSMs reach out to everyone the same way. They miss the warning signs. By the time a customer says 'we're leaving,' it's too late to save them."
-                withGrunt="Grunt checks in with customers before renewal. It uncovers frustrations, feature requests, and competitive evaluations you didn't know about."
+                reality="Your CSMs treat everyone the same way. They miss the warning signs. By the time a customer says 'we're leaving,' it's too late to save them."
+                withGrunt="Grunt analyzes customer signals before renewal - sentiment, engagement patterns, competitive mentions. It surfaces who's at risk and why, so you can act before it's too late."
                 result="You save accounts that would have churned. You upsell accounts that are actually happy. You know who needs attention before it's a crisis."
               />
             </div>

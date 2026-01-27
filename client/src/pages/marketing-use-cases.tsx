@@ -2,9 +2,9 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Megaphone, ShoppingBag, Rocket, RefreshCw, Target, Sparkles, ArrowRight, CheckCircle, AlertTriangle, Lightbulb, TrendingUp, Zap } from "lucide-react";
+import { Megaphone, ShoppingBag, Rocket, RefreshCw, Target, Sparkles, ArrowRight, CheckCircle, AlertTriangle, Lightbulb, TrendingUp, Zap, BarChart3 } from "lucide-react";
 
 function UseCaseCard({ 
   icon: Icon, 
@@ -84,22 +84,72 @@ function UseCaseCard({
   );
 }
 
+function MiniInsightsDemo() {
+  const [step, setStep] = useState(0);
+  
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setStep(prev => (prev + 1) % 5);
+    }, 1500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const insights = [
+    { text: "Analyzing 4,018 responses", status: "pending" },
+    { text: "Sentiment: Mixed → Transparency", status: "active" },
+    { text: "Key theme: 'Where does it come from?'", status: "found" },
+    { text: "Opportunity: Story-based messaging", status: "insight" },
+    { text: "→ Positioning recommendation", status: "action" },
+  ];
+
+  return (
+    <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
+      <div className="flex items-center gap-2 mb-4">
+        <BarChart3 className="w-4 h-4 text-purple-600" />
+        <span className="text-xs font-medium text-gray-600">Insight Engine</span>
+      </div>
+      <div className="space-y-2">
+        {insights.slice(0, step + 1).map((insight, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            className={`text-xs px-3 py-2 rounded-lg flex items-center justify-between ${
+              i === step ? 'bg-purple-50 text-purple-700 border border-purple-200' : 
+              i < step ? 'bg-gray-50 text-gray-600' : ''
+            }`}
+          >
+            <span>{insight.text}</span>
+            {i < step && <CheckCircle className="w-3 h-3 text-green-500" />}
+            {i === step && <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>}
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function FounderStory() {
   return (
     <div className="bg-gradient-to-br from-purple-900 to-purple-800 rounded-3xl p-8 md:p-12 text-white mb-16">
-      <div className="max-w-3xl">
-        <p className="text-purple-300 text-sm mb-4">This probably sounds familiar...</p>
-        <blockquote className="font-serif text-2xl md:text-3xl leading-relaxed mb-6">
-          "I started selling honey because I loved it. But I had no idea what customers actually wanted. I tried 'organic,' I tried 'raw,' I tried 'local.' Nothing stuck. I was about to give up when I finally just... asked them. Turns out they wanted to know the actual beekeeper's name. Who knew?"
-        </blockquote>
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
-            <span className="text-lg font-bold">🍯</span>
+      <div className="grid lg:grid-cols-5 gap-8 items-center">
+        <div className="lg:col-span-3">
+          <p className="text-purple-300 text-sm mb-4">This probably sounds familiar...</p>
+          <blockquote className="font-serif text-2xl md:text-3xl leading-relaxed mb-6">
+            "I started selling honey because I loved it. But I had no idea what customers actually wanted. I tried 'organic,' I tried 'raw,' I tried 'local.' Nothing stuck. I was about to give up when I finally just... asked them. Turns out they wanted to know the actual beekeeper's name. Who knew?"
+          </blockquote>
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
+              <span className="text-lg font-bold">🍯</span>
+            </div>
+            <div>
+              <p className="font-medium">Small Business Founder</p>
+              <p className="text-purple-300 text-sm">Discovered positioning through customer insights</p>
+            </div>
           </div>
-          <div>
-            <p className="font-medium">Small Business Founder</p>
-            <p className="text-purple-300 text-sm">Discovered positioning through customer conversations</p>
-          </div>
+        </div>
+        <div className="lg:col-span-2">
+          <MiniInsightsDemo />
         </div>
       </div>
     </div>
