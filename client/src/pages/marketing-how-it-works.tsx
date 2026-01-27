@@ -276,7 +276,7 @@ function AgenticResearchFlow() {
           </div>
         </div>
 
-        <div className="lg:hidden h-[420px] overflow-hidden">
+        <div className="lg:hidden h-[400px] overflow-hidden">
           <AnimatePresence mode="wait">
             {mobilePhase === 0 && (
               <motion.div
