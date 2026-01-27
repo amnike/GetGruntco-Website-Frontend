@@ -317,43 +317,63 @@ function ConversationExample() {
 
   const messages = [
     { from: "grunt", text: "It fits perfectly as a carry-on! Most customers use it for 3-4 day trips." },
-    { from: "customer", text: "Oh nice, that's exactly what I need" },
+    { from: "customer", name: "Sarah", text: "Oh nice, that's exactly what I need" },
     { from: "grunt", text: "Want me to send you a checkout link? I can apply 10% off for you" },
-    { from: "customer", text: "Yeah that would be great" },
+    { from: "customer", name: "Sarah", text: "Yeah that would be great" },
     { from: "grunt", text: "Done! What's the best shipping address?" },
-    { from: "customer", text: "123 Main St, Brooklyn NY 11201" },
+    { from: "customer", name: "Sarah", text: "123 Main St, Brooklyn NY 11201" },
   ];
 
   return (
-    <div className="bg-gray-900 rounded-xl p-4 text-white max-w-sm">
-      <div className="flex items-center gap-2 mb-3">
-        <MessageCircle className="w-4 h-4 text-green-400" />
-        <span className="text-xs font-medium">WhatsApp</span>
+    <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-5 max-w-md">
+      <div className="flex items-center gap-3 mb-6">
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-3 rounded-full bg-red-400"></div>
+          <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+          <div className="w-3 h-3 rounded-full bg-green-400"></div>
+        </div>
+        <span className="text-sm font-medium text-gray-700">Sales Agent</span>
+        <span className="flex items-center gap-1 text-xs text-green-600">
+          <span className="w-2 h-2 rounded-full bg-green-500"></span>
+          Live
+        </span>
       </div>
-      <div className="space-y-2">
+      
+      <div className="space-y-4">
         {messages.slice(0, step + 1).map((msg, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`text-xs px-3 py-2 rounded-xl ${
-              msg.from === 'grunt' 
-                ? 'bg-blue-600 text-white mr-8' 
-                : 'bg-gray-700 text-gray-100 ml-8'
-            }`}
           >
-            {msg.text}
+            {msg.from === 'grunt' ? (
+              <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                <span className="text-xs font-medium text-green-600 mb-1 block">Grunt AI</span>
+                <p className="text-sm text-gray-800">{msg.text}</p>
+              </div>
+            ) : (
+              <div className="bg-gray-800 rounded-xl p-4 ml-6">
+                <span className="text-xs text-gray-400 mb-1 block">{msg.name}</span>
+                <p className="text-sm text-white">{msg.text}</p>
+              </div>
+            )}
           </motion.div>
         ))}
       </div>
-      {step >= 5 && (
-        <div className="mt-3 pt-3 border-t border-gray-700">
-          <span className="text-xs text-green-400 flex items-center gap-1">
-            <CheckCircle className="w-3 h-3" />
+      
+      <div className="mt-5 pt-4 border-t border-gray-100">
+        {step >= 5 ? (
+          <span className="text-sm text-green-600 flex items-center gap-2">
+            <CheckCircle className="w-4 h-4" />
             Order completed - $189
           </span>
-        </div>
-      )}
+        ) : (
+          <div className="flex items-center justify-between text-gray-400">
+            <span className="text-sm">Agent is closing sale...</span>
+            <Send className="w-4 h-4" />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
