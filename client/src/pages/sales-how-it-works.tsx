@@ -311,49 +311,49 @@ function ConversationExample() {
   useEffect(() => {
     const timer = setInterval(() => {
       setStep(prev => (prev + 1) % 6);
-    }, 2500);
+    }, 3500);
     return () => clearInterval(timer);
   }, []);
 
   const messages = [
-    { from: "grunt", text: "Hey! I noticed you were checking out our enterprise plan but didn't finish. Any questions I can help with?" },
-    { from: "customer", text: "Yeah, I was confused about the pricing for our team size" },
-    { from: "grunt", text: "Totally fair - it can be confusing! For a team of 15, you'd be looking at the Growth tier. Want me to set up a quick call with someone who can walk through the details?" },
-    { from: "customer", text: "That would be great actually" },
-    { from: "grunt", text: "Perfect! I've got some time slots tomorrow afternoon. Does 2pm or 3pm work better?" },
-    { from: "customer", text: "3pm works!" },
+    { from: "grunt", text: "It fits perfectly as a carry-on! Most customers use it for 3-4 day trips." },
+    { from: "customer", text: "Oh nice, that's exactly what I need" },
+    { from: "grunt", text: "Want me to send you a checkout link? I can apply 10% off for you" },
+    { from: "customer", text: "Yeah that would be great" },
+    { from: "grunt", text: "Done! What's the best shipping address?" },
+    { from: "customer", text: "123 Main St, Brooklyn NY 11201" },
   ];
 
   return (
-    <div className="bg-gray-900 rounded-2xl p-6 text-white">
-      <div className="flex items-center gap-2 mb-4">
-        <MessageCircle className="w-5 h-5 text-green-400" />
-        <span className="text-sm font-medium">Live Conversation - WhatsApp</span>
-        <span className="text-xs text-gray-500 ml-auto">2 min ago</span>
+    <div className="bg-gray-900 rounded-xl p-4 text-white max-w-sm">
+      <div className="flex items-center gap-2 mb-3">
+        <MessageCircle className="w-4 h-4 text-green-400" />
+        <span className="text-xs font-medium">WhatsApp</span>
       </div>
-      <div className="space-y-3 min-h-[200px]">
+      <div className="space-y-2">
         {messages.slice(0, step + 1).map((msg, i) => (
           <motion.div
             key={i}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`text-sm px-4 py-3 rounded-2xl ${
+            className={`text-xs px-3 py-2 rounded-xl ${
               msg.from === 'grunt' 
-                ? 'bg-blue-600 text-white mr-12' 
-                : 'bg-gray-700 text-gray-100 ml-12'
+                ? 'bg-blue-600 text-white mr-8' 
+                : 'bg-gray-700 text-gray-100 ml-8'
             }`}
           >
             {msg.text}
           </motion.div>
         ))}
       </div>
-      <div className="mt-4 pt-4 border-t border-gray-700 flex items-center justify-between">
-        <span className="text-xs text-gray-500">Grunt is typing...</span>
-        <span className="text-xs text-green-400 flex items-center gap-1">
-          <CheckCircle className="w-3 h-3" />
-          Meeting booked for 3pm tomorrow
-        </span>
-      </div>
+      {step >= 5 && (
+        <div className="mt-3 pt-3 border-t border-gray-700">
+          <span className="text-xs text-green-400 flex items-center gap-1">
+            <CheckCircle className="w-3 h-3" />
+            Order completed - $189
+          </span>
+        </div>
+      )}
     </div>
   );
 }
@@ -395,26 +395,26 @@ export default function SalesHowItWorks() {
 
           <section className="mb-20 grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h2 className="font-serif text-2xl text-gray-900 mb-4">Real conversations, not templates</h2>
+              <h2 className="font-serif text-2xl text-gray-900 mb-4">It goes beyond insights. It closes the sale.</h2>
               <p className="text-gray-600 mb-6">
-                Grunt doesn't send canned messages. It has genuine back-and-forth conversations, understands objections, answers questions, and guides customers to the next step - whether that's a purchase, a demo, or a meeting on your calendar.
+                Once Grunt understands what's blocking a customer, it doesn't just report back - it solves the problem right there in the conversation. Answers their question, sends a payment link, collects their shipping address, and closes the deal.
               </p>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3 text-sm text-gray-700">
                   <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                  <span>Responds to questions in real-time</span>
+                  <span>Answers product questions in real-time</span>
                 </li>
                 <li className="flex items-start gap-3 text-sm text-gray-700">
                   <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                  <span>Handles objections naturally</span>
+                  <span>Sends checkout links with discounts</span>
+                </li>
+                <li className="flex items-start gap-3 text-sm text-gray-700">
+                  <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                  <span>Collects shipping info and completes orders</span>
                 </li>
                 <li className="flex items-start gap-3 text-sm text-gray-700">
                   <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
                   <span>Books meetings directly to your calendar</span>
-                </li>
-                <li className="flex items-start gap-3 text-sm text-gray-700">
-                  <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                  <span>Runs hundreds of conversations simultaneously</span>
                 </li>
               </ul>
             </div>
