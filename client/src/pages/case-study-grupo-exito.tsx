@@ -4,6 +4,7 @@ import { MessageSquare, Users, TrendingUp, ShoppingCart, ArrowLeft } from "lucid
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
+import exitoImage from "@assets/image_1769554095111.png";
 
 export default function CaseStudyGrupoExito() {
   useEffect(() => {
@@ -33,12 +34,12 @@ export default function CaseStudyGrupoExito() {
 
       <section className="pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-gradient-to-br from-emerald-100 to-emerald-50 flex items-center justify-center">
-            <div className="text-center">
-              <ShoppingCart className="w-20 h-20 text-emerald-600 mx-auto mb-4" />
-              <p className="text-emerald-700 font-medium text-lg">Grupo Éxito</p>
-              <p className="text-emerald-600 text-sm">Colombia's Leading Retailer</p>
-            </div>
+          <div className="aspect-[16/9] rounded-2xl overflow-hidden">
+            <img 
+              src={exitoImage} 
+              alt="Grupo Éxito" 
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
       </section>

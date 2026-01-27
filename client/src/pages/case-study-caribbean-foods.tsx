@@ -4,6 +4,7 @@ import { MessageSquare, Flame, TrendingUp, Package, ArrowLeft } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
+import caribbeanFoodsImage from "@assets/image_1769554146824.png";
 
 export default function CaseStudyCaribbeanFoods() {
   useEffect(() => {
@@ -33,12 +34,12 @@ export default function CaseStudyCaribbeanFoods() {
 
       <section className="pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-gradient-to-br from-orange-100 to-amber-50 flex items-center justify-center">
-            <div className="text-center">
-              <Flame className="w-20 h-20 text-orange-600 mx-auto mb-4" />
-              <p className="text-orange-700 font-medium text-lg">Caribbean Foods Co.</p>
-              <p className="text-orange-600 text-sm">Premium Caribbean Condiments</p>
-            </div>
+          <div className="aspect-[16/9] rounded-2xl overflow-hidden">
+            <img 
+              src={caribbeanFoodsImage} 
+              alt="Caribbean Foods Co." 
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
       </section>

@@ -4,6 +4,7 @@ import { MessageSquare, CreditCard, TrendingUp, Users, ArrowLeft } from "lucide-
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
+import nacionalImage from "@assets/image_1769554046576.png";
 
 export default function CaseStudySupermercadosNacional() {
   useEffect(() => {
@@ -33,12 +34,12 @@ export default function CaseStudySupermercadosNacional() {
 
       <section className="pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-gradient-to-br from-blue-100 to-sky-50 flex items-center justify-center">
-            <div className="text-center">
-              <CreditCard className="w-20 h-20 text-blue-600 mx-auto mb-4" />
-              <p className="text-blue-700 font-medium text-lg">Supermercados Nacional</p>
-              <p className="text-blue-600 text-sm">Dominican Republic's Premium Grocer</p>
-            </div>
+          <div className="aspect-[16/9] rounded-2xl overflow-hidden">
+            <img 
+              src={nacionalImage} 
+              alt="Supermercados Nacional" 
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
       </section>

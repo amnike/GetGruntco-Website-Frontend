@@ -4,6 +4,7 @@ import { MessageSquare, Building, TrendingUp, DollarSign, ArrowLeft } from "luci
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
+import azureBayImage from "@assets/image_1769554247999.png";
 
 export default function CaseStudyAzureBay() {
   useEffect(() => {
@@ -33,12 +34,12 @@ export default function CaseStudyAzureBay() {
 
       <section className="pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-gradient-to-br from-violet-100 to-purple-50 flex items-center justify-center">
-            <div className="text-center">
-              <Building className="w-20 h-20 text-violet-600 mx-auto mb-4" />
-              <p className="text-violet-700 font-medium text-lg">Azure Bay Developments</p>
-              <p className="text-violet-600 text-sm">Luxury Caribbean Real Estate</p>
-            </div>
+          <div className="aspect-[16/9] rounded-2xl overflow-hidden">
+            <img 
+              src={azureBayImage} 
+              alt="Azure Bay Developments" 
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
       </section>
