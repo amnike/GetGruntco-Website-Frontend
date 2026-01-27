@@ -101,7 +101,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               size="sm" 
               className="bg-primary hover:bg-primary/90 text-white font-semibold px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl"
             >
-              Try Demo
+              Get Started
             </Button>
             <button
               onClick={() => window.location.href = 'https://app.trygrunt.co/'}
