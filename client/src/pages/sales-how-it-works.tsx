@@ -42,8 +42,8 @@ function CampaignGoalTyping() {
   const [createdGoals, setCreatedGoals] = useState<string[]>([]);
   
   const campaignGoals = [
-    "Why are customers abandoning checkout at the shipping step?",
-    "What's stopping people from buying our premium plan?",
+    "Why do people browse for 10 minutes then leave without buying?",
+    "What made customers who returned items lose confidence?",
   ];
   
   const goalColors = [
@@ -139,16 +139,16 @@ function AgenticFlowVisualization() {
   }, []);
 
   const conversations = [
-    { from: "grunt", text: "Hey! Noticed you left some items at checkout. Was there something about shipping that gave you pause?" },
-    { from: "customer", text: "Yeah $12 shipping for a $25 order felt steep" },
-    { from: "grunt", text: "Totally get that. Would free shipping over $35 change things for you?" },
-    { from: "customer", text: "Definitely, I'd probably add something else" },
+    { from: "grunt", text: "Hey! You spent a while looking at the leather weekender bag. What was going through your mind?" },
+    { from: "customer", text: "I loved it but couldn't tell how big it actually is. Will it fit as a carry-on?" },
+    { from: "grunt", text: "That's super helpful - were you comparing to something you already own?" },
+    { from: "customer", text: "Yeah my old duffel. I needed to know if this replaces it or if it's smaller" },
   ];
 
   const insights = [
-    { icon: Lightbulb, text: "68% abandoned due to shipping costs being too high relative to order value", color: "text-amber-600 bg-amber-50" },
-    { icon: TrendingUp, text: "Customers would add more items if free shipping threshold was clear upfront", color: "text-emerald-600 bg-emerald-50" },
-    { icon: CheckCircle, text: "Recommended: Show 'Add $X for free shipping' banner in cart", color: "text-blue-600 bg-blue-50" },
+    { icon: Lightbulb, text: "71% left because they couldn't visualize the actual size - photos didn't show scale", color: "text-amber-600 bg-amber-50" },
+    { icon: TrendingUp, text: "Customers wanted comparison to common items: 'fits 3-day trip' or 'laptop + gym clothes'", color: "text-emerald-600 bg-emerald-50" },
+    { icon: CheckCircle, text: "Add lifestyle sizing: 'Replaces your gym duffel. Fits under any airplane seat.'", color: "text-blue-600 bg-blue-50" },
   ];
 
   return (
@@ -197,7 +197,7 @@ function AgenticFlowVisualization() {
             <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-200">
               <div className="flex items-center gap-2 mb-3">
                 <Sparkles className="w-4 h-4 text-blue-600" />
-                <span className="text-xs font-medium text-blue-700">Investigating: Checkout abandonment</span>
+                <span className="text-xs font-medium text-blue-700">Digging deeper: Why browsers don't buy</span>
               </div>
               <div className="space-y-2 max-h-48 overflow-hidden">
                 {conversations.slice(0, conversationStep + 1).map((msg, i) => (
