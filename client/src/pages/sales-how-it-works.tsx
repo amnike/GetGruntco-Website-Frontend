@@ -397,34 +397,28 @@ export default function SalesHowItWorks() {
     <div className="min-h-screen bg-[#f8f6f1]">
       <Navbar />
       
-      <main className="pt-24 pb-16">
+      <main className="pt-32 pb-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <section className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
+          <section className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-medium mb-8">
               <Users className="w-4 h-4" />
               For Sales Teams
             </div>
             <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
-              Your customers are stalling.<br />Grunt brings them back.
+              See the full agentic loop
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               Grunt connects to your data sources, understands why customers aren't taking action, and runs conversations at scale to re-engage them through WhatsApp, SMS, and more.
             </p>
           </section>
 
-          <section className="mb-16">
-            <SimpleFlowDiagram />
+          <section className="mb-20">
+            <AgenticFlowVisualization />
           </section>
 
-          <section className="mb-20">
-            <div className="text-center mb-10">
-              <h2 className="font-serif text-2xl text-gray-900 mb-3">See the full agentic loop</h2>
-              <p className="text-gray-600 max-w-xl mx-auto">
-                Data flows in from your platforms. Grunt runs hundreds of personalized conversations. Customers come back to your pipeline.
-              </p>
-            </div>
-            <AgenticFlowVisualization />
+          <section className="mb-16">
+            <SimpleFlowDiagram />
           </section>
 
           <section className="mb-20 grid lg:grid-cols-2 gap-8 items-center">
