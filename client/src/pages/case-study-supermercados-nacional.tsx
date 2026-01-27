@@ -124,21 +124,21 @@ export default function CaseStudySupermercadosNacional() {
           <h2 className="text-2xl font-semibold text-gray-900 mb-6" style={{ fontFamily: 'Georgia, serif' }}>The Results</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <div className="text-center p-6 bg-[#f8f6f1] rounded-xl">
-              <div className="text-4xl font-bold text-blue-600 mb-2">340%</div>
-              <div className="text-sm text-gray-500">More insights per dollar</div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">85%</div>
+              <div className="text-sm text-gray-500">Cost reduction vs traditional</div>
             </div>
             <div className="text-center p-6 bg-[#f8f6f1] rounded-xl">
               <div className="text-4xl font-bold text-blue-600 mb-2">4 weeks</div>
               <div className="text-sm text-gray-500">Research to redesign</div>
             </div>
             <div className="text-center p-6 bg-[#f8f6f1] rounded-xl">
-              <div className="text-4xl font-bold text-blue-600 mb-2">+67%</div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">+38%</div>
               <div className="text-sm text-gray-500">Active member increase</div>
             </div>
           </div>
           <p className="text-gray-600 leading-relaxed">
             Nacional fast-tracked a phone-number lookup system and launched a QR-code option through their 
-            app. Within 90 days, active member usage increased 67%. The insight that saved the program 
+            app. Within 90 days, active member usage increased 38%. The insight that saved the program 
             cost less than a single focus group session.
           </p>
         </div>

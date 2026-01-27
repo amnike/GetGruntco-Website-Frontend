@@ -130,7 +130,7 @@ export default function CaseStudyGrupoExito() {
               <div className="text-sm text-gray-500">Time to actionable insight</div>
             </div>
             <div className="text-center p-6 bg-[#f8f6f1] rounded-xl">
-              <div className="text-4xl font-bold text-emerald-600 mb-2">$2.1M</div>
+              <div className="text-4xl font-bold text-emerald-600 mb-2">$340K</div>
               <div className="text-sm text-gray-500">Research cost avoided</div>
             </div>
           </div>

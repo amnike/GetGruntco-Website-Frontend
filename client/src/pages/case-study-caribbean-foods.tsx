@@ -131,13 +131,13 @@ export default function CaseStudyCaribbeanFoods() {
               <div className="text-sm text-gray-500">Total research cost</div>
             </div>
             <div className="text-center p-6 bg-[#f8f6f1] rounded-xl">
-              <div className="text-4xl font-bold text-orange-600 mb-2">4.2x</div>
+              <div className="text-4xl font-bold text-orange-600 mb-2">2.4x</div>
               <div className="text-sm text-gray-500">Sales increase after pivot</div>
             </div>
           </div>
           <p className="text-gray-600 leading-relaxed">
             Caribbean Foods rushed a new label design — bright red with their amber bottle — and deployed it within 
-            six weeks. The same product in more visible packaging increased velocity 4.2x. The company is now expanding 
+            six weeks. The same product in more visible packaging increased velocity 2.4x. The company is now expanding 
             to Jamaica and Barbados with the updated branding.
           </p>
         </div>

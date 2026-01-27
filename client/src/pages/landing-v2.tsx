@@ -479,7 +479,7 @@ export default function LandingV2() {
                     <p className="text-sm text-gray-500">AI Assistant Active</p>
                   </div>
                 </div>
-                <div className="space-y-3 h-64 overflow-y-auto">
+                <div className="space-y-3 h-64 overflow-y-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
                   <div className="bg-white rounded-lg p-3 max-w-xs">
                     <p className="text-sm">Hi! Can I order 3 burgers and fries for pickup? I tried calling but you were busy.</p>
                   </div>

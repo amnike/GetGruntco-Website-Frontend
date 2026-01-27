@@ -101,7 +101,7 @@ function CampaignGoalTyping() {
         </div>
       </div>
       
-      <div className="space-y-2 max-h-32 overflow-y-auto">
+      <div className="space-y-2 max-h-32 overflow-y-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
         <AnimatePresence>
           {createdGoals.map((goal, i) => (
             <motion.div

@@ -238,7 +238,8 @@ export function SDRSimpleMockup() {
           <div 
             ref={messagesContainerRef}
             onScroll={handleScroll}
-            className="flex-1 space-y-2.5 overflow-y-auto overflow-x-hidden min-h-0 max-h-full w-full"
+            className="flex-1 space-y-2.5 overflow-y-auto overflow-x-hidden min-h-0 max-h-full w-full scrollbar-hide"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             <AnimatePresence mode="popLayout">
               {visibleMessages.map((msg) => (
