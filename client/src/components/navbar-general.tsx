@@ -48,11 +48,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               onMouseEnter={() => setIsSalesDropdownOpen(true)}
               onMouseLeave={() => setIsSalesDropdownOpen(false)}
             >
-              <button className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium">
+              <Link href="/sales" className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium">
                 <Users className="w-4 h-4 text-blue-600" />
                 <span>For Sales Teams</span>
                 <ChevronDown className="w-4 h-4" />
-              </button>
+              </Link>
               
               {isSalesDropdownOpen && (
                 <div className="absolute top-full left-0 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
@@ -95,11 +95,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               onMouseEnter={() => setIsMarketingDropdownOpen(true)}
               onMouseLeave={() => setIsMarketingDropdownOpen(false)}
             >
-              <button className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium">
+              <Link href="/marketing" className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium">
                 <Megaphone className="w-4 h-4 text-purple-600" />
                 <span>For Marketing Teams</span>
                 <ChevronDown className="w-4 h-4" />
-              </button>
+              </Link>
               
               {isMarketingDropdownOpen && (
                 <div className="absolute top-full left-0 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
