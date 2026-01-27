@@ -53,14 +53,11 @@ export default function CaseStudyGrupoExito() {
               market share to hard discount chains like D1 and Ara. Traditional surveys showed "price" as the main driver, 
               but pricing adjustments weren't moving the needle.
             </p>
-            <p className="text-gray-600 leading-relaxed mb-4">
-              The marketing team suspected there was more to the story. Why were customers making 4-5 trips per week to 
-              discount stores instead of one big trip to Éxito? What need wasn't being met?
-            </p>
             <p className="text-gray-600 leading-relaxed">
-              "Our surveys gave us data, but not understanding," explained María Fernanda Gómez, Head of Customer Insights. 
-              "We knew what customers were doing, but not why. Focus groups were too slow and too expensive to scale 
-              across all our markets."
+              The marketing team suspected there was more to the story. Why were customers making 4-5 trips per week to 
+              discount stores instead of one big trip to Éxito? Surveys gave them data, but not understanding. They knew 
+              what customers were doing, but not why — and focus groups were too slow and expensive to scale across all 
+              their markets.
             </p>
           </div>
         </div>
@@ -111,15 +108,11 @@ export default function CaseStudyGrupoExito() {
               Through thousands of conversations, a pattern emerged that surveys had missed: <strong>it wasn't about price — it was about freshness</strong>. 
               Customers believed that discount stores had fresher produce because they turned over inventory faster.
             </p>
-            <p className="text-gray-600 leading-relaxed mb-4">
+            <p className="text-gray-600 leading-relaxed">
               The real problem? Éxito's stores were too large. Customers couldn't see the produce turnover happening. 
-              They assumed items sat on shelves longer, even when they didn't.
+              At discount stores, they saw boxes in the aisle — it felt like everything just arrived. At Éxito, it was 
+              too organized, too polished. They assumed items sat on shelves longer, even when they didn't.
             </p>
-            <blockquote className="border-l-4 border-emerald-500 pl-4 italic text-gray-700 my-6">
-              "At D1, I see the boxes in the aisle. It feels like everything just arrived. At Éxito, it's too organized — 
-              like it's been sitting there."
-              <span className="block text-sm text-gray-500 mt-2 not-italic">— Customer response, Medellín</span>
-            </blockquote>
           </div>
         </div>
       </section>

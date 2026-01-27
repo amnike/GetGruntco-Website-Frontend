@@ -53,14 +53,11 @@ export default function CaseStudySupermercadosNacional() {
               their "Nacional Plus" loyalty program. After two years, only 23% of members were active — and the 
               number was declining monthly.
             </p>
-            <p className="text-gray-600 leading-relaxed mb-4">
+            <p className="text-gray-600 leading-relaxed">
               Exit surveys gave predictable answers: "forgot to use it" or "not enough rewards." But these 
               surface-level responses didn't explain why Nacional Plus was underperforming compared to competitors' 
-              programs with similar benefits.
-            </p>
-            <p className="text-gray-600 leading-relaxed">
-              "We could have hired a consulting firm for a 6-month study," said Ana Lucia Pérez, VP of Marketing. 
-              "But by then, we'd have lost another 100,000 members. We needed answers in weeks, not months."
+              programs with similar benefits. A 6-month consulting study would mean losing another 100,000 members. 
+              They needed answers in weeks, not months.
             </p>
           </div>
         </div>
@@ -112,16 +109,12 @@ export default function CaseStudySupermercadosNacional() {
               Nacional Plus required customers to provide their ID number at checkout. Many customers 
               felt embarrassed reciting numbers in front of other shoppers — especially in express lanes.
             </p>
-            <p className="text-gray-600 leading-relaxed mb-4">
+            <p className="text-gray-600 leading-relaxed">
               Customers weren't forgetting to use the program. They were choosing not to use it because 
-              the enrollment moment felt socially awkward. Competitors had solved this with phone-linked 
-              accounts or app-based scanning.
+              the enrollment moment felt socially awkward — reciting ID numbers with someone waiting behind them 
+              in line felt uncomfortable. It was faster to just pay and go. Competitors had solved this with 
+              phone-linked accounts or app-based scanning.
             </p>
-            <blockquote className="border-l-4 border-blue-500 pl-4 italic text-gray-700 my-6">
-              "I know my cédula number but I don't want to say it out loud. The person behind me is waiting. 
-              It's faster to just pay and go."
-              <span className="block text-sm text-gray-500 mt-2 not-italic">— Customer response, Santo Domingo</span>
-            </blockquote>
           </div>
         </div>
       </section>

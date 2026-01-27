@@ -56,14 +56,10 @@ export default function CaseStudyAtlanticFinancial() {
               cards, or credit line increases. The offers were sitting in customer portals, sent via email, even mailed 
               physically. Conversion rate: 2.3%.
             </p>
-            <p className="text-gray-600 leading-relaxed mb-4">
-              The challenge wasn't qualification — these customers were already approved. The challenge was activation. 
-              Why weren't people accepting free money?
-            </p>
             <p className="text-gray-600 leading-relaxed">
-              "Our call center couldn't handle 23,000 outbound calls," explained Marcia Thompson, VP of Retail Banking. 
-              "And customers don't answer calls from unknown numbers anymore. Email open rates were 11%. We were leaving 
-              tens of millions on the table."
+              The challenge wasn't qualification — these customers were already approved. The challenge was activation. 
+              Their call center couldn't handle 23,000 outbound calls, customers weren't answering unknown numbers, 
+              and email open rates sat at just 11%. They were leaving tens of millions on the table.
             </p>
           </div>
         </div>
@@ -128,17 +124,13 @@ export default function CaseStudyAtlanticFinancial() {
             </p>
             <p className="text-gray-600 leading-relaxed mb-4">
               When the AI asked why they hadn't activated their $15,000 pre-approved loan, response after response 
-              revealed the same pattern: skepticism. "How do I know this is really from Atlantic?" "This sounds like a scam."
+              revealed the same pattern: skepticism. Customers thought the offers were scams — years of phishing attempts 
+              had trained them to ignore legitimate messages about pre-approved credit.
             </p>
-            <blockquote className="border-l-4 border-amber-500 pl-4 italic text-gray-700 my-6">
-              "I got the letter but I thought it was one of those things. You know how much fraud there is. When you 
-              messaged me I almost blocked you, but then you knew my account details. You really mean I can get 
-              $15,000 at 8.9%? I need that for my daughter's wedding."
-              <span className="block text-sm text-gray-500 mt-2 not-italic">— Customer response, Kingston, Jamaica</span>
-            </blockquote>
             <p className="text-gray-600 leading-relaxed">
               The AI learned to proactively address trust concerns — referencing the last four digits of account numbers, 
-              recent transactions, and inviting customers to verify through the official app before proceeding.
+              recent transactions, and inviting customers to verify through the official app before proceeding. Once trust 
+              was established, customers were eager to activate offers they'd previously dismissed.
             </p>
           </div>
         </div>
@@ -169,14 +161,11 @@ export default function CaseStudyAtlanticFinancial() {
             Over six weeks, Grunt reached all 23,000 pre-approved customers. 67% responded to the WhatsApp outreach — 
             6x higher than email. 3,266 customers activated their offers, generating $47M in new loan originations.
           </p>
-          <p className="text-gray-600 leading-relaxed mb-4">
+          <p className="text-gray-600 leading-relaxed">
             But the impact went beyond immediate revenue. Atlantic now understood <em>why</em> their offers weren't converting. 
             They redesigned their verification process, added trust signals to their communications, and saw organic 
-            conversion rates increase 34% even without AI outreach.
-          </p>
-          <p className="text-gray-600 leading-relaxed">
-            "Grunt didn't just sell for us — it taught us how to sell better," said Thompson. "We learned that our 
-            customers trusted a conversation more than a letter. That insight is worth more than the $47 million."
+            conversion rates increase 34% even without AI outreach. The key insight: customers trusted a conversation 
+            more than a letter.
           </p>
         </div>
       </section>

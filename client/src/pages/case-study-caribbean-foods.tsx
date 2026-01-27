@@ -53,13 +53,11 @@ export default function CaseStudyCaribbeanFoods() {
               a premium hot sauce targeting the growing foodie market in the Caribbean. They'd done extensive 
               taste testing, hired a top packaging agency, and secured distribution across major retailers.
             </p>
-            <p className="text-gray-600 leading-relaxed mb-4">
-              Three months after launch, sales were 70% below projections. Competitors with inferior products 
-              were outselling them 3-to-1. The team was baffled — their sauce had won blind taste tests consistently.
-            </p>
             <p className="text-gray-600 leading-relaxed">
-              "We had six months of runway left," said Jerome Baptiste, founder. "Traditional research would 
-              take months we didn't have. We needed to understand what was happening before we ran out of money."
+              Three months after launch, sales were 70% below projections. Competitors with inferior products 
+              were outselling them 3-to-1. The team was baffled — their sauce had won blind taste tests consistently. 
+              With six months of runway left, traditional research would take months they didn't have. They needed 
+              to understand what was happening before running out of money.
             </p>
           </div>
         </div>
@@ -110,16 +108,12 @@ export default function CaseStudyCaribbeanFoods() {
               The conversations revealed something shocking: <strong>customers loved the product but couldn't find it</strong>. 
               Trini Fire's elegant amber bottle was beautiful — but invisible on the shelf.
             </p>
-            <p className="text-gray-600 leading-relaxed mb-4">
+            <p className="text-gray-600 leading-relaxed">
               In the Caribbean, shoppers scan for bright colors: red, green, yellow. The premium amber packaging 
               that tested well with focus groups in air-conditioned offices failed completely in the fluorescent-lit 
-              chaos of actual grocery aisles.
+              chaos of actual grocery aisles. Customers said they'd seen it once but couldn't find it again — 
+              the other sauces jumped out at them, while this one blended into the shelf.
             </p>
-            <blockquote className="border-l-4 border-orange-500 pl-4 italic text-gray-700 my-6">
-              "I saw it once in Hi-Lo but couldn't find it again. The other sauces just jump out at you. This one... 
-              it blends into the shelf."
-              <span className="block text-sm text-gray-500 mt-2 not-italic">— Customer response, Port of Spain</span>
-            </blockquote>
           </div>
         </div>
       </section>
