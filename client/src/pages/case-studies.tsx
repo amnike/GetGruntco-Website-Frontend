@@ -49,6 +49,17 @@ const caseStudies = [
     color: "bg-amber-50",
     textColor: "text-amber-700",
   },
+  {
+    id: "flor-de-cana",
+    title: "Flor de Caña Nursery",
+    industry: "Customer Retention",
+    metric: "23 of 52",
+    metricLabel: "felt too embarrassed to return",
+    description: "How a small plant nursery discovered customers weren't coming back because they felt guilty about killing their plants — and won them back with permission to fail.",
+    href: "/case-study/flor-de-cana",
+    color: "bg-emerald-50",
+    textColor: "text-emerald-700",
+  },
 ];
 
 export default function CaseStudies() {

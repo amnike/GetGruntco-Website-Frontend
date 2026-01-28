@@ -51,6 +51,7 @@ import CaseStudyCaribbeanFoods from "@/pages/case-study-caribbean-foods";
 import CaseStudySupermercadosNacional from "@/pages/case-study-supermercados-nacional";
 import CaseStudyAzureBay from "@/pages/case-study-azure-bay";
 import CaseStudySagicor from "@/pages/case-study-atlantic-financial";
+import CaseStudyFlorDeCana from "@/pages/case-study-flor-de-cana";
 import FounderStory from "@/pages/founder-story";
 import UnifiedService from "@/pages/unified-service";
 import Integrations from "@/pages/integrations";
@@ -94,6 +95,7 @@ function Router() {
       <Route path="/case-study/supermercados-nacional" component={CaseStudySupermercadosNacional} />
       <Route path="/case-study/azure-bay" component={CaseStudyAzureBay} />
       <Route path="/case-study/sagicor" component={CaseStudySagicor} />
+      <Route path="/case-study/flor-de-cana" component={CaseStudyFlorDeCana} />
       <Route path="/founder" component={FounderStory} />
       <Route path="/assistant" component={UnifiedService} />
       <Route path="/integrations" component={Integrations} />
