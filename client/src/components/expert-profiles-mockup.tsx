@@ -134,12 +134,13 @@ export function ExpertProfilesMockup() {
         </div>
 
         <div ref={messagesRef} className="flex-1 space-y-3 overflow-y-auto" style={{ maxHeight: 'calc(100% - 80px)' }}>
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="sync">
             {messages.map((msg) => (
               <motion.div
                 key={msg.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                layout={false}
               >
                 {msg.from === "ai" ? (
                   <>

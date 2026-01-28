@@ -241,12 +241,13 @@ export function SDRSimpleMockup() {
             className="flex-1 space-y-2.5 overflow-y-auto overflow-x-hidden min-h-0 w-full scrollbar-hide"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', maxHeight: 'calc(100% - 80px)' }}
           >
-            <AnimatePresence mode="popLayout">
+            <AnimatePresence mode="sync">
               {visibleMessages.map((msg) => (
                 <motion.div
                   key={msg.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  layout={false}
                   className="w-full overflow-hidden"
                 >
                   {msg.from === "agent" ? (

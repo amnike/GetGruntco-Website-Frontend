@@ -287,13 +287,14 @@ export function SDRCommandMockup() {
             className="flex-1 space-y-3 overflow-y-auto overflow-x-hidden min-h-0"
             style={{ maxHeight: 'calc(100% - 100px)' }}
           >
-            <AnimatePresence mode="popLayout">
+            <AnimatePresence mode="sync">
               {visibleMessages.map((msg) => (
                 <motion.div
                   key={msg.id}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   transition={{ duration: 0.3 }}
+                  layout={false}
                 >
                   {msg.from === "agent" ? (
                     <>
