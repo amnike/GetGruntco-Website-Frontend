@@ -210,10 +210,10 @@ export default function SalesResearch() {
             </div>
             <div className="order-1 lg:order-2 space-y-5">
               <div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-serif text-3xl text-gray-900 mb-2">
                   Run sales and marketing campaigns at scale.
                 </h2>
-                <p className="text-gray-600">
+                <p className="text-lg md:text-base text-gray-600">
                   Bring together contacts, conversations, and CRM data. Decide who to reach, and trigger action automatically.
                 </p>
               </div>
