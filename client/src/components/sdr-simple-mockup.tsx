@@ -325,14 +325,13 @@ export function SDRSimpleMockup() {
                 {contacts.map((contact, i) => {
                   const isHighIntent = highlightedRows.includes(i);
                   const isCaution = cautionRow === i;
-                  const isMobileVisible = HIGH_INTENT_ROWS.includes(i) || i === 1;
                   
                   return (
                     <motion.tr
                       key={i}
                       className={`border-b border-gray-100 ${
                         isCaution ? "bg-amber-50" : isHighIntent ? "bg-green-50" : ""
-                      } ${!isMobileVisible ? "hidden md:table-row" : ""}`}
+                      }`}
                       animate={{ 
                         backgroundColor: isCaution 
                           ? "#fffbeb" 
