@@ -19,7 +19,7 @@ export default function SalesTeams() {
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             Selling is hard
-            <span className="block text-gray-400 italic">we get it!</span>
+            <span className="block text-gray-400 italic">we've been there</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
             Run agentic SDR campaigns at scale via WhatsApp, SMS, and Instagram. Find the ready-to-buy customers hiding in your lead list.
