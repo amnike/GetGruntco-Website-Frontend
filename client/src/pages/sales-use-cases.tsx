@@ -102,12 +102,12 @@ function MiniConversationDemo() {
   ];
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
-      <div className="flex items-center gap-2 mb-4">
+    <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm h-[180px] overflow-hidden">
+      <div className="flex items-center gap-2 mb-4 flex-shrink-0">
         <MessageCircle className="w-4 h-4 text-blue-600" />
         <span className="text-xs font-medium text-gray-600">Live Re-engagement</span>
       </div>
-      <div className="space-y-2">
+      <div className="space-y-2 h-[120px] overflow-hidden">
         {flow.slice(0, step + 1).map((item, i) => (
           <motion.div
             key={i}
