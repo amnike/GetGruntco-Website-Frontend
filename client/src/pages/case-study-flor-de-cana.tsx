@@ -22,7 +22,7 @@ export default function CaseStudyFlorDeCana() {
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Case Studies</span>
           </Link>
-          <p className="text-sm text-gray-400 uppercase tracking-widest mb-4">Case Study • Service Business</p>
+          <p className="text-sm text-gray-400 uppercase tracking-widest mb-4">Case Study • Sales Team</p>
           <h1 className="text-4xl sm:text-5xl font-semibold text-gray-900 tracking-tight mb-6" style={{ fontFamily: 'Georgia, serif' }}>
             Northstar Heating & Cooling
           </h1>

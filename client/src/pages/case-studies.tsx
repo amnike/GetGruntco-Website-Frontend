@@ -8,7 +8,7 @@ const caseStudies = [
   {
     id: "grupo-exito",
     title: "Grupo Éxito",
-    industry: "Market Research",
+    industry: "Marketing Team",
     metric: "12,000+",
     metricLabel: "customer conversations",
     description: "How Colombia's largest grocery retailer uncovered why shoppers were switching to discount stores — and won them back.",
@@ -19,7 +19,7 @@ const caseStudies = [
   {
     id: "caribbean-foods",
     title: "Caribbean Foods Co.",
-    industry: "Market Research",
+    industry: "Marketing Team",
     metric: "3 weeks",
     metricLabel: "vs 6 months traditional",
     description: "A CPG brand discovered why their new hot sauce wasn't selling in Trinidad — and pivoted before losing the market.",
@@ -30,7 +30,7 @@ const caseStudies = [
   {
     id: "supermercados-nacional",
     title: "Supermercados Nacional",
-    industry: "Market Research",
+    industry: "Marketing Team",
     metric: "85%",
     metricLabel: "cost reduction",
     description: "How a Dominican grocery chain used AI conversations to understand why customers abandoned their loyalty program.",
@@ -41,7 +41,7 @@ const caseStudies = [
   {
     id: "sagicor",
     title: "Sagicor Bank",
-    industry: "Enterprise Sales",
+    industry: "Sales Team",
     metric: "$6.8M",
     metricLabel: "in credit activated",
     description: "How a Caribbean bank converted 12,000 pre-approved credit offers into new customers using AI conversations.",
@@ -52,7 +52,7 @@ const caseStudies = [
   {
     id: "flor-de-cana",
     title: "Northstar Heating & Cooling",
-    industry: "Service Business",
+    industry: "Sales Team",
     metric: "34 of 78",
     metricLabel: "had problems but were scared to call",
     description: "How a Calgary HVAC company discovered customers with broken furnaces weren't calling — because they were afraid of the quote.",
@@ -63,7 +63,7 @@ const caseStudies = [
   {
     id: "maple-dental",
     title: "Maple Leaf Dental Group",
-    industry: "Dental",
+    industry: "Sales Team",
     metric: "27 of 64",
     metricLabel: "thought they were done",
     description: "How a Toronto dental group discovered their own dentists were accidentally telling patients to skip half the treatment plan.",
