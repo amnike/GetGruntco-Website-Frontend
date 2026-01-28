@@ -402,7 +402,7 @@ export function SDRCommandMockup() {
                 <span className="text-xs">Analytics</span>
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="hidden md:flex items-center gap-2">
               <div className="flex items-center gap-2 border border-gray-200 rounded-lg px-3 py-1.5">
                 <Search className="w-3.5 h-3.5 text-gray-400" />
                 <span className="text-xs text-gray-400">Search...</span>
