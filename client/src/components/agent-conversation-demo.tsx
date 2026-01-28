@@ -96,7 +96,7 @@ export function AgentConversationDemo() {
   const displayMessages = messages.slice(-5);
 
   return (
-    <div className="bg-gray-50 rounded-2xl p-5 border border-gray-200 select-none h-full flex flex-col">
+    <div className="bg-gray-50 rounded-2xl p-5 border border-gray-200 select-none h-full flex flex-col overflow-hidden">
       <div className="flex items-center gap-2 mb-4">
         <div className="w-3 h-3 rounded-full bg-red-400"></div>
         <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
@@ -105,7 +105,7 @@ export function AgentConversationDemo() {
         <span className="text-emerald-500 text-xs ml-1">● Live</span>
       </div>
       
-      <div className="flex-1 flex flex-col justify-end overflow-hidden mb-4 min-h-[280px]">
+      <div className="flex-1 flex flex-col justify-end overflow-hidden mb-4">
         <div className="space-y-2.5">
           {displayMessages.map((msg) => {
             if (msg.isAction) {
