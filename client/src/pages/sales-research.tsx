@@ -139,7 +139,7 @@ export default function SalesResearch() {
       <section ref={demoRef} className="py-20 lg:py-32 bg-white">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-stretch">
-            <div className="order-2 lg:order-1 h-[400px]">
+            <div className="order-2 lg:order-1 min-h-[400px]">
               <AgentConversationDemo />
             </div>
             <div className="order-1 lg:order-2 flex flex-col justify-center">

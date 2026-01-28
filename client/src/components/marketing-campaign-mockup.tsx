@@ -152,7 +152,7 @@ export function MarketingCampaignMockup() {
 
   return (
     <div style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
-      <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 flex flex-col md:flex-row h-[400px] md:h-[400px] md:max-w-2xl mx-auto md:mx-0" style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
+      <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 flex flex-col md:flex-row h-auto md:h-[400px] md:max-w-2xl mx-auto md:mx-0" style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
         {/* Sidebar - Hidden on mobile */}
         <div className="hidden md:flex bg-white border-r border-gray-200 flex-col items-center py-3 gap-2 flex-shrink-0" style={{ width: '40px' }}>
           <div className="w-6 h-6 rounded-md bg-purple-600 flex items-center justify-center">
@@ -239,9 +239,9 @@ export function MarketingCampaignMockup() {
           <div ref={messagesEndRef} />
         </div>
 
-        <div className="mt-2 flex-shrink-0">
-          <div className="bg-white rounded-xl border border-gray-200 px-2.5 py-1.5 flex items-center gap-2 h-[36px]">
-            <p className="flex-1 text-[11px] text-gray-800 min-w-0 truncate">
+        <div className="mt-2">
+          <div className="bg-white rounded-xl border border-gray-200 px-2.5 py-1.5 flex items-start gap-2">
+            <p className="flex-1 text-[11px] text-gray-800 min-w-0" style={{ wordBreak: 'break-word', overflowWrap: 'break-word', whiteSpace: 'pre-wrap' }}>
               {typingText || <span className="text-gray-400">Describe your research goals...</span>}
               {typingText && <motion.span className="inline-block w-0.5 h-3 bg-gray-800 ml-0.5 align-middle" animate={{ opacity: [1, 0] }} transition={{ duration: 0.5, repeat: Infinity }} />}
             </p>
