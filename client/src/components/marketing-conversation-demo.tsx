@@ -97,7 +97,7 @@ export function MarketingConversationDemo() {
 
   return (
     <div className="bg-gray-50 rounded-xl p-4 border border-gray-200 select-none h-[340px] flex flex-col w-full">
-      <div className="flex items-center gap-1.5 mb-3 flex-shrink-0">
+      <div className="flex items-center gap-1.5 mb-3">
         <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
         <div className="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
         <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
@@ -105,7 +105,7 @@ export function MarketingConversationDemo() {
         <span className="text-emerald-500 text-[10px] ml-1">● Live</span>
       </div>
       
-      <div className="flex-1 flex flex-col justify-end overflow-hidden h-[220px] max-h-[220px]">
+      <div className="flex-1 flex flex-col justify-end overflow-hidden mb-3 h-[220px] max-h-[220px]">
         <div className="space-y-2.5">
           {displayMessages.map((msg) => {
             if (msg.isAction) {
@@ -157,7 +157,7 @@ export function MarketingConversationDemo() {
       </div>
 
       {/* Chat Input */}
-      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 mt-auto flex-shrink-0">
+      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-2.5 py-1.5">
         <input 
           type="text"
           value={typingText}

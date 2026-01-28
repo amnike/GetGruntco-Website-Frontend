@@ -96,8 +96,8 @@ export function AgentConversationDemo() {
   const displayMessages = messages.slice(-5);
 
   return (
-    <div className="bg-gray-50 rounded-2xl p-5 border border-gray-200 select-none h-[380px] flex flex-col">
-      <div className="flex items-center gap-2 mb-4 flex-shrink-0">
+    <div className="bg-gray-50 rounded-2xl p-5 border border-gray-200 select-none h-full flex flex-col">
+      <div className="flex items-center gap-2 mb-4">
         <div className="w-3 h-3 rounded-full bg-red-400"></div>
         <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
         <div className="w-3 h-3 rounded-full bg-green-400"></div>
@@ -105,7 +105,7 @@ export function AgentConversationDemo() {
         <span className="text-emerald-500 text-xs ml-1">● Live</span>
       </div>
       
-      <div className="flex-1 flex flex-col justify-end overflow-hidden h-[280px] max-h-[280px]">
+      <div className="flex-1 flex flex-col justify-end overflow-hidden mb-4 h-[280px] max-h-[280px]">
         <div className="space-y-2.5">
           {displayMessages.map((msg) => {
             if (msg.isAction) {
@@ -157,7 +157,7 @@ export function AgentConversationDemo() {
       </div>
 
       {/* Chat Input */}
-      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2 mt-auto flex-shrink-0">
+      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2">
         <input 
           type="text"
           value={typingText}
