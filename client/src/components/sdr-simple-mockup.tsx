@@ -284,8 +284,8 @@ export function SDRSimpleMockup() {
           </div>
 
           <div className="mt-2 flex-shrink-0">
-            <div className="bg-white rounded-xl border border-gray-200 px-2.5 py-1.5 flex items-center gap-2 h-[36px]">
-              <p className="flex-1 text-[11px] text-gray-800 min-w-0 truncate overflow-hidden">
+            <div className="bg-white rounded-xl border border-gray-200 px-2.5 py-1.5 flex items-start gap-2 min-h-[36px]">
+              <p className="flex-1 text-[11px] text-gray-800 min-w-0 break-words whitespace-pre-wrap">
                 {typingText || <span className="text-gray-400">Give instructions to your SDR agent...</span>}
                 {typingText && <motion.span className="inline-block w-0.5 h-3 bg-gray-800 ml-0.5 align-middle" animate={{ opacity: [1, 0] }} transition={{ duration: 0.5, repeat: Infinity }} />}
               </p>

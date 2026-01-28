@@ -355,9 +355,9 @@ export function SDRCommandMockup() {
           </div>
 
           <div className="mt-3 flex-shrink-0">
-            <div className="bg-white rounded-xl border border-gray-200 px-3 py-2 flex items-center gap-2 h-[40px]">
-              <div className="flex-1 overflow-hidden">
-                <p className="text-[12px] text-gray-400 truncate">
+            <div className="bg-white rounded-xl border border-gray-200 px-3 py-2 flex items-start gap-2 min-h-[40px]">
+              <div className="flex-1 min-w-0">
+                <p className="text-[12px] text-gray-400 break-words whitespace-pre-wrap">
                   {typingText || "Give instructions to your SDR agent..."}
                   {typingText && (
                     <motion.span

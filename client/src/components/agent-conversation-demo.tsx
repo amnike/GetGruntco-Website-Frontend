@@ -157,15 +157,11 @@ export function AgentConversationDemo() {
       </div>
 
       {/* Chat Input */}
-      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2">
-        <input 
-          type="text"
-          value={typingText}
-          readOnly
-          placeholder="Agent is conducting interview..."
-          className="flex-1 text-xs bg-transparent outline-none text-gray-800 placeholder-gray-400"
-        />
-        <div className="w-6 h-6 bg-gray-900 rounded-lg flex items-center justify-center">
+      <div className="flex items-start gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2">
+        <p className="flex-1 text-xs bg-transparent text-gray-800 min-w-0 break-words whitespace-pre-wrap">
+          {typingText || <span className="text-gray-400">Agent is conducting interview...</span>}
+        </p>
+        <div className="w-6 h-6 bg-gray-900 rounded-lg flex items-center justify-center flex-shrink-0">
           <Send className="w-3 h-3 text-white" />
         </div>
       </div>
