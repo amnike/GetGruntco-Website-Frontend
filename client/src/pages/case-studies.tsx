@@ -60,6 +60,17 @@ const caseStudies = [
     color: "bg-blue-50",
     textColor: "text-blue-700",
   },
+  {
+    id: "maple-dental",
+    title: "Maple Leaf Dental Group",
+    industry: "Dental",
+    metric: "27 of 64",
+    metricLabel: "thought they were done",
+    description: "How a Toronto dental group discovered their own dentists were accidentally telling patients to skip half the treatment plan.",
+    href: "/case-study/maple-dental",
+    color: "bg-teal-50",
+    textColor: "text-teal-700",
+  },
 ];
 
 export default function CaseStudies() {
