@@ -238,8 +238,8 @@ export function SDRSimpleMockup() {
           <div 
             ref={messagesContainerRef}
             onScroll={handleScroll}
-            className="flex-1 space-y-2.5 overflow-y-auto overflow-x-hidden min-h-0 max-h-full w-full scrollbar-hide"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            className="flex-1 space-y-2.5 overflow-y-auto overflow-x-hidden min-h-0 w-full scrollbar-hide"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', maxHeight: 'calc(100% - 80px)' }}
           >
             <AnimatePresence mode="popLayout">
               {visibleMessages.map((msg) => (
@@ -282,9 +282,9 @@ export function SDRSimpleMockup() {
             <div ref={messagesEndRef} />
           </div>
 
-          <div className="mt-2">
-            <div className="bg-white rounded-xl border border-gray-200 px-2.5 py-1.5 flex items-start gap-2">
-              <p className="flex-1 text-[11px] text-gray-800 min-w-0" style={{ wordBreak: 'break-word', overflowWrap: 'break-word', whiteSpace: 'pre-wrap' }}>
+          <div className="mt-2 flex-shrink-0">
+            <div className="bg-white rounded-xl border border-gray-200 px-2.5 py-1.5 flex items-center gap-2 h-[36px]">
+              <p className="flex-1 text-[11px] text-gray-800 min-w-0 truncate overflow-hidden">
                 {typingText || <span className="text-gray-400">Give instructions to your SDR agent...</span>}
                 {typingText && <motion.span className="inline-block w-0.5 h-3 bg-gray-800 ml-0.5 align-middle" animate={{ opacity: [1, 0] }} transition={{ duration: 0.5, repeat: Infinity }} />}
               </p>

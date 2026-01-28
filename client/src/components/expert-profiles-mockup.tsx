@@ -133,7 +133,7 @@ export function ExpertProfilesMockup() {
           </div>
         </div>
 
-        <div ref={messagesRef} className="flex-1 space-y-3 overflow-y-auto">
+        <div ref={messagesRef} className="flex-1 space-y-3 overflow-y-auto" style={{ maxHeight: 'calc(100% - 80px)' }}>
           <AnimatePresence mode="popLayout">
             {messages.map((msg) => (
               <motion.div
@@ -173,9 +173,9 @@ export function ExpertProfilesMockup() {
           )}
         </div>
 
-        <div className="mt-3">
-          <div className="bg-white rounded-xl border border-gray-200 px-3 py-2 flex items-center gap-2">
-            <p className="flex-1 text-[12px] text-gray-400">
+        <div className="mt-3 flex-shrink-0">
+          <div className="bg-white rounded-xl border border-gray-200 px-3 py-2 flex items-center gap-2 h-[40px]">
+            <p className="flex-1 text-[12px] text-gray-400 truncate overflow-hidden">
               {typingText || "Ask your research question..."}
               {typingText && <motion.span className="inline-block w-0.5 h-3 bg-gray-800 ml-0.5 align-middle" animate={{ opacity: [1, 0] }} transition={{ duration: 0.5, repeat: Infinity }} />}
             </p>

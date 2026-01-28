@@ -285,6 +285,7 @@ export function SDRCommandMockup() {
             ref={messagesContainerRef}
             onScroll={handleScroll}
             className="flex-1 space-y-3 overflow-y-auto overflow-x-hidden min-h-0"
+            style={{ maxHeight: 'calc(100% - 100px)' }}
           >
             <AnimatePresence mode="popLayout">
               {visibleMessages.map((msg) => (
@@ -353,9 +354,9 @@ export function SDRCommandMockup() {
           </div>
 
           <div className="mt-3 flex-shrink-0">
-            <div className="bg-white rounded-xl border border-gray-200 px-3 py-2 flex items-center gap-2">
-              <div className="flex-1">
-                <p className="text-[12px] text-gray-400 min-h-[20px]">
+            <div className="bg-white rounded-xl border border-gray-200 px-3 py-2 flex items-center gap-2 h-[40px]">
+              <div className="flex-1 overflow-hidden">
+                <p className="text-[12px] text-gray-400 truncate">
                   {typingText || "Give instructions to your SDR agent..."}
                   {typingText && (
                     <motion.span
