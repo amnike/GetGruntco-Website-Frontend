@@ -386,18 +386,18 @@ export function SDRCommandMockup() {
                 <Users className="w-3.5 h-3.5 text-gray-600" />
                 <span className="text-xs font-medium text-gray-700">Contacts (100)</span>
               </div>
-              <div className="flex items-center gap-2 px-3 py-1.5 text-gray-400">
+              <div className="hidden md:flex items-center gap-2 px-3 py-1.5 text-gray-400">
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span className="text-xs">Conversations</span>
               </div>
-              <div className="flex items-center gap-2 px-3 py-1.5 text-gray-400 relative">
+              <div className="hidden md:flex items-center gap-2 px-3 py-1.5 text-gray-400 relative">
                 <AlertTriangle className="w-3.5 h-3.5" />
                 <span className="text-xs">Needs Action</span>
                 {cautionRow !== null && (
                   <span className="absolute -top-1 -right-1 w-4 h-4 bg-amber-500 text-white text-[9px] rounded-full flex items-center justify-center">1</span>
                 )}
               </div>
-              <div className="flex items-center gap-2 px-3 py-1.5 text-gray-400">
+              <div className="hidden md:flex items-center gap-2 px-3 py-1.5 text-gray-400">
                 <BarChart3 className="w-3.5 h-3.5" />
                 <span className="text-xs">Analytics</span>
               </div>
@@ -419,16 +419,16 @@ export function SDRCommandMockup() {
           </div>
 
           <div className="border border-gray-100 rounded-xl overflow-hidden flex-1 flex flex-col min-h-0">
-            <div className="grid grid-cols-12 gap-3 text-[10px] text-gray-400 uppercase tracking-wider bg-gray-50 px-3 py-2 border-b border-gray-100 flex-shrink-0">
+            <div className="grid grid-cols-10 md:grid-cols-12 gap-2 md:gap-3 text-[10px] text-gray-400 uppercase tracking-wider bg-gray-50 px-3 py-2 border-b border-gray-100 flex-shrink-0">
               <div className="col-span-1 flex items-center gap-2">
-                <div className="w-4 h-4 rounded border border-gray-300" />
+                <div className="w-4 h-4 rounded border border-gray-300 hidden md:block" />
                 <span>#</span>
               </div>
-              <div className="col-span-2">Name</div>
-              <div className="col-span-2">🏢 Company</div>
-              <div className="col-span-2">✉️ Email</div>
-              <div className="col-span-3">📞 Phone</div>
-              <div className="col-span-2">Status</div>
+              <div className="col-span-3 md:col-span-2">Name</div>
+              <div className="col-span-3 md:col-span-2">Company</div>
+              <div className="hidden md:block col-span-2">Email</div>
+              <div className="col-span-3 md:col-span-3">Phone</div>
+              <div className="hidden md:block col-span-2">Status</div>
             </div>
 
             <div className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
@@ -440,7 +440,7 @@ export function SDRCommandMockup() {
                 return (
                   <motion.div 
                     key={i}
-                    className={`grid grid-cols-12 gap-3 text-[11px] text-gray-700 px-3 py-2 border-b border-gray-50 items-center transition-colors ${
+                    className={`grid grid-cols-10 md:grid-cols-12 gap-2 md:gap-3 text-[11px] text-gray-700 px-3 py-2 border-b border-gray-50 items-center transition-colors ${
                       isCaution 
                         ? 'bg-amber-50' 
                         : isHighIntent 
@@ -452,8 +452,8 @@ export function SDRCommandMockup() {
                     } : {}}
                     transition={isCaution ? { duration: 1.5, repeat: Infinity } : {}}
                   >
-                    <div className="col-span-1 flex items-center gap-2">
-                      <div className={`w-4 h-4 rounded-full border ${
+                    <div className="col-span-1 flex items-center gap-1 md:gap-2">
+                      <div className={`w-4 h-4 rounded-full border hidden md:block ${
                         isCaution 
                           ? 'border-amber-400 bg-amber-100' 
                           : isHighIntent 
@@ -462,13 +462,13 @@ export function SDRCommandMockup() {
                       }`} />
                       <span className="text-gray-400">{i + 1}</span>
                     </div>
-                    <div className="col-span-2 font-medium truncate">{contact.name}</div>
-                    <div className="col-span-2 text-gray-500 truncate">{contact.company}</div>
-                    <div className="col-span-2 text-emerald-600 truncate">{contact.email}</div>
+                    <div className="col-span-3 md:col-span-2 font-medium truncate">{contact.name}</div>
+                    <div className="col-span-3 md:col-span-2 text-gray-500 truncate">{contact.company}</div>
+                    <div className="hidden md:block col-span-2 text-emerald-600 truncate">{contact.email}</div>
                     <div className="col-span-3 text-gray-500 flex items-center gap-1">
                       {contact.phone}
                     </div>
-                    <div className="col-span-2">
+                    <div className="hidden md:block col-span-2">
                       <span className={`text-[10px] px-2 py-0.5 rounded font-medium ${
                         isCaution 
                           ? 'bg-amber-100 text-amber-700' 
