@@ -175,7 +175,7 @@ export function MarketingCampaignMockup() {
         </div>
 
         {/* Left Panel - Chat - Full width on mobile, fixed width on desktop */}
-        <div className="bg-[#faf9f7] border-b md:border-b-0 md:border-r border-gray-200 flex flex-col p-2.5 h-[280px] md:h-auto overflow-hidden min-w-0 w-full md:w-[280px] md:flex-shrink-0">
+        <div className="bg-[#faf9f7] border-b md:border-b-0 md:border-r border-gray-200 flex flex-col p-2.5 h-[280px] md:h-full overflow-hidden min-w-0 w-full md:w-[280px] md:flex-shrink-0">
         <div className="flex items-center gap-2 mb-2 pb-2 border-b border-gray-200">
           <div className="w-6 h-6 rounded-md bg-red-100 flex items-center justify-center">
             <Sparkles className="w-3 h-3 text-red-600" />

@@ -96,7 +96,7 @@ export function MarketingConversationDemo() {
   const displayMessages = messages.slice(-5);
 
   return (
-    <div className="bg-gray-50 rounded-xl p-4 border border-gray-200 select-none h-full flex flex-col w-full">
+    <div className="bg-gray-50 rounded-xl p-4 border border-gray-200 select-none h-[340px] flex flex-col w-full">
       <div className="flex items-center gap-1.5 mb-3">
         <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
         <div className="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>

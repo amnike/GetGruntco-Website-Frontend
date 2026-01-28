@@ -47,7 +47,7 @@ export default function SalesTeams() {
 
       {/* SDR Command Demo */}
       <section className="pb-16 px-8 -mt-8" style={{ backgroundColor: "#f8f6f1" }}>
-        <div className="max-w-5xl mx-auto h-[600px] md:h-auto overflow-hidden">
+        <div className="max-w-5xl mx-auto h-[600px] md:h-[520px] overflow-hidden">
           <SDRCommandMockup />
         </div>
       </section>

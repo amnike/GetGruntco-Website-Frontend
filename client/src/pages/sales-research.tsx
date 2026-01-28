@@ -194,7 +194,7 @@ export default function SalesResearch() {
                 </li>
               </ul>
             </div>
-            <div className="lg:order-2 min-w-0 overflow-hidden h-[560px] md:h-auto">
+            <div className="lg:order-2 min-w-0 overflow-hidden h-[560px] md:h-[480px]">
               <MarketingCampaignMockup />
             </div>
           </div>
@@ -205,7 +205,7 @@ export default function SalesResearch() {
       <section className="py-12 px-8 bg-white overflow-hidden">
         <div className="max-w-6xl mx-auto overflow-hidden">
           <div className="grid lg:grid-cols-[1.5fr,1fr] gap-10 items-center overflow-hidden">
-            <div className="order-2 lg:order-1 min-w-0 overflow-hidden h-[560px] md:h-auto">
+            <div className="order-2 lg:order-1 min-w-0 overflow-hidden h-[560px] md:h-[480px]">
               <SDRSimpleMockup />
             </div>
             <div className="order-1 lg:order-2 space-y-5">
