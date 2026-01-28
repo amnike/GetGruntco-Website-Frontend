@@ -431,10 +431,11 @@ export function SDRCommandMockup() {
               <div className="col-span-2">Status</div>
             </div>
 
-            <div className="flex-1 overflow-y-auto overflow-x-hidden">
+            <div className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
               {contacts.map((contact, i) => {
                 const isHighIntent = highlightedRows.includes(i);
                 const isCaution = cautionRow === i;
+                const isMobileVisible = HIGH_INTENT_ROWS.includes(i);
                 
                 return (
                   <motion.div 
@@ -445,7 +446,7 @@ export function SDRCommandMockup() {
                         : isHighIntent 
                           ? 'bg-emerald-50' 
                           : 'hover:bg-gray-50'
-                    }`}
+                    } ${!isMobileVisible ? 'hidden md:grid' : ''}`}
                     animate={isCaution ? { 
                       backgroundColor: ['rgb(255 251 235)', 'rgb(254 243 199)', 'rgb(255 251 235)']
                     } : {}}
