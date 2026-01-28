@@ -51,14 +51,14 @@ const caseStudies = [
   },
   {
     id: "flor-de-cana",
-    title: "Flor de Caña Nursery",
-    industry: "Customer Retention",
-    metric: "23 of 52",
-    metricLabel: "felt too embarrassed to return",
-    description: "How a small plant nursery discovered customers weren't coming back because they felt guilty about killing their plants — and won them back with permission to fail.",
+    title: "Northstar Heating & Cooling",
+    industry: "Service Business",
+    metric: "34 of 78",
+    metricLabel: "had problems but were scared to call",
+    description: "How a Calgary HVAC company discovered customers with broken furnaces weren't calling — because they were afraid of the quote.",
     href: "/case-study/flor-de-cana",
-    color: "bg-emerald-50",
-    textColor: "text-emerald-700",
+    color: "bg-blue-50",
+    textColor: "text-blue-700",
   },
 ];
 
