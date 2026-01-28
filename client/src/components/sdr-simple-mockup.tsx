@@ -195,7 +195,7 @@ export function SDRSimpleMockup() {
 
   return (
     <div style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
-      <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 flex flex-col md:flex-row h-auto md:h-[400px] md:max-w-2xl mx-auto md:mx-0" style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
+      <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 flex flex-col md:flex-row h-[400px] md:h-[400px] md:max-w-2xl mx-auto md:mx-0" style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
         {/* Sidebar - Hidden on mobile */}
         <div className="hidden md:flex bg-white border-r border-gray-200 flex-col items-center py-3 gap-2 flex-shrink-0" style={{ width: '40px' }}>
           <div className="w-6 h-6 rounded-md bg-emerald-600 flex items-center justify-center">
