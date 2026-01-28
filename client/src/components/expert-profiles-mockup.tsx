@@ -102,7 +102,7 @@ export function ExpertProfilesMockup() {
 
   return (
     <div className="w-full overflow-hidden">
-      <div className="bg-[#faf9f7] rounded-2xl shadow-xl border border-gray-200 overflow-hidden flex flex-col md:flex-row h-auto md:h-[480px] max-w-full md:max-w-2xl mx-auto md:mx-0">
+      <div className="bg-[#faf9f7] rounded-2xl shadow-xl border border-gray-200 overflow-hidden flex flex-col md:flex-row h-[500px] md:h-[480px] max-w-full md:max-w-2xl mx-auto md:mx-0">
         {/* Sidebar - Hidden on mobile */}
         <div className="hidden md:flex w-12 bg-white border-r border-gray-200 flex-col items-center py-4 gap-3">
         <div className="w-7 h-7 rounded-lg bg-purple-600 flex items-center justify-center">
@@ -190,7 +190,7 @@ export function ExpertProfilesMockup() {
       </div>
 
         {/* Right Panel - Expert Grid - Stacked below on mobile */}
-        <div className="flex flex-1 p-3 md:p-4 bg-white flex-col min-h-[280px] md:min-h-0 md:h-auto">
+        <div className="flex p-3 md:p-4 bg-white flex-col h-[280px] md:flex-1 md:h-auto">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-[13px] font-semibold text-gray-900">Expert Panel</h3>
           <div className="flex items-center gap-2">

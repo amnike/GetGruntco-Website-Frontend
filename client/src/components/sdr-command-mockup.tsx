@@ -379,7 +379,7 @@ export function SDRCommandMockup() {
         </div>
 
         {/* Right Panel - Contacts Table - Stacked below on mobile */}
-        <div className="flex flex-1 p-3 md:p-4 bg-white min-h-[320px] md:min-h-0 md:h-[480px] flex-col">
+        <div className="flex p-3 md:p-4 bg-white h-[320px] md:flex-1 md:h-[480px] flex-col">
           <div className="flex items-center justify-between mb-4 flex-shrink-0">
             <div className="flex items-center gap-1">
               <div className="flex items-center gap-2 bg-gray-100 rounded-lg px-3 py-1.5">

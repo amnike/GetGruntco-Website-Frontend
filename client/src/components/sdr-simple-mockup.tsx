@@ -195,7 +195,7 @@ export function SDRSimpleMockup() {
 
   return (
     <div style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
-      <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 flex flex-col md:flex-row h-auto md:h-[400px] md:max-w-2xl mx-auto md:mx-0" style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
+      <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 flex flex-col md:flex-row h-[560px] md:h-[400px] md:max-w-2xl mx-auto md:mx-0" style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
         {/* Sidebar - Hidden on mobile */}
         <div className="hidden md:flex bg-white border-r border-gray-200 flex-col items-center py-3 gap-2 flex-shrink-0" style={{ width: '40px' }}>
           <div className="w-6 h-6 rounded-md bg-emerald-600 flex items-center justify-center">
@@ -299,7 +299,7 @@ export function SDRSimpleMockup() {
         </div>
 
         {/* Right Panel - Contacts Table */}
-        <div className="flex flex-1 flex-col bg-white min-h-[280px] md:min-h-0 md:h-auto">
+        <div className="flex flex-col bg-white h-[280px] md:flex-1 md:h-auto">
           <div className="px-2.5 py-2 border-b border-gray-200 flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5 text-gray-500" />
