@@ -105,16 +105,17 @@ export function MarketingConversationDemo() {
         <span className="text-emerald-500 text-[10px] ml-1">● Live</span>
       </div>
       
-      <div className="flex-1 flex flex-col justify-end overflow-hidden mb-3 min-h-[220px]">
+      <div className="flex-1 flex flex-col justify-end overflow-hidden mb-3 h-[220px] max-h-[220px]">
         <div className="space-y-2.5">
           {displayMessages.map((msg) => {
             if (msg.isAction) {
               return (
                 <motion.div
                   key={msg.id}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   transition={{ duration: 0.2 }}
+                  layout={false}
                   className="flex justify-center"
                 >
                   <div className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-700 text-[10px] px-2.5 py-1 rounded-full">
@@ -130,9 +131,10 @@ export function MarketingConversationDemo() {
             return (
               <motion.div
                 key={msg.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
+                layout={false}
                 className={`flex ${isAgent ? "justify-start" : "justify-end"}`}
               >
                 <div className={`max-w-[88%] px-2.5 py-1.5 rounded-lg ${isAgent ? "bg-white border border-gray-200" : "bg-gray-900 text-white"}`}>

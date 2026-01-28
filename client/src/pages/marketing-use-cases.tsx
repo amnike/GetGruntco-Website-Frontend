@@ -111,8 +111,9 @@ function MiniConversationDemo() {
         {flow.slice(0, step + 1).map((item, i) => (
           <motion.div
             key={i}
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            layout={false}
             className={`text-xs px-3 py-2 rounded-lg flex items-center gap-2 ${item.color}`}
           >
             <item.icon className="w-3 h-3" />

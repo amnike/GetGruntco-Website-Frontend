@@ -57,7 +57,7 @@ export default function MarketingTeams() {
       <section className="py-12 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div>
+            <div className="h-[380px] md:h-auto overflow-hidden">
               <MarketingConversationDemo />
             </div>
             <div className="space-y-5">
@@ -140,7 +140,7 @@ export default function MarketingTeams() {
                 </div>
               </div>
             </div>
-            <div className="lg:order-2 min-w-0 overflow-hidden">
+            <div className="lg:order-2 min-w-0 overflow-hidden h-[560px] md:h-auto">
               <MarketingCampaignMockup />
             </div>
           </div>
