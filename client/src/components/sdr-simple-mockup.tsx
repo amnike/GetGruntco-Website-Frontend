@@ -312,7 +312,7 @@ export function SDRSimpleMockup() {
             </div>
           </div>
 
-          <div className="flex-1 overflow-auto">
+          <div className="flex-1 overflow-auto scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
             <table className="w-full text-[9px]">
               <thead className="bg-gray-50 sticky top-0">
                 <tr className="text-left text-gray-500">
@@ -325,13 +325,14 @@ export function SDRSimpleMockup() {
                 {contacts.map((contact, i) => {
                   const isHighIntent = highlightedRows.includes(i);
                   const isCaution = cautionRow === i;
+                  const isMobileVisible = HIGH_INTENT_ROWS.includes(i) || i === 1;
                   
                   return (
                     <motion.tr
                       key={i}
                       className={`border-b border-gray-100 ${
                         isCaution ? "bg-amber-50" : isHighIntent ? "bg-green-50" : ""
-                      }`}
+                      } ${!isMobileVisible ? "hidden md:table-row" : ""}`}
                       animate={{ 
                         backgroundColor: isCaution 
                           ? "#fffbeb" 
