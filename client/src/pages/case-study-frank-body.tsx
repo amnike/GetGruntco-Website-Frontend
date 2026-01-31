@@ -1,10 +1,10 @@
 import { useEffect, useState, useRef } from "react";
 import { Link } from "wouter";
-import { MessageSquare, Users, TrendingUp, ShoppingBag, ArrowLeft, Send, Database, Lightbulb, Package } from "lucide-react";
+import { MessageSquare, Users, TrendingUp, ShoppingBag, ArrowLeft, Send, Database, Lightbulb, Package, Workflow, RefreshCw, BarChart3, Settings, Paperclip, Search, Radio, Zap, Download, Target, Sparkles, FileText, Gift, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import frankBodyImage from "@assets/image_1769861004357.png";
 
 type Message = {
@@ -595,6 +595,269 @@ export default function CaseStudyFrankBody() {
             expanding to include the Body Therapy Oil and bundled kits. Most importantly, Frank Body learned that their 
             customers weren't just buying skincare — they were buying self-care rituals for a stressed, sleep-deprived generation.
           </p>
+        </div>
+      </section>
+
+      {/* NEW SECTION: Where This Enters the Workflow */}
+      <section className="py-16">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+              <Workflow className="w-5 h-5 text-blue-600" />
+            </div>
+            <h2 className="text-2xl font-semibold text-gray-900" style={{ fontFamily: 'Georgia, serif' }}>Where This Enters the Workflow</h2>
+          </div>
+          
+          <p className="text-gray-600 leading-relaxed mb-8">
+            Frank Body connected Grunt directly to their Shopify customer data. The system automatically triggers 
+            conversations at key moments — not as an add-on, but as part of their existing customer journey.
+          </p>
+
+          {/* Workflow Data Table Mockup */}
+          <div className="bg-[#faf9f7] rounded-xl shadow-lg border border-gray-200 overflow-hidden mb-8">
+            <div className="flex items-center border-b border-gray-100 bg-white px-4 py-3">
+              <div className="w-8 h-8 rounded-lg bg-pink-100 flex items-center justify-center mr-3">
+                <Sparkles className="w-4 h-4 text-pink-600" />
+              </div>
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-gray-900">Frank Body Customer Insights</p>
+                <p className="text-[10px] text-gray-500">Connected to Shopify • 47,000 customers</p>
+              </div>
+              <span className="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Active
+              </span>
+            </div>
+
+            <div className="p-4">
+              <div className="text-xs text-gray-500 uppercase tracking-wider mb-3">Active Triggers</div>
+              <div className="space-y-3">
+                <div className="bg-white rounded-lg border border-gray-200 p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center">
+                        <ShoppingBag className="w-3 h-3 text-emerald-600" />
+                      </div>
+                      <span className="text-sm font-medium text-gray-900">Post-Purchase (Day 14)</span>
+                    </div>
+                    <span className="text-[10px] px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded">1,240 this month</span>
+                  </div>
+                  <p className="text-xs text-gray-500 ml-8">"How are you liking the product? What results have you noticed?"</p>
+                </div>
+                
+                <div className="bg-white rounded-lg border border-gray-200 p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center">
+                        <RefreshCw className="w-3 h-3 text-amber-600" />
+                      </div>
+                      <span className="text-sm font-medium text-gray-900">Replenishment Window (Day 45)</span>
+                    </div>
+                    <span className="text-[10px] px-2 py-0.5 bg-amber-50 text-amber-700 rounded">890 this month</span>
+                  </div>
+                  <p className="text-xs text-gray-500 ml-8">"Running low on your Coffee Scrub? What else have you been wanting to try?"</p>
+                </div>
+                
+                <div className="bg-white rounded-lg border border-gray-200 p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-full bg-pink-100 flex items-center justify-center">
+                        <Target className="w-3 h-3 text-pink-600" />
+                      </div>
+                      <span className="text-sm font-medium text-gray-900">Browse Abandonment</span>
+                    </div>
+                    <span className="text-[10px] px-2 py-0.5 bg-pink-50 text-pink-700 rounded">2,400 this month</span>
+                  </div>
+                  <p className="text-xs text-gray-500 ml-8">"I noticed you were checking out our Magnesium Scrub — any questions I can answer?"</p>
+                </div>
+                
+                <div className="bg-white rounded-lg border border-gray-200 p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-full bg-purple-100 flex items-center justify-center">
+                        <Lightbulb className="w-3 h-3 text-purple-600" />
+                      </div>
+                      <span className="text-sm font-medium text-gray-900">Product Research (Monthly)</span>
+                    </div>
+                    <span className="text-[10px] px-2 py-0.5 bg-purple-50 text-purple-700 rounded">8,000 customers</span>
+                  </div>
+                  <p className="text-xs text-gray-500 ml-8">"What's your biggest struggle with your skincare routine right now?"</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="px-4 py-3 border-t border-gray-200 bg-gray-50 flex items-center justify-between text-xs">
+              <span className="text-gray-500">4 active workflows</span>
+              <span className="text-gray-500">12,530 conversations this month</span>
+            </div>
+          </div>
+
+          <div className="bg-blue-50 rounded-xl p-6 border border-blue-100">
+            <h4 className="font-semibold text-gray-900 mb-3">Key Workflow Triggers</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
+              <div className="flex items-start gap-2">
+                <span className="text-blue-500 mt-0.5">→</span>
+                <span><strong>Post-purchase (Day 14)</strong> — Check satisfaction and gather product feedback</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="text-blue-500 mt-0.5">→</span>
+                <span><strong>Replenishment (Day 45)</strong> — Understand what they want to try next</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="text-blue-500 mt-0.5">→</span>
+                <span><strong>Browse abandonment</strong> — Discover barriers before they leave</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="text-blue-500 mt-0.5">→</span>
+                <span><strong>Monthly research</strong> — Continuous product discovery</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NEW SECTION: No Discounts Needed */}
+      <section className="py-16 bg-[#f8f6f1]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+              <Heart className="w-5 h-5 text-purple-600" />
+            </div>
+            <h2 className="text-2xl font-semibold text-gray-900" style={{ fontFamily: 'Georgia, serif' }}>Do You Need Discounts to Re-Engage?</h2>
+          </div>
+          
+          <p className="text-gray-600 leading-relaxed mb-8">
+            A common question: "If someone already bought, do I need to offer a discount to get them talking?" 
+            Frank Body's data shows the opposite — <strong>curiosity outperforms incentives</strong>.
+          </p>
+
+          {/* Conversation Stats Mockup */}
+          <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden mb-8">
+            <div className="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <BarChart3 className="w-4 h-4 text-gray-500" />
+                <span className="text-sm font-medium text-gray-900">Response Rate by Approach</span>
+              </div>
+              <span className="text-[10px] text-gray-500">Last 90 days</span>
+            </div>
+            
+            <div className="p-6">
+              <div className="space-y-6">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-medium text-gray-900">Curiosity-based outreach</span>
+                      <span className="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded">No discount</span>
+                    </div>
+                    <span className="text-lg font-bold text-emerald-600">73%</span>
+                  </div>
+                  <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+                    <div className="h-full bg-emerald-500 rounded-full" style={{ width: '73%' }}></div>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">"Hey! Quick question about your experience..."</p>
+                </div>
+                
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-medium text-gray-900">Discount-led outreach</span>
+                      <span className="text-[10px] px-2 py-0.5 bg-amber-100 text-amber-700 rounded">15% off</span>
+                    </div>
+                    <span className="text-lg font-bold text-amber-600">41%</span>
+                  </div>
+                  <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+                    <div className="h-full bg-amber-500 rounded-full" style={{ width: '41%' }}></div>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">"Special offer just for you! 15% off your next order..."</p>
+                </div>
+                
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-medium text-gray-900">Generic newsletter</span>
+                      <span className="text-[10px] px-2 py-0.5 bg-gray-100 text-gray-600 rounded">Email blast</span>
+                    </div>
+                    <span className="text-lg font-bold text-gray-500">12%</span>
+                  </div>
+                  <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+                    <div className="h-full bg-gray-400 rounded-full" style={{ width: '12%' }}></div>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">"Check out our new arrivals this month..."</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="px-4 py-3 border-t border-gray-200 bg-gray-50">
+              <p className="text-xs text-gray-600">
+                <strong>Why it works:</strong> Customers feel valued when you ask for their opinion, not their wallet. 
+                The conversation itself is the value — and the insight you get is worth more than any discount.
+              </p>
+            </div>
+          </div>
+
+          {/* Example Conversation Flow */}
+          <div className="bg-white rounded-2xl p-8 border border-gray-200">
+            <h3 className="font-semibold text-gray-900 mb-4">What a Post-Purchase Conversation Actually Looks Like</h3>
+            <div className="space-y-4">
+              <div className="flex gap-3">
+                <div className="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center flex-shrink-0">
+                  <span className="text-xs">🤖</span>
+                </div>
+                <div className="bg-gray-50 rounded-lg rounded-tl-sm px-4 py-3 max-w-md">
+                  <p className="text-sm text-gray-700">Hey Sarah! You got our Glycolic Body Scrub two weeks ago — how's your skin feeling?</p>
+                </div>
+              </div>
+              
+              <div className="flex gap-3 justify-end">
+                <div className="bg-pink-600 text-white rounded-lg rounded-tr-sm px-4 py-3 max-w-md">
+                  <p className="text-sm">Honestly loving it! My KP on my arms is almost gone. Only complaint is the jar is hard to open with wet hands lol</p>
+                </div>
+                <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0">
+                  <span className="text-xs">👤</span>
+                </div>
+              </div>
+
+              <div className="flex justify-center">
+                <div className="inline-flex items-center gap-1.5 bg-pink-50 border border-pink-200 text-pink-700 text-[10px] px-3 py-1.5 rounded-full">
+                  <Database className="w-3 h-3" />
+                  <span>Logged: Product feedback — packaging friction (wet hands)</span>
+                </div>
+              </div>
+              
+              <div className="flex gap-3">
+                <div className="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center flex-shrink-0">
+                  <span className="text-xs">🤖</span>
+                </div>
+                <div className="bg-gray-50 rounded-lg rounded-tl-sm px-4 py-3 max-w-md">
+                  <p className="text-sm text-gray-700">Ooh that's such good feedback — we've heard that from a few babes actually. What would make it easier? A pump? Squeeze tube?</p>
+                </div>
+              </div>
+              
+              <div className="flex gap-3 justify-end">
+                <div className="bg-pink-600 text-white rounded-lg rounded-tr-sm px-4 py-3 max-w-md">
+                  <p className="text-sm">A squeeze tube would be amazing! Like how the face scrub comes</p>
+                </div>
+                <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0">
+                  <span className="text-xs">👤</span>
+                </div>
+              </div>
+
+              <div className="flex justify-center">
+                <div className="inline-flex items-center gap-1.5 bg-purple-50 border border-purple-200 text-purple-700 text-[10px] px-3 py-1.5 rounded-full">
+                  <Lightbulb className="w-3 h-3" />
+                  <span>Logged: Product suggestion — squeeze tube for body scrub</span>
+                </div>
+              </div>
+            </div>
+            
+            <div className="mt-6 pt-6 border-t border-gray-100">
+              <p className="text-sm text-gray-600">
+                <strong>Result:</strong> No discount was offered. Sarah felt heard, gave actionable product feedback, 
+                and later purchased the Magnesium Scrub. The packaging insight was shared with 47 other customers 
+                who mentioned the same issue.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
