@@ -6,6 +6,17 @@ import { Link } from "wouter";
 
 const caseStudies = [
   {
+    id: "frank-body",
+    title: "Frank Body",
+    industry: "Marketing + Sales",
+    metric: "89%",
+    metricLabel: "conversion increase",
+    description: "How Australia's cult skincare brand discovered what product to build next — then fixed why customers weren't buying it.",
+    href: "/case-study/frank-body",
+    color: "bg-pink-50",
+    textColor: "text-pink-700",
+  },
+  {
     id: "grupo-exito",
     title: "Grupo Éxito",
     industry: "Marketing Team",
