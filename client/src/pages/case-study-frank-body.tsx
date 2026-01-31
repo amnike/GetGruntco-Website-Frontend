@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { motion } from "framer-motion";
+import frankBodyImage from "@assets/image_1769861004357.png";
 
 type Message = {
   id: string;
@@ -351,12 +352,12 @@ export default function CaseStudyFrankBody() {
 
       <section className="pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-gradient-to-br from-pink-100 to-pink-50 flex items-center justify-center">
-            <div className="text-center px-8">
-              <div className="text-6xl mb-4">☕</div>
-              <h3 className="text-2xl font-semibold text-gray-900 mb-2" style={{ fontFamily: 'Georgia, serif' }}>frank body</h3>
-              <p className="text-gray-500">Melbourne, Australia · Founded 2013</p>
-            </div>
+          <div className="aspect-[16/9] rounded-2xl overflow-hidden">
+            <img 
+              src={frankBodyImage} 
+              alt="Frank Body products" 
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
       </section>
