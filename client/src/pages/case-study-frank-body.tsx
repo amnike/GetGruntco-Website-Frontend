@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { motion, AnimatePresence } from "framer-motion";
-import frankBodyImage from "@assets/image_1769861004357.png";
+import frankBodyImage from "@assets/fbody_1769879178928.png";
 
 type Message = {
   id: string;
