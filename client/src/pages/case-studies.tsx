@@ -49,18 +49,7 @@ const caseStudies = [
     color: "bg-blue-50",
     textColor: "text-blue-700",
   },
-  {
-    id: "sagicor",
-    title: "Sagicor Bank",
-    industry: "Sales Team",
-    metric: "$6.8M",
-    metricLabel: "in credit activated",
-    description: "How a Caribbean bank converted 12,000 pre-approved credit offers into new customers using AI conversations.",
-    href: "/case-study/sagicor",
-    color: "bg-amber-50",
-    textColor: "text-amber-700",
-  },
-  {
+    {
     id: "flor-de-cana",
     title: "Northstar Heating & Cooling",
     industry: "Sales Team",
