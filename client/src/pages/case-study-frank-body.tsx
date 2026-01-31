@@ -356,7 +356,7 @@ export default function CaseStudyFrankBody() {
             <img 
               src={frankBodyImage} 
               alt="Frank Body products" 
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-bottom"
             />
           </div>
         </div>
