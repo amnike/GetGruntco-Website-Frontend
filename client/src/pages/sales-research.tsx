@@ -6,7 +6,7 @@ import { ConsultationModal } from "@/components/consultation-modal";
 import { AgentConversationDemo } from "@/components/agent-conversation-demo";
 import { MarketingCampaignMockup } from "@/components/marketing-campaign-mockup";
 import { SDRSimpleMockup } from "@/components/sdr-simple-mockup";
-import { ArrowRight, MessageSquare, ShoppingCart, Users, Lightbulb } from "lucide-react";
+import { ArrowRight, MessageSquare, ShoppingCart, Users, Lightbulb, Send } from "lucide-react";
 import decathlonLogo from "@assets/logo-decathlon_1769455711249.png";
 import femsaLogo from "@assets/logo-femsa_1769455714789.png";
 import clinicaAlemanaLogo from "@assets/logo-clinica-alemana_1769455707713.png";
@@ -286,9 +286,9 @@ export default function SalesResearch() {
             {/* Helps You Sell Card */}
             <div className="bg-white rounded-2xl p-6 border border-gray-100">
               <div className="bg-[#f8f6f1] rounded-xl p-4 mb-6 h-[200px] flex items-center justify-center">
-                <div className="space-y-3 w-full">
+                <div className="space-y-2.5 w-full">
                   <div className="flex justify-end">
-                    <div className="bg-red-50 rounded-lg px-3 py-2 text-xs text-red-700 max-w-[85%]">
+                    <div className="bg-purple-100 rounded-lg px-3 py-2 text-xs text-purple-800 max-w-[85%]">
                       It's too expensive right now.
                     </div>
                   </div>
@@ -301,8 +301,16 @@ export default function SalesResearch() {
                     </div>
                   </div>
                   <div className="flex justify-end">
-                    <div className="bg-emerald-100 rounded-lg px-3 py-2 text-xs text-emerald-700 max-w-[85%]">
+                    <div className="bg-purple-100 rounded-lg px-3 py-2 text-xs text-purple-800 max-w-[85%]">
                       Oh wait, that works. Let's do it.
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 mt-1">
+                    <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0">
+                      <Send className="w-2.5 h-2.5 text-emerald-600" />
+                    </div>
+                    <div className="bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5 text-[11px] text-emerald-700">
+                      → Sending payment link...
                     </div>
                   </div>
                 </div>
