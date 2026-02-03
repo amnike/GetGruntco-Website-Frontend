@@ -11,15 +11,15 @@ type Message = {
 };
 
 const script: Message[] = [
-  { id: "1", from: "Agent", content: "Hi Sarah! Thanks for being a regular. We're working on new breakfast options and would love your input — what do you usually grab in the morning?" },
-  { id: "2", from: "Customer", label: "Sarah · Customer", content: "Honestly, just coffee. I know I should eat but I'm always rushing out the door." },
-  { id: "3", from: "Action", content: "Logged: Behavior — skips breakfast despite knowing better", isAction: true },
-  { id: "4", from: "Agent", content: "Totally get it. When you do grab something quick, what matters most — taste, health, convenience?" },
-  { id: "5", from: "Customer", label: "Sarah · Customer", content: "Convenience first, but I always feel guilty when it's unhealthy. Like I'm already failing at the day 😅" },
-  { id: "6", from: "Action", content: "Logged: Emotional driver — guilt tied to morning choices", isAction: true },
-  { id: "7", from: "Agent", content: "Interesting — so a good breakfast feels like more than just food to you?" },
-  { id: "8", from: "Customer", label: "Sarah · Customer", content: "Yeah exactly. When I eat well in the morning, my whole day feels more put together. It sets the tone." },
-  { id: "9", from: "Action", content: "Logged: Insight — breakfast = emotional anchor for daily momentum", isAction: true },
+  { id: "1", from: "Agent", content: "Hi! Quick question — when it comes to eating healthy, what's the hardest part for you?" },
+  { id: "2", from: "Customer", label: "Sarah", content: "Honestly? Knowing what to eat. There's so much conflicting info out there." },
+  { id: "3", from: "Action", content: "Logged: Pain point — confusion from conflicting nutrition advice", isAction: true },
+  { id: "4", from: "Agent", content: "That makes sense. Have you tried any apps or services to help with that?" },
+  { id: "5", from: "Customer", label: "Sarah", content: "Yeah, a few meal planning apps. But they feel so generic — like they don't actually know me." },
+  { id: "6", from: "Action", content: "Logged: Failed solution — meal apps feel impersonal", isAction: true },
+  { id: "7", from: "Agent", content: "What would 'knowing you' actually look like in an app?" },
+  { id: "8", from: "Customer", label: "Sarah", content: "Something that learns what I like, fits my schedule, and doesn't make me think. Just tells me what to eat today." },
+  { id: "9", from: "Action", content: "Logged: Insight — wants decisions made for her, not options", isAction: true },
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
