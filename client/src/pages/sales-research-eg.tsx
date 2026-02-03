@@ -1,12 +1,12 @@
 import { useEffect, useRef } from "react";
 import { Link } from "wouter";
-import { Navbar } from "@/components/navbar-general";
-import { FooterGeneral } from "@/components/footer-general";
+import { NavbarAr } from "@/components/navbar-ar";
+import { FooterAr } from "@/components/footer-ar";
 import { Button } from "@/components/ui/button";
 import { ConsultationModal } from "@/components/consultation-modal";
 import { ResearchConversationDemoEg } from "@/components/research-conversation-demo-eg";
-import { MarketingCampaignMockup } from "@/components/marketing-campaign-mockup";
-import { SDRSimpleMockup } from "@/components/sdr-simple-mockup";
+import { MarketingCampaignMockupEg } from "@/components/marketing-campaign-mockup-eg";
+import { SDRSimpleMockupEg } from "@/components/sdr-simple-mockup-eg";
 import { ArrowLeft, MessageSquare, ShoppingCart, Users, Lightbulb, Send } from "lucide-react";
 import decathlonLogo from "@assets/logo-decathlon_1769455711249.png";
 import femsaLogo from "@assets/logo-femsa_1769455714789.png";
@@ -27,7 +27,7 @@ export default function SalesResearchEg() {
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#f8f6f1]" dir="rtl">
-      <Navbar />
+      <NavbarAr region="eg" />
 
       {/* Hero Section - Clay inspired */}
       <section className="pt-32 pb-16 lg:pt-44 lg:pb-24 relative overflow-hidden">
@@ -196,7 +196,7 @@ export default function SalesResearchEg() {
               </ul>
             </div>
             <div className="lg:order-2 min-w-0 overflow-hidden h-[560px] md:h-[480px]">
-              <MarketingCampaignMockup />
+              <MarketingCampaignMockupEg />
             </div>
           </div>
         </div>
@@ -207,7 +207,7 @@ export default function SalesResearchEg() {
         <div className="max-w-6xl mx-auto overflow-hidden">
           <div className="grid lg:grid-cols-[1.5fr,1fr] gap-10 items-center overflow-hidden">
             <div className="order-2 lg:order-1 min-w-0 overflow-hidden h-[560px] md:h-[480px]">
-              <SDRSimpleMockup />
+              <SDRSimpleMockupEg />
             </div>
             <div className="order-1 lg:order-2 space-y-5">
               <div>
@@ -467,7 +467,8 @@ export default function SalesResearchEg() {
         </div>
       </section>
 
-      <FooterGeneral 
+      <FooterAr 
+        region="eg"
         onScrollToIntegrations={() => {}}
         onScrollToPricing={() => {}}
         onScrollToDemo={scrollToDemo}
