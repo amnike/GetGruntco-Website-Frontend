@@ -84,6 +84,12 @@ import MarketingUseCasesEg from "@/pages/marketing-use-cases-eg";
 import MarketingUseCasesSa from "@/pages/marketing-use-cases-sa";
 import MarketingHowItWorksEg from "@/pages/marketing-how-it-works-eg";
 import MarketingHowItWorksSa from "@/pages/marketing-how-it-works-sa";
+import ProductSDREg from "@/pages/product-sdr-eg";
+import ProductSDRSa from "@/pages/product-sdr-sa";
+import ProductSalesEg from "@/pages/product-sales-eg";
+import ProductSalesSa from "@/pages/product-sales-sa";
+import ProductResearchEg from "@/pages/product-research-eg";
+import ProductResearchSa from "@/pages/product-research-sa";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -140,6 +146,9 @@ function Router() {
       <Route path="/eg/marketing" component={MarketingTeamsEg} />
       <Route path="/eg/marketing/use-cases" component={MarketingUseCasesEg} />
       <Route path="/eg/marketing/how-it-works" component={MarketingHowItWorksEg} />
+      <Route path="/eg/product/sdr" component={ProductSDREg} />
+      <Route path="/eg/product/sales" component={ProductSalesEg} />
+      <Route path="/eg/product/research" component={ProductResearchEg} />
       {/* Saudi Khaleeji Arabic */}
       <Route path="/sa" component={SalesResearchSa} />
       <Route path="/sa/sales" component={SalesTeamsSa} />
@@ -148,6 +157,9 @@ function Router() {
       <Route path="/sa/marketing" component={MarketingTeamsSa} />
       <Route path="/sa/marketing/use-cases" component={MarketingUseCasesSa} />
       <Route path="/sa/marketing/how-it-works" component={MarketingHowItWorksSa} />
+      <Route path="/sa/product/sdr" component={ProductSDRSa} />
+      <Route path="/sa/product/sales" component={ProductSalesSa} />
+      <Route path="/sa/product/research" component={ProductResearchSa} />
       <Route component={NotFound} />
     </Switch>
   );
