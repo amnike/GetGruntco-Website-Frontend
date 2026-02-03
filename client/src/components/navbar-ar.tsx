@@ -67,22 +67,24 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
   };
 
   return (
-    <header className="bg-white shadow-sm fixed top-0 left-0 right-0 z-50">
+    <header className="bg-white shadow-sm fixed top-0 left-0 right-0 z-50" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center py-4" dir="ltr">
-          <div className="flex items-center space-x-2 sm:space-x-3">
-            <Link href={prefix} className="flex items-center space-x-2 sm:space-x-3">
+        <div className="flex justify-between items-center py-4">
+          {/* Logo - Right side for RTL (appears first in source, renders on right due to dir=rtl) */}
+          <div className="flex items-center gap-2 sm:gap-3" dir="ltr">
+            <Link href={prefix} className="flex items-center gap-2 sm:gap-3">
               <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center">
                 <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <div className="flex items-center space-x-1">
+              <div className="flex items-center gap-1">
                 <span className="text-lg sm:text-xl font-bold text-gray-900">Grunt AI</span>
                 <span className="text-xs sm:text-sm text-gray-500 font-medium">by Move Technologies</span>
               </div>
             </Link>
           </div>
           
-          <div className="hidden md:flex items-center space-x-6" dir="rtl">
+          {/* Navigation - Center */}
+          <div className="hidden md:flex items-center gap-6">
             {/* For Sales Teams Dropdown */}
             <div 
               className="relative"
@@ -95,7 +97,7 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
               </Link>
               
               {isSalesDropdownOpen && (
-                <div className="absolute top-full right-0 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
+                <div className="absolute top-full left-0 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
                   <Link href={`${prefix}/sales`} className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
                     <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center ml-3 mt-0.5">
                       <Eye className="w-4 h-4 text-blue-600" />
@@ -141,7 +143,7 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
               </Link>
               
               {isMarketingDropdownOpen && (
-                <div className="absolute top-full right-0 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
+                <div className="absolute top-full left-0 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
                   <Link href={`${prefix}/marketing`} className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
                     <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center ml-3 mt-0.5">
                       <Eye className="w-4 h-4 text-purple-600" />
@@ -181,21 +183,8 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
             </Link>
           </div>
           
-          <div className="flex items-center space-x-2 sm:space-x-4">
-            <Button 
-              onClick={handleDemoClick}
-              size="sm" 
-              className="bg-primary hover:bg-primary/90 text-white font-semibold px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl"
-            >
-              {t.getStarted}
-            </Button>
-            <button
-              onClick={() => window.location.href = 'https://app.trygrunt.co/'}
-              className="hidden md:inline-flex items-center justify-center h-9 px-3 sm:px-4 text-sm sm:text-base font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 hover:border-gray-400 transition-colors duration-200"
-            >
-              {t.login}
-            </button>
-            
+          {/* CTA Buttons - Left side for RTL */}
+          <div className="flex items-center gap-2 sm:gap-4" dir="ltr">
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -203,6 +192,19 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
             >
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
+            <button
+              onClick={() => window.location.href = 'https://app.trygrunt.co/'}
+              className="hidden md:inline-flex items-center justify-center h-9 px-3 sm:px-4 text-sm sm:text-base font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 hover:border-gray-400 transition-colors duration-200"
+            >
+              {t.login}
+            </button>
+            <Button 
+              onClick={handleDemoClick}
+              size="sm" 
+              className="bg-primary hover:bg-primary/90 text-white font-semibold px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl"
+            >
+              {t.getStarted}
+            </Button>
           </div>
         </div>
       </div>
