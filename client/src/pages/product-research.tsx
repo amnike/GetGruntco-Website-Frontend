@@ -148,8 +148,8 @@ function SeeFindingsMockup() {
               <div className="flex items-start gap-2">
                 <Sparkles className="w-4 h-4 text-amber-500 mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-gray-800">Most users can't hold a basic conversation after 6+ months</p>
-                  <p className="text-xs text-gray-500 mt-1">"I had a 140-day streak but barely learned anything"</p>
+                  <p className="text-sm font-medium text-gray-800">Build: Streak recovery — one broken streak = churn</p>
+                  <p className="text-xs text-gray-500 mt-1">"Missed one day, never opened it again"</p>
                 </div>
               </div>
             </motion.div>
@@ -162,8 +162,8 @@ function SeeFindingsMockup() {
               <div className="flex items-start gap-2">
                 <Sparkles className="w-4 h-4 text-purple-500 mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-gray-800">They don't want to learn a language — they want to feel like they're improving</p>
-                  <p className="text-xs text-gray-500 mt-1">"The streak made me feel like I had my life together"</p>
+                  <p className="text-sm font-medium text-gray-800">Build: Real conversations, not quizzes — that's what actually matters</p>
+                  <p className="text-xs text-gray-500 mt-1">"If I could actually talk to someone, I'd stick with it"</p>
                 </div>
               </div>
             </motion.div>

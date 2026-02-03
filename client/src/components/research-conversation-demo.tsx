@@ -11,19 +11,25 @@ type Message = {
 };
 
 const script: Message[] = [
-  { id: "1", from: "Agent", content: "Hey! Hope you don't mind me reaching out. We're researching how people learn languages. Got a few minutes?" },
-  { id: "2", from: "Customer", label: "Mike", content: "Sure, I've tried a bunch of apps actually. Happy to share." },
-  { id: "3", from: "Agent", content: "Perfect. So what made you want to learn Spanish in the first place?" },
-  { id: "4", from: "Customer", label: "Mike", content: "I've always said I'd learn. Figured it would be useful for travel, maybe work." },
-  { id: "5", from: "Action", content: "Logged: Vague motivation — \"always said I would\"", isAction: true },
-  { id: "6", from: "Agent", content: "Makes sense. When you were using Duolingo, what kept you coming back?" },
-  { id: "7", from: "Customer", label: "Mike", content: "Honestly? The streak. I had a 140-day streak going. Felt good to keep it alive." },
-  { id: "8", from: "Action", content: "Logged: Engagement driver was streak, not learning progress", isAction: true },
-  { id: "9", from: "Agent", content: "And when you stopped... what happened?" },
+  { id: "1", from: "Agent", content: "Hey! We're researching how people learn languages. Mind if I ask a few questions?" },
+  { id: "2", from: "Customer", label: "Mike", content: "Sure, I've tried a bunch of apps. Happy to share." },
+  { id: "3", from: "Agent", content: "Awesome." },
+  { id: "4", from: "Agent", content: "So what made you want to learn Spanish?" },
+  { id: "5", from: "Customer", label: "Mike", content: "I've always said I'd learn. Figured it'd be useful someday." },
+  { id: "6", from: "Agent", content: "Got it. When you were using Duolingo, what kept you coming back every day?" },
+  { id: "7", from: "Customer", label: "Mike", content: "Honestly? The streak." },
+  { id: "8", from: "Customer", label: "Mike", content: "I had a 140-day streak. Felt good to keep it alive." },
+  { id: "9", from: "Agent", content: "And what happened when you stopped?" },
   { id: "10", from: "Customer", label: "Mike", content: "Missed one day on vacation. Streak broke. Never opened it again." },
-  { id: "11", from: "Agent", content: "Interesting. Do you feel like you actually learned Spanish?" },
-  { id: "12", from: "Customer", label: "Mike", content: "Barely. Can't hold a conversation. But keeping that streak made me feel like I was improving myself, you know? Like I had my life together." },
-  { id: "13", from: "Action", content: "Logged: Didn't want to learn Spanish — wanted to feel like someone who's improving", isAction: true },
+  { id: "11", from: "Action", content: "→ Build: Streak recovery feature — let users restore streaks", isAction: true },
+  { id: "12", from: "Agent", content: "Interesting. After 140 days... do you feel like you actually learned Spanish?" },
+  { id: "13", from: "Customer", label: "Mike", content: "Barely. I can't hold a real conversation." },
+  { id: "14", from: "Agent", content: "So why did the streak matter so much?" },
+  { id: "15", from: "Customer", label: "Mike", content: "It made me feel like I was improving myself. Like I had my life together, you know?" },
+  { id: "16", from: "Action", content: "→ Build: Progress that feels like self-improvement, not just lessons", isAction: true },
+  { id: "17", from: "Agent", content: "Last question. What would make you actually stick with it?" },
+  { id: "18", from: "Customer", label: "Mike", content: "Honestly? If I could actually talk to someone. That's the whole point, right?" },
+  { id: "19", from: "Action", content: "→ Build: Real conversations with native speakers, not just quizzes", isAction: true },
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
