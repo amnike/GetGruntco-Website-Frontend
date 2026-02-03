@@ -102,7 +102,7 @@ function PromptGruntMockup() {
             <span>Research Goal</span>
           </div>
           <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-100">
-            <p className="text-sm text-gray-700 italic">"Talk to students who stopped at 70%+ completion. Find out why they didn't finish..."</p>
+            <p className="text-sm text-gray-700 italic">"Talk to customers who cancelled last month. Find out why they really left..."</p>
           </div>
           <div className="flex gap-2 flex-wrap">
             <span className="px-3 py-1 bg-purple-100 rounded-full text-xs text-purple-700">Curious tone</span>
@@ -148,8 +148,8 @@ function SeeFindingsMockup() {
               <div className="flex items-start gap-2">
                 <Sparkles className="w-4 h-4 text-amber-500 mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-gray-800">68% stopped at the "take action" module</p>
-                  <p className="text-xs text-gray-500 mt-1">"I watched it twice but never did the exercises"</p>
+                  <p className="text-sm font-medium text-gray-800">71% who cancelled said they loved the product</p>
+                  <p className="text-xs text-gray-500 mt-1">"When I used it, it saved me hours"</p>
                 </div>
               </div>
             </motion.div>
@@ -162,8 +162,8 @@ function SeeFindingsMockup() {
               <div className="flex items-start gap-2">
                 <Sparkles className="w-4 h-4 text-purple-500 mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-gray-800">Hidden insight: fear of failure, not lack of time</p>
-                  <p className="text-xs text-gray-500 mt-1">"Finishing means I have to find out if my idea works"</p>
+                  <p className="text-sm font-medium text-gray-800">They didn't leave because of price — they left because of guilt</p>
+                  <p className="text-xs text-gray-500 mt-1">"Seeing the charge made me feel bad for not using it more"</p>
                 </div>
               </div>
             </motion.div>

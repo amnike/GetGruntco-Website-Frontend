@@ -11,17 +11,15 @@ type Message = {
 };
 
 const script: Message[] = [
-  { id: "1", from: "Agent", content: "Hey James! Hope your week's going well. Mind if I ask a few quick questions about your experience with us?" },
-  { id: "2", from: "Customer", label: "James", content: "Sure, happy to help!" },
-  { id: "3", from: "Agent", content: "Thanks! So you signed up for our course 3 months ago but haven't logged in lately. What's been going on?" },
-  { id: "4", from: "Customer", label: "James", content: "Honestly? I finished about 70% and then just... stopped. Life got busy I guess." },
-  { id: "5", from: "Action", content: "Logged: Dropped at 70% — claims \"life got busy\"", isAction: true },
-  { id: "6", from: "Agent", content: "Totally get it. Was there a specific lesson where you stopped, or just gradually faded?" },
-  { id: "7", from: "Customer", label: "James", content: "It was the module on actually launching. I watched it twice but never did the exercises." },
-  { id: "8", from: "Action", content: "Logged: Stuck at implementation module — watched but didn't act", isAction: true },
-  { id: "9", from: "Agent", content: "What was holding you back from doing the exercises?" },
-  { id: "10", from: "Customer", label: "James", content: "I think... as long as I'm still learning, I don't have to find out if my idea actually works. Finishing the course means I have to try." },
-  { id: "11", from: "Action", content: "Logged: Fear of failure disguised as procrastination", isAction: true },
+  { id: "1", from: "Agent", content: "Hey Lisa! Thanks for chatting. You cancelled last month — just curious what happened?" },
+  { id: "2", from: "Customer", label: "Lisa", content: "Yeah... honestly I loved the product. Just wasn't using it enough." },
+  { id: "3", from: "Action", content: "Logged: Cancelled despite loving product — usage guilt", isAction: true },
+  { id: "4", from: "Agent", content: "That's interesting. What does 'enough' mean to you?" },
+  { id: "5", from: "Customer", label: "Lisa", content: "I was paying $30/month but only logging in twice. Felt like I was wasting money." },
+  { id: "6", from: "Action", content: "Logged: Price wasn't the issue — perceived value vs usage gap", isAction: true },
+  { id: "7", from: "Agent", content: "So the problem wasn't the price, it was feeling bad about not using it more?" },
+  { id: "8", from: "Customer", label: "Lisa", content: "Exactly. Which is dumb because when I did use it, it saved me hours. I just... felt guilty seeing the charge every month." },
+  { id: "9", from: "Action", content: "Logged: Cancelled a product that worked — guilt from billing reminder", isAction: true },
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
