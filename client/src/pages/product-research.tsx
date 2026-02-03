@@ -5,6 +5,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Upload, MessageSquare, BarChart3, Lightbulb, Sparkles, ArrowRight, Check } from "lucide-react";
 import { SiHubspot, SiSalesforce, SiZoho, SiNotion, SiAirtable, SiShopify, SiMailchimp, SiZendesk } from "react-icons/si";
+import { ResearchConversationDemo } from "@/components/research-conversation-demo";
 
 const crmLogos = [
   { name: "HubSpot", Icon: SiHubspot, color: "#FF7A59" },
@@ -115,50 +116,7 @@ function PromptGruntMockup() {
 }
 
 function TrackProgressMockup() {
-  return (
-    <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-4 relative overflow-hidden">
-      <div className="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-purple-100 to-pink-100 rounded-full blur-3xl opacity-50" />
-      <div className="relative">
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-red-400" />
-            <div className="w-2 h-2 rounded-full bg-yellow-400" />
-            <div className="w-2 h-2 rounded-full bg-green-400" />
-          </div>
-          <div className="flex items-center gap-1.5">
-            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-[10px] text-green-600 font-medium">Live Conversation</span>
-          </div>
-        </div>
-        <div className="space-y-2.5 max-h-[220px] overflow-hidden">
-          <div className="bg-gray-800 rounded-lg p-2.5">
-            <div className="flex items-center gap-2 mb-1.5">
-              <div className="w-5 h-5 rounded-full bg-purple-500 flex items-center justify-center text-white text-[10px] font-medium">G</div>
-              <span className="text-[10px] text-gray-400">Grunt AI</span>
-            </div>
-            <p className="text-xs text-white leading-relaxed">Hey Maria! We're always looking to improve our menu. Quick question — what would make your mornings easier when it comes to breakfast?</p>
-          </div>
-          <div className="bg-purple-600 rounded-lg p-2.5 ml-6">
-            <p className="text-xs text-white leading-relaxed">Honestly? Something healthy but quick. I never have time to cook in the morning 😅</p>
-          </div>
-          <div className="bg-gray-800 rounded-lg p-2.5">
-            <div className="flex items-center gap-2 mb-1.5">
-              <div className="w-5 h-5 rounded-full bg-purple-500 flex items-center justify-center text-white text-[10px] font-medium">G</div>
-              <span className="text-[10px] text-gray-400">Grunt AI</span>
-            </div>
-            <p className="text-xs text-white leading-relaxed">I totally get that — mornings are hectic! If we offered ready-to-go breakfast bowls with fresh ingredients, would that be something you'd grab on your way to work?</p>
-          </div>
-          <div className="bg-purple-600 rounded-lg p-2.5 ml-6">
-            <p className="text-xs text-white leading-relaxed">Yes! That would be perfect. Especially if it had protein — I'm always hungry by 10am 😂</p>
-          </div>
-          <div className="flex items-center gap-1.5 mt-2">
-            <Sparkles className="w-3 h-3 text-amber-500" />
-            <span className="text-[10px] text-amber-600 font-medium">Insight logged: Protein-rich grab-and-go breakfast bowls</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+  return <ResearchConversationDemo />;
 }
 
 function SeeFindingsMockup() {
