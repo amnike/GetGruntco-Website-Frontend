@@ -72,6 +72,18 @@ import ProductSales from "@/pages/product-sales";
 import ProductSDR from "@/pages/product-sdr";
 import SalesResearchEg from "@/pages/sales-research-eg";
 import SalesResearchSa from "@/pages/sales-research-sa";
+import SalesTeamsEg from "@/pages/sales-teams-eg";
+import SalesTeamsSa from "@/pages/sales-teams-sa";
+import SalesUseCasesEg from "@/pages/sales-use-cases-eg";
+import SalesUseCasesSa from "@/pages/sales-use-cases-sa";
+import SalesHowItWorksEg from "@/pages/sales-how-it-works-eg";
+import SalesHowItWorksSa from "@/pages/sales-how-it-works-sa";
+import MarketingTeamsEg from "@/pages/marketing-teams-eg";
+import MarketingTeamsSa from "@/pages/marketing-teams-sa";
+import MarketingUseCasesEg from "@/pages/marketing-use-cases-eg";
+import MarketingUseCasesSa from "@/pages/marketing-use-cases-sa";
+import MarketingHowItWorksEg from "@/pages/marketing-how-it-works-eg";
+import MarketingHowItWorksSa from "@/pages/marketing-how-it-works-sa";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -122,8 +134,20 @@ function Router() {
       <Route path="/product/sdr" component={ProductSDR} />
       {/* Egyptian Arabic (Modern Masri) */}
       <Route path="/eg" component={SalesResearchEg} />
+      <Route path="/eg/sales" component={SalesTeamsEg} />
+      <Route path="/eg/sales/use-cases" component={SalesUseCasesEg} />
+      <Route path="/eg/sales/how-it-works" component={SalesHowItWorksEg} />
+      <Route path="/eg/marketing" component={MarketingTeamsEg} />
+      <Route path="/eg/marketing/use-cases" component={MarketingUseCasesEg} />
+      <Route path="/eg/marketing/how-it-works" component={MarketingHowItWorksEg} />
       {/* Saudi Khaleeji Arabic */}
       <Route path="/sa" component={SalesResearchSa} />
+      <Route path="/sa/sales" component={SalesTeamsSa} />
+      <Route path="/sa/sales/use-cases" component={SalesUseCasesSa} />
+      <Route path="/sa/sales/how-it-works" component={SalesHowItWorksSa} />
+      <Route path="/sa/marketing" component={MarketingTeamsSa} />
+      <Route path="/sa/marketing/use-cases" component={MarketingUseCasesSa} />
+      <Route path="/sa/marketing/how-it-works" component={MarketingHowItWorksSa} />
       <Route component={NotFound} />
     </Switch>
   );
