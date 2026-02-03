@@ -272,7 +272,7 @@ export default function SalesResearch() {
                       <Lightbulb className="w-2.5 h-2.5 text-amber-600" />
                     </div>
                     <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5 text-[11px] text-amber-800">
-                      → "Breakfast for busy parents" product idea
+                      Potential Idea: → "Breakfast meal plans for busy parents"
                     </div>
                   </div>
                 </div>
