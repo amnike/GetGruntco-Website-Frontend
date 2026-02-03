@@ -5,6 +5,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/hooks/use-language";
+import { RegionProvider } from "@/hooks/use-region";
 import FacebookPixel from "@/components/facebook-pixel";
 
 declare global {
@@ -69,6 +70,8 @@ import Marketplace from "@/pages/marketplace";
 import ProductResearch from "@/pages/product-research";
 import ProductSales from "@/pages/product-sales";
 import ProductSDR from "@/pages/product-sdr";
+import SalesResearchEg from "@/pages/sales-research-eg";
+import SalesResearchSa from "@/pages/sales-research-sa";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -117,6 +120,10 @@ function Router() {
       <Route path="/product/research" component={ProductResearch} />
       <Route path="/product/sales" component={ProductSales} />
       <Route path="/product/sdr" component={ProductSDR} />
+      {/* Egyptian Arabic (Modern Masri) */}
+      <Route path="/eg" component={SalesResearchEg} />
+      {/* Saudi Khaleeji Arabic */}
+      <Route path="/sa" component={SalesResearchSa} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -128,12 +135,14 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
-        <TooltipProvider>
-          <Toaster />
-          {pixelId && <FacebookPixel pixelId={pixelId} />}
-          <ScrollToTop />
-          <Router />
-        </TooltipProvider>
+        <RegionProvider>
+          <TooltipProvider>
+            <Toaster />
+            {pixelId && <FacebookPixel pixelId={pixelId} />}
+            <ScrollToTop />
+            <Router />
+          </TooltipProvider>
+        </RegionProvider>
       </LanguageProvider>
     </QueryClientProvider>
   );

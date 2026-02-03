@@ -2,6 +2,7 @@ import { useLanguage } from "@/hooks/use-language";
 import { MessageSquare } from "lucide-react";
 import { Link } from "wouter";
 import { ConsultationModal } from "@/components/consultation-modal";
+import { RegionSwitcher } from "@/components/region-switcher";
 
 interface FooterProps {
   onScrollToIntegrations?: () => void;
@@ -122,8 +123,13 @@ export function FooterGeneral({
           </div>
         </div>
 
-        {/* Bottom Bar */}
+        {/* Region Switcher */}
         <div className="border-t border-gray-800 mt-8 sm:mt-12 pt-6 sm:pt-8">
+          <RegionSwitcher />
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="border-t border-gray-800 mt-6 pt-6 sm:pt-8">
           <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
             <div className="flex flex-wrap justify-center sm:justify-start items-center space-x-4 sm:space-x-6 text-xs sm:text-sm text-gray-500">
               <Link href="/privacy" className="hover:text-gray-300 transition-colors duration-200">
