@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Send, Database } from "lucide-react";
+import { Send, CreditCard } from "lucide-react";
 
 type Message = {
   id: string;
@@ -11,18 +11,19 @@ type Message = {
 };
 
 const script: Message[] = [
-  { id: "1", from: "Agent", content: "Hey Sarah! Quick question — are you still looking for a project management tool?" },
-  { id: "2", from: "Customer", label: "Sarah · Acme Corp", content: "Yeah actually, we've been evaluating a few options. Getting pretty serious about it." },
-  { id: "3", from: "Action", content: "Logged: Buying intent — HIGH (actively evaluating)", isAction: true },
-  { id: "4", from: "Agent", content: "Nice! What's the main thing you need it to do?" },
-  { id: "5", from: "Customer", label: "Sarah · Acme Corp", content: "Resource allocation mostly. We have 50+ people and lose track of who's working on what." },
-  { id: "6", from: "Action", content: "Logged: Need — Resource allocation (Product B)", isAction: true },
-  { id: "7", from: "Agent", content: "Got it. When are you looking to have something in place?" },
-  { id: "8", from: "Customer", label: "Sarah · Acme Corp", content: "End of this quarter ideally. So like 6 weeks?" },
-  { id: "9", from: "Action", content: "Logged: Timeline — 6 weeks (urgent)", isAction: true },
-  { id: "10", from: "Agent", content: "And roughly what's your budget looking like?" },
-  { id: "11", from: "Customer", label: "Sarah · Acme Corp", content: "We've set aside about $2k/month for the right solution." },
-  { id: "12", from: "Action", content: "Logged: Budget — $2k/mo (qualified)", isAction: true },
+  { id: "1", from: "Agent", content: "Hey Sarah! Following up on the fitness program you were interested in. Any questions?" },
+  { id: "2", from: "Customer", label: "Sarah", content: "Hi! Yeah I really want it but $299 is steep right now..." },
+  { id: "3", from: "Agent", content: "Totally understand. Money's tight for a lot of people." },
+  { id: "4", from: "Agent", content: "What if we did a 3-month payment plan? That's about $100/month." },
+  { id: "5", from: "Customer", label: "Sarah", content: "Oh really? That's way more doable actually." },
+  { id: "6", from: "Action", content: "💡 Objection handled: Price concern → payment plan", isAction: true },
+  { id: "7", from: "Agent", content: "Great! Want me to send you a link to get started?" },
+  { id: "8", from: "Customer", label: "Sarah", content: "Yes please!" },
+  { id: "9", from: "Action", content: "🔗 Payment link sent via WhatsApp", isAction: true },
+  { id: "10", from: "Customer", label: "Sarah", content: "Done! Just completed it 🎉" },
+  { id: "11", from: "Action", content: "💰 Payment received: $100.00 (1 of 3)", isAction: true },
+  { id: "12", from: "Agent", content: "Amazing! Check your email for access. Let's crush those goals! 💪" },
+  { id: "13", from: "Action", content: "✅ Order complete — confirmation email sent", isAction: true },
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -30,6 +31,7 @@ const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 export function SalesConversationDemo() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [typingText, setTypingText] = useState("");
+  const [isCustomerTyping, setIsCustomerTyping] = useState(false);
   const cancelRef = useRef(false);
   const runningRef = useRef(false);
   const hasStartedRef = useRef(false);
@@ -46,37 +48,40 @@ export function SalesConversationDemo() {
       while (!cancelRef.current) {
         setMessages([]);
         setTypingText("");
+        setIsCustomerTyping(false);
 
         for (const msg of script) {
           if (cancelRef.current) break;
 
           if (msg.isAction) {
-            await sleep(400);
+            await sleep(800);
             setMessages(prev => [...prev, msg]);
-            await sleep(1200);
+            await sleep(2000);
           } else if (msg.from === "Agent") {
             for (let i = 0; i <= msg.content.length; i++) {
               if (cancelRef.current) break;
               setTypingText(msg.content.slice(0, i));
-              await sleep(35);
+              await sleep(50);
             }
             
             if (cancelRef.current) break;
-            await sleep(400);
+            await sleep(600);
             
             setTypingText("");
             setMessages(prev => [...prev, msg]);
-            await sleep(800);
+            await sleep(1500);
           } else {
             if (cancelRef.current) break;
-            await sleep(1000);
+            setIsCustomerTyping(true);
+            await sleep(2000);
+            setIsCustomerTyping(false);
             setMessages(prev => [...prev, msg]);
-            await sleep(1200);
+            await sleep(2000);
           }
         }
 
         if (!cancelRef.current) {
-          await sleep(4000);
+          await sleep(5000);
         }
       }
 
@@ -98,24 +103,25 @@ export function SalesConversationDemo() {
         <div className="w-3 h-3 rounded-full bg-red-400"></div>
         <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
         <div className="w-3 h-3 rounded-full bg-green-400"></div>
-        <span className="ml-2 text-xs text-gray-400">Sales Research Agent</span>
+        <span className="ml-2 text-xs text-gray-400">Sales Agent</span>
         <span className="text-emerald-500 text-xs ml-1">● Live</span>
       </div>
       
-      <div className="flex-1 flex flex-col justify-end overflow-hidden mb-4 min-h-[280px]">
+      <div className="flex-1 flex flex-col justify-end overflow-hidden mb-4 h-[280px] max-h-[280px]">
         <div className="space-y-2.5">
           {displayMessages.map((msg) => {
             if (msg.isAction) {
               return (
                 <motion.div
                   key={msg.id}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   transition={{ duration: 0.2 }}
+                  layout={false}
                   className="flex justify-center"
                 >
-                  <div className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-700 text-[10px] px-2.5 py-1 rounded-full">
-                    <Database className="w-3 h-3" />
+                  <div className="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] px-2.5 py-1 rounded-full">
+                    <CreditCard className="w-3 h-3" />
                     <span>{msg.content}</span>
                   </div>
                 </motion.div>
@@ -127,9 +133,10 @@ export function SalesConversationDemo() {
             return (
               <motion.div
                 key={msg.id}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 transition={{ duration: 0.3, ease: "easeOut" }}
+                layout={false}
                 className={`flex ${isAgent ? "justify-start" : "justify-end"}`}
               >
                 <div className={`max-w-[88%] px-3 py-2 rounded-xl ${isAgent ? "bg-white border border-gray-200" : "bg-gray-900 text-white"}`}>
@@ -148,13 +155,29 @@ export function SalesConversationDemo() {
               </motion.div>
             );
           })}
+          
+          {isCustomerTyping && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="flex justify-end"
+            >
+              <div className="bg-gray-900 px-4 py-2.5 rounded-xl">
+                <div className="flex gap-1">
+                  <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }}></span>
+                  <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }}></span>
+                  <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }}></span>
+                </div>
+              </div>
+            </motion.div>
+          )}
         </div>
       </div>
 
       {/* Chat Input */}
       <div className="flex items-start gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2">
         <p className="flex-1 text-xs bg-transparent text-gray-800 min-w-0 break-words whitespace-pre-wrap">
-          {typingText || <span className="text-gray-400">Agent is qualifying lead...</span>}
+          {typingText || <span className="text-gray-400">Agent is closing the sale...</span>}
         </p>
         <div className="w-6 h-6 bg-gray-900 rounded-lg flex items-center justify-center flex-shrink-0">
           <Send className="w-3 h-3 text-white" />

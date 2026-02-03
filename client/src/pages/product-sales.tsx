@@ -3,7 +3,8 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Upload, MessageSquare, DollarSign, TrendingUp, Sparkles, ArrowRight, Check, Target, Clock, ThumbsUp } from "lucide-react";
+import { Upload, MessageSquare, DollarSign, TrendingUp, Sparkles, ArrowRight, Check, Target, Clock } from "lucide-react";
+import { SalesConversationDemo } from "@/components/sales-conversation-demo";
 import { SiHubspot, SiSalesforce, SiZoho, SiNotion, SiAirtable, SiShopify, SiMailchimp, SiZendesk } from "react-icons/si";
 
 const crmLogos = [
@@ -113,37 +114,6 @@ function SetObjectiveMockup() {
   );
 }
 
-function WatchConversationsMockup() {
-  return (
-    <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 relative overflow-hidden">
-      <div className="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-green-100 to-emerald-100 rounded-full blur-3xl opacity-50" />
-      <div className="relative">
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-2 h-2 rounded-full bg-red-400" />
-          <div className="w-2 h-2 rounded-full bg-yellow-400" />
-          <div className="w-2 h-2 rounded-full bg-green-400" />
-        </div>
-        <div className="space-y-3">
-          <div className="bg-gray-800 rounded-lg p-3">
-            <div className="flex items-center gap-2 mb-2">
-              <div className="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center text-white text-xs">G</div>
-              <span className="text-xs text-gray-300">Grunt AI</span>
-            </div>
-            <p className="text-sm text-white">"I understand the price is a concern. We now offer a 3-month payment plan — would that work better for your budget?"</p>
-          </div>
-          <div className="bg-emerald-600 rounded-lg p-3 ml-8">
-            <p className="text-sm text-white">"Oh that changes things! Yes, I'd be interested in that option."</p>
-          </div>
-          <div className="flex items-center gap-2 text-xs text-emerald-600">
-            <ThumbsUp className="w-4 h-4" />
-            <span>Objection handled successfully</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function CloseMoreDealsMockup() {
   return (
     <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 relative overflow-hidden">
@@ -243,7 +213,7 @@ export default function ProductSales() {
       icon: MessageSquare,
       title: "Watch Conversations Happen",
       description: "Grunt engages your leads naturally, handles their concerns, and guides them toward a purchase — all while you focus on other priorities.",
-      mockup: <WatchConversationsMockup />
+      mockup: <SalesConversationDemo />
     },
     {
       step: 4,
