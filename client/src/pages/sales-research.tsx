@@ -238,7 +238,7 @@ export default function SalesResearch() {
       </section>
 
       {/* What Grunt Does Section */}
-      <section className="py-20 lg:py-28 bg-white">
+      <section className="py-20 lg:py-28 bg-[#f8f6f1]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-serif font-normal text-gray-900 mb-4">
@@ -251,8 +251,8 @@ export default function SalesResearch() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Marketing Research Card */}
-            <div className="bg-[#f8f6f1] rounded-2xl p-6 border border-gray-100">
-              <div className="bg-white rounded-xl p-6 mb-6 min-h-[180px] flex items-center justify-center">
+            <div className="bg-white rounded-2xl p-6 border border-gray-100">
+              <div className="bg-[#f8f6f1] rounded-xl p-6 mb-6 min-h-[180px] flex items-center justify-center">
                 <div className="space-y-3 w-full">
                   <div className="flex items-center gap-2">
                     <div className="w-6 h-6 rounded-full bg-purple-100 flex items-center justify-center">
@@ -284,8 +284,8 @@ export default function SalesResearch() {
             </div>
 
             {/* Helps You Sell Card */}
-            <div className="bg-[#f8f6f1] rounded-2xl p-6 border border-gray-100">
-              <div className="bg-white rounded-xl p-6 mb-6 min-h-[180px] flex items-center justify-center">
+            <div className="bg-white rounded-2xl p-6 border border-gray-100">
+              <div className="bg-[#f8f6f1] rounded-xl p-6 mb-6 min-h-[180px] flex items-center justify-center">
                 <div className="space-y-3 w-full">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] text-gray-500">3:42 AM</span>
@@ -311,8 +311,8 @@ export default function SalesResearch() {
             </div>
 
             {/* SDR Agents Card */}
-            <div className="bg-[#f8f6f1] rounded-2xl p-6 border border-gray-100">
-              <div className="bg-white rounded-xl p-6 mb-6 min-h-[180px] flex items-center justify-center">
+            <div className="bg-white rounded-2xl p-6 border border-gray-100">
+              <div className="bg-[#f8f6f1] rounded-xl p-6 mb-6 min-h-[180px] flex items-center justify-center">
                 <div className="space-y-2 w-full">
                   <div className="text-[10px] text-gray-500 mb-2">Qualified Leads Today</div>
                   <div className="space-y-2">
@@ -356,7 +356,7 @@ export default function SalesResearch() {
       </section>
 
       {/* Two Column Features */}
-      <section className="py-20 lg:py-32 bg-[#f8f6f1]">
+      <section className="py-20 lg:py-32 bg-white">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8">
             {/* Card 1 */}
