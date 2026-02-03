@@ -11,15 +11,19 @@ type Message = {
 };
 
 const script: Message[] = [
-  { id: "1", from: "Agent", content: "Hey Lisa! Thanks for chatting. You cancelled last month — just curious what happened?" },
-  { id: "2", from: "Customer", label: "Lisa", content: "Yeah... honestly I loved the product. Just wasn't using it enough." },
-  { id: "3", from: "Action", content: "Logged: Cancelled despite loving product — usage guilt", isAction: true },
-  { id: "4", from: "Agent", content: "That's interesting. What does 'enough' mean to you?" },
-  { id: "5", from: "Customer", label: "Lisa", content: "I was paying $30/month but only logging in twice. Felt like I was wasting money." },
-  { id: "6", from: "Action", content: "Logged: Price wasn't the issue — perceived value vs usage gap", isAction: true },
-  { id: "7", from: "Agent", content: "So the problem wasn't the price, it was feeling bad about not using it more?" },
-  { id: "8", from: "Customer", label: "Lisa", content: "Exactly. Which is dumb because when I did use it, it saved me hours. I just... felt guilty seeing the charge every month." },
-  { id: "9", from: "Action", content: "Logged: Cancelled a product that worked — guilt from billing reminder", isAction: true },
+  { id: "1", from: "Agent", content: "Hey! Hope you don't mind me reaching out. We're researching how people learn languages. Got a few minutes?" },
+  { id: "2", from: "Customer", label: "Mike", content: "Sure, I've tried a bunch of apps actually. Happy to share." },
+  { id: "3", from: "Agent", content: "Perfect. So what made you want to learn Spanish in the first place?" },
+  { id: "4", from: "Customer", label: "Mike", content: "I've always said I'd learn. Figured it would be useful for travel, maybe work." },
+  { id: "5", from: "Action", content: "Logged: Vague motivation — \"always said I would\"", isAction: true },
+  { id: "6", from: "Agent", content: "Makes sense. When you were using Duolingo, what kept you coming back?" },
+  { id: "7", from: "Customer", label: "Mike", content: "Honestly? The streak. I had a 140-day streak going. Felt good to keep it alive." },
+  { id: "8", from: "Action", content: "Logged: Engagement driver was streak, not learning progress", isAction: true },
+  { id: "9", from: "Agent", content: "And when you stopped... what happened?" },
+  { id: "10", from: "Customer", label: "Mike", content: "Missed one day on vacation. Streak broke. Never opened it again." },
+  { id: "11", from: "Agent", content: "Interesting. Do you feel like you actually learned Spanish?" },
+  { id: "12", from: "Customer", label: "Mike", content: "Barely. Can't hold a conversation. But keeping that streak made me feel like I was improving myself, you know? Like I had my life together." },
+  { id: "13", from: "Action", content: "Logged: Didn't want to learn Spanish — wanted to feel like someone who's improving", isAction: true },
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));

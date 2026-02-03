@@ -102,12 +102,12 @@ function PromptGruntMockup() {
             <span>Research Goal</span>
           </div>
           <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-100">
-            <p className="text-sm text-gray-700 italic">"Talk to customers who cancelled last month. Find out why they really left..."</p>
+            <p className="text-sm text-gray-700 italic">"We're building a language learning app. Find out what people actually want from these products..."</p>
           </div>
           <div className="flex gap-2 flex-wrap">
-            <span className="px-3 py-1 bg-purple-100 rounded-full text-xs text-purple-700">Curious tone</span>
-            <span className="px-3 py-1 bg-pink-100 rounded-full text-xs text-pink-700">Dig deeper</span>
-            <span className="px-3 py-1 bg-amber-100 rounded-full text-xs text-amber-700">No judgment</span>
+            <span className="px-3 py-1 bg-purple-100 rounded-full text-xs text-purple-700">Open-ended</span>
+            <span className="px-3 py-1 bg-pink-100 rounded-full text-xs text-pink-700">Ask why</span>
+            <span className="px-3 py-1 bg-amber-100 rounded-full text-xs text-amber-700">No assumptions</span>
           </div>
         </div>
       </div>
@@ -148,8 +148,8 @@ function SeeFindingsMockup() {
               <div className="flex items-start gap-2">
                 <Sparkles className="w-4 h-4 text-amber-500 mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-gray-800">71% who cancelled said they loved the product</p>
-                  <p className="text-xs text-gray-500 mt-1">"When I used it, it saved me hours"</p>
+                  <p className="text-sm font-medium text-gray-800">Most users can't hold a basic conversation after 6+ months</p>
+                  <p className="text-xs text-gray-500 mt-1">"I had a 140-day streak but barely learned anything"</p>
                 </div>
               </div>
             </motion.div>
@@ -162,8 +162,8 @@ function SeeFindingsMockup() {
               <div className="flex items-start gap-2">
                 <Sparkles className="w-4 h-4 text-purple-500 mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-gray-800">They didn't leave because of price — they left because of guilt</p>
-                  <p className="text-xs text-gray-500 mt-1">"Seeing the charge made me feel bad for not using it more"</p>
+                  <p className="text-sm font-medium text-gray-800">They don't want to learn a language — they want to feel like they're improving</p>
+                  <p className="text-xs text-gray-500 mt-1">"The streak made me feel like I had my life together"</p>
                 </div>
               </div>
             </motion.div>
