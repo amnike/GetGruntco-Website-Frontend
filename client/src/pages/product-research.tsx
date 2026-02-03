@@ -116,46 +116,44 @@ function PromptGruntMockup() {
 
 function TrackProgressMockup() {
   return (
-    <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 relative overflow-hidden">
-      <div className="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-green-100 to-blue-100 rounded-full blur-3xl opacity-50" />
+    <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-4 relative overflow-hidden">
+      <div className="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-purple-100 to-pink-100 rounded-full blur-3xl opacity-50" />
       <div className="relative">
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-2 h-2 rounded-full bg-red-400" />
-          <div className="w-2 h-2 rounded-full bg-yellow-400" />
-          <div className="w-2 h-2 rounded-full bg-green-400" />
-        </div>
-        <div className="space-y-4">
-          <div className="flex justify-between items-center">
-            <span className="text-sm font-medium text-gray-700">Campaign Progress</span>
-            <span className="text-xs text-green-600 bg-green-50 px-2 py-1 rounded-full">Live</span>
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 rounded-full bg-red-400" />
+            <div className="w-2 h-2 rounded-full bg-yellow-400" />
+            <div className="w-2 h-2 rounded-full bg-green-400" />
           </div>
-          <div className="space-y-3">
-            <div className="flex justify-between text-xs text-gray-500">
-              <span>Contacted</span>
-              <span className="font-medium text-gray-900">1,847 / 2,847</span>
+          <div className="flex items-center gap-1.5">
+            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+            <span className="text-[10px] text-green-600 font-medium">Live Conversation</span>
+          </div>
+        </div>
+        <div className="space-y-2.5 max-h-[220px] overflow-hidden">
+          <div className="bg-gray-800 rounded-lg p-2.5">
+            <div className="flex items-center gap-2 mb-1.5">
+              <div className="w-5 h-5 rounded-full bg-purple-500 flex items-center justify-center text-white text-[10px] font-medium">G</div>
+              <span className="text-[10px] text-gray-400">Grunt AI</span>
             </div>
-            <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
-              <motion.div 
-                initial={{ width: 0 }}
-                animate={{ width: "65%" }}
-                transition={{ duration: 1.5, ease: "easeOut" }}
-                className="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"
-              />
+            <p className="text-xs text-white leading-relaxed">Hey Maria! We're always looking to improve our menu. Quick question — what would make your mornings easier when it comes to breakfast?</p>
+          </div>
+          <div className="bg-purple-600 rounded-lg p-2.5 ml-6">
+            <p className="text-xs text-white leading-relaxed">Honestly? Something healthy but quick. I never have time to cook in the morning 😅</p>
+          </div>
+          <div className="bg-gray-800 rounded-lg p-2.5">
+            <div className="flex items-center gap-2 mb-1.5">
+              <div className="w-5 h-5 rounded-full bg-purple-500 flex items-center justify-center text-white text-[10px] font-medium">G</div>
+              <span className="text-[10px] text-gray-400">Grunt AI</span>
             </div>
-            <div className="grid grid-cols-3 gap-2 mt-4">
-              <div className="bg-green-50 rounded-lg p-3 text-center">
-                <div className="text-lg font-semibold text-green-700">847</div>
-                <div className="text-xs text-green-600">Responded</div>
-              </div>
-              <div className="bg-purple-50 rounded-lg p-3 text-center">
-                <div className="text-lg font-semibold text-purple-700">423</div>
-                <div className="text-xs text-purple-600">In Conversation</div>
-              </div>
-              <div className="bg-amber-50 rounded-lg p-3 text-center">
-                <div className="text-lg font-semibold text-amber-700">577</div>
-                <div className="text-xs text-amber-600">Pending</div>
-              </div>
-            </div>
+            <p className="text-xs text-white leading-relaxed">I totally get that — mornings are hectic! If we offered ready-to-go breakfast bowls with fresh ingredients, would that be something you'd grab on your way to work?</p>
+          </div>
+          <div className="bg-purple-600 rounded-lg p-2.5 ml-6">
+            <p className="text-xs text-white leading-relaxed">Yes! That would be perfect. Especially if it had protein — I'm always hungry by 10am 😂</p>
+          </div>
+          <div className="flex items-center gap-1.5 mt-2">
+            <Sparkles className="w-3 h-3 text-amber-500" />
+            <span className="text-[10px] text-amber-600 font-medium">Insight logged: Protein-rich grab-and-go breakfast bowls</span>
           </div>
         </div>
       </div>
@@ -266,8 +264,8 @@ export default function Start() {
     {
       step: 3,
       icon: BarChart3,
-      title: "Track The Progress",
-      description: "Watch conversations happen in real-time. See who's responding, what they're saying, and how your campaign is performing.",
+      title: "Watch Real Conversations Unfold",
+      description: "Grunt doesn't just send messages — it listens, understands, and responds like a real person. Watch as it builds rapport with your customers, asks thoughtful follow-ups, and uncovers insights no survey could capture.",
       mockup: <TrackProgressMockup />
     },
     {
