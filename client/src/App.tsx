@@ -66,6 +66,7 @@ import SalesUseCases from "@/pages/sales-use-cases";
 import MarketingHowItWorks from "@/pages/marketing-how-it-works";
 import MarketingUseCases from "@/pages/marketing-use-cases";
 import Marketplace from "@/pages/marketplace";
+import Start from "@/pages/start";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -111,6 +112,7 @@ function Router() {
       <Route path="/sales/how-it-works" component={SalesHowItWorks} />
       <Route path="/sales/use-cases" component={SalesUseCases} />
       <Route path="/marketplace" component={Marketplace} />
+      <Route path="/start" component={Start} />
       <Route component={NotFound} />
     </Switch>
   );

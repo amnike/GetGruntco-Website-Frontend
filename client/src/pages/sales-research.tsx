@@ -282,10 +282,8 @@ export default function SalesResearch() {
               <p className="text-gray-600 text-sm leading-relaxed mb-3">
                 Prompt Grunt to automatically talk to your customers or leads and ask the right questions to discover what they actually need — so you can build what sells.
               </p>
-              <Link href="/start">
-                <Button variant="outline" size="sm" className="text-sm hover:bg-gray-100 hover:text-gray-900">
+              <Link href="/start" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background px-3 h-9 hover:bg-gray-100 hover:text-gray-900 transition-colors">
                   See how it works
-                </Button>
               </Link>
             </div>
 
@@ -325,10 +323,8 @@ export default function SalesResearch() {
               <p className="text-gray-600 text-sm leading-relaxed mb-3">
                 Works 24/7 while you sleep. Like your best salesperson who understands every customer and doesn't give up until the deal is done.
               </p>
-              <Link href="/start">
-                <Button variant="outline" size="sm" className="text-sm hover:bg-gray-100 hover:text-gray-900">
+              <Link href="/start" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background px-3 h-9 hover:bg-gray-100 hover:text-gray-900 transition-colors">
                   See how it works
-                </Button>
               </Link>
             </div>
 
@@ -381,10 +377,8 @@ export default function SalesResearch() {
               <p className="text-gray-600 text-sm leading-relaxed mb-3">
                 Finds and qualifies potential customers for your sales team by talking directly to them — so your closers only spend time on people who are ready.
               </p>
-              <Link href="/start">
-                <Button variant="outline" size="sm" className="text-sm hover:bg-gray-100 hover:text-gray-900">
+              <Link href="/start" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background px-3 h-9 hover:bg-gray-100 hover:text-gray-900 transition-colors">
                   See how it works
-                </Button>
               </Link>
             </div>
           </div>
