@@ -102,12 +102,12 @@ function PromptGruntMockup() {
             <span>Research Goal</span>
           </div>
           <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-100">
-            <p className="text-sm text-gray-700 italic">"Ask customers what new breakfast options they'd like to see on our menu and why..."</p>
+            <p className="text-sm text-gray-700 italic">"Talk to students who stopped at 70%+ completion. Find out why they didn't finish..."</p>
           </div>
           <div className="flex gap-2 flex-wrap">
-            <span className="px-3 py-1 bg-purple-100 rounded-full text-xs text-purple-700">Friendly tone</span>
-            <span className="px-3 py-1 bg-pink-100 rounded-full text-xs text-pink-700">2-3 questions</span>
-            <span className="px-3 py-1 bg-amber-100 rounded-full text-xs text-amber-700">WhatsApp</span>
+            <span className="px-3 py-1 bg-purple-100 rounded-full text-xs text-purple-700">Curious tone</span>
+            <span className="px-3 py-1 bg-pink-100 rounded-full text-xs text-pink-700">Dig deeper</span>
+            <span className="px-3 py-1 bg-amber-100 rounded-full text-xs text-amber-700">No judgment</span>
           </div>
         </div>
       </div>
@@ -148,8 +148,8 @@ function SeeFindingsMockup() {
               <div className="flex items-start gap-2">
                 <Sparkles className="w-4 h-4 text-amber-500 mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-gray-800">73% want healthy breakfast bowls</p>
-                  <p className="text-xs text-gray-500 mt-1">"Something quick but nutritious for busy mornings"</p>
+                  <p className="text-sm font-medium text-gray-800">68% stopped at the "take action" module</p>
+                  <p className="text-xs text-gray-500 mt-1">"I watched it twice but never did the exercises"</p>
                 </div>
               </div>
             </motion.div>
@@ -162,8 +162,8 @@ function SeeFindingsMockup() {
               <div className="flex items-start gap-2">
                 <Sparkles className="w-4 h-4 text-purple-500 mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-gray-800">58% interested in meal subscriptions</p>
-                  <p className="text-xs text-gray-500 mt-1">"Weekly delivery would be amazing"</p>
+                  <p className="text-sm font-medium text-gray-800">Hidden insight: fear of failure, not lack of time</p>
+                  <p className="text-xs text-gray-500 mt-1">"Finishing means I have to find out if my idea works"</p>
                 </div>
               </div>
             </motion.div>

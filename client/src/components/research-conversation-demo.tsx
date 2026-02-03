@@ -11,15 +11,17 @@ type Message = {
 };
 
 const script: Message[] = [
-  { id: "1", from: "Agent", content: "Hey! Last time you tried to eat healthier, what happened?" },
-  { id: "2", from: "Customer", label: "Sarah", content: "I meal prepped for like 2 weeks then totally fell off. Got busy and just ordered takeout." },
-  { id: "3", from: "Action", content: "Logged: Tried meal prep, lasted 2 weeks, reverted to takeout", isAction: true },
-  { id: "4", from: "Agent", content: "What made the meal prep stop working?" },
-  { id: "5", from: "Customer", label: "Sarah", content: "Sunday prep took 3 hours. One busy weekend and the whole system fell apart." },
-  { id: "6", from: "Action", content: "Logged: Failure point — 3hr time investment, no recovery plan", isAction: true },
-  { id: "7", from: "Agent", content: "When it fell apart, did you try anything else or just give up?" },
-  { id: "8", from: "Customer", label: "Sarah", content: "I paid for a meal delivery service for 2 months. $400. Cancelled because half the food went bad." },
-  { id: "9", from: "Action", content: "Logged: Spent $400 on failed solution — waste was the dealbreaker", isAction: true },
+  { id: "1", from: "Agent", content: "Hey James! Hope your week's going well. Mind if I ask a few quick questions about your experience with us?" },
+  { id: "2", from: "Customer", label: "James", content: "Sure, happy to help!" },
+  { id: "3", from: "Agent", content: "Thanks! So you signed up for our course 3 months ago but haven't logged in lately. What's been going on?" },
+  { id: "4", from: "Customer", label: "James", content: "Honestly? I finished about 70% and then just... stopped. Life got busy I guess." },
+  { id: "5", from: "Action", content: "Logged: Dropped at 70% — claims \"life got busy\"", isAction: true },
+  { id: "6", from: "Agent", content: "Totally get it. Was there a specific lesson where you stopped, or just gradually faded?" },
+  { id: "7", from: "Customer", label: "James", content: "It was the module on actually launching. I watched it twice but never did the exercises." },
+  { id: "8", from: "Action", content: "Logged: Stuck at implementation module — watched but didn't act", isAction: true },
+  { id: "9", from: "Agent", content: "What was holding you back from doing the exercises?" },
+  { id: "10", from: "Customer", label: "James", content: "I think... as long as I'm still learning, I don't have to find out if my idea actually works. Finishing the course means I have to try." },
+  { id: "11", from: "Action", content: "Logged: Fear of failure disguised as procrastination", isAction: true },
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
