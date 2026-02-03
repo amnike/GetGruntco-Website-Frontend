@@ -11,15 +11,15 @@ type Message = {
 };
 
 const script: Message[] = [
-  { id: "1", from: "Agent", content: "Hi! Quick question — when it comes to eating healthy, what's the hardest part for you?" },
-  { id: "2", from: "Customer", label: "Sarah", content: "Honestly? Knowing what to eat. There's so much conflicting info out there." },
-  { id: "3", from: "Action", content: "Logged: Pain point — confusion from conflicting nutrition advice", isAction: true },
-  { id: "4", from: "Agent", content: "That makes sense. Have you tried any apps or services to help with that?" },
-  { id: "5", from: "Customer", label: "Sarah", content: "Yeah, a few meal planning apps. But they feel so generic — like they don't actually know me." },
-  { id: "6", from: "Action", content: "Logged: Failed solution — meal apps feel impersonal", isAction: true },
-  { id: "7", from: "Agent", content: "What would 'knowing you' actually look like in an app?" },
-  { id: "8", from: "Customer", label: "Sarah", content: "Something that learns what I like, fits my schedule, and doesn't make me think. Just tells me what to eat today." },
-  { id: "9", from: "Action", content: "Logged: Insight — wants decisions made for her, not options", isAction: true },
+  { id: "1", from: "Agent", content: "Hey! Last time you tried to eat healthier, what happened?" },
+  { id: "2", from: "Customer", label: "Sarah", content: "I meal prepped for like 2 weeks then totally fell off. Got busy and just ordered takeout." },
+  { id: "3", from: "Action", content: "Logged: Tried meal prep, lasted 2 weeks, reverted to takeout", isAction: true },
+  { id: "4", from: "Agent", content: "What made the meal prep stop working?" },
+  { id: "5", from: "Customer", label: "Sarah", content: "Sunday prep took 3 hours. One busy weekend and the whole system fell apart." },
+  { id: "6", from: "Action", content: "Logged: Failure point — 3hr time investment, no recovery plan", isAction: true },
+  { id: "7", from: "Agent", content: "When it fell apart, did you try anything else or just give up?" },
+  { id: "8", from: "Customer", label: "Sarah", content: "I paid for a meal delivery service for 2 months. $400. Cancelled because half the food went bad." },
+  { id: "9", from: "Action", content: "Logged: Spent $400 on failed solution — waste was the dealbreaker", isAction: true },
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
