@@ -3,7 +3,7 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Upload, MessageSquare, BarChart3, Lightbulb, Sparkles, ArrowRight, Check, RefreshCw } from "lucide-react";
+import { Upload, MessageSquare, BarChart3, Lightbulb, Sparkles, ArrowRight, Check } from "lucide-react";
 import { SiHubspot, SiSalesforce, SiZoho, SiNotion, SiAirtable, SiShopify, SiMailchimp, SiZendesk } from "react-icons/si";
 import { ResearchConversationDemo } from "@/components/research-conversation-demo";
 
@@ -110,12 +110,12 @@ function PromptGruntMockup() {
             </div>
           </div>
           <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-100">
-            <p className="text-sm text-gray-700 italic">"Talk to stalled deals. Find out what's really stopping them..."</p>
+            <p className="text-sm text-gray-700 italic">"We're building a language learning app. Find out what people actually want from these products..."</p>
           </div>
           <div className="flex gap-2 flex-wrap">
-            <span className="px-3 py-1 bg-purple-100 rounded-full text-xs text-purple-700">Dig deeper</span>
-            <span className="px-3 py-1 bg-pink-100 rounded-full text-xs text-pink-700">Find the fear</span>
-            <span className="px-3 py-1 bg-amber-100 rounded-full text-xs text-amber-700">Unblock the deal</span>
+            <span className="px-3 py-1 bg-purple-100 rounded-full text-xs text-purple-700">Open-ended</span>
+            <span className="px-3 py-1 bg-pink-100 rounded-full text-xs text-pink-700">Ask why</span>
+            <span className="px-3 py-1 bg-amber-100 rounded-full text-xs text-amber-700">No assumptions</span>
           </div>
         </div>
       </div>
@@ -154,10 +154,10 @@ function SeeFindingsMockup() {
               className="bg-gradient-to-r from-red-50 to-orange-50 rounded-lg p-3 border border-red-100"
             >
               <div className="flex items-start gap-2">
-                <span className="text-xs mt-0.5">🔥</span>
+                <span className="text-xs mt-0.5">😤</span>
                 <div>
-                  <p className="text-sm font-medium text-gray-800">Deals stall when champions are new hires</p>
-                  <p className="text-xs text-gray-600 mt-1">73% of "evaluating" responses hide career risk. They love the product — they're scared of what happens if it fails.</p>
+                  <p className="text-sm font-medium text-gray-800">Pain: Life gets busy, streaks break</p>
+                  <p className="text-xs text-gray-600 mt-1">92% of churned users lost their streak due to work, travel, or illness — not lack of interest. One missed day = permanent dropout.</p>
                 </div>
               </div>
             </motion.div>
@@ -170,59 +170,12 @@ function SeeFindingsMockup() {
               <div className="flex items-start gap-2">
                 <span className="text-xs mt-0.5">💰</span>
                 <div>
-                  <p className="text-sm font-medium text-gray-800">Unlock: Offer VP-to-VP calls on stalled deals</p>
-                  <p className="text-xs text-gray-600 mt-1">Give your champion air cover. When your exec talks to their exec, the deal closes 3x faster.</p>
+                  <p className="text-sm font-medium text-gray-800">Revenue opportunity: Streak Recovery</p>
+                  <p className="text-xs text-gray-600 mt-1">87% said they'd pay to restore a broken streak. Users are emotionally invested — offer a $2.99 "streak freeze" before they churn.</p>
                 </div>
               </div>
             </motion.div>
           </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function SyncToCRMMockup() {
-  return (
-    <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
-      <div className="p-4 border-b border-gray-100">
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-red-400" />
-          <div className="w-2 h-2 rounded-full bg-yellow-400" />
-          <div className="w-2 h-2 rounded-full bg-green-400" />
-        </div>
-      </div>
-      <div className="p-5 space-y-4">
-        <div className="flex items-center gap-3 mb-4">
-          <SiHubspot className="w-8 h-8 text-[#FF7A59]" />
-          <div>
-            <p className="text-sm font-medium text-gray-800">HubSpot Contact Updated</p>
-            <p className="text-xs text-gray-500">Rachel Kim • Just now</p>
-          </div>
-        </div>
-        
-        <div className="space-y-3">
-          <div className="flex items-center justify-between py-2 border-b border-gray-100">
-            <span className="text-xs text-gray-500">Real Blocker</span>
-            <span className="text-xs font-medium text-white bg-amber-500 px-2 py-1 rounded">Career risk (new hire)</span>
-          </div>
-          <div className="flex items-center justify-between py-2 border-b border-gray-100">
-            <span className="text-xs text-gray-500">Tenure</span>
-            <span className="text-xs font-medium text-gray-800 bg-gray-100 px-2 py-1 rounded">8 months</span>
-          </div>
-          <div className="flex items-center justify-between py-2 border-b border-gray-100">
-            <span className="text-xs text-gray-500">Unlock</span>
-            <span className="text-xs font-medium text-gray-800 bg-blue-50 px-2 py-1 rounded">VP-to-VP call</span>
-          </div>
-          <div className="flex items-center justify-between py-2">
-            <span className="text-xs text-gray-500">Next Action</span>
-            <span className="text-xs font-medium text-emerald-600">Schedule exec alignment</span>
-          </div>
-        </div>
-        
-        <div className="flex items-center gap-2 pt-2 text-xs text-gray-400">
-          <Check className="w-3 h-3 text-emerald-500" />
-          <span>Synced to HubSpot</span>
         </div>
       </div>
     </div>
@@ -291,13 +244,6 @@ export default function Start() {
       title: "See Your Findings",
       description: "Get actionable insights automatically extracted from every conversation. Know exactly what to build, sell, or improve next.",
       mockup: <SeeFindingsMockup />
-    },
-    {
-      step: 5,
-      icon: RefreshCw,
-      title: "Sync Back to Your CRM",
-      description: "Every insight, preference, and conversation detail flows back to your CRM automatically. Your sales team sees enriched profiles, not raw transcripts.",
-      mockup: <SyncToCRMMockup />
     }
   ];
 
