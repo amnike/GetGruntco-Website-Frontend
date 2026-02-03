@@ -11,15 +11,15 @@ type Message = {
 };
 
 const script: Message[] = [
-  { id: "1", from: "Agent", content: "Hey Sarah! What usually happens on mornings when you skip breakfast entirely?" },
-  { id: "2", from: "Customer", label: "Sarah · Customer", content: "I crash around 10am, grab whatever's in the vending machine, then feel guilty about it 😩" },
-  { id: "3", from: "Action", content: "Logged: Emotional trigger — guilt cycle after unhealthy choices", isAction: true },
-  { id: "4", from: "Agent", content: "That guilt spiral is real. What would it mean for you to break that cycle?" },
-  { id: "5", from: "Customer", label: "Sarah · Customer", content: "Honestly it's not even about the food. I'd feel like I have my life together for once. Like I'm winning at adulting 😂" },
-  { id: "6", from: "Action", content: "Logged: Core motivation — sense of control, not nutrition", isAction: true },
-  { id: "7", from: "Agent", content: "So it's less about being healthy and more about feeling in control of your day?" },
-  { id: "8", from: "Customer", label: "Sarah · Customer", content: "Exactly! If I start the day right, everything else feels easier. It's like a domino effect." },
-  { id: "9", from: "Action", content: "Logged: Insight — breakfast = psychological anchor for daily success", isAction: true },
+  { id: "1", from: "Agent", content: "Hi Sarah! Thanks for being a regular. We're working on new breakfast options and would love your input — what do you usually grab in the morning?" },
+  { id: "2", from: "Customer", label: "Sarah · Customer", content: "Honestly, just coffee. I know I should eat but I'm always rushing out the door." },
+  { id: "3", from: "Action", content: "Logged: Behavior — skips breakfast despite knowing better", isAction: true },
+  { id: "4", from: "Agent", content: "Totally get it. When you do grab something quick, what matters most — taste, health, convenience?" },
+  { id: "5", from: "Customer", label: "Sarah · Customer", content: "Convenience first, but I always feel guilty when it's unhealthy. Like I'm already failing at the day 😅" },
+  { id: "6", from: "Action", content: "Logged: Emotional driver — guilt tied to morning choices", isAction: true },
+  { id: "7", from: "Agent", content: "Interesting — so a good breakfast feels like more than just food to you?" },
+  { id: "8", from: "Customer", label: "Sarah · Customer", content: "Yeah exactly. When I eat well in the morning, my whole day feels more put together. It sets the tone." },
+  { id: "9", from: "Action", content: "Logged: Insight — breakfast = emotional anchor for daily momentum", isAction: true },
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
