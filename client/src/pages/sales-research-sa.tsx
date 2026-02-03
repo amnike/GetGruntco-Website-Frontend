@@ -1,10 +1,12 @@
 import { useEffect, useRef } from "react";
 import { Link } from "wouter";
+import { Navbar } from "@/components/navbar-general";
+import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { ConsultationModal } from "@/components/consultation-modal";
 import { ResearchConversationDemoSa } from "@/components/research-conversation-demo-sa";
-import { SalesConversationDemoSa } from "@/components/sales-conversation-demo-sa";
-import { RegionSwitcher } from "@/components/region-switcher";
+import { MarketingCampaignMockup } from "@/components/marketing-campaign-mockup";
+import { SDRSimpleMockup } from "@/components/sdr-simple-mockup";
 import { ArrowLeft, MessageSquare, ShoppingCart, Users, Lightbulb, Send } from "lucide-react";
 import decathlonLogo from "@assets/logo-decathlon_1769455711249.png";
 import femsaLogo from "@assets/logo-femsa_1769455714789.png";
@@ -25,21 +27,9 @@ export default function SalesResearchSa() {
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#f8f6f1]" dir="rtl">
-      {/* Simple Navbar */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#f8f6f1]/80 backdrop-blur-md border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/sa">
-            <span className="text-xl font-serif font-bold text-gray-900">Grunt AI</span>
-          </Link>
-          <ConsultationModal>
-            <Button size="sm" className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-6">
-              ابدأ مجاناً
-            </Button>
-          </ConsultationModal>
-        </div>
-      </nav>
+      <Navbar />
 
-      {/* Hero Section */}
+      {/* Hero Section - Clay inspired */}
       <section className="pt-32 pb-16 lg:pt-44 lg:pb-24 relative overflow-hidden">
         <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-8 text-center relative z-10">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-gray-900 tracking-tight leading-[1.15] mb-6">
@@ -91,7 +81,8 @@ export default function SalesResearchSa() {
       {/* Did You Know Section */}
       <section className="py-12 sm:py-16 bg-white border-y border-gray-100 overflow-hidden">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8">
-          <div className="text-center">
+          {/* Mobile: Simple centered layout */}
+          <div className="md:hidden text-center">
             <div className="flex justify-center gap-2 mb-4">
               <div className="w-6 h-6 rounded-lg bg-green-500 shadow-md"></div>
               <div className="w-6 h-6 rounded-full bg-yellow-400 shadow-md"></div>
@@ -99,27 +90,65 @@ export default function SalesResearchSa() {
               <div className="w-6 h-6 rounded-lg bg-pink-400 shadow-md"></div>
               <div className="w-6 h-6 rounded-full bg-purple-500 shadow-md"></div>
             </div>
-            <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+            <p className="text-base text-gray-600 leading-relaxed">
               <span className="font-semibold text-gray-900">تدري إن</span> ٨٠٪ من التجارة العالمية تصير على واتساب و SMS وإنستقرام؟
             </p>
             <p className="text-sm text-gray-500 mt-2">ليش فريقك لا زال يشتغل بالطرق القديمة؟</p>
           </div>
+
+          {/* Desktop: Full layout with side icons */}
+          <div className="hidden md:flex items-center justify-center gap-8 lg:gap-16">
+            {/* Right decorative icons (flipped for RTL) */}
+            <div className="flex items-end gap-3">
+              <div className="flex flex-col items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-green-500 shadow-lg"></div>
+                <div className="w-10 h-10 rounded-lg bg-blue-500 shadow-lg"></div>
+                <div className="w-8 h-8 rounded-lg bg-pink-400 shadow-lg"></div>
+              </div>
+              <div className="flex flex-col items-center gap-2 mb-4">
+                <div className="w-6 h-6 rounded-full bg-yellow-400 shadow-lg"></div>
+                <div className="w-8 h-8 rounded-lg bg-purple-500 shadow-lg"></div>
+              </div>
+            </div>
+
+            {/* Text content */}
+            <div className="text-center flex-1">
+              <p className="text-lg sm:text-xl text-gray-600 leading-relaxed">
+                <span className="font-semibold text-gray-900">تدري إن</span> ٨٠٪ من التجارة العالمية تصير على واتساب و SMS وإنستقرام؟
+                <br />
+                <span className="text-gray-500">ليش فريقك لا زال يشتغل بالطرق القديمة؟</span>
+              </p>
+            </div>
+
+            {/* Left decorative icons (flipped for RTL) */}
+            <div className="flex items-end gap-3">
+              <div className="flex flex-col items-center gap-2 mb-4">
+                <div className="w-8 h-8 rounded-lg bg-orange-400 shadow-lg"></div>
+                <div className="w-6 h-6 rounded-full bg-cyan-400 shadow-lg"></div>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-red-400 shadow-lg"></div>
+                <div className="w-10 h-10 rounded-lg bg-indigo-500 shadow-lg"></div>
+                <div className="w-8 h-8 rounded-lg bg-emerald-400 shadow-lg"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Feature 1 - Research Demo */}
+      {/* Feature 1 - Campaign Dashboard */}
       <section ref={demoRef} className="py-20 lg:py-32 bg-white">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-stretch">
-            <div className="order-2 lg:order-2 h-[420px] md:h-[400px] overflow-hidden">
+            <div className="order-2 lg:order-1 h-[420px] md:h-[400px] overflow-hidden">
               <ResearchConversationDemoSa />
             </div>
-            <div className="order-1 lg:order-1 flex flex-col justify-center">
+            <div className="order-1 lg:order-2 flex flex-col justify-center">
               <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
-                وش أحسن من إنك تتكلم مع عملاء حقيقيين؟
+                وش أحسن من إنك تتكلم<br className="hidden sm:block" /> مع عملاء حقيقيين؟
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                الاستبيانات والاستطلاعات ما تعطي الصورة الكاملة. تحتاج محادثات حقيقية تقدر تتعمق فيها أكثر.
+                الاستبيانات والاستطلاعات ما تعطي الصورة الكاملة. تحتاج محادثات حقيقية تقدر تتعمق فيها أكثر بناءً على اللي العملاء يقولونه فعلاً.
               </p>
               <ul className="space-y-4 text-gray-700">
                 <li className="flex items-start gap-3">
@@ -140,45 +169,81 @@ export default function SalesResearchSa() {
         </div>
       </section>
 
-      {/* Feature 2 - Sales Demo */}
+      {/* Feature 2 - AI Analyst */}
       <section className="py-20 lg:py-32 bg-[#f8f6f1] overflow-hidden">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8 overflow-hidden">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-stretch">
-            <div className="lg:order-1 flex flex-col justify-center">
+          <div className="grid lg:grid-cols-[1fr,1.4fr] gap-10 items-center overflow-hidden">
+            <div className="lg:order-1">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
-                يساعدك تبيع ٢٤/٧
+                احصل على بيانات مبيعات وتسويق حقيقية.
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                يشتغل وأنت نايم. زي أحسن سيلز عندك اللي يفهم كل عميل وما يستسلم لين يخلص الصفقة.
+                تكلم مع محلل الـ AI حقك عشان تبني حملات، تحلل الأداء، وتسوي استراتيجيات تواصل بسهولة.
               </p>
               <ul className="space-y-4 text-gray-700">
                 <li className="flex items-start gap-3">
                   <span className="text-gray-900 font-medium">•</span>
-                  <span><strong className="text-gray-900">يتعامل مع الاعتراضات:</strong> يحل مشاكل السعر والتردد تلقائياً.</span>
+                  <span><strong className="text-gray-900">من الفكرة للتنفيذ:</strong> تكلم عشان تسوي حملات، تحلل بيانات، وتدير جهات الاتصال.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-gray-900 font-medium">•</span>
-                  <span><strong className="text-gray-900">يرسل روابط الدفع:</strong> يخلص الصفقة مباشرة في المحادثة.</span>
+                  <span><strong className="text-gray-900">غيّر بين الوكلاء:</strong> انتقل بين وكيل التحليل ووكيل التواصل بسلاسة.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-gray-900 font-medium">•</span>
-                  <span><strong className="text-gray-900">يتابع تلقائياً:</strong> ما ينسى أي عميل محتمل.</span>
+                  <span><strong className="text-gray-900">جيب السياق حقك:</strong> اربط بالـ CRM حقك، أو الجداول، أو أي مصدر بيانات.</span>
                 </li>
               </ul>
             </div>
-            <div className="lg:order-2 h-[420px] md:h-[400px] overflow-hidden">
-              <SalesConversationDemoSa />
+            <div className="lg:order-2 min-w-0 overflow-hidden h-[560px] md:h-[480px]">
+              <MarketingCampaignMockup />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Feature 3 - Full Platform */}
+      <section className="py-12 px-8 bg-white overflow-hidden">
+        <div className="max-w-6xl mx-auto overflow-hidden">
+          <div className="grid lg:grid-cols-[1.5fr,1fr] gap-10 items-center overflow-hidden">
+            <div className="order-2 lg:order-1 min-w-0 overflow-hidden h-[560px] md:h-[480px]">
+              <SDRSimpleMockup />
+            </div>
+            <div className="order-1 lg:order-2 space-y-5">
+              <div>
+                <h2 className="font-serif text-3xl text-gray-900 mb-2">
+                  شغّل حملات مبيعات وتسويق على نطاق واسع.
+                </h2>
+                <p className="text-lg md:text-base text-gray-600">
+                  اجمع جهات الاتصال والمحادثات وبيانات الـ CRM. قرر مين تتواصل معه، وفعّل الإجراءات تلقائياً.
+                </p>
+              </div>
+              
+              <ul className="space-y-3">
+                <li className="flex items-start gap-2">
+                  <span className="text-gray-900 font-medium">•</span>
+                  <span className="text-sm"><strong className="text-gray-900">اتصرف على البيانات:</strong> زامن آلاف جهات الاتصال مع إشارات من محادثات حقيقية.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-gray-900 font-medium">•</span>
+                  <span className="text-sm"><strong className="text-gray-900">ابني جماهير ديناميكية:</strong> اجمع الإشارات وأنشئ شرائح مشترين عالية النية.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-gray-900 font-medium">•</span>
+                  <span className="text-sm"><strong className="text-gray-900">وقّت التواصل صح:</strong> نبّه المندوبين أو أطلق حملات بناءً على إشارات الشراء.</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
       {/* What Grunt Does Section */}
-      <section className="py-20 lg:py-28 bg-white">
+      <section className="py-20 lg:py-28 bg-[#f8f6f1]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-serif font-normal text-gray-900 mb-4">
-              وش يسوي Grunt؟
+              وش يسوي Grunt
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Grunt مو CRM ثاني. هو يشتغل <em>مع</em> الـ CRM حقك.
@@ -187,15 +252,15 @@ export default function SalesResearchSa() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Marketing Research Card */}
-            <div className="bg-[#f8f6f1] rounded-2xl p-6 border border-gray-100">
-              <div className="bg-white rounded-xl p-4 mb-6 h-[200px] flex items-center justify-center">
+            <div className="bg-white rounded-2xl p-6 border border-gray-100">
+              <div className="bg-[#f8f6f1] rounded-xl p-4 mb-6 h-[200px] flex items-center justify-center">
                 <div className="space-y-3 w-full">
                   <div className="flex items-start gap-2">
                     <div className="w-5 h-5 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 mt-0.5">
                       <MessageSquare className="w-2.5 h-2.5 text-purple-600" />
                     </div>
                     <div className="bg-gray-100 rounded-lg px-3 py-2 text-xs text-gray-700">
-                      وش أصعب شي في يومك الصباح؟
+                      وش أصعب شي في صباحك؟
                     </div>
                   </div>
                   <div className="flex justify-end">
@@ -208,20 +273,23 @@ export default function SalesResearchSa() {
                       <Lightbulb className="w-2.5 h-2.5 text-amber-600" />
                     </div>
                     <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5 text-[11px] text-amber-800">
-                      فكرة: → "وجبات فطور سريعة للأهالي المشغولين"
+                      فكرة محتملة: → "وجبات فطور للأهالي المشغولين"
                     </div>
                   </div>
                 </div>
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">أبحاث التسويق</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                خلّ Grunt يتكلم مع عملائك ويسألهم الأسئلة الصح عشان تعرف وش يحتاجون فعلاً.
+              <p className="text-gray-600 text-sm leading-relaxed mb-3">
+                خلّ Grunt يتكلم مع عملائك أو العملاء المحتملين تلقائياً ويسألهم الأسئلة الصح عشان تكتشف وش يحتاجون فعلاً — عشان تبني اللي يتبيع.
               </p>
+              <Link href="/sa/product/research" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background px-3 h-9 hover:bg-gray-100 hover:text-gray-900 transition-colors">
+                  شوف كيف يشتغل
+              </Link>
             </div>
 
             {/* Helps You Sell Card */}
-            <div className="bg-[#f8f6f1] rounded-2xl p-6 border border-gray-100">
-              <div className="bg-white rounded-xl p-4 mb-6 h-[200px] flex items-center justify-center">
+            <div className="bg-white rounded-2xl p-6 border border-gray-100">
+              <div className="bg-[#f8f6f1] rounded-xl p-4 mb-6 h-[200px] flex items-center justify-center">
                 <div className="space-y-2.5 w-full">
                   <div className="flex justify-end">
                     <div className="bg-purple-100 rounded-lg px-3 py-2 text-xs text-purple-800 max-w-[85%]">
@@ -238,7 +306,7 @@ export default function SalesResearchSa() {
                   </div>
                   <div className="flex justify-end">
                     <div className="bg-purple-100 rounded-lg px-3 py-2 text-xs text-purple-800 max-w-[85%]">
-                      اي كذا تمام. موافق.
+                      اي كذا تمام. يلا نسويها.
                     </div>
                   </div>
                   <div className="flex items-center gap-2 mt-1">
@@ -246,24 +314,27 @@ export default function SalesResearchSa() {
                       <Send className="w-2.5 h-2.5 text-emerald-600" />
                     </div>
                     <div className="bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5 text-[11px] text-emerald-700">
-                      → الذكاء الاصطناعي يرسل رابط الدفع...
+                      → الـ AI يرسل رابط الدفع...
                     </div>
                   </div>
                 </div>
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">يساعدك تبيع</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                يشتغل ٢٤/٧ وأنت نايم. زي أحسن سيلز يفهم كل عميل وما يستسلم.
+              <p className="text-gray-600 text-sm leading-relaxed mb-3">
+                يشتغل ٢٤/٧ وأنت نايم. زي أحسن سيلز عندك اللي يفهم كل عميل وما يستسلم لين الصفقة تتم.
               </p>
+              <Link href="/sa/product/sales" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background px-3 h-9 hover:bg-gray-100 hover:text-gray-900 transition-colors">
+                  شوف كيف يشتغل
+              </Link>
             </div>
 
             {/* SDR Agents Card */}
-            <div className="bg-[#f8f6f1] rounded-2xl p-6 border border-gray-100">
-              <div className="bg-white rounded-xl p-4 mb-6 h-[200px] flex items-start justify-center overflow-hidden">
+            <div className="bg-white rounded-2xl p-6 border border-gray-100">
+              <div className="bg-[#f8f6f1] rounded-xl p-4 mb-6 h-[200px] flex items-start justify-center overflow-hidden">
                 <div className="space-y-2 w-full">
-                  <div className="text-[10px] text-gray-500 mb-1">Grunt أهّل ٣ عملاء محتملين اليوم</div>
+                  <div className="text-[10px] text-gray-500 mb-1">Grunt AI أهّل ٣ عملاء محتملين اليوم</div>
                   <div className="space-y-1.5">
-                    <div className="bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-2">
+                    <div className="bg-white border border-gray-200 rounded-lg px-2.5 py-2">
                       <div className="flex items-center justify-between mb-1">
                         <div className="flex items-center gap-2">
                           <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center">
@@ -275,7 +346,7 @@ export default function SalesResearchSa() {
                       </div>
                       <div className="text-[9px] text-gray-500 pr-7">قالت الميزانية متوفرة • تحتاجه يوم الجمعة</div>
                     </div>
-                    <div className="bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-2">
+                    <div className="bg-white border border-gray-200 rounded-lg px-2.5 py-2">
                       <div className="flex items-center justify-between mb-1">
                         <div className="flex items-center gap-2">
                           <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center">
@@ -287,7 +358,7 @@ export default function SalesResearchSa() {
                       </div>
                       <div className="text-[9px] text-gray-500 pr-7">يقارن ٣ عروض • القرار الأسبوع الجاي</div>
                     </div>
-                    <div className="bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-2">
+                    <div className="bg-white border border-gray-200 rounded-lg px-2.5 py-2">
                       <div className="flex items-center justify-between mb-1">
                         <div className="flex items-center gap-2">
                           <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center">
@@ -303,8 +374,72 @@ export default function SalesResearchSa() {
                 </div>
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">وكلاء SDR</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                يلقى ويأهّل العملاء المحتملين لفريق المبيعات عن طريق التكلم معهم مباشرة.
+              <p className="text-gray-600 text-sm leading-relaxed mb-3">
+                يلقى ويأهّل العملاء المحتملين لفريق المبيعات حقك عن طريق التكلم معهم مباشرة — عشان المبيعات حقك يصرفون وقتهم على الناس الجاهزين بس.
+              </p>
+              <Link href="/sa/product/sdr" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium border border-input bg-background px-3 h-9 hover:bg-gray-100 hover:text-gray-900 transition-colors">
+                  شوف كيف يشتغل
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Two Column Features */}
+      <section className="py-20 lg:py-32 bg-white">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Card 1 */}
+            <div className="bg-gradient-to-br from-indigo-50 to-blue-50 rounded-3xl p-8 lg:p-10">
+              <div className="bg-white rounded-2xl p-4 shadow-lg mb-8">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                    <div className="w-4 h-4 rounded bg-blue-500"></div>
+                    <span>حدد صانعي القرار</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                    <div className="w-4 h-4 rounded bg-purple-500"></div>
+                    <span>أهّل نية الشراء</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                    <div className="w-4 h-4 rounded bg-green-500"></div>
+                    <span>وجّه لفريق المبيعات</span>
+                  </div>
+                </div>
+              </div>
+              <p className="text-xs text-gray-500 uppercase tracking-widest mb-3">أبحاث المبيعات</p>
+              <h3 className="text-2xl lg:text-3xl font-serif font-normal text-gray-900 mb-4">
+                أهّل العملاء المحتملين<br />بالـ AI في ثواني
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                استخدم الـ AI عشان تحدد صانعي القرار، تفهم نقاط الألم، وتوجّه العملاء ذوي النية العالية لفريقك تلقائياً.
+              </p>
+            </div>
+
+            {/* Card 2 */}
+            <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl p-8 lg:p-10">
+              <div className="bg-white rounded-2xl p-4 shadow-lg mb-8">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                    <div className="w-4 h-4 rounded bg-orange-500"></div>
+                    <span>شغّل سير عمل شرطية</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                    <div className="w-4 h-4 rounded bg-red-500"></div>
+                    <span>بدون هندسة</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                    <div className="w-4 h-4 rounded bg-yellow-500"></div>
+                    <span>خطط بديلة مدمجة</span>
+                  </div>
+                </div>
+              </div>
+              <p className="text-xs text-gray-500 uppercase tracking-widest mb-3">أتمتة الـ AI</p>
+              <h3 className="text-2xl lg:text-3xl font-serif font-normal text-gray-900 mb-4">
+                شغّل خطوات شرطية —<br />بدون هندسة
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                شغّل سير عمل بناءً على أي منطق. استخدم استراتيجيات مختلفة لشركات مختلفة، مع خطط بديلة مدمجة.
               </p>
             </div>
           </div>
@@ -312,35 +447,33 @@ export default function SalesResearchSa() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 lg:py-28 bg-gray-900 text-white">
-        <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-8 text-center">
-          <h2 className="text-3xl lg:text-5xl font-serif font-normal mb-6">
-            جاهز تبدأ؟
+      <section className="py-24 lg:py-32 bg-gray-900">
+        <div className="max-w-3xl mx-auto px-6 sm:px-8 lg:px-8 text-center">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-white tracking-tight leading-tight mb-6">
+            لا تخمن.<br />اعرف.
           </h2>
-          <p className="text-lg text-gray-300 mb-10 max-w-2xl mx-auto">
-            انضم لمئات الشركات اللي تستخدم Grunt عشان تتواصل مع عملائها.
+          <p className="text-lg text-gray-400 mb-10 max-w-xl mx-auto">
+            انضم للفرق اللي تستخدم Grunt عشان تفتح رؤى العملاء على نطاق واسع.
           </p>
           <ConsultationModal>
             <Button 
               size="lg"
-              className="bg-white hover:bg-gray-100 text-gray-900 font-medium px-8 py-6 text-base rounded-full inline-flex items-center gap-2"
+              className="bg-white hover:bg-gray-100 text-gray-900 font-medium px-10 py-6 text-lg rounded-full"
             >
               ابدأ مجاناً
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-5 h-5 mr-2" />
             </Button>
           </ConsultationModal>
         </div>
       </section>
 
-      {/* Footer with Region Switcher */}
-      <footer className="bg-[#f8f6f1] border-t border-gray-200 py-8">
-        <div className="max-w-6xl mx-auto px-6">
-          <RegionSwitcher />
-          <div className="text-center mt-4">
-            <p className="text-sm text-gray-500">© 2024 Grunt AI by Move Technologies. جميع الحقوق محفوظة.</p>
-          </div>
-        </div>
-      </footer>
+      <FooterGeneral 
+        onScrollToIntegrations={() => {}}
+        onScrollToPricing={() => {}}
+        onScrollToDemo={scrollToDemo}
+        onScrollToTestimonials={() => {}}
+        onScrollToFAQ={() => {}}
+      />
     </div>
   );
 }
