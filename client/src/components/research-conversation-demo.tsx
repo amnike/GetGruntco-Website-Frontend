@@ -11,19 +11,20 @@ type Message = {
 };
 
 const script: Message[] = [
-  { id: "1", from: "Agent", content: "Hey David! Noticed you checked out our demo but went quiet. Mind sharing what happened?" },
-  { id: "2", from: "Customer", label: "David", content: "Yeah... we actually signed with Competitor X last week." },
-  { id: "3", from: "Action", content: "🚨 Lost deal — went to Competitor X", isAction: true },
-  { id: "4", from: "Agent", content: "Ah, got it. Was it pricing, or something else?" },
-  { id: "5", from: "Customer", label: "David", content: "Price was fine. Honestly yours was better." },
-  { id: "6", from: "Customer", label: "David", content: "But their rep got on a call with us in 2 hours. We waited 5 days for yours." },
-  { id: "7", from: "Action", content: "🔥 Root cause: 5-day response time vs 2-hour competitor", isAction: true },
-  { id: "8", from: "Agent", content: "That's rough. Was speed the main thing, or were there other factors?" },
-  { id: "9", from: "Customer", label: "David", content: "Speed was everything. We had a board meeting Friday. Needed a solution locked in." },
-  { id: "10", from: "Action", content: "💡 Insight: Deals have hidden deadlines — ask about timelines upfront", isAction: true },
-  { id: "11", from: "Agent", content: "Makes sense. If we'd responded faster, would you have gone with us?" },
-  { id: "12", from: "Customer", label: "David", content: "100%. Your product was better. We just couldn't wait." },
-  { id: "13", from: "Action", content: "💰 Lost $48k deal — fixable with faster response process", isAction: true },
+  { id: "1", from: "Agent", content: "Hey Rachel! You were really excited after the demo but then went quiet. What happened?" },
+  { id: "2", from: "Customer", label: "Rachel", content: "Yeah... we decided to hold off for now. Maybe next quarter." },
+  { id: "3", from: "Agent", content: "Got it. Was it budget, or something else?" },
+  { id: "4", from: "Customer", label: "Rachel", content: "No, budget was approved. We just... need more time to evaluate." },
+  { id: "5", from: "Agent", content: "Makes sense. When you say evaluate — what specifically are you unsure about?" },
+  { id: "6", from: "Customer", label: "Rachel", content: "Honestly? I'm not sure." },
+  { id: "7", from: "Customer", label: "Rachel", content: "I loved the product. My team loved it. It's just... a big change." },
+  { id: "8", from: "Agent", content: "What's the biggest risk for you personally if this doesn't work out?" },
+  { id: "9", from: "Customer", label: "Rachel", content: "..." },
+  { id: "10", from: "Customer", label: "Rachel", content: "I pushed hard for this. If it fails, that's on me. I've only been here 8 months." },
+  { id: "11", from: "Action", content: "🔥 Real blocker: Career risk — she's new, can't afford to fail", isAction: true },
+  { id: "12", from: "Agent", content: "That makes sense. What would make you feel safer about the decision?" },
+  { id: "13", from: "Customer", label: "Rachel", content: "If my VP heard it from someone else. Not just me selling it internally." },
+  { id: "14", from: "Action", content: "💡 Unlock: She needs executive air cover — offer VP-to-VP call", isAction: true },
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
