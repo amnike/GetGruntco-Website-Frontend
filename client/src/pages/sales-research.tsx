@@ -279,7 +279,7 @@ export default function SalesResearch() {
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Marketing Research</h3>
               <p className="text-gray-600 text-sm leading-relaxed">
-                Talk to your customers and ask the right questions to discover what they actually need — so you can build what sells.
+                Grunt AI Talk to your customers and ask the right questions to discover what they actually need — so you can build what sells.
               </p>
             </div>
 
