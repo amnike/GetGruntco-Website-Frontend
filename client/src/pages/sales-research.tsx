@@ -325,7 +325,7 @@ export default function SalesResearch() {
             <div className="bg-white rounded-2xl p-6 border border-gray-100">
               <div className="bg-[#f8f6f1] rounded-xl p-4 mb-6 h-[200px] flex items-start justify-center overflow-hidden">
                 <div className="space-y-2 w-full">
-                  <div className="text-[10px] text-gray-500 mb-1">Qualified Leads Today</div>
+                  <div className="text-[10px] text-gray-500 mb-1">Grunt AI Qualified 3 Leads Today</div>
                   <div className="space-y-1.5">
                     <div className="bg-white border border-gray-200 rounded-lg px-2.5 py-2">
                       <div className="flex items-center justify-between mb-1">
