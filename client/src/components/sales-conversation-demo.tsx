@@ -31,7 +31,6 @@ const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 export function SalesConversationDemo() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [typingText, setTypingText] = useState("");
-  const [isCustomerTyping, setIsCustomerTyping] = useState(false);
   const cancelRef = useRef(false);
   const runningRef = useRef(false);
   const hasStartedRef = useRef(false);
@@ -48,40 +47,37 @@ export function SalesConversationDemo() {
       while (!cancelRef.current) {
         setMessages([]);
         setTypingText("");
-        setIsCustomerTyping(false);
 
         for (const msg of script) {
           if (cancelRef.current) break;
 
           if (msg.isAction) {
-            await sleep(800);
+            await sleep(400);
             setMessages(prev => [...prev, msg]);
-            await sleep(2000);
+            await sleep(1200);
           } else if (msg.from === "Agent") {
             for (let i = 0; i <= msg.content.length; i++) {
               if (cancelRef.current) break;
               setTypingText(msg.content.slice(0, i));
-              await sleep(50);
+              await sleep(35);
             }
             
             if (cancelRef.current) break;
-            await sleep(600);
+            await sleep(400);
             
             setTypingText("");
             setMessages(prev => [...prev, msg]);
-            await sleep(1500);
+            await sleep(800);
           } else {
             if (cancelRef.current) break;
-            setIsCustomerTyping(true);
-            await sleep(2000);
-            setIsCustomerTyping(false);
+            await sleep(1000);
             setMessages(prev => [...prev, msg]);
-            await sleep(2000);
+            await sleep(1200);
           }
         }
 
         if (!cancelRef.current) {
-          await sleep(5000);
+          await sleep(4000);
         }
       }
 
@@ -155,22 +151,6 @@ export function SalesConversationDemo() {
               </motion.div>
             );
           })}
-          
-          {isCustomerTyping && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="flex justify-end"
-            >
-              <div className="bg-gray-900 px-4 py-2.5 rounded-xl">
-                <div className="flex gap-1">
-                  <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }}></span>
-                  <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }}></span>
-                  <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }}></span>
-                </div>
-              </div>
-            </motion.div>
-          )}
         </div>
       </div>
 
