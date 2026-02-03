@@ -151,13 +151,13 @@ function SeeFindingsMockup() {
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
-              className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg p-3 border border-amber-100"
+              className="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-lg p-3 border border-emerald-100"
             >
               <div className="flex items-start gap-2">
-                <Sparkles className="w-4 h-4 text-amber-500 mt-0.5" />
+                <span className="text-xs mt-0.5">💰</span>
                 <div>
-                  <p className="text-sm font-medium text-gray-800">Build: Streak recovery — one broken streak = churn</p>
-                  <p className="text-xs text-gray-500 mt-1">"Missed one day, never opened it again"</p>
+                  <p className="text-sm font-medium text-gray-800">Revenue opportunity: Streak Recovery</p>
+                  <p className="text-xs text-gray-600 mt-1">87% said they'd pay to restore a broken streak. Users are emotionally invested — offer a $2.99 "streak freeze" before they churn.</p>
                 </div>
               </div>
             </motion.div>
@@ -165,13 +165,13 @@ function SeeFindingsMockup() {
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.4 }}
-              className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-3 border border-purple-100"
+              className="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-lg p-3 border border-emerald-100"
             >
               <div className="flex items-start gap-2">
-                <Sparkles className="w-4 h-4 text-purple-500 mt-0.5" />
+                <span className="text-xs mt-0.5">💰</span>
                 <div>
-                  <p className="text-sm font-medium text-gray-800">Build: Real conversations, not quizzes — that's what actually matters</p>
-                  <p className="text-xs text-gray-500 mt-1">"If I could actually talk to someone, I'd stick with it"</p>
+                  <p className="text-sm font-medium text-gray-800">Revenue opportunity: Live Conversations</p>
+                  <p className="text-xs text-gray-600 mt-1">Users want real practice, not more quizzes. Premium tier with native speaker sessions could command $19.99/mo.</p>
                 </div>
               </div>
             </motion.div>

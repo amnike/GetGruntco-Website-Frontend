@@ -21,15 +21,15 @@ const script: Message[] = [
   { id: "8", from: "Customer", label: "Mike", content: "I had a 140-day streak. Felt good to keep it alive." },
   { id: "9", from: "Agent", content: "And what happened when you stopped?" },
   { id: "10", from: "Customer", label: "Mike", content: "Missed one day on vacation. Streak broke. Never opened it again." },
-  { id: "11", from: "Action", content: "→ Build: Streak recovery feature — let users restore streaks", isAction: true },
+  { id: "11", from: "Action", content: "💰 Revenue opp: Streak recovery — users would pay to restore", isAction: true },
   { id: "12", from: "Agent", content: "Interesting. After 140 days... do you feel like you actually learned Spanish?" },
   { id: "13", from: "Customer", label: "Mike", content: "Barely. I can't hold a real conversation." },
   { id: "14", from: "Agent", content: "So why did the streak matter so much?" },
   { id: "15", from: "Customer", label: "Mike", content: "It made me feel like I was improving myself. Like I had my life together, you know?" },
-  { id: "16", from: "Action", content: "→ Build: Progress that feels like self-improvement, not just lessons", isAction: true },
+  { id: "16", from: "Action", content: "💡 Insight: Users want identity, not education", isAction: true },
   { id: "17", from: "Agent", content: "Last question. What would make you actually stick with it?" },
   { id: "18", from: "Customer", label: "Mike", content: "Honestly? If I could actually talk to someone. That's the whole point, right?" },
-  { id: "19", from: "Action", content: "→ Build: Real conversations with native speakers, not just quizzes", isAction: true },
+  { id: "19", from: "Action", content: "💰 Revenue opp: Premium tier with live native speakers", isAction: true },
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
