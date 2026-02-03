@@ -11,15 +11,15 @@ type Message = {
 };
 
 const script: Message[] = [
-  { id: "1", from: "Agent", content: "Hey Sarah! We're always looking to improve our menu. Quick question — what would make your mornings easier when it comes to breakfast?" },
-  { id: "2", from: "Customer", label: "Sarah · Customer", content: "Honestly? Something healthy but quick. I never have time to cook in the morning 😅" },
-  { id: "3", from: "Action", content: "Logged: Need — healthy + quick breakfast options", isAction: true },
-  { id: "4", from: "Agent", content: "I totally get that — mornings are hectic! If we offered ready-to-go breakfast bowls, would that be something you'd grab?" },
-  { id: "5", from: "Customer", label: "Sarah · Customer", content: "Yes! That would be perfect. Especially if it had protein — I'm always hungry by 10am 😂" },
-  { id: "6", from: "Action", content: "Logged: Preference — protein-rich grab-and-go bowls", isAction: true },
-  { id: "7", from: "Agent", content: "Love it! What about meal prep options? Would you be interested in weekly breakfast subscriptions?" },
-  { id: "8", from: "Customer", label: "Sarah · Customer", content: "Ooh, weekly delivery would be amazing. I'd definitely try that if the price was right." },
-  { id: "9", from: "Action", content: "Logged: Interest — subscription model, price-sensitive", isAction: true },
+  { id: "1", from: "Agent", content: "Hey Sarah! What usually happens on mornings when you skip breakfast entirely?" },
+  { id: "2", from: "Customer", label: "Sarah · Customer", content: "I crash around 10am, grab whatever's in the vending machine, then feel guilty about it 😩" },
+  { id: "3", from: "Action", content: "Logged: Emotional trigger — guilt cycle after unhealthy choices", isAction: true },
+  { id: "4", from: "Agent", content: "That guilt spiral is real. What would it mean for you to break that cycle?" },
+  { id: "5", from: "Customer", label: "Sarah · Customer", content: "Honestly it's not even about the food. I'd feel like I have my life together for once. Like I'm winning at adulting 😂" },
+  { id: "6", from: "Action", content: "Logged: Core motivation — sense of control, not nutrition", isAction: true },
+  { id: "7", from: "Agent", content: "So it's less about being healthy and more about feeling in control of your day?" },
+  { id: "8", from: "Customer", label: "Sarah · Customer", content: "Exactly! If I start the day right, everything else feels easier. It's like a domino effect." },
+  { id: "9", from: "Action", content: "Logged: Insight — breakfast = psychological anchor for daily success", isAction: true },
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
