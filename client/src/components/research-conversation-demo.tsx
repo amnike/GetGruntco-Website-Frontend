@@ -11,21 +11,19 @@ type Message = {
 };
 
 const script: Message[] = [
-  { id: "1", from: "Agent", content: "Hey Sarah! Thanks for trying the demo last week. Mind if I ask a few questions about your experience?" },
-  { id: "2", from: "Customer", label: "Sarah", content: "Sure, happy to help." },
-  { id: "3", from: "Agent", content: "Great!" },
-  { id: "4", from: "Agent", content: "What made you look for a new project management tool in the first place?" },
-  { id: "5", from: "Customer", label: "Sarah", content: "We're scaling the team from 15 to 50 this year. Current tools aren't cutting it." },
-  { id: "6", from: "Action", content: "💡 Trigger: Rapid team growth (15→50)", isAction: true },
-  { id: "7", from: "Agent", content: "That's a big jump. What's breaking first?" },
-  { id: "8", from: "Customer", label: "Sarah", content: "Honestly? Visibility." },
-  { id: "9", from: "Customer", label: "Sarah", content: "I have no idea what anyone's working on until standup. By then it's too late." },
-  { id: "10", from: "Agent", content: "Makes sense. What did you think of our dashboard when you tried it?" },
-  { id: "11", from: "Customer", label: "Sarah", content: "Loved it. But I couldn't figure out how to connect it to Jira. That's a dealbreaker for us." },
-  { id: "12", from: "Action", content: "🚨 Blocker: Jira integration unclear — needs sales follow-up", isAction: true },
-  { id: "13", from: "Agent", content: "Got it. If the Jira integration worked smoothly, would you move forward?" },
-  { id: "14", from: "Customer", label: "Sarah", content: "Definitely. We have budget approved. Just need to know it won't break our workflow." },
-  { id: "15", from: "Action", content: "💰 Qualified: Budget approved, ready to buy if blocker resolved", isAction: true },
+  { id: "1", from: "Agent", content: "Hey David! Noticed you checked out our demo but went quiet. Mind sharing what happened?" },
+  { id: "2", from: "Customer", label: "David", content: "Yeah... we actually signed with Competitor X last week." },
+  { id: "3", from: "Action", content: "🚨 Lost deal — went to Competitor X", isAction: true },
+  { id: "4", from: "Agent", content: "Ah, got it. Was it pricing, or something else?" },
+  { id: "5", from: "Customer", label: "David", content: "Price was fine. Honestly yours was better." },
+  { id: "6", from: "Customer", label: "David", content: "But their rep got on a call with us in 2 hours. We waited 5 days for yours." },
+  { id: "7", from: "Action", content: "🔥 Root cause: 5-day response time vs 2-hour competitor", isAction: true },
+  { id: "8", from: "Agent", content: "That's rough. Was speed the main thing, or were there other factors?" },
+  { id: "9", from: "Customer", label: "David", content: "Speed was everything. We had a board meeting Friday. Needed a solution locked in." },
+  { id: "10", from: "Action", content: "💡 Insight: Deals have hidden deadlines — ask about timelines upfront", isAction: true },
+  { id: "11", from: "Agent", content: "Makes sense. If we'd responded faster, would you have gone with us?" },
+  { id: "12", from: "Customer", label: "David", content: "100%. Your product was better. We just couldn't wait." },
+  { id: "13", from: "Action", content: "💰 Lost $48k deal — fixable with faster response process", isAction: true },
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));

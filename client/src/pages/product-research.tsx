@@ -110,12 +110,12 @@ function PromptGruntMockup() {
             </div>
           </div>
           <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-100">
-            <p className="text-sm text-gray-700 italic">"Talk to trial users who didn't convert. Find out what's blocking them..."</p>
+            <p className="text-sm text-gray-700 italic">"Talk to leads who went dark. Find out who we lost to and why..."</p>
           </div>
           <div className="flex gap-2 flex-wrap">
-            <span className="px-3 py-1 bg-purple-100 rounded-full text-xs text-purple-700">Find blockers</span>
-            <span className="px-3 py-1 bg-pink-100 rounded-full text-xs text-pink-700">Qualify leads</span>
-            <span className="px-3 py-1 bg-amber-100 rounded-full text-xs text-amber-700">Uncover budget</span>
+            <span className="px-3 py-1 bg-purple-100 rounded-full text-xs text-purple-700">Lost deal analysis</span>
+            <span className="px-3 py-1 bg-pink-100 rounded-full text-xs text-pink-700">Competitor intel</span>
+            <span className="px-3 py-1 bg-amber-100 rounded-full text-xs text-amber-700">Find the gap</span>
           </div>
         </div>
       </div>
@@ -154,10 +154,10 @@ function SeeFindingsMockup() {
               className="bg-gradient-to-r from-red-50 to-orange-50 rounded-lg p-3 border border-red-100"
             >
               <div className="flex items-start gap-2">
-                <span className="text-xs mt-0.5">🚨</span>
+                <span className="text-xs mt-0.5">🔥</span>
                 <div>
-                  <p className="text-sm font-medium text-gray-800">Blocker: Jira integration unclear</p>
-                  <p className="text-xs text-gray-600 mt-1">68% of stalled deals cited integration confusion — not price. They want it, they just don't know if it works with their stack.</p>
+                  <p className="text-sm font-medium text-gray-800">You're losing to speed, not product</p>
+                  <p className="text-xs text-gray-600 mt-1">Competitor X responds in 2 hours. You take 5 days. Deals have hidden deadlines you're not asking about.</p>
                 </div>
               </div>
             </motion.div>
@@ -170,8 +170,8 @@ function SeeFindingsMockup() {
               <div className="flex items-start gap-2">
                 <span className="text-xs mt-0.5">💰</span>
                 <div>
-                  <p className="text-sm font-medium text-gray-800">Qualified: Budget approved, ready to close</p>
-                  <p className="text-xs text-gray-600 mt-1">Sarah has budget for $15k/yr. Just needs a 15-min call to confirm Jira works. Route to sales immediately.</p>
+                  <p className="text-sm font-medium text-gray-800">$48k lost this month — all fixable</p>
+                  <p className="text-xs text-gray-600 mt-1">3 deals lost to slow response. Your product was preferred. Add "timeline" question to intake form.</p>
                 </div>
               </div>
             </motion.div>
@@ -197,26 +197,26 @@ function SyncToCRMMockup() {
           <SiHubspot className="w-8 h-8 text-[#FF7A59]" />
           <div>
             <p className="text-sm font-medium text-gray-800">HubSpot Contact Updated</p>
-            <p className="text-xs text-gray-500">Sarah Chen • Just now</p>
+            <p className="text-xs text-gray-500">David Park • Just now</p>
           </div>
         </div>
         
         <div className="space-y-3">
           <div className="flex items-center justify-between py-2 border-b border-gray-100">
-            <span className="text-xs text-gray-500">Lead Status</span>
-            <span className="text-xs font-medium text-white bg-emerald-500 px-2 py-1 rounded">Sales Qualified</span>
+            <span className="text-xs text-gray-500">Deal Status</span>
+            <span className="text-xs font-medium text-white bg-red-500 px-2 py-1 rounded">Lost to Competitor X</span>
           </div>
           <div className="flex items-center justify-between py-2 border-b border-gray-100">
-            <span className="text-xs text-gray-500">Budget</span>
-            <span className="text-xs font-medium text-gray-800 bg-emerald-50 px-2 py-1 rounded">$15k/yr approved</span>
+            <span className="text-xs text-gray-500">Deal Value</span>
+            <span className="text-xs font-medium text-gray-800 bg-gray-100 px-2 py-1 rounded">$48,000/yr</span>
           </div>
           <div className="flex items-center justify-between py-2 border-b border-gray-100">
-            <span className="text-xs text-gray-500">Blocker</span>
-            <span className="text-xs font-medium text-gray-800 bg-red-50 px-2 py-1 rounded">Jira integration</span>
+            <span className="text-xs text-gray-500">Loss Reason</span>
+            <span className="text-xs font-medium text-gray-800 bg-amber-50 px-2 py-1 rounded">Response time (5 days)</span>
           </div>
           <div className="flex items-center justify-between py-2">
-            <span className="text-xs text-gray-500">Next Action</span>
-            <span className="text-xs font-medium text-blue-600">15-min demo call</span>
+            <span className="text-xs text-gray-500">Winnable?</span>
+            <span className="text-xs font-medium text-emerald-600">Yes — product preferred</span>
           </div>
         </div>
         
