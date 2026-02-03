@@ -310,7 +310,7 @@ export default function SalesResearch() {
                       <Send className="w-2.5 h-2.5 text-emerald-600" />
                     </div>
                     <div className="bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5 text-[11px] text-emerald-700">
-                      → Sending payment link...
+                      → AI Sending payment link...
                     </div>
                   </div>
                 </div>
