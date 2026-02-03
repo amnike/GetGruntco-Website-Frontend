@@ -110,12 +110,12 @@ function PromptGruntMockup() {
             </div>
           </div>
           <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-100">
-            <p className="text-sm text-gray-700 italic">"We're building a language learning app. Find out what people actually want from these products..."</p>
+            <p className="text-sm text-gray-700 italic">"Talk to trial users who didn't convert. Find out what's blocking them..."</p>
           </div>
           <div className="flex gap-2 flex-wrap">
-            <span className="px-3 py-1 bg-purple-100 rounded-full text-xs text-purple-700">Open-ended</span>
-            <span className="px-3 py-1 bg-pink-100 rounded-full text-xs text-pink-700">Ask why</span>
-            <span className="px-3 py-1 bg-amber-100 rounded-full text-xs text-amber-700">No assumptions</span>
+            <span className="px-3 py-1 bg-purple-100 rounded-full text-xs text-purple-700">Find blockers</span>
+            <span className="px-3 py-1 bg-pink-100 rounded-full text-xs text-pink-700">Qualify leads</span>
+            <span className="px-3 py-1 bg-amber-100 rounded-full text-xs text-amber-700">Uncover budget</span>
           </div>
         </div>
       </div>
@@ -154,10 +154,10 @@ function SeeFindingsMockup() {
               className="bg-gradient-to-r from-red-50 to-orange-50 rounded-lg p-3 border border-red-100"
             >
               <div className="flex items-start gap-2">
-                <span className="text-xs mt-0.5">😤</span>
+                <span className="text-xs mt-0.5">🚨</span>
                 <div>
-                  <p className="text-sm font-medium text-gray-800">Pain: Life gets busy, streaks break</p>
-                  <p className="text-xs text-gray-600 mt-1">92% of churned users lost their streak due to work, travel, or illness — not lack of interest. One missed day = permanent dropout.</p>
+                  <p className="text-sm font-medium text-gray-800">Blocker: Jira integration unclear</p>
+                  <p className="text-xs text-gray-600 mt-1">68% of stalled deals cited integration confusion — not price. They want it, they just don't know if it works with their stack.</p>
                 </div>
               </div>
             </motion.div>
@@ -170,8 +170,8 @@ function SeeFindingsMockup() {
               <div className="flex items-start gap-2">
                 <span className="text-xs mt-0.5">💰</span>
                 <div>
-                  <p className="text-sm font-medium text-gray-800">Revenue opportunity: Streak Recovery</p>
-                  <p className="text-xs text-gray-600 mt-1">87% said they'd pay to restore a broken streak. Users are emotionally invested — offer a $2.99 "streak freeze" before they churn.</p>
+                  <p className="text-sm font-medium text-gray-800">Qualified: Budget approved, ready to close</p>
+                  <p className="text-xs text-gray-600 mt-1">Sarah has budget for $15k/yr. Just needs a 15-min call to confirm Jira works. Route to sales immediately.</p>
                 </div>
               </div>
             </motion.div>
@@ -197,26 +197,26 @@ function SyncToCRMMockup() {
           <SiHubspot className="w-8 h-8 text-[#FF7A59]" />
           <div>
             <p className="text-sm font-medium text-gray-800">HubSpot Contact Updated</p>
-            <p className="text-xs text-gray-500">Mike Johnson • Just now</p>
+            <p className="text-xs text-gray-500">Sarah Chen • Just now</p>
           </div>
         </div>
         
         <div className="space-y-3">
           <div className="flex items-center justify-between py-2 border-b border-gray-100">
-            <span className="text-xs text-gray-500">Pain Point</span>
-            <span className="text-xs font-medium text-gray-800 bg-red-50 px-2 py-1 rounded">Streak breaks = churn</span>
+            <span className="text-xs text-gray-500">Lead Status</span>
+            <span className="text-xs font-medium text-white bg-emerald-500 px-2 py-1 rounded">Sales Qualified</span>
           </div>
           <div className="flex items-center justify-between py-2 border-b border-gray-100">
-            <span className="text-xs text-gray-500">Willingness to Pay</span>
-            <span className="text-xs font-medium text-gray-800 bg-emerald-50 px-2 py-1 rounded">$2.99 for streak recovery</span>
+            <span className="text-xs text-gray-500">Budget</span>
+            <span className="text-xs font-medium text-gray-800 bg-emerald-50 px-2 py-1 rounded">$15k/yr approved</span>
           </div>
           <div className="flex items-center justify-between py-2 border-b border-gray-100">
-            <span className="text-xs text-gray-500">Feature Request</span>
-            <span className="text-xs font-medium text-gray-800 bg-blue-50 px-2 py-1 rounded">Live conversation practice</span>
+            <span className="text-xs text-gray-500">Blocker</span>
+            <span className="text-xs font-medium text-gray-800 bg-red-50 px-2 py-1 rounded">Jira integration</span>
           </div>
           <div className="flex items-center justify-between py-2">
-            <span className="text-xs text-gray-500">Sentiment</span>
-            <span className="text-xs font-medium text-emerald-600">Positive • Engaged</span>
+            <span className="text-xs text-gray-500">Next Action</span>
+            <span className="text-xs font-medium text-blue-600">15-min demo call</span>
           </div>
         </div>
         
