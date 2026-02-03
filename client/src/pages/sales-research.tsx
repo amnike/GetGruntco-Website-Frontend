@@ -282,8 +282,10 @@ export default function SalesResearch() {
               <p className="text-gray-600 text-sm leading-relaxed mb-3">
                 Grunt AI Talk to your customers and ask the right questions to discover what they actually need — so you can build what sells.
               </p>
-              <Link href="/start" className="text-sm font-medium text-purple-600 hover:text-purple-700">
-                Try Free →
+              <Link href="/start">
+                <Button variant="outline" size="sm" className="text-sm">
+                  See how it works
+                </Button>
               </Link>
             </div>
 
@@ -323,8 +325,10 @@ export default function SalesResearch() {
               <p className="text-gray-600 text-sm leading-relaxed mb-3">
                 Works 24/7 while you sleep. Like your best salesperson who understands every customer and doesn't give up until the deal is done.
               </p>
-              <Link href="/start" className="text-sm font-medium text-purple-600 hover:text-purple-700">
-                Try Free →
+              <Link href="/start">
+                <Button variant="outline" size="sm" className="text-sm">
+                  See how it works
+                </Button>
               </Link>
             </div>
 
@@ -377,8 +381,10 @@ export default function SalesResearch() {
               <p className="text-gray-600 text-sm leading-relaxed mb-3">
                 Finds and qualifies potential customers for your sales team by talking directly to them — so your closers only spend time on people who are ready.
               </p>
-              <Link href="/start" className="text-sm font-medium text-purple-600 hover:text-purple-700">
-                Try Free →
+              <Link href="/start">
+                <Button variant="outline" size="sm" className="text-sm">
+                  See how it works
+                </Button>
               </Link>
             </div>
           </div>
