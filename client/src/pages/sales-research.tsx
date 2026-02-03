@@ -283,7 +283,7 @@ export default function SalesResearch() {
                 Grunt AI Talk to your customers and ask the right questions to discover what they actually need — so you can build what sells.
               </p>
               <Link href="/start">
-                <Button variant="outline" size="sm" className="text-sm">
+                <Button variant="outline" size="sm" className="text-sm hover:bg-gray-100 hover:text-gray-900">
                   See how it works
                 </Button>
               </Link>
@@ -326,7 +326,7 @@ export default function SalesResearch() {
                 Works 24/7 while you sleep. Like your best salesperson who understands every customer and doesn't give up until the deal is done.
               </p>
               <Link href="/start">
-                <Button variant="outline" size="sm" className="text-sm">
+                <Button variant="outline" size="sm" className="text-sm hover:bg-gray-100 hover:text-gray-900">
                   See how it works
                 </Button>
               </Link>
@@ -382,7 +382,7 @@ export default function SalesResearch() {
                 Finds and qualifies potential customers for your sales team by talking directly to them — so your closers only spend time on people who are ready.
               </p>
               <Link href="/start">
-                <Button variant="outline" size="sm" className="text-sm">
+                <Button variant="outline" size="sm" className="text-sm hover:bg-gray-100 hover:text-gray-900">
                   See how it works
                 </Button>
               </Link>
