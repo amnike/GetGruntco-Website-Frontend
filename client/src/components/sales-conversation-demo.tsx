@@ -11,19 +11,18 @@ type Message = {
 };
 
 const script: Message[] = [
-  { id: "1", from: "Agent", content: "Hey Sarah! Following up on the fitness program you were interested in. Any questions?" },
-  { id: "2", from: "Customer", label: "Sarah", content: "Hi! Yeah I really want it but $299 is steep right now..." },
-  { id: "3", from: "Agent", content: "Totally understand. Money's tight for a lot of people." },
-  { id: "4", from: "Agent", content: "What if we did a 3-month payment plan? That's about $100/month." },
-  { id: "5", from: "Customer", label: "Sarah", content: "Oh really? That's way more doable actually." },
-  { id: "6", from: "Action", content: "💡 Objection handled: Price concern → payment plan", isAction: true },
-  { id: "7", from: "Agent", content: "Great! Want me to send you a link to get started?" },
-  { id: "8", from: "Customer", label: "Sarah", content: "Yes please!" },
-  { id: "9", from: "Action", content: "🔗 Payment link sent via WhatsApp", isAction: true },
-  { id: "10", from: "Customer", label: "Sarah", content: "Done! Just completed it 🎉" },
-  { id: "11", from: "Action", content: "💰 Payment received: $100.00 (1 of 3)", isAction: true },
-  { id: "12", from: "Agent", content: "Amazing! Check your email for access. Let's crush those goals! 💪" },
-  { id: "13", from: "Action", content: "✅ Order complete — confirmation email sent", isAction: true },
+  { id: "1", from: "Agent", content: "Hey Sarah! Following up on the fitness program. Any questions?" },
+  { id: "2", from: "Customer", label: "Sarah", content: "Hi! Yeah I want it but $299 is steep right now..." },
+  { id: "3", from: "Agent", content: "Totally get it. What if we did a 3-month payment plan? About $100/month." },
+  { id: "4", from: "Customer", label: "Sarah", content: "Oh that's way more doable! Yes I'd do that." },
+  { id: "5", from: "Action", content: "💡 Objection handled: Price → payment plan", isAction: true },
+  { id: "6", from: "Agent", content: "Perfect! Hang on, let me create a payment link for you..." },
+  { id: "7", from: "Action", content: "🔗 Generating payment link...", isAction: true },
+  { id: "8", from: "Agent", content: "Here you go: pay.grunt.co/sarah-fitness-plan" },
+  { id: "9", from: "Customer", label: "Sarah", content: "Just made the payment! 🎉" },
+  { id: "10", from: "Action", content: "💰 Payment received: $100.00 (1 of 3)", isAction: true },
+  { id: "11", from: "Agent", content: "Got it on my end! You're all set. Check your email for access 💪" },
+  { id: "12", from: "Action", content: "✅ Order complete — welcome email sent", isAction: true },
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
