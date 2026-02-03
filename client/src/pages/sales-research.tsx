@@ -6,7 +6,7 @@ import { ConsultationModal } from "@/components/consultation-modal";
 import { AgentConversationDemo } from "@/components/agent-conversation-demo";
 import { MarketingCampaignMockup } from "@/components/marketing-campaign-mockup";
 import { SDRSimpleMockup } from "@/components/sdr-simple-mockup";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MessageSquare, ShoppingCart, Users, Lightbulb } from "lucide-react";
 import decathlonLogo from "@assets/logo-decathlon_1769455711249.png";
 import femsaLogo from "@assets/logo-femsa_1769455714789.png";
 import clinicaAlemanaLogo from "@assets/logo-clinica-alemana_1769455707713.png";
@@ -130,6 +130,124 @@ export default function SalesResearch() {
                 <div className="w-10 h-10 rounded-lg bg-indigo-500 shadow-lg"></div>
                 <div className="w-8 h-8 rounded-lg bg-emerald-400 shadow-lg"></div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What Grunt Does Section */}
+      <section className="py-20 lg:py-28 bg-[#f8f6f1]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-serif font-normal text-gray-900 mb-4">
+              What Grunt Does
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Grunt is not another CRM. It works <em>with</em> your CRM.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Marketing Research Card */}
+            <div className="bg-white rounded-2xl p-6 border border-gray-100">
+              <div className="bg-[#f8f6f1] rounded-xl p-6 mb-6 min-h-[180px] flex items-center justify-center">
+                <div className="space-y-3 w-full">
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-full bg-purple-100 flex items-center justify-center">
+                      <MessageSquare className="w-3 h-3 text-purple-600" />
+                    </div>
+                    <div className="bg-gray-100 rounded-lg px-3 py-1.5 text-xs text-gray-700">
+                      "What's your biggest frustration with...?"
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 ml-8">
+                    <div className="bg-purple-100 rounded-lg px-3 py-1.5 text-xs text-purple-800">
+                      "I wish there was a way to..."
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center">
+                      <Lightbulb className="w-3 h-3 text-amber-600" />
+                    </div>
+                    <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5 text-xs text-amber-800">
+                      → Product idea discovered
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Marketing Research</h3>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                Talk to your customers and ask the right questions to discover what they actually need — so you can build what sells.
+              </p>
+            </div>
+
+            {/* Helps You Sell Card */}
+            <div className="bg-white rounded-2xl p-6 border border-gray-100">
+              <div className="bg-[#f8f6f1] rounded-xl p-6 mb-6 min-h-[180px] flex items-center justify-center">
+                <div className="space-y-3 w-full">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] text-gray-500">3:42 AM</span>
+                    <span className="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full">Deal closed</span>
+                  </div>
+                  <div className="bg-white border border-gray-200 rounded-lg p-3">
+                    <div className="flex items-center gap-2 mb-2">
+                      <ShoppingCart className="w-4 h-4 text-emerald-600" />
+                      <span className="text-sm font-medium text-gray-900">New Sale</span>
+                    </div>
+                    <p className="text-xs text-gray-600">Customer converted after 4 follow-ups</p>
+                    <p className="text-lg font-semibold text-emerald-600 mt-1">$2,400</p>
+                  </div>
+                  <div className="text-center">
+                    <span className="text-[10px] text-gray-400">While you were sleeping</span>
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Helps You Sell</h3>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                Works 24/7 while you sleep. Like your best salesperson who understands every customer and doesn't give up until the deal is done.
+              </p>
+            </div>
+
+            {/* SDR Agents Card */}
+            <div className="bg-white rounded-2xl p-6 border border-gray-100">
+              <div className="bg-[#f8f6f1] rounded-xl p-6 mb-6 min-h-[180px] flex items-center justify-center">
+                <div className="space-y-2 w-full">
+                  <div className="text-[10px] text-gray-500 mb-2">Qualified Leads Today</div>
+                  <div className="space-y-2">
+                    <div className="bg-white border border-gray-200 rounded-lg px-3 py-2 flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center">
+                          <Users className="w-3 h-3 text-blue-600" />
+                        </div>
+                        <span className="text-xs text-gray-700">Sarah M.</span>
+                      </div>
+                      <span className="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded">Ready to buy</span>
+                    </div>
+                    <div className="bg-white border border-gray-200 rounded-lg px-3 py-2 flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center">
+                          <Users className="w-3 h-3 text-blue-600" />
+                        </div>
+                        <span className="text-xs text-gray-700">James K.</span>
+                      </div>
+                      <span className="text-[10px] px-2 py-0.5 bg-amber-100 text-amber-700 rounded">High interest</span>
+                    </div>
+                    <div className="bg-white border border-gray-200 rounded-lg px-3 py-2 flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center">
+                          <Users className="w-3 h-3 text-blue-600" />
+                        </div>
+                        <span className="text-xs text-gray-700">Maria L.</span>
+                      </div>
+                      <span className="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded">Ready to buy</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">SDR Agents</h3>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                Finds and qualifies potential customers for your sales team by talking directly to them — so your closers only spend time on people who are ready.
+              </p>
             </div>
           </div>
         </div>
