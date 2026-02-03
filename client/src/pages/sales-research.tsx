@@ -253,39 +253,26 @@ export default function SalesResearch() {
             {/* Marketing Research Card */}
             <div className="bg-white rounded-2xl p-6 border border-gray-100">
               <div className="bg-[#f8f6f1] rounded-xl p-4 mb-6 h-[200px] flex items-center justify-center">
-                <div className="space-y-2 w-full">
+                <div className="space-y-3 w-full">
                   <div className="flex items-start gap-2">
                     <div className="w-5 h-5 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 mt-0.5">
                       <MessageSquare className="w-2.5 h-2.5 text-purple-600" />
                     </div>
-                    <div className="bg-gray-100 rounded-lg px-2.5 py-1.5 text-[11px] text-gray-700">
-                      What made you choose our coffee over others?
+                    <div className="bg-gray-100 rounded-lg px-3 py-2 text-xs text-gray-700">
+                      Why did you stop buying from us?
                     </div>
                   </div>
                   <div className="flex justify-end">
-                    <div className="bg-purple-100 rounded-lg px-2.5 py-1.5 text-[11px] text-purple-800 max-w-[85%]">
-                      Honestly? The bag reseals. I hate stale coffee.
+                    <div className="bg-purple-100 rounded-lg px-3 py-2 text-xs text-purple-800 max-w-[85%]">
+                      Honestly? I just forgot. Life got busy.
                     </div>
                   </div>
-                  <div className="flex items-start gap-2">
-                    <div className="w-5 h-5 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <MessageSquare className="w-2.5 h-2.5 text-purple-600" />
-                    </div>
-                    <div className="bg-gray-100 rounded-lg px-2.5 py-1.5 text-[11px] text-gray-700">
-                      How often does that happen with other brands?
-                    </div>
-                  </div>
-                  <div className="flex justify-end">
-                    <div className="bg-purple-100 rounded-lg px-2.5 py-1.5 text-[11px] text-purple-800 max-w-[85%]">
-                      Every. Single. Time. I'd pay more for freshness.
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 mt-1">
+                  <div className="flex items-center gap-2 mt-2">
                     <div className="w-5 h-5 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
                       <Lightbulb className="w-2.5 h-2.5 text-amber-600" />
                     </div>
-                    <div className="bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1 text-[10px] text-amber-800">
-                      → Premium "Freshness Guarantee" subscription idea
+                    <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5 text-[11px] text-amber-800">
+                      → Auto-refill subscription idea
                     </div>
                   </div>
                 </div>
@@ -299,36 +286,23 @@ export default function SalesResearch() {
             {/* Helps You Sell Card */}
             <div className="bg-white rounded-2xl p-6 border border-gray-100">
               <div className="bg-[#f8f6f1] rounded-xl p-4 mb-6 h-[200px] flex items-center justify-center">
-                <div className="space-y-2 w-full">
+                <div className="space-y-3 w-full">
                   <div className="flex justify-end">
-                    <div className="bg-red-50 rounded-lg px-2.5 py-1.5 text-[11px] text-red-700 max-w-[85%]">
-                      I need to think about it. Maybe next month.
+                    <div className="bg-red-50 rounded-lg px-3 py-2 text-xs text-red-700 max-w-[85%]">
+                      It's too expensive right now.
                     </div>
                   </div>
                   <div className="flex items-start gap-2">
                     <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0 mt-0.5">
                       <ShoppingCart className="w-2.5 h-2.5 text-emerald-600" />
                     </div>
-                    <div className="bg-gray-100 rounded-lg px-2.5 py-1.5 text-[11px] text-gray-700">
-                      Totally understand. You mentioned your AC broke — is that still an issue?
+                    <div className="bg-gray-100 rounded-lg px-3 py-2 text-xs text-gray-700">
+                      What if we split it into 3 payments?
                     </div>
                   </div>
                   <div className="flex justify-end">
-                    <div className="bg-purple-100 rounded-lg px-2.5 py-1.5 text-[11px] text-purple-800 max-w-[85%]">
-                      Yeah, it's killing me in this heat honestly
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <ShoppingCart className="w-2.5 h-2.5 text-emerald-600" />
-                    </div>
-                    <div className="bg-gray-100 rounded-lg px-2.5 py-1.5 text-[11px] text-gray-700">
-                      We can have someone there tomorrow. Want me to lock that in?
-                    </div>
-                  </div>
-                  <div className="flex justify-end">
-                    <div className="bg-emerald-100 rounded-lg px-2.5 py-1.5 text-[11px] text-emerald-700 max-w-[85%]">
-                      Actually... yeah, let's do it.
+                    <div className="bg-emerald-100 rounded-lg px-3 py-2 text-xs text-emerald-700 max-w-[85%]">
+                      Oh wait, that works. Let's do it.
                     </div>
                   </div>
                 </div>
