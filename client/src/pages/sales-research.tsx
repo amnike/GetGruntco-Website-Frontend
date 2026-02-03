@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Link } from "wouter";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
@@ -278,9 +279,12 @@ export default function SalesResearch() {
                 </div>
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Marketing Research</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-gray-600 text-sm leading-relaxed mb-3">
                 Grunt AI Talk to your customers and ask the right questions to discover what they actually need — so you can build what sells.
               </p>
+              <Link href="/start" className="text-sm font-medium text-purple-600 hover:text-purple-700">
+                Try Free →
+              </Link>
             </div>
 
             {/* Helps You Sell Card */}
@@ -316,9 +320,12 @@ export default function SalesResearch() {
                 </div>
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Helps You Sell</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-gray-600 text-sm leading-relaxed mb-3">
                 Works 24/7 while you sleep. Like your best salesperson who understands every customer and doesn't give up until the deal is done.
               </p>
+              <Link href="/start" className="text-sm font-medium text-purple-600 hover:text-purple-700">
+                Try Free →
+              </Link>
             </div>
 
             {/* SDR Agents Card */}
@@ -367,9 +374,12 @@ export default function SalesResearch() {
                 </div>
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">SDR Agents</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-gray-600 text-sm leading-relaxed mb-3">
                 Finds and qualifies potential customers for your sales team by talking directly to them — so your closers only spend time on people who are ready.
               </p>
+              <Link href="/start" className="text-sm font-medium text-purple-600 hover:text-purple-700">
+                Try Free →
+              </Link>
             </div>
           </div>
         </div>
