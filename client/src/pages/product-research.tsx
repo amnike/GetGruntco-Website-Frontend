@@ -116,7 +116,11 @@ function PromptGruntMockup() {
 }
 
 function TrackProgressMockup() {
-  return <ResearchConversationDemo />;
+  return (
+    <div className="h-[420px] md:h-[400px] overflow-hidden">
+      <ResearchConversationDemo />
+    </div>
+  );
 }
 
 function SeeFindingsMockup() {
