@@ -259,12 +259,12 @@ export default function SalesResearch() {
                       <MessageSquare className="w-2.5 h-2.5 text-purple-600" />
                     </div>
                     <div className="bg-gray-100 rounded-lg px-3 py-2 text-xs text-gray-700">
-                      Why did you stop buying from us?
+                      What's the hardest part of your morning?
                     </div>
                   </div>
                   <div className="flex justify-end">
                     <div className="bg-purple-100 rounded-lg px-3 py-2 text-xs text-purple-800 max-w-[85%]">
-                      Honestly? I just forgot. Life got busy.
+                      Getting my kids ready. I never have time to eat.
                     </div>
                   </div>
                   <div className="flex items-center gap-2 mt-2">
@@ -272,7 +272,7 @@ export default function SalesResearch() {
                       <Lightbulb className="w-2.5 h-2.5 text-amber-600" />
                     </div>
                     <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5 text-[11px] text-amber-800">
-                      → Auto-refill subscription idea
+                      → "Breakfast for busy parents" product idea
                     </div>
                   </div>
                 </div>
