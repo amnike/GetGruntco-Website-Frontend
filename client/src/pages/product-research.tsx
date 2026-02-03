@@ -3,7 +3,7 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Upload, MessageSquare, BarChart3, Lightbulb, Sparkles, ArrowRight, Check } from "lucide-react";
+import { Upload, MessageSquare, BarChart3, Lightbulb, Sparkles, ArrowRight, Check, RefreshCw } from "lucide-react";
 import { SiHubspot, SiSalesforce, SiZoho, SiNotion, SiAirtable, SiShopify, SiMailchimp, SiZendesk } from "react-icons/si";
 import { ResearchConversationDemo } from "@/components/research-conversation-demo";
 
@@ -182,6 +182,53 @@ function SeeFindingsMockup() {
   );
 }
 
+function SyncToCRMMockup() {
+  return (
+    <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+      <div className="p-4 border-b border-gray-100">
+        <div className="flex items-center gap-2">
+          <div className="w-2 h-2 rounded-full bg-red-400" />
+          <div className="w-2 h-2 rounded-full bg-yellow-400" />
+          <div className="w-2 h-2 rounded-full bg-green-400" />
+        </div>
+      </div>
+      <div className="p-5 space-y-4">
+        <div className="flex items-center gap-3 mb-4">
+          <SiHubspot className="w-8 h-8 text-[#FF7A59]" />
+          <div>
+            <p className="text-sm font-medium text-gray-800">HubSpot Contact Updated</p>
+            <p className="text-xs text-gray-500">Mike Johnson • Just now</p>
+          </div>
+        </div>
+        
+        <div className="space-y-3">
+          <div className="flex items-center justify-between py-2 border-b border-gray-100">
+            <span className="text-xs text-gray-500">Pain Point</span>
+            <span className="text-xs font-medium text-gray-800 bg-red-50 px-2 py-1 rounded">Streak breaks = churn</span>
+          </div>
+          <div className="flex items-center justify-between py-2 border-b border-gray-100">
+            <span className="text-xs text-gray-500">Willingness to Pay</span>
+            <span className="text-xs font-medium text-gray-800 bg-emerald-50 px-2 py-1 rounded">$2.99 for streak recovery</span>
+          </div>
+          <div className="flex items-center justify-between py-2 border-b border-gray-100">
+            <span className="text-xs text-gray-500">Feature Request</span>
+            <span className="text-xs font-medium text-gray-800 bg-blue-50 px-2 py-1 rounded">Live conversation practice</span>
+          </div>
+          <div className="flex items-center justify-between py-2">
+            <span className="text-xs text-gray-500">Sentiment</span>
+            <span className="text-xs font-medium text-emerald-600">Positive • Engaged</span>
+          </div>
+        </div>
+        
+        <div className="flex items-center gap-2 pt-2 text-xs text-gray-400">
+          <Check className="w-3 h-3 text-emerald-500" />
+          <span>Synced to HubSpot</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ScrollingCRMLogos() {
   const duplicatedLogos = [...crmLogos, ...crmLogos, ...crmLogos];
   
@@ -244,6 +291,13 @@ export default function Start() {
       title: "See Your Findings",
       description: "Get actionable insights automatically extracted from every conversation. Know exactly what to build, sell, or improve next.",
       mockup: <SeeFindingsMockup />
+    },
+    {
+      step: 5,
+      icon: RefreshCw,
+      title: "Sync Back to Your CRM",
+      description: "Every insight, preference, and conversation detail flows back to your CRM automatically. Your sales team sees enriched profiles, not raw transcripts.",
+      mockup: <SyncToCRMMockup />
     }
   ];
 
