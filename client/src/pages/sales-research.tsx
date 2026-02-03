@@ -252,27 +252,40 @@ export default function SalesResearch() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Marketing Research Card */}
             <div className="bg-white rounded-2xl p-6 border border-gray-100">
-              <div className="bg-[#f8f6f1] rounded-xl p-6 mb-6 min-h-[180px] flex items-center justify-center">
-                <div className="space-y-3 w-full">
-                  <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-purple-100 flex items-center justify-center">
-                      <MessageSquare className="w-3 h-3 text-purple-600" />
+              <div className="bg-[#f8f6f1] rounded-xl p-4 mb-6 h-[200px] flex items-center justify-center">
+                <div className="space-y-2 w-full">
+                  <div className="flex items-start gap-2">
+                    <div className="w-5 h-5 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <MessageSquare className="w-2.5 h-2.5 text-purple-600" />
                     </div>
-                    <div className="bg-gray-100 rounded-lg px-3 py-1.5 text-xs text-gray-700">
-                      "What's your biggest frustration with...?"
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 ml-8">
-                    <div className="bg-purple-100 rounded-lg px-3 py-1.5 text-xs text-purple-800">
-                      "I wish there was a way to..."
+                    <div className="bg-gray-100 rounded-lg px-2.5 py-1.5 text-[11px] text-gray-700">
+                      What made you choose our coffee over others?
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center">
-                      <Lightbulb className="w-3 h-3 text-amber-600" />
+                  <div className="flex justify-end">
+                    <div className="bg-purple-100 rounded-lg px-2.5 py-1.5 text-[11px] text-purple-800 max-w-[85%]">
+                      Honestly? The bag reseals. I hate stale coffee.
                     </div>
-                    <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5 text-xs text-amber-800">
-                      → Product idea discovered
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <div className="w-5 h-5 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <MessageSquare className="w-2.5 h-2.5 text-purple-600" />
+                    </div>
+                    <div className="bg-gray-100 rounded-lg px-2.5 py-1.5 text-[11px] text-gray-700">
+                      How often does that happen with other brands?
+                    </div>
+                  </div>
+                  <div className="flex justify-end">
+                    <div className="bg-purple-100 rounded-lg px-2.5 py-1.5 text-[11px] text-purple-800 max-w-[85%]">
+                      Every. Single. Time. I'd pay more for freshness.
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 mt-1">
+                    <div className="w-5 h-5 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
+                      <Lightbulb className="w-2.5 h-2.5 text-amber-600" />
+                    </div>
+                    <div className="bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1 text-[10px] text-amber-800">
+                      → Premium "Freshness Guarantee" subscription idea
                     </div>
                   </div>
                 </div>
@@ -285,22 +298,38 @@ export default function SalesResearch() {
 
             {/* Helps You Sell Card */}
             <div className="bg-white rounded-2xl p-6 border border-gray-100">
-              <div className="bg-[#f8f6f1] rounded-xl p-6 mb-6 min-h-[180px] flex items-center justify-center">
-                <div className="space-y-3 w-full">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] text-gray-500">3:42 AM</span>
-                    <span className="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full">Deal closed</span>
-                  </div>
-                  <div className="bg-white border border-gray-200 rounded-lg p-3">
-                    <div className="flex items-center gap-2 mb-2">
-                      <ShoppingCart className="w-4 h-4 text-emerald-600" />
-                      <span className="text-sm font-medium text-gray-900">New Sale</span>
+              <div className="bg-[#f8f6f1] rounded-xl p-4 mb-6 h-[200px] flex items-center justify-center">
+                <div className="space-y-2 w-full">
+                  <div className="flex justify-end">
+                    <div className="bg-red-50 rounded-lg px-2.5 py-1.5 text-[11px] text-red-700 max-w-[85%]">
+                      I need to think about it. Maybe next month.
                     </div>
-                    <p className="text-xs text-gray-600">Customer converted after 4 follow-ups</p>
-                    <p className="text-lg font-semibold text-emerald-600 mt-1">$2,400</p>
                   </div>
-                  <div className="text-center">
-                    <span className="text-[10px] text-gray-400">While you were sleeping</span>
+                  <div className="flex items-start gap-2">
+                    <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <ShoppingCart className="w-2.5 h-2.5 text-emerald-600" />
+                    </div>
+                    <div className="bg-gray-100 rounded-lg px-2.5 py-1.5 text-[11px] text-gray-700">
+                      Totally understand. You mentioned your AC broke — is that still an issue?
+                    </div>
+                  </div>
+                  <div className="flex justify-end">
+                    <div className="bg-purple-100 rounded-lg px-2.5 py-1.5 text-[11px] text-purple-800 max-w-[85%]">
+                      Yeah, it's killing me in this heat honestly
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <ShoppingCart className="w-2.5 h-2.5 text-emerald-600" />
+                    </div>
+                    <div className="bg-gray-100 rounded-lg px-2.5 py-1.5 text-[11px] text-gray-700">
+                      We can have someone there tomorrow. Want me to lock that in?
+                    </div>
+                  </div>
+                  <div className="flex justify-end">
+                    <div className="bg-emerald-100 rounded-lg px-2.5 py-1.5 text-[11px] text-emerald-700 max-w-[85%]">
+                      Actually... yeah, let's do it.
+                    </div>
                   </div>
                 </div>
               </div>
@@ -312,36 +341,45 @@ export default function SalesResearch() {
 
             {/* SDR Agents Card */}
             <div className="bg-white rounded-2xl p-6 border border-gray-100">
-              <div className="bg-[#f8f6f1] rounded-xl p-6 mb-6 min-h-[180px] flex items-center justify-center">
+              <div className="bg-[#f8f6f1] rounded-xl p-4 mb-6 h-[200px] flex items-start justify-center overflow-hidden">
                 <div className="space-y-2 w-full">
-                  <div className="text-[10px] text-gray-500 mb-2">Qualified Leads Today</div>
-                  <div className="space-y-2">
-                    <div className="bg-white border border-gray-200 rounded-lg px-3 py-2 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center">
-                          <Users className="w-3 h-3 text-blue-600" />
+                  <div className="text-[10px] text-gray-500 mb-1">Qualified Leads Today</div>
+                  <div className="space-y-1.5">
+                    <div className="bg-white border border-gray-200 rounded-lg px-2.5 py-2">
+                      <div className="flex items-center justify-between mb-1">
+                        <div className="flex items-center gap-2">
+                          <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center">
+                            <Users className="w-2.5 h-2.5 text-blue-600" />
+                          </div>
+                          <span className="text-[11px] font-medium text-gray-800">Sarah M.</span>
                         </div>
-                        <span className="text-xs text-gray-700">Sarah M.</span>
+                        <span className="text-[9px] px-1.5 py-0.5 bg-emerald-100 text-emerald-700 rounded">Hot</span>
                       </div>
-                      <span className="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded">Ready to buy</span>
+                      <div className="text-[9px] text-gray-500 pl-7">Said budget approved • Needs it by Friday</div>
                     </div>
-                    <div className="bg-white border border-gray-200 rounded-lg px-3 py-2 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center">
-                          <Users className="w-3 h-3 text-blue-600" />
+                    <div className="bg-white border border-gray-200 rounded-lg px-2.5 py-2">
+                      <div className="flex items-center justify-between mb-1">
+                        <div className="flex items-center gap-2">
+                          <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center">
+                            <Users className="w-2.5 h-2.5 text-blue-600" />
+                          </div>
+                          <span className="text-[11px] font-medium text-gray-800">James K.</span>
                         </div>
-                        <span className="text-xs text-gray-700">James K.</span>
+                        <span className="text-[9px] px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded">Warm</span>
                       </div>
-                      <span className="text-[10px] px-2 py-0.5 bg-amber-100 text-amber-700 rounded">High interest</span>
+                      <div className="text-[9px] text-gray-500 pl-7">Comparing 3 vendors • Decision next week</div>
                     </div>
-                    <div className="bg-white border border-gray-200 rounded-lg px-3 py-2 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center">
-                          <Users className="w-3 h-3 text-blue-600" />
+                    <div className="bg-white border border-gray-200 rounded-lg px-2.5 py-2">
+                      <div className="flex items-center justify-between mb-1">
+                        <div className="flex items-center gap-2">
+                          <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center">
+                            <Users className="w-2.5 h-2.5 text-blue-600" />
+                          </div>
+                          <span className="text-[11px] font-medium text-gray-800">Maria L.</span>
                         </div>
-                        <span className="text-xs text-gray-700">Maria L.</span>
+                        <span className="text-[9px] px-1.5 py-0.5 bg-emerald-100 text-emerald-700 rounded">Hot</span>
                       </div>
-                      <span className="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded">Ready to buy</span>
+                      <div className="text-[9px] text-gray-500 pl-7">Asked for pricing • Team of 50+</div>
                     </div>
                   </div>
                 </div>
