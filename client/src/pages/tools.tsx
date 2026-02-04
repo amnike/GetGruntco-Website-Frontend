@@ -1,9 +1,63 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Link } from "wouter";
-import { ArrowRight, Mail, MessageSquare, TrendingUp, Calculator, Target, FileText, Sparkles } from "lucide-react";
+import { ArrowRight, Mail, MessageSquare, TrendingUp, Calculator, Target, FileText, Sparkles, Store, Building2, Palette, Lightbulb, Users } from "lucide-react";
 
 const tools = [
+  {
+    id: "shopify-fix",
+    icon: Store,
+    title: "Fix My Shopify Store",
+    description: "Get AI-powered recommendations to improve your Shopify store's conversions and user experience.",
+    badge: "AI-Powered",
+    color: "bg-orange-100",
+    iconColor: "text-orange-600",
+  },
+  {
+    id: "business-name",
+    icon: Building2,
+    title: "Business Name Generator",
+    description: "Generate creative, memorable business names tailored to your industry and brand vision.",
+    badge: "AI-Powered",
+    color: "bg-indigo-100",
+    iconColor: "text-indigo-600",
+  },
+  {
+    id: "logo-generator",
+    icon: Palette,
+    title: "Logo Concept Generator",
+    description: "Get instant logo concepts and design ideas for your brand with color schemes and typography.",
+    badge: "Free Tool",
+    color: "bg-pink-100",
+    iconColor: "text-pink-600",
+  },
+  {
+    id: "business-plan",
+    icon: FileText,
+    title: "Business Plan Generator",
+    description: "Create a comprehensive business plan outline with market analysis, strategy, and financials.",
+    badge: "AI-Powered",
+    color: "bg-cyan-100",
+    iconColor: "text-cyan-600",
+  },
+  {
+    id: "business-idea",
+    icon: Lightbulb,
+    title: "Business Idea Generator",
+    description: "Get personalized business ideas based on your skills, interests, and available resources.",
+    badge: "AI-Powered",
+    color: "bg-yellow-100",
+    iconColor: "text-yellow-600",
+  },
+  {
+    id: "consultation",
+    icon: Users,
+    title: "Free Business Consultation",
+    description: "Schedule a complimentary 30-minute strategy session with our business growth experts.",
+    badge: "Free Session",
+    color: "bg-teal-100",
+    iconColor: "text-teal-600",
+  },
   {
     id: "cold-email",
     icon: Mail,

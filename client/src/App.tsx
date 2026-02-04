@@ -101,6 +101,26 @@ import SalesPitchGenerator from "@/pages/tools/sales-pitch";
 import FollowUpSequences from "@/pages/tools/follow-up";
 import ROICalculator from "@/pages/tools/roi-calculator";
 import LeadScoringCalculator from "@/pages/tools/lead-scoring";
+import ShopifyFixTool from "@/pages/tools/shopify-fix";
+import BusinessNameGenerator from "@/pages/tools/business-name";
+import LogoGenerator from "@/pages/tools/logo-generator";
+import BusinessPlanGenerator from "@/pages/tools/business-plan";
+import BusinessIdeaGenerator from "@/pages/tools/business-idea";
+import FreeConsultation from "@/pages/tools/consultation";
+
+import ShopifyFixToolEg from "@/pages/tools-eg/shopify-fix-eg";
+import BusinessNameGeneratorEg from "@/pages/tools-eg/business-name-eg";
+import LogoGeneratorEg from "@/pages/tools-eg/logo-generator-eg";
+import BusinessPlanGeneratorEg from "@/pages/tools-eg/business-plan-eg";
+import BusinessIdeaGeneratorEg from "@/pages/tools-eg/business-idea-eg";
+import FreeConsultationEg from "@/pages/tools-eg/consultation-eg";
+
+import ShopifyFixToolSa from "@/pages/tools-sa/shopify-fix-sa";
+import BusinessNameGeneratorSa from "@/pages/tools-sa/business-name-sa";
+import LogoGeneratorSa from "@/pages/tools-sa/logo-generator-sa";
+import BusinessPlanGeneratorSa from "@/pages/tools-sa/business-plan-sa";
+import BusinessIdeaGeneratorSa from "@/pages/tools-sa/business-idea-sa";
+import FreeConsultationSa from "@/pages/tools-sa/consultation-sa";
 
 function Router() {
   return (
@@ -156,6 +176,12 @@ function Router() {
       <Route path="/tools/follow-up" component={FollowUpSequences} />
       <Route path="/tools/roi-calculator" component={ROICalculator} />
       <Route path="/tools/lead-scoring" component={LeadScoringCalculator} />
+      <Route path="/tools/shopify-fix" component={ShopifyFixTool} />
+      <Route path="/tools/business-name" component={BusinessNameGenerator} />
+      <Route path="/tools/logo-generator" component={LogoGenerator} />
+      <Route path="/tools/business-plan" component={BusinessPlanGenerator} />
+      <Route path="/tools/business-idea" component={BusinessIdeaGenerator} />
+      <Route path="/tools/consultation" component={FreeConsultation} />
       {/* Egyptian Arabic (Modern Masri) */}
       <Route path="/eg" component={SalesResearchEg} />
       <Route path="/eg/sales" component={SalesTeamsEg} />
@@ -168,6 +194,12 @@ function Router() {
       <Route path="/eg/product/sales" component={ProductSalesEg} />
       <Route path="/eg/product/research" component={ProductResearchEg} />
       <Route path="/eg/tools" component={ToolsPageEg} />
+      <Route path="/eg/tools/shopify-fix" component={ShopifyFixToolEg} />
+      <Route path="/eg/tools/business-name" component={BusinessNameGeneratorEg} />
+      <Route path="/eg/tools/logo-generator" component={LogoGeneratorEg} />
+      <Route path="/eg/tools/business-plan" component={BusinessPlanGeneratorEg} />
+      <Route path="/eg/tools/business-idea" component={BusinessIdeaGeneratorEg} />
+      <Route path="/eg/tools/consultation" component={FreeConsultationEg} />
       {/* Saudi Khaleeji Arabic */}
       <Route path="/sa" component={SalesResearchSa} />
       <Route path="/sa/sales" component={SalesTeamsSa} />
@@ -180,6 +212,12 @@ function Router() {
       <Route path="/sa/product/sales" component={ProductSalesSa} />
       <Route path="/sa/product/research" component={ProductResearchSa} />
       <Route path="/sa/tools" component={ToolsPageSa} />
+      <Route path="/sa/tools/shopify-fix" component={ShopifyFixToolSa} />
+      <Route path="/sa/tools/business-name" component={BusinessNameGeneratorSa} />
+      <Route path="/sa/tools/logo-generator" component={LogoGeneratorSa} />
+      <Route path="/sa/tools/business-plan" component={BusinessPlanGeneratorSa} />
+      <Route path="/sa/tools/business-idea" component={BusinessIdeaGeneratorSa} />
+      <Route path="/sa/tools/consultation" component={FreeConsultationSa} />
       <Route component={NotFound} />
     </Switch>
   );

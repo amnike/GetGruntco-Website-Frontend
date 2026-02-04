@@ -1,9 +1,63 @@
 import { NavbarAr } from "@/components/navbar-ar";
 import { FooterAr } from "@/components/footer-ar";
 import { Link } from "wouter";
-import { ArrowLeft, Mail, MessageSquare, TrendingUp, Calculator, Target, FileText, Sparkles } from "lucide-react";
+import { ArrowLeft, Mail, MessageSquare, TrendingUp, Calculator, Target, FileText, Sparkles, Store, Building2, Palette, Lightbulb, Users } from "lucide-react";
 
 const tools = [
+  {
+    id: "shopify-fix",
+    icon: Store,
+    title: "صلّح متجر شوبيفاي حقك",
+    description: "خذ توصيات بالذكاء الاصطناعي عشان تحسّن معدلات التحويل وتجربة المستخدم في متجرك.",
+    badge: "بالذكاء الاصطناعي",
+    color: "bg-orange-100",
+    iconColor: "text-orange-600",
+  },
+  {
+    id: "business-name",
+    icon: Building2,
+    title: "مولّد اسم الشركة",
+    description: "اسوي أسماء شركات مبتكرة وسهلة الحفظ مناسبة لصناعتك ورؤية البراند حقك.",
+    badge: "بالذكاء الاصطناعي",
+    color: "bg-indigo-100",
+    iconColor: "text-indigo-600",
+  },
+  {
+    id: "logo-generator",
+    icon: Palette,
+    title: "مولّد أفكار اللوقو",
+    description: "خذ أفكار لوقو فورية وتصميمات للبراند حقك مع ألوان وخطوط مقترحة.",
+    badge: "أداة مجانية",
+    color: "bg-pink-100",
+    iconColor: "text-pink-600",
+  },
+  {
+    id: "business-plan",
+    icon: FileText,
+    title: "مولّد خطة العمل",
+    description: "اسوي خطة عمل شاملة مع تحليل السوق والاستراتيجية والتوقعات المالية.",
+    badge: "بالذكاء الاصطناعي",
+    color: "bg-cyan-100",
+    iconColor: "text-cyan-600",
+  },
+  {
+    id: "business-idea",
+    icon: Lightbulb,
+    title: "مولّد أفكار المشاريع",
+    description: "خذ أفكار مشاريع مخصصة بناءً على مهاراتك واهتماماتك والموارد المتاحة لك.",
+    badge: "بالذكاء الاصطناعي",
+    color: "bg-yellow-100",
+    iconColor: "text-yellow-600",
+  },
+  {
+    id: "consultation",
+    icon: Users,
+    title: "استشارة مجانية للأعمال",
+    description: "احجز جلسة استراتيجية مجانية لمدة ٣٠ دقيقة مع خبراء نمو الأعمال حقنا.",
+    badge: "جلسة مجانية",
+    color: "bg-teal-100",
+    iconColor: "text-teal-600",
+  },
   {
     id: "cold-email",
     icon: Mail,
