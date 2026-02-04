@@ -1,5 +1,5 @@
-import Navbar from "@/components/navbar-general";
-import FooterGeneral from "@/components/footer-general";
+import { Navbar } from "@/components/navbar-general";
+import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { 

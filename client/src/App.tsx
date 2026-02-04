@@ -123,6 +123,12 @@ import BusinessPlanGeneratorSa from "@/pages/tools-sa/business-plan-sa";
 import BusinessIdeaGeneratorSa from "@/pages/tools-sa/business-idea-sa";
 import FreeConsultationSa from "@/pages/tools-sa/consultation-sa";
 
+import CompareZapier from "@/pages/compare/zapier";
+import CompareMake from "@/pages/compare/make";
+import CompareN8N from "@/pages/compare/n8n";
+import CompareRespondio from "@/pages/compare/respondio";
+import CompareGoHighLevel from "@/pages/compare/gohighlevel";
+
 function Router() {
   return (
     <Switch>
@@ -219,6 +225,12 @@ function Router() {
       <Route path="/sa/tools/business-plan" component={BusinessPlanGeneratorSa} />
       <Route path="/sa/tools/business-idea" component={BusinessIdeaGeneratorSa} />
       <Route path="/sa/tools/consultation" component={FreeConsultationSa} />
+      {/* Competitor Comparison Pages */}
+      <Route path="/compare/zapier" component={CompareZapier} />
+      <Route path="/compare/make" component={CompareMake} />
+      <Route path="/compare/n8n" component={CompareN8N} />
+      <Route path="/compare/respond-io" component={CompareRespondio} />
+      <Route path="/compare/gohighlevel" component={CompareGoHighLevel} />
       <Route component={NotFound} />
     </Switch>
   );
