@@ -978,7 +978,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Mailchimp lead capture endpoint for free tools
+  // Lead capture endpoint for free tools - saves to Google Sheets
   app.post("/api/tools/capture-lead", async (req, res) => {
     try {
       const { name, email, toolName, locale } = req.body;
@@ -999,55 +999,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Please provide your full name" });
       }
 
-      // Add to Mailchimp
-      if (process.env.MAILCHIMP_API_KEY) {
-        try {
-          // Mailchimp API key format: key-dc (e.g. abc123-us10)
-          const apiKey = process.env.MAILCHIMP_API_KEY;
-          const dc = apiKey.split("-").pop() || "us10";
-          
-          // You need to create a list in Mailchimp and get the list ID
-          // For now, we'll use a generic audience endpoint
-          const listId = process.env.MAILCHIMP_LIST_ID || "free_tools_leads";
-          
-          const mailchimpUrl = `https://${dc}.api.mailchimp.com/3.0/lists/${listId}/members`;
-          
-          const [firstName, ...lastNameParts] = nameParts;
-          const lastName = lastNameParts.join(" ");
-
-          const response = await fetch(mailchimpUrl, {
-            method: "POST",
-            headers: {
-              "Authorization": `Basic ${Buffer.from(`anystring:${apiKey}`).toString("base64")}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              email_address: email.toLowerCase(),
-              status: "subscribed",
-              merge_fields: {
-                FNAME: firstName,
-                LNAME: lastName,
-              },
-              tags: [toolName || "free-tools", locale || "en"],
-            }),
-          });
-
-          if (!response.ok) {
-            const errorData = await response.json();
-            // Member exists is not an error for our purposes
-            if (errorData.title !== "Member Exists") {
-              console.error("Mailchimp error:", errorData);
-            }
-          } else {
-            console.log("Lead captured to Mailchimp:", email);
-          }
-        } catch (mailchimpError) {
-          console.error("Mailchimp API error:", mailchimpError);
-          // Don't fail the request if Mailchimp fails
-        }
+      // Save to Google Sheets
+      try {
+        const { addLeadToSheet } = await import("./google-sheets");
+        await addLeadToSheet(
+          name.trim(),
+          email.toLowerCase(),
+          locale || "en",
+          toolName || "unknown"
+        );
+      } catch (sheetsError) {
+        console.error("Google Sheets error:", sheetsError);
+        // Don't fail the request if Sheets fails - still save to local DB
       }
 
-      // Also save to local database
+      // Also save to local database as backup
       try {
         const leadData = {
           name: name.trim(),
