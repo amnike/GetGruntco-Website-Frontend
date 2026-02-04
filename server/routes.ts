@@ -978,6 +978,172 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Mailchimp lead capture endpoint for free tools
+  app.post("/api/tools/capture-lead", async (req, res) => {
+    try {
+      const { name, email, toolName, locale } = req.body;
+
+      if (!name || !email) {
+        return res.status(400).json({ error: "Name and email are required" });
+      }
+
+      // Validate email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return res.status(400).json({ error: "Invalid email format" });
+      }
+
+      // Validate name has at least first and last name
+      const nameParts = name.trim().split(/\s+/);
+      if (nameParts.length < 2 || nameParts.some((p: string) => p.length < 2)) {
+        return res.status(400).json({ error: "Please provide your full name" });
+      }
+
+      // Add to Mailchimp
+      if (process.env.MAILCHIMP_API_KEY) {
+        try {
+          // Mailchimp API key format: key-dc (e.g. abc123-us10)
+          const apiKey = process.env.MAILCHIMP_API_KEY;
+          const dc = apiKey.split("-").pop() || "us10";
+          
+          // You need to create a list in Mailchimp and get the list ID
+          // For now, we'll use a generic audience endpoint
+          const listId = process.env.MAILCHIMP_LIST_ID || "free_tools_leads";
+          
+          const mailchimpUrl = `https://${dc}.api.mailchimp.com/3.0/lists/${listId}/members`;
+          
+          const [firstName, ...lastNameParts] = nameParts;
+          const lastName = lastNameParts.join(" ");
+
+          const response = await fetch(mailchimpUrl, {
+            method: "POST",
+            headers: {
+              "Authorization": `Basic ${Buffer.from(`anystring:${apiKey}`).toString("base64")}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              email_address: email.toLowerCase(),
+              status: "subscribed",
+              merge_fields: {
+                FNAME: firstName,
+                LNAME: lastName,
+              },
+              tags: [toolName || "free-tools", locale || "en"],
+            }),
+          });
+
+          if (!response.ok) {
+            const errorData = await response.json();
+            // Member exists is not an error for our purposes
+            if (errorData.title !== "Member Exists") {
+              console.error("Mailchimp error:", errorData);
+            }
+          } else {
+            console.log("Lead captured to Mailchimp:", email);
+          }
+        } catch (mailchimpError) {
+          console.error("Mailchimp API error:", mailchimpError);
+          // Don't fail the request if Mailchimp fails
+        }
+      }
+
+      // Also save to local database
+      try {
+        const leadData = {
+          name: name.trim(),
+          email: email.toLowerCase(),
+          source: `free-tool-${toolName || "unknown"}`,
+          notes: `Locale: ${locale || "en"}`,
+        };
+        await storage.createLead(leadData as any);
+      } catch (dbError) {
+        console.error("Database save error:", dbError);
+      }
+
+      res.json({ success: true, message: "Lead captured successfully" });
+    } catch (error: any) {
+      console.error("Lead capture error:", error);
+      res.status(500).json({ error: "Failed to capture lead" });
+    }
+  });
+
+  // OpenRouter AI generation endpoint for free tools
+  app.post("/api/tools/generate", async (req, res) => {
+    try {
+      const { prompt, type, locale } = req.body;
+
+      if (!prompt) {
+        return res.status(400).json({ error: "Prompt is required" });
+      }
+
+      if (!process.env.OPEN_ROUTER_API_KEY) {
+        return res.status(500).json({ error: "AI service not configured" });
+      }
+
+      let systemPrompt = "";
+      
+      if (type === "cold-email") {
+        systemPrompt = `You are an expert sales copywriter. Generate a compelling, personalized cold email based on the provided details. The email should be:
+- Concise (under 150 words)
+- Personal and engaging
+- Value-focused
+- Include a clear call to action
+Only output the email content, no explanations.`;
+      } else if (type === "sales-pitch") {
+        systemPrompt = `You are an expert sales strategist. Create a compelling sales pitch based on the provided details. The pitch should be:
+- Structured with a hook, problem, solution, and call to action
+- Persuasive but not pushy
+- Tailored to the target audience
+Only output the pitch content, no explanations.`;
+      } else {
+        systemPrompt = "You are a helpful assistant for sales and marketing content creation.";
+      }
+
+      // Adjust for locale
+      if (locale === "eg") {
+        systemPrompt += "\n\nIMPORTANT: Write the response in Egyptian Arabic (Modern Masri dialect). Use casual, friendly Egyptian expressions.";
+      } else if (locale === "sa") {
+        systemPrompt += "\n\nIMPORTANT: Write the response in Saudi Arabic (Khaleeji/Gulf dialect). Use formal yet friendly Gulf Arabic expressions.";
+      }
+
+      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${process.env.OPEN_ROUTER_API_KEY}`,
+          "Content-Type": "application/json",
+          "HTTP-Referer": "https://getgrunt.co",
+          "X-Title": "Grunt AI Free Tools",
+        },
+        body: JSON.stringify({
+          model: "anthropic/claude-3.5-sonnet",
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: prompt },
+          ],
+          max_tokens: 1000,
+          temperature: 0.7,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        console.error("OpenRouter error:", errorData);
+        return res.status(500).json({ error: "AI generation failed" });
+      }
+
+      const data = await response.json();
+      const generatedContent = data.choices?.[0]?.message?.content || "";
+
+      res.json({ 
+        success: true, 
+        content: generatedContent 
+      });
+    } catch (error: any) {
+      console.error("AI generation error:", error);
+      res.status(500).json({ error: "Failed to generate content" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
