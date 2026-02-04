@@ -1,8 +1,8 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { NavbarAr } from "@/components/navbar-ar";
 import { FooterAr } from "@/components/footer-ar";
 import { Link } from "wouter";
-import { ArrowLeft, Mail, MessageSquare, TrendingUp, Calculator, Target, FileText, Sparkles, Store, Building2, Palette, Lightbulb, Users, Search, Filter } from "lucide-react";
+import { ArrowLeft, Mail, MessageSquare, TrendingUp, Calculator, Target, FileText, Sparkles, Store, Building2, Palette, Lightbulb, Users, Search, Filter, ChevronDown, Check } from "lucide-react";
 
 const categories = [
   { id: "all", label: "كل الأدوات" },
@@ -138,7 +138,31 @@ const tools = [
 
 export default function ToolsPageEg() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const filterRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (filterRef.current && !filterRef.current.contains(event.target as Node)) {
+        setIsFilterOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const toggleCategory = (categoryId: string) => {
+    if (categoryId === "all") {
+      setSelectedCategories([]);
+    } else {
+      setSelectedCategories(prev => 
+        prev.includes(categoryId) 
+          ? prev.filter(c => c !== categoryId)
+          : [...prev, categoryId]
+      );
+    }
+  };
 
   const filteredTools = useMemo(() => {
     return tools.filter((tool) => {
@@ -147,12 +171,12 @@ export default function ToolsPageEg() {
         tool.description.includes(searchQuery);
       
       const matchesCategory = 
-        selectedCategory === "all" || 
-        tool.category.includes(selectedCategory);
+        selectedCategories.length === 0 || 
+        selectedCategories.some(cat => tool.category.includes(cat));
       
       return matchesSearch && matchesCategory;
     });
-  }, [searchQuery, selectedCategory]);
+  }, [searchQuery, selectedCategories]);
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#f8f6f1" }} dir="rtl">
@@ -191,22 +215,49 @@ export default function ToolsPageEg() {
               />
             </div>
             
-            {/* Category Filter */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
-              <Filter className="w-4 h-4 text-gray-500 flex-shrink-0" />
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
-                    selectedCategory === cat.id
-                      ? "bg-primary text-white"
-                      : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              ))}
+            {/* Category Filter Dropdown */}
+            <div className="relative" ref={filterRef}>
+              <button
+                onClick={() => setIsFilterOpen(!isFilterOpen)}
+                className="flex items-center gap-2 px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-700 hover:bg-gray-50 transition-colors"
+              >
+                <Filter className="w-4 h-4" />
+                <span className="font-medium">فلتر حسب</span>
+                {selectedCategories.length > 0 && (
+                  <span className="bg-primary text-white text-xs px-2 py-0.5 rounded-full">
+                    {selectedCategories.length}
+                  </span>
+                )}
+                <ChevronDown className={`w-4 h-4 transition-transform ${isFilterOpen ? "rotate-180" : ""}`} />
+              </button>
+              
+              {isFilterOpen && (
+                <div className="absolute top-full right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-gray-200 py-2 z-50">
+                  {categories.filter(c => c.id !== "all").map((cat) => (
+                    <button
+                      key={cat.id}
+                      onClick={() => toggleCategory(cat.id)}
+                      className="flex items-center justify-between w-full px-4 py-2.5 text-right text-gray-700 hover:bg-gray-50 transition-colors"
+                    >
+                      <span className="text-sm">{cat.label}</span>
+                      {selectedCategories.includes(cat.id) && (
+                        <Check className="w-4 h-4 text-primary" />
+                      )}
+                    </button>
+                  ))}
+                  {selectedCategories.length > 0 && (
+                    <>
+                      <div className="border-t border-gray-100 my-1" />
+                      <button
+                        onClick={() => setSelectedCategories([])}
+                        className="w-full px-4 py-2 text-right text-sm text-primary hover:bg-gray-50 transition-colors"
+                      >
+                        امسح كل الفلاتر
+                      </button>
+                    </>
+                  )}
+                </div>
+              )}
             </div>
           </div>
           
@@ -256,7 +307,7 @@ export default function ToolsPageEg() {
               <h3 className="text-xl font-semibold text-gray-900 mb-2">مفيش أدوات</h3>
               <p className="text-gray-600">جرّب تعدّل البحث أو الفلتر</p>
               <button 
-                onClick={() => { setSearchQuery(""); setSelectedCategory("all"); }}
+                onClick={() => { setSearchQuery(""); setSelectedCategories([]); }}
                 className="mt-4 text-primary font-medium hover:underline"
               >
                 امسح كل الفلاتر
