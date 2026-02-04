@@ -324,11 +324,11 @@ export default function ToolsPageEg() {
             محتاج قوة أكتر؟
           </h2>
           <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
-            جرَنت AI بيأتمت كل عمليات المبيعات والتسويق بتاعتك على نطاق واسع. اكتشف المشترين الجاهزين المختبئين في قائمة العملاء بتاعتك.
+            جرَنت بيأتمت كل عمليات المبيعات والتسويق بتاعتك على نطاق واسع. اكتشف المشترين الجاهزين المختبئين في قائمة العملاء بتاعتك.
           </p>
           <Link href="/eg/sales">
             <button className="bg-white text-gray-900 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
-              اعرف أكتر عن جرَنت AI
+              اعرف أكتر عن جرَنت
             </button>
           </Link>
         </div>

@@ -71,12 +71,12 @@ export function FooterAr({
           {/* Brand */}
           <div className="col-span-2 md:col-span-1" dir="ltr">
             <div className="flex items-center space-x-2 sm:space-x-3 mb-4 sm:mb-6">
+              <div className="flex flex-col items-start leading-tight">
+                <span className="text-lg sm:text-xl font-bold">جرَنت</span>
+                <span className="text-[9px] sm:text-[10px] text-gray-500 font-medium -mt-1">Grunt</span>
+              </div>
               <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center">
                 <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
-              </div>
-              <div className="flex flex-col items-start leading-tight">
-                <span className="text-lg sm:text-xl font-bold">جرَنت AI</span>
-                <span className="text-[9px] sm:text-[10px] text-gray-500 font-medium -mt-1">Grunt</span>
               </div>
             </div>
             <p className="text-gray-400 text-sm sm:text-base leading-relaxed text-right" dir="rtl">

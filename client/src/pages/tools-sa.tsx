@@ -324,11 +324,11 @@ export default function ToolsPageSa() {
             تحتاج قوة أكثر؟
           </h2>
           <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
-            جرَنت AI يأتمت كل عمليات المبيعات والتسويق حقتك على نطاق واسع. اكتشف المشترين الجاهزين المختبئين في قائمة العملاء حقتك.
+            جرَنت يأتمت كل عمليات المبيعات والتسويق حقتك على نطاق واسع. اكتشف المشترين الجاهزين المختبئين في قائمة العملاء حقتك.
           </p>
           <Link href="/sa/sales">
             <button className="bg-white text-gray-900 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
-              اعرف أكثر عن جرَنت AI
+              اعرف أكثر عن جرَنت
             </button>
           </Link>
         </div>
