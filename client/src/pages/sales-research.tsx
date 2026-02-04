@@ -26,7 +26,7 @@ export default function SalesResearch() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#f8f6f1]">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#f8f6f1]" dir="ltr">
       <Navbar />
 
       {/* Hero Section - Clay inspired */}

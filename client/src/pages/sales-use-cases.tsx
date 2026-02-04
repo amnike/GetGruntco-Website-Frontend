@@ -154,7 +154,7 @@ function StoryBlock() {
 
 export default function SalesUseCases() {
   return (
-    <div className="min-h-screen bg-[#f8f6f1]">
+    <div className="min-h-screen bg-[#f8f6f1]" dir="ltr">
       <Navbar />
       
       <main className="pt-24 pb-16">

@@ -520,7 +520,7 @@ function ConversationExample() {
 
 export default function SalesHowItWorks() {
   return (
-    <div className="min-h-screen bg-[#f8f6f1]">
+    <div className="min-h-screen bg-[#f8f6f1]" dir="ltr">
       <Navbar />
       
       <main className="pt-32 pb-16">
