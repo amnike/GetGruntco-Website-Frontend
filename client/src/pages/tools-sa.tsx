@@ -1,7 +1,17 @@
+import { useState, useMemo } from "react";
 import { NavbarAr } from "@/components/navbar-ar";
 import { FooterAr } from "@/components/footer-ar";
 import { Link } from "wouter";
-import { ArrowLeft, Mail, MessageSquare, TrendingUp, Calculator, Target, FileText, Sparkles, Store, Building2, Palette, Lightbulb, Users } from "lucide-react";
+import { ArrowLeft, Mail, MessageSquare, TrendingUp, Calculator, Target, FileText, Sparkles, Store, Building2, Palette, Lightbulb, Users, Search, Filter } from "lucide-react";
+
+const categories = [
+  { id: "all", label: "كل الأدوات" },
+  { id: "ai", label: "بالذكاء الاصطناعي" },
+  { id: "templates", label: "قوالب" },
+  { id: "calculators", label: "حاسبات" },
+  { id: "business", label: "أعمال" },
+  { id: "sales", label: "مبيعات وتسويق" },
+];
 
 const tools = [
   {
@@ -12,6 +22,7 @@ const tools = [
     badge: "بالذكاء الاصطناعي",
     color: "bg-orange-100",
     iconColor: "text-orange-600",
+    category: ["ai", "business"],
   },
   {
     id: "business-name",
@@ -21,6 +32,7 @@ const tools = [
     badge: "بالذكاء الاصطناعي",
     color: "bg-indigo-100",
     iconColor: "text-indigo-600",
+    category: ["ai", "business"],
   },
   {
     id: "logo-generator",
@@ -30,6 +42,7 @@ const tools = [
     badge: "أداة مجانية",
     color: "bg-pink-100",
     iconColor: "text-pink-600",
+    category: ["business"],
   },
   {
     id: "business-plan",
@@ -39,6 +52,7 @@ const tools = [
     badge: "بالذكاء الاصطناعي",
     color: "bg-cyan-100",
     iconColor: "text-cyan-600",
+    category: ["ai", "business"],
   },
   {
     id: "business-idea",
@@ -48,6 +62,7 @@ const tools = [
     badge: "بالذكاء الاصطناعي",
     color: "bg-yellow-100",
     iconColor: "text-yellow-600",
+    category: ["ai", "business"],
   },
   {
     id: "consultation",
@@ -57,6 +72,7 @@ const tools = [
     badge: "جلسة مجانية",
     color: "bg-teal-100",
     iconColor: "text-teal-600",
+    category: ["business"],
   },
   {
     id: "cold-email",
@@ -66,6 +82,7 @@ const tools = [
     badge: "بالذكاء الاصطناعي",
     color: "bg-blue-100",
     iconColor: "text-blue-600",
+    category: ["ai", "sales"],
   },
   {
     id: "whatsapp-templates",
@@ -75,6 +92,7 @@ const tools = [
     badge: "قوالب مجانية",
     color: "bg-green-100",
     iconColor: "text-green-600",
+    category: ["templates", "sales"],
   },
   {
     id: "sales-pitch",
@@ -84,15 +102,17 @@ const tools = [
     badge: "بالذكاء الاصطناعي",
     color: "bg-purple-100",
     iconColor: "text-purple-600",
+    category: ["ai", "sales"],
   },
   {
     id: "follow-up",
     icon: FileText,
-    title: "مُنشئ تسلسلات المتابعة",
+    title: "منشئ تسلسلات المتابعة",
     description: "ابني تسلسلات متابعة فعالة ترعى العملاء المحتملين وتقفل صفقات أكثر.",
     badge: "قوالب مجانية",
     color: "bg-amber-100",
     iconColor: "text-amber-600",
+    category: ["templates", "sales"],
   },
   {
     id: "roi-calculator",
@@ -102,6 +122,7 @@ const tools = [
     badge: "حاسبة",
     color: "bg-emerald-100",
     iconColor: "text-emerald-600",
+    category: ["calculators", "sales"],
   },
   {
     id: "lead-scoring",
@@ -111,16 +132,34 @@ const tools = [
     badge: "حاسبة",
     color: "bg-rose-100",
     iconColor: "text-rose-600",
+    category: ["calculators", "sales"],
   },
 ];
 
 export default function ToolsPageSa() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+
+  const filteredTools = useMemo(() => {
+    return tools.filter((tool) => {
+      const matchesSearch = 
+        tool.title.includes(searchQuery) ||
+        tool.description.includes(searchQuery);
+      
+      const matchesCategory = 
+        selectedCategory === "all" || 
+        tool.category.includes(selectedCategory);
+      
+      return matchesSearch && matchesCategory;
+    });
+  }, [searchQuery, selectedCategory]);
+
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#f8f6f1" }} dir="rtl">
       <NavbarAr region="sa" />
       
       {/* Hero */}
-      <section className="pt-32 pb-16 px-8">
+      <section className="pt-32 pb-8 px-8">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 mb-6">
             <Sparkles className="w-4 h-4 text-amber-500" />
@@ -136,38 +175,94 @@ export default function ToolsPageSa() {
         </div>
       </section>
 
+      {/* Search and Filter */}
+      <section className="pb-8 px-8">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center">
+            {/* Search Bar */}
+            <div className="relative flex-1">
+              <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <input
+                type="text"
+                placeholder="ابحث في الأدوات..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pr-12 pl-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-right"
+              />
+            </div>
+            
+            {/* Category Filter */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
+              <Filter className="w-4 h-4 text-gray-500 flex-shrink-0" />
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
+                    selectedCategory === cat.id
+                      ? "bg-primary text-white"
+                      : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          
+          {/* Results count */}
+          <div className="mt-4 text-sm text-gray-500">
+            يظهر {filteredTools.length} من {tools.length} أداة
+          </div>
+        </div>
+      </section>
+
       {/* Tools Grid */}
       <section className="pb-24 px-8">
         <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {tools.map((tool) => {
-              const Icon = tool.icon;
-              return (
-                <Link key={tool.id} href={`/sa/tools/${tool.id}`}>
-                  <div className="bg-white rounded-2xl p-6 border border-gray-100 hover:border-gray-300 hover:shadow-lg transition-all cursor-pointer group h-full">
-                    <div className="flex items-start justify-between mb-4">
-                      <div className={`w-12 h-12 ${tool.color} rounded-xl flex items-center justify-center`}>
-                        <Icon className={`w-6 h-6 ${tool.iconColor}`} />
+          {filteredTools.length > 0 ? (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredTools.map((tool) => {
+                const Icon = tool.icon;
+                return (
+                  <Link key={tool.id} href={`/sa/tools/${tool.id}`}>
+                    <div className="bg-white rounded-2xl p-6 border border-gray-100 hover:border-gray-300 hover:shadow-lg transition-all cursor-pointer group h-full">
+                      <div className="flex items-start justify-between mb-4">
+                        <div className={`w-12 h-12 ${tool.color} rounded-xl flex items-center justify-center`}>
+                          <Icon className={`w-6 h-6 ${tool.iconColor}`} />
+                        </div>
+                        <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
+                          {tool.badge}
+                        </span>
                       </div>
-                      <span className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full">
-                        {tool.badge}
-                      </span>
+                      <h3 className="font-semibold text-lg text-gray-900 mb-2 group-hover:text-primary transition-colors">
+                        {tool.title}
+                      </h3>
+                      <p className="text-gray-600 text-sm mb-4">
+                        {tool.description}
+                      </p>
+                      <div className="flex items-center text-primary font-medium text-sm group-hover:gap-2 transition-all">
+                        <span>جربها مجاناً</span>
+                        <ArrowLeft className="w-4 h-4 mr-1 group-hover:-translate-x-1 transition-transform" />
+                      </div>
                     </div>
-                    <h3 className="font-semibold text-lg text-gray-900 mb-2 group-hover:text-primary transition-colors">
-                      {tool.title}
-                    </h3>
-                    <p className="text-gray-600 text-sm mb-4">
-                      {tool.description}
-                    </p>
-                    <div className="flex items-center text-primary font-medium text-sm group-hover:gap-2 transition-all">
-                      <span>جربها مجاناً</span>
-                      <ArrowLeft className="w-4 h-4 mr-1 group-hover:-translate-x-1 transition-transform" />
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="text-center py-16">
+              <Search className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">ما في أدوات</h3>
+              <p className="text-gray-600">جرب تعدل البحث أو الفلتر</p>
+              <button 
+                onClick={() => { setSearchQuery(""); setSelectedCategory("all"); }}
+                className="mt-4 text-primary font-medium hover:underline"
+              >
+                امسح كل الفلاتر
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
@@ -178,11 +273,11 @@ export default function ToolsPageSa() {
             تحتاج قوة أكثر؟
           </h2>
           <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
-            Grunt AI يأتمت كل التواصل في المبيعات والتسويق حقك على نطاق واسع. لقى المشترين الجاهزين المختبيين في قائمة العملاء المحتملين حقتك.
+            جرَنت AI يأتمت كل عمليات المبيعات والتسويق حقتك على نطاق واسع. اكتشف المشترين الجاهزين المختبئين في قائمة العملاء حقتك.
           </p>
           <Link href="/sa/sales">
             <button className="bg-white text-gray-900 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
-              اعرف أكثر عن Grunt AI
+              اعرف أكثر عن جرَنت AI
             </button>
           </Link>
         </div>
