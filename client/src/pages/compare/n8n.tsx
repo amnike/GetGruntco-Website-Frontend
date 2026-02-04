@@ -172,7 +172,7 @@ export default function CompareN8N() {
               <div className="grid grid-cols-3 border-b border-gray-100">
                 <div className="p-4 text-gray-600">Cloud pricing</div>
                 <div className="p-4 text-center border-l border-gray-100">From $24/mo (2.5K executions)</div>
-                <div className="p-4 text-center border-l border-gray-100 bg-blue-50 font-medium">From $499/mo</div>
+                <div className="p-4 text-center border-l border-gray-100 bg-blue-50 font-medium text-green-600">Free</div>
               </div>
               
               <div className="grid grid-cols-3 border-b border-gray-100">
@@ -197,7 +197,7 @@ export default function CompareN8N() {
             </div>
             
             <p className="text-center text-gray-500 text-sm mt-4">
-              N8N's "free" self-hosting quickly adds up. Grunt AI is more expensive—but it actually generates revenue.
+              N8N's "free" self-hosting quickly adds up. Grunt AI is free to start and actually generates revenue.
             </p>
             <p className="text-center text-gray-400 text-xs mt-2">
               *Pricing may vary. Check each platform's website for current rates.

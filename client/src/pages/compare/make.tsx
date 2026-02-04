@@ -165,7 +165,7 @@ export default function CompareMake() {
               <div className="grid grid-cols-3 border-b border-gray-100">
                 <div className="p-4 text-gray-600">Starting price</div>
                 <div className="p-4 text-center border-l border-gray-100">$9/mo (Core)</div>
-                <div className="p-4 text-center border-l border-gray-100 bg-blue-50 font-medium">From $499/mo</div>
+                <div className="p-4 text-center border-l border-gray-100 bg-blue-50 font-medium text-green-600">Free</div>
               </div>
               
               <div className="grid grid-cols-3 border-b border-gray-100">
@@ -196,7 +196,7 @@ export default function CompareMake() {
             </div>
             
             <p className="text-center text-gray-500 text-sm mt-4">
-              Make.com is cheaper for backend automation. But it can't have conversations that generate revenue.
+              Make.com is great for backend automation. But it can't have conversations that generate revenue. Grunt AI is free.
             </p>
             <p className="text-center text-gray-400 text-xs mt-2">
               *Pricing may vary. Check each platform's website for current rates.

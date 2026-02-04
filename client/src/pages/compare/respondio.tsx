@@ -165,7 +165,7 @@ export default function CompareRespondio() {
               <div className="grid grid-cols-3 border-b border-gray-100">
                 <div className="p-4 text-gray-600">Starting price</div>
                 <div className="p-4 text-center border-l border-gray-100">$79/mo (Starter)</div>
-                <div className="p-4 text-center border-l border-gray-100 bg-blue-50 font-medium">From $499/mo</div>
+                <div className="p-4 text-center border-l border-gray-100 bg-blue-50 font-medium text-green-600">Free</div>
               </div>
               
               <div className="grid grid-cols-3 border-b border-gray-100">

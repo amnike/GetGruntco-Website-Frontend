@@ -131,6 +131,20 @@ import CompareN8N from "@/pages/compare/n8n";
 import CompareRespondio from "@/pages/compare/respondio";
 import CompareGoHighLevel from "@/pages/compare/gohighlevel";
 import TheDifference from "@/pages/the-difference";
+import TheDifferenceEg from "@/pages/the-difference-eg";
+import TheDifferenceSa from "@/pages/the-difference-sa";
+
+import CompareZapierEg from "@/pages/compare-eg/zapier";
+import CompareMakeEg from "@/pages/compare-eg/make";
+import CompareN8NEg from "@/pages/compare-eg/n8n";
+import CompareRespondioEg from "@/pages/compare-eg/respondio";
+import CompareGoHighLevelEg from "@/pages/compare-eg/gohighlevel";
+
+import CompareZapierSa from "@/pages/compare-sa/zapier";
+import CompareMakeSa from "@/pages/compare-sa/make";
+import CompareN8NSa from "@/pages/compare-sa/n8n";
+import CompareRespondioSa from "@/pages/compare-sa/respondio";
+import CompareGoHighLevelSa from "@/pages/compare-sa/gohighlevel";
 
 function Router() {
   return (
@@ -212,6 +226,12 @@ function Router() {
       <Route path="/eg/tools/business-plan" component={BusinessPlanGeneratorEg} />
       <Route path="/eg/tools/business-idea" component={BusinessIdeaGeneratorEg} />
       <Route path="/eg/tools/consultation" component={FreeConsultationEg} />
+      <Route path="/eg/the-difference" component={TheDifferenceEg} />
+      <Route path="/eg/compare/zapier" component={CompareZapierEg} />
+      <Route path="/eg/compare/make" component={CompareMakeEg} />
+      <Route path="/eg/compare/n8n" component={CompareN8NEg} />
+      <Route path="/eg/compare/respond-io" component={CompareRespondioEg} />
+      <Route path="/eg/compare/gohighlevel" component={CompareGoHighLevelEg} />
       {/* Saudi Khaleeji Arabic */}
       <Route path="/sa" component={SalesResearchSa} />
       <Route path="/sa/sales" component={SalesTeamsSa} />
@@ -230,6 +250,12 @@ function Router() {
       <Route path="/sa/tools/business-plan" component={BusinessPlanGeneratorSa} />
       <Route path="/sa/tools/business-idea" component={BusinessIdeaGeneratorSa} />
       <Route path="/sa/tools/consultation" component={FreeConsultationSa} />
+      <Route path="/sa/the-difference" component={TheDifferenceSa} />
+      <Route path="/sa/compare/zapier" component={CompareZapierSa} />
+      <Route path="/sa/compare/make" component={CompareMakeSa} />
+      <Route path="/sa/compare/n8n" component={CompareN8NSa} />
+      <Route path="/sa/compare/respond-io" component={CompareRespondioSa} />
+      <Route path="/sa/compare/gohighlevel" component={CompareGoHighLevelSa} />
       {/* Competitor Comparison Pages */}
       <Route path="/the-difference" component={TheDifference} />
       <Route path="/compare/zapier" component={CompareZapier} />

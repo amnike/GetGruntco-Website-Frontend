@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronDown, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb, Wrench, BookOpen } from "lucide-react";
+import { MessageSquare, ChevronDown, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb, Wrench, BookOpen, Scale } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 
@@ -31,6 +31,8 @@ const translations = {
     getStarted: "ابدأ الآن",
     login: "تسجيل دخول",
     integrations: "التكاملات",
+    theDifference: "الفرق",
+    theDifferenceDesc: "ليه Grunt مختلف عن باقي الأدوات",
   },
   sa: {
     forSalesTeams: "لفرق المبيعات",
@@ -52,6 +54,8 @@ const translations = {
     getStarted: "ابدأ الآن",
     login: "تسجيل دخول",
     integrations: "التكاملات",
+    theDifference: "الفرق",
+    theDifferenceDesc: "ليش Grunt مختلف عن باقي الأدوات",
   }
 };
 
@@ -137,6 +141,16 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
                       <div className="text-xs text-gray-500 leading-relaxed">{t.salesUseCasesDesc}</div>
                     </div>
                   </Link>
+                  
+                  <Link href={`${prefix}/the-difference`} className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center ml-3 mt-0.5">
+                      <Scale className="w-4 h-4 text-blue-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">{t.theDifference}</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">{t.theDifferenceDesc}</div>
+                    </div>
+                  </Link>
                 </div>
               )}
             </div>
@@ -181,6 +195,16 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
                     <div>
                       <div className="font-medium text-sm text-gray-900">{t.useCases}</div>
                       <div className="text-xs text-gray-500 leading-relaxed">{t.marketingUseCasesDesc}</div>
+                    </div>
+                  </Link>
+                  
+                  <Link href={`${prefix}/the-difference`} className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center ml-3 mt-0.5">
+                      <Scale className="w-4 h-4 text-purple-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">{t.theDifference}</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">{t.theDifferenceDesc}</div>
                     </div>
                   </Link>
                 </div>
@@ -254,6 +278,10 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
                     <Lightbulb className="w-4 h-4 text-blue-600" />
                     {t.useCases}
                   </Link>
+                  <Link href={`${prefix}/the-difference`} className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Scale className="w-4 h-4 text-blue-600" />
+                    {t.theDifference}
+                  </Link>
                 </div>
               )}
             </div>
@@ -283,6 +311,10 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
                   <Link href={`${prefix}/marketing/use-cases`} className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
                     <Lightbulb className="w-4 h-4 text-purple-600" />
                     {t.useCases}
+                  </Link>
+                  <Link href={`${prefix}/the-difference`} className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Scale className="w-4 h-4 text-purple-600" />
+                    {t.theDifference}
                   </Link>
                 </div>
               )}
