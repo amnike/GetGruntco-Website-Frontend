@@ -107,10 +107,28 @@ Unlike other solutions, ${uniqueBenefit || "we deliver results 3x faster at half
 Let me show you how ${productName || "we"} can help ${targetAudience || "your team"} achieve the same results. How does Thursday at 2pm work for a quick demo?`;
   };
 
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(generatedPitch);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(generatedPitch);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      // Fallback for when clipboard API is not available
+      const textArea = document.createElement("textarea");
+      textArea.value = generatedPitch;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-999999px";
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand("copy");
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      } catch (e) {
+        console.error("Copy failed:", e);
+      }
+      document.body.removeChild(textArea);
+    }
   };
 
   return (

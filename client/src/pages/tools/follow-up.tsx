@@ -230,10 +230,28 @@ export default function FollowUpSequences() {
     }
   };
 
-  const copyToClipboard = (content: string, id: string) => {
-    navigator.clipboard.writeText(content);
-    setCopiedIndex(id);
-    setTimeout(() => setCopiedIndex(null), 2000);
+  const copyToClipboard = async (content: string, id: string) => {
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopiedIndex(id);
+      setTimeout(() => setCopiedIndex(null), 2000);
+    } catch (err) {
+      // Fallback for when clipboard API is not available
+      const textArea = document.createElement("textarea");
+      textArea.value = content;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-999999px";
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand("copy");
+        setCopiedIndex(id);
+        setTimeout(() => setCopiedIndex(null), 2000);
+      } catch (e) {
+        console.error("Copy failed:", e);
+      }
+      document.body.removeChild(textArea);
+    }
   };
 
   return (

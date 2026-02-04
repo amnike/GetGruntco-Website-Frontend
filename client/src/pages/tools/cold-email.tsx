@@ -116,10 +116,28 @@ ${yourName || "[Your Name]"}
 ${yourCompany || "[Your Company]"}`;
   };
 
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(generatedEmail);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(generatedEmail);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      // Fallback for when clipboard API is not available
+      const textArea = document.createElement("textarea");
+      textArea.value = generatedEmail;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-999999px";
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand("copy");
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      } catch (e) {
+        console.error("Copy failed:", e);
+      }
+      document.body.removeChild(textArea);
+    }
   };
 
   return (
