@@ -108,6 +108,8 @@ import LogoGenerator from "@/pages/tools/logo-generator";
 import BusinessPlanGenerator from "@/pages/tools/business-plan";
 import BusinessIdeaGenerator from "@/pages/tools/business-idea";
 import FreeConsultation from "@/pages/tools/consultation";
+import SignDocument from "@/pages/tools/sign-document";
+import WebsiteDesign from "@/pages/tools/website-design";
 
 import ShopifyFixToolEg from "@/pages/tools-eg/shopify-fix-eg";
 import BusinessNameGeneratorEg from "@/pages/tools-eg/business-name-eg";
@@ -190,6 +192,8 @@ function Router() {
       <Route path="/tools/business-plan" component={BusinessPlanGenerator} />
       <Route path="/tools/business-idea" component={BusinessIdeaGenerator} />
       <Route path="/tools/consultation" component={FreeConsultation} />
+      <Route path="/tools/sign-document" component={SignDocument} />
+      <Route path="/tools/website-design" component={WebsiteDesign} />
       {/* Egyptian Arabic (Modern Masri) */}
       <Route path="/eg" component={SalesResearchEg} />
       <Route path="/eg/sales" component={SalesTeamsEg} />

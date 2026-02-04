@@ -2,7 +2,7 @@ import { useState, useMemo, useRef, useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Link } from "wouter";
-import { ArrowRight, Mail, MessageSquare, TrendingUp, Calculator, Target, FileText, Sparkles, Store, Building2, Palette, Lightbulb, Users, Search, Filter, ChevronDown, Check } from "lucide-react";
+import { ArrowRight, Mail, MessageSquare, TrendingUp, Calculator, Target, FileText, Sparkles, Store, Building2, Palette, Lightbulb, Users, Search, Filter, ChevronDown, Check, PenTool, Globe } from "lucide-react";
 
 const categories = [
   { id: "all", label: "All Tools" },
@@ -133,6 +133,26 @@ const tools = [
     color: "bg-rose-100",
     iconColor: "text-rose-600",
     category: ["calculators", "sales"],
+  },
+  {
+    id: "sign-document",
+    icon: PenTool,
+    title: "Sign Document",
+    description: "Send documents for electronic signatures. Fast, secure, and legally binding.",
+    badge: "Free Tool",
+    color: "bg-violet-100",
+    iconColor: "text-violet-600",
+    category: ["business"],
+  },
+  {
+    id: "website-design",
+    icon: Globe,
+    title: "Free Website Design",
+    description: "Get a professional website design concept for your business. No coding required.",
+    badge: "Free Tool",
+    color: "bg-sky-100",
+    iconColor: "text-sky-600",
+    category: ["business"],
   },
 ];
 
