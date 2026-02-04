@@ -166,8 +166,8 @@ export default function ToolsPage() {
             <span className="text-sm text-gray-600">100% Free Tools</span>
           </div>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
-            Free tools for sales
-            <span className="block text-gray-400 italic">and marketing teams</span>
+            Free tools to help
+            <span className="block text-gray-400 italic">your business grow</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
             Save time with these free tools that will elevate your day-to-day. No signup required.

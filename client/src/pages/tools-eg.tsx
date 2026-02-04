@@ -166,8 +166,8 @@ export default function ToolsPageEg() {
             <span className="text-sm text-gray-600">أدوات مجانية ١٠٠٪</span>
           </div>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
-            أدوات مجانية للمبيعات
-            <span className="block text-gray-400 italic">وفرق التسويق</span>
+            أدوات مجانية تساعد
+            <span className="block text-gray-400 italic">بزنسك ينمو</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
             وفّر وقتك مع الأدوات المجانية دي اللي هترفع أداءك اليومي. مش محتاج تسجيل.
