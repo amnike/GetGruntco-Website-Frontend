@@ -3,7 +3,7 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Link } from "wouter";
 import { ArrowRight, TrendingUp, Users, MessageSquare } from "lucide-react";
-import { SiZapier, SiMake } from "react-icons/si";
+import { SiZapier, SiMake, SiAirbnb, SiSlack, SiDropbox } from "react-icons/si";
 
 export default function TheDifference() {
   useEffect(() => {
@@ -21,15 +21,27 @@ export default function TheDifference() {
   const successStories = [
     {
       company: "Airbnb",
-      insight: "Brian Chesky lived with early hosts to understand their pain points. Every major feature came from customer conversations.",
+      logo: SiAirbnb,
+      logoColor: "text-[#FF5A5F]",
+      thought: "We need better photos of listings",
+      wanted: "Hosts needed trust signals and personal connection with guests",
+      howTheyLearned: "Brian Chesky stayed with hosts and experienced the anxiety firsthand",
     },
     {
       company: "Slack",
-      insight: "Stewart Butterfield spent months talking to beta users before launch. Their feedback shaped the product into what it is today.",
+      logo: SiSlack,
+      logoColor: "text-[#4A154B]",
+      thought: "Teams need better group chat",
+      wanted: "People wanted to reduce email overload and find information fast",
+      howTheyLearned: "Months of daily conversations with beta users before public launch",
     },
     {
       company: "Dropbox",
-      insight: "Drew Houston watched users struggle with file sharing before building. He solved a problem he saw firsthand.",
+      logo: SiDropbox,
+      logoColor: "text-[#0061FF]",
+      thought: "People need cloud file storage",
+      wanted: "Users just wanted files to work across all their devices seamlessly",
+      howTheyLearned: "Drew Houston watched friends struggle with USB drives and email attachments",
     },
   ];
 
@@ -96,8 +108,27 @@ export default function TheDifference() {
           <div className="grid md:grid-cols-3 gap-4 mb-12">
             {successStories.map((story) => (
               <div key={story.company} className="bg-gray-800 rounded-xl p-6 border border-gray-700">
-                <h3 className="font-semibold text-white mb-2">{story.company}</h3>
-                <p className="text-sm text-gray-400">{story.insight}</p>
+                <div className="flex items-center gap-3 mb-4">
+                  <story.logo className={`w-8 h-8 ${story.logoColor}`} />
+                  <h3 className="font-semibold text-white">{story.company}</h3>
+                </div>
+                
+                <div className="space-y-3">
+                  <div>
+                    <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">They thought</p>
+                    <p className="text-sm text-gray-300">"{story.thought}"</p>
+                  </div>
+                  
+                  <div>
+                    <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Customers wanted</p>
+                    <p className="text-sm text-white">"{story.wanted}"</p>
+                  </div>
+                  
+                  <div className="pt-2 border-t border-gray-700">
+                    <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">How they learned</p>
+                    <p className="text-xs text-gray-400">{story.howTheyLearned}</p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
