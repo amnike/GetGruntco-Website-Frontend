@@ -3,7 +3,7 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Link } from "wouter";
 import { ArrowRight, TrendingUp, Users } from "lucide-react";
-import { SiZapier, SiMake, SiAirbnb, SiDropbox } from "react-icons/si";
+import { SiZapier, SiMake, SiAirbnb, SiDropbox, SiNike } from "react-icons/si";
 
 export default function TheDifference() {
   useEffect(() => {
@@ -25,16 +25,15 @@ export default function TheDifference() {
       logoColor: "text-[#FF5A5F]",
       thought: "We need better photos of listings",
       wanted: "Hosts needed trust signals and personal connection with guests",
-      howTheyLearned: "Brian Chesky stayed with hosts and experienced the anxiety firsthand",
+      howTheyLearned: "Founders stayed with hosts and experienced the anxiety firsthand",
     },
     {
-      company: "Starbucks",
-      logo: null,
-      logoText: "☕",
-      logoColor: "text-[#00704A]",
-      thought: "People want better coffee",
-      wanted: "Customers wanted a comfortable third place between work and home",
-      howTheyLearned: "Howard Schultz spent time in Italian coffee bars watching how people gathered",
+      company: "Nike",
+      logo: SiNike,
+      logoColor: "text-white",
+      thought: "Athletes need better running shoes",
+      wanted: "Runners wanted shoes that felt like an extension of their feet",
+      howTheyLearned: "Phil Knight ran track and talked to athletes daily at meets",
     },
     {
       company: "Dropbox",
@@ -42,7 +41,7 @@ export default function TheDifference() {
       logoColor: "text-[#0061FF]",
       thought: "People need cloud file storage",
       wanted: "Users just wanted files to work across all their devices seamlessly",
-      howTheyLearned: "Drew Houston watched friends struggle with USB drives and email attachments",
+      howTheyLearned: "Founder watched friends struggle with USB drives and email attachments",
     },
   ];
 
@@ -110,11 +109,7 @@ export default function TheDifference() {
             {successStories.map((story) => (
               <div key={story.company} className="bg-gray-800 rounded-xl p-6 border border-gray-700">
                 <div className="flex items-center gap-3 mb-4">
-                  {story.logo ? (
-                    <story.logo className={`w-8 h-8 ${story.logoColor}`} />
-                  ) : (
-                    <span className="text-2xl">{story.logoText}</span>
-                  )}
+                  <story.logo className={`w-8 h-8 ${story.logoColor}`} />
                   <h3 className="font-semibold text-white">{story.company}</h3>
                 </div>
                 
