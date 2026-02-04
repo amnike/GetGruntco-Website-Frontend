@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronDown, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb, Wrench, BookOpen } from "lucide-react";
+import { MessageSquare, ChevronDown, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb, Wrench, BookOpen, Scale } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 
@@ -83,6 +83,16 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                       <div className="text-xs text-gray-500 leading-relaxed">Real scenarios where sales teams use Grunt</div>
                     </div>
                   </Link>
+                  
+                  <Link href="/compare/zapier" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <Scale className="w-4 h-4 text-blue-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">The Difference</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">How Grunt compares to automation tools</div>
+                    </div>
+                  </Link>
                 </div>
               )}
             </div>
@@ -127,6 +137,16 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     <div>
                       <div className="font-medium text-sm text-gray-900">Use Cases</div>
                       <div className="text-xs text-gray-500 leading-relaxed">Real scenarios where marketing teams use Grunt</div>
+                    </div>
+                  </Link>
+                  
+                  <Link href="/compare/zapier" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <Scale className="w-4 h-4 text-purple-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">The Difference</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">How Grunt compares to automation tools</div>
                     </div>
                   </Link>
                 </div>
@@ -200,6 +220,10 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     <Lightbulb className="w-4 h-4 text-blue-600" />
                     Use Cases
                   </Link>
+                  <Link href="/compare/zapier" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Scale className="w-4 h-4 text-blue-600" />
+                    The Difference
+                  </Link>
                 </div>
               )}
             </div>
@@ -229,6 +253,10 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                   <Link href="/marketing/use-cases" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
                     <Lightbulb className="w-4 h-4 text-purple-600" />
                     Use Cases
+                  </Link>
+                  <Link href="/compare/zapier" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Scale className="w-4 h-4 text-purple-600" />
+                    The Difference
                   </Link>
                 </div>
               )}
