@@ -2,9 +2,10 @@ import { useState } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { ArrowLeft, Target, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Target, CheckCircle2, Loader2 } from "lucide-react";
 import { Link } from "wouter";
+import { LeadCaptureModal } from "@/components/lead-capture-modal";
+import { apiRequest } from "@/lib/queryClient";
 
 const scoringCriteria = [
   {
@@ -49,6 +50,37 @@ const scoringCriteria = [
 
 export default function LeadScoringCalculator() {
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
+  const [showModal, setShowModal] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [hasUnlocked, setHasUnlocked] = useState(false);
+  const [showResults, setShowResults] = useState(false);
+
+  const handleCalculateClick = () => {
+    if (!hasUnlocked) {
+      setShowModal(true);
+    } else {
+      setShowResults(true);
+    }
+  };
+
+  const handleLeadSubmit = async (name: string, email: string) => {
+    setIsLoading(true);
+    try {
+      await apiRequest("POST", "/api/tools/capture-lead", {
+        name,
+        email,
+        toolName: "lead-scoring",
+        locale: "en",
+      });
+      setHasUnlocked(true);
+      setShowModal(false);
+      setShowResults(true);
+    } catch (error) {
+      console.error("Lead capture error:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const toggleItem = (id: string) => {
     setSelectedItems((prev) =>
@@ -101,7 +133,6 @@ export default function LeadScoringCalculator() {
       <section className="pb-24 px-8">
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-3 gap-8">
-            {/* Scoring Criteria */}
             <div className="lg:col-span-2 space-y-6">
               {scoringCriteria.map((category) => (
                 <div key={category.category} className="bg-white rounded-2xl p-6 border border-gray-100">
@@ -146,64 +177,106 @@ export default function LeadScoringCalculator() {
                   </div>
                 </div>
               ))}
+
+              <Button 
+                onClick={handleCalculateClick} 
+                className="w-full bg-gray-900 hover:bg-gray-800 py-6 text-lg"
+                disabled={isLoading || selectedItems.length === 0}
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                    Loading...
+                  </>
+                ) : (
+                  <>
+                    <Target className="w-5 h-5 mr-2" />
+                    Calculate Lead Score
+                  </>
+                )}
+              </Button>
             </div>
 
-            {/* Score Display */}
             <div className="lg:col-span-1">
               <div className="bg-white rounded-2xl p-6 border border-gray-100 sticky top-24">
                 <h2 className="font-semibold text-lg mb-6">Lead Score</h2>
                 
-                <div className="text-center mb-6">
-                  <div className={`inline-flex items-center justify-center w-24 h-24 rounded-full ${gradeInfo.bg} mb-4`}>
-                    <span className={`text-4xl font-bold ${gradeInfo.color}`}>{gradeInfo.grade}</span>
-                  </div>
-                  <p className={`font-semibold ${gradeInfo.color}`}>{gradeInfo.label}</p>
-                </div>
-
-                <div className="space-y-4">
-                  <div>
-                    <div className="flex justify-between text-sm mb-2">
-                      <span className="text-gray-600">Total Score</span>
-                      <span className="font-semibold">{totalScore} / {maxScore}</span>
+                {showResults && hasUnlocked ? (
+                  <>
+                    <div className="text-center mb-6">
+                      <div className={`inline-flex items-center justify-center w-24 h-24 rounded-full ${gradeInfo.bg} mb-4`}>
+                        <span className={`text-4xl font-bold ${gradeInfo.color}`}>{gradeInfo.grade}</span>
+                      </div>
+                      <p className={`font-semibold ${gradeInfo.color}`}>{gradeInfo.label}</p>
                     </div>
-                    <div className="w-full bg-gray-100 rounded-full h-3">
-                      <div
-                        className={`h-3 rounded-full transition-all ${
-                          gradeInfo.grade === "A"
-                            ? "bg-emerald-500"
-                            : gradeInfo.grade === "B"
-                            ? "bg-amber-500"
-                            : gradeInfo.grade === "C"
-                            ? "bg-blue-500"
-                            : "bg-gray-400"
-                        }`}
-                        style={{ width: `${(totalScore / maxScore) * 100}%` }}
-                      />
-                    </div>
-                  </div>
 
-                  <div className="pt-4 border-t border-gray-100">
-                    <p className="text-sm text-gray-600 mb-4">
-                      {gradeInfo.grade === "A" && "🔥 This lead is ready to buy. Prioritize immediate outreach!"}
-                      {gradeInfo.grade === "B" && "👍 Good potential. Schedule a discovery call soon."}
-                      {gradeInfo.grade === "C" && "📚 Needs nurturing. Add to drip campaign."}
-                      {gradeInfo.grade === "D" && "❄️ Not qualified yet. Continue awareness campaigns."}
+                    <div className="space-y-4">
+                      <div>
+                        <div className="flex justify-between text-sm mb-2">
+                          <span className="text-gray-600">Total Score</span>
+                          <span className="font-semibold">{totalScore} / {maxScore}</span>
+                        </div>
+                        <div className="w-full bg-gray-100 rounded-full h-3">
+                          <div
+                            className={`h-3 rounded-full transition-all ${
+                              gradeInfo.grade === "A"
+                                ? "bg-emerald-500"
+                                : gradeInfo.grade === "B"
+                                ? "bg-amber-500"
+                                : gradeInfo.grade === "C"
+                                ? "bg-blue-500"
+                                : "bg-gray-400"
+                            }`}
+                            style={{ width: `${(totalScore / maxScore) * 100}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="pt-4 border-t border-gray-100">
+                        <p className="text-sm text-gray-600 mb-4">
+                          {gradeInfo.grade === "A" && "This lead is ready to buy. Prioritize immediate outreach!"}
+                          {gradeInfo.grade === "B" && "Good potential. Schedule a discovery call soon."}
+                          {gradeInfo.grade === "C" && "Needs nurturing. Add to drip campaign."}
+                          {gradeInfo.grade === "D" && "Not qualified yet. Continue awareness campaigns."}
+                        </p>
+                      </div>
+
+                      <Button
+                        variant="outline"
+                        className="w-full"
+                        onClick={() => {
+                          setSelectedItems([]);
+                          setShowResults(false);
+                        }}
+                      >
+                        Reset Score
+                      </Button>
+                    </div>
+                  </>
+                ) : (
+                  <div className="text-center py-8">
+                    <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gray-100 mb-4">
+                      <span className="text-4xl font-bold text-gray-300">?</span>
+                    </div>
+                    <p className="text-gray-400 text-sm">
+                      Select criteria and click "Calculate Lead Score" to see results
                     </p>
                   </div>
-
-                  <Button
-                    variant="outline"
-                    className="w-full"
-                    onClick={() => setSelectedItems([])}
-                  >
-                    Reset Score
-                  </Button>
-                </div>
+                )}
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      <LeadCaptureModal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        onSubmit={handleLeadSubmit}
+        isLoading={isLoading}
+        toolName="Lead Scoring Calculator"
+        locale="en"
+      />
 
       <FooterGeneral />
     </div>

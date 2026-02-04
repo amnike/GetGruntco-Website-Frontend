@@ -2,8 +2,10 @@ import { useState } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Copy, CheckCircle2, FileText, ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowLeft, Copy, CheckCircle2, FileText, ChevronDown, ChevronUp, Loader2 } from "lucide-react";
 import { Link } from "wouter";
+import { LeadCaptureModal } from "@/components/lead-capture-modal";
+import { apiRequest } from "@/lib/queryClient";
 
 const sequences = [
   {
@@ -189,6 +191,44 @@ export default function FollowUpSequences() {
   const [selectedSequence, setSelectedSequence] = useState<string | null>(null);
   const [copiedIndex, setCopiedIndex] = useState<string | null>(null);
   const [expandedEmail, setExpandedEmail] = useState<string | null>(null);
+  const [showModal, setShowModal] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [hasUnlocked, setHasUnlocked] = useState(false);
+  const [pendingCopyId, setPendingCopyId] = useState<string | null>(null);
+  const [pendingContent, setPendingContent] = useState<string>("");
+
+  const handleCopyClick = (content: string, id: string) => {
+    if (!hasUnlocked) {
+      setPendingCopyId(id);
+      setPendingContent(content);
+      setShowModal(true);
+    } else {
+      copyToClipboard(content, id);
+    }
+  };
+
+  const handleLeadSubmit = async (name: string, email: string) => {
+    setIsLoading(true);
+    try {
+      await apiRequest("POST", "/api/tools/capture-lead", {
+        name,
+        email,
+        toolName: "follow-up-sequences",
+        locale: "en",
+      });
+      setHasUnlocked(true);
+      setShowModal(false);
+      if (pendingContent && pendingCopyId) {
+        copyToClipboard(pendingContent, pendingCopyId);
+      }
+    } catch (error) {
+      console.error("Lead capture error:", error);
+    } finally {
+      setIsLoading(false);
+      setPendingCopyId(null);
+      setPendingContent("");
+    }
+  };
 
   const copyToClipboard = (content: string, id: string) => {
     navigator.clipboard.writeText(content);
@@ -221,7 +261,6 @@ export default function FollowUpSequences() {
 
       <section className="pb-24 px-8">
         <div className="max-w-5xl mx-auto">
-          {/* Sequence Cards */}
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             {sequences.map((seq) => (
               <button
@@ -240,7 +279,6 @@ export default function FollowUpSequences() {
             ))}
           </div>
 
-          {/* Selected Sequence Emails */}
           {selectedSequence && (
             <div className="bg-white rounded-2xl p-6 border border-gray-100">
               <h2 className="font-semibold text-lg mb-6">
@@ -283,9 +321,15 @@ export default function FollowUpSequences() {
                             <Button
                               variant="outline"
                               size="sm"
-                              onClick={() => copyToClipboard(email.content, emailId)}
+                              onClick={() => handleCopyClick(email.content, emailId)}
+                              disabled={isLoading && pendingCopyId === emailId}
                             >
-                              {copiedIndex === emailId ? (
+                              {isLoading && pendingCopyId === emailId ? (
+                                <>
+                                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                  Loading...
+                                </>
+                              ) : copiedIndex === emailId ? (
                                 <>
                                   <CheckCircle2 className="w-4 h-4 mr-2 text-green-600" />
                                   Copied!
@@ -307,6 +351,19 @@ export default function FollowUpSequences() {
           )}
         </div>
       </section>
+
+      <LeadCaptureModal
+        isOpen={showModal}
+        onClose={() => {
+          setShowModal(false);
+          setPendingCopyId(null);
+          setPendingContent("");
+        }}
+        onSubmit={handleLeadSubmit}
+        isLoading={isLoading}
+        toolName="Follow-up Sequences"
+        locale="en"
+      />
 
       <FooterGeneral />
     </div>

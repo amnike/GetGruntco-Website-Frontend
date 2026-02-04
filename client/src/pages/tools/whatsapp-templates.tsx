@@ -2,8 +2,10 @@ import { useState } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Copy, CheckCircle2, MessageSquare } from "lucide-react";
+import { ArrowLeft, Copy, CheckCircle2, MessageSquare, Loader2 } from "lucide-react";
 import { Link } from "wouter";
+import { LeadCaptureModal } from "@/components/lead-capture-modal";
+import { apiRequest } from "@/lib/queryClient";
 
 const templateCategories = [
   {
@@ -154,6 +156,44 @@ Thanks so much! 🙏`,
 export default function WhatsAppTemplates() {
   const [selectedCategory, setSelectedCategory] = useState("first-contact");
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [showModal, setShowModal] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [hasUnlocked, setHasUnlocked] = useState(false);
+  const [pendingCopyIndex, setPendingCopyIndex] = useState<number | null>(null);
+  const [pendingContent, setPendingContent] = useState<string>("");
+
+  const handleCopyClick = (content: string, index: number) => {
+    if (!hasUnlocked) {
+      setPendingCopyIndex(index);
+      setPendingContent(content);
+      setShowModal(true);
+    } else {
+      copyToClipboard(content, index);
+    }
+  };
+
+  const handleLeadSubmit = async (name: string, email: string) => {
+    setIsLoading(true);
+    try {
+      await apiRequest("POST", "/api/tools/capture-lead", {
+        name,
+        email,
+        toolName: "whatsapp-templates",
+        locale: "en",
+      });
+      setHasUnlocked(true);
+      setShowModal(false);
+      if (pendingContent && pendingCopyIndex !== null) {
+        copyToClipboard(pendingContent, pendingCopyIndex);
+      }
+    } catch (error) {
+      console.error("Lead capture error:", error);
+    } finally {
+      setIsLoading(false);
+      setPendingCopyIndex(null);
+      setPendingContent("");
+    }
+  };
 
   const copyToClipboard = (content: string, index: number) => {
     navigator.clipboard.writeText(content);
@@ -188,7 +228,6 @@ export default function WhatsAppTemplates() {
 
       <section className="pb-24 px-8">
         <div className="max-w-5xl mx-auto">
-          {/* Category Tabs */}
           <div className="flex flex-wrap gap-2 mb-8">
             {templateCategories.map((category) => (
               <button
@@ -205,7 +244,6 @@ export default function WhatsAppTemplates() {
             ))}
           </div>
 
-          {/* Templates Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {currentCategory?.templates.map((template, index) => (
               <div key={index} className="bg-white rounded-2xl p-6 border border-gray-100">
@@ -216,9 +254,15 @@ export default function WhatsAppTemplates() {
                 <Button
                   variant="outline"
                   className="w-full"
-                  onClick={() => copyToClipboard(template.content, index)}
+                  onClick={() => handleCopyClick(template.content, index)}
+                  disabled={isLoading && pendingCopyIndex === index}
                 >
-                  {copiedIndex === index ? (
+                  {isLoading && pendingCopyIndex === index ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Loading...
+                    </>
+                  ) : copiedIndex === index ? (
                     <>
                       <CheckCircle2 className="w-4 h-4 mr-2 text-green-600" />
                       Copied!
@@ -235,6 +279,19 @@ export default function WhatsAppTemplates() {
           </div>
         </div>
       </section>
+
+      <LeadCaptureModal
+        isOpen={showModal}
+        onClose={() => {
+          setShowModal(false);
+          setPendingCopyIndex(null);
+          setPendingContent("");
+        }}
+        onSubmit={handleLeadSubmit}
+        isLoading={isLoading}
+        toolName="WhatsApp Templates"
+        locale="en"
+      />
 
       <FooterGeneral />
     </div>

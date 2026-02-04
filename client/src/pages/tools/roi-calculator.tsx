@@ -4,8 +4,10 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, Calculator, TrendingUp, DollarSign, Users, Percent } from "lucide-react";
+import { ArrowLeft, Calculator, TrendingUp, DollarSign, Users, Percent, Loader2 } from "lucide-react";
 import { Link } from "wouter";
+import { LeadCaptureModal } from "@/components/lead-capture-modal";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function ROICalculator() {
   const [inputs, setInputs] = useState({
@@ -21,6 +23,37 @@ export default function ROICalculator() {
     customersGained: number;
     costPerAcquisition: number;
   } | null>(null);
+
+  const [showModal, setShowModal] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [hasUnlocked, setHasUnlocked] = useState(false);
+
+  const handleCalculateClick = () => {
+    if (!hasUnlocked) {
+      setShowModal(true);
+    } else {
+      calculateROI();
+    }
+  };
+
+  const handleLeadSubmit = async (name: string, email: string) => {
+    setIsLoading(true);
+    try {
+      await apiRequest("POST", "/api/tools/capture-lead", {
+        name,
+        email,
+        toolName: "roi-calculator",
+        locale: "en",
+      });
+      setHasUnlocked(true);
+      setShowModal(false);
+      calculateROI();
+    } catch (error) {
+      console.error("Lead capture error:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const calculateROI = () => {
     const customersGained = Math.round((inputs.monthlyLeads * inputs.conversionRate) / 100);
@@ -63,7 +96,6 @@ export default function ROICalculator() {
       <section className="pb-24 px-8">
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8">
-            {/* Input Form */}
             <div className="bg-white rounded-2xl p-6 border border-gray-100">
               <h2 className="font-semibold text-lg mb-6">Enter Your Numbers</h2>
               
@@ -113,14 +145,26 @@ export default function ROICalculator() {
                   <p className="text-xs text-gray-500 mt-1">Total monthly spend on sales/marketing</p>
                 </div>
                 
-                <Button onClick={calculateROI} className="w-full bg-gray-900 hover:bg-gray-800">
-                  <Calculator className="w-4 h-4 mr-2" />
-                  Calculate ROI
+                <Button 
+                  onClick={handleCalculateClick} 
+                  className="w-full bg-gray-900 hover:bg-gray-800"
+                  disabled={isLoading}
+                >
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Loading...
+                    </>
+                  ) : (
+                    <>
+                      <Calculator className="w-4 h-4 mr-2" />
+                      Calculate ROI
+                    </>
+                  )}
                 </Button>
               </div>
             </div>
 
-            {/* Results */}
             <div className="bg-white rounded-2xl p-6 border border-gray-100">
               <h2 className="font-semibold text-lg mb-6">Your Results</h2>
               
@@ -185,14 +229,22 @@ export default function ROICalculator() {
                   <div className="pt-4 border-t border-gray-100">
                     <p className="text-sm text-gray-600">
                       {results.roi >= 100 ? (
-                        <span className="text-emerald-600">🎉 Great ROI! Your campaigns are performing well above average.</span>
+                        <span className="text-emerald-600">Great ROI! Your campaigns are performing well above average.</span>
                       ) : results.roi >= 0 ? (
-                        <span className="text-amber-600">📈 Positive ROI. There's room for optimization.</span>
+                        <span className="text-amber-600">Positive ROI. There's room for optimization.</span>
                       ) : (
-                        <span className="text-red-600">⚠️ Negative ROI. Consider reviewing your strategy.</span>
+                        <span className="text-red-600">Negative ROI. Consider reviewing your strategy.</span>
                       )}
                     </p>
                   </div>
+
+                  {hasUnlocked && (
+                    <div className="pt-2">
+                      <Button onClick={calculateROI} variant="outline" className="w-full">
+                        Recalculate
+                      </Button>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="bg-gray-50 rounded-xl p-8 min-h-[300px] flex items-center justify-center">
@@ -205,6 +257,15 @@ export default function ROICalculator() {
           </div>
         </div>
       </section>
+
+      <LeadCaptureModal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        onSubmit={handleLeadSubmit}
+        isLoading={isLoading}
+        toolName="ROI Calculator"
+        locale="en"
+      />
 
       <FooterGeneral />
     </div>

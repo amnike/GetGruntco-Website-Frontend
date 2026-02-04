@@ -5,8 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, Copy, CheckCircle2, TrendingUp, Sparkles } from "lucide-react";
+import { ArrowLeft, Copy, CheckCircle2, TrendingUp, Sparkles, Loader2 } from "lucide-react";
 import { Link } from "wouter";
+import { LeadCaptureModal } from "@/components/lead-capture-modal";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function SalesPitchGenerator() {
   const [formData, setFormData] = useState({
@@ -18,12 +20,81 @@ export default function SalesPitchGenerator() {
   });
   const [generatedPitch, setGeneratedPitch] = useState("");
   const [copied, setCopied] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [hasUnlocked, setHasUnlocked] = useState(false);
 
-  const generatePitch = () => {
+  const handleGenerateClick = () => {
+    if (!hasUnlocked) {
+      setShowModal(true);
+    } else {
+      generateWithAI();
+    }
+  };
+
+  const handleLeadSubmit = async (name: string, email: string) => {
+    setIsGenerating(true);
+    try {
+      await apiRequest("POST", "/api/tools/capture-lead", {
+        name,
+        email,
+        toolName: "sales-pitch",
+        locale: "en",
+      });
+      setHasUnlocked(true);
+      setShowModal(false);
+      await generateWithAI();
+    } catch (error) {
+      console.error("Lead capture error:", error);
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const generateWithAI = async () => {
+    setIsGenerating(true);
     const { productName, targetAudience, mainProblem, keySolution, uniqueBenefit } = formData;
     
-    const templates = [
-      `**The Problem**
+    const prompt = `Create a compelling sales pitch with these details:
+- Product/Service Name: ${productName || "our solution"}
+- Target Audience: ${targetAudience || "business professionals"}
+- Main Problem: ${mainProblem || "inefficient processes"}
+- Solution: ${keySolution || "automated workflow optimization"}
+- Unique Benefit: ${uniqueBenefit || "guaranteed results"}
+
+Write a persuasive sales pitch that:
+1. Opens with a powerful hook that resonates with the target audience
+2. Clearly articulates the problem and pain points
+3. Presents the solution with specific benefits
+4. Highlights the unique differentiator
+5. Ends with a compelling call to action
+
+Format with clear sections and make it conversational yet professional.`;
+
+    try {
+      const response = await apiRequest("POST", "/api/tools/generate", {
+        prompt,
+        type: "sales-pitch",
+        locale: "en",
+      });
+      const data = await response.json();
+      if (data.success && data.content) {
+        setGeneratedPitch(data.content);
+      } else {
+        setGeneratedPitch(generateFallbackPitch());
+      }
+    } catch (error) {
+      console.error("AI generation error:", error);
+      setGeneratedPitch(generateFallbackPitch());
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const generateFallbackPitch = () => {
+    const { productName, targetAudience, mainProblem, keySolution, uniqueBenefit } = formData;
+    
+    return `**The Problem**
 ${targetAudience || "Most businesses"} struggle with ${mainProblem || "inefficient processes that waste time and money"}.
 
 **The Solution**
@@ -33,31 +104,7 @@ ${productName || "Our product"} ${keySolution || "solves this by automating the 
 Unlike other solutions, ${uniqueBenefit || "we deliver results 3x faster at half the cost"}.
 
 **The Ask**
-Let me show you how ${productName || "we"} can help ${targetAudience || "your team"} achieve the same results. How does Thursday at 2pm work for a quick demo?`,
-
-      `You know how ${targetAudience || "companies"} often ${mainProblem || "waste hours on manual tasks that could be automated"}?
-
-Well, ${productName || "we"} ${keySolution || "eliminate that pain completely"}.
-
-Here's what makes us different: ${uniqueBenefit || "We're the only solution that guarantees results in 30 days or your money back"}.
-
-${targetAudience || "Teams"} who use ${productName || "our solution"} typically see a 40% boost in productivity within the first month.
-
-Interested in seeing how this could work for you?`,
-
-      `**For** ${targetAudience || "busy professionals"}
-**Who** ${mainProblem || "struggle to keep up with growing demands"}
-**${productName || "Our product"} is** ${keySolution || "an all-in-one solution that handles everything automatically"}
-**Unlike** traditional approaches
-**We** ${uniqueBenefit || "deliver 10x the results with half the effort"}
-
-**Proof Point:** Companies using ${productName || "our solution"} report saving 15+ hours per week.
-
-**Next Step:** 15-minute call to show you exactly how it works?`,
-    ];
-
-    const randomTemplate = templates[Math.floor(Math.random() * templates.length)];
-    setGeneratedPitch(randomTemplate);
+Let me show you how ${productName || "we"} can help ${targetAudience || "your team"} achieve the same results. How does Thursday at 2pm work for a quick demo?`;
   };
 
   const copyToClipboard = () => {
@@ -92,7 +139,6 @@ Interested in seeing how this could work for you?`,
       <section className="pb-24 px-8">
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8">
-            {/* Input Form */}
             <div className="bg-white rounded-2xl p-6 border border-gray-100">
               <h2 className="font-semibold text-lg mb-6">Describe Your Offering</h2>
               
@@ -143,21 +189,33 @@ Interested in seeing how this could work for you?`,
                   <Label htmlFor="uniqueBenefit">Unique Benefit / Differentiator</Label>
                   <Textarea
                     id="uniqueBenefit"
-                    placeholder="e.g., we're the only AI that finds ready-to-buy customers hidden in your list"
+                    placeholder="e.g., we're the only AI that finds ready-to-buy customers"
                     value={formData.uniqueBenefit}
                     onChange={(e) => setFormData({ ...formData, uniqueBenefit: e.target.value })}
                     rows={2}
                   />
                 </div>
                 
-                <Button onClick={generatePitch} className="w-full bg-gray-900 hover:bg-gray-800">
-                  <Sparkles className="w-4 h-4 mr-2" />
-                  Generate Pitch
+                <Button 
+                  onClick={handleGenerateClick} 
+                  className="w-full bg-gray-900 hover:bg-gray-800"
+                  disabled={isGenerating}
+                >
+                  {isGenerating ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Generating...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      Generate Pitch
+                    </>
+                  )}
                 </Button>
               </div>
             </div>
 
-            {/* Output */}
             <div className="bg-white rounded-2xl p-6 border border-gray-100">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="font-semibold text-lg">Your Sales Pitch</h2>
@@ -195,10 +253,17 @@ Interested in seeing how this could work for you?`,
                 </div>
               )}
               
-              {generatedPitch && (
+              {generatedPitch && hasUnlocked && (
                 <div className="mt-4">
-                  <Button onClick={generatePitch} variant="outline" className="w-full">
-                    Generate Another Version
+                  <Button onClick={generateWithAI} variant="outline" className="w-full" disabled={isGenerating}>
+                    {isGenerating ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        Generating...
+                      </>
+                    ) : (
+                      "Generate Another Version"
+                    )}
                   </Button>
                 </div>
               )}
@@ -206,6 +271,15 @@ Interested in seeing how this could work for you?`,
           </div>
         </div>
       </section>
+
+      <LeadCaptureModal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        onSubmit={handleLeadSubmit}
+        isLoading={isGenerating}
+        toolName="Sales Pitch Generator"
+        locale="en"
+      />
 
       <FooterGeneral />
     </div>

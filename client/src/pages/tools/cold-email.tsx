@@ -5,8 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, Copy, CheckCircle2, Mail, Sparkles } from "lucide-react";
+import { ArrowLeft, Copy, CheckCircle2, Mail, Sparkles, Loader2 } from "lucide-react";
 import { Link } from "wouter";
+import { LeadCaptureModal } from "@/components/lead-capture-modal";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function ColdEmailGenerator() {
   const [formData, setFormData] = useState({
@@ -20,12 +22,88 @@ export default function ColdEmailGenerator() {
   });
   const [generatedEmail, setGeneratedEmail] = useState("");
   const [copied, setCopied] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [hasUnlocked, setHasUnlocked] = useState(false);
 
-  const generateEmail = () => {
+  const handleGenerateClick = () => {
+    if (!hasUnlocked) {
+      setShowModal(true);
+    } else {
+      generateWithAI();
+    }
+  };
+
+  const handleLeadSubmit = async (name: string, email: string) => {
+    setIsGenerating(true);
+    try {
+      await apiRequest("POST", "/api/tools/capture-lead", {
+        name,
+        email,
+        toolName: "cold-email",
+        locale: "en",
+      });
+      setHasUnlocked(true);
+      setShowModal(false);
+      await generateWithAI();
+    } catch (error) {
+      console.error("Lead capture error:", error);
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const generateWithAI = async () => {
+    setIsGenerating(true);
     const { prospectName, prospectCompany, prospectRole, yourName, yourCompany, valueProposition, callToAction } = formData;
     
-    const templates = [
-      `Hi ${prospectName || "[Name]"},
+    const prompt = `Generate a compelling cold email with these details:
+- Prospect's Name: ${prospectName || "the recipient"}
+- Prospect's Company: ${prospectCompany || "their company"}
+- Prospect's Role: ${prospectRole || "decision maker"}
+- Sender's Name: ${yourName || "the sender"}
+- Sender's Company: ${yourCompany || "our company"}
+- Value Proposition: ${valueProposition || "We help companies improve their sales efficiency and close more deals."}
+- Desired Call to Action: ${callToAction || "Schedule a quick 15-minute call"}
+
+Write a professional, personalized cold email that:
+1. Has an attention-grabbing subject line
+2. Opens with a personalized hook
+3. Clearly states the value proposition
+4. Ends with a compelling call to action
+5. Is concise (under 150 words body)
+
+Format:
+Subject: [subject line]
+
+[email body]`;
+
+    try {
+      const response = await apiRequest("POST", "/api/tools/generate", {
+        prompt,
+        type: "cold-email",
+        locale: "en",
+      });
+      const data = await response.json();
+      if (data.success && data.content) {
+        setGeneratedEmail(data.content);
+      } else {
+        setGeneratedEmail(generateFallbackEmail());
+      }
+    } catch (error) {
+      console.error("AI generation error:", error);
+      setGeneratedEmail(generateFallbackEmail());
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const generateFallbackEmail = () => {
+    const { prospectName, prospectCompany, prospectRole, yourName, yourCompany, valueProposition, callToAction } = formData;
+    
+    return `Subject: Quick question about ${prospectCompany || "[Company]"}'s growth
+
+Hi ${prospectName || "[Name]"},
 
 I noticed ${prospectCompany || "[Company]"} has been ${prospectRole ? `growing its ${prospectRole} team` : "expanding recently"} — congrats on the momentum.
 
@@ -35,34 +113,7 @@ ${callToAction || "Would you be open to a quick 15-minute call this week to see 
 
 Best,
 ${yourName || "[Your Name]"}
-${yourCompany || "[Your Company]"}`,
-
-      `${prospectName || "[Name]"},
-
-Quick question: How is ${prospectCompany || "[Company]"} currently handling ${prospectRole ? prospectRole.toLowerCase() : "sales outreach"}?
-
-${valueProposition || "Most teams we talk to are spending 60% of their time on manual follow-ups. We've built something that automates the entire process."}
-
-${callToAction || "Mind if I share a 2-minute video on how it works?"}
-
-${yourName || "[Your Name]"}
-${yourCompany || "[Your Company]"}`,
-
-      `Hi ${prospectName || "[Name]"},
-
-I'll keep this short — I know ${prospectRole ? `${prospectRole}s` : "leaders"} at ${prospectCompany || "[Company]"} are busy.
-
-${valueProposition || "We've helped 50+ companies in your space increase response rates by 40% using AI-powered outreach."}
-
-${callToAction || "Is this something worth a conversation?"}
-
-Cheers,
-${yourName || "[Your Name]"}
-${yourCompany || "[Your Company]"}`,
-    ];
-
-    const randomTemplate = templates[Math.floor(Math.random() * templates.length)];
-    setGeneratedEmail(randomTemplate);
+${yourCompany || "[Your Company]"}`;
   };
 
   const copyToClipboard = () => {
@@ -97,7 +148,6 @@ ${yourCompany || "[Your Company]"}`,
       <section className="pb-24 px-8">
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8">
-            {/* Input Form */}
             <div className="bg-white rounded-2xl p-6 border border-gray-100">
               <h2 className="font-semibold text-lg mb-6">Enter Details</h2>
               
@@ -173,14 +223,26 @@ ${yourCompany || "[Your Company]"}`,
                   />
                 </div>
                 
-                <Button onClick={generateEmail} className="w-full bg-gray-900 hover:bg-gray-800">
-                  <Sparkles className="w-4 h-4 mr-2" />
-                  Generate Email
+                <Button 
+                  onClick={handleGenerateClick} 
+                  className="w-full bg-gray-900 hover:bg-gray-800"
+                  disabled={isGenerating}
+                >
+                  {isGenerating ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Generating...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      Generate Email
+                    </>
+                  )}
                 </Button>
               </div>
             </div>
 
-            {/* Output */}
             <div className="bg-white rounded-2xl p-6 border border-gray-100">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="font-semibold text-lg">Generated Email</h2>
@@ -218,10 +280,17 @@ ${yourCompany || "[Your Company]"}`,
                 </div>
               )}
               
-              {generatedEmail && (
+              {generatedEmail && hasUnlocked && (
                 <div className="mt-4">
-                  <Button onClick={generateEmail} variant="outline" className="w-full">
-                    Generate Another Version
+                  <Button onClick={generateWithAI} variant="outline" className="w-full" disabled={isGenerating}>
+                    {isGenerating ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        Generating...
+                      </>
+                    ) : (
+                      "Generate Another Version"
+                    )}
                   </Button>
                 </div>
               )}
@@ -229,6 +298,15 @@ ${yourCompany || "[Your Company]"}`,
           </div>
         </div>
       </section>
+
+      <LeadCaptureModal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        onSubmit={handleLeadSubmit}
+        isLoading={isGenerating}
+        toolName="Cold Email Generator"
+        locale="en"
+      />
 
       <FooterGeneral />
     </div>
