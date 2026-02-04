@@ -128,6 +128,7 @@ import CompareMake from "@/pages/compare/make";
 import CompareN8N from "@/pages/compare/n8n";
 import CompareRespondio from "@/pages/compare/respondio";
 import CompareGoHighLevel from "@/pages/compare/gohighlevel";
+import TheDifference from "@/pages/the-difference";
 
 function Router() {
   return (
@@ -226,6 +227,7 @@ function Router() {
       <Route path="/sa/tools/business-idea" component={BusinessIdeaGeneratorSa} />
       <Route path="/sa/tools/consultation" component={FreeConsultationSa} />
       {/* Competitor Comparison Pages */}
+      <Route path="/the-difference" component={TheDifference} />
       <Route path="/compare/zapier" component={CompareZapier} />
       <Route path="/compare/make" component={CompareMake} />
       <Route path="/compare/n8n" component={CompareN8N} />

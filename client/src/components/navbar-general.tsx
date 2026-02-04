@@ -84,7 +84,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     </div>
                   </Link>
                   
-                  <Link href="/compare/zapier" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                  <Link href="/the-difference" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
                     <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
                       <Scale className="w-4 h-4 text-blue-600" />
                     </div>
@@ -140,7 +140,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     </div>
                   </Link>
                   
-                  <Link href="/compare/zapier" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                  <Link href="/the-difference" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
                     <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
                       <Scale className="w-4 h-4 text-purple-600" />
                     </div>
@@ -220,7 +220,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     <Lightbulb className="w-4 h-4 text-blue-600" />
                     Use Cases
                   </Link>
-                  <Link href="/compare/zapier" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Link href="/the-difference" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
                     <Scale className="w-4 h-4 text-blue-600" />
                     The Difference
                   </Link>
@@ -254,7 +254,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     <Lightbulb className="w-4 h-4 text-purple-600" />
                     Use Cases
                   </Link>
-                  <Link href="/compare/zapier" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Link href="/the-difference" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
                     <Scale className="w-4 h-4 text-purple-600" />
                     The Difference
                   </Link>
