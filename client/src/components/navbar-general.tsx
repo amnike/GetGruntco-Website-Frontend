@@ -173,7 +173,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               Get Started
             </Button>
             <button
-              onClick={() => window.location.href = 'https://app.trygrunt.co/'}
+              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=login'}
               className="hidden md:inline-flex items-center justify-center h-9 px-3 sm:px-4 text-sm sm:text-base font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 hover:border-gray-400 transition-colors duration-200"
             >
               Login
@@ -289,7 +289,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             </Link>
             
             <button
-              onClick={() => { window.location.href = 'https://app.trygrunt.co/'; setIsMobileMenuOpen(false); }}
+              onClick={() => { window.location.href = 'https://app.trygrunt.co/login?tab=login'; setIsMobileMenuOpen(false); }}
               className="block w-full text-left py-2 text-gray-700 font-medium"
             >
               Login
