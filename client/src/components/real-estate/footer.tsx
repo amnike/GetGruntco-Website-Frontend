@@ -24,10 +24,7 @@ export function RealEstateFooter({
                 <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center">
                   <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
                 </div>
-                <div className="flex items-center space-x-1">
-                  <span className="text-lg sm:text-xl font-bold">Grunt AI</span>
-                  <span className="text-xs sm:text-sm text-gray-400 font-medium">by Move Technologies</span>
-                </div>
+                <span className="text-lg sm:text-xl font-bold">Grunt AI</span>
               </div>
             </div>
             <p className="text-gray-400 mb-4 max-w-md">
@@ -78,7 +75,7 @@ export function RealEstateFooter({
         </div>
 
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-          <p>© {new Date().getFullYear()} Move Technologies Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Grunt AI. All rights reserved.</p>
         </div>
       </div>
     </footer>

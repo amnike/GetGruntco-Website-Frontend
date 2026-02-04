@@ -8,7 +8,7 @@ import founderImage from "@assets/image_1766712698942.png";
 
 export default function FounderStory() {
   useEffect(() => {
-    document.title = "Founder Story | Grunt AI by Move Technologies";
+    document.title = "Founder Story | Grunt AI";
   }, []);
 
   return (

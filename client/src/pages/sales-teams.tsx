@@ -263,7 +263,7 @@ export default function SalesTeams() {
             <Link href="/terms" className="hover:text-gray-900">Terms</Link>
             <Link href="/old-home" className="hover:text-gray-900">All Products</Link>
           </div>
-          <p className="text-sm text-gray-400">© 2025 Move Technologies Inc.</p>
+          <p className="text-sm text-gray-400">© {new Date().getFullYear()} Grunt AI.</p>
         </div>
       </footer>
     </div>

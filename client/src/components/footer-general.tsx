@@ -31,10 +31,7 @@ export function FooterGeneral({
               <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center">
                 <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <div className="flex items-center space-x-1">
-                <span className="text-lg sm:text-xl font-bold">Grunt AI</span>
-                <span className="text-xs sm:text-sm text-gray-400 font-medium">by Move Technologies</span>
-              </div>
+              <span className="text-lg sm:text-xl font-bold">Grunt AI</span>
             </div>
             <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
               AI tools to help your business grow.
@@ -140,7 +137,7 @@ export function FooterGeneral({
               </Link>
             </div>
             <div className="text-xs sm:text-sm text-gray-500">
-              © {new Date().getFullYear()} Move Technologies Inc. All rights reserved.
+              © {new Date().getFullYear()} Grunt AI. All rights reserved.
             </div>
           </div>
         </div>

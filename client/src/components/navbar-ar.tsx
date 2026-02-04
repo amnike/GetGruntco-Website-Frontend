@@ -76,9 +76,9 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
               <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center">
                 <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
               </div>
-              <div className="flex items-center gap-1">
-                <span className="text-lg sm:text-xl font-bold text-gray-900">Grunt AI</span>
-                <span className="text-xs sm:text-sm text-gray-500 font-medium">by Move Technologies</span>
+              <div className="flex flex-col items-start leading-tight">
+                <span className="text-lg sm:text-xl font-bold text-gray-900">جرَنت AI</span>
+                <span className="text-[9px] sm:text-[10px] text-gray-400 font-medium -mt-1">Grunt</span>
               </div>
             </Link>
           </div>

@@ -17,10 +17,7 @@ export default function Privacy() {
               <div className="w-8 h-8 bg-primary rounded-xl flex items-center justify-center">
                 <MessageSquare className="text-white w-4 h-4" />
               </div>
-              <div className="flex items-center space-x-1">
-                <span className="text-lg font-bold text-gray-900">Grunt AI</span>
-                <span className="text-sm text-gray-500 font-medium">by Move Technologies</span>
-              </div>
+              <span className="text-lg font-bold text-gray-900">Grunt AI</span>
             </Link>
             <Link href="/" className="flex items-center text-gray-600 hover:text-gray-900 transition-colors" data-testid="link-back-home">
               <ArrowLeft className="w-4 h-4 mr-1" />
