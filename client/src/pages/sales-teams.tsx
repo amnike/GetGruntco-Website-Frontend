@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/navbar-general";
+import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MessageSquare, CheckCircle2, Users, Zap, CreditCard, Percent } from "lucide-react";
 import { SalesActionPanel } from "@/components/sales-action-panel";
@@ -252,20 +253,7 @@ export default function SalesTeams() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-12 px-8 bg-white border-t border-gray-200">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-2">
-            <span className="text-xl font-semibold text-gray-900">Grunt</span>
-          </div>
-          <div className="flex gap-8 text-sm text-gray-500">
-            <Link href="/privacy" className="hover:text-gray-900">Privacy</Link>
-            <Link href="/terms" className="hover:text-gray-900">Terms</Link>
-            <Link href="/old-home" className="hover:text-gray-900">All Products</Link>
-          </div>
-          <p className="text-sm text-gray-400">© {new Date().getFullYear()} Grunt AI.</p>
-        </div>
-      </footer>
+      <FooterGeneral />
     </div>
   );
 }
