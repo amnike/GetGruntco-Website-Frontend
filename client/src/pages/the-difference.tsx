@@ -2,14 +2,9 @@ import { useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Link } from "wouter";
-import { 
-  ArrowRight,
-  Zap,
-  Puzzle,
-  Code,
-  Inbox,
-  Rocket
-} from "lucide-react";
+import { ArrowRight, TrendingUp, Users } from "lucide-react";
+import { SiZapier } from "react-icons/si";
+import { SiMake } from "react-icons/si";
 
 export default function TheDifference() {
   useEffect(() => {
@@ -17,87 +12,77 @@ export default function TheDifference() {
   }, []);
 
   const competitors = [
-    { name: "Zapier", icon: Zap, href: "/compare/zapier", color: "orange" },
-    { name: "Make.com", icon: Puzzle, href: "/compare/make", color: "purple" },
-    { name: "N8N", icon: Code, href: "/compare/n8n", color: "green" },
-    { name: "Respond.io", icon: Inbox, href: "/compare/respond-io", color: "blue" },
-    { name: "GoHighLevel", icon: Rocket, href: "/compare/gohighlevel", color: "red" },
+    { name: "Zapier", logo: "zapier", href: "/compare/zapier" },
+    { name: "Make.com", logo: "make", href: "/compare/make" },
+    { name: "N8N", logo: "n8n", href: "/compare/n8n" },
+    { name: "Respond.io", logo: "respondio", href: "/compare/respond-io" },
+    { name: "GoHighLevel", logo: "gohighlevel", href: "/compare/gohighlevel" },
   ];
-
-  const getColorClasses = (color: string) => {
-    const colors: Record<string, { bg: string; text: string; border: string }> = {
-      orange: { bg: "bg-orange-50", text: "text-orange-600", border: "border-orange-200 hover:border-orange-400" },
-      purple: { bg: "bg-purple-50", text: "text-purple-600", border: "border-purple-200 hover:border-purple-400" },
-      green: { bg: "bg-green-50", text: "text-green-600", border: "border-green-200 hover:border-green-400" },
-      blue: { bg: "bg-blue-50", text: "text-blue-600", border: "border-blue-200 hover:border-blue-400" },
-      red: { bg: "bg-red-50", text: "text-red-600", border: "border-red-200 hover:border-red-400" },
-    };
-    return colors[color] || colors.blue;
-  };
 
   return (
     <div className="min-h-screen bg-[#f8f6f1]" dir="ltr">
       <Navbar />
       
       <main className="pt-32 pb-16">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <section className="text-center mb-16">
-            <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6">
-              We're not another CRM, lead gen, or automation tool.
+            <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-4">
+              The Difference
             </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              We help you <span className="text-primary font-semibold">talk to your customers</span> to figure out what to build and what to sell—so your business can actually grow.
+            <p className="text-xl md:text-2xl text-gray-900 font-medium mb-4">
+              We're not another CRM, lead gen, or automation tool.
+            </p>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              We help you talk to your customers to figure out what to build and what to sell—so your business can actually grow.
             </p>
           </section>
 
-          <section className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 mb-12">
-            <h2 className="font-serif text-2xl text-gray-900 mb-4">Two ways to grow a business</h2>
-            
-            <div className="space-y-6">
-              <div>
-                <h3 className="font-medium text-gray-900 mb-1">Internal Growth</h3>
-                <p className="text-gray-600 text-sm">
-                  Get more from what you have. Raise prices, upsell, reduce churn, improve conversions.
-                </p>
+          <section className="grid md:grid-cols-2 gap-6 mb-16">
+            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                <TrendingUp className="w-6 h-6 text-blue-600" />
               </div>
-              
-              <div>
-                <h3 className="font-medium text-gray-900 mb-1">External Growth</h3>
-                <p className="text-gray-600 text-sm">
-                  Add more inputs. New customers, new markets, new products, more marketing.
-                </p>
-              </div>
+              <h2 className="font-serif text-2xl text-gray-900 mb-3">Internal Growth</h2>
+              <p className="text-gray-600">
+                Get more from what you already have. Raise prices, upsell existing customers, reduce churn, and improve conversion rates. Same customers, more value.
+              </p>
             </div>
             
-            <p className="text-gray-700 mt-6 pt-6 border-t border-gray-100">
-              Both require talking to customers. But most teams suck at this—and current apps don't help.
-            </p>
-            <p className="text-gray-600 text-sm mt-2">
-              We built dozens of features that failed because customers didn't want them. That's why we built Grunt.
-            </p>
+            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+              <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
+                <Users className="w-6 h-6 text-amber-600" />
+              </div>
+              <h2 className="font-serif text-2xl text-gray-900 mb-3">External Growth</h2>
+              <p className="text-gray-600">
+                Add more inputs. Acquire new customers, enter new markets, launch new products. More volume, more revenue.
+              </p>
+            </div>
           </section>
 
-          <section className="mb-12">
-            <h2 className="font-serif text-2xl text-gray-900 mb-6 text-center">
-              How Grunt compares
+          <section className="mb-16">
+            <h2 className="font-serif text-3xl text-gray-900 mb-8 text-center">
+              See the difference
             </h2>
             
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {competitors.map((competitor) => {
-                const colors = getColorClasses(competitor.color);
-                return (
-                  <Link key={competitor.name} href={competitor.href}>
-                    <div className={`${colors.bg} rounded-xl p-4 border-2 ${colors.border} transition-all hover:shadow-md cursor-pointer group`}>
-                      <div className="flex items-center gap-3">
-                        <competitor.icon className={`w-5 h-5 ${colors.text}`} />
-                        <span className="font-medium text-gray-900">vs {competitor.name}</span>
-                        <ArrowRight className={`w-4 h-4 ${colors.text} ml-auto opacity-0 group-hover:opacity-100 transition-opacity`} />
+            <div className="space-y-3">
+              {competitors.map((competitor) => (
+                <Link key={competitor.name} href={competitor.href}>
+                  <div className="bg-white rounded-xl p-5 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all cursor-pointer group flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
+                        {competitor.logo === "zapier" && <SiZapier className="w-5 h-5 text-orange-500" />}
+                        {competitor.logo === "make" && <SiMake className="w-5 h-5 text-purple-600" />}
+                        {competitor.logo === "n8n" && <span className="text-sm font-bold text-green-600">n8n</span>}
+                        {competitor.logo === "respondio" && <span className="text-xs font-bold text-blue-600">R.io</span>}
+                        {competitor.logo === "gohighlevel" && <span className="text-xs font-bold text-red-600">GHL</span>}
                       </div>
+                      <span className="font-medium text-gray-900 text-lg">Grunt vs {competitor.name}</span>
                     </div>
-                  </Link>
-                );
-              })}
+                    <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-primary group-hover:translate-x-1 transition-all" />
+                  </div>
+                </Link>
+              ))}
             </div>
           </section>
 
