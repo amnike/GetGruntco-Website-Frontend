@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,10 @@ import {
 } from "lucide-react";
 
 export default function CompareRespondio() {
+  useEffect(() => {
+    document.title = "Grunt AI vs Respond.io - Agentic Sales vs Inbox Management";
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#f8f6f1]" dir="ltr">
       <Navbar />
@@ -198,6 +203,9 @@ export default function CompareRespondio() {
             
             <p className="text-center text-gray-500 text-sm mt-4">
               Respond.io is a tool cost. Grunt AI is a revenue driver. When AI closes deals, it pays for itself.
+            </p>
+            <p className="text-center text-gray-400 text-xs mt-2">
+              *Pricing may vary. Check each platform's website for current rates.
             </p>
           </section>
 
