@@ -2,8 +2,8 @@ import { useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Link } from "wouter";
-import { ArrowRight, TrendingUp, Users, MessageSquare } from "lucide-react";
-import { SiZapier, SiMake, SiAirbnb, SiSlack, SiDropbox } from "react-icons/si";
+import { ArrowRight, TrendingUp, Users } from "lucide-react";
+import { SiZapier, SiMake, SiAirbnb, SiDropbox } from "react-icons/si";
 
 export default function TheDifference() {
   useEffect(() => {
@@ -28,12 +28,13 @@ export default function TheDifference() {
       howTheyLearned: "Brian Chesky stayed with hosts and experienced the anxiety firsthand",
     },
     {
-      company: "Slack",
-      logo: SiSlack,
-      logoColor: "text-[#4A154B]",
-      thought: "Teams need better group chat",
-      wanted: "People wanted to reduce email overload and find information fast",
-      howTheyLearned: "Months of daily conversations with beta users before public launch",
+      company: "Starbucks",
+      logo: null,
+      logoText: "☕",
+      logoColor: "text-[#00704A]",
+      thought: "People want better coffee",
+      wanted: "Customers wanted a comfortable third place between work and home",
+      howTheyLearned: "Howard Schultz spent time in Italian coffee bars watching how people gathered",
     },
     {
       company: "Dropbox",
@@ -102,14 +103,18 @@ export default function TheDifference() {
             Great businesses are built on listening
           </h2>
           <p className="text-gray-400 text-center mb-10 max-w-2xl mx-auto">
-            The biggest startups won because they talked to customers obsessively.
+            The biggest companies won because they talked to customers obsessively.
           </p>
 
-          <div className="grid md:grid-cols-3 gap-4 mb-12">
+          <div className="grid md:grid-cols-3 gap-4">
             {successStories.map((story) => (
               <div key={story.company} className="bg-gray-800 rounded-xl p-6 border border-gray-700">
                 <div className="flex items-center gap-3 mb-4">
-                  <story.logo className={`w-8 h-8 ${story.logoColor}`} />
+                  {story.logo ? (
+                    <story.logo className={`w-8 h-8 ${story.logoColor}`} />
+                  ) : (
+                    <span className="text-2xl">{story.logoText}</span>
+                  )}
                   <h3 className="font-semibold text-white">{story.company}</h3>
                 </div>
                 
@@ -131,16 +136,6 @@ export default function TheDifference() {
                 </div>
               </div>
             ))}
-          </div>
-
-          <div className="bg-primary rounded-2xl p-8 text-center text-white">
-            <MessageSquare className="w-10 h-10 mx-auto mb-4 opacity-80" />
-            <h3 className="font-serif text-2xl md:text-3xl mb-3">
-              We help with that.
-            </h3>
-            <p className="text-primary-foreground/80 max-w-xl mx-auto">
-              That's what makes us different. We're not here to automate your workflows. We're here to help you have real conversations that reveal what customers actually want.
-            </p>
           </div>
         </div>
       </section>
