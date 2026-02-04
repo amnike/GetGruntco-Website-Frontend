@@ -92,6 +92,16 @@ import ProductResearchEg from "@/pages/product-research-eg";
 import ProductResearchSa from "@/pages/product-research-sa";
 import NotFound from "@/pages/not-found";
 
+import ToolsPage from "@/pages/tools";
+import ToolsPageEg from "@/pages/tools-eg";
+import ToolsPageSa from "@/pages/tools-sa";
+import ColdEmailGenerator from "@/pages/tools/cold-email";
+import WhatsAppTemplates from "@/pages/tools/whatsapp-templates";
+import SalesPitchGenerator from "@/pages/tools/sales-pitch";
+import FollowUpSequences from "@/pages/tools/follow-up";
+import ROICalculator from "@/pages/tools/roi-calculator";
+import LeadScoringCalculator from "@/pages/tools/lead-scoring";
+
 function Router() {
   return (
     <Switch>
@@ -138,6 +148,14 @@ function Router() {
       <Route path="/product/research" component={ProductResearch} />
       <Route path="/product/sales" component={ProductSales} />
       <Route path="/product/sdr" component={ProductSDR} />
+      {/* Free Tools - English */}
+      <Route path="/tools" component={ToolsPage} />
+      <Route path="/tools/cold-email" component={ColdEmailGenerator} />
+      <Route path="/tools/whatsapp-templates" component={WhatsAppTemplates} />
+      <Route path="/tools/sales-pitch" component={SalesPitchGenerator} />
+      <Route path="/tools/follow-up" component={FollowUpSequences} />
+      <Route path="/tools/roi-calculator" component={ROICalculator} />
+      <Route path="/tools/lead-scoring" component={LeadScoringCalculator} />
       {/* Egyptian Arabic (Modern Masri) */}
       <Route path="/eg" component={SalesResearchEg} />
       <Route path="/eg/sales" component={SalesTeamsEg} />
@@ -149,6 +167,7 @@ function Router() {
       <Route path="/eg/product/sdr" component={ProductSDREg} />
       <Route path="/eg/product/sales" component={ProductSalesEg} />
       <Route path="/eg/product/research" component={ProductResearchEg} />
+      <Route path="/eg/tools" component={ToolsPageEg} />
       {/* Saudi Khaleeji Arabic */}
       <Route path="/sa" component={SalesResearchSa} />
       <Route path="/sa/sales" component={SalesTeamsSa} />
@@ -160,6 +179,7 @@ function Router() {
       <Route path="/sa/product/sdr" component={ProductSDRSa} />
       <Route path="/sa/product/sales" component={ProductSalesSa} />
       <Route path="/sa/product/research" component={ProductResearchSa} />
+      <Route path="/sa/tools" component={ToolsPageSa} />
       <Route component={NotFound} />
     </Switch>
   );

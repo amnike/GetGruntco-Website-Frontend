@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronDown, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb } from "lucide-react";
+import { MessageSquare, ChevronDown, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb, Wrench, BookOpen } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 
@@ -13,9 +13,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
   const [location] = useLocation();
   const [isSalesDropdownOpen, setIsSalesDropdownOpen] = useState(false);
   const [isMarketingDropdownOpen, setIsMarketingDropdownOpen] = useState(false);
+  const [isResourcesDropdownOpen, setIsResourcesDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mobileSalesExpanded, setMobileSalesExpanded] = useState(false);
   const [mobileMarketingExpanded, setMobileMarketingExpanded] = useState(false);
+  const [mobileResourcesExpanded, setMobileResourcesExpanded] = useState(false);
 
   const handleDemoClick = () => {
     if (location === '/') {
@@ -135,6 +137,42 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
               Case Studies
             </Link>
+
+            {/* Resources Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={() => setIsResourcesDropdownOpen(true)}
+              onMouseLeave={() => setIsResourcesDropdownOpen(false)}
+            >
+              <button className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium">
+                <span>Resources</span>
+                <ChevronDown className="w-4 h-4" />
+              </button>
+              
+              {isResourcesDropdownOpen && (
+                <div className="absolute top-full left-0 w-72 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
+                  <Link href="/tools" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <Wrench className="w-4 h-4 text-amber-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">Free Tools</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">Email generators, ROI calculators, and more</div>
+                    </div>
+                  </Link>
+                  
+                  <Link href="/case-studies" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
+                      <BookOpen className="w-4 h-4 text-emerald-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">Case Studies</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">See how companies use Grunt AI</div>
+                    </div>
+                  </Link>
+                </div>
+              )}
+            </div>
           </div>
           
           <div className="flex items-center space-x-2 sm:space-x-4">
@@ -234,6 +272,32 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             >
               Case Studies
             </Link>
+
+            {/* Resources Mobile */}
+            <div>
+              <button 
+                onClick={() => setMobileResourcesExpanded(!mobileResourcesExpanded)}
+                className="flex items-center justify-between w-full py-2"
+              >
+                <div className="flex items-center gap-2 font-medium text-gray-900">
+                  <BookOpen className="w-4 h-4 text-amber-600" />
+                  Resources
+                </div>
+                <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform ${mobileResourcesExpanded ? 'rotate-180' : ''}`} />
+              </button>
+              {mobileResourcesExpanded && (
+                <div className="pl-6 space-y-2 pb-2">
+                  <Link href="/tools" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Wrench className="w-4 h-4 text-amber-600" />
+                    Free Tools
+                  </Link>
+                  <Link href="/case-studies" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                    <BookOpen className="w-4 h-4 text-emerald-600" />
+                    Case Studies
+                  </Link>
+                </div>
+              )}
+            </div>
             
             <Link 
               href="/integrations" 

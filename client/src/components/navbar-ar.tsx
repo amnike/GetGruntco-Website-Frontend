@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronDown, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb } from "lucide-react";
+import { MessageSquare, ChevronDown, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb, Wrench, BookOpen } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 
@@ -15,6 +15,10 @@ const translations = {
     forSalesTeams: "لفرق المبيعات",
     forMarketingTeams: "لفرق التسويق",
     caseStudies: "قصص النجاح",
+    resources: "المصادر",
+    freeTools: "أدوات مجانية",
+    freeToolsDesc: "مولّدات إيميل وحاسبات ROI وأكتر",
+    caseStudiesDesc: "شوف إزاي الشركات بتستخدم Grunt AI",
     overview: "نظرة عامة",
     howItWorks: "إزاي بيشتغل",
     useCases: "حالات الاستخدام",
@@ -32,6 +36,10 @@ const translations = {
     forSalesTeams: "لفرق المبيعات",
     forMarketingTeams: "لفرق التسويق",
     caseStudies: "قصص النجاح",
+    resources: "المصادر",
+    freeTools: "أدوات مجانية",
+    freeToolsDesc: "مولّدات إيميل وحاسبات ROI وأكثر",
+    caseStudiesDesc: "شوف كيف الشركات تستخدم Grunt AI",
     overview: "نظرة عامة",
     howItWorks: "كيف يشتغل",
     useCases: "حالات الاستخدام",
@@ -51,9 +59,11 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
   const [location] = useLocation();
   const [isSalesDropdownOpen, setIsSalesDropdownOpen] = useState(false);
   const [isMarketingDropdownOpen, setIsMarketingDropdownOpen] = useState(false);
+  const [isResourcesDropdownOpen, setIsResourcesDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mobileSalesExpanded, setMobileSalesExpanded] = useState(false);
   const [mobileMarketingExpanded, setMobileMarketingExpanded] = useState(false);
+  const [mobileResourcesExpanded, setMobileResourcesExpanded] = useState(false);
 
   const t = translations[region];
   const prefix = `/${region}`;
@@ -181,6 +191,42 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
             <Link href={`${prefix}/case-studies`} className="text-gray-700 hover:text-gray-900 font-medium">
               {t.caseStudies}
             </Link>
+
+            {/* Resources Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={() => setIsResourcesDropdownOpen(true)}
+              onMouseLeave={() => setIsResourcesDropdownOpen(false)}
+            >
+              <button className="flex items-center space-x-1 space-x-reverse text-gray-700 hover:text-gray-900 font-medium">
+                <span>{t.resources}</span>
+                <ChevronDown className="w-4 h-4" />
+              </button>
+              
+              {isResourcesDropdownOpen && (
+                <div className="absolute top-full left-0 w-72 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
+                  <Link href={`${prefix}/tools`} className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center ml-3 mt-0.5">
+                      <Wrench className="w-4 h-4 text-amber-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">{t.freeTools}</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">{t.freeToolsDesc}</div>
+                    </div>
+                  </Link>
+                  
+                  <Link href={`${prefix}/case-studies`} className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
+                    <div className="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center ml-3 mt-0.5">
+                      <BookOpen className="w-4 h-4 text-emerald-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm text-gray-900">{t.caseStudies}</div>
+                      <div className="text-xs text-gray-500 leading-relaxed">{t.caseStudiesDesc}</div>
+                    </div>
+                  </Link>
+                </div>
+              )}
+            </div>
           </div>
           
           {/* CTA Buttons - Left side for RTL */}
@@ -280,6 +326,32 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
             >
               {t.caseStudies}
             </Link>
+
+            {/* Resources Mobile */}
+            <div>
+              <button 
+                onClick={() => setMobileResourcesExpanded(!mobileResourcesExpanded)}
+                className="flex items-center justify-between w-full py-2"
+              >
+                <div className="flex items-center gap-2 font-medium text-gray-900">
+                  <BookOpen className="w-4 h-4 text-amber-600" />
+                  {t.resources}
+                </div>
+                <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform ${mobileResourcesExpanded ? 'rotate-180' : ''}`} />
+              </button>
+              {mobileResourcesExpanded && (
+                <div className="pr-6 space-y-2 pb-2">
+                  <Link href={`${prefix}/tools`} className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Wrench className="w-4 h-4 text-amber-600" />
+                    {t.freeTools}
+                  </Link>
+                  <Link href={`${prefix}/case-studies`} className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
+                    <BookOpen className="w-4 h-4 text-emerald-600" />
+                    {t.caseStudies}
+                  </Link>
+                </div>
+              )}
+            </div>
             
             <Link 
               href={`${prefix}/integrations`} 
