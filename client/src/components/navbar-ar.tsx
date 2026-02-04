@@ -232,13 +232,13 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
             <button
-              onClick={() => window.location.href = 'https://app.trygrunt.co/'}
+              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=login'}
               className="hidden md:inline-flex items-center justify-center h-9 px-3 sm:px-4 text-sm sm:text-base font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 hover:border-gray-400 transition-colors duration-200"
             >
               {t.login}
             </button>
             <Button 
-              onClick={handleDemoClick}
+              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
               size="sm" 
               className="bg-primary hover:bg-primary/90 text-white font-semibold px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl"
             >
@@ -348,7 +348,7 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
             </Link>
             
             <button
-              onClick={() => { window.location.href = 'https://app.trygrunt.co/'; setIsMobileMenuOpen(false); }}
+              onClick={() => { window.location.href = 'https://app.trygrunt.co/login?tab=login'; setIsMobileMenuOpen(false); }}
               className="block w-full text-right py-2 text-gray-700 font-medium"
             >
               {t.login}
