@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/hooks/use-language";
 import { RegionProvider } from "@/hooks/use-region";
 import FacebookPixel from "@/components/facebook-pixel";
+import { GeoRedirect } from "@/components/geo-redirect";
 
 declare global {
   interface Window {
@@ -233,6 +234,7 @@ function App() {
           <TooltipProvider>
             <Toaster />
             {pixelId && <FacebookPixel pixelId={pixelId} />}
+            <GeoRedirect />
             <ScrollToTop />
             <Router />
           </TooltipProvider>
