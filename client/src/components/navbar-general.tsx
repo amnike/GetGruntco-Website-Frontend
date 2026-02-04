@@ -166,7 +166,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
           
           <div className="flex items-center space-x-2 sm:space-x-4">
             <Button 
-              onClick={handleDemoClick}
+              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
               size="sm" 
               className="bg-primary hover:bg-primary/90 text-white font-semibold px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl"
             >
