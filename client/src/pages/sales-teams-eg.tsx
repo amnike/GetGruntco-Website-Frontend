@@ -2,8 +2,8 @@ import { NavbarAr } from "@/components/navbar-ar";
 import { FooterAr } from "@/components/footer-ar";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, MessageSquare, CheckCircle2, Users, Zap, CreditCard, Percent } from "lucide-react";
-import { SalesActionPanel } from "@/components/sales-action-panel";
-import { SDRCommandMockup } from "@/components/sdr-command-mockup";
+import { SalesActionPanelEg } from "@/components/sales-action-panel-eg";
+import { SDRCommandMockupEg } from "@/components/sdr-command-mockup-eg";
 import { Link } from "wouter";
 import decathlonLogo from "@assets/logo-decathlon_1769455711249.png";
 import femsaLogo from "@assets/logo-femsa_1769455714789.png";
@@ -49,7 +49,7 @@ export default function SalesTeamsEg() {
       {/* SDR Command Demo */}
       <section className="pb-16 px-8 -mt-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-5xl mx-auto h-[600px] md:h-[520px] overflow-hidden">
-          <SDRCommandMockup />
+          <SDRCommandMockupEg />
         </div>
       </section>
 
@@ -118,7 +118,7 @@ export default function SalesTeamsEg() {
             </p>
           </div>
 
-          <SalesActionPanel />
+          <SalesActionPanelEg />
         </div>
       </section>
 

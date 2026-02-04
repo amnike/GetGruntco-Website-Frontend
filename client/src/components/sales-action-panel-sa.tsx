@@ -1,0 +1,176 @@
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { CheckCircle2, X, DollarSign, Users, MessageSquare, TrendingUp, CreditCard, Percent } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+type ActionCard = {
+  id: string;
+  type: "payment" | "discount" | "handoff";
+  title: string;
+  subtitle: string;
+  details: string[];
+  primaryAction: string;
+  secondaryAction: string;
+  icon: typeof DollarSign;
+  color: string;
+  bgColor: string;
+};
+
+const actionCards: ActionCard[] = [
+  {
+    id: "1",
+    type: "payment",
+    title: "٢٣ عميل جاهزين للشراء",
+    subtitle: "حملة: إطلاق السماعات اللاسلكية",
+    details: [
+      "ليلى م. — ٩٩ ر.س (جاهز للدفع)",
+      "جيمس ك. — ٩٩ ر.س (جاهز للدفع)",
+      "ماريا س. — ٩٩ ر.س (جاهز للدفع)",
+      "+ ٢٠ ثاني..."
+    ],
+    primaryAction: "ارسل روابط الدفع",
+    secondaryAction: "راجع كل واحد",
+    icon: CreditCard,
+    color: "text-emerald-700",
+    bgColor: "bg-emerald-50",
+  },
+  {
+    id: "2",
+    type: "discount",
+    title: "١٨ عميل يحتاجون دفعة",
+    subtitle: "محادثات متوقفة — حساسية للسعر متكشفة",
+    details: [
+      "التوصية: اعرض خصم لحد ٥٪",
+      "الاستراتيجية: ابدأ بـ ٢٪، زود لو لزم",
+      "معدل الإغلاق المتوقع: ٧٠٪ مع الخصم"
+    ],
+    primaryAction: "وافق على استراتيجية الخصم",
+    secondaryAction: "حدد حدود مخصصة",
+    icon: Percent,
+    color: "text-amber-700",
+    bgColor: "bg-amber-50",
+  },
+  {
+    id: "3",
+    type: "handoff",
+    title: "٣ عملاء كبار يبون مكالمة",
+    subtitle: "استفسارات مؤسسية — متطلبات معقدة",
+    details: [
+      "شركة أكمي — ٥٠٠ وحدة، براندينج مخصص",
+      "تك ستارت — ٢٠٠ وحدة، سؤال عن API",
+      "جلوبال فيرم — ١٠٠٠ وحدة، تسعير بالكمية"
+    ],
+    primaryAction: "تولى المحادثة",
+    secondaryAction: "حدد مواعيد مكالمات",
+    icon: Users,
+    color: "text-blue-700",
+    bgColor: "bg-blue-50",
+  },
+];
+
+export function SalesActionPanelSa() {
+  const [activeCard, setActiveCard] = useState(0);
+  const [approved, setApproved] = useState<string[]>([]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveCard(prev => (prev + 1) % actionCards.length);
+    }, 6000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleApprove = (id: string) => {
+    setApproved(prev => [...prev, id]);
+    setTimeout(() => {
+      setApproved(prev => prev.filter(i => i !== id));
+    }, 2000);
+  };
+
+  return (
+    <div className="grid lg:grid-cols-3 gap-6" dir="rtl">
+      {actionCards.map((card, idx) => {
+        const Icon = card.icon;
+        const isActive = idx === activeCard;
+        const isApproved = approved.includes(card.id);
+
+        return (
+          <motion.div
+            key={card.id}
+            className={`bg-white rounded-2xl p-6 border-2 transition-all cursor-pointer ${
+              isActive ? "border-gray-300 shadow-lg" : "border-gray-100"
+            }`}
+            onClick={() => setActiveCard(idx)}
+            animate={{
+              scale: isActive ? 1.02 : 1,
+            }}
+          >
+            <div className="flex items-start justify-between mb-4">
+              <div className={`w-10 h-10 rounded-xl ${card.bgColor} flex items-center justify-center`}>
+                <Icon className={`w-5 h-5 ${card.color}`} />
+              </div>
+              {isApproved && (
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  className="flex items-center gap-1 text-emerald-600 text-sm"
+                >
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>تم!</span>
+                </motion.div>
+              )}
+            </div>
+
+            <h3 className="font-semibold text-gray-900 mb-1">{card.title}</h3>
+            <p className="text-sm text-gray-500 mb-4">{card.subtitle}</p>
+
+            <AnimatePresence>
+              {isActive && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="space-y-2 mb-4"
+                >
+                  {card.details.map((detail, i) => (
+                    <motion.p
+                      key={i}
+                      initial={{ opacity: 0, x: 10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.1 }}
+                      className="text-sm text-gray-600 flex items-start gap-2"
+                    >
+                      <span className="text-gray-400">•</span>
+                      {detail}
+                    </motion.p>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <div className="flex gap-2">
+              <Button
+                size="sm"
+                className="flex-1 bg-gray-900 hover:bg-gray-800 text-white text-xs"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleApprove(card.id);
+                }}
+                disabled={isApproved}
+              >
+                {isApproved ? "تم!" : card.primaryAction}
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                className="text-xs border-gray-200 text-gray-600"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {card.secondaryAction}
+              </Button>
+            </div>
+          </motion.div>
+        );
+      })}
+    </div>
+  );
+}
