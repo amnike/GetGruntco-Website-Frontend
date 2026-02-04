@@ -62,7 +62,7 @@ export default function LandingV2() {
             <div className="hidden md:flex items-center space-x-8">
               <button onClick={scrollToDemo} className="text-gray-600 hover:text-gray-900">Demo</button>
               <button onClick={scrollToPricing} className="text-gray-600 hover:text-gray-900">Pricing</button>
-              <Button onClick={scrollToPricing} className="bg-orange-500 hover:bg-orange-600">
+              <Button onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'} className="bg-orange-500 hover:bg-orange-600">
                 Get Started
               </Button>
             </div>
@@ -701,7 +701,7 @@ export default function LandingV2() {
                       <span>Menu Q&A</span>
                     </li>
                   </ul>
-                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.open('/checkout-v2?plan=restaurant-starter', '_blank')}>
+                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}>
                     Start Free Trial
                   </Button>
                 </div>
@@ -738,7 +738,7 @@ export default function LandingV2() {
                       <span>Analytics dashboard</span>
                     </li>
                   </ul>
-                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.open('/checkout-v2?plan=restaurant-pro', '_blank')}>
+                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}>
                     Start Free Trial
                   </Button>
                 </div>
@@ -772,7 +772,7 @@ export default function LandingV2() {
                       <span>White-label option</span>
                     </li>
                   </ul>
-                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.open('/checkout-v2?plan=restaurant-enterprise', '_blank')}>
+                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}>
                     Contact Sales
                   </Button>
                 </div>
@@ -870,7 +870,7 @@ export default function LandingV2() {
             </div>
             <div>
               <h3 className="font-semibold mb-4">Get Started</h3>
-              <Button onClick={scrollToPricing} className="bg-orange-500 hover:bg-orange-600 text-white">
+              <Button onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'} className="bg-orange-500 hover:bg-orange-600 text-white">
                 Start Free Trial
               </Button>
             </div>

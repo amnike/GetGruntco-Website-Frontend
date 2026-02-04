@@ -266,12 +266,10 @@ export default function ProductSales() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
-            <Link href="/checkout">
-              <Button size="lg" className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-6 text-lg rounded-full">
-                Get Started Free
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-            </Link>
+            <Button size="lg" onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'} className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-6 text-lg rounded-full">
+              Get Started Free
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </Button>
           </motion.div>
         </div>
       </section>
@@ -333,12 +331,10 @@ export default function ProductSales() {
             viewport={{ once: true }}
             className="text-center mt-12"
           >
-            <Link href="/checkout">
-              <Button variant="outline" size="lg" className="rounded-full hover:bg-gray-100 hover:text-gray-900">
-                Start Your Free Trial
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
-            </Link>
+            <Button variant="outline" size="lg" onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'} className="rounded-full hover:bg-gray-100 hover:text-gray-900">
+              Start Your Free Trial
+              <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
           </motion.div>
         </div>
       </section>

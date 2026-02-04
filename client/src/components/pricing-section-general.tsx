@@ -22,7 +22,7 @@ export function PricingSectionGeneral() {
         "Dashboard analytics"
       ],
       cta: "Start Free Trial",
-      checkout: "/checkout-v2?plan=starter"
+      checkout: "https://app.trygrunt.co/login?tab=signup"
     },
     {
       name: "Professional", 
@@ -40,7 +40,7 @@ export function PricingSectionGeneral() {
         "Analytics dashboard"
       ],
       cta: "Start Free Trial",
-      checkout: "/checkout-v2?plan=professional"
+      checkout: "https://app.trygrunt.co/login?tab=signup"
     },
     {
       name: "Enterprise",
@@ -59,7 +59,7 @@ export function PricingSectionGeneral() {
         "Multiple team seats"
       ],
       cta: "Contact Sales",
-      checkout: "/checkout-v2?plan=enterprise"
+      checkout: "https://app.trygrunt.co/login?tab=signup"
     }
   ];
 

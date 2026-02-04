@@ -22,15 +22,14 @@ export default function MarketingTeamsEg() {
             التسويق التقليدي تجربة وخطأ. شغّل حملة، واتمنى تنجح. ابني ميزة، واتمنى الناس تستخدمها. ماذا لو تقدر ببساطة... تسأل الكل؟
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Link href="/eg/checkout">
-              <Button 
-                size="lg" 
-                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
-              >
-                <ArrowLeft className="ml-2 h-4 w-4" />
-                ابدأ التحدث مع العملاء
-              </Button>
-            </Link>
+            <Button 
+              size="lg" 
+              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+            >
+              <ArrowLeft className="ml-2 h-4 w-4" />
+              ابدأ التحدث مع العملاء
+            </Button>
             <Button 
               size="lg" 
               variant="outline"
@@ -246,15 +245,14 @@ export default function MarketingTeamsEg() {
             ابدأ تجمع رؤى حقيقية من العملاء الحقيقيين بتوعك النهارده.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/eg/checkout">
-              <Button 
-                size="lg" 
-                className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8"
-              >
-                <ArrowLeft className="ml-2 h-4 w-4" />
-                ابدأ الآن
-              </Button>
-            </Link>
+            <Button 
+              size="lg" 
+              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8"
+            >
+              <ArrowLeft className="ml-2 h-4 w-4" />
+              ابدأ الآن
+            </Button>
             <Link href="/eg/marketing/use-cases">
               <Button 
                 size="lg" 

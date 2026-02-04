@@ -294,15 +294,14 @@ export default function ProductSDREg() {
               Grunt بيعمل محادثات حقيقية مع العملاء المحتملين عشان يفهم احتياجاتهم ويأهلهم بناءً على معاييرك.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/eg/checkout">
-                <Button 
-                  size="lg" 
-                  className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
-                >
-                  <ArrowLeft className="ml-2 h-4 w-4" />
-                  ابدأ التأهيل
-                </Button>
-              </Link>
+              <Button 
+                size="lg" 
+                onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+              >
+                <ArrowLeft className="ml-2 h-4 w-4" />
+                ابدأ التأهيل
+              </Button>
               <Link href="/eg/sales/how-it-works">
                 <Button 
                   size="lg" 
@@ -343,15 +342,14 @@ export default function ProductSDREg() {
             <p className="text-blue-100 mb-8 max-w-2xl mx-auto">
               ابدأ في تحويل قائمة العملاء المحتملين لعملاء مؤهلين النهارده.
             </p>
-            <Link href="/eg/checkout">
-              <Button 
-                size="lg" 
-                className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8"
-              >
-                <ArrowLeft className="ml-2 h-4 w-4" />
-                ابدأ الآن
-              </Button>
-            </Link>
+            <Button 
+              size="lg" 
+              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8"
+            >
+              <ArrowLeft className="ml-2 h-4 w-4" />
+              ابدأ الآن
+            </Button>
           </div>
         </section>
       </main>

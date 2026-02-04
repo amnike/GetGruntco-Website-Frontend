@@ -122,7 +122,7 @@ export function PricingSection() {
                 ) : (
                   <Button 
                     variant={plan.variant as any}
-                    onClick={() => navigate(`/checkout?plan=${plan.titleKey}`)}
+                    onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
                     className={`w-full py-3 font-semibold transition-colors duration-200 ${
                       plan.variant === 'default' 
                         ? 'bg-primary text-white hover:bg-primary-dark' 

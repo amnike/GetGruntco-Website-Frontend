@@ -268,15 +268,14 @@ export default function ProductResearchEg() {
               Grunt بيعمل محادثات حقيقية مع آلاف العملاء عشان يجيبلك رؤى مش هتلاقيها في أي استبيان.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/eg/checkout">
-                <Button 
-                  size="lg" 
-                  className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
-                >
-                  <ArrowLeft className="ml-2 h-4 w-4" />
-                  ابدأ البحث
-                </Button>
-              </Link>
+              <Button 
+                size="lg" 
+                onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+              >
+                <ArrowLeft className="ml-2 h-4 w-4" />
+                ابدأ البحث
+              </Button>
               <Link href="/eg/marketing/how-it-works">
                 <Button 
                   size="lg" 
@@ -317,15 +316,14 @@ export default function ProductResearchEg() {
             <p className="text-purple-100 mb-8 max-w-2xl mx-auto">
               ابدأ في جمع رؤى حقيقية من العملاء الحقيقيين النهارده.
             </p>
-            <Link href="/eg/checkout">
-              <Button 
-                size="lg" 
-                className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8"
-              >
-                <ArrowLeft className="ml-2 h-4 w-4" />
-                ابدأ الآن
-              </Button>
-            </Link>
+            <Button 
+              size="lg" 
+              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8"
+            >
+              <ArrowLeft className="ml-2 h-4 w-4" />
+              ابدأ الآن
+            </Button>
           </div>
         </section>
       </main>

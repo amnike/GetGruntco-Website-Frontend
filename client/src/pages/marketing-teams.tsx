@@ -23,15 +23,14 @@ export default function MarketingTeams() {
             Traditional marketing is trial and error. Run a campaign, hope it lands. Build a feature, hope people use it. What if you could just... ask everyone?
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Link href="/checkout">
-              <Button 
-                size="lg" 
-                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
-              >
-                Start talking to customers
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </Link>
+            <Button 
+              size="lg" 
+              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+            >
+              Start talking to customers
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
             <Button 
               size="lg" 
               variant="outline"
@@ -392,15 +391,14 @@ export default function MarketingTeams() {
             Your customers have the answers. You just need to ask them—all of them.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/checkout">
-              <Button 
-                size="lg" 
-                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
-              >
-                Start talking to customers
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </Link>
+            <Button 
+              size="lg" 
+              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+            >
+              Start talking to customers
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
           </div>
         </div>
       </section>
