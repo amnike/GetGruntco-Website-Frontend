@@ -43,15 +43,14 @@ export default function SalesResearch() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <ConsultationModal>
-              <Button 
-                size="lg"
-                className="bg-gray-900 hover:bg-gray-800 text-white font-medium px-8 py-6 text-base rounded-full inline-flex items-center gap-2"
-              >
-                Start building for free
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </ConsultationModal>
+            <Button 
+              size="lg"
+              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              className="bg-gray-900 hover:bg-gray-800 text-white font-medium px-8 py-6 text-base rounded-full inline-flex items-center gap-2"
+            >
+              Start building for free
+              <ArrowRight className="w-4 h-4" />
+            </Button>
             <Button 
               size="lg"
               variant="outline"
@@ -455,15 +454,14 @@ export default function SalesResearch() {
           <p className="text-lg text-gray-400 mb-10 max-w-xl mx-auto">
             Join the teams using Grunt to unlock customer insights at scale.
           </p>
-          <ConsultationModal>
-            <Button 
-              size="lg"
-              className="bg-white hover:bg-gray-100 text-gray-900 font-medium px-10 py-6 text-lg rounded-full"
-            >
-              Start building for free
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
-          </ConsultationModal>
+          <Button 
+            size="lg"
+            onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+            className="bg-white hover:bg-gray-100 text-gray-900 font-medium px-10 py-6 text-lg rounded-full"
+          >
+            Start building for free
+            <ArrowRight className="w-5 h-5 ml-2" />
+          </Button>
         </div>
       </section>
 

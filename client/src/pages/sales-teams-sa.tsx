@@ -26,15 +26,14 @@ export default function SalesTeamsSa() {
             شغّل حملات SDR ذكية على نطاق واسع عبر واتساب وSMS وإنستقرام. لقى العملاء الجاهزين للشراء المختبيين في قائمة العملاء المحتملين حقتك.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Link href="/sa/checkout">
-              <Button 
-                size="lg" 
-                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
-              >
-                <ArrowLeft className="ml-2 h-4 w-4" />
-                ابدأ البناء مجاناً
-              </Button>
-            </Link>
+            <Button 
+              size="lg" 
+              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+            >
+              <ArrowLeft className="ml-2 h-4 w-4" />
+              ابدأ البناء مجاناً
+            </Button>
             <Button 
               size="lg" 
               variant="outline"
