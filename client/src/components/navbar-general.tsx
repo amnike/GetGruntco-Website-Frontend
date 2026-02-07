@@ -162,6 +162,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               )}
             </div>
 
+            {/* For E-Commerce */}
+            <Link href="/ecommerce" className="text-gray-700 hover:text-gray-900 font-medium">
+              For E-Commerce
+            </Link>
+
             {/* Case Studies */}
             <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
               Case Studies
@@ -281,6 +286,16 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 </div>
               )}
             </div>
+
+            {/* For E-Commerce */}
+            <Link 
+              href="/ecommerce" 
+              className="flex items-center justify-between py-4 border-b border-gray-100"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <span className="text-2xl font-semibold text-gray-900">For E-Commerce</span>
+              <ChevronRight className="w-5 h-5 text-gray-400" />
+            </Link>
 
             {/* Case Studies */}
             <Link 

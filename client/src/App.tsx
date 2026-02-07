@@ -71,6 +71,7 @@ import Marketplace from "@/pages/marketplace";
 import ProductResearch from "@/pages/product-research";
 import ProductSales from "@/pages/product-sales";
 import ProductSDR from "@/pages/product-sdr";
+import Ecommerce from "@/pages/ecommerce";
 import SalesResearchEg from "@/pages/sales-research-eg";
 import SalesResearchSa from "@/pages/sales-research-sa";
 import SalesTeamsEg from "@/pages/sales-teams-eg";
@@ -192,6 +193,7 @@ function Router() {
       <Route path="/product/research" component={ProductResearch} />
       <Route path="/product/sales" component={ProductSales} />
       <Route path="/product/sdr" component={ProductSDR} />
+      <Route path="/ecommerce" component={Ecommerce} />
       {/* Free Tools - English */}
       <Route path="/tools" component={ToolsPage} />
       <Route path="/tools/cold-email" component={ColdEmailGenerator} />

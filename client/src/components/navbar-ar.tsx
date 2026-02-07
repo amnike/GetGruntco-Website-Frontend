@@ -33,6 +33,7 @@ const translations = {
     integrations: "التكاملات",
     theDifference: "الفرق",
     theDifferenceDesc: "ليه Grunt مختلف عن باقي الأدوات",
+    forEcommerce: "للتجارة الإلكترونية",
   },
   sa: {
     forSalesTeams: "لفرق المبيعات",
@@ -56,6 +57,7 @@ const translations = {
     integrations: "التكاملات",
     theDifference: "الفرق",
     theDifferenceDesc: "ليش Grunt مختلف عن باقي الأدوات",
+    forEcommerce: "للتجارة الإلكترونية",
   }
 };
 
@@ -220,6 +222,11 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
               )}
             </div>
 
+            {/* For E-Commerce */}
+            <Link href="/ecommerce" className="text-gray-700 hover:text-gray-900 font-medium">
+              {t.forEcommerce}
+            </Link>
+
             {/* Case Studies */}
             <Link href={`${prefix}/case-studies`} className="text-gray-700 hover:text-gray-900 font-medium">
               {t.caseStudies}
@@ -342,6 +349,16 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
                 </div>
               )}
             </div>
+
+            {/* For E-Commerce */}
+            <Link 
+              href="/ecommerce" 
+              className="flex items-center justify-between py-4 border-b border-gray-100"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <span className="text-2xl font-semibold text-gray-900">{t.forEcommerce}</span>
+              <ChevronLeft className="w-5 h-5 text-gray-400" />
+            </Link>
 
             {/* Case Studies */}
             <Link 

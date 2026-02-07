@@ -1,0 +1,546 @@
+import { Navbar } from "@/components/navbar-general";
+import { FooterGeneral } from "@/components/footer-general";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target } from "lucide-react";
+import { useState, useEffect } from "react";
+
+function BehaviorAnalysisMockup() {
+  const [activeStep, setActiveStep] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % 4);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const steps = [
+    { time: "0:00 – 0:03", action: "Landed on product page", detail: "Scrolled past hero image quickly", color: "bg-gray-100", icon: Eye },
+    { time: "0:03 – 0:11", action: "Hovered on price for 8 seconds", detail: "Mouse lingered on $299 — price concern signal", color: "bg-amber-50", icon: DollarSign },
+    { time: "0:11 – 0:22", action: "Scrolled to reviews, re-read twice", detail: "Looking for social proof to justify purchase", color: "bg-blue-50", icon: Search },
+    { time: "0:22 – 0:25", action: "Mouse shot to top — bounced", detail: "Didn't find enough conviction to buy", color: "bg-red-50", icon: AlertTriangle },
+  ];
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
+      <div className="flex items-center justify-between mb-5">
+        <div className="flex items-center gap-2">
+          <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+          <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Live Session Analysis</span>
+        </div>
+        <span className="text-xs text-gray-400">Visitor #4,291</span>
+      </div>
+
+      <div className="space-y-3">
+        {steps.map((step, i) => (
+          <div
+            key={i}
+            className={`rounded-xl p-3.5 transition-all duration-500 border ${
+              i === activeStep ? `${step.color} border-gray-300 shadow-sm` : 'bg-gray-50/50 border-transparent opacity-60'
+            }`}
+          >
+            <div className="flex items-start gap-3">
+              <div className={`flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center ${
+                i === activeStep ? 'bg-gray-900 text-white' : 'bg-gray-200 text-gray-500'
+              }`}>
+                <step.icon className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 mb-0.5">
+                  <span className="text-xs text-gray-400 font-mono">{step.time}</span>
+                </div>
+                <p className="font-medium text-sm text-gray-900">{step.action}</p>
+                <p className="text-xs text-gray-500 mt-0.5">{step.detail}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DiagnosisReportMockup() {
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
+      <div className="flex items-center gap-2 mb-5">
+        <Brain className="w-5 h-5 text-purple-600" />
+        <span className="text-sm font-semibold text-gray-900">AI Diagnosis Report</span>
+      </div>
+
+      <div className="bg-purple-50 rounded-xl p-4 mb-5 border border-purple-100">
+        <p className="text-sm font-medium text-purple-900 mb-1">Primary Finding</p>
+        <p className="text-sm text-purple-700">
+          Price is showing before your value proposition. Visitors see $299 before understanding why it's worth it.
+        </p>
+      </div>
+
+      <div className="space-y-4">
+        <div>
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Conversion Blockers</span>
+          </div>
+          <div className="space-y-2">
+            <div className="flex items-center gap-3">
+              <div className="w-full bg-gray-100 rounded-full h-2">
+                <div className="bg-red-500 h-2 rounded-full" style={{ width: '78%' }}></div>
+              </div>
+              <span className="text-xs text-gray-600 whitespace-nowrap">Price concern 78%</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-full bg-gray-100 rounded-full h-2">
+                <div className="bg-amber-500 h-2 rounded-full" style={{ width: '62%' }}></div>
+              </div>
+              <span className="text-xs text-gray-600 whitespace-nowrap">Low social proof 62%</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-full bg-gray-100 rounded-full h-2">
+                <div className="bg-blue-500 h-2 rounded-full" style={{ width: '41%' }}></div>
+              </div>
+              <span className="text-xs text-gray-600 whitespace-nowrap">Unclear value prop 41%</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-100 pt-4">
+          <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Recommended Fixes</p>
+          <div className="space-y-2">
+            <div className="flex items-start gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 flex-shrink-0"></div>
+              <p className="text-sm text-gray-700">Move price below benefits section</p>
+            </div>
+            <div className="flex items-start gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 flex-shrink-0"></div>
+              <p className="text-sm text-gray-700">Add 15+ reviews (3 isn't enough for $299)</p>
+            </div>
+            <div className="flex items-start gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 flex-shrink-0"></div>
+              <p className="text-sm text-gray-700">Add comparison table vs. competitors</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function HeatmapVsDetectiveMockup() {
+  return (
+    <div className="grid md:grid-cols-2 gap-6">
+      <div className="bg-white rounded-2xl border border-red-200 p-5 sm:p-6">
+        <div className="flex items-center gap-2 mb-4">
+          <div className="w-8 h-8 rounded-lg bg-red-100 flex items-center justify-center">
+            <Eye className="w-4 h-4 text-red-600" />
+          </div>
+          <div>
+            <p className="font-semibold text-sm text-gray-900">Traditional Tools</p>
+            <p className="text-xs text-gray-500">Hotjar, Clarity, GA4</p>
+          </div>
+        </div>
+        <div className="space-y-3 mb-4">
+          <div className="bg-red-50 rounded-lg p-3">
+            <p className="text-sm text-gray-700">"100 people left the page"</p>
+          </div>
+          <div className="bg-red-50 rounded-lg p-3">
+            <p className="text-sm text-gray-700">"Average session: 23 seconds"</p>
+          </div>
+          <div className="bg-red-50 rounded-lg p-3">
+            <p className="text-sm text-gray-700">"Bounce rate: 67%"</p>
+          </div>
+        </div>
+        <div className="bg-gray-50 rounded-lg p-3 border border-dashed border-gray-300">
+          <p className="text-xs text-gray-500 text-center italic">You know WHAT happened. You're still guessing WHY.</p>
+        </div>
+      </div>
+
+      <div className="bg-white rounded-2xl border border-emerald-200 p-5 sm:p-6">
+        <div className="flex items-center gap-2 mb-4">
+          <div className="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
+            <Brain className="w-4 h-4 text-emerald-600" />
+          </div>
+          <div>
+            <p className="font-semibold text-sm text-gray-900">Grunt AI Detective</p>
+            <p className="text-xs text-gray-500">Behavior diagnosis engine</p>
+          </div>
+        </div>
+        <div className="space-y-3 mb-4">
+          <div className="bg-emerald-50 rounded-lg p-3">
+            <p className="text-sm text-gray-700">"Price concern — 78% hovered on price 5s+"</p>
+          </div>
+          <div className="bg-emerald-50 rounded-lg p-3">
+            <p className="text-sm text-gray-700">"Low social proof — jumped to reviews, found only 3"</p>
+          </div>
+          <div className="bg-emerald-50 rounded-lg p-3">
+            <p className="text-sm text-gray-700">"Fix: move price below value prop, add 15+ reviews"</p>
+          </div>
+        </div>
+        <div className="bg-emerald-50 rounded-lg p-3 border border-emerald-200">
+          <p className="text-xs text-emerald-700 text-center font-medium">Not a guess. A diagnosis with evidence.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PageAnalysisMockup() {
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
+      <div className="flex items-center justify-between mb-5">
+        <div className="flex items-center gap-2">
+          <BarChart3 className="w-5 h-5 text-blue-600" />
+          <span className="text-sm font-semibold text-gray-900">Landing Page Intelligence</span>
+        </div>
+        <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium">Live</span>
+      </div>
+
+      <div className="grid grid-cols-3 gap-3 mb-5">
+        <div className="bg-gray-50 rounded-xl p-3 text-center">
+          <p className="text-2xl font-bold text-gray-900">2,847</p>
+          <p className="text-xs text-gray-500">Visitors analyzed</p>
+        </div>
+        <div className="bg-gray-50 rounded-xl p-3 text-center">
+          <p className="text-2xl font-bold text-red-600">67%</p>
+          <p className="text-xs text-gray-500">Bounce rate</p>
+        </div>
+        <div className="bg-gray-50 rounded-xl p-3 text-center">
+          <p className="text-2xl font-bold text-emerald-600">$18.4k</p>
+          <p className="text-xs text-gray-500">Revenue at risk</p>
+        </div>
+      </div>
+
+      <div className="border-t border-gray-100 pt-4">
+        <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">Top Issues by Impact</p>
+        <div className="space-y-3">
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-6 h-6 rounded-full bg-red-100 flex items-center justify-center">
+              <span className="text-xs font-bold text-red-600">1</span>
+            </div>
+            <div className="flex-1">
+              <p className="text-sm font-medium text-gray-900">Price shown before value established</p>
+              <p className="text-xs text-gray-500">Affects 412 visitors · $7.2k impact</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center">
+              <span className="text-xs font-bold text-amber-600">2</span>
+            </div>
+            <div className="flex-1">
+              <p className="text-sm font-medium text-gray-900">Only 3 reviews on a $299 product</p>
+              <p className="text-xs text-gray-500">Affects 289 visitors · $5.1k impact</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center">
+              <span className="text-xs font-bold text-blue-600">3</span>
+            </div>
+            <div className="flex-1">
+              <p className="text-sm font-medium text-gray-900">CTA button below the fold on mobile</p>
+              <p className="text-xs text-gray-500">Affects 198 visitors · $3.5k impact</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Ecommerce() {
+  return (
+    <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
+      <Navbar />
+      
+      {/* Hero Section */}
+      <section className="pt-32 pb-16 px-8">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For E-Commerce Teams</p>
+          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+            Stop watching recordings.
+            <span className="block text-gray-400 italic">Start getting answers.</span>
+          </h1>
+          <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+            You have heatmaps. You have session recordings. But you're still guessing WHY people leave without buying. We built the detective that tells you exactly what's broken and how to fix it.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+            <Button 
+              size="lg" 
+              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+            >
+              Diagnose my store
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+            <Button 
+              size="lg" 
+              variant="outline"
+              className="border-gray-300 text-gray-700 rounded-full px-8 bg-white hover:bg-gray-100"
+            >
+              See it in action
+            </Button>
+          </div>
+          
+          <div className="pt-6 border-t border-gray-200">
+            <p className="text-xs uppercase tracking-wider text-gray-400 mb-4">Works with your existing stack</p>
+            <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10 opacity-60">
+              <span className="text-gray-500 font-medium">Shopify</span>
+              <span className="text-gray-500 font-medium">WooCommerce</span>
+              <span className="text-gray-500 font-medium">BigCommerce</span>
+              <span className="text-gray-500 font-medium">Magento</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Live Behavior Analysis Mockup Section */}
+      <section className="py-12 px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div className="h-auto">
+              <BehaviorAnalysisMockup />
+            </div>
+            <div className="space-y-5">
+              <div>
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                  We read the micro-behaviors
+                </h2>
+                <p className="text-gray-600">
+                  Our AI watches what traditional analytics miss. Every hover, scroll pattern, and hesitation tells a story about buyer intent.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Hover duration on price elements</p>
+                    <p className="text-gray-600 text-sm">8 seconds on price = price concern. 2 seconds = just scanning.</p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Scroll-to-review patterns</p>
+                    <p className="text-gray-600 text-sm">Jumping straight to reviews means they need social proof to justify the purchase.</p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Exit velocity tracking</p>
+                    <p className="text-gray-600 text-sm">A slow scroll-up means losing interest. A mouse shot to the top means a decision was made.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Diagnosis Report Section */}
+      <section className="py-12 px-8 overflow-hidden" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-5xl mx-auto overflow-hidden">
+          <div className="grid lg:grid-cols-2 gap-10 items-center overflow-hidden">
+            <div className="space-y-5 lg:order-1">
+              <div>
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                  Not guesses. Diagnoses with evidence.
+                </h2>
+                <p className="text-gray-600">
+                  When your store spends $10k on ads and the landing page isn't converting, we don't just say "it's not working." We tell you exactly what's broken and how to fix it.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">1</div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">AI connects behavioral dots</p>
+                    <p className="text-gray-600 text-sm">Hover patterns + scroll sequences + exit behavior = a clear diagnosis.</p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">2</div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Quantified conversion blockers</p>
+                    <p className="text-gray-600 text-sm">Know exactly how many visitors are affected by each issue and the revenue impact.</p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">3</div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Actionable fix recommendations</p>
+                    <p className="text-gray-600 text-sm">Not "improve your page." Instead: "Move price below benefits, add 15+ reviews."</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="lg:order-2 min-w-0 overflow-hidden">
+              <DiagnosisReportMockup />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Problem Section - CCTV vs Detective */}
+      <section className="py-20 px-8 bg-white">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+            You have CCTV footage.
+            <span className="block text-gray-400 italic mt-1">You need a detective.</span>
+          </h2>
+          <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
+            Session recordings show you what happened. You watch 50 recordings thinking "maybe it's the price? maybe the page is confusing?" That's CCTV. We're the detective who solves the case.
+          </p>
+          
+          <HeatmapVsDetectiveMockup />
+        </div>
+      </section>
+
+      {/* Page Intelligence Mockup Section */}
+      <section className="py-12 px-8" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div className="space-y-5">
+              <div>
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                  Know exactly where your revenue is leaking
+                </h2>
+                <p className="text-gray-600">
+                  Every issue is ranked by how many visitors it affects and the dollar impact on your bottom line. No more guessing what to fix first.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
+                    <DollarSign className="w-6 h-6 text-red-700" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-900 mb-1">Revenue impact scoring</h3>
+                    <p className="text-gray-600 text-sm">Every issue shows the estimated revenue you're losing. Fix the biggest leaks first.</p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+                    <Target className="w-6 h-6 text-blue-700" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-900 mb-1">Visitor-level attribution</h3>
+                    <p className="text-gray-600 text-sm">See exactly how many visitors hit each blocker. From "67% bounce" to "412 people left because of price placement."</p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-4">
+                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center">
+                    <TrendingUp className="w-6 h-6 text-emerald-700" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-900 mb-1">Before/after tracking</h3>
+                    <p className="text-gray-600 text-sm">Implement the fixes. We track whether the behavior patterns change. Proof, not hope.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <PageAnalysisMockup />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="py-20 px-8 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+              From "it's not converting" to "here's exactly why"
+            </h2>
+          </div>
+
+          <div className="space-y-8">
+            <div className="flex gap-6 items-start">
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold">1</div>
+              <div>
+                <h3 className="font-semibold text-gray-900 mb-2">Connect your store</h3>
+                <p className="text-gray-600">One script tag on your site. Works with Shopify, WooCommerce, or any platform. Takes 2 minutes.</p>
+              </div>
+            </div>
+            
+            <div className="flex gap-6 items-start">
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold">2</div>
+              <div>
+                <h3 className="font-semibold text-gray-900 mb-2">AI observes every visitor</h3>
+                <p className="text-gray-600">Not just clicks and pageviews. Hover duration, scroll velocity, reading patterns, hesitation points, exit behavior — every micro-signal.</p>
+              </div>
+            </div>
+            
+            <div className="flex gap-6 items-start">
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold">3</div>
+              <div>
+                <h3 className="font-semibold text-gray-900 mb-2">Get your diagnosis report</h3>
+                <p className="text-gray-600">Within 48 hours, you get a ranked list of conversion blockers with evidence from real visitor behavior and specific recommendations to fix each one.</p>
+              </div>
+            </div>
+            
+            <div className="flex gap-6 items-start">
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold">4</div>
+              <div>
+                <h3 className="font-semibold text-gray-900 mb-2">Fix, measure, repeat</h3>
+                <p className="text-gray-600">Implement the fixes. The AI continues monitoring and tells you if the behavior patterns change. Track your improvements with hard data.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-16 px-8 bg-gray-900 text-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8 text-center">
+            <div>
+              <p className="text-4xl md:text-5xl font-serif mb-2">48hrs</p>
+              <p className="text-gray-400">to your first diagnosis<br /><span className="text-sm">(vs weeks of watching recordings)</span></p>
+            </div>
+            <div>
+              <p className="text-4xl md:text-5xl font-serif mb-2">3.2x</p>
+              <p className="text-gray-400">avg conversion lift<br /><span className="text-sm">(after implementing fixes)</span></p>
+            </div>
+            <div>
+              <p className="text-4xl md:text-5xl font-serif mb-2">$0</p>
+              <p className="text-gray-400">wasted on wrong fixes<br /><span className="text-sm">(because you know what's actually broken)</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+            Stop guessing. Start diagnosing.
+          </h2>
+          <p className="text-lg text-gray-600 mb-8">
+            Your visitors are telling you exactly why they're not buying. You just need someone who speaks their language — micro-behaviors.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button 
+              size="lg" 
+              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+            >
+              Diagnose my store
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <FooterGeneral />
+    </div>
+  );
+}
