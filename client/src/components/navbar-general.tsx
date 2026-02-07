@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronDown, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb, Wrench, BookOpen, Scale } from "lucide-react";
+import { MessageSquare, ChevronDown, ChevronRight, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb, Wrench, BookOpen, Scale } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface NavbarProps {
   onScrollToDemo?: () => void;
@@ -18,6 +18,15 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
   const [mobileSalesExpanded, setMobileSalesExpanded] = useState(false);
   const [mobileMarketingExpanded, setMobileMarketingExpanded] = useState(false);
   const [mobileResourcesExpanded, setMobileResourcesExpanded] = useState(false);
+
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [isMobileMenuOpen]);
 
   const handleDemoClick = () => {
     if (location === '/') {
@@ -190,110 +199,124 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu - Full Screen Overlay */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-200 shadow-lg">
-          <div className="px-4 py-3 space-y-3">
-            {/* For Sales Teams Mobile */}
-            <div>
+        <div className="md:hidden fixed inset-0 top-0 bg-white z-[100] overflow-y-auto">
+          <div className="flex justify-between items-center px-4 sm:px-6 py-4 border-b border-gray-100">
+            <div className="flex items-center space-x-2 sm:space-x-3">
+              <Link href="/" className="flex items-center space-x-2 sm:space-x-3" onClick={() => setIsMobileMenuOpen(false)}>
+                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center">
+                  <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
+                </div>
+                <span className="text-lg sm:text-xl font-bold text-gray-900">Grunt AI</span>
+              </Link>
+            </div>
+            <button
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="p-2 text-gray-700 hover:text-gray-900"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
+
+          <div className="px-6 pt-6 pb-8">
+            {/* For Sales Teams */}
+            <div className="border-b border-gray-100">
               <button 
                 onClick={() => setMobileSalesExpanded(!mobileSalesExpanded)}
-                className="flex items-center justify-between w-full py-2"
+                className="flex items-center justify-between w-full py-4"
               >
-                <div className="flex items-center gap-2 font-medium text-gray-900">
-                  <Users className="w-4 h-4 text-blue-600" />
-                  For Sales Teams
-                </div>
-                <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform ${mobileSalesExpanded ? 'rotate-180' : ''}`} />
+                <span className="text-2xl font-semibold text-gray-900">For Sales Teams</span>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${mobileSalesExpanded ? 'rotate-180' : ''}`} />
               </button>
               {mobileSalesExpanded && (
-                <div className="pl-6 space-y-2 pb-2">
-                  <Link href="/sales" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Eye className="w-4 h-4 text-blue-600" />
-                    Overview
+                <div className="pb-4 space-y-1">
+                  <Link href="/sales" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">Overview</div>
+                    <div className="text-sm text-gray-500 mt-0.5">Understand how Grunt helps sales teams find ready buyers</div>
                   </Link>
-                  <Link href="/sales/how-it-works" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Cog className="w-4 h-4 text-blue-600" />
-                    How It Works
+                  <Link href="/sales/how-it-works" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">How It Works</div>
+                    <div className="text-sm text-gray-500 mt-0.5">Step-by-step breakdown of the AI SDR process</div>
                   </Link>
-                  <Link href="/sales/use-cases" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Lightbulb className="w-4 h-4 text-blue-600" />
-                    Use Cases
+                  <Link href="/sales/use-cases" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">Use Cases</div>
+                    <div className="text-sm text-gray-500 mt-0.5">Real scenarios where sales teams use Grunt</div>
                   </Link>
-                  <Link href="/the-difference" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Scale className="w-4 h-4 text-blue-600" />
-                    The Difference
+                  <Link href="/the-difference" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">The Difference</div>
+                    <div className="text-sm text-gray-500 mt-0.5">How Grunt compares to automation tools</div>
                   </Link>
                 </div>
               )}
             </div>
 
-            {/* For Marketing Teams Mobile */}
-            <div>
+            {/* For Marketing Teams */}
+            <div className="border-b border-gray-100">
               <button 
                 onClick={() => setMobileMarketingExpanded(!mobileMarketingExpanded)}
-                className="flex items-center justify-between w-full py-2"
+                className="flex items-center justify-between w-full py-4"
               >
-                <div className="flex items-center gap-2 font-medium text-gray-900">
-                  <Megaphone className="w-4 h-4 text-purple-600" />
-                  For Marketing Teams
-                </div>
-                <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform ${mobileMarketingExpanded ? 'rotate-180' : ''}`} />
+                <span className="text-2xl font-semibold text-gray-900">For Marketing Teams</span>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${mobileMarketingExpanded ? 'rotate-180' : ''}`} />
               </button>
               {mobileMarketingExpanded && (
-                <div className="pl-6 space-y-2 pb-2">
-                  <Link href="/marketing" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Eye className="w-4 h-4 text-purple-600" />
-                    Overview
+                <div className="pb-4 space-y-1">
+                  <Link href="/marketing" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">Overview</div>
+                    <div className="text-sm text-gray-500 mt-0.5">Understand how Grunt helps marketing teams get real insights</div>
                   </Link>
-                  <Link href="/marketing/how-it-works" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Cog className="w-4 h-4 text-purple-600" />
-                    How It Works
+                  <Link href="/marketing/how-it-works" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">How It Works</div>
+                    <div className="text-sm text-gray-500 mt-0.5">Step-by-step breakdown of customer research automation</div>
                   </Link>
-                  <Link href="/marketing/use-cases" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Lightbulb className="w-4 h-4 text-purple-600" />
-                    Use Cases
+                  <Link href="/marketing/use-cases" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">Use Cases</div>
+                    <div className="text-sm text-gray-500 mt-0.5">Real scenarios where marketing teams use Grunt</div>
                   </Link>
-                  <Link href="/the-difference" className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Scale className="w-4 h-4 text-purple-600" />
-                    The Difference
+                  <Link href="/the-difference" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">The Difference</div>
+                    <div className="text-sm text-gray-500 mt-0.5">How Grunt compares to automation tools</div>
                   </Link>
                 </div>
               )}
             </div>
-            
+
+            {/* Case Studies */}
             <Link 
               href="/case-studies" 
-              className="block py-2 text-gray-700 font-medium"
+              className="flex items-center justify-between py-4 border-b border-gray-100"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Case Studies
+              <span className="text-2xl font-semibold text-gray-900">Case Studies</span>
+              <ChevronRight className="w-5 h-5 text-gray-400" />
             </Link>
 
-            {/* Free Tools Mobile */}
+            {/* Free Tools */}
             <Link 
               href="/tools" 
-              className="flex items-center gap-2 py-2 text-gray-700 font-medium"
+              className="flex items-center justify-between py-4 border-b border-gray-100"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <Wrench className="w-4 h-4 text-amber-600" />
-              Free Tools
+              <span className="text-2xl font-semibold text-gray-900">Free Tools</span>
+              <ChevronRight className="w-5 h-5 text-gray-400" />
             </Link>
-            
-            <Link 
-              href="/integrations" 
-              className="block py-2 text-gray-700 font-medium"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Integrations
-            </Link>
-            
-            <button
-              onClick={() => { window.location.href = 'https://app.trygrunt.co/login?tab=login'; setIsMobileMenuOpen(false); }}
-              className="block w-full text-left py-2 text-gray-700 font-medium"
-            >
-              Login
-            </button>
+
+            {/* Bottom CTA Buttons */}
+            <div className="mt-8 space-y-3">
+              <button
+                onClick={() => { window.location.href = 'https://app.trygrunt.co/login?tab=login'; setIsMobileMenuOpen(false); }}
+                className="w-full py-3.5 text-center font-semibold text-gray-900 border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors"
+              >
+                Login
+              </button>
+              <Button 
+                onClick={() => { window.location.href = 'https://app.trygrunt.co/login?tab=signup'; setIsMobileMenuOpen(false); }}
+                className="w-full py-3.5 h-auto text-center font-semibold bg-primary hover:bg-primary/90 text-white rounded-xl"
+              >
+                Get Started
+              </Button>
+            </div>
           </div>
         </div>
       )}

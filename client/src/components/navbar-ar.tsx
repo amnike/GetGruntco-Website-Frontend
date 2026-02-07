@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronDown, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb, Wrench, BookOpen, Scale } from "lucide-react";
+import { MessageSquare, ChevronDown, ChevronLeft, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb, Wrench, BookOpen, Scale } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface NavbarArProps {
   region: "eg" | "sa";
@@ -71,6 +71,15 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
 
   const t = translations[region];
   const prefix = `/${region}`;
+
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [isMobileMenuOpen]);
 
   const handleDemoClick = () => {
     if (location === prefix || location === `${prefix}/`) {
@@ -248,111 +257,127 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu - Full Screen Overlay */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-200 shadow-lg" dir="rtl">
-          <div className="px-4 py-3 space-y-3">
-            {/* For Sales Teams Mobile */}
-            <div>
+        <div className="md:hidden fixed inset-0 top-0 bg-white z-[100] overflow-y-auto" dir="rtl">
+          <div className="flex justify-between items-center px-4 sm:px-6 py-4 border-b border-gray-100">
+            <div className="flex items-center gap-2 sm:gap-3" dir="ltr">
+              <Link href={prefix} className="flex items-center gap-2 sm:gap-3" onClick={() => setIsMobileMenuOpen(false)}>
+                <div className="flex flex-col items-start leading-tight">
+                  <span className="text-lg sm:text-xl font-bold text-gray-900">جرَنت</span>
+                  <span className="text-[9px] sm:text-[10px] text-gray-400 font-medium -mt-1">Grunt</span>
+                </div>
+                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center">
+                  <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
+                </div>
+              </Link>
+            </div>
+            <button
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="p-2 text-gray-700 hover:text-gray-900"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
+
+          <div className="px-6 pt-6 pb-8">
+            {/* For Sales Teams */}
+            <div className="border-b border-gray-100">
               <button 
                 onClick={() => setMobileSalesExpanded(!mobileSalesExpanded)}
-                className="flex items-center justify-between w-full py-2"
+                className="flex items-center justify-between w-full py-4"
               >
-                <div className="flex items-center gap-2 font-medium text-gray-900">
-                  <Users className="w-4 h-4 text-blue-600" />
-                  {t.forSalesTeams}
-                </div>
-                <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform ${mobileSalesExpanded ? 'rotate-180' : ''}`} />
+                <span className="text-2xl font-semibold text-gray-900">{t.forSalesTeams}</span>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${mobileSalesExpanded ? 'rotate-180' : ''}`} />
               </button>
               {mobileSalesExpanded && (
-                <div className="pr-6 space-y-2 pb-2">
-                  <Link href={`${prefix}/sales`} className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Eye className="w-4 h-4 text-blue-600" />
-                    {t.overview}
+                <div className="pb-4 space-y-1">
+                  <Link href={`${prefix}/sales`} className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">{t.overview}</div>
+                    <div className="text-sm text-gray-500 mt-0.5">{t.salesOverviewDesc}</div>
                   </Link>
-                  <Link href={`${prefix}/sales/how-it-works`} className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Cog className="w-4 h-4 text-blue-600" />
-                    {t.howItWorks}
+                  <Link href={`${prefix}/sales/how-it-works`} className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">{t.howItWorks}</div>
+                    <div className="text-sm text-gray-500 mt-0.5">{t.salesHowDesc}</div>
                   </Link>
-                  <Link href={`${prefix}/sales/use-cases`} className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Lightbulb className="w-4 h-4 text-blue-600" />
-                    {t.useCases}
+                  <Link href={`${prefix}/sales/use-cases`} className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">{t.useCases}</div>
+                    <div className="text-sm text-gray-500 mt-0.5">{t.salesUseCasesDesc}</div>
                   </Link>
-                  <Link href={`${prefix}/the-difference`} className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Scale className="w-4 h-4 text-blue-600" />
-                    {t.theDifference}
+                  <Link href={`${prefix}/the-difference`} className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">{t.theDifference}</div>
+                    <div className="text-sm text-gray-500 mt-0.5">{t.theDifferenceDesc}</div>
                   </Link>
                 </div>
               )}
             </div>
 
-            {/* For Marketing Teams Mobile */}
-            <div>
+            {/* For Marketing Teams */}
+            <div className="border-b border-gray-100">
               <button 
                 onClick={() => setMobileMarketingExpanded(!mobileMarketingExpanded)}
-                className="flex items-center justify-between w-full py-2"
+                className="flex items-center justify-between w-full py-4"
               >
-                <div className="flex items-center gap-2 font-medium text-gray-900">
-                  <Megaphone className="w-4 h-4 text-purple-600" />
-                  {t.forMarketingTeams}
-                </div>
-                <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform ${mobileMarketingExpanded ? 'rotate-180' : ''}`} />
+                <span className="text-2xl font-semibold text-gray-900">{t.forMarketingTeams}</span>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${mobileMarketingExpanded ? 'rotate-180' : ''}`} />
               </button>
               {mobileMarketingExpanded && (
-                <div className="pr-6 space-y-2 pb-2">
-                  <Link href={`${prefix}/marketing`} className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Eye className="w-4 h-4 text-purple-600" />
-                    {t.overview}
+                <div className="pb-4 space-y-1">
+                  <Link href={`${prefix}/marketing`} className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">{t.overview}</div>
+                    <div className="text-sm text-gray-500 mt-0.5">{t.marketingOverviewDesc}</div>
                   </Link>
-                  <Link href={`${prefix}/marketing/how-it-works`} className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Cog className="w-4 h-4 text-purple-600" />
-                    {t.howItWorks}
+                  <Link href={`${prefix}/marketing/how-it-works`} className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">{t.howItWorks}</div>
+                    <div className="text-sm text-gray-500 mt-0.5">{t.marketingHowDesc}</div>
                   </Link>
-                  <Link href={`${prefix}/marketing/use-cases`} className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Lightbulb className="w-4 h-4 text-purple-600" />
-                    {t.useCases}
+                  <Link href={`${prefix}/marketing/use-cases`} className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">{t.useCases}</div>
+                    <div className="text-sm text-gray-500 mt-0.5">{t.marketingUseCasesDesc}</div>
                   </Link>
-                  <Link href={`${prefix}/the-difference`} className="flex items-center gap-2 py-2 text-sm text-gray-600" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Scale className="w-4 h-4 text-purple-600" />
-                    {t.theDifference}
+                  <Link href={`${prefix}/the-difference`} className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <div className="font-semibold text-base text-gray-900">{t.theDifference}</div>
+                    <div className="text-sm text-gray-500 mt-0.5">{t.theDifferenceDesc}</div>
                   </Link>
                 </div>
               )}
             </div>
-            
+
+            {/* Case Studies */}
             <Link 
               href={`${prefix}/case-studies`} 
-              className="block py-2 text-gray-700 font-medium"
+              className="flex items-center justify-between py-4 border-b border-gray-100"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              {t.caseStudies}
+              <span className="text-2xl font-semibold text-gray-900">{t.caseStudies}</span>
+              <ChevronLeft className="w-5 h-5 text-gray-400" />
             </Link>
 
-            {/* Resources Mobile */}
-            {/* Free Tools Mobile */}
+            {/* Free Tools */}
             <Link 
               href={`${prefix}/tools`} 
-              className="flex items-center gap-2 py-2 text-gray-700 font-medium"
+              className="flex items-center justify-between py-4 border-b border-gray-100"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <Wrench className="w-4 h-4 text-amber-600" />
-              {t.freeTools}
+              <span className="text-2xl font-semibold text-gray-900">{t.freeTools}</span>
+              <ChevronLeft className="w-5 h-5 text-gray-400" />
             </Link>
-            
-            <Link 
-              href={`${prefix}/integrations`} 
-              className="block py-2 text-gray-700 font-medium"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {t.integrations}
-            </Link>
-            
-            <button
-              onClick={() => { window.location.href = 'https://app.trygrunt.co/login?tab=login'; setIsMobileMenuOpen(false); }}
-              className="block w-full text-right py-2 text-gray-700 font-medium"
-            >
-              {t.login}
-            </button>
+
+            {/* Bottom CTA Buttons */}
+            <div className="mt-8 space-y-3">
+              <button
+                onClick={() => { window.location.href = 'https://app.trygrunt.co/login?tab=login'; setIsMobileMenuOpen(false); }}
+                className="w-full py-3.5 text-center font-semibold text-gray-900 border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors"
+              >
+                {t.login}
+              </button>
+              <Button 
+                onClick={() => { window.location.href = 'https://app.trygrunt.co/login?tab=signup'; setIsMobileMenuOpen(false); }}
+                className="w-full py-3.5 h-auto text-center font-semibold bg-primary hover:bg-primary/90 text-white rounded-xl"
+              >
+                {t.getStarted}
+              </Button>
+            </div>
           </div>
         </div>
       )}
