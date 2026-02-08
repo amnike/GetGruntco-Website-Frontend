@@ -92,10 +92,14 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
   };
 
   return (
-    <header className="bg-white shadow-sm fixed top-0 left-0 right-0 z-50" dir="rtl">
+    <header 
+      className="bg-white shadow-sm fixed top-0 left-0 right-0 z-50" 
+      dir="rtl"
+      onMouseLeave={() => setIsSolutionsDropdownOpen(false)}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
-          {/* Logo - Right side for RTL (appears first in source, renders on right due to dir=rtl) */}
+          {/* Logo - Right side for RTL */}
           <div className="flex items-center gap-2 sm:gap-3" dir="ltr">
             <Link href={prefix} className="flex items-center gap-2 sm:gap-3">
               <div className="flex flex-col items-start leading-tight">
@@ -110,94 +114,14 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
           
           {/* Navigation - Center */}
           <div className="hidden md:flex items-center gap-6">
-            {/* Solutions Mega Dropdown */}
+            {/* Solutions Mega Dropdown Trigger */}
             <div 
-              className="relative"
               onMouseEnter={() => setIsSolutionsDropdownOpen(true)}
-              onMouseLeave={() => setIsSolutionsDropdownOpen(false)}
             >
               <button className="flex items-center space-x-1 space-x-reverse text-gray-700 hover:text-gray-900 font-medium">
                 <span>{t.solutions}</span>
                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isSolutionsDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
-              
-              {isSolutionsDropdownOpen && (
-                <div className="absolute top-full right-0 bg-white rounded-xl shadow-lg border border-gray-200 py-6 px-6 z-50" style={{ width: '720px' }}>
-                  <div className="grid grid-cols-3 gap-6">
-                    {/* For Sales Teams Column */}
-                    <div>
-                      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-100">
-                        <div className="w-7 h-7 bg-blue-100 rounded-lg flex items-center justify-center">
-                          <Users className="w-3.5 h-3.5 text-blue-600" />
-                        </div>
-                        <span className="font-semibold text-sm text-gray-900">{t.forSalesTeams}</span>
-                      </div>
-                      <div className="space-y-1">
-                        <Link href={`${prefix}/sales`} className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
-                          <div className="font-medium text-sm text-gray-900">{t.overview}</div>
-                          <div className="text-xs text-gray-500 leading-relaxed">{t.salesOverviewDesc}</div>
-                        </Link>
-                        <Link href={`${prefix}/sales/how-it-works`} className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
-                          <div className="font-medium text-sm text-gray-900">{t.howItWorks}</div>
-                          <div className="text-xs text-gray-500 leading-relaxed">{t.salesHowDesc}</div>
-                        </Link>
-                        <Link href={`${prefix}/sales/use-cases`} className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
-                          <div className="font-medium text-sm text-gray-900">{t.useCases}</div>
-                          <div className="text-xs text-gray-500 leading-relaxed">{t.salesUseCasesDesc}</div>
-                        </Link>
-                        <Link href={`${prefix}/the-difference`} className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
-                          <div className="font-medium text-sm text-gray-900">{t.theDifference}</div>
-                          <div className="text-xs text-gray-500 leading-relaxed">{t.theDifferenceDesc}</div>
-                        </Link>
-                      </div>
-                    </div>
-
-                    {/* For Marketing Teams Column */}
-                    <div>
-                      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-100">
-                        <div className="w-7 h-7 bg-purple-100 rounded-lg flex items-center justify-center">
-                          <Megaphone className="w-3.5 h-3.5 text-purple-600" />
-                        </div>
-                        <span className="font-semibold text-sm text-gray-900">{t.forMarketingTeams}</span>
-                      </div>
-                      <div className="space-y-1">
-                        <Link href={`${prefix}/marketing`} className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
-                          <div className="font-medium text-sm text-gray-900">{t.overview}</div>
-                          <div className="text-xs text-gray-500 leading-relaxed">{t.marketingOverviewDesc}</div>
-                        </Link>
-                        <Link href={`${prefix}/marketing/how-it-works`} className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
-                          <div className="font-medium text-sm text-gray-900">{t.howItWorks}</div>
-                          <div className="text-xs text-gray-500 leading-relaxed">{t.marketingHowDesc}</div>
-                        </Link>
-                        <Link href={`${prefix}/marketing/use-cases`} className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
-                          <div className="font-medium text-sm text-gray-900">{t.useCases}</div>
-                          <div className="text-xs text-gray-500 leading-relaxed">{t.marketingUseCasesDesc}</div>
-                        </Link>
-                        <Link href={`${prefix}/the-difference`} className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
-                          <div className="font-medium text-sm text-gray-900">{t.theDifference}</div>
-                          <div className="text-xs text-gray-500 leading-relaxed">{t.theDifferenceDesc}</div>
-                        </Link>
-                      </div>
-                    </div>
-
-                    {/* For E-Commerce Column */}
-                    <div>
-                      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-100">
-                        <div className="w-7 h-7 bg-emerald-100 rounded-lg flex items-center justify-center">
-                          <ShoppingCart className="w-3.5 h-3.5 text-emerald-600" />
-                        </div>
-                        <span className="font-semibold text-sm text-gray-900">{t.forEcommerce}</span>
-                      </div>
-                      <div className="space-y-1">
-                        <Link href="/ecommerce" className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
-                          <div className="font-medium text-sm text-gray-900">{t.overview}</div>
-                          <div className="text-xs text-gray-500 leading-relaxed">تحليل سلوكي ذكي للمتاجر الإلكترونية</div>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Case Studies */}
@@ -236,6 +160,90 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
           </div>
         </div>
       </div>
+
+      {/* Solutions Full-Width Mega Dropdown */}
+      {isSolutionsDropdownOpen && (
+        <div 
+          className="hidden md:block border-t border-gray-100 bg-white shadow-lg"
+          onMouseEnter={() => setIsSolutionsDropdownOpen(true)}
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div className="grid grid-cols-3 gap-10">
+              {/* For Sales Teams Column */}
+              <div>
+                <div className="flex items-center gap-2.5 mb-4">
+                  <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <Users className="w-4 h-4 text-blue-600" />
+                  </div>
+                  <span className="font-bold text-base text-gray-900">{t.forSalesTeams}</span>
+                </div>
+                <div className="space-y-0.5">
+                  <Link href={`${prefix}/sales`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
+                    <div className="font-semibold text-sm text-gray-900">{t.overview}</div>
+                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.salesOverviewDesc}</div>
+                  </Link>
+                  <Link href={`${prefix}/sales/how-it-works`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
+                    <div className="font-semibold text-sm text-gray-900">{t.howItWorks}</div>
+                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.salesHowDesc}</div>
+                  </Link>
+                  <Link href={`${prefix}/sales/use-cases`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
+                    <div className="font-semibold text-sm text-gray-900">{t.useCases}</div>
+                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.salesUseCasesDesc}</div>
+                  </Link>
+                  <Link href={`${prefix}/the-difference`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
+                    <div className="font-semibold text-sm text-gray-900">{t.theDifference}</div>
+                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.theDifferenceDesc}</div>
+                  </Link>
+                </div>
+              </div>
+
+              {/* For Marketing Teams Column */}
+              <div>
+                <div className="flex items-center gap-2.5 mb-4">
+                  <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                    <Megaphone className="w-4 h-4 text-purple-600" />
+                  </div>
+                  <span className="font-bold text-base text-gray-900">{t.forMarketingTeams}</span>
+                </div>
+                <div className="space-y-0.5">
+                  <Link href={`${prefix}/marketing`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
+                    <div className="font-semibold text-sm text-gray-900">{t.overview}</div>
+                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.marketingOverviewDesc}</div>
+                  </Link>
+                  <Link href={`${prefix}/marketing/how-it-works`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
+                    <div className="font-semibold text-sm text-gray-900">{t.howItWorks}</div>
+                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.marketingHowDesc}</div>
+                  </Link>
+                  <Link href={`${prefix}/marketing/use-cases`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
+                    <div className="font-semibold text-sm text-gray-900">{t.useCases}</div>
+                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.marketingUseCasesDesc}</div>
+                  </Link>
+                  <Link href={`${prefix}/the-difference`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
+                    <div className="font-semibold text-sm text-gray-900">{t.theDifference}</div>
+                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.theDifferenceDesc}</div>
+                  </Link>
+                </div>
+              </div>
+
+              {/* For E-Commerce Column */}
+              <div>
+                <div className="flex items-center gap-2.5 mb-4">
+                  <div className="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center">
+                    <ShoppingCart className="w-4 h-4 text-emerald-600" />
+                  </div>
+                  <span className="font-bold text-base text-gray-900">{t.forEcommerce}</span>
+                </div>
+                <div className="space-y-0.5">
+                  <Link href="/ecommerce" className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
+                    <div className="font-semibold text-sm text-gray-900">{t.overview}</div>
+                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">تحليل سلوكي ذكي للمتاجر الإلكترونية</div>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Mobile Menu - Full Screen Overlay */}
       {isMobileMenuOpen && (
