@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronDown, ChevronRight, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb, Wrench, BookOpen, Scale } from "lucide-react";
+import { MessageSquare, ChevronDown, ChevronRight, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb, Scale, ShoppingCart } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState, useEffect } from "react";
 
@@ -11,13 +11,11 @@ interface NavbarProps {
 
 export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegrations }: NavbarProps) {
   const [location] = useLocation();
-  const [isSalesDropdownOpen, setIsSalesDropdownOpen] = useState(false);
-  const [isMarketingDropdownOpen, setIsMarketingDropdownOpen] = useState(false);
-  const [isResourcesDropdownOpen, setIsResourcesDropdownOpen] = useState(false);
+  const [isSolutionsDropdownOpen, setIsSolutionsDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [mobileSolutionsExpanded, setMobileSolutionsExpanded] = useState(false);
   const [mobileSalesExpanded, setMobileSalesExpanded] = useState(false);
   const [mobileMarketingExpanded, setMobileMarketingExpanded] = useState(false);
-  const [mobileResourcesExpanded, setMobileResourcesExpanded] = useState(false);
 
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -50,122 +48,95 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
           </div>
           
           <div className="hidden md:flex items-center space-x-6">
-            {/* For Sales Teams Dropdown */}
+            {/* Solutions Mega Dropdown */}
             <div 
               className="relative"
-              onMouseEnter={() => setIsSalesDropdownOpen(true)}
-              onMouseLeave={() => setIsSalesDropdownOpen(false)}
+              onMouseEnter={() => setIsSolutionsDropdownOpen(true)}
+              onMouseLeave={() => setIsSolutionsDropdownOpen(false)}
             >
-              <Link href="/sales" className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium">
-                <span>For Sales Teams</span>
-                <ChevronDown className="w-4 h-4" />
-              </Link>
+              <button className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium">
+                <span>Solutions</span>
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isSolutionsDropdownOpen ? 'rotate-180' : ''}`} />
+              </button>
               
-              {isSalesDropdownOpen && (
-                <div className="absolute top-full left-0 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
-                  <Link href="/sales" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
-                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <Eye className="w-4 h-4 text-blue-600" />
-                    </div>
+              {isSolutionsDropdownOpen && (
+                <div className="absolute top-full left-1/2 -translate-x-1/2 bg-white rounded-xl shadow-lg border border-gray-200 py-6 px-6 z-50" style={{ width: '720px' }}>
+                  <div className="grid grid-cols-3 gap-6">
+                    {/* For Sales Teams Column */}
                     <div>
-                      <div className="font-medium text-sm text-gray-900">Overview</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">Understand how Grunt helps sales teams find ready buyers</div>
+                      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-100">
+                        <div className="w-7 h-7 bg-blue-100 rounded-lg flex items-center justify-center">
+                          <Users className="w-3.5 h-3.5 text-blue-600" />
+                        </div>
+                        <span className="font-semibold text-sm text-gray-900">For Sales Teams</span>
+                      </div>
+                      <div className="space-y-1">
+                        <Link href="/sales" className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
+                          <div className="font-medium text-sm text-gray-900">Overview</div>
+                          <div className="text-xs text-gray-500 leading-relaxed">How Grunt helps sales teams find ready buyers</div>
+                        </Link>
+                        <Link href="/sales/how-it-works" className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
+                          <div className="font-medium text-sm text-gray-900">How It Works</div>
+                          <div className="text-xs text-gray-500 leading-relaxed">Step-by-step AI SDR process</div>
+                        </Link>
+                        <Link href="/sales/use-cases" className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
+                          <div className="font-medium text-sm text-gray-900">Use Cases</div>
+                          <div className="text-xs text-gray-500 leading-relaxed">Real scenarios where sales teams use Grunt</div>
+                        </Link>
+                        <Link href="/the-difference" className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
+                          <div className="font-medium text-sm text-gray-900">The Difference</div>
+                          <div className="text-xs text-gray-500 leading-relaxed">How Grunt compares to automation tools</div>
+                        </Link>
+                      </div>
                     </div>
-                  </Link>
-                  
-                  <Link href="/sales/how-it-works" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
-                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <Cog className="w-4 h-4 text-blue-600" />
-                    </div>
+
+                    {/* For Marketing Teams Column */}
                     <div>
-                      <div className="font-medium text-sm text-gray-900">How It Works</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">Step-by-step breakdown of the AI SDR process</div>
+                      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-100">
+                        <div className="w-7 h-7 bg-purple-100 rounded-lg flex items-center justify-center">
+                          <Megaphone className="w-3.5 h-3.5 text-purple-600" />
+                        </div>
+                        <span className="font-semibold text-sm text-gray-900">For Marketing Teams</span>
+                      </div>
+                      <div className="space-y-1">
+                        <Link href="/marketing" className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
+                          <div className="font-medium text-sm text-gray-900">Overview</div>
+                          <div className="text-xs text-gray-500 leading-relaxed">How Grunt helps marketing teams get real insights</div>
+                        </Link>
+                        <Link href="/marketing/how-it-works" className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
+                          <div className="font-medium text-sm text-gray-900">How It Works</div>
+                          <div className="text-xs text-gray-500 leading-relaxed">Customer research automation</div>
+                        </Link>
+                        <Link href="/marketing/use-cases" className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
+                          <div className="font-medium text-sm text-gray-900">Use Cases</div>
+                          <div className="text-xs text-gray-500 leading-relaxed">Real scenarios where marketing teams use Grunt</div>
+                        </Link>
+                        <Link href="/the-difference" className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
+                          <div className="font-medium text-sm text-gray-900">The Difference</div>
+                          <div className="text-xs text-gray-500 leading-relaxed">How Grunt compares to automation tools</div>
+                        </Link>
+                      </div>
                     </div>
-                  </Link>
-                  
-                  <Link href="/sales/use-cases" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
-                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <Lightbulb className="w-4 h-4 text-blue-600" />
-                    </div>
+
+                    {/* For E-Commerce Column */}
                     <div>
-                      <div className="font-medium text-sm text-gray-900">Use Cases</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">Real scenarios where sales teams use Grunt</div>
+                      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-100">
+                        <div className="w-7 h-7 bg-emerald-100 rounded-lg flex items-center justify-center">
+                          <ShoppingCart className="w-3.5 h-3.5 text-emerald-600" />
+                        </div>
+                        <span className="font-semibold text-sm text-gray-900">For E-Commerce</span>
+                      </div>
+                      <div className="space-y-1">
+                        <Link href="/ecommerce" className="block px-2 py-2 rounded-lg hover:bg-gray-50 transition-colors">
+                          <div className="font-medium text-sm text-gray-900">Overview</div>
+                          <div className="text-xs text-gray-500 leading-relaxed">AI-powered micro-behavior analysis for online stores</div>
+                        </Link>
+                      </div>
                     </div>
-                  </Link>
-                  
-                  <Link href="/the-difference" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
-                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <Scale className="w-4 h-4 text-blue-600" />
-                    </div>
-                    <div>
-                      <div className="font-medium text-sm text-gray-900">The Difference</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">How Grunt compares to automation tools</div>
-                    </div>
-                  </Link>
+                  </div>
                 </div>
               )}
             </div>
-
-            {/* For Marketing Teams Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setIsMarketingDropdownOpen(true)}
-              onMouseLeave={() => setIsMarketingDropdownOpen(false)}
-            >
-              <Link href="/marketing" className="flex items-center space-x-1 text-gray-700 hover:text-gray-900 font-medium">
-                <span>For Marketing Teams</span>
-                <ChevronDown className="w-4 h-4" />
-              </Link>
-              
-              {isMarketingDropdownOpen && (
-                <div className="absolute top-full left-0 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-3 z-50">
-                  <Link href="/marketing" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
-                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <Eye className="w-4 h-4 text-purple-600" />
-                    </div>
-                    <div>
-                      <div className="font-medium text-sm text-gray-900">Overview</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">Understand how Grunt helps marketing teams get real insights</div>
-                    </div>
-                  </Link>
-                  
-                  <Link href="/marketing/how-it-works" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
-                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <Cog className="w-4 h-4 text-purple-600" />
-                    </div>
-                    <div>
-                      <div className="font-medium text-sm text-gray-900">How It Works</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">Step-by-step breakdown of customer research automation</div>
-                    </div>
-                  </Link>
-                  
-                  <Link href="/marketing/use-cases" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
-                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <Lightbulb className="w-4 h-4 text-purple-600" />
-                    </div>
-                    <div>
-                      <div className="font-medium text-sm text-gray-900">Use Cases</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">Real scenarios where marketing teams use Grunt</div>
-                    </div>
-                  </Link>
-                  
-                  <Link href="/the-difference" className="flex items-start px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors">
-                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3 mt-0.5">
-                      <Scale className="w-4 h-4 text-purple-600" />
-                    </div>
-                    <div>
-                      <div className="font-medium text-sm text-gray-900">The Difference</div>
-                      <div className="text-xs text-gray-500 leading-relaxed">How Grunt compares to automation tools</div>
-                    </div>
-                  </Link>
-                </div>
-              )}
-            </div>
-
-            {/* For E-Commerce */}
-            <Link href="/ecommerce" className="text-gray-700 hover:text-gray-900 font-medium">
-              For E-Commerce
-            </Link>
 
             {/* Case Studies */}
             <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
@@ -225,77 +196,91 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
           </div>
 
           <div className="px-6 pt-6 pb-8">
-            {/* For Sales Teams */}
+            {/* Solutions */}
             <div className="border-b border-gray-100">
               <button 
-                onClick={() => setMobileSalesExpanded(!mobileSalesExpanded)}
+                onClick={() => setMobileSolutionsExpanded(!mobileSolutionsExpanded)}
                 className="flex items-center justify-between w-full py-4"
               >
-                <span className="text-2xl font-semibold text-gray-900">For Sales Teams</span>
-                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${mobileSalesExpanded ? 'rotate-180' : ''}`} />
+                <span className="text-2xl font-semibold text-gray-900">Solutions</span>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${mobileSolutionsExpanded ? 'rotate-180' : ''}`} />
               </button>
-              {mobileSalesExpanded && (
-                <div className="pb-4 space-y-1">
-                  <Link href="/sales" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                    <div className="font-semibold text-base text-gray-900">Overview</div>
-                    <div className="text-sm text-gray-500 mt-0.5">Understand how Grunt helps sales teams find ready buyers</div>
-                  </Link>
-                  <Link href="/sales/how-it-works" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                    <div className="font-semibold text-base text-gray-900">How It Works</div>
-                    <div className="text-sm text-gray-500 mt-0.5">Step-by-step breakdown of the AI SDR process</div>
-                  </Link>
-                  <Link href="/sales/use-cases" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                    <div className="font-semibold text-base text-gray-900">Use Cases</div>
-                    <div className="text-sm text-gray-500 mt-0.5">Real scenarios where sales teams use Grunt</div>
-                  </Link>
-                  <Link href="/the-difference" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                    <div className="font-semibold text-base text-gray-900">The Difference</div>
-                    <div className="text-sm text-gray-500 mt-0.5">How Grunt compares to automation tools</div>
+              {mobileSolutionsExpanded && (
+                <div className="pb-4 pl-2">
+                  {/* For Sales Teams */}
+                  <div className="border-b border-gray-50">
+                    <button 
+                      onClick={() => setMobileSalesExpanded(!mobileSalesExpanded)}
+                      className="flex items-center justify-between w-full py-3"
+                    >
+                      <span className="text-lg font-semibold text-gray-900">For Sales Teams</span>
+                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${mobileSalesExpanded ? 'rotate-180' : ''}`} />
+                    </button>
+                    {mobileSalesExpanded && (
+                      <div className="pb-3 pl-2 space-y-1">
+                        <Link href="/sales" className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                          <div className="font-medium text-base text-gray-900">Overview</div>
+                          <div className="text-sm text-gray-500 mt-0.5">How Grunt helps sales teams find ready buyers</div>
+                        </Link>
+                        <Link href="/sales/how-it-works" className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                          <div className="font-medium text-base text-gray-900">How It Works</div>
+                          <div className="text-sm text-gray-500 mt-0.5">Step-by-step AI SDR process</div>
+                        </Link>
+                        <Link href="/sales/use-cases" className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                          <div className="font-medium text-base text-gray-900">Use Cases</div>
+                          <div className="text-sm text-gray-500 mt-0.5">Real scenarios where sales teams use Grunt</div>
+                        </Link>
+                        <Link href="/the-difference" className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                          <div className="font-medium text-base text-gray-900">The Difference</div>
+                          <div className="text-sm text-gray-500 mt-0.5">How Grunt compares to automation tools</div>
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* For Marketing Teams */}
+                  <div className="border-b border-gray-50">
+                    <button 
+                      onClick={() => setMobileMarketingExpanded(!mobileMarketingExpanded)}
+                      className="flex items-center justify-between w-full py-3"
+                    >
+                      <span className="text-lg font-semibold text-gray-900">For Marketing Teams</span>
+                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${mobileMarketingExpanded ? 'rotate-180' : ''}`} />
+                    </button>
+                    {mobileMarketingExpanded && (
+                      <div className="pb-3 pl-2 space-y-1">
+                        <Link href="/marketing" className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                          <div className="font-medium text-base text-gray-900">Overview</div>
+                          <div className="text-sm text-gray-500 mt-0.5">How Grunt helps marketing teams get real insights</div>
+                        </Link>
+                        <Link href="/marketing/how-it-works" className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                          <div className="font-medium text-base text-gray-900">How It Works</div>
+                          <div className="text-sm text-gray-500 mt-0.5">Customer research automation</div>
+                        </Link>
+                        <Link href="/marketing/use-cases" className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                          <div className="font-medium text-base text-gray-900">Use Cases</div>
+                          <div className="text-sm text-gray-500 mt-0.5">Real scenarios where marketing teams use Grunt</div>
+                        </Link>
+                        <Link href="/the-difference" className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
+                          <div className="font-medium text-base text-gray-900">The Difference</div>
+                          <div className="text-sm text-gray-500 mt-0.5">How Grunt compares to automation tools</div>
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* For E-Commerce */}
+                  <Link 
+                    href="/ecommerce" 
+                    className="flex items-center justify-between py-3"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    <span className="text-lg font-semibold text-gray-900">For E-Commerce</span>
+                    <ChevronRight className="w-4 h-4 text-gray-400" />
                   </Link>
                 </div>
               )}
             </div>
-
-            {/* For Marketing Teams */}
-            <div className="border-b border-gray-100">
-              <button 
-                onClick={() => setMobileMarketingExpanded(!mobileMarketingExpanded)}
-                className="flex items-center justify-between w-full py-4"
-              >
-                <span className="text-2xl font-semibold text-gray-900">For Marketing Teams</span>
-                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${mobileMarketingExpanded ? 'rotate-180' : ''}`} />
-              </button>
-              {mobileMarketingExpanded && (
-                <div className="pb-4 space-y-1">
-                  <Link href="/marketing" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                    <div className="font-semibold text-base text-gray-900">Overview</div>
-                    <div className="text-sm text-gray-500 mt-0.5">Understand how Grunt helps marketing teams get real insights</div>
-                  </Link>
-                  <Link href="/marketing/how-it-works" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                    <div className="font-semibold text-base text-gray-900">How It Works</div>
-                    <div className="text-sm text-gray-500 mt-0.5">Step-by-step breakdown of customer research automation</div>
-                  </Link>
-                  <Link href="/marketing/use-cases" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                    <div className="font-semibold text-base text-gray-900">Use Cases</div>
-                    <div className="text-sm text-gray-500 mt-0.5">Real scenarios where marketing teams use Grunt</div>
-                  </Link>
-                  <Link href="/the-difference" className="block py-3 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                    <div className="font-semibold text-base text-gray-900">The Difference</div>
-                    <div className="text-sm text-gray-500 mt-0.5">How Grunt compares to automation tools</div>
-                  </Link>
-                </div>
-              )}
-            </div>
-
-            {/* For E-Commerce */}
-            <Link 
-              href="/ecommerce" 
-              className="flex items-center justify-between py-4 border-b border-gray-100"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <span className="text-2xl font-semibold text-gray-900">For E-Commerce</span>
-              <ChevronRight className="w-5 h-5 text-gray-400" />
-            </Link>
 
             {/* Case Studies */}
             <Link 
