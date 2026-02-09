@@ -52,9 +52,9 @@
           duration:Date.now()-start,viewport:{width:innerWidth,height:innerHeight},
           events:events,raw_event_count:events.length});
         if(navigator.sendBeacon)navigator.sendBeacon(endpoint+"?key="+key,
-          new Blob([d],{type:"application/json"}));
+          new Blob([d],{type:"text/plain"}));
         else fetch(endpoint+"?key="+key,{method:"POST",
-          headers:{"Content-Type":"application/json"},body:d,keepalive:true});
+          headers:{"Content-Type":"text/plain"},body:d,keepalive:true});
       }
       window.addEventListener("beforeunload",send);
       setTimeout(send,30000);
