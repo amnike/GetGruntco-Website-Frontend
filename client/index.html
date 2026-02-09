@@ -26,6 +26,40 @@
         record_sessions_percent: 100,
       })
     </script>
+
+    <!-- Session Tracking -->
+    <script>
+    (function(){
+      var key="sd_a2304c620fd758da62944983c3f0d383017f23ece8da37d4";
+      var endpoint="https://0cc76e52-c1e0-47d1-91c9-98050c34dcce-00-1stbrf0ivngkm.worf.replit.dev/api/track";
+      var sid=crypto.randomUUID(),events=[],start=Date.now(),lastY=0,sent=false;
+      function ts(){return Date.now()-start}
+      document.addEventListener("scroll",function(){
+        events.push({type:"scroll",position:window.scrollY,timestamp:ts()});
+      },{passive:true});
+      document.addEventListener("click",function(e){
+        var t=e.target.closest("[data-track]");
+        events.push({type:"click",x:e.clientX,y:e.clientY,timestamp:ts(),
+          target:t?t.dataset.track:undefined});
+      });
+      document.addEventListener("mousemove",function(e){
+        if(e.clientY<20&&lastY>50)events.push({type:"exit_intent",timestamp:ts()});
+        lastY=e.clientY;
+      },{passive:true});
+      function send(){
+        if(sent)return;sent=true;
+        var d=JSON.stringify({session_id:sid,url:location.href,
+          duration:Date.now()-start,viewport:{width:innerWidth,height:innerHeight},
+          events:events,raw_event_count:events.length});
+        if(navigator.sendBeacon)navigator.sendBeacon(endpoint+"?key="+key,
+          new Blob([d],{type:"application/json"}));
+        else fetch(endpoint+"?key="+key,{method:"POST",
+          headers:{"Content-Type":"application/json"},body:d,keepalive:true});
+      }
+      window.addEventListener("beforeunload",send);
+      setTimeout(send,30000);
+    })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
