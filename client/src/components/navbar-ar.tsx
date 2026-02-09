@@ -124,6 +124,11 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
               </button>
             </div>
 
+            {/* E-Commerce */}
+            <Link href="/ecommerce" className="text-gray-700 hover:text-gray-900 font-medium">
+              {t.forEcommerce}
+            </Link>
+
             {/* Case Studies */}
             <Link href={`${prefix}/case-studies`} className="text-gray-700 hover:text-gray-900 font-medium">
               {t.caseStudies}

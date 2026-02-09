@@ -61,6 +61,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               </button>
             </div>
 
+            {/* E-Commerce */}
+            <Link href="/ecommerce" className="text-gray-700 hover:text-gray-900 font-medium">
+              E-Commerce
+            </Link>
+
             {/* Case Studies */}
             <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
               Case Studies
