@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench } from "lucide-react";
+import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, X as XIcon, Users, CalendarClock, CreditCard, MessageSquareMore } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
 function BehaviorAnalysisMockup() {
@@ -612,60 +612,136 @@ export default function Ecommerce() {
       {/* AI Agent Auto-Fix Section */}
       <section className="py-20 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div className="space-y-5">
-              <div>
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
-                    <Bot className="w-4 h-4 text-emerald-600" />
-                  </div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600">AI Agent</span>
+          <div className="text-center mb-14">
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <div className="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
+                <Bot className="w-4 h-4 text-emerald-600" />
+              </div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600">AI Agent</span>
+            </div>
+            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
+              Grunt doesn't just diagnose.
+              <span className="block text-gray-400 italic mt-1">It deploys agents that fix it for you.</span>
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Why wait weeks and pay thousands when an AI agent can fix your store in seconds?
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8 mb-14">
+            <div className="bg-white rounded-2xl border-2 border-red-200 p-6 relative overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-1 bg-red-500"></div>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
+                  <Users className="w-5 h-5 text-red-600" />
                 </div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
-                  Grunt doesn't just diagnose.
-                  <span className="block text-gray-400 italic mt-1">It deploys agents that fix it for you.</span>
-                </h2>
-                <p className="text-gray-600">
-                  Our AI agents connect directly to your Shopify store, rewrite the code, and deploy the fix — all in seconds. No developer needed. No tickets. No waiting.
-                </p>
+                <div>
+                  <p className="font-bold text-gray-900">Hiring a Developer</p>
+                  <p className="text-xs text-red-600 font-medium">The traditional way</p>
+                </div>
               </div>
 
               <div className="space-y-4">
-                <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-red-100 flex items-center justify-center">
-                    <AlertTriangle className="w-3 h-3 text-red-600" />
-                  </div>
+                <div className="flex items-center gap-3 bg-red-50 rounded-xl p-3.5">
+                  <CreditCard className="w-5 h-5 text-red-500 flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Detects the problem</p>
-                    <p className="text-gray-600 text-sm">Price shown before value proposition. Only 3 reviews on a $299 product.</p>
+                    <p className="font-semibold text-sm text-gray-900">$2,000 – $5,000+</p>
+                    <p className="text-xs text-gray-500">Per fix, per sprint, per invoice</p>
                   </div>
                 </div>
 
-                <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center">
-                    <Code2 className="w-3 h-3 text-blue-600" />
-                  </div>
+                <div className="flex items-center gap-3 bg-red-50 rounded-xl p-3.5">
+                  <CalendarClock className="w-5 h-5 text-red-500 flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Rewrites the code automatically</p>
-                    <p className="text-gray-600 text-sm">The agent opens your Shopify theme, edits the Liquid template, and restructures the layout.</p>
+                    <p className="font-semibold text-sm text-gray-900">2 – 4 weeks</p>
+                    <p className="text-xs text-gray-500">Briefing, scoping, coding, QA, deploy</p>
                   </div>
                 </div>
 
-                <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center">
-                    <Zap className="w-3 h-3 text-emerald-600" />
-                  </div>
+                <div className="flex items-center gap-3 bg-red-50 rounded-xl p-3.5">
+                  <MessageSquareMore className="w-5 h-5 text-red-500 flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Deploys in seconds</p>
-                    <p className="text-gray-600 text-sm">Changes go live instantly. No staging. No QA queue. Conversion lift measured in real-time.</p>
+                    <p className="font-semibold text-sm text-gray-900">Endless back-and-forth</p>
+                    <p className="text-xs text-gray-500">"Can you explain what you mean?" x10 emails</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 bg-red-50 rounded-xl p-3.5">
+                  <DollarSign className="w-5 h-5 text-red-500 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-sm text-gray-900">Revenue lost while waiting</p>
+                    <p className="text-xs text-gray-500">Every day the bug is live = money left on the table</p>
                   </div>
                 </div>
               </div>
+
+              <div className="mt-5 pt-4 border-t border-red-100 text-center">
+                <p className="text-2xl font-bold text-red-600">~3 weeks</p>
+                <p className="text-xs text-gray-500 mt-0.5">from "it's broken" to "it's live"</p>
+              </div>
             </div>
 
-            <div className="min-w-0 overflow-hidden">
-              <AgentFixMockup />
+            <div className="bg-white rounded-2xl border-2 border-emerald-200 p-6 relative overflow-hidden shadow-lg shadow-emerald-100/50">
+              <div className="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
+              <div className="absolute top-4 right-4 bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Recommended</div>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center">
+                  <Bot className="w-5 h-5 text-emerald-600" />
+                </div>
+                <div>
+                  <p className="font-bold text-gray-900">Grunt AI Agent</p>
+                  <p className="text-xs text-emerald-600 font-medium">The instant way</p>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex items-center gap-3 bg-emerald-50 rounded-xl p-3.5">
+                  <Zap className="w-5 h-5 text-emerald-500 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-sm text-gray-900">Included in your plan</p>
+                    <p className="text-xs text-gray-500">No extra cost per fix</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 bg-emerald-50 rounded-xl p-3.5">
+                  <Clock className="w-5 h-5 text-emerald-500 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-sm text-gray-900">Under 30 seconds</p>
+                    <p className="text-xs text-gray-500">Detect, rewrite, deploy — all automated</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 bg-emerald-50 rounded-xl p-3.5">
+                  <Code2 className="w-5 h-5 text-emerald-500 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-sm text-gray-900">No developer needed</p>
+                    <p className="text-xs text-gray-500">Agent edits your Shopify theme directly</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 bg-emerald-50 rounded-xl p-3.5">
+                  <TrendingUp className="w-5 h-5 text-emerald-500 flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-sm text-gray-900">Revenue recovered instantly</p>
+                    <p className="text-xs text-gray-500">Fix goes live, conversions improve same day</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 pt-4 border-t border-emerald-100 text-center">
+                <p className="text-2xl font-bold text-emerald-600">~30 seconds</p>
+                <p className="text-xs text-gray-500 mt-0.5">from "it's broken" to "it's live"</p>
+              </div>
             </div>
+          </div>
+
+          <div className="text-center mb-10">
+            <p className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-2">See the agent in action</p>
+            <div className="w-12 h-0.5 bg-emerald-500 mx-auto"></div>
+          </div>
+
+          <div className="max-w-md mx-auto">
+            <AgentFixMockup />
           </div>
         </div>
       </section>
