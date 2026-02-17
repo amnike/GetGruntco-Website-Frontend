@@ -938,7 +938,7 @@ export default function Ecommerce() {
               },
               {
                 q: "Do I really have to approve every change?",
-                a: "Yes. By default, Grunt is in 'Propose' mode. It finds issues and suggests fixes, but nothing goes live until you tap 'Approve' on your phone or computer."
+                a: "For your comfort, you can approve every change before it goes live. But if you prefer, you can set your agent to fully autonomous mode and let it handle everything on its own."
               },
               {
                 q: "What platforms do you support?",
