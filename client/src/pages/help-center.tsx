@@ -963,14 +963,14 @@ const helpCategories: HelpCategory[] = [
             items: [
               "Before Grunt touches anything, it saves a complete backup of your theme",
               "Every single change can be undone with one click in under 2 seconds",
-              "Fixes go through the official Shopify Admin API (no scripts injected, no code pasted into random files)",
+              "Fixes go through your platform's official API (no scripts injected, no code pasted into random files)",
               "Every fix is validated before it ships. If it could break something, it doesn't deploy",
               "Your developer can review any changes Grunt makes in the theme editor"
             ]
           },
           {
             type: "text",
-            body: "We've worked with plenty of stores running $5k-$10k custom themes. The fixes are native Liquid changes that your developer would recognize immediately. Nothing sketchy, nothing hidden."
+            body: "We've worked with plenty of stores running $5k-$10k custom themes. The fixes are native theme changes that your developer would recognize immediately. Nothing sketchy, nothing hidden."
           }
         ]
       },
@@ -1054,7 +1054,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "Grunt does the analysis in minutes, not weeks. It generates fixes automatically and deploys them through the Admin API, no developer needed. The whole process from \"here's a problem\" to \"it's fixed on your live store\" takes under a minute."
+            body: "Grunt does the analysis in minutes, not weeks. It generates fixes automatically and deploys them through your platform's API, no developer needed. The whole process from \"here's a problem\" to \"it's fixed on your live store\" takes under a minute."
           },
           {
             type: "text",
@@ -1071,7 +1071,7 @@ const helpCategories: HelpCategory[] = [
         content: [
           {
             type: "text",
-            body: "You need internet to install it and check your reports, but Grunt runs on Shopify's servers, not on your computer. Once it's installed, it works 24/7 whether your laptop is open or not."
+            body: "You need internet to install it and check your reports, but Grunt runs on its own cloud servers, not on your computer. Once it's installed, it works 24/7 whether your laptop is open or not."
           },
           {
             type: "text",
@@ -1134,7 +1134,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "The tracking pixel is lightweight and won't affect your store's performance during traffic spikes. Fixes deploy through the Admin API with zero downtime. On the Max plan, Grunt can auto-deploy fixes in real time as it spots issues during the event."
+            body: "The tracking pixel is lightweight and won't affect your store's performance during traffic spikes. Fixes deploy through your platform's API with zero downtime. On the Max plan, Grunt can auto-deploy fixes in real time as it spots issues during the event."
           },
           {
             type: "text",
@@ -1168,11 +1168,11 @@ const helpCategories: HelpCategory[] = [
         content: [
           {
             type: "text",
-            body: "Grunt works on every Shopify plan: Basic, Shopify, Advanced, and Plus. There's no minimum requirement. If you have a Shopify store, Grunt can connect to it."
+            body: "Grunt works on every Shopify plan: Basic, Shopify, Advanced, and Plus. There's no minimum requirement. If you have a Shopify store, Grunt can connect to it. It also works with WooCommerce and other major e-commerce platforms."
           },
           {
             type: "text",
-            body: "The Admin API access that Grunt uses is available on all plans. You won't miss out on any Grunt features because of your Shopify plan level."
+            body: "The API access that Grunt uses is available on all Shopify plans. You won't miss out on any Grunt features because of your plan level."
           }
         ]
       },
@@ -1202,7 +1202,7 @@ const helpCategories: HelpCategory[] = [
         content: [
           {
             type: "text",
-            body: "Yes. Grunt works with any Shopify store regardless of what you sell. Food delivery, subscriptions, digital products, services, physical goods. If your customers visit your Shopify store and go through a purchase flow, Grunt can analyze their behavior and optimize it."
+            body: "Yes. Grunt works with any e-commerce store regardless of what you sell, whether you're on Shopify, WooCommerce, or another platform. Food delivery, subscriptions, digital products, services, physical goods. If your customers visit your store and go through a purchase flow, Grunt can analyze their behavior and optimize it."
           },
           {
             type: "text",
@@ -1299,7 +1299,7 @@ const helpCategories: HelpCategory[] = [
         content: [
           {
             type: "text",
-            body: "If you can install a Shopify app, you can use Grunt. That's the hardest part, and it's literally one click."
+            body: "If you can install an app on your store, you can use Grunt. That's the hardest part, and it's literally one click."
           },
           {
             type: "text",
@@ -1455,7 +1455,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "The fixes aren't pop-ups or overlays either. They're actual structural changes to your Liquid templates: layout reordering, trust signal placement, mobile optimization. Permanent improvements to your store."
+            body: "The fixes aren't pop-ups or overlays either. They're actual structural changes to your store's templates: layout reordering, trust signal placement, mobile optimization. Permanent improvements to your store."
           }
         ]
       },
@@ -1485,7 +1485,7 @@ const helpCategories: HelpCategory[] = [
         content: [
           {
             type: "text",
-            body: "No. Grunt modifies your theme's Liquid templates through the Admin API. It doesn't touch app blocks, app embeds, or scripts installed by other apps. Your Klaviyo forms, Judge.me reviews, and any other apps keep working exactly as they are."
+            body: "No. Grunt modifies your theme's templates through your platform's API. It doesn't touch app blocks, app embeds, or scripts installed by other apps. Your Klaviyo forms, Judge.me reviews, and any other apps keep working exactly as they are."
           },
           {
             type: "text",
@@ -1502,11 +1502,11 @@ const helpCategories: HelpCategory[] = [
         content: [
           {
             type: "text",
-            body: "Absolutely. Every fix Grunt deploys is a standard Liquid template change that any Shopify developer can read, understand, and review in the theme editor. There's no obfuscated code, no hidden scripts, nothing proprietary injected into your theme."
+            body: "Absolutely. Every fix Grunt deploys is a standard template change that any developer can read, understand, and review in the theme editor. There's no obfuscated code, no hidden scripts, nothing proprietary injected into your theme."
           },
           {
             type: "text",
-            body: "Your developer can look at the changes and would see clean, readable Liquid markup. Many developers actually appreciate it because the fixes often address issues they hadn't noticed. And of course, any fix can be rolled back with one click."
+            body: "Your developer can look at the changes and would see clean, readable code. Many developers actually appreciate it because the fixes often address issues they hadn't noticed. And of course, any fix can be rolled back with one click."
           }
         ]
       },
@@ -1570,7 +1570,7 @@ const helpCategories: HelpCategory[] = [
         content: [
           {
             type: "text",
-            body: "Grunt can analyze behavior on any page of your store: product pages, collection pages, the homepage, landing pages, and pages leading into checkout. However, Shopify's checkout page itself has limitations on what can be modified through the Admin API, especially on non-Plus plans."
+            body: "Grunt can analyze behavior on any page of your store: product pages, collection pages, the homepage, landing pages, and pages leading into checkout. However, some platforms restrict what can be modified on the checkout page itself through their APIs."
           },
           {
             type: "text",
@@ -1587,11 +1587,11 @@ const helpCategories: HelpCategory[] = [
         content: [
           {
             type: "text",
-            body: "When you uninstall Grunt, the deployed fixes stay in your theme (they're standard Liquid template changes) and keep working. There's no residual tracking code, no leftover scripts, no broken layouts. Clean uninstall."
+            body: "When you uninstall Grunt, the deployed fixes stay in your theme (they're standard template changes) and keep working. There's no residual tracking code, no leftover scripts, no broken layouts. Clean uninstall."
           },
           {
             type: "text",
-            body: "If you want to also remove the fixes, you can roll them back before uninstalling. Or your developer can review the theme and revert any changes manually. They're all clean, readable Liquid code. Nothing hidden, nothing tangled."
+            body: "If you want to also remove the fixes, you can roll them back before uninstalling. Or your developer can review the theme and revert any changes manually. They're all clean, readable theme code. Nothing hidden, nothing tangled."
           }
         ]
       },
@@ -1604,7 +1604,7 @@ const helpCategories: HelpCategory[] = [
         content: [
           {
             type: "text",
-            body: "Yes, Dawn is one of the most common themes we work with. Grunt supports every Shopify theme: Dawn, Prestige, Impulse, Debut, Brooklyn, custom themes, all of them. If Shopify runs it, Grunt works with it."
+            body: "Yes, Dawn is one of the most common Shopify themes we work with. Grunt supports every Shopify theme: Dawn, Prestige, Impulse, Debut, Brooklyn, custom themes, all of them. Grunt also works with WooCommerce and other e-commerce platforms, so you're covered no matter where your store lives."
           }
         ]
       },
@@ -1744,7 +1744,7 @@ const helpCategories: HelpCategory[] = [
         content: [
           {
             type: "text",
-            body: "No restrictions from Grunt's side. If your store is live on Shopify and selling products within Shopify's acceptable use policy, Grunt will work with it. We don't restrict by product category."
+            body: "No restrictions from Grunt's side. If your store is live and selling products within your platform's acceptable use policy, Grunt will work with it. We don't restrict by product category."
           },
           {
             type: "text",
@@ -1841,7 +1841,7 @@ const helpCategories: HelpCategory[] = [
         content: [
           {
             type: "text",
-            body: "That's not what Grunt does. Grunt focuses on what visitors do on your store, not where they came from or who they are. For traffic source and geography data, you'd use Google Analytics, Shopify's built-in analytics, or a similar tool."
+            body: "That's not what Grunt does. Grunt focuses on what visitors do on your store, not where they came from or who they are. For traffic source and geography data, you'd use Google Analytics, your platform's built-in analytics, or a similar tool."
           },
           {
             type: "text",
@@ -1947,7 +1947,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "But Grunt is different from most apps. It deploys fixes through the official Shopify Admin API as clean Liquid template changes, the same kind of changes your developer makes manually. No scripts injected, no speed impact, no residual code. Your developer can review every change Grunt makes and would recognize it as standard theme code."
+            body: "But Grunt is different from most apps. It deploys fixes through your platform's official API as clean template changes, the same kind of changes your developer makes manually. No scripts injected, no speed impact, no residual code. Your developer can review every change Grunt makes and would recognize it as standard theme code."
           },
           {
             type: "text",
@@ -1998,7 +1998,7 @@ const helpCategories: HelpCategory[] = [
         content: [
           {
             type: "text",
-            body: "Nothing happens to your store. Grunt's tracking and analysis run on our servers, completely separate from your Shopify store. If Grunt has an outage, your store continues working perfectly with all previously deployed fixes intact."
+            body: "Nothing happens to your store. Grunt's tracking and analysis run on our own cloud servers, completely separate from your store. If Grunt has an outage, your store continues working perfectly with all previously deployed fixes intact."
           },
           {
             type: "text",
@@ -2170,7 +2170,7 @@ const helpCategories: HelpCategory[] = [
             intro: "Grunt CAN access:",
             items: [
               "Read your theme files (to understand your store's structure)",
-              "Write to your theme files (to deploy fixes as Liquid template changes)"
+              "Write to your theme files (to deploy fixes as template changes)"
             ]
           },
           {
@@ -2181,13 +2181,13 @@ const helpCategories: HelpCategory[] = [
               "Order information or history",
               "Payment details or financial data",
               "Product inventory or pricing controls",
-              "Your Shopify account settings or billing",
+              "Your account settings or billing",
               "Any other apps or their data"
             ]
           },
           {
             type: "text",
-            body: "The permissions are the minimum needed to do its job: read your theme to understand the store, write to your theme to deploy fixes. That's it. Show your business partner this list. It's a very narrow set of permissions compared to most Shopify apps."
+            body: "The permissions are the minimum needed to do its job: read your theme to understand the store, write to your theme to deploy fixes. That's it. Show your business partner this list. It's a very narrow set of permissions compared to most e-commerce apps."
           }
         ]
       }
