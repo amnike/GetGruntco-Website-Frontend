@@ -35,7 +35,7 @@ const gruntShows = [
 ];
 
 const fixSteps = [
-  { label: "Diagnoses the problem", detail: "Which pages, which products, what's wrong, and how much it's costing you — in plain English" },
+  { label: "Diagnoses the problem", detail: "Which pages, which products, what's wrong, and how much it's costing you — in simple words!" },
   { label: "Writes the fix", detail: "AI agents generate the actual code — copy changes, layout adjustments, CTA repositioning" },
   { label: "Deploys it to your store", detail: "One click. Live on your site. What used to take a developer days, done in seconds" },
   { label: "Verifies it worked", detail: "Before-and-after screenshots. If anything breaks, one-click rollback. Zero risk" },
@@ -52,8 +52,8 @@ export default function WhyGrunt() {
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">Why Grunt</p>
           <h1 className="font-serif text-4xl md:text-5xl text-gray-900 leading-tight mb-6">
-            Understand <span className="text-emerald-600">why</span> visitors aren't buying.
-            <span className="block text-gray-400 italic mt-1">Then fix it.</span>
+            We're not another
+            <span className="block text-gray-400 italic mt-1">Analytics tool.</span>
           </h1>
           <p className="text-lg text-gray-600 max-w-xl mx-auto leading-relaxed">
             Analytics tools show you data and leave you guessing.
@@ -91,7 +91,7 @@ export default function WhyGrunt() {
             </div>
           </div>
 
-          <div className="mb-16">
+          <div className="mb-24">
             <div className="flex items-center gap-3 mb-4">
               <span className="text-xs font-semibold text-emerald-600 uppercase tracking-widest">
                 What Grunt shows you
@@ -138,8 +138,8 @@ export default function WhyGrunt() {
           </div>
 
           <div className="text-center mb-16">
-            <div className="w-8 h-px mx-auto mb-5 bg-emerald-400 opacity-60" />
-            <p className="font-serif text-2xl md:text-[26px] text-gray-900 leading-tight tracking-tight">
+            <div className="w-8 h-px mx-auto mb-6 bg-emerald-400 opacity-60" />
+            <p className="font-serif text-3xl md:text-[32px] text-gray-900 leading-tight tracking-tight">
               Knowing why is half the battle.
               <br /><span className="text-emerald-600">Grunt fights the other half too.</span>
             </p>
