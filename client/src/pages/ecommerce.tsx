@@ -471,8 +471,8 @@ function AgentFixMockup() {
 
 function AccessControlMockups() {
   return (
-    <div className="relative" style={{ minHeight: 420 }}>
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-lg overflow-hidden" style={{ width: '92%' }}>
+    <div className="relative" style={{ minHeight: 480 }}>
+      <div className="bg-white rounded-2xl border border-gray-200 shadow-lg overflow-hidden" style={{ width: '100%' }}>
         <div className="bg-gray-50 border-b border-gray-100 px-5 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-gray-700" />
@@ -489,6 +489,8 @@ function AccessControlMockups() {
             { label: "Ask permission before editing", desc: "Require approval before any content changes", on: true },
             { label: "Disable auto-fix agents", desc: "Prevent agents from making automatic changes", on: true },
             { label: "Analyze visitor behavior", desc: "Track scroll, hover & click patterns", on: true },
+            { label: "Read product pages", desc: "View product HTML & layout structure", on: true },
+            { label: "Edit Shopify theme code", desc: "Modify Liquid templates & CSS", on: true },
             { label: "Deploy changes to live store", desc: "Push fixes directly to production", on: false },
             { label: "Access customer data", desc: "View PII or order information", on: false },
           ].map((item, i) => (
@@ -510,7 +512,7 @@ function AccessControlMockups() {
         </div>
       </div>
 
-      <div className="absolute bottom-0 right-0 bg-white rounded-2xl border border-gray-200 shadow-2xl overflow-hidden" style={{ width: '70%', zIndex: 10 }}>
+      <div className="absolute bg-white rounded-2xl border border-gray-200 shadow-2xl overflow-hidden" style={{ width: '65%', zIndex: 10, bottom: -20, right: -12 }}>
         <div className="bg-gray-50 border-b border-gray-100 px-4 py-2.5 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Mail className="w-3.5 h-3.5 text-blue-600" />
