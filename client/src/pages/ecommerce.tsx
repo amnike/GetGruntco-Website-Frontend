@@ -598,7 +598,7 @@ export default function Ecommerce() {
             <div className="space-y-5">
               <div>
                 <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
-                  We read the micro-behaviors
+                  Don't know why customers aren't buying?
                 </h2>
                 <p className="text-gray-600">
                   Grunt helps you understand why your visitors aren't buying — and fixes the issue. Unlike analytics tools that just show basic data and still leave you guessing.
