@@ -43,11 +43,11 @@ export default function Pricing() {
             EARLY ACCESS PRICING
           </div>
           <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-gray-900 mb-5 leading-[1.1]">
-            Pick your level.
-            <span className="block text-emerald-700 mt-1">Start fixing.</span>
+            Simple pricing.
+            <span className="block text-emerald-700 mt-1">No surprises.</span>
           </h1>
           <p className="text-lg text-gray-600 max-w-xl mx-auto mb-2 leading-relaxed">
-            Every plan includes patent-pending behavioral intelligence. The difference is how deep we go and how much we fix.
+            Start free, upgrade when you see results. Every plan includes behavioral intelligence and one-click rollback.
           </p>
         </div>
       </section>
