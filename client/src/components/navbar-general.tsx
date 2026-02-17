@@ -49,6 +49,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               Overview
             </Link>
 
+            {/* Why Grunt */}
+            <Link href="/why-grunt" className="text-gray-700 hover:text-gray-900 font-medium">
+              Why Grunt
+            </Link>
+
             {/* Case Studies */}
             <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
               Case Studies
@@ -57,9 +62,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             {/* Free Tools */}
             <Link href="/tools" className="text-gray-700 hover:text-gray-900 font-medium">
               Free Tools
-            </Link>
-            <Link href="/why-grunt" className="text-gray-700 hover:text-gray-900 font-medium">
-              Why Grunt
             </Link>
           </div>
           
@@ -120,26 +122,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               <ChevronRight className="w-5 h-5 text-gray-400" />
             </Link>
 
-            {/* Case Studies */}
-            <Link 
-              href="/case-studies" 
-              className="flex items-center justify-between py-4 border-b border-gray-100"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <span className="text-2xl font-semibold text-gray-900">Case Studies</span>
-              <ChevronRight className="w-5 h-5 text-gray-400" />
-            </Link>
-
-            {/* Free Tools */}
-            <Link 
-              href="/tools" 
-              className="flex items-center justify-between py-4 border-b border-gray-100"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <span className="text-2xl font-semibold text-gray-900">Free Tools</span>
-              <ChevronRight className="w-5 h-5 text-gray-400" />
-            </Link>
-
             {/* Why Grunt */}
             <Link 
               href="/why-grunt" 
@@ -147,6 +129,16 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               onClick={() => setIsMobileMenuOpen(false)}
             >
               <span className="text-2xl font-semibold text-gray-900">Why Grunt</span>
+              <ChevronRight className="w-5 h-5 text-gray-400" />
+            </Link>
+
+            {/* Case Studies */}
+            <Link 
+              href="/case-studies" 
+              className="flex items-center justify-between py-4 border-b border-gray-100"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <span className="text-2xl font-semibold text-gray-900">Case Studies</span>
               <ChevronRight className="w-5 h-5 text-gray-400" />
             </Link>
 
