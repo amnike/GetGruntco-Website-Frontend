@@ -699,7 +699,7 @@ export default function Ecommerce() {
                   <span className="block text-gray-400 italic mt-1">It fixes it for you.</span>
                 </h2>
                 <p className="text-gray-600">
-                  Our AI agents connect directly to your Shopify store, rewrite the code, and deploy the fix — all in seconds. No developer needed. No tickets. No waiting.
+                  Our AI agents connect directly to your store, makes changes and deploy the fix — all in seconds. No developer needed. No waiting.
                 </p>
               </div>
 
