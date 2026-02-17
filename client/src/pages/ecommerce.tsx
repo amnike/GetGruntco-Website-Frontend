@@ -553,8 +553,8 @@ export default function Ecommerce() {
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For E-Commerce Stores</p>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
-            Not sure why customers
-            <span className="block text-gray-400 italic">are leaving without buying?</span>
+            Customers still leaving
+            <span className="block text-gray-400 italic">without buying?</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
             You have heatmaps. You have session recordings. But you're still guessing WHY people leave without buying. We built the detective that tells you exactly what's broken and how to fix it.
