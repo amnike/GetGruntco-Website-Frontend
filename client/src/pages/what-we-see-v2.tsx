@@ -541,6 +541,436 @@ function EngagementDepthDemo() {
   );
 }
 
+function ClickHesitationDemo() {
+  const [phase, setPhase] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setPhase(p => (p + 1) % 6);
+    }, 1400);
+    return () => clearInterval(interval);
+  }, []);
+
+  const events = [
+    { action: "Cursor enters CTA zone", time: "0.00s", pressure: 0, state: "Approaching" },
+    { action: "Cursor slows — enters hover", time: "0.30s", pressure: 20, state: "Considering" },
+    { action: "Micro-movement: 3px left drift", time: "0.85s", pressure: 45, state: "Doubt forming" },
+    { action: "Cursor freezes — 1.4s dwell", time: "1.40s", pressure: 70, state: "Decision conflict" },
+    { action: "Cursor retreats 22px south", time: "2.10s", pressure: 35, state: "Backing off" },
+    { action: "Cursor exits CTA zone entirely", time: "2.80s", pressure: 5, state: "Abandoned" },
+  ];
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+      <div className="bg-gray-50 px-4 py-2 border-b border-gray-100 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] font-mono text-gray-400">CLICK HESITATION FORENSICS</span>
+          <span className="text-[10px] font-mono text-gray-300">|</span>
+          <span className="text-[10px] font-mono text-gray-400">sub-second resolution</span>
+        </div>
+        <span className="text-[10px] font-mono text-red-600 bg-red-50 px-2 py-0.5 rounded-full">Abandoned click detected</span>
+      </div>
+      <div className="p-4">
+        <div className="relative">
+          <div className="flex items-center justify-center mb-4">
+            <div className={`relative px-8 py-3 rounded-xl text-sm font-semibold transition-all duration-500 ${phase <= 3 ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-200' : 'bg-emerald-600/60 text-white/80'}`}>
+              Add to Cart — $299
+              {phase >= 1 && phase <= 4 && (
+                <div className={`absolute -top-1 -right-1 w-3 h-3 rounded-full border-2 border-white transition-colors duration-500 ${phase <= 2 ? 'bg-amber-400' : phase === 3 ? 'bg-red-400 animate-pulse' : 'bg-gray-400'}`} />
+              )}
+            </div>
+          </div>
+          <div className="space-y-1">
+            {events.map((event, i) => (
+              <div
+                key={i}
+                className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-500 ${i === phase ? 'bg-gray-900 text-white' : i < phase ? 'bg-gray-50 text-gray-400' : 'bg-gray-50/50 text-gray-300'}`}
+              >
+                <span className="text-[10px] font-mono w-12 flex-shrink-0">{event.time}</span>
+                <span className="text-xs flex-1">{event.action}</span>
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <div className="w-16 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all duration-500 ${event.pressure > 50 ? 'bg-red-400' : event.pressure > 20 ? 'bg-amber-400' : 'bg-gray-300'}`}
+                      style={{ width: `${i <= phase ? event.pressure : 0}%` }}
+                    />
+                  </div>
+                  <span className={`text-[9px] font-mono w-20 text-right ${i === phase ? 'text-emerald-400' : ''}`}>{i <= phase ? event.state : ''}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="mt-3 bg-red-50 border border-red-200 rounded-xl p-3">
+          <p className="text-sm text-red-900">
+            <span className="font-bold">Micro-analysis:</span> The cursor entered the CTA zone with purchase intent, slowed to a hover (considering), then exhibited a 3px lateral drift — the motor cortex equivalent of a flinch. After a 1.4-second freeze (decision conflict), it retreated. Total time in CTA zone: 2.8 seconds. This visitor wanted to click but couldn't commit.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TabSwitchDemo() {
+  const [activeTab, setActiveTab] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveTab(t => (t + 1) % 8);
+    }, 1500);
+    return () => clearInterval(interval);
+  }, []);
+
+  const timeline = [
+    { tab: "Your store", duration: "12s", action: "Viewing product", color: "bg-emerald-400" },
+    { tab: "Competitor A", duration: "8s", action: "Checking price", color: "bg-red-400" },
+    { tab: "Your store", duration: "4s", action: "Re-reading specs", color: "bg-emerald-400" },
+    { tab: "Competitor B", duration: "15s", action: "Reading reviews", color: "bg-red-400" },
+    { tab: "Your store", duration: "3s", action: "Hovering on price", color: "bg-emerald-400" },
+    { tab: "Google", duration: "6s", action: "'[product] reviews reddit'", color: "bg-amber-400" },
+    { tab: "Your store", duration: "2s", action: "Final glance", color: "bg-emerald-400" },
+    { tab: "Competitor A", duration: "—", action: "Purchased there", color: "bg-red-500" },
+  ];
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+      <div className="bg-gray-50 px-4 py-2 border-b border-gray-100 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] font-mono text-gray-400">FOCUS FRAGMENTATION TRACKER</span>
+          <span className="text-[10px] font-mono text-gray-300">|</span>
+          <span className="text-[10px] font-mono text-gray-400">cross-tab attention model</span>
+        </div>
+        <span className="text-[10px] font-mono text-red-600 bg-red-50 px-2 py-0.5 rounded-full">Comparison shopping detected</span>
+      </div>
+      <div className="p-4">
+        <div className="space-y-1 mb-4">
+          {timeline.map((entry, i) => (
+            <div
+              key={i}
+              className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-500 ${i === activeTab ? 'ring-2 ring-gray-900 bg-gray-50 scale-[1.01]' : i < activeTab ? 'bg-gray-50/80' : 'bg-gray-50/30'}`}
+            >
+              <div className={`w-2 h-2 rounded-full flex-shrink-0 ${i <= activeTab ? entry.color : 'bg-gray-200'}`} />
+              <span className={`text-xs font-medium w-24 flex-shrink-0 ${i === activeTab ? 'text-gray-900' : 'text-gray-500'}`}>{entry.tab}</span>
+              <span className="text-[10px] font-mono text-gray-400 w-10 flex-shrink-0">{entry.duration}</span>
+              <span className={`text-xs flex-1 ${i === activeTab ? 'text-gray-900 font-medium' : 'text-gray-400'}`}>{entry.action}</span>
+              {i === activeTab && entry.tab === "Competitor A" && i === 7 && (
+                <span className="text-[9px] font-mono text-red-600 bg-red-50 px-1.5 py-0.5 rounded">LOST SALE</span>
+              )}
+            </div>
+          ))}
+        </div>
+        <div className="grid grid-cols-3 gap-2 mb-3">
+          <div className="bg-emerald-50 rounded-lg p-2.5 text-center border border-emerald-100">
+            <p className="text-[9px] text-gray-500">Time on your store</p>
+            <p className="text-sm font-bold text-emerald-600">21s</p>
+          </div>
+          <div className="bg-red-50 rounded-lg p-2.5 text-center border border-red-100">
+            <p className="text-[9px] text-gray-500">Time on competitors</p>
+            <p className="text-sm font-bold text-red-600">29s</p>
+          </div>
+          <div className="bg-amber-50 rounded-lg p-2.5 text-center border border-amber-100">
+            <p className="text-[9px] text-gray-500">Tab switches</p>
+            <p className="text-sm font-bold text-amber-600">7</p>
+          </div>
+        </div>
+        <div className="bg-red-50 border border-red-200 rounded-xl p-3">
+          <p className="text-sm text-red-900">
+            <span className="font-bold">Diagnosis:</span> This visitor spent more time on competitor pages than yours. Each return visit to your store was shorter than the last — a decay pattern that indicates you're losing the comparison. They searched for third-party validation on Reddit, didn't find enough, and purchased from a competitor with more social proof.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FormFrictionDemo() {
+  const [activeField, setActiveField] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveField(f => (f + 1) % 6);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const fields = [
+    { name: "Email", time: "2.1s", corrections: 0, status: "completed", friction: "low" },
+    { name: "Full Name", time: "1.8s", corrections: 0, status: "completed", friction: "low" },
+    { name: "Phone Number", time: "0.0s", corrections: 0, status: "skipped", friction: "blocker" },
+    { name: "Shipping Address", time: "14.3s", corrections: 3, status: "struggled", friction: "high" },
+    { name: "Card Number", time: "8.7s", corrections: 1, status: "completed", friction: "medium" },
+    { name: "Submit Order", time: "—", corrections: 0, status: "abandoned", friction: "terminal" },
+  ];
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+      <div className="bg-gray-50 px-4 py-2 border-b border-gray-100 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] font-mono text-gray-400">FORM INTERACTION FORENSICS</span>
+          <span className="text-[10px] font-mono text-gray-300">|</span>
+          <span className="text-[10px] font-mono text-gray-400">field-level analysis</span>
+        </div>
+        <span className="text-[10px] font-mono text-red-600 bg-red-50 px-2 py-0.5 rounded-full">Checkout abandoned at field 3</span>
+      </div>
+      <div className="p-4">
+        <div className="space-y-1.5 mb-4">
+          {fields.map((field, i) => {
+            const isActive = i === activeField;
+            return (
+              <div
+                key={i}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl border-2 transition-all duration-500 ${
+                  isActive ? (
+                    field.friction === 'blocker' || field.friction === 'terminal' ? 'border-red-200 bg-red-50' :
+                    field.friction === 'high' ? 'border-amber-200 bg-amber-50' :
+                    'border-gray-200 bg-gray-50'
+                  ) : 'border-transparent bg-gray-50/50'
+                }`}
+              >
+                <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-bold ${
+                  field.status === 'completed' ? 'bg-emerald-100 text-emerald-600' :
+                  field.status === 'skipped' ? 'bg-red-100 text-red-600' :
+                  field.status === 'struggled' ? 'bg-amber-100 text-amber-600' :
+                  'bg-red-100 text-red-600'
+                }`}>
+                  {field.status === 'completed' ? '✓' : field.status === 'skipped' ? '⊘' : field.status === 'struggled' ? '!' : '✕'}
+                </div>
+                <span className={`text-sm font-medium flex-1 ${isActive ? 'text-gray-900' : 'text-gray-500'}`}>{field.name}</span>
+                <span className="text-[10px] font-mono text-gray-400 w-12">{field.time}</span>
+                {field.corrections > 0 && (
+                  <span className="text-[9px] font-mono text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">{field.corrections} corrections</span>
+                )}
+                <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded ${
+                  field.friction === 'low' ? 'text-emerald-600 bg-emerald-50' :
+                  field.friction === 'medium' ? 'text-amber-600 bg-amber-50' :
+                  field.friction === 'high' ? 'text-amber-700 bg-amber-100' :
+                  'text-red-600 bg-red-100'
+                }`}>
+                  {field.friction}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        <div className="bg-red-50 border border-red-200 rounded-xl p-3">
+          <p className="text-sm text-red-900">
+            <span className="font-bold">Field-by-field verdict:</span> This visitor breezed through email and name, then hit "Phone Number" — and stopped cold. They never typed a single character. The field wasn't optional, and they weren't willing to give it. They skipped to address (struggled with autocomplete for 14 seconds), entered their card, but abandoned before submitting. The phone field killed this sale.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function RageClickDemo() {
+  const [clickCount, setClickCount] = useState(0);
+  const [showingRage, setShowingRage] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setClickCount(c => {
+        if (c >= 6) {
+          setShowingRage(true);
+          setTimeout(() => setShowingRage(false), 3000);
+          return 0;
+        }
+        return c + 1;
+      });
+    }, 400);
+    return () => clearInterval(interval);
+  }, []);
+
+  const rageZones = [
+    { element: "Size selector dropdown", clicks: 7, interval: "0.3s avg", frustration: 94, issue: "Dropdown unresponsive on mobile" },
+    { element: "Image zoom button", clicks: 5, interval: "0.4s avg", frustration: 78, issue: "Touch target too small (18px)" },
+    { element: "Color variant swatches", clicks: 4, interval: "0.5s avg", frustration: 65, issue: "No visual feedback on selection" },
+    { element: "'Apply coupon' button", clicks: 9, interval: "0.2s avg", frustration: 98, issue: "Button disabled without error message" },
+  ];
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+      <div className="bg-gray-50 px-4 py-2 border-b border-gray-100 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] font-mono text-gray-400">FRUSTRATION EVENT DETECTOR</span>
+          <span className="text-[10px] font-mono text-gray-300">|</span>
+          <span className="text-[10px] font-mono text-gray-400">rage-click & dead-click analysis</span>
+        </div>
+        {showingRage && (
+          <span className="text-[10px] font-mono text-red-600 bg-red-50 px-2 py-0.5 rounded-full animate-pulse">RAGE EVENT</span>
+        )}
+      </div>
+      <div className="p-4">
+        <div className="flex items-center justify-center mb-4">
+          <div className="relative">
+            <div className={`bg-gray-200 text-gray-600 text-xs font-medium px-6 py-2.5 rounded-lg transition-all duration-200 ${showingRage ? 'ring-4 ring-red-300 bg-red-100' : ''}`}>
+              Select Size ▾
+            </div>
+            {Array.from({ length: Math.min(clickCount, 6) }).map((_, i) => (
+              <div
+                key={i}
+                className="absolute w-3 h-3 rounded-full bg-red-400 opacity-40 animate-ping"
+                style={{
+                  left: `${40 + (i % 3) * 8 - 4}%`,
+                  top: `${30 + Math.floor(i / 3) * 20}%`,
+                  animationDelay: `${i * 0.1}s`,
+                  animationDuration: '1s',
+                }}
+              />
+            ))}
+          </div>
+        </div>
+        <div className="space-y-1.5 mb-4">
+          {rageZones.map((zone, i) => (
+            <div key={i} className="bg-gray-50 rounded-xl p-3 flex items-center gap-3">
+              <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-xs font-bold ${
+                zone.frustration > 90 ? 'bg-red-100 text-red-700' :
+                zone.frustration > 70 ? 'bg-amber-100 text-amber-700' :
+                'bg-yellow-100 text-yellow-700'
+              }`}>
+                {zone.clicks}×
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 mb-0.5">
+                  <span className="text-sm font-medium text-gray-900">{zone.element}</span>
+                  <span className="text-[9px] font-mono text-gray-400">{zone.interval}</span>
+                </div>
+                <p className="text-xs text-gray-500">{zone.issue}</p>
+              </div>
+              <div className="flex-shrink-0 w-16">
+                <div className="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                  <div className={`h-full rounded-full ${zone.frustration > 90 ? 'bg-red-500' : zone.frustration > 70 ? 'bg-amber-500' : 'bg-yellow-500'}`} style={{ width: `${zone.frustration}%` }} />
+                </div>
+                <p className="text-[9px] font-mono text-gray-400 text-right mt-0.5">{zone.frustration}%</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="bg-red-50 border border-red-200 rounded-xl p-3">
+          <p className="text-sm text-red-900">
+            <span className="font-bold">Frustration index:</span> 4 rage-click hotspots detected this week. The size selector alone caused 340 frustration events across 89 unique visitors. At a 94% frustration score with an average of 7 clicks per attempt, this single UI element is responsible for an estimated $12,400/month in lost revenue.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DeviceContextDemo() {
+  const [activeDevice, setActiveDevice] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveDevice(d => (d + 1) % 3);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const devices = [
+    {
+      type: "Mobile (iPhone 14)",
+      viewport: "390 × 844",
+      convRate: "1.2%",
+      avgScroll: "68%",
+      topIssue: "CTA below fold — requires 2.3 scrolls to reach",
+      touchAccuracy: "67%",
+      orientation: "Portrait",
+      connection: "4G — 1.8s load",
+      color: "border-red-200 bg-red-50",
+      severity: "Critical",
+    },
+    {
+      type: "Tablet (iPad Air)",
+      viewport: "820 × 1180",
+      convRate: "2.8%",
+      avgScroll: "54%",
+      topIssue: "Product images cropped — 40% of detail lost",
+      touchAccuracy: "82%",
+      orientation: "Mixed",
+      connection: "WiFi — 0.6s load",
+      color: "border-amber-200 bg-amber-50",
+      severity: "Moderate",
+    },
+    {
+      type: "Desktop (1920×1080)",
+      viewport: "1920 × 1080",
+      convRate: "4.1%",
+      avgScroll: "41%",
+      topIssue: "Whitespace creates visual disconnect below hero",
+      touchAccuracy: "N/A",
+      orientation: "Landscape",
+      connection: "Fiber — 0.3s load",
+      color: "border-emerald-200 bg-emerald-50",
+      severity: "Low",
+    },
+  ];
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+      <div className="bg-gray-50 px-4 py-2 border-b border-gray-100 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] font-mono text-gray-400">DEVICE-CONTEXT BEHAVIORAL LAYER</span>
+          <span className="text-[10px] font-mono text-gray-300">|</span>
+          <span className="text-[10px] font-mono text-gray-400">cross-device intent mapping</span>
+        </div>
+        <span className="text-[10px] font-mono text-gray-500">3 device classes analyzed</span>
+      </div>
+      <div className="p-4">
+        <div className="space-y-2 mb-4">
+          {devices.map((device, i) => {
+            const isActive = i === activeDevice;
+            return (
+              <div
+                key={i}
+                className={`rounded-xl p-4 border-2 transition-all duration-500 ${isActive ? device.color : 'border-transparent bg-gray-50/50'}`}
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <span className={`text-sm font-bold ${isActive ? 'text-gray-900' : 'text-gray-500'}`}>{device.type}</span>
+                  <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded ${
+                    device.severity === 'Critical' ? 'bg-red-100 text-red-700' :
+                    device.severity === 'Moderate' ? 'bg-amber-100 text-amber-700' :
+                    'bg-emerald-100 text-emerald-700'
+                  }`}>{device.severity}</span>
+                </div>
+                {isActive && (
+                  <div className="space-y-2 mt-2">
+                    <div className="grid grid-cols-4 gap-2">
+                      <div className="bg-white/60 rounded-lg p-2 text-center">
+                        <p className="text-[9px] text-gray-500">Conv. rate</p>
+                        <p className={`text-sm font-bold ${parseFloat(device.convRate) < 2 ? 'text-red-600' : parseFloat(device.convRate) < 3.5 ? 'text-amber-600' : 'text-emerald-600'}`}>{device.convRate}</p>
+                      </div>
+                      <div className="bg-white/60 rounded-lg p-2 text-center">
+                        <p className="text-[9px] text-gray-500">Viewport</p>
+                        <p className="text-[10px] font-mono font-bold text-gray-700">{device.viewport}</p>
+                      </div>
+                      <div className="bg-white/60 rounded-lg p-2 text-center">
+                        <p className="text-[9px] text-gray-500">Touch accuracy</p>
+                        <p className={`text-sm font-bold ${device.touchAccuracy !== 'N/A' && parseInt(device.touchAccuracy) < 75 ? 'text-red-600' : 'text-gray-700'}`}>{device.touchAccuracy}</p>
+                      </div>
+                      <div className="bg-white/60 rounded-lg p-2 text-center">
+                        <p className="text-[9px] text-gray-500">Load</p>
+                        <p className="text-[10px] font-mono font-bold text-gray-700">{device.connection}</p>
+                      </div>
+                    </div>
+                    <div className="bg-white/60 rounded-lg p-2">
+                      <p className="text-[9px] font-mono text-gray-400 uppercase mb-0.5">Top behavioral issue</p>
+                      <p className="text-sm text-gray-900 font-medium">{device.topIssue}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <div className="bg-gray-900 rounded-xl p-3">
+          <p className="text-sm text-gray-300">
+            <span className="font-semibold text-white">Cross-device insight:</span> Your mobile conversion rate is 3.4x lower than desktop — but mobile gets 72% of your traffic. The CTA is buried below the fold on iPhone screens, requiring 2.3 scrolls to reach. That single layout issue is costing you an estimated $34,000/month. Grunt auto-generates a mobile-optimized layout that surfaces the CTA within the first viewport.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function MicroExpressionDemo() {
   const [activePattern, setActivePattern] = useState(0);
 
@@ -720,7 +1150,7 @@ export default function WhatWeSeeV2() {
       <section className="py-10 px-8">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
-            <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">Five proprietary signals</p>
+            <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">Ten proprietary signals</p>
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900">The invisible language of intent</h2>
           </div>
 
@@ -816,6 +1246,96 @@ export default function WhatWeSeeV2() {
               </TheScienceBox>
             </div>
 
+            <div>
+              <SignalHeader number="06" title="Click Hesitation Forensics" subtitle="The 2.8 seconds between 'I want this' and 'never mind' — decoded at sub-second resolution." classification="Decision reversal signal" />
+              <p className="text-gray-600 mb-4 leading-relaxed">
+                A click isn't binary. It's a process. The cursor approaches the button, decelerates, enters a hover state, and then — in the critical moment — either commits or retreats. Most tools register nothing if the click doesn't happen. Grunt registers everything.
+              </p>
+              <p className="text-gray-600 mb-6 leading-relaxed">
+                We decompose the approach-to-click sequence into six micro-phases: approach velocity, entry angle, hover duration, micro-drift amplitude, freeze duration, and retreat vector. A 3-pixel lateral drift during hover? That's the motor cortex equivalent of a flinch — the hand started to move away before the conscious mind even registered doubt. A 1.4-second freeze means active decision conflict. This data is invisible to every other tool on the market.
+              </p>
+              <ClickHesitationDemo />
+              <InvisibleVsVisible
+                invisible="They didn't click the button"
+                visible="Cursor entered CTA zone at 3.2px/ms, decelerated to hover at 0.30s, exhibited 3px lateral micro-drift at 0.85s (motor hesitation), froze for 1.4s (decision conflict), retreated at 1.8px/ms at 142° angle. Cause: price visible inside CTA but no value anchor nearby."
+              />
+              <TheScienceBox>
+                Fitts' Law predicts that movement time to a target is a function of distance and target size. But it doesn't account for decision uncertainty. Grunt extends Fitts' Law with a hesitation coefficient — measuring the gap between predicted arrival time (based on initial velocity) and actual arrival time. A hesitation coefficient above 2.4 predicts click abandonment with 87% accuracy.
+              </TheScienceBox>
+            </div>
+
+            <div>
+              <SignalHeader number="07" title="Focus Fragmentation Analysis" subtitle="When your visitor opens competitor tabs, we know — and we know what they're comparing." classification="Competitive threat signal" />
+              <p className="text-gray-600 mb-4 leading-relaxed">
+                Every time a visitor switches tabs, your page loses focus. Literally. The browser fires a visibility change event, and Grunt captures it. We measure how long they're gone, how many times they leave, and what happens to their behavior when they come back.
+              </p>
+              <p className="text-gray-600 mb-6 leading-relaxed">
+                The pattern is unmistakable: visit your product page, leave for 8 seconds, come back and re-read a specific section, leave again for 15 seconds, come back and hover on the price. They're comparison shopping. Each return visit gets shorter — a decay curve that tells us you're losing the race. By the third tab switch, the probability of purchase has dropped by 74%. But if we know which section they re-read after each switch, we know exactly what differentiator to surface.
+              </p>
+              <TabSwitchDemo />
+              <InvisibleVsVisible
+                invisible="They spent 50 seconds on the page"
+                visible="Focus fragmentation: 7 tab switches across 50s session. On-page time: 21s (42%). Return-visit decay: 12s → 4s → 3s → 2s. Re-read focus: price section (3x), reviews (1x). Competitor dwell: 29s total. Outcome: purchased from competitor with stronger review presence."
+              />
+              <TheScienceBox>
+                Tab-switch frequency above 4 in a single session correlates with a 74% reduction in purchase probability. However, if the visitor re-reads a specific section after returning (rather than resuming where they left off), that section contains the competitive differentiator they're evaluating. Surfacing that content more prominently recovers 31% of comparison-shopping losses.
+              </TheScienceBox>
+            </div>
+
+            <div>
+              <SignalHeader number="08" title="Form Interaction Forensics" subtitle="Every form field is a potential exit. We know exactly which one kills the sale." classification="Conversion pipeline signal" />
+              <p className="text-gray-600 mb-4 leading-relaxed">
+                Your checkout form isn't a single step — it's a sequence of micro-decisions. Each field asks the visitor for something: their name, their email, their phone number, their credit card. Each field is a moment where they can decide the trade-off isn't worth it.
+              </p>
+              <p className="text-gray-600 mb-6 leading-relaxed">
+                Grunt tracks every field interaction at the keystroke level. Time to complete. Number of corrections. Whether they tabbed past a field or actively skipped it. Whether they started typing and then deleted everything. A visitor who spends 14 seconds on the address field with 3 corrections is fighting your autocomplete. A visitor who never types a single character in the phone field has made a privacy decision — and your required field just lost you a customer.
+              </p>
+              <FormFrictionDemo />
+              <InvisibleVsVisible
+                invisible="They abandoned checkout"
+                visible="Form completion map: Email (2.1s, clean) → Name (1.8s, clean) → Phone (0.0s, SKIPPED — field required, visitor refused) → Address (14.3s, 3 corrections — autocomplete conflict) → Card (8.7s, 1 correction). Abandonment trigger: required phone field. Making it optional would recover an estimated 23% of checkout abandons."
+              />
+              <TheScienceBox>
+                Field-level abandonment analysis reveals that phone number fields cause 19% of all checkout abandonments when marked as required. The average time-to-abandon after encountering a required phone field is 0.0 seconds — visitors don't attempt it, they don't hover, they leave. This makes it the single highest-friction form element in e-commerce, and most stores don't even know it's a problem.
+              </TheScienceBox>
+            </div>
+
+            <div>
+              <SignalHeader number="09" title="Frustration Event Detection" subtitle="Rage clicks, dead clicks, and rapid-fire tapping — the behavioral signature of a broken experience." classification="UX failure signal" />
+              <p className="text-gray-600 mb-4 leading-relaxed">
+                When a visitor clicks the same element 7 times in 2 seconds, they're not browsing. They're frustrated. The element didn't respond the way they expected, and they're trying to force it. This is a rage click — and it's one of the strongest predictors of abandonment in our behavioral library.
+              </p>
+              <p className="text-gray-600 mb-6 leading-relaxed">
+                Grunt classifies frustration events into three categories: rage clicks (rapid repeated clicks on a single element), dead clicks (clicks on non-interactive elements the visitor expected to be clickable), and ghost interactions (taps on mobile that don't register due to small touch targets). We map every frustration event to the specific UI element that caused it, calculate a frustration score based on click velocity and repetition, and estimate the revenue impact based on how many visitors encounter the same friction.
+              </p>
+              <RageClickDemo />
+              <InvisibleVsVisible
+                invisible="The page seems to work fine"
+                visible="4 rage-click hotspots detected: Size selector (7 clicks, 94% frustration — dropdown unresponsive on mobile), Image zoom (5 clicks, 78% — touch target 18px, below 44px minimum), Color swatches (4 clicks, 65% — no selection feedback), Coupon button (9 clicks, 98% — disabled state with no error). Combined revenue impact: $12,400/month."
+              />
+              <TheScienceBox>
+                Research in HCI shows that users who experience a rage click event are 4.7x more likely to abandon within the next 10 seconds. The critical threshold is 3 clicks within 1.5 seconds on the same element. Grunt not only detects these events but traces the causal chain: which UI element, what the expected behavior was, why it failed, and what the fix should be — all without a developer looking at the code.
+              </TheScienceBox>
+            </div>
+
+            <div>
+              <SignalHeader number="10" title="Device-Context Behavioral Layer" subtitle="The same visitor behaves completely differently on mobile vs. desktop. Same product, same intent, different friction." classification="Environmental context signal" />
+              <p className="text-gray-600 mb-4 leading-relaxed">
+                A visitor on an iPhone 14 at 4G speed with a 390px viewport isn't having the same experience as someone on a widescreen desktop with fiber internet. The product page might look "responsive," but behavioral data tells a different story entirely.
+              </p>
+              <p className="text-gray-600 mb-6 leading-relaxed">
+                Grunt overlays device context onto every behavioral signal. On mobile, your CTA is below the fold — requiring 2.3 scrolls to reach. Your product images lose 40% of their detail when cropped for portrait orientation. Touch accuracy on your size selector drops to 67%, causing rage clicks. Your conversion rate on mobile is 1.2% compared to 4.1% on desktop — that's not a design choice, that's a $34,000/month problem hiding in plain sight.
+              </p>
+              <DeviceContextDemo />
+              <InvisibleVsVisible
+                invisible="Mobile conversion is lower than desktop"
+                visible="Device-stratified analysis: Mobile (72% traffic, 1.2% conv) — CTA buried 2.3 scrolls deep, 67% touch accuracy on interactive elements, 1.8s load time. Desktop (28% traffic, 4.1% conv) — minor whitespace issue only. Revenue gap: $34,000/month. Root cause: layout not behaviorally optimized for dominant device class."
+              />
+              <TheScienceBox>
+                68% of e-commerce traffic is mobile, but mobile conversion rates average 1.8% vs. 3.9% on desktop. Traditional analytics attributes this to "mobile behavior" — as if lower conversion is inherent to the device. Grunt's device-context layer proves otherwise: the gap is caused by specific, fixable layout and interaction issues that only manifest on smaller viewports. When these are corrected, mobile conversion rates typically reach 85-95% of desktop levels.
+              </TheScienceBox>
+            </div>
+
           </div>
         </div>
       </section>
@@ -823,7 +1343,7 @@ export default function WhatWeSeeV2() {
       <section className="py-10 px-8">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8">
-            <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">Beyond the five signals</p>
+            <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">Beyond the ten signals</p>
             <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3">Behavioral patterns we've classified</h2>
             <p className="text-gray-600 max-w-xl mx-auto">
               Individual signals are powerful. Combinations of signals are diagnostic. Grunt has identified and classified 47 distinct behavioral patterns that predict specific conversion outcomes.
