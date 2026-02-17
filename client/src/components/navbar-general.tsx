@@ -38,7 +38,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
           <div className="flex items-center space-x-2 sm:space-x-3">
             <Link href="/" className="flex items-center">
               <div
-                className="h-8 sm:h-10 w-[140px] sm:w-[170px] bg-contain bg-no-repeat bg-left"
+                className="h-10 sm:h-12 w-[180px] sm:w-[220px] bg-contain bg-no-repeat bg-left"
                 style={{ backgroundImage: `url(${brandMark})` }}
                 role="img"
                 aria-label="Grunt AI"
@@ -101,7 +101,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             <div className="flex items-center space-x-2 sm:space-x-3">
               <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
                 <div
-                  className="h-8 sm:h-10 w-[140px] sm:w-[170px] bg-contain bg-no-repeat bg-left"
+                  className="h-10 sm:h-12 w-[180px] sm:w-[220px] bg-contain bg-no-repeat bg-left"
                   style={{ backgroundImage: `url(${brandMark})` }}
                   role="img"
                   aria-label="Grunt AI"
