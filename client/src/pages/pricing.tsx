@@ -64,8 +64,8 @@ export default function Pricing() {
                 <p className="text-sm text-gray-500">See what you've been missing.</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
-                <span className="font-serif text-4xl text-gray-900">{isEgypt ? "0 LE" : "$0"}</span>
-                <span className="text-gray-400 text-sm">/month</span>
+                <span className="font-serif text-4xl text-gray-900">FREE</span>
+                <span className="text-gray-400 text-sm">/ forever</span>
               </div>
               <p className="text-xs text-gray-400 mb-6">No credit card required</p>
               <Button
