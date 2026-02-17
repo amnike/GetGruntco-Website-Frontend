@@ -631,6 +631,15 @@ export default function Ecommerce() {
                   </div>
                 </div>
               </div>
+              <div className="pt-2">
+                <Button
+                  onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                  className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+                >
+                  Try FREE
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -674,6 +683,15 @@ export default function Ecommerce() {
                     <p className="text-gray-600 text-sm">Not "improve your page." Instead: "Move price below benefits, add 15+ reviews."</p>
                   </div>
                 </div>
+              </div>
+              <div className="pt-2">
+                <Button
+                  onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                  className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+                >
+                  Try FREE
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
               </div>
             </div>
             <div className="lg:order-2 min-w-0 overflow-hidden">
@@ -735,6 +753,15 @@ export default function Ecommerce() {
                   </div>
                 </div>
               </div>
+              <div className="pt-2">
+                <Button
+                  onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                  className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+                >
+                  Try FREE
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </div>
             </div>
 
             <div className="min-w-0 overflow-hidden">
@@ -795,6 +822,15 @@ export default function Ecommerce() {
                     <p className="text-gray-600 text-sm">Every action is logged with timestamps. See exactly what changed, when, and who approved it.</p>
                   </div>
                 </div>
+              </div>
+              <div className="pt-2">
+                <Button
+                  onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                  className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+                >
+                  Try FREE
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
               </div>
             </div>
 
