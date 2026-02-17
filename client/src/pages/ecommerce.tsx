@@ -525,7 +525,7 @@ function AccessControlMockups() {
             <p className="text-xs text-gray-500">Subject: <span className="text-gray-800 font-medium">Grunt AI needs your approval</span></p>
           </div>
           <div className="border-t border-gray-100 pt-3">
-            <p className="text-xs text-gray-600 leading-relaxed">Grunt AI detected an issue on your product page and wants to edit your Shopify theme code. Tap below to approve or deny.</p>
+            <p className="text-xs text-gray-600 leading-relaxed">Grunt AI has a suggestion to improve your product page layout. No changes will be made until you approve. Review and decide below.</p>
           </div>
           <div className="flex gap-2 pt-1">
             <div className="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold text-center py-2.5 rounded-lg cursor-pointer transition-colors">Approve</div>
