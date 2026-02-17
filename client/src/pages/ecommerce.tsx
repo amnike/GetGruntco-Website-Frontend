@@ -515,7 +515,7 @@ function AccessControlMockups() {
             </div>
             <span className="text-[11px] font-semibold text-gray-800">Email Notification</span>
           </div>
-          <span className="text-[9px] text-gray-400">noreply@trygrunt.co</span>
+          <span className="text-[9px] text-gray-400">noreply@getgrunt.co</span>
         </div>
         <div className="px-3 py-2.5 space-y-2">
           <p className="text-[10px] text-gray-400">Subject: <span className="text-gray-800 font-medium">Grunt AI needs your approval</span></p>
@@ -561,7 +561,7 @@ export default function Ecommerce() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <Button 
               size="lg" 
-              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             >
               Diagnose my store
@@ -994,7 +994,7 @@ export default function Ecommerce() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               size="lg" 
-              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             >
               Diagnose my store

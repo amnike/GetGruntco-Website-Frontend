@@ -55,7 +55,7 @@ export default function RealEstateSignup() {
     setIsLoading(true);
 
     try {
-      const response = await fetch("https://app.trygrunt.co/api/auth/register/real-estate-trial", {
+      const response = await fetch("https://app.getgrunt.co/api/auth/register/real-estate-trial", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -71,7 +71,7 @@ export default function RealEstateSignup() {
       const data = await response.json();
 
       if (response.ok && data.success) {
-        const redirectUrl = data.data.autoLoginUrl || data.data.dashboardUrl || "https://app.trygrunt.co/dashboard";
+        const redirectUrl = data.data.autoLoginUrl || data.data.dashboardUrl || "https://app.getgrunt.co/dashboard";
         setDashboardUrl(redirectUrl);
         setIsSuccess(true);
         
@@ -274,7 +274,7 @@ export default function RealEstateSignup() {
               <p className="text-sm text-center text-gray-500 mt-4">
                 Already have an account?{" "}
                 <a
-                  href="https://app.trygrunt.co/login"
+                  href="https://app.getgrunt.co/"
                   className="text-blue-600 font-medium hover:underline"
                 >
                   Log in here

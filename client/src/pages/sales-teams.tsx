@@ -28,7 +28,7 @@ export default function SalesTeams() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Button 
               size="lg" 
-              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             >
               Start building for free

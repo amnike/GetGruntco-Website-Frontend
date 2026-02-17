@@ -68,7 +68,7 @@ export function FreeTrialModal({ children, planName = "Basic" }: FreeTrialModalP
     setIsLoading(true);
 
     try {
-      const response = await fetch("https://app.trygrunt.co/api/auth/register/real-estate-trial", {
+      const response = await fetch("https://app.getgrunt.co/api/auth/register/real-estate-trial", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -85,14 +85,14 @@ export function FreeTrialModal({ children, planName = "Basic" }: FreeTrialModalP
 
       if (response.ok && data.success) {
         setIsSuccess(true);
-        setDashboardUrl(data.data.dashboardUrl || "https://app.trygrunt.co/dashboard");
+        setDashboardUrl(data.data.dashboardUrl || "https://app.getgrunt.co/dashboard");
         toast({
           title: "Account created!",
           description: "Your free trial is ready. Redirecting to your dashboard...",
         });
         
         setTimeout(() => {
-          window.location.href = data.data.dashboardUrl || "https://app.trygrunt.co/dashboard";
+          window.location.href = data.data.dashboardUrl || "https://app.getgrunt.co/dashboard";
         }, 2000);
       } else if (data.code === "EMAIL_EXISTS") {
         setErrors({ email: "An account with this email already exists. Please log in instead." });
@@ -281,7 +281,7 @@ export function FreeTrialModal({ children, planName = "Basic" }: FreeTrialModalP
               <p className="text-xs text-center text-gray-500">
                 Already have an account?{" "}
                 <a
-                  href="https://app.trygrunt.co/login"
+                  href="https://app.getgrunt.co/"
                   className="text-blue-600 hover:underline"
                 >
                   Log in here

@@ -25,7 +25,7 @@ export default function MarketingTeams() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <Button 
               size="lg" 
-              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             >
               Start talking to customers
@@ -393,7 +393,7 @@ export default function MarketingTeams() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               size="lg" 
-              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             >
               Start talking to customers

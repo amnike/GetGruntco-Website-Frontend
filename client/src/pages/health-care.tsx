@@ -69,7 +69,7 @@ export default function HealthCare() {
       {/* CTA after Problem Section */}
       <div className="py-8 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <Button size="lg" onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'} className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold">
+          <Button size="lg" onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'} className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold">
             Get Started Today
             <ArrowRight className="w-5 h-5 ml-2" />
           </Button>
@@ -176,7 +176,7 @@ export default function HealthCare() {
       <div className="py-10 bg-gradient-to-r from-primary/5 to-primary/10">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <p className="text-xl font-semibold text-gray-900 mb-4">See how Grunt AI works for your practice</p>
-          <Button size="lg" onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'} className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold">
+          <Button size="lg" onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'} className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold">
             Book Your Free Demo
             <ArrowRight className="w-5 h-5 ml-2" />
           </Button>
@@ -220,7 +220,7 @@ export default function HealthCare() {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <Button 
-              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
               className="bg-white text-primary px-8 py-4 font-semibold text-lg hover:bg-gray-100 shadow-lg"
             >
               Get Started Today

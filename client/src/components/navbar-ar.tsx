@@ -135,13 +135,13 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
             <button
-              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=login'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/'}
               className="hidden md:inline-flex items-center justify-center h-9 px-3 sm:px-4 text-sm sm:text-base font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 hover:border-gray-400 transition-colors duration-200"
             >
               {t.login}
             </button>
             <Button 
-              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
               size="sm" 
               className="bg-primary hover:bg-primary/90 text-white font-semibold px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl"
             >
@@ -208,13 +208,13 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
             {/* Bottom CTA Buttons */}
             <div className="mt-8 space-y-3">
               <button
-                onClick={() => { window.location.href = 'https://app.trygrunt.co/login?tab=login'; setIsMobileMenuOpen(false); }}
+                onClick={() => { window.location.href = 'https://app.getgrunt.co/'; setIsMobileMenuOpen(false); }}
                 className="w-full py-3.5 text-center font-semibold text-gray-900 border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors"
               >
                 {t.login}
               </button>
               <Button 
-                onClick={() => { window.location.href = 'https://app.trygrunt.co/login?tab=signup'; setIsMobileMenuOpen(false); }}
+                onClick={() => { window.location.href = 'https://app.getgrunt.co/sign-up'; setIsMobileMenuOpen(false); }}
                 className="w-full py-3.5 h-auto text-center font-semibold bg-primary hover:bg-primary/90 text-white rounded-xl"
               >
                 {t.getStarted}

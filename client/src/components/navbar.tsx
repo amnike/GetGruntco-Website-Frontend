@@ -38,7 +38,7 @@ export function Navbar({ onScrollToDemo }: NavbarProps) {
           
           <div className="flex items-center space-x-2 sm:space-x-4">
             <Button 
-              onClick={() => window.location.href = 'https://app.trygrunt.co/login?tab=signup'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
               size="sm"
               className="bg-primary text-white hover:bg-primary-dark text-xs sm:text-sm px-3 sm:px-4 py-2"
             >
