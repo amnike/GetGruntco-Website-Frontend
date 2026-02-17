@@ -507,28 +507,28 @@ function AccessControlMockups() {
         </div>
       </div>
 
-      <div className="absolute bg-white/80 backdrop-blur-sm rounded-2xl border border-gray-200/80 shadow-[0_8px_30px_rgb(0,0,0,0.06)] overflow-hidden" style={{ width: '65%', zIndex: 10, bottom: 0, right: -8 }}>
-        <div className="px-3.5 py-2 flex items-center justify-between border-b border-gray-100/80">
+      <div className="absolute bg-white/80 backdrop-blur-sm rounded-2xl border border-gray-200/80 shadow-[0_8px_30px_rgb(0,0,0,0.06)] overflow-hidden" style={{ width: '60%', zIndex: 10, bottom: 4, right: -8 }}>
+        <div className="px-3 py-[7px] flex items-center justify-between border-b border-gray-100/80">
           <div className="flex items-center gap-2">
-            <div className="w-5 h-5 rounded-md bg-blue-500/10 flex items-center justify-center">
+            <div className="w-[18px] h-[18px] rounded-md bg-blue-500/10 flex items-center justify-center">
               <Mail className="w-2.5 h-2.5 text-blue-600" />
             </div>
             <span className="text-[11px] font-semibold text-gray-800">Email Notification</span>
           </div>
           <span className="text-[9px] text-gray-400">noreply@trygrunt.co</span>
         </div>
-        <div className="p-3.5 space-y-2">
+        <div className="px-3 py-2.5 space-y-2">
           <p className="text-[10px] text-gray-400">Subject: <span className="text-gray-800 font-medium">Grunt AI needs your approval</span></p>
-          <div className="border-t border-gray-100 pt-2">
+          <div className="border-t border-gray-100 pt-1.5">
             <p className="text-[10px] text-gray-500 leading-relaxed">Grunt AI has a suggestion to improve your product page layout. No changes will be made until you approve.</p>
           </div>
-          <div className="flex gap-1.5 pt-0.5">
-            <div className="flex-1 bg-emerald-500 text-white text-[10px] font-semibold text-center py-2 rounded-lg">Approve</div>
-            <div className="flex-1 bg-gray-100 text-gray-500 text-[10px] font-semibold text-center py-2 rounded-lg">Deny</div>
+          <div className="flex gap-1.5">
+            <div className="flex-1 bg-emerald-500 text-white text-[10px] font-semibold text-center py-1.5 rounded-md">Approve</div>
+            <div className="flex-1 bg-gray-100 text-gray-500 text-[10px] font-semibold text-center py-1.5 rounded-md">Deny</div>
           </div>
-          <div className="border-t border-gray-100 pt-2">
+          <div className="border-t border-gray-100 pt-1.5">
             <div className="flex items-center gap-1.5">
-              <div className="w-4 h-4 rounded-md bg-emerald-500/10 flex items-center justify-center">
+              <div className="w-[14px] h-[14px] rounded-sm bg-emerald-500/10 flex items-center justify-center">
                 <MessageSquare className="w-2 h-2 text-emerald-600" />
               </div>
               <span className="text-[9px] text-gray-500">Also sent via WhatsApp</span>
