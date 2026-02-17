@@ -5,7 +5,8 @@ import {
   Search, Zap, Shield, Store, RotateCcw, BarChart3, Brain, Wrench,
   CreditCard, ArrowRight, BookOpen, Fingerprint, Eye, ChevronLeft,
   Clock, ArrowDown, MousePointer, LayoutDashboard, Gauge, RefreshCw,
-  CheckCircle2, AlertTriangle, Lightbulb, Monitor, Smartphone, FileText
+  CheckCircle2, AlertTriangle, Lightbulb, Monitor, Smartphone, FileText,
+  MessageCircle
 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
@@ -908,6 +909,244 @@ const helpCategories: HelpCategory[] = [
           {
             type: "text",
             body: "It takes 2 minutes to read and gives you a complete picture of your store's conversion health without logging in."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "community",
+    title: "Asked by Store Owners",
+    subtitle: "Real questions from real merchants.",
+    icon: MessageCircle,
+    color: "text-orange-600",
+    bgColor: "bg-orange-50",
+    borderColor: "border-orange-200",
+    articles: [
+      {
+        id: "cq-1",
+        title: "I'm getting like 500 visitors a day but barely any sales — will this actually help?",
+        subtitle: "Asked by a clothing store owner doing ~15k visitors/month.",
+        readTime: "2 min",
+        content: [
+          {
+            type: "text",
+            body: "This is actually the perfect scenario for Grunt. You have traffic — the problem is somewhere between landing on your store and clicking \"buy.\" Something is creating friction or doubt, and you just can't see it."
+          },
+          {
+            type: "text",
+            body: "Grunt will watch how those 500 daily visitors actually behave — where they hesitate, what they skip, when they almost add to cart but don't. Within the first day, you'll have a diagnosis report telling you exactly what's going wrong. And Grunt will start fixing it automatically."
+          },
+          {
+            type: "text",
+            body: "Most stores in this traffic range see noticeable improvement within the first week. You already have the hard part (traffic). Grunt handles the rest."
+          }
+        ]
+      },
+      {
+        id: "cq-2",
+        title: "My developer spent $3,000 on my theme — I don't want anything messing it up",
+        subtitle: "Asked by a home decor store owner with a custom theme.",
+        readTime: "2 min",
+        content: [
+          {
+            type: "text",
+            body: "Totally get it. Here's why you don't need to worry:"
+          },
+          {
+            type: "list",
+            intro: "",
+            items: [
+              "Before Grunt touches anything, it saves a complete backup of your theme",
+              "Every single change can be undone with one click in under 2 seconds",
+              "Fixes go through the official Shopify Admin API — no scripts injected, no code pasted into random files",
+              "Every fix is validated before it ships — if it could break something, it doesn't deploy",
+              "Your developer can review any changes Grunt makes in the theme editor"
+            ]
+          },
+          {
+            type: "text",
+            body: "We've worked with plenty of stores running $5k-$10k custom themes. The fixes are native Liquid changes that your developer would recognize immediately. Nothing sketchy, nothing hidden."
+          }
+        ]
+      },
+      {
+        id: "cq-3",
+        title: "I already use Hotjar and Google Analytics — why do I need another tool?",
+        subtitle: "Asked by a supplements brand owner.",
+        readTime: "2 min",
+        content: [
+          {
+            type: "text",
+            body: "Good question. Here's the honest difference:"
+          },
+          {
+            type: "tips",
+            tips: [
+              { label: "Google Analytics", body: "Tells you your bounce rate is 67%. Useful, but doesn't tell you why." },
+              { label: "Hotjar", body: "Shows you a heatmap of where people clicked. Interesting, but you still have to figure out what to do about it." },
+              { label: "Grunt", body: "Tells you that visitors are seeing the price before they understand the value, 72% hesitate for 4+ seconds, then scroll looking for social proof that isn't there — and then Grunt deploys a fix that moves the value proposition up and surfaces review highlights. Automatically." }
+            ]
+          },
+          {
+            type: "text",
+            body: "GA and Hotjar show you data. Grunt reads the invisible signals between the clicks, diagnoses the root cause, and fixes it. You can keep using your other tools — Grunt doesn't conflict with them."
+          }
+        ]
+      },
+      {
+        id: "cq-4",
+        title: "What if Grunt makes a change and my conversion rate drops?",
+        subtitle: "Asked by an electronics store owner.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Roll it back. One click, under 2 seconds, done. Your store goes right back to the way it was."
+          },
+          {
+            type: "text",
+            body: "Every change Grunt makes is versioned. Your original theme is always preserved. On the Max plan you can even A/B test a fix before committing to it — showing the old version to half your visitors and the new one to the other half."
+          },
+          {
+            type: "text",
+            body: "But honestly? This almost never happens. Fixes are based on hard behavioral data from your actual visitors, not guesses. When Grunt says something is broken, it's because hundreds of visitors are exhibiting the same friction pattern."
+          }
+        ]
+      },
+      {
+        id: "cq-5",
+        title: "I only sell one product — is Grunt still worth it?",
+        subtitle: "Asked by a single-product DTC brand.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Actually, single-product stores might benefit the most. When you only have one product page, every small improvement directly impacts your bottom line. There's no traffic splitting across 200 product pages."
+          },
+          {
+            type: "text",
+            body: "Grunt will focus all its behavioral analysis on your one product page, your landing page, and your checkout flow. Every visitor interaction gets analyzed. Every friction point gets diagnosed. You'll know exactly where people drop off and why — and Grunt will fix it."
+          },
+          {
+            type: "text",
+            body: "Start with the free plan and see what Grunt finds. With a single product, the first diagnosis usually comes within minutes."
+          }
+        ]
+      },
+      {
+        id: "cq-6",
+        title: "How is this different from hiring a CRO agency?",
+        subtitle: "Asked by a fashion store owner who got burned by an agency.",
+        readTime: "2 min",
+        content: [
+          {
+            type: "text",
+            body: "Agencies typically charge $3,000-$10,000/month. They take 2-4 weeks to deliver a report. Then they hand you a list of recommendations and you need a developer to implement them. That's another 1-2 weeks and more money."
+          },
+          {
+            type: "text",
+            body: "Grunt does the analysis in minutes, not weeks. It generates fixes automatically. And it deploys them through the Admin API — no developer needed. The whole process from \"here's a problem\" to \"it's fixed on your live store\" takes under a minute."
+          },
+          {
+            type: "text",
+            body: "Plus, Grunt doesn't stop after one round. It monitors continuously and deploys new fixes as it spots new issues. An agency gives you a report and moves on. Grunt keeps working."
+          }
+        ]
+      },
+      {
+        id: "cq-7",
+        title: "I'm not tech savvy at all — is this going to be confusing?",
+        subtitle: "Asked by a store owner who runs everything solo.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "If you can install a Shopify app, you can use Grunt. That's the hardest part — and it's literally one click."
+          },
+          {
+            type: "text",
+            body: "After that, everything is automatic. You don't need to configure anything, set up tracking codes, or read analytics dashboards. Grunt watches your visitors, finds problems, and fixes them. You get reports in plain English — no charts to interpret, no data to analyze."
+          },
+          {
+            type: "text",
+            body: "If something doesn't feel right, one click undoes it. That's the entire learning curve."
+          }
+        ]
+      },
+      {
+        id: "cq-8",
+        title: "My store gets traffic mostly from Instagram and TikTok — does that matter?",
+        subtitle: "Asked by a beauty brand owner.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Doesn't matter where the traffic comes from. Grunt tracks what happens after visitors land on your store, not how they got there."
+          },
+          {
+            type: "text",
+            body: "That said, social traffic actually tends to have specific behavioral patterns — shorter attention spans, more mobile users, higher sensitivity to page layout and load time. Grunt picks up on all of this and optimizes for your specific visitor profile."
+          },
+          {
+            type: "text",
+            body: "If you're paying for Instagram and TikTok ads, you're already spending money on traffic. Grunt makes sure more of that paid traffic actually converts."
+          }
+        ]
+      },
+      {
+        id: "cq-9",
+        title: "Can I use Grunt on multiple stores?",
+        subtitle: "Asked by a store owner running 3 Shopify stores.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Yes. Each store gets its own Grunt installation and its own plan. Behavioral data is kept completely separate between stores — what Grunt learns about Store A doesn't mix with Store B."
+          },
+          {
+            type: "text",
+            body: "You can run different plans on different stores too. Maybe your biggest store gets Max while you start the others on Free to see what Grunt finds."
+          }
+        ]
+      },
+      {
+        id: "cq-10",
+        title: "I tried like 5 conversion tools and nothing worked — why would this be different?",
+        subtitle: "Asked by a pet supplies store owner.",
+        readTime: "2 min",
+        content: [
+          {
+            type: "text",
+            body: "Most conversion tools fall into two camps: tools that show you data (and expect you to figure out what to do with it), and tools that make generic changes (pop-ups, countdown timers, urgency bars) that don't address your actual problems."
+          },
+          {
+            type: "text",
+            body: "Grunt is neither. It reads behavioral signals that other tools literally can't see — cursor hesitation, scroll velocity changes, hover intent, exit trajectories. Then it diagnoses the specific root cause of your conversion drop and deploys a fix tailored to your store and your visitors."
+          },
+          {
+            type: "text",
+            body: "It's not a pop-up tool. It's not a heatmap. It's not an A/B testing platform that needs you to come up with ideas. It does the thinking, the diagnosing, and the fixing. Start free and see what it finds — worst case, you learn something about your store you didn't know."
+          }
+        ]
+      },
+      {
+        id: "cq-11",
+        title: "Does Grunt work during Black Friday / high traffic events?",
+        subtitle: "Asked by a gift shop owner before BFCM.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Yes, and high-traffic events are actually when Grunt is most valuable. More visitors means more behavioral data, which means faster and more confident diagnoses."
+          },
+          {
+            type: "text",
+            body: "The tracking pixel is lightweight and won't affect your store's performance during traffic spikes. Fixes deploy through the Admin API with zero downtime. And if you're on the Max plan, Grunt can auto-deploy fixes in real time as it spots issues during the event."
+          },
+          {
+            type: "text",
+            body: "If you're planning for BFCM, install Grunt at least a week before so it has time to learn your baseline visitor behavior. That way it's ready to optimize when the traffic hits."
           }
         ]
       }
