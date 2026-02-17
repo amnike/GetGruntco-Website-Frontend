@@ -64,8 +64,9 @@ export default function Pricing() {
                 <p className="text-sm text-gray-500">See what you've been missing.</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
-                <span className="font-serif text-4xl text-gray-900">Free</span>
-                <span className="text-gray-400 text-sm">/forever</span>
+                <span className="font-serif text-4xl text-gray-900">{isEgypt ? "0" : "$0"}</span>
+                {isEgypt && <span className="text-gray-400 text-sm ml-1">LE</span>}
+                <span className="text-gray-400 text-sm">/month</span>
               </div>
               <p className="text-xs text-gray-400 mb-6">No credit card required</p>
               <Button
@@ -96,18 +97,9 @@ export default function Pricing() {
                 <p className="text-sm text-gray-500">Real results. Real fixes. Every month.</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
-                {isEgypt ? (
-                  <>
-                    <span className="font-serif text-4xl text-gray-900">{proPrice}</span>
-                    <span className="text-gray-500 text-lg font-semibold ml-1">LE</span>
-                    <span className="text-gray-400 text-sm">/month</span>
-                  </>
-                ) : (
-                  <>
-                    <span className="font-serif text-4xl text-gray-900">${proPrice}</span>
-                    <span className="text-gray-400 text-sm">/month</span>
-                  </>
-                )}
+                <span className="font-serif text-4xl text-gray-900">{isEgypt ? proPrice : `$${proPrice}`}</span>
+                {isEgypt && <span className="text-gray-400 text-sm ml-1">LE</span>}
+                <span className="text-gray-400 text-sm">/month</span>
               </div>
               <p className="text-xs text-gray-400 mb-6">Cancel anytime</p>
               <Button
@@ -141,18 +133,9 @@ export default function Pricing() {
                 <p className="text-sm text-gray-400">{isEgypt ? "Full power. Maximum optimization." : "Fully autonomous. Unhinged optimization."}</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
-                {isEgypt ? (
-                  <>
-                    <span className="font-serif text-4xl text-white">{maxPrice}</span>
-                    <span className="text-gray-400 text-lg font-semibold ml-1">LE</span>
-                    <span className="text-gray-500 text-sm">/month</span>
-                  </>
-                ) : (
-                  <>
-                    <span className="font-serif text-4xl text-white">${maxPrice}</span>
-                    <span className="text-gray-500 text-sm">/month</span>
-                  </>
-                )}
+                <span className="font-serif text-4xl text-white">{isEgypt ? maxPrice : `$${maxPrice}`}</span>
+                {isEgypt && <span className="text-gray-500 text-sm ml-1">LE</span>}
+                <span className="text-gray-500 text-sm">/month</span>
               </div>
               <p className="text-xs text-gray-500 mb-6">For stores serious about growth</p>
               <Button
