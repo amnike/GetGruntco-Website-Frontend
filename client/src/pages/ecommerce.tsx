@@ -520,7 +520,7 @@ function AccessControlMockups() {
         <div className="px-3 py-2.5 space-y-2">
           <p className="text-[10px] text-gray-400">Subject: <span className="text-gray-800 font-medium">Grunt AI needs your approval</span></p>
           <div className="border-t border-gray-100 pt-1.5">
-            <p className="text-[10px] text-gray-500 leading-relaxed">Grunt AI has a suggestion to improve your product page layout. No changes will be made until you approve.</p>
+            <p className="text-[10px] text-gray-500 leading-relaxed">Grunt noticed your customers are dropping off because the price shows before they see the product benefits. We need your permission to move the pricing below the value section — this small change can boost your conversion rate.</p>
           </div>
           <div className="flex gap-1.5">
             <div className="flex-1 bg-emerald-500 text-white text-[10px] font-semibold text-center py-1.5 rounded-md">Approve</div>
