@@ -756,8 +756,8 @@ export default function Ecommerce() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-gray-600">Full Access Control</span>
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
-                  You're always in control.
-                  <span className="block text-gray-400 italic mt-1">Nothing changes without your approval.</span>
+                  You have full control.
+                  <span className="block text-gray-400 italic mt-1">Always!</span>
                 </h2>
                 <p className="text-gray-600">
                   Every action Grunt takes requires your explicit permission. Toggle what data it can access, what it can change, and get notified instantly on email and WhatsApp before anything goes live.
