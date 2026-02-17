@@ -2,7 +2,7 @@ import { useLanguage } from "@/hooks/use-language";
 import { Link } from "wouter";
 import { ConsultationModal } from "@/components/consultation-modal";
 import { RegionSwitcher } from "@/components/region-switcher";
-import brandMark from "@/assets/ui-element.png";
+import footerLogo from "@assets/grunt-en-white-horizontal-tagline_1771306586227.png";
 
 interface FooterProps {
   onScrollToIntegrations?: () => void;
@@ -28,11 +28,10 @@ export function FooterGeneral({
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <div className="mb-4 sm:mb-6">
-              <div
-                className="h-10 sm:h-12 w-[160px] sm:w-[200px] bg-contain bg-no-repeat bg-left brightness-0 invert"
-                style={{ backgroundImage: `url(${brandMark})` }}
-                role="img"
-                aria-label="Grunt AI"
+              <img
+                src={footerLogo}
+                alt="Grunt - Conversion Intelligence"
+                className="h-10 sm:h-12 w-auto"
               />
             </div>
             <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
