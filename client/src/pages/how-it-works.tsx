@@ -329,7 +329,7 @@ export default function HowItWorks() {
             <span className="block text-gray-400 italic mt-1">One real scenario, start to finish.</span>
           </h1>
           <p className="text-lg text-gray-600 max-w-xl mx-auto leading-relaxed">
-            A visitor lands on your product page. Here's exactly what happens next — no demo call needed.
+            A visitor lands on your product page. Here's exactly what happens next:
           </p>
         </div>
       </section>
