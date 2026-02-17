@@ -551,7 +551,7 @@ export default function Ecommerce() {
       {/* Hero Section */}
       <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For E-Commerce Teams</p>
+          <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For E-Commerce Stores</p>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             Not sure why customers
             <span className="block text-gray-400 italic">are leaving without buying?</span>
