@@ -1,65 +1,49 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { useLocation } from "wouter";
 
-type Region = "en" | "eg" | "sa";
+type Language = "en" | "ar";
 
-interface RegionContextType {
-  region: Region;
-  setRegion: (region: Region) => void;
+interface LanguageRegionContextType {
+  region: Language;
+  setRegion: (lang: Language) => void;
   isRTL: boolean;
   regionName: string;
-  regionFlag: string;
 }
 
-const RegionContext = createContext<RegionContextType | undefined>(undefined);
-
-const regionInfo: Record<Region, { name: string; flag: string; rtl: boolean }> = {
-  en: { name: "North America", flag: "🇺🇸", rtl: false },
-  eg: { name: "مصر", flag: "🇪🇬", rtl: true },
-  sa: { name: "السعودية", flag: "🇸🇦", rtl: true },
-};
+const RegionContext = createContext<LanguageRegionContextType | undefined>(undefined);
 
 export function RegionProvider({ children }: { children: ReactNode }) {
   const [location, setLocation] = useLocation();
-  
-  const getRegionFromPath = (): Region => {
-    if (location.startsWith("/eg")) return "eg";
-    if (location.startsWith("/sa")) return "sa";
+
+  const getLangFromPath = (): Language => {
+    if (location.startsWith("/ar")) return "ar";
     return "en";
   };
 
-  const [region, setRegionState] = useState<Region>(getRegionFromPath);
+  const [region, setRegionState] = useState<Language>(getLangFromPath);
 
   useEffect(() => {
-    setRegionState(getRegionFromPath());
+    setRegionState(getLangFromPath());
   }, [location]);
 
   useEffect(() => {
-    document.documentElement.dir = regionInfo[region].rtl ? "rtl" : "ltr";
-    document.documentElement.lang = region === "en" ? "en" : "ar";
+    document.documentElement.dir = region === "ar" ? "rtl" : "ltr";
+    document.documentElement.lang = region === "ar" ? "ar" : "en";
   }, [region]);
 
-  const setRegion = (newRegion: Region) => {
-    const currentPath = location;
-    let newPath = currentPath;
-    
-    if (currentPath.startsWith("/eg")) {
-      newPath = currentPath.replace(/^\/eg/, "");
-    } else if (currentPath.startsWith("/sa")) {
-      newPath = currentPath.replace(/^\/sa/, "");
+  const setRegion = (newLang: Language) => {
+    let currentPath = location;
+
+    if (currentPath.startsWith("/ar")) {
+      currentPath = currentPath.replace(/^\/ar/, "") || "/";
     }
-    
-    if (newPath === "" || newPath === "/") {
-      newPath = "/";
+
+    if (newLang === "ar") {
+      const newPath = "/ar" + (currentPath === "/" ? "" : currentPath);
+      setLocation(newPath);
+    } else {
+      setLocation(currentPath);
     }
-    
-    if (newRegion === "eg") {
-      newPath = "/eg" + (newPath === "/" ? "" : newPath);
-    } else if (newRegion === "sa") {
-      newPath = "/sa" + (newPath === "/" ? "" : newPath);
-    }
-    
-    setLocation(newPath);
   };
 
   return (
@@ -67,9 +51,8 @@ export function RegionProvider({ children }: { children: ReactNode }) {
       value={{
         region,
         setRegion,
-        isRTL: regionInfo[region].rtl,
-        regionName: regionInfo[region].name,
-        regionFlag: regionInfo[region].flag,
+        isRTL: region === "ar",
+        regionName: region === "ar" ? "العربية" : "English",
       }}
     >
       {children}
