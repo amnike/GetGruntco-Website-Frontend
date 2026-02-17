@@ -132,6 +132,7 @@ import CompareN8N from "@/pages/compare/n8n";
 import CompareRespondio from "@/pages/compare/respondio";
 import CompareGoHighLevel from "@/pages/compare/gohighlevel";
 import WhyGrunt from "@/pages/why-grunt";
+import HowItWorks from "@/pages/how-it-works";
 import TheDifference from "@/pages/the-difference";
 import TheDifferenceEg from "@/pages/the-difference-eg";
 import TheDifferenceSa from "@/pages/the-difference-sa";
@@ -196,6 +197,7 @@ function Router() {
       <Route path="/product/sdr" component={ProductSDR} />
       <Route path="/ecommerce" component={Ecommerce} />
       <Route path="/why-grunt" component={WhyGrunt} />
+      <Route path="/how-it-works" component={HowItWorks} />
       {/* Free Tools - English */}
       <Route path="/tools" component={ToolsPage} />
       <Route path="/tools/cold-email" component={ColdEmailGenerator} />
