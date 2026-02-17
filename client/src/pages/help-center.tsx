@@ -37,6 +37,7 @@ interface Article {
   title: string;
   subtitle: string;
   readTime: string;
+  postedAt?: string;
   content: ArticleContent[];
 }
 
@@ -927,17 +928,18 @@ const helpCategories: HelpCategory[] = [
     articles: [
       {
         id: "cq-1",
-        title: "I'm getting like 500 visitors a day but barely any sales — will this actually help?",
+        title: "I'm getting like 500 visitors a day but barely any sales, will this actually help?",
         subtitle: "Asked by @shopify_sarah",
         readTime: "2 min",
+        postedAt: "Jun 2025",
         content: [
           {
             type: "text",
-            body: "This is actually the perfect scenario for Grunt. You have traffic — the problem is somewhere between landing on your store and clicking \"buy.\" Something is creating friction or doubt, and you just can't see it."
+            body: "This is actually the perfect scenario for Grunt. You have traffic. The problem is somewhere between landing on your store and clicking \"buy.\" Something is creating friction or doubt, and you just can't see it."
           },
           {
             type: "text",
-            body: "Grunt will watch how those 500 daily visitors actually behave — where they hesitate, what they skip, when they almost add to cart but don't. Within the first day, you'll have a diagnosis report telling you exactly what's going wrong. And Grunt will start fixing it automatically."
+            body: "Grunt will watch how those 500 daily visitors actually behave: where they hesitate, what they skip, when they almost add to cart but don't. Within the first day, you'll have a diagnosis report telling you exactly what's going wrong. And Grunt will start fixing it automatically."
           },
           {
             type: "text",
@@ -947,9 +949,10 @@ const helpCategories: HelpCategory[] = [
       },
       {
         id: "cq-2",
-        title: "My developer spent $3,000 on my theme — I dont want anything messing it up",
+        title: "My developer spent $3,000 on my theme. I dont want anything messing it up",
         subtitle: "Asked by Priya Mehta",
         readTime: "2 min",
+        postedAt: "Jun 2025",
         content: [
           {
             type: "text",
@@ -960,8 +963,8 @@ const helpCategories: HelpCategory[] = [
             items: [
               "Before Grunt touches anything, it saves a complete backup of your theme",
               "Every single change can be undone with one click in under 2 seconds",
-              "Fixes go through the official Shopify Admin API — no scripts injected, no code pasted into random files",
-              "Every fix is validated before it ships — if it could break something, it doesn't deploy",
+              "Fixes go through the official Shopify Admin API (no scripts injected, no code pasted into random files)",
+              "Every fix is validated before it ships. If it could break something, it doesn't deploy",
               "Your developer can review any changes Grunt makes in the theme editor"
             ]
           },
@@ -973,9 +976,10 @@ const helpCategories: HelpCategory[] = [
       },
       {
         id: "cq-3",
-        title: "I already use Hotjar and Google Analytics — why do I need another tool?",
+        title: "I already use Hotjar and Google Analytics. Why do I need another tool?",
         subtitle: "Asked by Carlos Gutierrez",
         readTime: "2 min",
+        postedAt: "Jun 2025",
         content: [
           {
             type: "text",
@@ -986,12 +990,12 @@ const helpCategories: HelpCategory[] = [
             tips: [
               { label: "Google Analytics", body: "Tells you your bounce rate is 67%. Useful, but doesn't tell you why." },
               { label: "Hotjar", body: "Shows you a heatmap of where people clicked. Interesting, but you still have to figure out what to do about it." },
-              { label: "Grunt", body: "Tells you that visitors are seeing the price before they understand the value, 72% hesitate for 4+ seconds, then scroll looking for social proof that isn't there — and then Grunt deploys a fix. Automatically." }
+              { label: "Grunt", body: "Tells you that visitors are seeing the price before they understand the value, 72% hesitate for 4+ seconds, then scroll looking for social proof that isn't there... and then Grunt deploys a fix. Automatically." }
             ]
           },
           {
             type: "text",
-            body: "GA and Hotjar show you data. Grunt reads the invisible signals between the clicks, diagnoses the root cause, and fixes it. You can keep using your other tools — Grunt doesn't conflict with them."
+            body: "GA and Hotjar show you data. Grunt reads the invisible signals between the clicks, diagnoses the root cause, and fixes it. You can keep using your other tools. Grunt doesn't conflict with them."
           }
         ]
       },
@@ -1000,6 +1004,7 @@ const helpCategories: HelpCategory[] = [
         title: "What if Grunt makes a change and my conversion rate drops?",
         subtitle: "Asked by TheCandleGuy",
         readTime: "1 min",
+        postedAt: "Jul 2025",
         content: [
           {
             type: "text",
@@ -1007,7 +1012,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "Every change Grunt makes is versioned. Your original theme is always preserved. On the Max plan you can even A/B test a fix before committing to it — showing the old version to half your visitors and the new one to the other half."
+            body: "Every change Grunt makes is versioned. Your original theme is always preserved. On the Max plan you can even A/B test a fix before committing to it, showing the old version to half your visitors and the new one to the other half."
           },
           {
             type: "text",
@@ -1020,10 +1025,11 @@ const helpCategories: HelpCategory[] = [
         title: "can i use this if my store is ugly lol",
         subtitle: "Asked by @vibes_only_shop",
         readTime: "1 min",
+        postedAt: "Jul 2025",
         content: [
           {
             type: "text",
-            body: "Ha — yes, absolutely. Grunt doesn't judge your design taste. It looks at how visitors behave, not how pretty your store is."
+            body: "Ha, yes, absolutely. Grunt doesn't judge your design taste. It looks at how visitors behave, not how pretty your store is."
           },
           {
             type: "text",
@@ -1031,7 +1037,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "And who knows — after Grunt makes some layout and trust signal adjustments, your store might end up looking better too. Win-win."
+            body: "And who knows, after Grunt makes some layout and trust signal adjustments, your store might end up looking better too. Win-win."
           }
         ]
       },
@@ -1040,6 +1046,7 @@ const helpCategories: HelpCategory[] = [
         title: "How is this different from hiring a CRO agency?",
         subtitle: "Asked by Amara Okafor",
         readTime: "2 min",
+        postedAt: "Jul 2025",
         content: [
           {
             type: "text",
@@ -1047,7 +1054,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "Grunt does the analysis in minutes, not weeks. It generates fixes automatically and deploys them through the Admin API — no developer needed. The whole process from \"here's a problem\" to \"it's fixed on your live store\" takes under a minute."
+            body: "Grunt does the analysis in minutes, not weeks. It generates fixes automatically and deploys them through the Admin API, no developer needed. The whole process from \"here's a problem\" to \"it's fixed on your live store\" takes under a minute."
           },
           {
             type: "text",
@@ -1060,10 +1067,11 @@ const helpCategories: HelpCategory[] = [
         title: "is this a scam? how can software just \"fix\" my store automatically",
         subtitle: "Asked by @suspicious_steve",
         readTime: "2 min",
+        postedAt: "Jul 2025",
         content: [
           {
             type: "text",
-            body: "Fair question, and honestly we'd be suspicious too if we heard this for the first time. Here's the real deal: Grunt doesn't do anything magical. It watches how people behave on your store — where they hesitate, what confuses them, when they leave — and then makes structural changes to your Shopify theme to fix those issues."
+            body: "Fair question, and honestly we'd be suspicious too if we heard this for the first time. Here's the real deal: Grunt doesn't do anything magical. It watches how people behave on your store (where they hesitate, what confuses them, when they leave) and then makes structural changes to your Shopify theme to fix those issues."
           },
           {
             type: "text",
@@ -1071,7 +1079,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "There's a free plan with zero credit card required. Install it, see what it finds, judge for yourself. If it's not useful, uninstall it — your store stays exactly the same."
+            body: "There's a free plan with zero credit card required. Install it, see what it finds, judge for yourself. If it's not useful, uninstall it. Your store stays exactly the same."
           }
         ]
       },
@@ -1080,6 +1088,7 @@ const helpCategories: HelpCategory[] = [
         title: "Do I need wifi for this",
         subtitle: "Asked by Nana Kwame",
         readTime: "1 min",
+        postedAt: "Jul 2025",
         content: [
           {
             type: "text",
@@ -1087,15 +1096,16 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "Your visitors don't need anything special either. Grunt's tracking works in any browser on any device — desktop, mobile, tablet. No downloads, no extensions, nothing."
+            body: "Your visitors don't need anything special either. Grunt's tracking works in any browser on any device: desktop, mobile, tablet. No downloads, no extensions, nothing."
           }
         ]
       },
       {
         id: "cq-9",
-        title: "I sell handmade jewelry and my avg order is like $35 — is the Pro plan even worth it for me?",
+        title: "I sell handmade jewelry and my avg order is like $35. Is the Pro plan even worth it for me?",
         subtitle: "Asked by mama_bee_store",
         readTime: "2 min",
+        postedAt: "Aug 2025",
         content: [
           {
             type: "text",
@@ -1103,7 +1113,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "Most stores see conversion improvements that result in way more than one extra sale. But start with the free plan first — it gives you 2 fixes on one page. See what Grunt finds, see if the first fixes move the needle, then decide if Pro makes sense."
+            body: "Most stores see conversion improvements that result in way more than one extra sale. But start with the free plan first. It gives you 2 fixes on one page. See what Grunt finds, see if the first fixes move the needle, then decide if Pro makes sense."
           },
           {
             type: "text",
@@ -1113,9 +1123,10 @@ const helpCategories: HelpCategory[] = [
       },
       {
         id: "cq-10",
-        title: "I tried like 5 conversion tools and nothing worked — why would this be different?",
+        title: "I tried like 5 conversion tools and nothing worked. Why would this be different?",
         subtitle: "Asked by Kenji Watanabe",
         readTime: "2 min",
+        postedAt: "Aug 2025",
         content: [
           {
             type: "text",
@@ -1123,11 +1134,11 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "Grunt is neither. It reads behavioral signals that other tools literally can't see — cursor hesitation, scroll velocity changes, hover intent, exit trajectories. Then it diagnoses the specific root cause and deploys a fix tailored to your store."
+            body: "Grunt is neither. It reads behavioral signals that other tools literally can't see: cursor hesitation, scroll velocity changes, hover intent, exit trajectories. Then it diagnoses the specific root cause and deploys a fix tailored to your store."
           },
           {
             type: "text",
-            body: "Start free and see what it finds — worst case, you learn something about your store you didn't know."
+            body: "Start free and see what it finds. Worst case, you learn something about your store you didn't know."
           }
         ]
       },
@@ -1136,6 +1147,7 @@ const helpCategories: HelpCategory[] = [
         title: "Does Grunt work during Black Friday / high traffic events?",
         subtitle: "Asked by @bfcm_ready_2026",
         readTime: "1 min",
+        postedAt: "Aug 2025",
         content: [
           {
             type: "text",
@@ -1156,10 +1168,11 @@ const helpCategories: HelpCategory[] = [
         title: "what if grunt deletes my whole store",
         subtitle: "Asked by @anxious_entrepreneur",
         readTime: "1 min",
+        postedAt: "Aug 2025",
         content: [
           {
             type: "text",
-            body: "It can't. Grunt doesn't have the ability to delete products, pages, or your store itself. It only has permission to read and write theme template files — that's it. No access to orders, customers, payments, or any store data."
+            body: "It can't. Grunt doesn't have the ability to delete products, pages, or your store itself. It only has permission to read and write theme template files, and that's it. No access to orders, customers, payments, or any store data."
           },
           {
             type: "text",
@@ -1172,10 +1185,11 @@ const helpCategories: HelpCategory[] = [
         title: "Im on Shopify Basic plan, does this work or do I need Plus?",
         subtitle: "Asked by Fatima Al-Rashid",
         readTime: "1 min",
+        postedAt: "Aug 2025",
         content: [
           {
             type: "text",
-            body: "Grunt works on every Shopify plan — Basic, Shopify, Advanced, and Plus. There's no minimum requirement. If you have a Shopify store, Grunt can connect to it."
+            body: "Grunt works on every Shopify plan: Basic, Shopify, Advanced, and Plus. There's no minimum requirement. If you have a Shopify store, Grunt can connect to it."
           },
           {
             type: "text",
@@ -1188,10 +1202,11 @@ const helpCategories: HelpCategory[] = [
         title: "Can I use Grunt on multiple stores?",
         subtitle: "Asked by Wei Chen",
         readTime: "1 min",
+        postedAt: "Aug 2025",
         content: [
           {
             type: "text",
-            body: "Yes. Each store gets its own Grunt installation and its own plan. Behavioral data is kept completely separate between stores — what Grunt learns about Store A doesn't mix with Store B."
+            body: "Yes. Each store gets its own Grunt installation and its own plan. Behavioral data is kept completely separate between stores. What Grunt learns about Store A doesn't mix with Store B."
           },
           {
             type: "text",
@@ -1204,10 +1219,11 @@ const helpCategories: HelpCategory[] = [
         title: "I run a food delivery service on shopify, not a regular store. will grunt still work?",
         subtitle: "Asked by Diego Morales",
         readTime: "1 min",
+        postedAt: "Sep 2025",
         content: [
           {
             type: "text",
-            body: "Yes — Grunt works with any Shopify store regardless of what you sell. Food delivery, subscriptions, digital products, services, physical goods. If your customers visit your Shopify store and go through a purchase flow, Grunt can analyze their behavior and optimize it."
+            body: "Yes. Grunt works with any Shopify store regardless of what you sell. Food delivery, subscriptions, digital products, services, physical goods. If your customers visit your Shopify store and go through a purchase flow, Grunt can analyze their behavior and optimize it."
           },
           {
             type: "text",
@@ -1220,6 +1236,7 @@ const helpCategories: HelpCategory[] = [
         title: "does this slow down my site at all?? my pagespeed score is already trash",
         subtitle: "Asked by @speed_freak_dev",
         readTime: "1 min",
+        postedAt: "Sep 2025",
         content: [
           {
             type: "text",
@@ -1227,7 +1244,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "We've tested across hundreds of stores. If your pagespeed score is already bad, that's a separate issue — but Grunt won't make it worse. In fact, some of the layout fixes Grunt deploys can actually improve perceived performance by reorganizing content."
+            body: "We've tested across hundreds of stores. If your pagespeed score is already bad, that's a separate issue, but Grunt won't make it worse. In fact, some of the layout fixes Grunt deploys can actually improve perceived performance by reorganizing content."
           }
         ]
       },
@@ -1236,6 +1253,7 @@ const helpCategories: HelpCategory[] = [
         title: "How do I know Grunt isn't just making random changes to my store?",
         subtitle: "Asked by Oluwaseun Adeyemi",
         readTime: "2 min",
+        postedAt: "Sep 2025",
         content: [
           {
             type: "text",
@@ -1252,6 +1270,7 @@ const helpCategories: HelpCategory[] = [
         title: "whats the difference between the free and pro plan exactly",
         subtitle: "Asked by @just_starting_out",
         readTime: "2 min",
+        postedAt: "Sep 2025",
         content: [
           {
             type: "text",
@@ -1262,7 +1281,7 @@ const helpCategories: HelpCategory[] = [
             tips: [
               { label: "Free ($0/mo)", body: "2 fixes, 1 page monitored. Great for testing what Grunt can do. No credit card needed." },
               { label: "Pro ($19/mo)", body: "10 fixes, all pages monitored, 24/7 continuous monitoring. This is where most stores land." },
-              { label: "Max ($199/mo)", body: "Full suite — unlimited fixes, A/B testing, auto-deploy, priority support. For stores doing serious volume." }
+              { label: "Max ($199/mo)", body: "Full suite: unlimited fixes, A/B testing, auto-deploy, priority support. For stores doing serious volume." }
             ]
           },
           {
@@ -1273,9 +1292,10 @@ const helpCategories: HelpCategory[] = [
       },
       {
         id: "cq-19",
-        title: "My store gets traffic mostly from Instagram and TikTok — does that matter?",
+        title: "My store gets traffic mostly from Instagram and TikTok. Does that matter?",
         subtitle: "Asked by Jihyun Park",
         readTime: "1 min",
+        postedAt: "Sep 2025",
         content: [
           {
             type: "text",
@@ -1283,7 +1303,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "That said, social traffic actually tends to have specific behavioral patterns — shorter attention spans, more mobile users, higher sensitivity to page layout. Grunt picks up on all of this and optimizes for your specific visitor profile."
+            body: "That said, social traffic actually tends to have specific behavioral patterns: shorter attention spans, more mobile users, higher sensitivity to page layout. Grunt picks up on all of this and optimizes for your specific visitor profile."
           },
           {
             type: "text",
@@ -1293,17 +1313,18 @@ const helpCategories: HelpCategory[] = [
       },
       {
         id: "cq-20",
-        title: "I'm not tech savvy at all — is this going to be confusing?",
+        title: "I'm not tech savvy at all. Is this going to be confusing?",
         subtitle: "Asked by Margaret O'Brien",
         readTime: "1 min",
+        postedAt: "Sep 2025",
         content: [
           {
             type: "text",
-            body: "If you can install a Shopify app, you can use Grunt. That's the hardest part — and it's literally one click."
+            body: "If you can install a Shopify app, you can use Grunt. That's the hardest part, and it's literally one click."
           },
           {
             type: "text",
-            body: "After that, everything is automatic. You don't need to configure anything, set up tracking codes, or read analytics dashboards. Grunt watches your visitors, finds problems, and fixes them. You get reports in plain English — no charts to interpret, no data to analyze."
+            body: "After that, everything is automatic. You don't need to configure anything, set up tracking codes, or read analytics dashboards. Grunt watches your visitors, finds problems, and fixes them. You get reports in plain English (no charts to interpret, no data to analyze)."
           },
           {
             type: "text",
@@ -1313,9 +1334,10 @@ const helpCategories: HelpCategory[] = [
       },
       {
         id: "cq-21",
-        title: "I only sell one product — is Grunt still worth it?",
+        title: "I only sell one product. Is Grunt still worth it?",
         subtitle: "Asked by @single_product_life",
         readTime: "1 min",
+        postedAt: "Sep 2025",
         content: [
           {
             type: "text",
@@ -1336,6 +1358,7 @@ const helpCategories: HelpCategory[] = [
         title: "is there a way to see what grunt changed before it goes live??",
         subtitle: "Asked by Tomoko Hayashi",
         readTime: "1 min",
+        postedAt: "Oct 2025",
         content: [
           {
             type: "text",
@@ -1343,7 +1366,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "On the Max plan, you can also A/B test fixes — showing the change to half your visitors and the original to the other half — before committing to anything. And every deployed fix has a one-click rollback, always."
+            body: "On the Max plan, you can also A/B test fixes, showing the change to half your visitors and the original to the other half, before committing to anything. And every deployed fix has a one-click rollback, always."
           }
         ]
       },
@@ -1352,6 +1375,7 @@ const helpCategories: HelpCategory[] = [
         title: "does grunt work with headless shopify or hydrogen stores",
         subtitle: "Asked by @dev_marcus",
         readTime: "1 min",
+        postedAt: "Oct 2025",
         content: [
           {
             type: "text",
@@ -1368,10 +1392,11 @@ const helpCategories: HelpCategory[] = [
         title: "what happens if I change my theme while grunt is running",
         subtitle: "Asked by Aisha Mohammed",
         readTime: "1 min",
+        postedAt: "Oct 2025",
         content: [
           {
             type: "text",
-            body: "If you switch to a completely new theme, Grunt will detect the change and start fresh — new baseline, new behavioral analysis, new fixes for the new theme. Previously deployed fixes only applied to the old theme's templates."
+            body: "If you switch to a completely new theme, Grunt will detect the change and start fresh: new baseline, new behavioral analysis, new fixes for the new theme. Previously deployed fixes only applied to the old theme's templates."
           },
           {
             type: "text",
@@ -1384,10 +1409,11 @@ const helpCategories: HelpCategory[] = [
         title: "Can grunt help me with my bounce rate? its like 80% and im losing my mind",
         subtitle: "Asked by @bounce_rate_nightmare",
         readTime: "2 min",
+        postedAt: "Oct 2025",
         content: [
           {
             type: "text",
-            body: "An 80% bounce rate means something specific is pushing visitors away before they engage. The question is what. Traditional analytics can't tell you — they just show you the number."
+            body: "An 80% bounce rate means something specific is pushing visitors away before they engage. The question is what. Traditional analytics can't tell you. They just show you the number."
           },
           {
             type: "text",
@@ -1404,10 +1430,11 @@ const helpCategories: HelpCategory[] = [
         title: "Does this comply with GDPR? I sell to customers in Europe",
         subtitle: "Asked by Henrik Johansson",
         readTime: "1 min",
+        postedAt: "Oct 2025",
         content: [
           {
             type: "text",
-            body: "Yes. Grunt collects only anonymous behavioral data — cursor movements, scroll patterns, click timing, hover duration. It does not collect personal information, email addresses, names, IP addresses, or any identifying data."
+            body: "Yes. Grunt collects only anonymous behavioral data: cursor movements, scroll patterns, click timing, hover duration. It does not collect personal information, email addresses, names, IP addresses, or any identifying data."
           },
           {
             type: "text",
@@ -1420,14 +1447,15 @@ const helpCategories: HelpCategory[] = [
         title: "I sell digital products (ebooks and courses). Does grunt work for that or just physical stuff?",
         subtitle: "Asked by Rashida Patel",
         readTime: "1 min",
+        postedAt: "Oct 2025",
         content: [
           {
             type: "text",
-            body: "Works for digital products too. The behavioral signals are the same — visitors still hesitate, scroll, hover, and exit whether they're buying a physical product or a digital course. The friction points might be different (maybe they're unsure about the content, or the pricing page layout is confusing), but Grunt reads those signals the same way."
+            body: "Works for digital products too. The behavioral signals are the same. Visitors still hesitate, scroll, hover, and exit whether they're buying a physical product or a digital course. The friction points might be different (maybe they're unsure about the content, or the pricing page layout is confusing), but Grunt reads those signals the same way."
           },
           {
             type: "text",
-            body: "We've seen great results with digital product stores because the entire purchase decision happens on the page — there's no \"I'll go check it out in a physical store first\" fallback. Every conversion issue is solvable through the storefront."
+            body: "We've seen great results with digital product stores because the entire purchase decision happens on the page. There's no \"I'll go check it out in a physical store first\" fallback. Every conversion issue is solvable through the storefront."
           }
         ]
       },
@@ -1436,6 +1464,7 @@ const helpCategories: HelpCategory[] = [
         title: "my competitor uses some kind of AI optimization tool, is this the same thing as those generic ones",
         subtitle: "Asked by Lucas Fernandez",
         readTime: "2 min",
+        postedAt: "Oct 2025",
         content: [
           {
             type: "text",
@@ -1443,11 +1472,11 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "Grunt is fundamentally different because it reads behavioral signals that other tools can't even detect — cursor movement patterns, scroll velocity, hover duration, exit trajectories. This is patent-pending technology. It's not just AI doing generic optimization; it's behavioral intelligence diagnosing your specific conversion problems."
+            body: "Grunt is fundamentally different because it reads behavioral signals that other tools can't even detect: cursor movement patterns, scroll velocity, hover duration, exit trajectories. This is patent-pending technology. It's not just AI doing generic optimization; it's behavioral intelligence diagnosing your specific conversion problems."
           },
           {
             type: "text",
-            body: "The fixes aren't pop-ups or overlays either. They're actual structural changes to your Liquid templates — layout reordering, trust signal placement, mobile optimization. Permanent improvements to your store."
+            body: "The fixes aren't pop-ups or overlays either. They're actual structural changes to your Liquid templates: layout reordering, trust signal placement, mobile optimization. Permanent improvements to your store."
           }
         ]
       },
@@ -1456,6 +1485,7 @@ const helpCategories: HelpCategory[] = [
         title: "how long until I see results? I need sales like yesterday",
         subtitle: "Asked by @desperate_dropshipper",
         readTime: "1 min",
+        postedAt: "Oct 2025",
         content: [
           {
             type: "text",
@@ -1463,7 +1493,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "As for actual sales improvement — most stores see measurable changes within the first week. But it depends on your traffic volume. More visitors = faster behavioral data = faster diagnoses. A store getting 100 visitors a day will see results faster than one getting 10."
+            body: "As for actual sales improvement, most stores see measurable changes within the first week. But it depends on your traffic volume. More visitors = faster behavioral data = faster diagnoses. A store getting 100 visitors a day will see results faster than one getting 10."
           }
         ]
       },
@@ -1472,6 +1502,7 @@ const helpCategories: HelpCategory[] = [
         title: "Will Grunt mess with my Klaviyo popups or my Judge.me reviews?",
         subtitle: "Asked by Sophie Laurent",
         readTime: "1 min",
+        postedAt: "Nov 2025",
         content: [
           {
             type: "text",
@@ -1488,6 +1519,7 @@ const helpCategories: HelpCategory[] = [
         title: "I have a custom theme that cost me $8000. Can my developer review what grunt does?",
         subtitle: "Asked by Mohammed Al-Sayed",
         readTime: "1 min",
+        postedAt: "Nov 2025",
         content: [
           {
             type: "text",
@@ -1504,10 +1536,11 @@ const helpCategories: HelpCategory[] = [
         title: "I sell plus-size fashion and my audience is really specific. Does grunt understand niche audiences?",
         subtitle: "Asked by @curvyqueenboutique",
         readTime: "2 min",
+        postedAt: "Nov 2025",
         content: [
           {
             type: "text",
-            body: "Grunt doesn't need to \"understand\" your niche in the way a marketing agency would. It reads behavioral signals — how your specific visitors interact with your specific store. Whether they're shopping for plus-size fashion, fishing gear, or artisan cheese, the behavioral patterns tell the story."
+            body: "Grunt doesn't need to \"understand\" your niche in the way a marketing agency would. It reads behavioral signals: how your specific visitors interact with your specific store. Whether they're shopping for plus-size fashion, fishing gear, or artisan cheese, the behavioral patterns tell the story."
           },
           {
             type: "text",
@@ -1520,14 +1553,15 @@ const helpCategories: HelpCategory[] = [
         title: "ok real talk how is this only $19/mo. whats the catch",
         subtitle: "Asked by @skeptical_sam",
         readTime: "1 min",
+        postedAt: "Nov 2025",
         content: [
           {
             type: "text",
-            body: "No catch. The free plan is genuinely free — no credit card, no trial period. Pro at $19/mo gives you 10 fixes across all pages with 24/7 monitoring. Max at $199/mo is the full suite with A/B testing and auto-deploy."
+            body: "No catch. The free plan is genuinely free (no credit card, no trial period). Pro at $19/mo gives you 10 fixes across all pages with 24/7 monitoring. Max at $199/mo is the full suite with A/B testing and auto-deploy."
           },
           {
             type: "text",
-            body: "We keep costs low because the platform is automated. There's no human team manually reviewing your store — the behavioral intelligence engine does the analysis and fix generation. That's the whole point. You're not paying for human consulting hours; you're paying for software that runs continuously."
+            body: "We keep costs low because the platform is automated. There's no human team manually reviewing your store. The behavioral intelligence engine does the analysis and fix generation. That's the whole point. You're not paying for human consulting hours; you're paying for software that runs continuously."
           }
         ]
       },
@@ -1536,10 +1570,11 @@ const helpCategories: HelpCategory[] = [
         title: "I just launched my store last week and have like 20 visitors a day. Should I wait to install grunt?",
         subtitle: "Asked by Yuki Tanaka",
         readTime: "1 min",
+        postedAt: "Nov 2025",
         content: [
           {
             type: "text",
-            body: "You can install now — the free plan costs nothing. But honestly, Grunt works best with more data. At 20 visitors a day, it'll take longer to spot patterns compared to a store getting 200+."
+            body: "You can install now. The free plan costs nothing. But honestly, Grunt works best with more data. At 20 visitors a day, it'll take longer to spot patterns compared to a store getting 200+."
           },
           {
             type: "text",
@@ -1552,14 +1587,15 @@ const helpCategories: HelpCategory[] = [
         title: "Can Grunt help with my checkout page or just product pages?",
         subtitle: "Asked by Emeka Nwosu",
         readTime: "1 min",
+        postedAt: "Nov 2025",
         content: [
           {
             type: "text",
-            body: "Grunt can analyze behavior on any page of your store — product pages, collection pages, the homepage, landing pages, and pages leading into checkout. However, Shopify's checkout page itself has limitations on what can be modified through the Admin API, especially on non-Plus plans."
+            body: "Grunt can analyze behavior on any page of your store: product pages, collection pages, the homepage, landing pages, and pages leading into checkout. However, Shopify's checkout page itself has limitations on what can be modified through the Admin API, especially on non-Plus plans."
           },
           {
             type: "text",
-            body: "The good news is that most conversion drops happen before checkout — on product pages and collection pages. That's where visitors decide whether to buy, and that's where Grunt's behavioral intelligence has the most impact."
+            body: "The good news is that most conversion drops happen before checkout, on product pages and collection pages. That's where visitors decide whether to buy, and that's where Grunt's behavioral intelligence has the most impact."
           }
         ]
       },
@@ -1568,6 +1604,7 @@ const helpCategories: HelpCategory[] = [
         title: "ive been burned by apps that are impossible to uninstall cleanly. what happens when I remove grunt",
         subtitle: "Asked by @once_bitten",
         readTime: "1 min",
+        postedAt: "Nov 2025",
         content: [
           {
             type: "text",
@@ -1575,7 +1612,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "If you want to also remove the fixes, you can roll them back before uninstalling. Or your developer can review the theme and revert any changes manually — they're all clean, readable Liquid code. Nothing hidden, nothing tangled."
+            body: "If you want to also remove the fixes, you can roll them back before uninstalling. Or your developer can review the theme and revert any changes manually. They're all clean, readable Liquid code. Nothing hidden, nothing tangled."
           }
         ]
       },
@@ -1584,10 +1621,11 @@ const helpCategories: HelpCategory[] = [
         title: "Does grunt work with the Dawn theme? Thats what I'm using",
         subtitle: "Asked by Ingrid Svensson",
         readTime: "1 min",
+        postedAt: "Nov 2025",
         content: [
           {
             type: "text",
-            body: "Yes, Dawn is one of the most common themes we work with. Grunt supports every Shopify theme — Dawn, Prestige, Impulse, Debut, Brooklyn, custom themes, all of them. If Shopify runs it, Grunt works with it."
+            body: "Yes, Dawn is one of the most common themes we work with. Grunt supports every Shopify theme: Dawn, Prestige, Impulse, Debut, Brooklyn, custom themes, all of them. If Shopify runs it, Grunt works with it."
           }
         ]
       },
@@ -1596,10 +1634,11 @@ const helpCategories: HelpCategory[] = [
         title: "my store is in spanish. does grunt understand non-english stores?",
         subtitle: "Asked by Valentina Reyes",
         readTime: "1 min",
+        postedAt: "Nov 2025",
         content: [
           {
             type: "text",
-            body: "Grunt doesn't analyze your text content — it analyzes visitor behavior. Cursor movements, scroll patterns, click timing, hover duration. These signals are language-independent. A visitor hesitating on a price in Spanish behaves the same way as one hesitating in English."
+            body: "Grunt doesn't analyze your text content. It analyzes visitor behavior. Cursor movements, scroll patterns, click timing, hover duration. These signals are language-independent. A visitor hesitating on a price in Spanish behaves the same way as one hesitating in English."
           },
           {
             type: "text",
@@ -1612,14 +1651,15 @@ const helpCategories: HelpCategory[] = [
         title: "What if I already have a really good conversion rate? Like 4%. Can grunt still help?",
         subtitle: "Asked by @already_winning",
         readTime: "1 min",
+        postedAt: "Dec 2025",
         content: [
           {
             type: "text",
-            body: "4% is solid — but even at 4%, 96 out of every 100 visitors are leaving without buying. There's room. Grunt can identify the friction that's affecting that remaining 96% and chip away at it."
+            body: "4% is solid, but even at 4%, 96 out of every 100 visitors are leaving without buying. There's room. Grunt can identify the friction that's affecting that remaining 96% and chip away at it."
           },
           {
             type: "text",
-            body: "High-converting stores often benefit from more surgical fixes — subtle layout adjustments, micro-copy improvements, trust signal repositioning. These small changes compound. Going from 4% to 4.5% might sound small, but that's a 12.5% increase in revenue with no extra traffic spend."
+            body: "High-converting stores often benefit from more surgical fixes: subtle layout adjustments, micro-copy improvements, trust signal repositioning. These small changes compound. Going from 4% to 4.5% might sound small, but that's a 12.5% increase in revenue with no extra traffic spend."
           }
         ]
       },
@@ -1628,10 +1668,11 @@ const helpCategories: HelpCategory[] = [
         title: "can i pause my subscription for a month if sales are slow and i want to save money",
         subtitle: "Asked by @budget_conscious_biz",
         readTime: "1 min",
+        postedAt: "Dec 2025",
         content: [
           {
             type: "text",
-            body: "You can cancel anytime and re-subscribe when you're ready. The fixes Grunt already deployed stay on your store and keep working even after you cancel — they're permanent theme changes, not dependent on an active subscription."
+            body: "You can cancel anytime and re-subscribe when you're ready. The fixes Grunt already deployed stay on your store and keep working even after you cancel. They're permanent theme changes, not dependent on an active subscription."
           },
           {
             type: "text",
@@ -1644,14 +1685,15 @@ const helpCategories: HelpCategory[] = [
         title: "im worried grunt will make my store look generic. i spent alot of time on my branding",
         subtitle: "Asked by Chiara Bianchi",
         readTime: "2 min",
+        postedAt: "Dec 2025",
         content: [
           {
             type: "text",
-            body: "Grunt doesn't redesign your store or override your branding. The fixes are structural — reordering sections, adjusting element placement, surfacing trust signals in better positions. Your colors, fonts, images, and brand identity stay exactly the same."
+            body: "Grunt doesn't redesign your store or override your branding. The fixes are structural: reordering sections, adjusting element placement, surfacing trust signals in better positions. Your colors, fonts, images, and brand identity stay exactly the same."
           },
           {
             type: "text",
-            body: "Think of it like rearranging furniture in a room. The furniture is still yours — Grunt just puts it where visitors actually look for it. Your brand stays intact, but the layout works better for conversion."
+            body: "Think of it like rearranging furniture in a room. The furniture is still yours. Grunt just puts it where visitors actually look for it. Your brand stays intact, but the layout works better for conversion."
           }
         ]
       },
@@ -1660,10 +1702,11 @@ const helpCategories: HelpCategory[] = [
         title: "How does Grunt compare to Lucky Orange or Crazy Egg?",
         subtitle: "Asked by Raj Krishnamurthy",
         readTime: "2 min",
+        postedAt: "Dec 2025",
         content: [
           {
             type: "text",
-            body: "Lucky Orange and Crazy Egg are session recording and heatmap tools. They show you what happened — where clicks occurred, what users looked at. You still have to watch the recordings, interpret the data, figure out the problem, come up with a solution, and implement it yourself (or hire someone)."
+            body: "Lucky Orange and Crazy Egg are session recording and heatmap tools. They show you what happened: where clicks occurred, what users looked at. You still have to watch the recordings, interpret the data, figure out the problem, come up with a solution, and implement it yourself (or hire someone)."
           },
           {
             type: "text",
@@ -1680,10 +1723,11 @@ const helpCategories: HelpCategory[] = [
         title: "do you have an affiliate program? I want to reccomend this to my clients",
         subtitle: "Asked by @agency_mike",
         readTime: "1 min",
+        postedAt: "Dec 2025",
         content: [
           {
             type: "text",
-            body: "We're working on a referral program but it's not live yet. If you're an agency or consultant recommending Grunt to clients, reach out to our team directly — we're happy to discuss partnership options."
+            body: "We're working on a referral program but it's not live yet. If you're an agency or consultant recommending Grunt to clients, reach out to our team directly. We're happy to discuss partnership options."
           },
           {
             type: "text",
@@ -1696,10 +1740,11 @@ const helpCategories: HelpCategory[] = [
         title: "Can grunt fix my mobile conversion rate? its way worse than desktop",
         subtitle: "Asked by @mobile_first_maria",
         readTime: "2 min",
+        postedAt: "Dec 2025",
         content: [
           {
             type: "text",
-            body: "This is one of the most common issues Grunt addresses. Mobile visitors behave very differently from desktop visitors — smaller screens, thumb-based navigation, less patience. Most themes are \"mobile-responsive\" but not truly \"mobile-optimized.\""
+            body: "This is one of the most common issues Grunt addresses. Mobile visitors behave very differently from desktop visitors: smaller screens, thumb-based navigation, less patience. Most themes are \"mobile-responsive\" but not truly \"mobile-optimized.\""
           },
           {
             type: "text",
@@ -1716,6 +1761,7 @@ const helpCategories: HelpCategory[] = [
         title: "I sell CBD products. Are there any restrictions?",
         subtitle: "Asked by @green_leaf_wellness",
         readTime: "1 min",
+        postedAt: "Dec 2025",
         content: [
           {
             type: "text",
@@ -1723,7 +1769,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "CBD stores actually tend to have interesting conversion challenges — trust is a big factor, regulatory disclaimers can create friction, and education-heavy pages can overwhelm visitors. Grunt is good at spotting where those elements create hesitation and optimizing the layout."
+            body: "CBD stores actually tend to have interesting conversion challenges: trust is a big factor, regulatory disclaimers can create friction, and education-heavy pages can overwhelm visitors. Grunt is good at spotting where those elements create hesitation and optimizing the layout."
           }
         ]
       },
@@ -1732,14 +1778,15 @@ const helpCategories: HelpCategory[] = [
         title: "My store has like 5000 products. Can grunt handle that?",
         subtitle: "Asked by Sanjay Gupta",
         readTime: "1 min",
+        postedAt: "Dec 2025",
         content: [
           {
             type: "text",
-            body: "Yes. Grunt doesn't analyze individual products — it analyzes visitor behavior on your page templates. Whether you have 5 products or 50,000, the underlying product page template is the same. Grunt optimizes the template, and the improvements apply across all your products."
+            body: "Yes. Grunt doesn't analyze individual products. It analyzes visitor behavior on your page templates. Whether you have 5 products or 50,000, the underlying product page template is the same. Grunt optimizes the template, and the improvements apply across all your products."
           },
           {
             type: "text",
-            body: "On the Pro plan, all pages are monitored. So Grunt will analyze behavior on your collection pages, homepage, and product pages — covering your entire catalog's visitor experience."
+            body: "On the Pro plan, all pages are monitored. So Grunt will analyze behavior on your collection pages, homepage, and product pages, covering your entire catalog's visitor experience."
           }
         ]
       },
@@ -1748,6 +1795,7 @@ const helpCategories: HelpCategory[] = [
         title: "is there a free trial for the Max plan or do I just have to go for it",
         subtitle: "Asked by @bigdreams_smallbudget",
         readTime: "1 min",
+        postedAt: "Dec 2025",
         content: [
           {
             type: "text",
@@ -1755,7 +1803,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "This way you can validate the value at each tier before committing to the $199/mo. No contracts on any plan — upgrade or downgrade anytime."
+            body: "This way you can validate the value at each tier before committing to the $199/mo. No contracts on any plan. Upgrade or downgrade anytime."
           }
         ]
       },
@@ -1764,6 +1812,7 @@ const helpCategories: HelpCategory[] = [
         title: "What data does grunt collect about my customers? I dont want to violate anyones privacy",
         subtitle: "Asked by Anna Kowalski",
         readTime: "2 min",
+        postedAt: "Dec 2025",
         content: [
           {
             type: "text",
@@ -1792,10 +1841,11 @@ const helpCategories: HelpCategory[] = [
         title: "I have a subscription box store. Does grunt help with recurring purchase flows?",
         subtitle: "Asked by @boxoftheMonth_co",
         readTime: "1 min",
+        postedAt: "Jan 2026",
         content: [
           {
             type: "text",
-            body: "Grunt optimizes the initial purchase decision — the moment someone is on your product page deciding whether to subscribe. That's where behavioral intelligence has the biggest impact. The hesitation around committing to a recurring charge, the anxiety about cancellation policies, the confusion about what's included — Grunt reads all of it."
+            body: "Grunt optimizes the initial purchase decision, the moment someone is on your product page deciding whether to subscribe. That's where behavioral intelligence has the biggest impact. The hesitation around committing to a recurring charge, the anxiety about cancellation policies, the confusion about what's included... Grunt reads all of it."
           },
           {
             type: "text",
@@ -1808,6 +1858,7 @@ const helpCategories: HelpCategory[] = [
         title: "can grunt tell me where my customers are coming from? like which country?",
         subtitle: "Asked by Mei Lin",
         readTime: "1 min",
+        postedAt: "Jan 2026",
         content: [
           {
             type: "text",
@@ -1824,6 +1875,7 @@ const helpCategories: HelpCategory[] = [
         title: "What if grunt and my developer make changes at the same time?",
         subtitle: "Asked by @overthinking_it_probably",
         readTime: "1 min",
+        postedAt: "Jan 2026",
         content: [
           {
             type: "text",
@@ -1840,10 +1892,11 @@ const helpCategories: HelpCategory[] = [
         title: "honestly im just looking for something that will increase my add to cart rate. can grunt do that specifically?",
         subtitle: "Asked by Tariq Hassan",
         readTime: "1 min",
+        postedAt: "Jan 2026",
         content: [
           {
             type: "text",
-            body: "Yes — add-to-cart rate is one of the most common metrics Grunt improves. It reads the behavioral signals around your add-to-cart button: are visitors scrolling past it without seeing it? Hesitating before clicking? Looking for more information before committing? Leaving the page right before the button?"
+            body: "Yes. Add-to-cart rate is one of the most common metrics Grunt improves. It reads the behavioral signals around your add-to-cart button: are visitors scrolling past it without seeing it? Hesitating before clicking? Looking for more information before committing? Leaving the page right before the button?"
           },
           {
             type: "text",
@@ -1856,10 +1909,11 @@ const helpCategories: HelpCategory[] = [
         title: "We're a B2B store selling wholesale. Does grunt make sense for B2B?",
         subtitle: "Asked by Katarina Novak",
         readTime: "2 min",
+        postedAt: "Jan 2026",
         content: [
           {
             type: "text",
-            body: "B2B visitors have different behavioral patterns than B2C — they might spend more time on product specs, compare options more carefully, or hesitate around minimum order quantities. Grunt reads those signals the same way it reads any visitor behavior."
+            body: "B2B visitors have different behavioral patterns than B2C. They might spend more time on product specs, compare options more carefully, or hesitate around minimum order quantities. Grunt reads those signals the same way it reads any visitor behavior."
           },
           {
             type: "text",
@@ -1872,10 +1926,11 @@ const helpCategories: HelpCategory[] = [
         title: "does this work on shopify POS or just online stores",
         subtitle: "Asked by @retail_and_online",
         readTime: "1 min",
+        postedAt: "Jan 2026",
         content: [
           {
             type: "text",
-            body: "Online stores only. Grunt analyzes visitor behavior on your website — cursor movements, scroll patterns, clicks, hovers. These are web-based interactions. Shopify POS is in-person retail, so there's no web behavior to analyze."
+            body: "Online stores only. Grunt analyzes visitor behavior on your website: cursor movements, scroll patterns, clicks, hovers. These are web-based interactions. Shopify POS is in-person retail, so there's no web behavior to analyze."
           },
           {
             type: "text",
@@ -1888,6 +1943,7 @@ const helpCategories: HelpCategory[] = [
         title: "Can I use grunt if I have a password-protected store thats not launched yet?",
         subtitle: "Asked by @prelaunch_jitters",
         readTime: "1 min",
+        postedAt: "Jan 2026",
         content: [
           {
             type: "text",
@@ -1904,14 +1960,15 @@ const helpCategories: HelpCategory[] = [
         title: "my theme developer said third party apps are bad and I shouldnt install anything. is he right?",
         subtitle: "Asked by @confused_store_owner",
         readTime: "2 min",
+        postedAt: "Jan 2026",
         content: [
           {
             type: "text",
-            body: "Some apps do cause issues — poorly coded apps can slow your store, inject messy scripts, or conflict with your theme. Your developer isn't wrong to be cautious."
+            body: "Some apps do cause issues. Poorly coded apps can slow your store, inject messy scripts, or conflict with your theme. Your developer isn't wrong to be cautious."
           },
           {
             type: "text",
-            body: "But Grunt is different from most apps. It deploys fixes through the official Shopify Admin API as clean Liquid template changes — the same kind of changes your developer makes manually. No scripts injected, no speed impact, no residual code. Your developer can review every change Grunt makes and would recognize it as standard theme code."
+            body: "But Grunt is different from most apps. It deploys fixes through the official Shopify Admin API as clean Liquid template changes, the same kind of changes your developer makes manually. No scripts injected, no speed impact, no residual code. Your developer can review every change Grunt makes and would recognize it as standard theme code."
           },
           {
             type: "text",
@@ -1924,6 +1981,7 @@ const helpCategories: HelpCategory[] = [
         title: "how does the A/B testing work on the Max plan",
         subtitle: "Asked by Dr. James Chen",
         readTime: "2 min",
+        postedAt: "Jan 2026",
         content: [
           {
             type: "text",
@@ -1931,7 +1989,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "Once there's enough data for statistical confidence, you'll see which version performs better. You can then commit to the winning version or roll back. It's proper split testing without needing a separate tool or any setup — it's built into the fix deployment flow."
+            body: "Once there's enough data for statistical confidence, you'll see which version performs better. You can then commit to the winning version or roll back. It's proper split testing without needing a separate tool or any setup. It's built into the fix deployment flow."
           }
         ]
       },
@@ -1940,6 +1998,7 @@ const helpCategories: HelpCategory[] = [
         title: "I run a dropshipping store. Alot of people say those are harder to convert. Can grunt help?",
         subtitle: "Asked by @dropship_dynasty",
         readTime: "2 min",
+        postedAt: "Jan 2026",
         content: [
           {
             type: "text",
@@ -1947,7 +2006,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "Grunt might surface shipping guarantees where visitors show exit intent, reposition social proof closer to the buy button, or reorganize the product page so value is communicated before price. The fixes address the actual hesitation patterns your visitors exhibit — not generic dropshipping advice."
+            body: "Grunt might surface shipping guarantees where visitors show exit intent, reposition social proof closer to the buy button, or reorganize the product page so value is communicated before price. The fixes address the actual hesitation patterns your visitors exhibit, not generic dropshipping advice."
           }
         ]
       },
@@ -1956,6 +2015,7 @@ const helpCategories: HelpCategory[] = [
         title: "What happens to my store if Grunt goes down or has an outage?",
         subtitle: "Asked by Olga Petrova",
         readTime: "1 min",
+        postedAt: "Jan 2026",
         content: [
           {
             type: "text",
@@ -1963,7 +2023,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "The only thing that pauses during an outage is new behavioral analysis and new fix deployments. Your store, your theme, your existing fixes — all unaffected."
+            body: "The only thing that pauses during an outage is new behavioral analysis and new fix deployments. Your store, your theme, your existing fixes, all unaffected."
           }
         ]
       },
@@ -1972,6 +2032,7 @@ const helpCategories: HelpCategory[] = [
         title: "im a shopify developer and a client asked me about this. is it legit from a technical standpoint?",
         subtitle: "Asked by @dev_sarah_codes",
         readTime: "2 min",
+        postedAt: "Feb 2026",
         content: [
           {
             type: "text",
@@ -1979,7 +2040,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "The fixes are clean, readable Liquid markup — no obfuscated code, no injected scripts, no runtime dependencies. If Grunt is uninstalled, the deployed changes persist as standard theme code. Your client's theme stays clean throughout."
+            body: "The fixes are clean, readable Liquid markup (no obfuscated code, no injected scripts, no runtime dependencies). If Grunt is uninstalled, the deployed changes persist as standard theme code. Your client's theme stays clean throughout."
           },
           {
             type: "text",
@@ -1992,10 +2053,11 @@ const helpCategories: HelpCategory[] = [
         title: "can grunt help if my problem is that nobody is finding my store in the first place? like SEO stuff",
         subtitle: "Asked by @where_are_my_customers",
         readTime: "1 min",
+        postedAt: "Feb 2026",
         content: [
           {
             type: "text",
-            body: "Grunt doesn't do SEO. It's specifically designed to optimize what happens after someone lands on your store — turning visitors into buyers. If your problem is getting traffic in the first place, you need an SEO tool or marketing strategy for that."
+            body: "Grunt doesn't do SEO. It's specifically designed to optimize what happens after someone lands on your store, turning visitors into buyers. If your problem is getting traffic in the first place, you need an SEO tool or marketing strategy for that."
           },
           {
             type: "text",
@@ -2008,6 +2070,7 @@ const helpCategories: HelpCategory[] = [
         title: "Is there a Shopify Plus only feature or does everyone get the same stuff",
         subtitle: "Asked by Christina Mueller",
         readTime: "1 min",
+        postedAt: "Feb 2026",
         content: [
           {
             type: "text",
@@ -2024,10 +2087,11 @@ const helpCategories: HelpCategory[] = [
         title: "do u guys have customer support or am i just on my own if something breaks",
         subtitle: "Asked by @no_patience_nancy",
         readTime: "1 min",
+        postedAt: "Feb 2026",
         content: [
           {
             type: "text",
-            body: "We have support on all plans. Max plan users get priority support. But honestly, Grunt is designed so that things don't break — every fix is validated before deployment and has one-click rollback if anything feels off."
+            body: "We have support on all plans. Max plan users get priority support. But honestly, Grunt is designed so that things don't break. Every fix is validated before deployment and has one-click rollback if anything feels off."
           },
           {
             type: "text",
@@ -2040,10 +2104,11 @@ const helpCategories: HelpCategory[] = [
         title: "My products are expensive ($500+). Does grunt work differently for high-ticket items?",
         subtitle: "Asked by Alessandro Rossi",
         readTime: "2 min",
+        postedAt: "Feb 2026",
         content: [
           {
             type: "text",
-            body: "High-ticket products have longer consideration cycles and more hesitation — which actually gives Grunt more behavioral data to work with. Visitors spend more time on the page, hover over more elements, and exhibit more decision-making signals before committing."
+            body: "High-ticket products have longer consideration cycles and more hesitation, which actually gives Grunt more behavioral data to work with. Visitors spend more time on the page, hover over more elements, and exhibit more decision-making signals before committing."
           },
           {
             type: "text",
@@ -2051,7 +2116,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "And the ROI math is obvious — at $500+ per product, even one additional conversion per month more than pays for the Max plan."
+            body: "And the ROI math is obvious. At $500+ per product, even one additional conversion per month more than pays for the Max plan."
           }
         ]
       },
@@ -2060,6 +2125,7 @@ const helpCategories: HelpCategory[] = [
         title: "ive seen other tools that say they use AI to optimize stores. How do i know grunt isnt just chatgpt writing my product descriptions",
         subtitle: "Asked by @ai_skeptic_2026",
         readTime: "2 min",
+        postedAt: "Feb 2026",
         content: [
           {
             type: "text",
@@ -2067,7 +2133,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "Grunt's AI reads behavioral signals — how visitors physically interact with your page. Then it makes structural changes to your template: reordering sections, repositioning elements, adjusting layouts based on where visitors actually look and what causes them to leave. It's behavioral intelligence, not content generation."
+            body: "Grunt's AI reads behavioral signals, specifically how visitors physically interact with your page. Then it makes structural changes to your template: reordering sections, repositioning elements, adjusting layouts based on where visitors actually look and what causes them to leave. It's behavioral intelligence, not content generation."
           },
           {
             type: "text",
@@ -2080,10 +2146,11 @@ const helpCategories: HelpCategory[] = [
         title: "Can I choose which pages grunt monitors? I only care about my homepage and product pages",
         subtitle: "Asked by Hyun-ji Kim",
         readTime: "1 min",
+        postedAt: "Feb 2026",
         content: [
           {
             type: "text",
-            body: "On the free plan, Grunt monitors one page. On Pro and Max, it monitors all pages by default. We recommend letting Grunt monitor everything because conversion issues can appear on any page — collection pages, about pages, even your cart page."
+            body: "On the free plan, Grunt monitors one page. On Pro and Max, it monitors all pages by default. We recommend letting Grunt monitor everything because conversion issues can appear on any page: collection pages, about pages, even your cart page."
           },
           {
             type: "text",
@@ -2096,14 +2163,15 @@ const helpCategories: HelpCategory[] = [
         title: "my friend said grunt made his store look completly different. is that true??",
         subtitle: "Asked by @worried_wendy",
         readTime: "1 min",
+        postedAt: "Feb 2026",
         content: [
           {
             type: "text",
-            body: "Your friend might be exaggerating a bit. Grunt doesn't redesign stores. It makes structural adjustments — moving sections around, repositioning elements, surfacing trust signals. Your branding, colors, fonts, images, and overall look stay the same."
+            body: "Your friend might be exaggerating a bit. Grunt doesn't redesign stores. It makes structural adjustments: moving sections around, repositioning elements, surfacing trust signals. Your branding, colors, fonts, images, and overall look stay the same."
           },
           {
             type: "text",
-            body: "What your friend probably noticed is that the layout felt different because elements were in better positions. That's the point — a store that's organized for how visitors actually browse rather than how a designer imagined they would. But \"completely different\"? No. More like \"the same store, but the important stuff is easier to find.\""
+            body: "What your friend probably noticed is that the layout felt different because elements were in better positions. That's the point. A store that's organized for how visitors actually browse rather than how a designer imagined they would. But \"completely different\"? No. More like \"the same store, but the important stuff is easier to find.\""
           }
         ]
       },
@@ -2112,6 +2180,7 @@ const helpCategories: HelpCategory[] = [
         title: "I want to install grunt but my business partner is nervous about giving app permissions. What exactly does grunt access?",
         subtitle: "Asked by Adebayo & Funmi",
         readTime: "2 min",
+        postedAt: "Feb 2026",
         content: [
           {
             type: "text",
@@ -2139,7 +2208,7 @@ const helpCategories: HelpCategory[] = [
           },
           {
             type: "text",
-            body: "The permissions are the minimum needed to do its job: read your theme to understand the store, write to your theme to deploy fixes. That's it. Show your business partner this list — it's a very narrow set of permissions compared to most Shopify apps."
+            body: "The permissions are the minimum needed to do its job: read your theme to understand the store, write to your theme to deploy fixes. That's it. Show your business partner this list. It's a very narrow set of permissions compared to most Shopify apps."
           }
         ]
       }
@@ -2223,7 +2292,7 @@ export default function HelpCenter() {
               <h1 className="font-serif text-2xl sm:text-3xl text-gray-900 mb-2 leading-tight">
                 {activeArticle.title}
               </h1>
-              <p className="text-gray-500">{activeArticle.subtitle}</p>
+              <p className="text-gray-500">{activeArticle.subtitle}{activeArticle.postedAt && <span className="text-gray-400"> · {activeArticle.postedAt}</span>}</p>
             </div>
 
             <div className="space-y-6">
@@ -2462,7 +2531,7 @@ export default function HelpCenter() {
                           <h3 className="font-medium text-gray-900 text-sm group-hover:text-emerald-700 transition-colors">
                             {article.title}
                           </h3>
-                          <p className="text-xs text-gray-500 mt-1 line-clamp-1">{article.subtitle}</p>
+                          <p className="text-xs text-gray-500 mt-1 line-clamp-1">{article.subtitle}{article.postedAt && <span className="text-gray-400"> · {article.postedAt}</span>}</p>
                         </div>
                         <div className="flex items-center gap-2 flex-shrink-0">
                           <span className="text-[10px] text-gray-400 font-mono whitespace-nowrap">{article.readTime}</span>
