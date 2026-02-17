@@ -1,8 +1,8 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target } from "lucide-react";
-import { useState, useEffect } from "react";
+import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
 
 function BehaviorAnalysisMockup() {
   const [activeStep, setActiveStep] = useState(0);
@@ -244,6 +244,231 @@ function PageAnalysisMockup() {
   );
 }
 
+function AgentFixMockup() {
+  const [phase, setPhase] = useState(0);
+  const [codeLineIndex, setCodeLineIndex] = useState(0);
+  const [typingChar, setTypingChar] = useState(0);
+
+  useEffect(() => {
+    const phaseTimings = [4000, 5000, 4000];
+    const timer = setTimeout(() => {
+      setPhase((prev) => (prev + 1) % 3);
+      setCodeLineIndex(0);
+      setTypingChar(0);
+    }, phaseTimings[phase]);
+    return () => clearTimeout(timer);
+  }, [phase]);
+
+  useEffect(() => {
+    if (phase === 1) {
+      const codeTimer = setInterval(() => {
+        setCodeLineIndex((prev) => {
+          if (prev < 5) return prev + 1;
+          return prev;
+        });
+      }, 700);
+      return () => clearInterval(codeTimer);
+    }
+  }, [phase]);
+
+  const brokenPage = (
+    <div className="bg-white rounded-xl border border-red-200 overflow-hidden">
+      <div className="bg-gray-100 px-3 py-1.5 flex items-center gap-2 border-b border-gray-200">
+        <div className="flex gap-1">
+          <div className="w-2 h-2 rounded-full bg-red-400"></div>
+          <div className="w-2 h-2 rounded-full bg-yellow-400"></div>
+          <div className="w-2 h-2 rounded-full bg-green-400"></div>
+        </div>
+        <div className="flex-1 bg-white rounded text-[10px] text-gray-400 px-2 py-0.5 text-center truncate">mystore.myshopify.com/products/premium-headphones</div>
+      </div>
+      <div className="p-4 space-y-3">
+        <div className="bg-gray-200 rounded-lg h-24 flex items-center justify-center">
+          <span className="text-gray-400 text-xs">Product Image</span>
+        </div>
+        <div className="bg-red-50 border border-red-200 rounded-lg p-2.5 relative">
+          <div className="absolute -top-2 -right-2 bg-red-500 text-white text-[9px] px-1.5 py-0.5 rounded-full font-bold">Issue</div>
+          <p className="text-lg font-bold text-gray-900">$299.00</p>
+          <p className="text-[10px] text-red-600 mt-0.5">Price shown before value proposition</p>
+        </div>
+        <div className="space-y-1.5">
+          <div className="h-2 bg-gray-100 rounded w-full"></div>
+          <div className="h-2 bg-gray-100 rounded w-4/5"></div>
+          <div className="h-2 bg-gray-100 rounded w-3/5"></div>
+        </div>
+        <div className="bg-red-50 border border-red-200 rounded-lg p-2.5 relative">
+          <div className="absolute -top-2 -right-2 bg-red-500 text-white text-[9px] px-1.5 py-0.5 rounded-full font-bold">Issue</div>
+          <div className="flex gap-1">
+            <span className="text-yellow-500 text-xs">&#9733;&#9733;&#9733;</span>
+            <span className="text-gray-300 text-xs">&#9733;&#9733;</span>
+          </div>
+          <p className="text-[10px] text-red-600 mt-0.5">Only 3 reviews — not enough for $299</p>
+        </div>
+        <div className="bg-gray-200 rounded-lg py-2 text-center">
+          <span className="text-xs text-gray-500">Add to Cart</span>
+        </div>
+      </div>
+    </div>
+  );
+
+  const codeLines = [
+    { old: '<div class="price-top">', new: '<!-- Price moved below benefits -->', status: 'deleted' },
+    { old: '  <span>$299.00</span>', new: '<div class="benefits-section">', status: 'added' },
+    { old: '</div>', new: '  <ul class="value-props">...</ul>', status: 'added' },
+    { old: '<div class="reviews">', new: '</div>', status: 'added' },
+    { old: '  <!-- 3 reviews -->', new: '<div class="social-proof-enhanced">', status: 'added' },
+    { old: '', new: '  <!-- 18 verified reviews + badges -->', status: 'added' },
+  ];
+
+  const agentWorking = (
+    <div className="bg-[#1e1e2e] rounded-xl border border-gray-700 overflow-hidden">
+      <div className="bg-[#181825] px-3 py-1.5 flex items-center justify-between border-b border-gray-700">
+        <div className="flex items-center gap-2">
+          <div className="flex gap-1">
+            <div className="w-2 h-2 rounded-full bg-red-400"></div>
+            <div className="w-2 h-2 rounded-full bg-yellow-400"></div>
+            <div className="w-2 h-2 rounded-full bg-green-400"></div>
+          </div>
+          <span className="text-[10px] text-gray-400 font-mono">product-template.liquid</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+          <span className="text-[10px] text-green-400 font-mono">Grunt Agent</span>
+        </div>
+      </div>
+      <div className="p-3 font-mono text-[11px] leading-relaxed space-y-0.5 min-h-[260px]">
+        {codeLines.map((line, i) => (
+          <div
+            key={i}
+            className={`transition-all duration-300 ${i <= codeLineIndex ? 'opacity-100' : 'opacity-20'}`}
+          >
+            {i <= codeLineIndex ? (
+              <div className="flex items-start gap-2">
+                <span className="text-gray-600 w-4 text-right select-none">{i + 14}</span>
+                {line.status === 'deleted' && i <= codeLineIndex ? (
+                  <div className="flex-1 bg-red-500/10 rounded px-1.5 -mx-1">
+                    <span className="text-red-400 line-through">{line.old}</span>
+                  </div>
+                ) : (
+                  <div className="flex-1 bg-green-500/10 rounded px-1.5 -mx-1">
+                    <span className="text-green-400">{line.new}</span>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="flex items-start gap-2">
+                <span className="text-gray-600 w-4 text-right select-none">{i + 14}</span>
+                <span className="text-gray-500">{line.old || '...'}</span>
+              </div>
+            )}
+          </div>
+        ))}
+        {codeLineIndex < 5 && (
+          <div className="flex items-center gap-2 mt-3 text-gray-400">
+            <div className="w-1.5 h-4 bg-green-400 animate-pulse"></div>
+            <span className="text-[10px] animate-pulse">Agent rewriting...</span>
+          </div>
+        )}
+        {codeLineIndex >= 5 && (
+          <div className="flex items-center gap-2 mt-3">
+            <CheckCircle2 className="w-3.5 h-3.5 text-green-400" />
+            <span className="text-[10px] text-green-400">Changes deployed to Shopify</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
+  const fixedPage = (
+    <div className="bg-white rounded-xl border border-emerald-200 overflow-hidden">
+      <div className="bg-gray-100 px-3 py-1.5 flex items-center gap-2 border-b border-gray-200">
+        <div className="flex gap-1">
+          <div className="w-2 h-2 rounded-full bg-red-400"></div>
+          <div className="w-2 h-2 rounded-full bg-yellow-400"></div>
+          <div className="w-2 h-2 rounded-full bg-green-400"></div>
+        </div>
+        <div className="flex-1 bg-white rounded text-[10px] text-gray-400 px-2 py-0.5 text-center truncate">mystore.myshopify.com/products/premium-headphones</div>
+      </div>
+      <div className="p-4 space-y-3">
+        <div className="bg-gray-200 rounded-lg h-24 flex items-center justify-center">
+          <span className="text-gray-400 text-xs">Product Image</span>
+        </div>
+        <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 relative">
+          <div className="absolute -top-2 -right-2 bg-emerald-500 text-white text-[9px] px-1.5 py-0.5 rounded-full font-bold">Fixed</div>
+          <p className="text-xs font-semibold text-gray-900 mb-1">Why customers love it</p>
+          <div className="space-y-1">
+            <div className="flex items-center gap-1">
+              <CheckCircle2 className="w-2.5 h-2.5 text-emerald-500" />
+              <span className="text-[10px] text-gray-700">Active noise cancellation</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <CheckCircle2 className="w-2.5 h-2.5 text-emerald-500" />
+              <span className="text-[10px] text-gray-700">40hr battery life</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <CheckCircle2 className="w-2.5 h-2.5 text-emerald-500" />
+              <span className="text-[10px] text-gray-700">Premium comfort design</span>
+            </div>
+          </div>
+        </div>
+        <div className="text-center">
+          <p className="text-lg font-bold text-gray-900">$299.00</p>
+          <p className="text-[10px] text-emerald-600">Price now shown after value</p>
+        </div>
+        <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 relative">
+          <div className="absolute -top-2 -right-2 bg-emerald-500 text-white text-[9px] px-1.5 py-0.5 rounded-full font-bold">Fixed</div>
+          <div className="flex items-center gap-2">
+            <span className="text-yellow-500 text-xs">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span className="text-[10px] text-gray-700 font-medium">4.8/5 (18 verified reviews)</span>
+          </div>
+          <div className="flex gap-1 mt-1">
+            <span className="text-[8px] bg-blue-100 text-blue-700 px-1 py-0.5 rounded">Verified Buyer</span>
+            <span className="text-[8px] bg-purple-100 text-purple-700 px-1 py-0.5 rounded">Top Rated</span>
+          </div>
+        </div>
+        <div className="bg-emerald-600 rounded-lg py-2 text-center">
+          <span className="text-xs text-white font-medium">Add to Cart</span>
+        </div>
+      </div>
+    </div>
+  );
+
+  const phaseLabels = [
+    { label: "Before", sublabel: "Issues detected by Grunt AI", icon: AlertTriangle, color: "text-red-600", bg: "bg-red-50", border: "border-red-200" },
+    { label: "Agent Fixing", sublabel: "Rewriting Shopify code live", icon: Code2, color: "text-green-600", bg: "bg-green-50", border: "border-green-200" },
+    { label: "After", sublabel: "Deployed in seconds", icon: CheckCircle2, color: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-200" },
+  ];
+
+  const current = phaseLabels[phase];
+
+  return (
+    <div className="space-y-4">
+      <div className={`flex items-center justify-center gap-3 ${current.bg} ${current.border} border rounded-full px-4 py-2 mx-auto w-fit`}>
+        <current.icon className={`w-4 h-4 ${current.color}`} />
+        <span className={`text-sm font-semibold ${current.color}`}>{current.label}</span>
+        <span className="text-xs text-gray-500">{current.sublabel}</span>
+      </div>
+
+      <div className="flex gap-2 justify-center mb-2">
+        {[0, 1, 2].map((i) => (
+          <button
+            key={i}
+            onClick={() => { setPhase(i); setCodeLineIndex(0); }}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              i === phase ? `w-8 ${i === 0 ? 'bg-red-500' : i === 1 ? 'bg-green-500' : 'bg-emerald-500'}` : 'w-1.5 bg-gray-300'
+            }`}
+          />
+        ))}
+      </div>
+
+      <div className="transition-all duration-500">
+        {phase === 0 && brokenPage}
+        {phase === 1 && agentWorking}
+        {phase === 2 && fixedPage}
+      </div>
+    </div>
+  );
+}
+
 export default function Ecommerce() {
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
@@ -379,6 +604,67 @@ export default function Ecommerce() {
             </div>
             <div className="lg:order-2 min-w-0 overflow-hidden">
               <DiagnosisReportMockup />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Agent Auto-Fix Section */}
+      <section className="py-20 px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div className="space-y-5">
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
+                    <Bot className="w-4 h-4 text-emerald-600" />
+                  </div>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600">AI Agent</span>
+                </div>
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                  Grunt doesn't just diagnose.
+                  <span className="block text-gray-400 italic mt-1">It deploys agents that fix it for you.</span>
+                </h2>
+                <p className="text-gray-600">
+                  Our AI agents connect directly to your Shopify store, rewrite the code, and deploy the fix — all in seconds. No developer needed. No tickets. No waiting.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-red-100 flex items-center justify-center">
+                    <AlertTriangle className="w-3 h-3 text-red-600" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Detects the problem</p>
+                    <p className="text-gray-600 text-sm">Price shown before value proposition. Only 3 reviews on a $299 product.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center">
+                    <Code2 className="w-3 h-3 text-blue-600" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Rewrites the code automatically</p>
+                    <p className="text-gray-600 text-sm">The agent opens your Shopify theme, edits the Liquid template, and restructures the layout.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center">
+                    <Zap className="w-3 h-3 text-emerald-600" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Deploys in seconds</p>
+                    <p className="text-gray-600 text-sm">Changes go live instantly. No staging. No QA queue. Conversion lift measured in real-time.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="min-w-0 overflow-hidden">
+              <AgentFixMockup />
             </div>
           </div>
         </div>
