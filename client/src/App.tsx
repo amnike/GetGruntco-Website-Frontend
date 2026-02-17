@@ -101,7 +101,6 @@ import WhatWeSee from "@/pages/what-we-see";
 import WhatWeSeeV2 from "@/pages/what-we-see-v2";
 import ShopifyPage from "@/pages/shopify";
 import PricingPage from "@/pages/pricing";
-import TheDifference from "@/pages/the-difference";
 
 function Router() {
   return (
@@ -172,7 +171,7 @@ function Router() {
       <Route path="/tools/sign-document" component={SignDocument} />
       <Route path="/tools/website-design" component={WebsiteDesign} />
       {/* Competitor Comparison Pages */}
-      <Route path="/the-difference" component={TheDifference} />
+      <Route path="/the-difference" component={WhatWeSeeV2} />
       <Route path="/compare/zapier" component={CompareZapier} />
       <Route path="/compare/make" component={CompareMake} />
       <Route path="/compare/n8n" component={CompareN8N} />

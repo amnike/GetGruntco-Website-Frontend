@@ -2573,7 +2573,7 @@ export default function HelpCenter() {
                 <p className="text-xs text-gray-500">See the full journey</p>
               </div>
             </Link>
-            <Link href="/what-we-see-v2" className="block">
+            <Link href="/the-difference" className="block">
               <div className="bg-white rounded-2xl border border-gray-200 p-5 hover:border-gray-300 hover:shadow-sm transition-all text-center">
                 <Fingerprint className="w-5 h-5 text-purple-600 mx-auto mb-2" />
                 <h3 className="font-semibold text-gray-900 text-sm mb-1">What We Detect</h3>

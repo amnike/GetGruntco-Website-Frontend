@@ -520,7 +520,7 @@ export default function Shopify() {
                 <Button
                   size="lg"
                   variant="outline"
-                  onClick={() => window.location.href = '/what-we-see-v2'}
+                  onClick={() => window.location.href = '/the-difference'}
                   className="border-gray-700 text-gray-300 hover:text-white hover:border-gray-500 rounded-full px-8"
                 >
                   See what we detect
