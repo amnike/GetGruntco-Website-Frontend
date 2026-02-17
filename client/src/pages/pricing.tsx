@@ -3,8 +3,34 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { ArrowRight, Shield, CheckCircle2, Zap, Rocket, Sparkles, Crown } from "lucide-react";
+import { useState, useEffect } from "react";
+
+function useIsEgypt() {
+  const [isEgypt, setIsEgypt] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    fetch("https://ipapi.co/json/")
+      .then(res => res.json())
+      .then(data => {
+        if (data.country_code === "EG") {
+          setIsEgypt(true);
+        }
+        setLoaded(true);
+      })
+      .catch(() => setLoaded(true));
+  }, []);
+
+  return { isEgypt, loaded };
+}
 
 export default function Pricing() {
+  const { isEgypt, loaded } = useIsEgypt();
+
+  const proPrice = isEgypt ? "250" : "19";
+  const proCurrency = isEgypt ? "LE" : "$";
+  const maxPrice = isEgypt ? "999" : "199";
+  const maxCurrency = isEgypt ? "LE" : "$";
 
   return (
     <div className="min-h-screen bg-[#f8f6f1]">
@@ -26,7 +52,7 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="pb-12 px-4 sm:px-8">
+      <section className={`pb-12 px-4 sm:px-8 transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`}>
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
             <div className="bg-white rounded-2xl border border-gray-200 p-6 flex flex-col">
@@ -38,7 +64,7 @@ export default function Pricing() {
                 <p className="text-sm text-gray-500">See what you've been missing.</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
-                <span className="font-serif text-4xl text-gray-900">$0</span>
+                <span className="font-serif text-4xl text-gray-900">{isEgypt ? "0 LE" : "$0"}</span>
                 <span className="text-gray-400 text-sm">/month</span>
               </div>
               <p className="text-xs text-gray-400 mb-6">No credit card required</p>
@@ -70,8 +96,18 @@ export default function Pricing() {
                 <p className="text-sm text-gray-500">Real results. Real fixes. Every month.</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
-                <span className="font-serif text-4xl text-gray-900">$19</span>
-                <span className="text-gray-400 text-sm">/month</span>
+                {isEgypt ? (
+                  <>
+                    <span className="font-serif text-4xl text-gray-900">{proPrice}</span>
+                    <span className="text-gray-500 text-lg font-semibold ml-1">LE</span>
+                    <span className="text-gray-400 text-sm">/month</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="font-serif text-4xl text-gray-900">${proPrice}</span>
+                    <span className="text-gray-400 text-sm">/month</span>
+                  </>
+                )}
               </div>
               <p className="text-xs text-gray-400 mb-6">Cancel anytime</p>
               <Button
@@ -102,11 +138,21 @@ export default function Pricing() {
                   <Crown className="w-5 h-5 text-amber-400" />
                 </div>
                 <h3 className="font-serif text-xl text-white mb-1">Max</h3>
-                <p className="text-sm text-gray-400">Fully autonomous. Unhinged optimization.</p>
+                <p className="text-sm text-gray-400">{isEgypt ? "Full power. Maximum optimization." : "Fully autonomous. Unhinged optimization."}</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
-                <span className="font-serif text-4xl text-white">$199</span>
-                <span className="text-gray-500 text-sm">/month</span>
+                {isEgypt ? (
+                  <>
+                    <span className="font-serif text-4xl text-white">{maxPrice}</span>
+                    <span className="text-gray-400 text-lg font-semibold ml-1">LE</span>
+                    <span className="text-gray-500 text-sm">/month</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="font-serif text-4xl text-white">${maxPrice}</span>
+                    <span className="text-gray-500 text-sm">/month</span>
+                  </>
+                )}
               </div>
               <p className="text-xs text-gray-500 mb-6">For stores serious about growth</p>
               <Button
@@ -118,13 +164,13 @@ export default function Pricing() {
               </Button>
               <div className="space-y-2.5 flex-1">
                 <IncludedItemDark text="Full spectrum behavioral intelligence" />
-                <IncludedItemDark text="Unlimited AI fixes" />
+                <IncludedItemDark text={isEgypt ? "50 AI fixes per month" : "Unlimited AI fixes"} />
                 <IncludedItemDark text="Auto-deploy fixes 24/7" />
                 <IncludedItemDark text="A/B test before full deploy" />
                 <IncludedItemDark text="Exit trajectory prediction" />
                 <IncludedItemDark text="Micro-hesitation detection" />
-                <IncludedItemDark text="Dedicated success manager" />
                 <IncludedItemDark text="API access & custom integrations" />
+                <IncludedItemDark text="Priority support" />
               </div>
             </div>
           </div>
@@ -162,7 +208,10 @@ export default function Pricing() {
                 Is Max worth it?
               </AccordionTrigger>
               <AccordionContent className="text-sm text-gray-600 pb-4">
-                If your store does more than $10k/month in revenue, Max pays for itself with a single successful fix. Unlimited fixes, fully autonomous deployment, A/B testing, exit trajectory prediction, micro-hesitation detection — it's the full behavioral intelligence engine running 24/7. For serious stores, the ROI isn't even close.
+                {isEgypt
+                  ? "Max gives you the full behavioral intelligence engine — A/B testing, auto-deploy, exit trajectory prediction, micro-hesitation detection, and 50 AI fixes per month. For stores doing serious volume, it pays for itself quickly."
+                  : "If your store does more than $10k/month in revenue, Max pays for itself with a single successful fix. Unlimited fixes, fully autonomous deployment, A/B testing, exit trajectory prediction, micro-hesitation detection — it's the full behavioral intelligence engine running 24/7. For serious stores, the ROI isn't even close."
+                }
               </AccordionContent>
             </AccordionItem>
 

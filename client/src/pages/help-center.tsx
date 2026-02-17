@@ -745,7 +745,7 @@ const helpCategories: HelpCategory[] = [
             tips: [
               { label: "Free — $0/month", body: "2 AI-generated fixes total, basic behavioral tracking, 1 page diagnosed, 2 version history snapshots. Perfect for trying Grunt and seeing what it can do with your store. No credit card required." },
               { label: "Pro — $19/month", body: "10 fixes per month, advanced behavioral tracking, all pages diagnosed, 24/7 monitoring, 30 version snapshots, weekly performance digest. For stores ready to actively improve conversions." },
-              { label: "Max — $199/month", body: "Unlimited fixes, full behavioral intelligence suite, auto-deploy, A/B testing, unlimited version history, dedicated support, real-time alerting. For stores serious about maximizing every visitor." }
+              { label: "Max — $199/month", body: "Full behavioral intelligence suite, auto-deploy, A/B testing, unlimited version history, priority support, real-time alerting. For stores serious about maximizing every visitor." }
             ]
           },
           {
