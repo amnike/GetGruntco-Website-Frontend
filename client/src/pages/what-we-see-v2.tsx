@@ -611,77 +611,6 @@ function ClickHesitationDemo() {
   );
 }
 
-function TabSwitchDemo() {
-  const [activeTab, setActiveTab] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveTab(t => (t + 1) % 8);
-    }, 1500);
-    return () => clearInterval(interval);
-  }, []);
-
-  const timeline = [
-    { tab: "Your store", duration: "12s", action: "Viewing product", color: "bg-emerald-400" },
-    { tab: "Competitor A", duration: "8s", action: "Checking price", color: "bg-red-400" },
-    { tab: "Your store", duration: "4s", action: "Re-reading specs", color: "bg-emerald-400" },
-    { tab: "Competitor B", duration: "15s", action: "Reading reviews", color: "bg-red-400" },
-    { tab: "Your store", duration: "3s", action: "Hovering on price", color: "bg-emerald-400" },
-    { tab: "Google", duration: "6s", action: "'[product] reviews reddit'", color: "bg-amber-400" },
-    { tab: "Your store", duration: "2s", action: "Final glance", color: "bg-emerald-400" },
-    { tab: "Competitor A", duration: "—", action: "Purchased there", color: "bg-red-500" },
-  ];
-
-  return (
-    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-      <div className="bg-gray-50 px-4 py-2 border-b border-gray-100 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono text-gray-400">FOCUS FRAGMENTATION TRACKER</span>
-          <span className="text-[10px] font-mono text-gray-300">|</span>
-          <span className="text-[10px] font-mono text-gray-400">cross-tab attention model</span>
-        </div>
-        <span className="text-[10px] font-mono text-red-600 bg-red-50 px-2 py-0.5 rounded-full">Comparison shopping detected</span>
-      </div>
-      <div className="p-4">
-        <div className="space-y-1 mb-4">
-          {timeline.map((entry, i) => (
-            <div
-              key={i}
-              className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-500 ${i === activeTab ? 'ring-2 ring-gray-900 bg-gray-50 scale-[1.01]' : i < activeTab ? 'bg-gray-50/80' : 'bg-gray-50/30'}`}
-            >
-              <div className={`w-2 h-2 rounded-full flex-shrink-0 ${i <= activeTab ? entry.color : 'bg-gray-200'}`} />
-              <span className={`text-xs font-medium w-24 flex-shrink-0 ${i === activeTab ? 'text-gray-900' : 'text-gray-500'}`}>{entry.tab}</span>
-              <span className="text-[10px] font-mono text-gray-400 w-10 flex-shrink-0">{entry.duration}</span>
-              <span className={`text-xs flex-1 ${i === activeTab ? 'text-gray-900 font-medium' : 'text-gray-400'}`}>{entry.action}</span>
-              {i === activeTab && entry.tab === "Competitor A" && i === 7 && (
-                <span className="text-[9px] font-mono text-red-600 bg-red-50 px-1.5 py-0.5 rounded">LOST SALE</span>
-              )}
-            </div>
-          ))}
-        </div>
-        <div className="grid grid-cols-3 gap-2 mb-3">
-          <div className="bg-emerald-50 rounded-lg p-2.5 text-center border border-emerald-100">
-            <p className="text-[9px] text-gray-500">Time on your store</p>
-            <p className="text-sm font-bold text-emerald-600">21s</p>
-          </div>
-          <div className="bg-red-50 rounded-lg p-2.5 text-center border border-red-100">
-            <p className="text-[9px] text-gray-500">Time on competitors</p>
-            <p className="text-sm font-bold text-red-600">29s</p>
-          </div>
-          <div className="bg-amber-50 rounded-lg p-2.5 text-center border border-amber-100">
-            <p className="text-[9px] text-gray-500">Tab switches</p>
-            <p className="text-sm font-bold text-amber-600">7</p>
-          </div>
-        </div>
-        <div className="bg-red-50 border border-red-200 rounded-xl p-3">
-          <p className="text-sm text-red-900">
-            <span className="font-bold">Diagnosis:</span> This visitor spent more time on competitor pages than yours. Each return visit to your store was shorter than the last — a decay pattern that indicates you're losing the comparison. They searched for third-party validation on Reddit, didn't find enough, and purchased from a competitor with more social proof.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function FormFrictionDemo() {
   const [activeField, setActiveField] = useState(0);
@@ -1282,25 +1211,7 @@ export default function WhatWeSeeV2() {
             </div>
 
             <div>
-              <SignalHeader number="07" title="Focus Fragmentation Analysis" subtitle="When your visitor opens competitor tabs, we know — and we know what they're comparing." classification="Competitive threat signal" />
-              <p className="text-gray-600 mb-4 leading-relaxed">
-                Every time a visitor switches tabs, your page loses focus. Literally. The browser fires a visibility change event, and Grunt captures it. We measure how long they're gone, how many times they leave, and what happens to their behavior when they come back.
-              </p>
-              <p className="text-gray-600 mb-6 leading-relaxed">
-                The pattern is unmistakable: visit your product page, leave for 8 seconds, come back and re-read a specific section, leave again for 15 seconds, come back and hover on the price. They're comparison shopping. Each return visit gets shorter — a decay curve that tells us you're losing the race. By the third tab switch, the probability of purchase has dropped by 74%. But if we know which section they re-read after each switch, we know exactly what differentiator to surface.
-              </p>
-              <TabSwitchDemo />
-              <InvisibleVsVisible
-                invisible="They spent 50 seconds on the page"
-                visible="Focus fragmentation: 7 tab switches across 50s session. On-page time: 21s (42%). Return-visit decay: 12s → 4s → 3s → 2s. Re-read focus: price section (3x), reviews (1x). Competitor dwell: 29s total. Outcome: purchased from competitor with stronger review presence."
-              />
-              <TheScienceBox>
-                Tab-switch frequency above 4 in a single session correlates with a 74% reduction in purchase probability. However, if the visitor re-reads a specific section after returning (rather than resuming where they left off), that section contains the competitive differentiator they're evaluating. Surfacing that content more prominently recovers 31% of comparison-shopping losses.
-              </TheScienceBox>
-            </div>
-
-            <div>
-              <SignalHeader number="08" title="Form Interaction Forensics" subtitle="Every form field is a potential exit. We know exactly which one kills the sale." classification="Conversion pipeline signal" />
+              <SignalHeader number="07" title="Form Interaction Forensics" subtitle="Every form field is a potential exit. We know exactly which one kills the sale." classification="Conversion pipeline signal" />
               <p className="text-gray-600 mb-4 leading-relaxed">
                 Your checkout form isn't a single step — it's a sequence of micro-decisions. Each field asks the visitor for something: their name, their email, their phone number, their credit card. Each field is a moment where they can decide the trade-off isn't worth it.
               </p>
@@ -1318,7 +1229,7 @@ export default function WhatWeSeeV2() {
             </div>
 
             <div>
-              <SignalHeader number="09" title="Frustration Event Detection" subtitle="Rage clicks, dead clicks, and rapid-fire tapping — the behavioral signature of a broken experience." classification="UX failure signal" />
+              <SignalHeader number="08" title="Frustration Event Detection" subtitle="Rage clicks, dead clicks, and rapid-fire tapping — the behavioral signature of a broken experience." classification="UX failure signal" />
               <p className="text-gray-600 mb-4 leading-relaxed">
                 When a visitor clicks the same element 7 times in 2 seconds, they're not browsing. They're frustrated. The element didn't respond the way they expected, and they're trying to force it. This is a rage click — and it's one of the strongest predictors of abandonment in our behavioral library.
               </p>
