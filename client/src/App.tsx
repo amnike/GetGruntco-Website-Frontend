@@ -150,7 +150,7 @@ import CompareGoHighLevelSa from "@/pages/compare-sa/gohighlevel";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={SalesResearch} />
+      <Route path="/" component={Ecommerce} />
       <Route path="/old-home" component={General} />
       <Route path="/dental" component={Landing} />
       <Route path="/restaurants" component={LandingV2} />

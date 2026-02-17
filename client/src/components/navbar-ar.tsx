@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronDown, ChevronLeft, Menu, X, Users, Megaphone, Eye, Cog, Lightbulb, Scale, ShoppingCart } from "lucide-react";
+import { MessageSquare, ChevronLeft, Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState, useEffect } from "react";
 
@@ -65,11 +65,7 @@ const translations = {
 
 export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollToIntegrations }: NavbarArProps) {
   const [location] = useLocation();
-  const [isSolutionsDropdownOpen, setIsSolutionsDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [mobileSolutionsExpanded, setMobileSolutionsExpanded] = useState(false);
-  const [mobileSalesExpanded, setMobileSalesExpanded] = useState(false);
-  const [mobileMarketingExpanded, setMobileMarketingExpanded] = useState(false);
 
   const t = translations[region];
   const prefix = `/${region}`;
@@ -95,7 +91,6 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
     <header 
       className="bg-white shadow-sm fixed top-0 left-0 right-0 z-50" 
       dir="rtl"
-      onMouseLeave={() => setIsSolutionsDropdownOpen(false)}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
@@ -114,19 +109,9 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
           
           {/* Navigation - Center */}
           <div className="hidden md:flex items-center gap-6">
-            {/* Solutions Mega Dropdown Trigger */}
-            <div 
-              onMouseEnter={() => setIsSolutionsDropdownOpen(true)}
-            >
-              <button className="flex items-center space-x-1 space-x-reverse text-gray-700 hover:text-gray-900 font-medium">
-                <span>{t.solutions}</span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isSolutionsDropdownOpen ? 'rotate-180' : ''}`} />
-              </button>
-            </div>
-
-            {/* E-Commerce */}
-            <Link href="/ecommerce" className="text-gray-700 hover:text-gray-900 font-medium">
-              {t.forEcommerce}
+            {/* Overview */}
+            <Link href="/" className="text-gray-700 hover:text-gray-900 font-medium">
+              {t.overview}
             </Link>
 
             {/* Case Studies */}
@@ -166,90 +151,6 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
         </div>
       </div>
 
-      {/* Solutions Full-Width Mega Dropdown */}
-      {isSolutionsDropdownOpen && (
-        <div 
-          className="hidden md:block border-t border-gray-100 bg-white shadow-lg"
-          onMouseEnter={() => setIsSolutionsDropdownOpen(true)}
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div className="grid grid-cols-3 gap-10">
-              {/* For Sales Teams Column */}
-              <div>
-                <div className="flex items-center gap-2.5 mb-4">
-                  <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-                    <Users className="w-4 h-4 text-blue-600" />
-                  </div>
-                  <span className="font-bold text-base text-gray-900">{t.forSalesTeams}</span>
-                </div>
-                <div className="space-y-0.5">
-                  <Link href={`${prefix}/sales`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
-                    <div className="font-semibold text-sm text-gray-900">{t.overview}</div>
-                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.salesOverviewDesc}</div>
-                  </Link>
-                  <Link href={`${prefix}/sales/how-it-works`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
-                    <div className="font-semibold text-sm text-gray-900">{t.howItWorks}</div>
-                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.salesHowDesc}</div>
-                  </Link>
-                  <Link href={`${prefix}/sales/use-cases`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
-                    <div className="font-semibold text-sm text-gray-900">{t.useCases}</div>
-                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.salesUseCasesDesc}</div>
-                  </Link>
-                  <Link href={`${prefix}/the-difference`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
-                    <div className="font-semibold text-sm text-gray-900">{t.theDifference}</div>
-                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.theDifferenceDesc}</div>
-                  </Link>
-                </div>
-              </div>
-
-              {/* For Marketing Teams Column */}
-              <div>
-                <div className="flex items-center gap-2.5 mb-4">
-                  <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
-                    <Megaphone className="w-4 h-4 text-purple-600" />
-                  </div>
-                  <span className="font-bold text-base text-gray-900">{t.forMarketingTeams}</span>
-                </div>
-                <div className="space-y-0.5">
-                  <Link href={`${prefix}/marketing`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
-                    <div className="font-semibold text-sm text-gray-900">{t.overview}</div>
-                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.marketingOverviewDesc}</div>
-                  </Link>
-                  <Link href={`${prefix}/marketing/how-it-works`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
-                    <div className="font-semibold text-sm text-gray-900">{t.howItWorks}</div>
-                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.marketingHowDesc}</div>
-                  </Link>
-                  <Link href={`${prefix}/marketing/use-cases`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
-                    <div className="font-semibold text-sm text-gray-900">{t.useCases}</div>
-                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.marketingUseCasesDesc}</div>
-                  </Link>
-                  <Link href={`${prefix}/the-difference`} className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
-                    <div className="font-semibold text-sm text-gray-900">{t.theDifference}</div>
-                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">{t.theDifferenceDesc}</div>
-                  </Link>
-                </div>
-              </div>
-
-              {/* For E-Commerce Column */}
-              <div>
-                <div className="flex items-center gap-2.5 mb-4">
-                  <div className="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center">
-                    <ShoppingCart className="w-4 h-4 text-emerald-600" />
-                  </div>
-                  <span className="font-bold text-base text-gray-900">{t.forEcommerce}</span>
-                </div>
-                <div className="space-y-0.5">
-                  <Link href="/ecommerce" className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
-                    <div className="font-semibold text-sm text-gray-900">{t.overview}</div>
-                    <div className="text-xs text-gray-500 leading-relaxed mt-0.5">تحليل سلوكي ذكي للمتاجر الإلكترونية</div>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Mobile Menu - Full Screen Overlay */}
       {isMobileMenuOpen && (
         <div className="md:hidden fixed inset-0 top-0 bg-white z-[100] overflow-y-auto" dir="rtl">
@@ -274,91 +175,15 @@ export function NavbarAr({ region, onScrollToDemo, onScrollToPricing, onScrollTo
           </div>
 
           <div className="px-6 pt-6 pb-8">
-            {/* Solutions */}
-            <div className="border-b border-gray-100">
-              <button 
-                onClick={() => setMobileSolutionsExpanded(!mobileSolutionsExpanded)}
-                className="flex items-center justify-between w-full py-4"
-              >
-                <span className="text-2xl font-semibold text-gray-900">{t.solutions}</span>
-                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${mobileSolutionsExpanded ? 'rotate-180' : ''}`} />
-              </button>
-              {mobileSolutionsExpanded && (
-                <div className="pb-4 pr-2">
-                  {/* For Sales Teams */}
-                  <div className="border-b border-gray-50">
-                    <button 
-                      onClick={() => setMobileSalesExpanded(!mobileSalesExpanded)}
-                      className="flex items-center justify-between w-full py-3"
-                    >
-                      <span className="text-lg font-semibold text-gray-900">{t.forSalesTeams}</span>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${mobileSalesExpanded ? 'rotate-180' : ''}`} />
-                    </button>
-                    {mobileSalesExpanded && (
-                      <div className="pb-3 pr-2 space-y-1">
-                        <Link href={`${prefix}/sales`} className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                          <div className="font-medium text-base text-gray-900">{t.overview}</div>
-                          <div className="text-sm text-gray-500 mt-0.5">{t.salesOverviewDesc}</div>
-                        </Link>
-                        <Link href={`${prefix}/sales/how-it-works`} className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                          <div className="font-medium text-base text-gray-900">{t.howItWorks}</div>
-                          <div className="text-sm text-gray-500 mt-0.5">{t.salesHowDesc}</div>
-                        </Link>
-                        <Link href={`${prefix}/sales/use-cases`} className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                          <div className="font-medium text-base text-gray-900">{t.useCases}</div>
-                          <div className="text-sm text-gray-500 mt-0.5">{t.salesUseCasesDesc}</div>
-                        </Link>
-                        <Link href={`${prefix}/the-difference`} className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                          <div className="font-medium text-base text-gray-900">{t.theDifference}</div>
-                          <div className="text-sm text-gray-500 mt-0.5">{t.theDifferenceDesc}</div>
-                        </Link>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* For Marketing Teams */}
-                  <div className="border-b border-gray-50">
-                    <button 
-                      onClick={() => setMobileMarketingExpanded(!mobileMarketingExpanded)}
-                      className="flex items-center justify-between w-full py-3"
-                    >
-                      <span className="text-lg font-semibold text-gray-900">{t.forMarketingTeams}</span>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${mobileMarketingExpanded ? 'rotate-180' : ''}`} />
-                    </button>
-                    {mobileMarketingExpanded && (
-                      <div className="pb-3 pr-2 space-y-1">
-                        <Link href={`${prefix}/marketing`} className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                          <div className="font-medium text-base text-gray-900">{t.overview}</div>
-                          <div className="text-sm text-gray-500 mt-0.5">{t.marketingOverviewDesc}</div>
-                        </Link>
-                        <Link href={`${prefix}/marketing/how-it-works`} className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                          <div className="font-medium text-base text-gray-900">{t.howItWorks}</div>
-                          <div className="text-sm text-gray-500 mt-0.5">{t.marketingHowDesc}</div>
-                        </Link>
-                        <Link href={`${prefix}/marketing/use-cases`} className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                          <div className="font-medium text-base text-gray-900">{t.useCases}</div>
-                          <div className="text-sm text-gray-500 mt-0.5">{t.marketingUseCasesDesc}</div>
-                        </Link>
-                        <Link href={`${prefix}/the-difference`} className="block py-2 px-2" onClick={() => setIsMobileMenuOpen(false)}>
-                          <div className="font-medium text-base text-gray-900">{t.theDifference}</div>
-                          <div className="text-sm text-gray-500 mt-0.5">{t.theDifferenceDesc}</div>
-                        </Link>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* For E-Commerce */}
-                  <Link 
-                    href="/ecommerce" 
-                    className="flex items-center justify-between py-3"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    <span className="text-lg font-semibold text-gray-900">{t.forEcommerce}</span>
-                    <ChevronLeft className="w-4 h-4 text-gray-400" />
-                  </Link>
-                </div>
-              )}
-            </div>
+            {/* Overview */}
+            <Link 
+              href="/" 
+              className="flex items-center justify-between py-4 border-b border-gray-100"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <span className="text-2xl font-semibold text-gray-900">{t.overview}</span>
+              <ChevronLeft className="w-5 h-5 text-gray-400" />
+            </Link>
 
             {/* Case Studies */}
             <Link 
