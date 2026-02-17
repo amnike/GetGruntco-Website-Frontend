@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ChevronRight, Menu, X } from "lucide-react";
+import { ChevronRight, Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState, useEffect } from "react";
+import brandMark from "@/assets/ui-element.png";
 
 interface NavbarProps {
   onScrollToDemo?: () => void;
@@ -35,11 +36,13 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4" dir="ltr">
           <div className="flex items-center space-x-2 sm:space-x-3">
-            <Link href="/" className="flex items-center space-x-2 sm:space-x-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center">
-                <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
-              </div>
-              <span className="text-lg sm:text-xl font-bold text-gray-900">Grunt AI</span>
+            <Link href="/" className="flex items-center">
+              <div
+                className="h-8 sm:h-10 w-[140px] sm:w-[170px] bg-contain bg-no-repeat bg-left"
+                style={{ backgroundImage: `url(${brandMark})` }}
+                role="img"
+                aria-label="Grunt AI"
+              />
             </Link>
           </div>
           
@@ -96,11 +99,13 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
         <div className="md:hidden fixed inset-0 top-0 bg-white z-[100] overflow-y-auto">
           <div className="flex justify-between items-center px-4 sm:px-6 py-4 border-b border-gray-100">
             <div className="flex items-center space-x-2 sm:space-x-3">
-              <Link href="/" className="flex items-center space-x-2 sm:space-x-3" onClick={() => setIsMobileMenuOpen(false)}>
-                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center">
-                  <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
-                </div>
-                <span className="text-lg sm:text-xl font-bold text-gray-900">Grunt AI</span>
+              <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
+                <div
+                  className="h-8 sm:h-10 w-[140px] sm:w-[170px] bg-contain bg-no-repeat bg-left"
+                  style={{ backgroundImage: `url(${brandMark})` }}
+                  role="img"
+                  aria-label="Grunt AI"
+                />
               </Link>
             </div>
             <button
