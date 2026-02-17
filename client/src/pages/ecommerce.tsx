@@ -601,7 +601,7 @@ export default function Ecommerce() {
                   We read the micro-behaviors
                 </h2>
                 <p className="text-gray-600">
-                  Our AI watches what traditional analytics miss. Every hover, scroll pattern, and hesitation tells a story about buyer intent.
+                  Grunt helps you understand why your visitors aren't buying — and fixes the issue. Unlike analytics tools that just show basic data and still leave you guessing.
                 </p>
               </div>
               
