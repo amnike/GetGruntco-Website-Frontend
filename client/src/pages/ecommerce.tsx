@@ -565,7 +565,7 @@ export default function Ecommerce() {
               onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             >
-              Diagnose my store
+              Fix My Store
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
             <Button 
@@ -1046,7 +1046,7 @@ export default function Ecommerce() {
               onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             >
-              Diagnose my store
+              Fix My Store
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </div>
