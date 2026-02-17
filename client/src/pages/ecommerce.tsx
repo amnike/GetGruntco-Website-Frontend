@@ -875,47 +875,58 @@ export default function Ecommerce() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 px-8 bg-white">
-        <div className="max-w-4xl mx-auto">
+      <section className="py-20 px-8 bg-gray-50">
+        <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
               It's easy to set up.
-              <span className="block text-gray-400 italic mt-1">Seriously, just 4 steps.</span>
             </h2>
+            <p className="text-gray-400 italic text-lg">Seriously, just 4 steps.</p>
           </div>
 
-          <div className="space-y-8">
-            <div className="flex gap-6 items-start">
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold">1</div>
-              <div>
-                <h3 className="font-semibold text-gray-900 mb-2">Connect your store</h3>
-                <p className="text-gray-600">One script tag on your site. Works with any e-commerce platform. Takes 2 minutes.</p>
+          <div className="grid md:grid-cols-4 gap-6">
+            {[
+              {
+                step: 1,
+                title: "Connect your store",
+                desc: "One script tag on your site. Works with any e-commerce platform. Takes 2 minutes.",
+                icon: Zap,
+              },
+              {
+                step: 2,
+                title: "AI observes every visitor",
+                desc: "Hover duration, scroll velocity, reading patterns, hesitation points, exit behavior — every micro-signal.",
+                icon: Eye,
+              },
+              {
+                step: 3,
+                title: "Get your diagnosis report",
+                desc: "Within 48 hours, a ranked list of conversion blockers with evidence and specific recommendations.",
+                icon: BarChart3,
+              },
+              {
+                step: 4,
+                title: "Fix, measure, repeat",
+                desc: "Implement the fixes. The AI continues monitoring and tracks your improvements with hard data.",
+                icon: TrendingUp,
+              },
+            ].map((item, i) => (
+              <div key={i} className="relative bg-white rounded-2xl p-6 border border-gray-200 hover:border-gray-300 hover:shadow-lg transition-all duration-300 group">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center text-sm font-semibold">
+                    {item.step}
+                  </div>
+                  <item.icon className="w-5 h-5 text-gray-400 group-hover:text-gray-600 transition-colors" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-2">{item.title}</h3>
+                <p className="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
+                {i < 3 && (
+                  <div className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10">
+                    <ArrowRight className="w-5 h-5 text-gray-300" />
+                  </div>
+                )}
               </div>
-            </div>
-            
-            <div className="flex gap-6 items-start">
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold">2</div>
-              <div>
-                <h3 className="font-semibold text-gray-900 mb-2">AI observes every visitor</h3>
-                <p className="text-gray-600">Not just clicks and pageviews. Hover duration, scroll velocity, reading patterns, hesitation points, exit behavior — every micro-signal.</p>
-              </div>
-            </div>
-            
-            <div className="flex gap-6 items-start">
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold">3</div>
-              <div>
-                <h3 className="font-semibold text-gray-900 mb-2">Get your diagnosis report</h3>
-                <p className="text-gray-600">Within 48 hours, you get a ranked list of conversion blockers with evidence from real visitor behavior and specific recommendations to fix each one.</p>
-              </div>
-            </div>
-            
-            <div className="flex gap-6 items-start">
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold">4</div>
-              <div>
-                <h3 className="font-semibold text-gray-900 mb-2">Fix, measure, repeat</h3>
-                <p className="text-gray-600">Implement the fixes. The AI continues monitoring and tells you if the behavior patterns change. Track your improvements with hard data.</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
