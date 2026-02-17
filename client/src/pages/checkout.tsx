@@ -10,16 +10,9 @@ import { Separator } from "@/components/ui/separator";
 import { CheckCircle, Clock, Shield, CreditCard, Building, User, Phone, Mail, MapPin } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import type { PricingPlan } from "@shared/schema";
-import { loadStripe } from '@stripe/stripe-js';
-import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { trackEvent, trackInitiateCheckout, trackPurchase } from "@/components/facebook-pixel";
-
-if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
-  throw new Error('VITE_STRIPE_PUBLIC_KEY environment variable is required');
-}
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 
 interface FormData {
   // Personal Information
@@ -45,120 +38,12 @@ interface FormData {
   country: string;
 }
 
-// Stripe Payment Form Component
-function PaymentForm({ 
-  onPaymentSuccess, 
-  customerData, 
-  amount 
-}: { 
-  onPaymentSuccess: (paymentIntent: any) => void;
-  customerData: FormData;
-  amount: number;
-}) {
-  const stripe = useStripe();
-  const elements = useElements();
-  const { toast } = useToast();
-  const [isProcessing, setIsProcessing] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!stripe || !elements) {
-      return;
-    }
-
-    setIsProcessing(true);
-
-    try {
-      const { error } = await stripe.confirmPayment({
-        elements,
-        redirect: 'if_required',
-      });
-
-      if (error) {
-        toast({
-          title: "Payment Failed",
-          description: error.message,
-          variant: "destructive",
-        });
-        setIsProcessing(false);
-      } else {
-        // Payment succeeded - track purchase with Facebook Pixel
-        const purchaseData = trackPurchase(amount, 'USD', {
-          content_type: 'product'
-        });
-        
-        // Send to Conversion API for server-side tracking
-        try {
-          await apiRequest("POST", "/api/facebook/track-purchase", {
-            value: amount,
-            currency: 'USD',
-            email: customerData.email,
-            phone: customerData.phone,
-            ...purchaseData
-          });
-        } catch (error) {
-          console.log('Facebook server tracking error (non-critical):', error);
-        }
-        
-        // Send all emails
-        try {
-          // Send confirmation email to customer
-          await apiRequest("POST", "/api/send-payment-emails", {
-            customerData,
-            amount: amount,
-            planName: "Selected Plan"
-          });
-          
-          console.log('All emails sent successfully');
-        } catch (emailError) {
-          console.log('Email sending error (non-critical):', emailError);
-        }
-        
-        onPaymentSuccess({ status: 'succeeded' });
-        toast({
-          title: "Payment Successful!",
-          description: "Welcome to your 7-day free trial. You'll receive setup instructions shortly.",
-        });
-        setIsProcessing(false);
-      }
-    } catch (error: any) {
-      toast({
-        title: "Payment Error",
-        description: "Something went wrong. Please try again.",
-        variant: "destructive",
-      });
-      setIsProcessing(false);
-    }
-  };
-
-  return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <PaymentElement 
-        options={{
-          wallets: {
-            applePay: 'auto',
-            googlePay: 'auto'
-          }
-        }}
-      />
-      <Button 
-        type="submit" 
-        disabled={!stripe || isProcessing}
-        className="w-full bg-green-600 hover:bg-green-700"
-      >
-        {isProcessing ? "Processing..." : `Complete Payment - $${amount}`}
-      </Button>
-    </form>
-  );
-}
-
 export default function Checkout() {
   const { t } = useLanguage();
   const [currentStep, setCurrentStep] = useState(1);
   const [errors, setErrors] = useState<string[]>([]);
-  const [clientSecret, setClientSecret] = useState("");
-  const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   
   // Get plan from URL params, default to Professional plan
@@ -191,26 +76,17 @@ export default function Checkout() {
     document.body.scrollTop = 0;
   }, [isRealEstate]);
 
-  // Create payment intent when reaching payment step
-  useEffect(() => {
-    if (currentStep === 3 && !clientSecret && !paymentSuccess) {
-      createPaymentIntent();
-    }
-  }, [currentStep]);
-
-  const createPaymentIntent = async () => {
+  const handleOrderSubmit = async () => {
+    setIsSubmitting(true);
     try {
-      // Find the actual plan object using the selectedPlan ID
-      const currentPlan = plans.find(p => p.id === selectedPlan) || plans[0];
+      const planData = plans.find(p => p.id === selectedPlan) || plans[0];
       
-      // Track checkout initiation with Facebook Pixel
       const initData = trackInitiateCheckout({
         value: setupFeeDiscounted,
         currency: 'USD',
         content_type: 'product'
       });
       
-      // Send to Conversion API for server-side tracking
       try {
         await apiRequest("POST", "/api/facebook/track-initiate-checkout", {
           value: setupFeeDiscounted,
@@ -222,42 +98,43 @@ export default function Checkout() {
       } catch (error) {
         console.log('Facebook server tracking error (non-critical):', error);
       }
-      
-      const response = await apiRequest("POST", "/api/create-payment-setup", {
-        customer_info: {
-          name: `${formData.firstName} ${formData.lastName}`,
-          email: formData.email,
-          business_name: formData.businessName,
-          plan_id: selectedPlan,
-          plan_title: currentPlan?.titleKey || "Professional",
-          monthly_amount: currentPlan?.price || "97",
-          setup_amount: setupFeeDiscounted.toString(),
-          phone: formData.phone
-        }
+
+      await apiRequest("POST", "/api/send-payment-emails", {
+        customerData: formData,
+        amount: setupFeeDiscounted,
+        planName: planData?.titleKey || "Selected Plan"
       });
 
-      if (response.ok) {
-        const data = await response.json();
-        setClientSecret(data.clientSecret);
-      } else {
-        toast({
-          title: "Payment Setup Error",
-          description: "Failed to initialize payment. Please try again.",
-          variant: "destructive",
+      const purchaseData = trackPurchase(setupFeeDiscounted, 'USD', {
+        content_type: 'product'
+      });
+
+      try {
+        await apiRequest("POST", "/api/facebook/track-purchase", {
+          value: setupFeeDiscounted,
+          currency: 'USD',
+          email: formData.email,
+          phone: formData.phone,
+          ...purchaseData
         });
+      } catch (error) {
+        console.log('Facebook server tracking error (non-critical):', error);
       }
+
+      setSubmitSuccess(true);
+      toast({
+        title: "Order Submitted!",
+        description: "Our team will reach out shortly with next steps.",
+      });
     } catch (error) {
       toast({
-        title: "Payment Setup Error", 
-        description: "Failed to initialize payment. Please try again.",
+        title: "Submission Error",
+        description: "Something went wrong. Please try again.",
         variant: "destructive",
       });
+    } finally {
+      setIsSubmitting(false);
     }
-  };
-
-  const handlePaymentSuccess = (paymentIntent: any) => {
-    setPaymentSuccess(true);
-    // Could redirect to success page here
   };
 
   const [formData, setFormData] = useState<FormData>({
@@ -298,97 +175,6 @@ export default function Checkout() {
     return cleanPhone.length >= 10 && phoneRegex.test(cleanPhone);
   };
 
-  const validateCardNumber = (cardNumber: string): boolean => {
-    const cleanCard = cardNumber.replace(/\s/g, '');
-    return cleanCard.length >= 13 && cleanCard.length <= 19 && /^\d+$/.test(cleanCard);
-  };
-
-  const validateExpiryDate = (expiry: string): boolean => {
-    const expiryRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
-    if (!expiryRegex.test(expiry)) return false;
-    
-    const [month, year] = expiry.split('/');
-    const currentDate = new Date();
-    const currentYear = currentDate.getFullYear() % 100;
-    const currentMonth = currentDate.getMonth() + 1;
-    
-    const expMonth = parseInt(month);
-    const expYear = parseInt(year);
-    
-    if (expYear < currentYear || (expYear === currentYear && expMonth < currentMonth)) {
-      return false;
-    }
-    return true;
-  };
-
-  const validateCVV = (cvv: string): boolean => {
-    return /^\d{3,4}$/.test(cvv);
-  };
-
-  const validatePostalCode = (postal: string): boolean => {
-    return postal.trim().length >= 3;
-  };
-
-  const validateStep = (step: number): boolean => {
-    switch (step) {
-      case 1:
-        return !!(
-          formData.firstName?.trim().length >= 2 &&
-          formData.lastName?.trim().length >= 2 &&
-          validateEmail(formData.email) &&
-          validatePhone(formData.phone)
-        );
-      case 2:
-        return !!(
-          formData.businessName?.trim().length >= 2 &&
-          formData.businessType &&
-          formData.numberOfLocations &&
-          formData.monthlyPatients
-        );
-      case 3:
-        return !!(
-          formData.cardholderName?.trim().length >= 2 &&
-          validateCardNumber(formData.cardNumber) &&
-          validateExpiryDate(formData.expiryDate) &&
-          validateCVV(formData.cvv) &&
-          formData.billingAddress?.trim().length >= 5 &&
-          formData.city?.trim().length >= 2 &&
-          validatePostalCode(formData.postalCode) &&
-          formData.country
-        );
-      default:
-        return true;
-    }
-  };
-
-  const getValidationMessage = (step: number): string => {
-    switch (step) {
-      case 1:
-        if (!formData.firstName?.trim() || formData.firstName.trim().length < 2) return 'First name must be at least 2 characters';
-        if (!formData.lastName?.trim() || formData.lastName.trim().length < 2) return 'Last name must be at least 2 characters';
-        if (!validateEmail(formData.email)) return 'Please enter a valid email address';
-        if (!validatePhone(formData.phone)) return 'Please enter a valid phone number (at least 10 digits)';
-        break;
-      case 2:
-        if (!formData.businessName?.trim() || formData.businessName.trim().length < 2) return 'Business name must be at least 2 characters';
-        if (!formData.businessType) return 'Please select a business type';
-        if (!formData.numberOfLocations) return 'Please select number of locations';
-        if (!formData.monthlyPatients) return 'Please select monthly patient range';
-        break;
-      case 3:
-        if (!formData.cardholderName?.trim() || formData.cardholderName.trim().length < 2) return 'Cardholder name must be at least 2 characters';
-        if (!validateCardNumber(formData.cardNumber)) return 'Please enter a valid card number (13-19 digits)';
-        if (!validateExpiryDate(formData.expiryDate)) return 'Please enter a valid expiry date (MM/YY) that is not expired';
-        if (!validateCVV(formData.cvv)) return 'Please enter a valid CVV (3-4 digits)';
-        if (!formData.billingAddress?.trim() || formData.billingAddress.trim().length < 5) return 'Billing address must be at least 5 characters';
-        if (!formData.city?.trim() || formData.city.trim().length < 2) return 'City must be at least 2 characters';
-        if (!validatePostalCode(formData.postalCode)) return 'Please enter a valid postal code';
-        if (!formData.country) return 'Please select a country';
-        break;
-    }
-    return 'Please fill in all required fields correctly';
-  };
-
   const getStepErrors = (step: number): string[] => {
     const stepErrors: string[] = [];
     
@@ -421,32 +207,6 @@ export default function Checkout() {
           stepErrors.push('Please select monthly patient range');
         }
         break;
-      case 3:
-        if (!formData.cardholderName?.trim() || formData.cardholderName.trim().length < 2) {
-          stepErrors.push('Cardholder name must be at least 2 characters');
-        }
-        if (!validateCardNumber(formData.cardNumber)) {
-          stepErrors.push('Please enter a valid card number (13-19 digits)');
-        }
-        if (!validateExpiryDate(formData.expiryDate)) {
-          stepErrors.push('Please enter a valid expiry date (MM/YY) that is not expired');
-        }
-        if (!validateCVV(formData.cvv)) {
-          stepErrors.push('Please enter a valid CVV (3-4 digits)');
-        }
-        if (!formData.billingAddress?.trim() || formData.billingAddress.trim().length < 5) {
-          stepErrors.push('Billing address must be at least 5 characters');
-        }
-        if (!formData.city?.trim() || formData.city.trim().length < 2) {
-          stepErrors.push('City must be at least 2 characters');
-        }
-        if (!validatePostalCode(formData.postalCode)) {
-          stepErrors.push('Please enter a valid postal code');
-        }
-        if (!formData.country) {
-          stepErrors.push('Please select a country');
-        }
-        break;
     }
     
     return stepErrors;
@@ -465,18 +225,6 @@ export default function Checkout() {
 
   const prevStep = () => {
     if (currentStep > 1) setCurrentStep(currentStep - 1);
-  };
-
-  const handleSubmit = () => {
-    // This function is no longer used for step 3 (payment)
-    // Payment is handled by the PaymentForm component
-    const stepErrors = getStepErrors(currentStep);
-    
-    if (stepErrors.length === 0) {
-      setErrors([]);
-    } else {
-      setErrors(stepErrors);
-    }
   };
 
   // Get selected plan data - ensure we get the right plan based on source
@@ -565,12 +313,12 @@ export default function Checkout() {
                 <CardTitle className="flex items-center gap-2 text-lg sm:text-xl">
                   {currentStep === 1 && <><User className="w-4 h-4 sm:w-5 sm:h-5" /> Personal Information</>}
                   {currentStep === 2 && <><Building className="w-4 h-4 sm:w-5 sm:h-5" /> Business Details</>}
-                  {currentStep === 3 && <><CreditCard className="w-4 h-4 sm:w-5 sm:h-5" /> Payment Information</>}
+                  {currentStep === 3 && <><CreditCard className="w-4 h-4 sm:w-5 sm:h-5" /> Review & Submit</>}
                 </CardTitle>
                 <CardDescription className="text-sm sm:text-base">
                   {currentStep === 1 && "Let's start with your contact details"}
                   {currentStep === 2 && `Tell us about your ${isRealEstate ? 'real estate business' : 'dental practice'}`}
-                  {currentStep === 3 && "Complete your order securely"}
+                  {currentStep === 3 && "Review your details and submit"}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4 px-4 sm:px-6">
@@ -750,54 +498,40 @@ export default function Checkout() {
                   </>
                 )}
 
-                {/* Step 3: Payment Information */}
+                {/* Step 3: Confirm & Submit */}
                 {currentStep === 3 && (
                   <>
-
-                    {/* Accepted Payment Methods */}
-                    <div className="mb-6">
-                      <div className="p-3 bg-gray-50 rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                        <span className="text-sm font-medium text-gray-700">Accepted Payment Methods</span>
-                        <img 
-                          src="https://www.americanexpress.com/content/dam/amex/us/merchant/supplies-uplift/product/images/4_Card_color_horizontal.png" 
-                          width="140" 
-                          height="30" 
-                          alt="American Express Accepted Here" 
-                          className="max-w-full h-auto object-contain"
-                        />
-                      </div>
-                    </div>
-                    {paymentSuccess ? (
+                    {submitSuccess ? (
                       <div className="text-center py-8">
                         <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-                        <h3 className="text-xl font-semibold text-green-700 mb-2">Payment Successful!</h3>
-                        <p className="text-gray-600">Welcome to your 7-day free trial. You'll receive setup instructions shortly.</p>
+                        <h3 className="text-xl font-semibold text-green-700 mb-2">Order Submitted!</h3>
+                        <p className="text-gray-600">Our team will reach out shortly with next steps and payment details.</p>
                       </div>
-                    ) : clientSecret ? (
-                      <Elements stripe={stripePromise} options={{ 
-                        clientSecret,
-                        appearance: {
-                          theme: 'stripe'
-                        },
-                        loader: 'auto'
-                      }}>
-                        <PaymentForm 
-                          onPaymentSuccess={handlePaymentSuccess}
-                          customerData={formData}
-                          amount={setupFeeDiscounted}
-                        />
-                      </Elements>
                     ) : (
-                      <div className="text-center py-8">
-                        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4"></div>
-                        <p className="text-gray-600">Setting up secure payment...</p>
+                      <div className="space-y-4">
+                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                          <h4 className="font-semibold text-blue-800 mb-2">Review Your Information</h4>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-blue-700">
+                            <div><span className="font-medium">Name:</span> {formData.firstName} {formData.lastName}</div>
+                            <div><span className="font-medium">Email:</span> {formData.email}</div>
+                            <div><span className="font-medium">Phone:</span> {formData.phone}</div>
+                            <div><span className="font-medium">Business:</span> {formData.businessName}</div>
+                          </div>
+                        </div>
+                        <Button
+                          onClick={handleOrderSubmit}
+                          disabled={isSubmitting}
+                          className="w-full bg-green-600 hover:bg-green-700"
+                        >
+                          {isSubmitting ? "Submitting..." : "Submit Order"}
+                        </Button>
                       </div>
                     )}
                   </>
                 )}
 
                 {/* Navigation Buttons */}
-                {!paymentSuccess && (
+                {!submitSuccess && (
                   <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-0 pt-6">
                     <Button
                       variant="outline"

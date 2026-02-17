@@ -14,13 +14,6 @@ import { apiRequest } from "@/lib/queryClient";
 import type { PricingPlan } from "@shared/schema";
 import { trackEvent, trackInitiateCheckout, trackPurchase } from "@/components/facebook-pixel";
 
-import { loadStripe } from '@stripe/stripe-js';
-import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
-
-if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
-  throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
-}
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 
 interface FormData {
   firstName: string;
@@ -37,98 +30,12 @@ interface FormData {
   country: string;
 }
 
-// Payment form component
-function PaymentForm({ amount, contactData }: { amount: number, contactData: { email: string, phone: string } }) {
-  const stripe = useStripe();
-  const elements = useElements();
-  const [isProcessing, setIsProcessing] = useState(false);
-  const { toast } = useToast();
-
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
-
-    if (!stripe || !elements) {
-      return;
-    }
-
-    setIsProcessing(true);
-
-    // Save contact data to sessionStorage before redirect
-    try {
-      sessionStorage.setItem('checkout-contact-data', JSON.stringify(contactData));
-    } catch (error) {
-      console.error('Error saving contact data:', error);
-    }
-
-    const { error } = await stripe.confirmPayment({
-      elements,
-      confirmParams: {
-        return_url: window.location.origin + '/checkout-v2?success=true',
-      },
-    });
-
-    if (error) {
-      toast({
-        title: "Payment Failed",
-        description: error.message,
-        variant: "destructive",
-      });
-    }
-
-    setIsProcessing(false);
-  };
-
-  return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <PaymentElement 
-        options={{
-          wallets: {
-            applePay: 'auto',
-            googlePay: 'auto'
-          }
-        }}
-      />
-      <Button 
-        type="submit" 
-        disabled={!stripe || isProcessing}
-        className="w-full bg-green-600 hover:bg-green-700"
-      >
-        {isProcessing ? "Processing..." : `Complete Payment - $${amount}`}
-      </Button>
-    </form>
-  );
-}
-
 export default function CheckoutV2() {
   const { t } = useLanguage();
   const [currentStep, setCurrentStep] = useState(1);
   const [errors, setErrors] = useState<string[]>([]);
-  const [clientSecret, setClientSecret] = useState("");
-  const [paymentSuccess, setPaymentSuccess] = useState(false);
-  
-  // Check URL for success parameter on mount
-  useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('success') === 'true' && !paymentSuccess) {
-      // Restore contact data from sessionStorage for tracking
-      const savedContactData = sessionStorage.getItem('checkout-contact-data');
-      if (savedContactData) {
-        try {
-          const contactData = JSON.parse(savedContactData);
-          handlePaymentSuccessWithContactData({ status: 'succeeded' }, contactData);
-          // Clean up stored data
-          sessionStorage.removeItem('checkout-contact-data');
-        } catch (error) {
-          console.error('Error parsing stored contact data:', error);
-          handlePaymentSuccess({ status: 'succeeded' });
-        }
-      } else {
-        handlePaymentSuccess({ status: 'succeeded' });
-      }
-      // Clean up URL parameters
-      window.history.replaceState({}, document.title, window.location.pathname);
-    }
-  }, []);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   
   // Get plan from URL params, default to Professional plan
@@ -159,26 +66,23 @@ export default function CheckoutV2() {
     document.body.scrollTop = 0;
   }, []);
 
-  // Create payment intent when reaching payment step
-  useEffect(() => {
-    if (currentStep === 3 && !clientSecret && !paymentSuccess) {
-      createPaymentIntent();
+  const handleOrderSubmit = async () => {
+    const stepErrors = getStepErrors(3);
+    if (stepErrors.length > 0) {
+      setErrors(stepErrors);
+      return;
     }
-  }, [currentStep]);
-
-  const createPaymentIntent = async () => {
+    
+    setIsSubmitting(true);
     try {
-      // Find the actual plan object using the selectedPlan ID
-      const currentPlan = plans.find(p => p.id === selectedPlan) || plans[0];
+      const planData = currentPlan;
       
-      // Track checkout initiation with Facebook Pixel
       const initData = trackInitiateCheckout({
         value: setupFeeDiscounted,
         currency: 'USD',
         content_type: 'product'
       });
       
-      // Send to Conversion API for server-side tracking
       try {
         await apiRequest("POST", "/api/facebook/track-initiate-checkout", {
           value: setupFeeDiscounted,
@@ -190,82 +94,43 @@ export default function CheckoutV2() {
       } catch (error) {
         console.log('Facebook server tracking error (non-critical):', error);
       }
-      
-      const response = await apiRequest("POST", "/api/create-payment-setup", {
-        customer_info: {
-          name: `${formData.firstName} ${formData.lastName}`,
-          email: formData.email,
-          business_name: formData.businessName,
-          plan_id: selectedPlan,
-          plan_title: currentPlan?.titleKey || "Professional",
-          monthly_amount: currentPlan?.price || "97",
-          setup_amount: setupFeeDiscounted.toString(),
-          phone: formData.phone
-        }
+
+      await apiRequest("POST", "/api/send-payment-emails", {
+        customerData: formData,
+        amount: setupFeeDiscounted,
+        planName: planData?.titleKey || "Selected Plan"
       });
 
-      if (response.ok) {
-        const data = await response.json();
-        setClientSecret(data.clientSecret);
-      } else {
-        toast({
-          title: "Payment Setup Error",
-          description: "Failed to initialize payment. Please try again.",
-          variant: "destructive",
+      const purchaseData = trackPurchase(setupFeeDiscounted, 'USD', {
+        content_type: 'product'
+      });
+
+      try {
+        await apiRequest("POST", "/api/facebook/track-purchase", {
+          value: setupFeeDiscounted,
+          currency: 'USD',
+          email: formData.email,
+          phone: formData.phone,
+          ...purchaseData
         });
+      } catch (error) {
+        console.log('Facebook server tracking error (non-critical):', error);
       }
+
+      setSubmitSuccess(true);
+      toast({
+        title: "Order Submitted!",
+        description: "Our team will reach out shortly with next steps.",
+      });
     } catch (error) {
       toast({
-        title: "Payment Setup Error", 
-        description: "Failed to initialize payment. Please try again.",
+        title: "Submission Error",
+        description: "Something went wrong. Please try again.",
         variant: "destructive",
       });
+    } finally {
+      setIsSubmitting(false);
     }
-  };
-
-  const handlePaymentSuccess = async (paymentIntent: any) => {
-    // Track purchase with Facebook Pixel
-    const purchaseData = trackPurchase(setupFeeDiscounted, 'USD', {
-      content_type: 'product'
-    });
-    
-    // Send to Conversion API for server-side tracking
-    try {
-      await apiRequest("POST", "/api/facebook/track-purchase", {
-        value: setupFeeDiscounted,
-        currency: 'USD',
-        email: formData.email,
-        phone: formData.phone,
-        ...purchaseData
-      });
-    } catch (error) {
-      console.log('Facebook server tracking error (non-critical):', error);
-    }
-    
-    setPaymentSuccess(true);
-    // Could redirect to success page here
-  };
-
-  const handlePaymentSuccessWithContactData = async (paymentIntent: any, contactData: any) => {
-    // Track purchase with Facebook Pixel
-    const purchaseData = trackPurchase(setupFeeDiscounted, 'USD', {
-      content_type: 'product'
-    });
-    
-    // Send to Conversion API for server-side tracking with restored contact data
-    try {
-      await apiRequest("POST", "/api/facebook/track-purchase", {
-        value: setupFeeDiscounted,
-        currency: 'USD',
-        email: contactData.email,
-        phone: contactData.phone,
-        ...purchaseData
-      });
-    } catch (error) {
-      console.log('Facebook server tracking error (non-critical):', error);
-    }
-    
-    setPaymentSuccess(true);
   };
 
   const [formData, setFormData] = useState<FormData>({
@@ -368,18 +233,6 @@ export default function CheckoutV2() {
 
   const prevStep = () => {
     if (currentStep > 1) setCurrentStep(currentStep - 1);
-  };
-
-  const handleSubmit = () => {
-    // This function is no longer used for step 3 (payment)
-    // Payment is handled by the PaymentForm component
-    const stepErrors = getStepErrors(currentStep);
-    
-    if (stepErrors.length === 0) {
-      setErrors([]);
-    } else {
-      setErrors(stepErrors);
-    }
   };
 
   // Get selected plan data - V2 handles restaurant plans differently
@@ -725,34 +578,42 @@ export default function CheckoutV2() {
                       </div>
                     </div>
 
-                    {/* Payment Form */}
-                    {clientSecret && (
-                      <Elements stripe={stripePromise} options={{ clientSecret }}>
-                        <PaymentForm 
-                          amount={setupFeeDiscounted} 
-                          contactData={{ email: formData.email, phone: formData.phone }}
-                        />
-                      </Elements>
+                    {submitSuccess ? (
+                      <div className="text-center py-8">
+                        <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
+                        <h3 className="text-xl font-semibold text-green-700 mb-2">Order Submitted!</h3>
+                        <p className="text-gray-600">Our team will reach out shortly with next steps and payment details.</p>
+                      </div>
+                    ) : (
+                      <Button
+                        onClick={handleOrderSubmit}
+                        disabled={isSubmitting}
+                        className="w-full bg-green-600 hover:bg-green-700"
+                      >
+                        {isSubmitting ? "Submitting..." : "Submit Order"}
+                      </Button>
                     )}
                   </>
                 )}
 
                 {/* Navigation Buttons */}
-                <div className="flex justify-between pt-6 border-t">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={prevStep}
-                    className={currentStep === 1 ? "invisible" : ""}
-                  >
-                    Previous
-                  </Button>
-                  {currentStep < 3 ? (
-                    <Button type="button" onClick={nextStep} className="bg-primary hover:bg-primary/90">
-                      Next Step
+                {!submitSuccess && (
+                  <div className="flex justify-between pt-6 border-t">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={prevStep}
+                      className={currentStep === 1 ? "invisible" : ""}
+                    >
+                      Previous
                     </Button>
-                  ) : null}
-                </div>
+                    {currentStep < 3 ? (
+                      <Button type="button" onClick={nextStep} className="bg-primary hover:bg-primary/90">
+                        Next Step
+                      </Button>
+                    ) : null}
+                  </div>
+                )}
               </CardContent>
             </Card>
           </div>
