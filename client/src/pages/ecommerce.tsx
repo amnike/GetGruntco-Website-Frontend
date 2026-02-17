@@ -471,77 +471,65 @@ function AgentFixMockup() {
 
 function AccessControlMockups() {
   return (
-    <div className="relative" style={{ minHeight: 480 }}>
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-lg overflow-hidden" style={{ width: '100%' }}>
-        <div className="bg-gray-50 border-b border-gray-100 px-5 py-3 flex items-center justify-between">
+    <div className="relative" style={{ minHeight: 340 }}>
+      <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-gray-200/80 shadow-[0_8px_30px_rgb(0,0,0,0.06)] overflow-hidden" style={{ width: '88%' }}>
+        <div className="px-4 py-2.5 flex items-center justify-between border-b border-gray-100/80">
           <div className="flex items-center gap-2">
-            <Shield className="w-4 h-4 text-gray-700" />
-            <span className="text-sm font-semibold text-gray-800">Grunt AI — Access Control Panel</span>
+            <div className="w-5 h-5 rounded-md bg-gray-900 flex items-center justify-center">
+              <Shield className="w-3 h-3 text-white" />
+            </div>
+            <span className="text-[13px] font-semibold text-gray-800">Access Controls</span>
           </div>
-          <div className="flex items-center gap-1.5">
-            <div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></div>
-            <span className="text-[10px] text-gray-500">Awaiting Approval</span>
-          </div>
+          <span className="text-[9px] font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Active</span>
         </div>
-        <div className="p-4 space-y-1">
-          <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Permission Toggles</p>
+        <div className="p-3">
           {[
-            { label: "Ask permission before editing", desc: "Require approval before any content changes", on: true },
-            { label: "Disable auto-fix agents", desc: "Prevent agents from making automatic changes", on: true },
-            { label: "Analyze visitor behavior", desc: "Track scroll, hover & click patterns", on: true },
-            { label: "Read product pages", desc: "View product HTML & layout structure", on: true },
-            { label: "Edit Shopify theme code", desc: "Modify Liquid templates & CSS", on: true },
-            { label: "Deploy changes to live store", desc: "Push fixes directly to production", on: false },
-            { label: "Access customer data", desc: "View PII or order information", on: false },
+            { label: "Ask permission before editing", on: true },
+            { label: "Disable auto-fix agents", on: true },
+            { label: "Analyze visitor behavior", on: true },
+            { label: "Read product pages", on: true },
+            { label: "Edit Shopify theme code", on: true },
+            { label: "Deploy to live store", on: false },
+            { label: "Access customer data", on: false },
           ].map((item, i) => (
-            <div key={i} className="flex items-center justify-between py-2.5 px-3 rounded-xl border border-gray-100 bg-gray-50/50 mb-1.5">
-              <div className="flex items-center gap-3">
-                <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${item.on ? 'bg-emerald-100' : 'bg-gray-200'}`}>
-                  {item.on ? <ShieldCheck className="w-3 h-3 text-emerald-600" /> : <Lock className="w-3 h-3 text-gray-400" />}
+            <div key={i} className="flex items-center justify-between py-[7px] px-2.5 rounded-lg group">
+              <div className="flex items-center gap-2">
+                <div className={`w-[18px] h-[18px] rounded-md flex items-center justify-center ${item.on ? 'bg-emerald-500/10' : 'bg-gray-100'}`}>
+                  {item.on ? <CheckCircle2 className="w-2.5 h-2.5 text-emerald-600" /> : <Lock className="w-2.5 h-2.5 text-gray-400" />}
                 </div>
-                <div>
-                  <p className="text-[13px] font-medium text-gray-900 leading-tight">{item.label}</p>
-                  <p className="text-[10px] text-gray-400">{item.desc}</p>
-                </div>
+                <span className={`text-[12px] ${item.on ? 'text-gray-800' : 'text-gray-400'}`}>{item.label}</span>
               </div>
-              <div className="rounded-full relative flex-shrink-0" style={{ width: 36, height: 20, backgroundColor: item.on ? '#10b981' : '#d1d5db' }}>
-                <div className="w-4 h-4 rounded-full bg-white shadow-sm absolute" style={{ top: 2, left: item.on ? 18 : 2 }}></div>
+              <div className="rounded-full relative flex-shrink-0 transition-colors" style={{ width: 28, height: 16, backgroundColor: item.on ? '#10b981' : '#e5e7eb' }}>
+                <div className="w-3 h-3 rounded-full bg-white shadow-sm absolute transition-all" style={{ top: 2, left: item.on ? 13 : 2 }}></div>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="absolute bg-white rounded-2xl border border-gray-200 shadow-2xl overflow-hidden" style={{ width: '65%', zIndex: 10, bottom: -20, right: -12 }}>
-        <div className="bg-gray-50 border-b border-gray-100 px-4 py-2.5 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Mail className="w-3.5 h-3.5 text-blue-600" />
-            <span className="text-xs font-semibold text-gray-800">Email Notification</span>
+      <div className="absolute bg-white rounded-2xl border border-gray-200/80 shadow-[0_20px_60px_rgb(0,0,0,0.12)] overflow-hidden" style={{ width: '62%', zIndex: 10, bottom: -16, right: -8 }}>
+        <div className="px-3.5 py-2 flex items-center gap-2 border-b border-gray-100/80">
+          <div className="w-5 h-5 rounded-md bg-blue-500/10 flex items-center justify-center">
+            <Mail className="w-2.5 h-2.5 text-blue-600" />
           </div>
-          <span className="text-[10px] text-gray-400">noreply@trygrunt.co</span>
+          <span className="text-[11px] font-semibold text-gray-800">Notification</span>
+          <span className="text-[9px] text-gray-400 ml-auto">Just now</span>
         </div>
-        <div className="p-4 space-y-3">
-          <div className="space-y-1">
-            <p className="text-xs text-gray-500">Subject: <span className="text-gray-800 font-medium">Grunt AI needs your approval</span></p>
+        <div className="p-3.5 space-y-2.5">
+          <p className="text-[11px] text-gray-800 font-medium">Grunt AI has a suggestion</p>
+          <p className="text-[10px] text-gray-500 leading-relaxed">Improve your product page layout. No changes until you approve.</p>
+          <div className="flex gap-1.5">
+            <div className="flex-1 bg-emerald-500 text-white text-[10px] font-semibold text-center py-2 rounded-lg">Approve</div>
+            <div className="flex-1 bg-gray-100 text-gray-500 text-[10px] font-semibold text-center py-2 rounded-lg">Deny</div>
           </div>
-          <div className="border-t border-gray-100 pt-3">
-            <p className="text-xs text-gray-600 leading-relaxed">Grunt AI has a suggestion to improve your product page layout. No changes will be made until you approve. Review and decide below.</p>
-          </div>
-          <div className="flex gap-2 pt-1">
-            <div className="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold text-center py-2.5 rounded-lg cursor-pointer transition-colors">Approve</div>
-            <div className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs font-semibold text-center py-2.5 rounded-lg cursor-pointer transition-colors">Deny</div>
-          </div>
-
-          <div className="border-t border-gray-100 pt-3 mt-1">
-            <div className="flex items-center gap-2 mb-2">
-              <MessageSquare className="w-3 h-3 text-emerald-600" />
-              <span className="text-[10px] font-semibold text-gray-600">Also sent via WhatsApp</span>
-              <CheckCircle2 className="w-3 h-3 text-emerald-500 ml-auto" />
-              <span className="text-[10px] text-emerald-600">Delivered</span>
-            </div>
-            <div className="bg-[#dcf8c6] rounded-lg rounded-tl-sm px-3 py-2">
-              <p className="text-[11px] text-gray-700">Reply <span className="font-bold">YES</span> to approve or <span className="font-bold">NO</span> to deny</p>
-              <p className="text-[9px] text-gray-500 text-right mt-1">2:34 PM</p>
+          <div className="border-t border-gray-100 pt-2">
+            <div className="flex items-center gap-1.5">
+              <div className="w-4 h-4 rounded-md bg-emerald-500/10 flex items-center justify-center">
+                <MessageSquare className="w-2 h-2 text-emerald-600" />
+              </div>
+              <span className="text-[9px] text-gray-500">WhatsApp</span>
+              <CheckCircle2 className="w-2.5 h-2.5 text-emerald-500 ml-auto" />
+              <span className="text-[9px] text-emerald-600 font-medium">Delivered</span>
             </div>
           </div>
         </div>
