@@ -1,270 +1,940 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { Search, Zap, Shield, Store, RotateCcw, BarChart3, Brain, Wrench, CreditCard, ArrowRight, BookOpen, Fingerprint, Eye } from "lucide-react";
+import {
+  Search, Zap, Shield, Store, RotateCcw, BarChart3, Brain, Wrench,
+  CreditCard, ArrowRight, BookOpen, Fingerprint, Eye, ChevronLeft,
+  Clock, ArrowDown, MousePointer, LayoutDashboard, Gauge, RefreshCw,
+  CheckCircle2, AlertTriangle, Lightbulb, Monitor, Smartphone, FileText
+} from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
+
+type ArticleContent = {
+  type: "text";
+  body: string;
+} | {
+  type: "steps";
+  intro?: string;
+  steps: { title: string; detail: string }[];
+  note?: string;
+} | {
+  type: "list";
+  intro?: string;
+  items: string[];
+  note?: string;
+} | {
+  type: "tips";
+  intro?: string;
+  tips: { label: string; body: string }[];
+};
+
+interface Article {
+  id: string;
+  title: string;
+  subtitle: string;
+  readTime: string;
+  content: ArticleContent[];
+}
 
 interface HelpCategory {
   id: string;
   title: string;
+  subtitle: string;
   icon: typeof Zap;
   color: string;
   bgColor: string;
-  articles: { q: string; a: string }[];
+  borderColor: string;
+  articles: Article[];
 }
 
 const helpCategories: HelpCategory[] = [
   {
     id: "getting-started",
     title: "Getting Started",
+    subtitle: "New here? Start with these guides.",
     icon: Zap,
     color: "text-emerald-600",
-    bgColor: "bg-emerald-100",
+    bgColor: "bg-emerald-50",
+    borderColor: "border-emerald-200",
     articles: [
       {
-        q: "What is Grunt?",
-        a: "Grunt is a conversion intelligence platform for e-commerce stores. It watches how visitors behave on your store — where they hesitate, what they skip, when they almost buy but don't — and then automatically fixes the issues causing lost sales. Think of it as a 24/7 conversion expert that diagnoses problems and deploys fixes while you sleep."
+        id: "gs-1",
+        title: "What is Grunt and how does it work?",
+        subtitle: "The 60-second overview of what we do and why stores love it.",
+        readTime: "2 min",
+        content: [
+          {
+            type: "text",
+            body: "Grunt is a conversion intelligence platform for e-commerce stores. It watches how your visitors behave — where they hesitate, what they skip, when they almost buy but don't — and automatically fixes the issues causing lost sales."
+          },
+          {
+            type: "text",
+            body: "Think of it like this: you hired a conversion expert who works 24/7, never sleeps, analyzes every single visitor, and deploys fixes to your store in under a minute. That's Grunt."
+          },
+          {
+            type: "list",
+            intro: "Here's what happens after you install:",
+            items: [
+              "Grunt starts watching visitor behavior on your store immediately",
+              "Within minutes, it begins spotting patterns — hesitation, confusion, friction",
+              "It diagnoses the specific reasons visitors aren't buying",
+              "It writes a fix and deploys it through your store's official API",
+              "Your conversion rate goes up. You sell more. That's it."
+            ]
+          },
+          {
+            type: "text",
+            body: "No developers needed. No code to write. No analytics dashboards to stare at. Grunt handles everything from detection to deployment."
+          }
+        ]
       },
       {
-        q: "How do I install Grunt on my store?",
-        a: "It's a one-click install. Go to the Shopify App Store, find Grunt, and click \"Add app.\" You'll authorize through Shopify's standard OAuth flow (no passwords shared), and Grunt connects to your store automatically. The whole process takes under 60 seconds. No code to paste, no theme files to edit, no developer needed."
+        id: "gs-2",
+        title: "How to install Grunt on your store",
+        subtitle: "Step-by-step install guide. Takes about 60 seconds.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "steps",
+            intro: "Installing Grunt is a one-click process. Here's exactly what to do:",
+            steps: [
+              { title: "Find Grunt in the Shopify App Store", detail: "Search for \"Grunt\" or go directly to our app listing page." },
+              { title: "Click \"Add app\"", detail: "Shopify will ask you to authorize. This uses Shopify's standard OAuth flow — we never see your password." },
+              { title: "Approve the permissions", detail: "Grunt needs access to read your theme (to understand your store) and write to your theme (to deploy fixes). That's it. We don't access customer data, orders, or payments." },
+              { title: "You're done", detail: "Grunt connects automatically and starts tracking visitor behavior within seconds. Your first diagnosis report is usually ready within 15 minutes." }
+            ],
+            note: "The entire process takes under 60 seconds. No code to paste, no theme files to edit, no developer needed."
+          }
+        ]
       },
       {
-        q: "How long until I see my first results?",
-        a: "Grunt starts tracking visitor behavior immediately after install. Your first behavioral diagnosis is usually ready within 15 minutes. The first AI-generated fix can be deployed within 24 hours. Most stores see measurable conversion improvements within the first week."
+        id: "gs-3",
+        title: "Your first 24 hours with Grunt",
+        subtitle: "What to expect after you install — hour by hour.",
+        readTime: "3 min",
+        content: [
+          {
+            type: "steps",
+            intro: "Here's a timeline of what happens after you hit install:",
+            steps: [
+              { title: "First 5 minutes", detail: "Grunt connects to your store and begins tracking visitor behavior. The lightweight tracking pixel loads alongside your store — no speed impact." },
+              { title: "First 15 minutes", detail: "If you have active traffic, Grunt starts detecting behavioral patterns. You may see your first diagnosis report — a plain-English explanation of a conversion blocker on your store." },
+              { title: "First hour", detail: "Grunt has enough data to identify the highest-impact issues. It starts generating fixes — structural changes to your product pages, layout adjustments, trust signal placement." },
+              { title: "First 24 hours", detail: "Your first fix is deployed through the Admin API. You can see exactly what changed and roll it back with one click if you want. Most stores see measurable improvement within the first week." }
+            ]
+          },
+          {
+            type: "tips",
+            intro: "Tips for your first day:",
+            tips: [
+              { label: "Don't touch anything", body: "Grunt works best when it can observe natural visitor behavior. Let it run for at least 24 hours before judging results." },
+              { label: "Check your reports", body: "Each diagnosis includes the behavioral evidence and estimated revenue impact. Read them — they'll teach you things about your store you never knew." },
+              { label: "Trust the rollback", body: "If a fix doesn't feel right, one click undoes it. Your original theme is always saved." }
+            ]
+          }
+        ]
       },
       {
-        q: "Do I need any technical skills?",
-        a: "No. Grunt is built for store owners, not developers. Everything happens automatically — the tracking, the diagnosis, the fix generation, and the deployment. You'll see plain-English reports explaining what's wrong and what Grunt is doing about it. If you can read an email, you can use Grunt."
+        id: "gs-4",
+        title: "Do I need any technical skills?",
+        subtitle: "Short answer: no. Here's the long answer.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Grunt is built for store owners, not developers. Every part of the platform — from installation to diagnosis to deployment — is designed to work without any technical knowledge."
+          },
+          {
+            type: "list",
+            intro: "You don't need to know:",
+            items: [
+              "How to code (HTML, CSS, Liquid, JavaScript — none of it)",
+              "How to read analytics dashboards or interpret data",
+              "How Shopify themes work under the hood",
+              "What an API is or how to use one",
+              "Anything about conversion rate optimization theory"
+            ]
+          },
+          {
+            type: "text",
+            body: "Reports are written in plain English. Fixes are deployed automatically. Rollbacks are one click. If you can read an email, you can use Grunt."
+          }
+        ]
       },
       {
-        q: "What kind of stores does Grunt work with?",
-        a: "Grunt works with any Shopify store, regardless of what you sell. Whether you're selling physical products, digital goods, or subscriptions, the behavioral intelligence engine adapts to your specific visitors and your specific conversion challenges. It works with any Shopify theme — Dawn, Prestige, custom themes, all of them."
-      },
-      {
-        q: "Is there a minimum traffic requirement?",
-        a: "Grunt works best with stores that get at least a few hundred visitors per month — enough for the behavioral engine to spot meaningful patterns. But there's no hard minimum. If you're getting traffic and want to convert more of it, Grunt can help."
-      },
-    ],
+        id: "gs-5",
+        title: "What stores work best with Grunt?",
+        subtitle: "Any Shopify store, any theme, any product type.",
+        readTime: "2 min",
+        content: [
+          {
+            type: "text",
+            body: "Grunt works with any Shopify store — physical products, digital goods, subscriptions, services. The behavioral intelligence engine adapts to your specific visitors and your specific conversion challenges."
+          },
+          {
+            type: "list",
+            intro: "Grunt works especially well for stores that:",
+            items: [
+              "Get decent traffic but want more sales from it",
+              "Have tried other optimization tools but didn't see results",
+              "Don't have a developer or CRO team on staff",
+              "Sell products where the buying decision involves hesitation (price, trust, complexity)",
+              "Want to grow revenue without spending more on ads"
+            ]
+          },
+          {
+            type: "text",
+            body: "Works with every Shopify theme — Dawn, Prestige, Impulse, custom themes, all of them. Works on every Shopify plan from Basic to Plus."
+          }
+        ]
+      }
+    ]
   },
   {
     id: "behavioral-intelligence",
     title: "Behavioral Intelligence",
+    subtitle: "How Grunt reads your visitors' minds.",
     icon: Brain,
     color: "text-purple-600",
-    bgColor: "bg-purple-100",
+    bgColor: "bg-purple-50",
+    borderColor: "border-purple-200",
     articles: [
       {
-        q: "What is behavioral intelligence?",
-        a: "Behavioral intelligence is the science of reading what your visitors can't put into words. Instead of just counting pageviews and clicks, Grunt analyzes micro-behaviors — cursor hesitation patterns, scroll velocity changes, hover durations, exit trajectories, and more. These invisible signals reveal why visitors aren't buying, not just that they left."
+        id: "bi-1",
+        title: "What is behavioral intelligence?",
+        subtitle: "It's not analytics. It's not heatmaps. It's something new.",
+        readTime: "3 min",
+        content: [
+          {
+            type: "text",
+            body: "Traditional analytics tells you what happened — 67% bounce rate, 2.3 pages per session, 1.8% conversion rate. Useful, but it doesn't tell you why. Behavioral intelligence fills in the why."
+          },
+          {
+            type: "text",
+            body: "Grunt analyzes micro-behaviors — tiny signals that visitors produce without even knowing it. The way a cursor drifts before someone leaves. The speed at which someone scrolls past your value proposition. How long they hover over the price before deciding. Whether they zoom in on product images or skip them entirely."
+          },
+          {
+            type: "text",
+            body: "These signals are invisible to traditional tools. But when you combine them, they tell an incredibly detailed story about what your visitors are thinking, feeling, and struggling with."
+          },
+          {
+            type: "tips",
+            intro: "Here's the difference in practice:",
+            tips: [
+              { label: "Google Analytics says", body: "\"67% of visitors bounced from your product page.\"" },
+              { label: "A heatmap says", body: "\"Most clicks happened near the top. Nobody scrolled to the reviews.\"" },
+              { label: "Grunt says", body: "\"Visitors are seeing the price before they understand the value. 72% hesitate on the price for 4+ seconds, then scroll looking for social proof — but your reviews are below the fold. Moving the value proposition above the price and surfacing review highlights would address this.\" Then Grunt deploys the fix." }
+            ]
+          }
+        ]
       },
       {
-        q: "What signals does Grunt track?",
-        a: "Grunt tracks a range of proprietary behavioral signals including: scroll depth and velocity patterns, cursor movement and hover intent, click hesitation and micro-drift, form field friction, device-aware context, exit trajectory prediction, and more. Each signal tells a different part of the story. Combined, they create a complete picture of visitor intent."
+        id: "bi-2",
+        title: "Signals Grunt tracks on your store",
+        subtitle: "The invisible behaviors that reveal purchase intent.",
+        readTime: "3 min",
+        content: [
+          {
+            type: "text",
+            body: "Grunt tracks a range of proprietary behavioral signals. Each one tells a different part of the story. Combined, they paint a complete picture of visitor intent."
+          },
+          {
+            type: "tips",
+            tips: [
+              { label: "Scroll depth & velocity", body: "How far visitors scroll and how fast. Rapid scrolling means they're scanning, not reading. Stopping suddenly means something caught their attention — or confused them." },
+              { label: "Cursor movement & hover intent", body: "Where the cursor goes reveals where attention goes. Hovering over an element means interest. Hovering and not clicking means hesitation. Cursor drifting toward the close button means you're losing them." },
+              { label: "Click hesitation", body: "The pause before a click tells you everything. A confident buyer clicks immediately. A hesitant buyer hovers, waits, moves away, comes back. Grunt reads these pauses." },
+              { label: "Form field friction", body: "Which form fields cause people to slow down, make errors, or abandon the form entirely. Common in checkout flows where too many fields or confusing labels kill conversions." },
+              { label: "Exit trajectory", body: "The cursor path someone takes before leaving the page. It reveals what pushed them away — was it the price, the shipping info, the lack of reviews?" },
+              { label: "Device-aware context", body: "Mobile visitors behave differently from desktop visitors. Grunt adapts its analysis based on the device, screen size, and input method." },
+              { label: "Scroll entropy", body: "Erratic scrolling — up, down, up again — signals confusion. The visitor is lost or looking for something they can't find. Smooth scrolling signals engagement." },
+              { label: "Micro-hesitation patterns", body: "Brief pauses (under 2 seconds) that happen in specific zones of the page. Individually they're noise. In aggregate, they reveal exactly where your page creates doubt." }
+            ]
+          },
+          {
+            type: "text",
+            body: "This is patent-pending technology. No other tool reads these signals the way Grunt does."
+          }
+        ]
       },
       {
-        q: "How is this different from heatmaps?",
-        a: "Heatmaps show you where people clicked. Grunt tells you why they didn't click. A heatmap says \"100 people left the page.\" Grunt says \"68% of visitors hesitated on the price for 5+ seconds before scrolling to reviews, found only 3 reviews, and bounced — suggesting a price-to-value gap that can be fixed by moving the value proposition above the price.\" That's the difference between data and diagnosis."
+        id: "bi-3",
+        title: "How Grunt is different from heatmaps and analytics",
+        subtitle: "A side-by-side comparison so you know what you're getting.",
+        readTime: "2 min",
+        content: [
+          {
+            type: "tips",
+            intro: "Most store owners have tried at least one of these tools. Here's how Grunt compares:",
+            tips: [
+              { label: "vs. Google Analytics", body: "GA tells you what happened (bounce rate, session duration). Grunt tells you why it happened (visitors are confused by pricing layout) and then fixes it. GA is reporting. Grunt is action." },
+              { label: "vs. Hotjar / Heatmaps", body: "Heatmaps show you where clicks happened. Grunt reads the behaviors between clicks — the hesitation, the cursor drift, the scroll velocity changes — and diagnoses the root cause. Heatmaps are observation. Grunt is diagnosis + treatment." },
+              { label: "vs. A/B Testing tools", body: "A/B testing requires you to come up with ideas, build variants, and wait weeks for statistical significance. Grunt identifies the problem, writes the solution, and deploys it — automatically. You can still A/B test on the Max plan if you want." },
+              { label: "vs. CRO Agencies", body: "Agencies charge $3,000-$10,000/month, take weeks to deliver recommendations, and still need developers to implement changes. Grunt does it all — diagnosis, fix, deployment — for a fraction of the cost, in under a minute." }
+            ]
+          }
+        ]
       },
       {
-        q: "How is this different from Google Analytics?",
-        a: "Google Analytics tells you what happened — bounce rates, session duration, conversion rates. Grunt tells you why it happened. GA says your product page has a 67% bounce rate. Grunt says visitors are seeing the price before they understand the value, and the lack of social proof is killing purchase confidence. Then Grunt fixes it."
-      },
-      {
-        q: "What does \"patent-pending\" mean?",
-        a: "Grunt's behavioral intelligence technology is patent-pending, meaning we've filed for patent protection on our methods for analyzing visitor micro-behaviors and automatically generating conversion fixes. This technology doesn't exist anywhere else — no other tool can read the signals Grunt reads."
-      },
-      {
-        q: "Is the tracking pixel going to slow down my store?",
-        a: "No. Grunt's behavioral tracking pixel is lightweight and loads asynchronously — it doesn't block page rendering or affect your page speed score. Your Lighthouse performance score stays the same. We designed it specifically to have zero impact on the shopping experience."
-      },
-    ],
+        id: "bi-4",
+        title: "Will tracking slow down my store?",
+        subtitle: "No. Here's exactly why.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Grunt's behavioral tracking pixel is built to be invisible to your visitors and to your page speed score."
+          },
+          {
+            type: "list",
+            intro: "Here's what we do to ensure zero speed impact:",
+            items: [
+              "The pixel loads asynchronously — it doesn't block page rendering",
+              "It runs after your page content is fully loaded",
+              "Data is batched and sent in the background, not on every mouse move",
+              "It's under 5KB compressed — smaller than most product images",
+              "Your Lighthouse performance score and Core Web Vitals stay the same"
+            ]
+          },
+          {
+            type: "text",
+            body: "We've tested across hundreds of stores. Zero measurable speed impact. Your visitors will never know Grunt is watching."
+          }
+        ]
+      }
+    ]
   },
   {
     id: "fixes",
     title: "Fixes & Deployments",
+    subtitle: "How Grunt changes your store (safely).",
     icon: Wrench,
     color: "text-blue-600",
-    bgColor: "bg-blue-100",
+    bgColor: "bg-blue-50",
+    borderColor: "border-blue-200",
     articles: [
       {
-        q: "How do fixes get deployed?",
-        a: "All fixes are deployed through the official Shopify Admin API — the same API that Shopify's own tools use. We don't inject JavaScript into your storefront, we don't paste code into your theme files, and we don't use any hacky workarounds. Your theme stays clean, your store stays fast, and everything goes through proper channels."
+        id: "fx-1",
+        title: "How fixes are deployed to your store",
+        subtitle: "Through the official Shopify Admin API. No hacks, no scripts.",
+        readTime: "2 min",
+        content: [
+          {
+            type: "text",
+            body: "This is important, so we'll be clear: Grunt deploys fixes through the official Shopify Admin API — the same API that Shopify's own tools use."
+          },
+          {
+            type: "list",
+            intro: "What we don't do:",
+            items: [
+              "We don't inject JavaScript into your storefront",
+              "We don't paste code into your theme files manually",
+              "We don't use browser extensions or bookmarklets",
+              "We don't require you to add any code snippets",
+              "We don't use third-party script loaders"
+            ]
+          },
+          {
+            type: "list",
+            intro: "What we do:",
+            items: [
+              "Read your theme templates through the Admin API to understand your store's structure",
+              "Generate native Liquid template changes based on behavioral diagnosis",
+              "Deploy those changes through the same API, with version control",
+              "Every change is tracked, versioned, and rollback-ready"
+            ]
+          },
+          {
+            type: "text",
+            body: "Your theme stays clean. Your store stays fast. Everything goes through proper channels."
+          }
+        ]
       },
       {
-        q: "What kind of fixes does Grunt make?",
-        a: "Grunt makes structural changes to your theme templates — things like reorganizing your product page layout so the value proposition appears before the price, surfacing review highlights near the buy button, adjusting form fields to reduce friction, improving mobile layouts, and adding trust signals where visitors hesitate. Every fix is based on actual behavioral data from your visitors."
+        id: "fx-2",
+        title: "What kind of fixes does Grunt make?",
+        subtitle: "Real examples of changes Grunt deploys to stores.",
+        readTime: "3 min",
+        content: [
+          {
+            type: "text",
+            body: "Every fix is based on actual behavioral data from your visitors. Grunt doesn't guess — it reads the signals and responds to what your visitors are actually doing."
+          },
+          {
+            type: "tips",
+            intro: "Here are common types of fixes Grunt deploys:",
+            tips: [
+              { label: "Layout reordering", body: "Moving the value proposition above the price when visitors consistently hesitate on pricing before understanding what they're getting." },
+              { label: "Social proof placement", body: "Surfacing review highlights near the buy button when visitors scroll down looking for validation before purchasing." },
+              { label: "Mobile optimization", body: "Adjusting tap targets, text sizes, and image layouts when mobile visitors struggle with elements designed for desktop." },
+              { label: "Form simplification", body: "Reducing form fields or adjusting labels when visitors repeatedly abandon forms at specific points." },
+              { label: "Trust signal insertion", body: "Adding security badges, shipping guarantees, or return policy highlights where visitors hesitate before checkout." },
+              { label: "CTA visibility", body: "Improving button contrast, size, or placement when visitors scroll past calls to action without engaging." }
+            ]
+          },
+          {
+            type: "text",
+            body: "Every fix includes the behavioral evidence behind it — you'll always know why Grunt made a specific change."
+          }
+        ]
       },
       {
-        q: "Can I preview a fix before it goes live?",
-        a: "On the Max plan, you can A/B test fixes before full deployment. On all plans, you can see exactly what changes Grunt is proposing before they go live. And every fix includes one-click rollback, so if something doesn't feel right, you can undo it instantly."
+        id: "fx-3",
+        title: "How fast are fixes deployed?",
+        subtitle: "From detection to live on your store.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "steps",
+            intro: "The full pipeline from detection to deployment:",
+            steps: [
+              { title: "Detection", detail: "Behavioral engine identifies a conversion blocker based on visitor signal patterns." },
+              { title: "Diagnosis", detail: "AI analyzes the root cause and estimates revenue impact." },
+              { title: "Fix generation", detail: "A native Liquid template change is written to address the specific issue." },
+              { title: "Validation", detail: "Structural validation ensures the fix won't break anything." },
+              { title: "Deployment", detail: "Fix is pushed through the Admin API. Live on your store. Zero downtime." }
+            ],
+            note: "Average time from detection to deployment: under a minute. Visitors on your site won't notice a thing."
+          }
+        ]
       },
       {
-        q: "What if I don't like a fix?",
-        a: "One click to undo it. Every change Grunt makes is versioned, and your original theme is saved before any modification. Rolling back takes under 2 seconds. Your store goes right back to the way it was. No questions asked."
+        id: "fx-4",
+        title: "Will fixes break my other apps?",
+        subtitle: "No. Here's why they can't.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Grunt modifies your theme's Liquid templates through the Admin API. It doesn't touch app blocks, app embeds, or scripts installed by other apps."
+          },
+          {
+            type: "list",
+            intro: "Grunt works alongside all popular Shopify apps including:",
+            items: [
+              "Klaviyo, Mailchimp (email marketing)",
+              "Yotpo, Judge.me, Loox (reviews)",
+              "ReCharge, Bold (subscriptions)",
+              "Gorgias, Zendesk (support)",
+              "Any custom app or script you're running"
+            ]
+          },
+          {
+            type: "text",
+            body: "If two apps somehow try to modify the same template section, Grunt's validation catches the conflict before deployment. Nothing ships unless it passes."
+          }
+        ]
       },
       {
-        q: "Will fixes break my other Shopify apps?",
-        a: "No. Grunt works through the Admin API and modifies theme templates at the Liquid level. It doesn't interfere with app blocks, app embeds, or scripts from other apps. If you're using Klaviyo, Yotpo, ReCharge, or any other app, Grunt works alongside them without conflict."
-      },
-      {
-        q: "What happens to fixes if I uninstall Grunt?",
-        a: "You keep every fix. They're native Liquid template changes in your theme — not dependent on Grunt running. If you uninstall, your store continues working exactly as it was, with all improvements intact. No residual scripts, no broken layouts, no dependency on us."
-      },
-      {
-        q: "How fast are fixes deployed?",
-        a: "From diagnosis to deployment, the average time is 47 seconds. Zero downtime. Visitors on your site during a fix won't even notice the transition. The whole process — detect the problem, write the fix, validate it, deploy it — happens automatically."
-      },
-    ],
+        id: "fx-5",
+        title: "What happens to fixes if I uninstall Grunt?",
+        subtitle: "You keep everything. No strings attached.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Every fix Grunt deploys becomes a native part of your Shopify theme. They're standard Liquid template changes — not dependent on Grunt running in the background."
+          },
+          {
+            type: "list",
+            intro: "If you uninstall:",
+            items: [
+              "All deployed fixes stay in your theme and keep working",
+              "No residual scripts or code left behind",
+              "No broken layouts or missing elements",
+              "Your store works exactly as it did the moment before you uninstalled",
+              "The only thing that stops is new diagnoses and new fixes"
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     id: "rollback",
     title: "Rollback & Safety",
+    subtitle: "How to undo anything, instantly.",
     icon: RotateCcw,
     color: "text-amber-600",
-    bgColor: "bg-amber-100",
+    bgColor: "bg-amber-50",
+    borderColor: "border-amber-200",
     articles: [
       {
-        q: "How does one-click rollback work?",
-        a: "Every change Grunt makes is saved as a versioned snapshot. Your original theme is preserved before any modification. To roll back, just click the \"Undo\" button next to any fix. In under 2 seconds, your previous version is restored. You can roll back individual fixes or go all the way back to your original theme."
+        id: "rb-1",
+        title: "How to roll back a fix",
+        subtitle: "One click. Under 2 seconds. Your store goes back to the way it was.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "steps",
+            intro: "Rolling back a fix is the simplest thing you'll do in Grunt:",
+            steps: [
+              { title: "Go to your Grunt dashboard", detail: "You'll see a list of all deployed fixes with their dates and impact." },
+              { title: "Find the fix you want to undo", detail: "Each fix shows what was changed and why." },
+              { title: "Click \"Undo\"", detail: "That's it. Your previous version is restored in under 2 seconds." }
+            ],
+            note: "You can undo individual fixes or roll all the way back to your original pre-Grunt theme. Your choice."
+          }
+        ]
       },
       {
-        q: "Is my original theme always safe?",
-        a: "Always. Before Grunt makes its very first change, it saves a complete copy of your original theme. This copy is never modified and is always available for one-click restore. No matter how many fixes Grunt deploys, your original starting point is preserved."
+        id: "rb-2",
+        title: "Is my original theme always safe?",
+        subtitle: "Yes. Always. No matter what.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Before Grunt makes its very first change to your store, it saves a complete snapshot of your original theme. This snapshot is stored separately and is never modified — no matter how many fixes Grunt deploys over time."
+          },
+          {
+            type: "list",
+            intro: "Your safety net includes:",
+            items: [
+              "Full backup of your original theme before any Grunt changes",
+              "Individual version snapshots for every fix deployed",
+              "One-click restore to any previous version",
+              "Structural validation on every fix before it ships",
+              "Free plan saves 2 versions, Pro saves 30, Max saves unlimited"
+            ]
+          }
+        ]
       },
       {
-        q: "Can Grunt break my store?",
-        a: "We run structural validation on every fix before deploying it. If a fix doesn't pass validation, it doesn't ship. Combined with one-click rollback on every change, the risk to your store is effectively zero. We're as protective of your store as you are."
-      },
-      {
-        q: "How many versions are saved?",
-        a: "It depends on your plan. Free saves the last 2 versions, Pro saves the last 30, and Max saves unlimited version history. On all plans, your original pre-Grunt theme is always preserved separately."
-      },
-    ],
+        id: "rb-3",
+        title: "Can Grunt break my store?",
+        subtitle: "We've built multiple layers of protection to make sure it can't.",
+        readTime: "2 min",
+        content: [
+          {
+            type: "text",
+            body: "This is the most important question, so here's an honest answer: every change carries theoretical risk. Here's what we do to make the actual risk effectively zero."
+          },
+          {
+            type: "tips",
+            intro: "Our safety layers:",
+            tips: [
+              { label: "Structural validation", body: "Every fix is checked for valid Liquid syntax, proper HTML structure, and template integrity before deployment. If it doesn't pass, it doesn't ship." },
+              { label: "Conflict detection", body: "Grunt checks for conflicts with other app blocks and theme customizations before deploying." },
+              { label: "Version control", body: "Every change is saved as a snapshot. Nothing is ever overwritten permanently." },
+              { label: "Instant rollback", body: "Even if something looks wrong, one click restores your previous version in under 2 seconds." },
+              { label: "Original theme preservation", body: "Your starting point is always available. You can go all the way back to day zero at any time." }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     id: "shopify",
     title: "Shopify Integration",
+    subtitle: "How Grunt connects to your store.",
     icon: Store,
     color: "text-green-600",
-    bgColor: "bg-green-100",
+    bgColor: "bg-green-50",
+    borderColor: "border-green-200",
     articles: [
       {
-        q: "How does Grunt connect to my Shopify store?",
-        a: "Through Shopify's standard OAuth 2.0 flow — the same way every legitimate Shopify app connects. You click \"Add app,\" Shopify asks you to authorize, and Grunt connects. We never see your login credentials. We only request the permissions we need (theme access for reading templates and deploying fixes)."
+        id: "sh-1",
+        title: "How Grunt connects to Shopify",
+        subtitle: "OAuth 2.0 — the same way every trusted app connects.",
+        readTime: "2 min",
+        content: [
+          {
+            type: "text",
+            body: "Grunt connects through Shopify's standard OAuth 2.0 authorization flow. This is the same secure method used by every legitimate app in the Shopify ecosystem."
+          },
+          {
+            type: "steps",
+            intro: "Here's what happens during connection:",
+            steps: [
+              { title: "You click \"Add app\" in the Shopify App Store", detail: "Shopify's own authorization screen appears — not ours." },
+              { title: "Shopify asks you to approve permissions", detail: "You'll see exactly what Grunt is requesting access to. We only ask for theme read/write access." },
+              { title: "You click \"Install\"", detail: "Shopify creates a secure token and sends it to Grunt. We never see your login credentials." },
+              { title: "Connection established", detail: "Grunt can now read your theme templates and deploy fixes through the Admin API." }
+            ]
+          },
+          {
+            type: "text",
+            body: "We don't access customer data, order information, payment details, or anything beyond what's needed for conversion optimization."
+          }
+        ]
       },
       {
-        q: "What Shopify permissions does Grunt need?",
-        a: "Grunt requests read and write access to your theme files — that's how we read your templates to understand your store's structure, and how we deploy fixes through the Admin API. We don't access customer data, order data, payment information, or anything beyond what's needed for conversion optimization."
+        id: "sh-2",
+        title: "What permissions does Grunt need?",
+        subtitle: "Only theme access. Nothing else.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "list",
+            intro: "Grunt requests these Shopify permissions:",
+            items: [
+              "Read themes — so we can understand your store's template structure",
+              "Write themes — so we can deploy fixes through the Admin API"
+            ]
+          },
+          {
+            type: "list",
+            intro: "Grunt does NOT request access to:",
+            items: [
+              "Customer data (names, emails, addresses)",
+              "Order data (purchases, revenue, transactions)",
+              "Payment information (credit cards, billing)",
+              "Product inventory or pricing data",
+              "Staff accounts or admin settings"
+            ]
+          }
+        ]
       },
       {
-        q: "Does Grunt work with Shopify Plus?",
-        a: "Yes. Grunt works with all Shopify plans — Basic, Shopify, Advanced, and Plus. The behavioral intelligence engine adapts to your store regardless of your Shopify plan level."
+        id: "sh-3",
+        title: "Does Grunt work with my Shopify plan?",
+        subtitle: "Basic, Shopify, Advanced, Plus — all of them.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Grunt works with every Shopify plan tier. The behavioral intelligence engine adapts to your store regardless of which Shopify plan you're on."
+          },
+          {
+            type: "list",
+            intro: "Supported Shopify plans:",
+            items: [
+              "Shopify Basic",
+              "Shopify (standard)",
+              "Shopify Advanced",
+              "Shopify Plus",
+              "Development stores (for testing)"
+            ]
+          }
+        ]
       },
       {
-        q: "Does it work with custom Shopify themes?",
-        a: "Yes. Grunt reads your theme's structure through the Admin API and generates fixes that are native to your specific template architecture. Whether you're using Dawn, a premium theme like Prestige or Impulse, or a fully custom theme built by a developer, Grunt adapts to your Liquid templates."
-      },
-      {
-        q: "Will Grunt affect my Shopify page speed score?",
-        a: "No. The tracking pixel loads asynchronously and doesn't block rendering. Fixes are native theme changes deployed through the Admin API, not injected scripts. Your Lighthouse score and Core Web Vitals stay the same."
-      },
-    ],
+        id: "sh-4",
+        title: "Does it work with my theme?",
+        subtitle: "Dawn, Prestige, custom — Grunt adapts to anything.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Grunt reads your theme's structure through the Admin API and generates fixes that are native to your specific template architecture. It doesn't matter whether you're using a free theme, a premium theme, or a fully custom build."
+          },
+          {
+            type: "list",
+            intro: "Tested and working with:",
+            items: [
+              "Dawn (Shopify's default)",
+              "Prestige, Impulse, Debut, Supply",
+              "Premium themes from Out of the Sandbox, Archetype, etc.",
+              "Fully custom themes built by developers",
+              "Headless/Hydrogen setups (limited support — contact us)"
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     id: "data-privacy",
     title: "Data & Privacy",
+    subtitle: "What we collect, what we don't, and who owns it.",
     icon: Shield,
-    color: "text-gray-600",
+    color: "text-gray-700",
     bgColor: "bg-gray-100",
+    borderColor: "border-gray-200",
     articles: [
       {
-        q: "What data does Grunt collect?",
-        a: "Grunt collects anonymous visitor behavior data — cursor movements, scroll patterns, click interactions, hover durations, and page navigation. We never collect personal information like names, emails, addresses, or payment details. All behavioral data is anonymized at collection."
+        id: "dp-1",
+        title: "What data does Grunt collect?",
+        subtitle: "Anonymous behavior only. Never personal information.",
+        readTime: "2 min",
+        content: [
+          {
+            type: "list",
+            intro: "Grunt collects:",
+            items: [
+              "Cursor movements and hover patterns",
+              "Scroll depth, speed, and direction changes",
+              "Click locations and hesitation timing",
+              "Form field interaction patterns",
+              "Page navigation sequences",
+              "Device type and screen dimensions"
+            ]
+          },
+          {
+            type: "list",
+            intro: "Grunt never collects:",
+            items: [
+              "Names, emails, or personal details",
+              "Credit card numbers or payment info",
+              "Passwords or login credentials",
+              "IP addresses or location data",
+              "Personal browsing history outside your store"
+            ]
+          },
+          {
+            type: "text",
+            body: "All behavioral data is anonymized at the point of collection. We analyze patterns across your visitor base, not individual people."
+          }
+        ]
       },
       {
-        q: "Is Grunt GDPR compliant?",
-        a: "Yes. Grunt is designed with privacy in mind. We collect only anonymized behavioral data, we don't use cookies for tracking, and we don't build personal profiles. Visitor behavior is analyzed in aggregate to identify conversion patterns, not to track individuals."
+        id: "dp-2",
+        title: "Who owns my data?",
+        subtitle: "You do. Full stop.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Your store data, behavioral insights, and conversion reports belong to you. Period."
+          },
+          {
+            type: "list",
+            intro: "Our data promises:",
+            items: [
+              "We never share your data with third parties",
+              "We never sell it to anyone",
+              "We don't use your data to train models for other customers",
+              "Each store's behavioral data is completely isolated",
+              "You can request full data export or deletion at any time"
+            ]
+          }
+        ]
       },
       {
-        q: "Who owns my data?",
-        a: "You do. Your store data, behavioral insights, and conversion reports belong to you. We don't share your data with third parties, we don't sell it, and we don't use it to train models for other customers. Each store's behavioral data is isolated and private."
-      },
-      {
-        q: "Can I delete my data?",
-        a: "Yes. You can request a full data deletion at any time. If you uninstall Grunt, we'll delete all your behavioral data within 30 days. Your theme fixes stay (they're in your Shopify theme), but all data on our end is removed."
-      },
-    ],
+        id: "dp-3",
+        title: "GDPR and privacy compliance",
+        subtitle: "Built with privacy in mind from day one.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "list",
+            intro: "How Grunt handles privacy compliance:",
+            items: [
+              "Only anonymized behavioral data is collected — no personal profiles",
+              "No cookies used for visitor tracking",
+              "No cross-site tracking of any kind",
+              "Data deletion available on request or automatic within 30 days of uninstall",
+              "Fully compatible with GDPR, CCPA, and other privacy regulations"
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     id: "pricing-billing",
     title: "Pricing & Billing",
+    subtitle: "Plans, payments, and what you get.",
     icon: CreditCard,
     color: "text-indigo-600",
-    bgColor: "bg-indigo-100",
+    bgColor: "bg-indigo-50",
+    borderColor: "border-indigo-200",
     articles: [
       {
-        q: "What plans are available?",
-        a: "Grunt offers three plans: Free ($0/month — 2 AI fixes, basic tracking, 1 page diagnosed), Pro ($19/month — 10 fixes/month, advanced tracking, all pages, 24/7 monitoring), and Max ($199/month — unlimited fixes, full behavioral intelligence, auto-deploy, A/B testing, dedicated support). All plans include one-click rollback and Shopify Admin API deployment."
+        id: "pb-1",
+        title: "Understanding Grunt's plans",
+        subtitle: "Free, Pro, and Max — what's included in each.",
+        readTime: "2 min",
+        content: [
+          {
+            type: "tips",
+            intro: "Grunt offers three plans designed for different stages of growth:",
+            tips: [
+              { label: "Free — $0/month", body: "2 AI-generated fixes total, basic behavioral tracking, 1 page diagnosed, 2 version history snapshots. Perfect for trying Grunt and seeing what it can do with your store. No credit card required." },
+              { label: "Pro — $19/month", body: "10 fixes per month, advanced behavioral tracking, all pages diagnosed, 24/7 monitoring, 30 version snapshots, weekly performance digest. For stores ready to actively improve conversions." },
+              { label: "Max — $199/month", body: "Unlimited fixes, full behavioral intelligence suite, auto-deploy, A/B testing, unlimited version history, dedicated support, real-time alerting. For stores serious about maximizing every visitor." }
+            ]
+          },
+          {
+            type: "text",
+            body: "All plans include: one-click rollback, Shopify Admin API deployment, original theme backup, and plain-English diagnosis reports."
+          }
+        ]
       },
       {
-        q: "Is there a free trial?",
-        a: "The Free plan is always free — no trial period, no credit card required. You get 2 AI-generated fixes and basic behavioral tracking to see what Grunt can do. When you're ready for more, upgrade to Pro or Max."
+        id: "pb-2",
+        title: "How to upgrade or downgrade your plan",
+        subtitle: "Change anytime. No penalties.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "steps",
+            steps: [
+              { title: "Open your Grunt dashboard", detail: "Click your account or plan settings." },
+              { title: "Choose your new plan", detail: "You'll see a clear comparison of what changes." },
+              { title: "Confirm", detail: "Upgrades take effect immediately. Downgrades take effect at the end of your current billing cycle." }
+            ],
+            note: "Important: All fixes deployed on a higher plan stay in your theme even after downgrading. They're permanent theme changes, not something that disappears."
+          }
+        ]
       },
       {
-        q: "Can I switch plans?",
-        a: "Yes, anytime. Upgrades take effect immediately. Downgrades take effect at the end of your current billing cycle. All fixes deployed on a higher plan stay in your theme even if you downgrade — they're permanent theme changes."
+        id: "pb-3",
+        title: "What happens if I cancel?",
+        subtitle: "You keep everything. We remove nothing.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Cancel anytime — no penalties, no lock-in contracts, no broken layouts."
+          },
+          {
+            type: "list",
+            intro: "When you cancel:",
+            items: [
+              "Every deployed fix stays in your theme and keeps working",
+              "No scripts or code removed from your store",
+              "Your store continues exactly as it was",
+              "New diagnoses and fixes stop, but everything already deployed remains",
+              "Behavioral data is deleted from our servers within 30 days"
+            ]
+          }
+        ]
       },
       {
-        q: "What happens if I cancel?",
-        a: "You keep every fix that was deployed. They're native Liquid template changes, not dependent on Grunt running. Cancel anytime — no penalties, no lock-in, no broken layouts. Your store continues working exactly as it was."
-      },
-      {
-        q: "How does billing work?",
-        a: "Billing is handled through Shopify's standard app billing system. Charges appear on your regular Shopify invoice. No separate payment setup required."
-      },
-    ],
+        id: "pb-4",
+        title: "How does billing work?",
+        subtitle: "Through Shopify. Simple.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Billing is handled through Shopify's standard app billing system. Charges appear on your regular Shopify invoice alongside your other app charges. No separate payment setup, no credit card form on our end, no surprises."
+          }
+        ]
+      }
+    ]
   },
   {
     id: "reports",
     title: "Reports & Insights",
+    subtitle: "Understanding your diagnosis reports.",
     icon: BarChart3,
     color: "text-rose-600",
-    bgColor: "bg-rose-100",
+    bgColor: "bg-rose-50",
+    borderColor: "border-rose-200",
     articles: [
       {
-        q: "What's in a diagnosis report?",
-        a: "Each diagnosis report includes: the specific conversion blocker identified, the behavioral evidence behind it (which signals triggered it), the estimated revenue impact, the recommended fix, and a confidence score. Reports are written in plain English — no analytics jargon."
+        id: "rp-1",
+        title: "How to read a diagnosis report",
+        subtitle: "Everything in your report, explained simply.",
+        readTime: "3 min",
+        content: [
+          {
+            type: "text",
+            body: "Every diagnosis report is written in plain English. No analytics jargon, no confusing charts. Here's what each section means:"
+          },
+          {
+            type: "tips",
+            tips: [
+              { label: "Conversion blocker", body: "The specific issue Grunt identified. Example: \"Visitors are leaving your product page because the price appears before any value explanation.\"" },
+              { label: "Behavioral evidence", body: "The signals that led to this diagnosis. Example: \"73% of visitors pause on the price for 4+ seconds, then scroll rapidly looking for reviews or benefits before bouncing.\"" },
+              { label: "Revenue impact", body: "How much this issue is estimated to cost you per month. Based on your traffic, the percentage of visitors affected, and your average order value." },
+              { label: "Recommended fix", body: "What Grunt plans to change and why. Example: \"Move value proposition and key benefits above the price. Surface 3 review highlights next to the buy button.\"" },
+              { label: "Confidence score", body: "How certain Grunt is about this diagnosis, based on how much behavioral data supports it. Higher confidence = more visitors exhibited this pattern." }
+            ]
+          }
+        ]
       },
       {
-        q: "How often do I get reports?",
-        a: "Grunt generates diagnosis reports continuously as it identifies new conversion blockers. On Pro and Max plans, you also get a weekly performance digest summarizing what was fixed, the impact of each fix, and new opportunities identified."
+        id: "rp-2",
+        title: "How to check if a fix is working",
+        subtitle: "Track the impact of every change Grunt makes.",
+        readTime: "2 min",
+        content: [
+          {
+            type: "steps",
+            intro: "On Pro and Max plans, every fix comes with performance tracking:",
+            steps: [
+              { title: "Go to your Grunt dashboard", detail: "Find the fix you want to check." },
+              { title: "Look at \"Before vs. After\"", detail: "See how visitor behavior changed since the fix was deployed. Did hesitation decrease? Did more people click the buy button?" },
+              { title: "Check revenue impact", detail: "The estimated revenue change attributed to this specific fix." },
+              { title: "Decide", detail: "Keep the fix, roll it back, or let Grunt continue optimizing." }
+            ],
+            note: "On the Max plan, you can also run A/B tests — showing the old version to half your visitors and the new version to the other half for a direct comparison."
+          }
+        ]
       },
       {
-        q: "Can I see which fixes are working?",
-        a: "Yes. On Pro and Max plans, every deployed fix includes performance tracking — you can see how visitor behavior changed after the fix, whether the conversion blocker was resolved, and the estimated revenue impact. On the Max plan, you can also A/B test fixes to compare performance directly."
+        id: "rp-3",
+        title: "What does \"revenue impact\" mean?",
+        subtitle: "How we estimate the dollar value of each fix.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "Revenue impact is Grunt's estimate of how much money a specific conversion blocker is costing you — or how much a fix recovered."
+          },
+          {
+            type: "list",
+            intro: "It's calculated using:",
+            items: [
+              "How many visitors are affected by the blocker (based on behavioral signals)",
+              "The estimated conversion loss caused by that specific issue",
+              "Your average order value",
+              "Your current traffic volume"
+            ]
+          },
+          {
+            type: "text",
+            body: "It's an estimate, not an exact number. But it gives you a clear sense of which issues matter most and which fixes are making the biggest difference."
+          }
+        ]
       },
       {
-        q: "What does \"revenue impact\" mean?",
-        a: "Revenue impact is Grunt's estimate of how much money a specific conversion blocker is costing you. It's calculated based on the number of visitors affected by the blocker, the estimated conversion loss, and your average order value. It helps you understand the dollar value of each fix."
-      },
-    ],
-  },
+        id: "rp-4",
+        title: "Weekly performance digest",
+        subtitle: "Your weekly summary of what Grunt did and what happened.",
+        readTime: "1 min",
+        content: [
+          {
+            type: "text",
+            body: "On Pro and Max plans, Grunt sends you a weekly email digest with everything you need to know."
+          },
+          {
+            type: "list",
+            intro: "Each digest includes:",
+            items: [
+              "Fixes deployed that week and their performance",
+              "New conversion blockers identified",
+              "Overall conversion trend for your store",
+              "Revenue impact summary",
+              "Upcoming recommendations and next steps"
+            ]
+          },
+          {
+            type: "text",
+            body: "It takes 2 minutes to read and gives you a complete picture of your store's conversion health without logging in."
+          }
+        ]
+      }
+    ]
+  }
 ];
 
 export default function HelpCenter() {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [activeArticle, setActiveArticle] = useState<Article | null>(null);
+  const [activeCatId, setActiveCatId] = useState<string | null>(null);
 
   const filteredCategories = helpCategories.map((cat) => ({
     ...cat,
     articles: cat.articles.filter(
       (a) =>
         !searchTerm ||
-        a.q.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        a.a.toLowerCase().includes(searchTerm.toLowerCase())
+        a.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        a.subtitle.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        a.content.some(block => {
+          if (block.type === "text") return block.body.toLowerCase().includes(searchTerm.toLowerCase());
+          if (block.type === "steps") return block.steps.some(s => s.title.toLowerCase().includes(searchTerm.toLowerCase()) || s.detail.toLowerCase().includes(searchTerm.toLowerCase()));
+          if (block.type === "list") return block.items.some(i => i.toLowerCase().includes(searchTerm.toLowerCase()));
+          if (block.type === "tips") return block.tips.some(t => t.label.toLowerCase().includes(searchTerm.toLowerCase()) || t.body.toLowerCase().includes(searchTerm.toLowerCase()));
+          return false;
+        })
     ),
   })).filter((cat) => cat.articles.length > 0);
 
@@ -273,6 +943,154 @@ export default function HelpCenter() {
     : filteredCategories;
 
   const totalArticles = helpCategories.reduce((sum, cat) => sum + cat.articles.length, 0);
+
+  const openArticle = (article: Article, catId: string) => {
+    setActiveArticle(article);
+    setActiveCatId(catId);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const closeArticle = () => {
+    setActiveArticle(null);
+    setActiveCatId(null);
+  };
+
+  const currentCat = activeCatId ? helpCategories.find(c => c.id === activeCatId) : null;
+
+  if (activeArticle && currentCat) {
+    return (
+      <div className="min-h-screen bg-[#f8f6f1]">
+        <Navbar />
+        <section className="pt-28 sm:pt-32 pb-16 px-4 sm:px-8">
+          <div className="max-w-2xl mx-auto">
+            <button
+              onClick={closeArticle}
+              className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 mb-6 transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+              Back to {currentCat.title}
+            </button>
+
+            <div className="mb-6">
+              <div className="flex items-center gap-2 mb-3">
+                <div className={`w-6 h-6 rounded-md ${currentCat.bgColor} flex items-center justify-center`}>
+                  <currentCat.icon className={`w-3 h-3 ${currentCat.color}`} />
+                </div>
+                <span className="text-xs font-mono text-gray-400 uppercase tracking-widest">{currentCat.title}</span>
+                <span className="text-xs text-gray-400">·</span>
+                <span className="text-xs text-gray-400 flex items-center gap-1">
+                  <Clock className="w-3 h-3" /> {activeArticle.readTime} read
+                </span>
+              </div>
+              <h1 className="font-serif text-2xl sm:text-3xl text-gray-900 mb-2 leading-tight">
+                {activeArticle.title}
+              </h1>
+              <p className="text-gray-500">{activeArticle.subtitle}</p>
+            </div>
+
+            <div className="space-y-6">
+              {activeArticle.content.map((block, bi) => {
+                if (block.type === "text") {
+                  return (
+                    <p key={bi} className="text-gray-700 leading-relaxed">
+                      {block.body}
+                    </p>
+                  );
+                }
+
+                if (block.type === "steps") {
+                  return (
+                    <div key={bi}>
+                      {block.intro && <p className="text-gray-700 mb-4">{block.intro}</p>}
+                      <div className="space-y-3">
+                        {block.steps.map((step, si) => (
+                          <div key={si} className="flex gap-3">
+                            <div className="flex-shrink-0 w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold mt-0.5">
+                              {si + 1}
+                            </div>
+                            <div>
+                              <p className="font-semibold text-gray-900 text-sm">{step.title}</p>
+                              <p className="text-gray-600 text-sm leading-relaxed mt-0.5">{step.detail}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      {block.note && (
+                        <div className="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-4 flex gap-3">
+                          <Lightbulb className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+                          <p className="text-sm text-amber-800">{block.note}</p>
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
+                if (block.type === "list") {
+                  return (
+                    <div key={bi}>
+                      {block.intro && <p className="text-gray-700 mb-3">{block.intro}</p>}
+                      <ul className="space-y-2">
+                        {block.items.map((item, ii) => (
+                          <li key={ii} className="flex gap-2.5 items-start">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
+                            <span className="text-gray-700 text-sm leading-relaxed">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      {block.note && (
+                        <div className="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-4 flex gap-3">
+                          <Lightbulb className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+                          <p className="text-sm text-amber-800">{block.note}</p>
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
+                if (block.type === "tips") {
+                  return (
+                    <div key={bi}>
+                      {block.intro && <p className="text-gray-700 mb-3">{block.intro}</p>}
+                      <div className="space-y-3">
+                        {block.tips.map((tip, ti) => (
+                          <div key={ti} className="bg-white rounded-xl border border-gray-200 p-4">
+                            <p className="font-semibold text-gray-900 text-sm mb-1">{tip.label}</p>
+                            <p className="text-gray-600 text-sm leading-relaxed">{tip.body}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                }
+
+                return null;
+              })}
+            </div>
+
+            <div className="mt-10 pt-8 border-t border-gray-200">
+              <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-4">More in {currentCat.title}</p>
+              <div className="space-y-2">
+                {currentCat.articles
+                  .filter(a => a.id !== activeArticle.id)
+                  .slice(0, 3)
+                  .map(a => (
+                    <button
+                      key={a.id}
+                      onClick={() => openArticle(a, currentCat.id)}
+                      className="w-full text-left bg-white rounded-xl border border-gray-200 p-4 hover:border-gray-300 hover:shadow-sm transition-all"
+                    >
+                      <p className="font-medium text-gray-900 text-sm">{a.title}</p>
+                      <p className="text-xs text-gray-500 mt-0.5">{a.subtitle}</p>
+                    </button>
+                  ))}
+              </div>
+            </div>
+          </div>
+        </section>
+        <FooterGeneral />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#f8f6f1]">
@@ -285,17 +1103,17 @@ export default function HelpCenter() {
             HELP CENTER
           </div>
           <h1 className="font-serif text-3xl sm:text-5xl text-gray-900 mb-4 leading-[1.1]">
-            How can we help?
+            Learn everything about Grunt
           </h1>
-          <p className="text-gray-600 max-w-md mx-auto mb-8">
-            {totalArticles} articles across {helpCategories.length} topics. Find answers fast.
+          <p className="text-gray-600 max-w-lg mx-auto mb-8">
+            {totalArticles} guides and how-tos across {helpCategories.length} topics. Written for store owners, not developers.
           </p>
 
           <div className="max-w-xl mx-auto relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <input
               type="text"
-              placeholder="Search for anything..."
+              placeholder="Search guides..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 shadow-sm"
@@ -304,8 +1122,8 @@ export default function HelpCenter() {
         </div>
       </section>
 
-      <section className="pb-6 px-4 sm:px-8">
-        <div className="max-w-4xl mx-auto">
+      <section className="pb-4 px-4 sm:px-8">
+        <div className="max-w-5xl mx-auto">
           <div className="flex flex-wrap justify-center gap-2">
             <button
               onClick={() => setActiveCategory(null)}
@@ -338,8 +1156,36 @@ export default function HelpCenter() {
         </div>
       </section>
 
-      <section className="py-6 px-4 sm:px-8 pb-16">
-        <div className="max-w-3xl mx-auto space-y-8">
+      {!searchTerm && !activeCategory && (
+        <section className="py-6 px-4 sm:px-8">
+          <div className="max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {helpCategories.map((cat) => {
+                const Icon = cat.icon;
+                return (
+                  <button
+                    key={cat.id}
+                    onClick={() => setActiveCategory(cat.id)}
+                    className={`text-left rounded-2xl border ${cat.borderColor} ${cat.bgColor} p-5 hover:shadow-md transition-all group`}
+                  >
+                    <div className="flex items-center gap-2.5 mb-2">
+                      <Icon className={`w-5 h-5 ${cat.color}`} />
+                      <h3 className="font-semibold text-gray-900 text-sm">{cat.title}</h3>
+                    </div>
+                    <p className="text-xs text-gray-500 mb-3">{cat.subtitle}</p>
+                    <span className="text-[10px] font-mono text-gray-400 uppercase tracking-widest">
+                      {cat.articles.length} {cat.articles.length === 1 ? "guide" : "guides"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="py-6 px-4 sm:px-8 pb-12">
+        <div className="max-w-3xl mx-auto space-y-10">
           {displayCategories.length === 0 && (
             <div className="text-center py-16">
               <Search className="w-10 h-10 text-gray-300 mx-auto mb-4" />
@@ -352,83 +1198,87 @@ export default function HelpCenter() {
             const Icon = cat.icon;
             return (
               <div key={cat.id}>
-                <div className="flex items-center gap-2.5 mb-3">
+                <div className="flex items-center gap-2.5 mb-4">
                   <div className={`w-7 h-7 rounded-lg ${cat.bgColor} flex items-center justify-center`}>
                     <Icon className={`w-3.5 h-3.5 ${cat.color}`} />
                   </div>
                   <h2 className="font-semibold text-gray-900">{cat.title}</h2>
-                  <span className="text-xs text-gray-400 font-mono">{cat.articles.length}</span>
+                  <span className="text-xs text-gray-400 font-mono">{cat.articles.length} guides</span>
                 </div>
 
-                <Accordion type="single" collapsible className="space-y-1.5">
-                  {cat.articles.map((article, i) => (
-                    <AccordionItem
-                      key={`${cat.id}-${i}`}
-                      value={`${cat.id}-${i}`}
-                      className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden"
+                <div className="space-y-2">
+                  {cat.articles.map((article) => (
+                    <button
+                      key={article.id}
+                      onClick={() => openArticle(article, cat.id)}
+                      className="w-full text-left bg-white rounded-xl border border-gray-200 px-5 py-4 hover:border-gray-300 hover:shadow-sm transition-all group"
                     >
-                      <AccordionTrigger className="text-sm font-medium text-gray-900 hover:no-underline py-4 text-left">
-                        {article.q}
-                      </AccordionTrigger>
-                      <AccordionContent className="text-sm text-gray-600 pb-4 leading-relaxed">
-                        {article.a}
-                      </AccordionContent>
-                    </AccordionItem>
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-medium text-gray-900 text-sm group-hover:text-emerald-700 transition-colors">
+                            {article.title}
+                          </h3>
+                          <p className="text-xs text-gray-500 mt-1 line-clamp-1">{article.subtitle}</p>
+                        </div>
+                        <div className="flex items-center gap-2 flex-shrink-0">
+                          <span className="text-[10px] text-gray-400 font-mono whitespace-nowrap">{article.readTime}</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-emerald-500 transition-colors" />
+                        </div>
+                      </div>
+                    </button>
                   ))}
-                </Accordion>
+                </div>
               </div>
             );
           })}
         </div>
       </section>
 
-      <section className="py-10 px-4 sm:px-8">
+      <section className="py-6 px-4 sm:px-8">
         <div className="max-w-3xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Link href="/how-it-works" className="block">
               <div className="bg-white rounded-2xl border border-gray-200 p-5 hover:border-gray-300 hover:shadow-sm transition-all text-center">
-                <Eye className="w-5 h-5 text-emerald-600 mx-auto mb-3" />
+                <Eye className="w-5 h-5 text-emerald-600 mx-auto mb-2" />
                 <h3 className="font-semibold text-gray-900 text-sm mb-1">How It Works</h3>
-                <p className="text-xs text-gray-500">See the full visitor journey from landing to fix</p>
+                <p className="text-xs text-gray-500">See the full journey</p>
               </div>
             </Link>
             <Link href="/what-we-see-v2" className="block">
               <div className="bg-white rounded-2xl border border-gray-200 p-5 hover:border-gray-300 hover:shadow-sm transition-all text-center">
-                <Fingerprint className="w-5 h-5 text-purple-600 mx-auto mb-3" />
+                <Fingerprint className="w-5 h-5 text-purple-600 mx-auto mb-2" />
                 <h3 className="font-semibold text-gray-900 text-sm mb-1">What We Detect</h3>
-                <p className="text-xs text-gray-500">Explore the behavioral signals we track</p>
+                <p className="text-xs text-gray-500">All the behavioral signals</p>
               </div>
             </Link>
             <Link href="/pricing" className="block">
               <div className="bg-white rounded-2xl border border-gray-200 p-5 hover:border-gray-300 hover:shadow-sm transition-all text-center">
-                <CreditCard className="w-5 h-5 text-indigo-600 mx-auto mb-3" />
+                <CreditCard className="w-5 h-5 text-indigo-600 mx-auto mb-2" />
                 <h3 className="font-semibold text-gray-900 text-sm mb-1">Pricing</h3>
-                <p className="text-xs text-gray-500">Free, Pro, and Max plans compared</p>
+                <p className="text-xs text-gray-500">Free, Pro, and Max</p>
               </div>
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="py-10 px-4 sm:px-8 pb-24">
+      <section className="py-8 px-4 sm:px-8 pb-24">
         <div className="max-w-3xl mx-auto">
           <div className="bg-gray-900 rounded-2xl p-8 md:p-10 text-center">
             <h2 className="font-serif text-xl md:text-2xl text-white mb-3">
-              Can't find what you're looking for?
+              Can't find what you need?
             </h2>
             <p className="text-gray-400 max-w-md mx-auto mb-6 text-sm">
-              Our team responds within a few hours. No bots, no tickets — just real people who know the product.
+              Real people, real answers. No bots, no ticket queues.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button
-                size="lg"
-                onClick={() => window.location.href = 'mailto:nick@getgrunt.co'}
-                className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8 font-semibold"
-              >
-                Email us
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </div>
+            <Button
+              size="lg"
+              onClick={() => window.location.href = 'mailto:nick@getgrunt.co'}
+              className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8 font-semibold"
+            >
+              Email our team
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
           </div>
         </div>
       </section>
