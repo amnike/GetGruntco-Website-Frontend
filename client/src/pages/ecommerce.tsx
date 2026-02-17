@@ -279,7 +279,7 @@ function AgentFixMockup() {
           <div className="w-2 h-2 rounded-full bg-yellow-400"></div>
           <div className="w-2 h-2 rounded-full bg-green-400"></div>
         </div>
-        <div className="flex-1 bg-white rounded text-[10px] text-gray-400 px-2 py-0.5 text-center truncate">mystore.myshopify.com/products/premium-headphones</div>
+        <div className="flex-1 bg-white rounded text-[10px] text-gray-400 px-2 py-0.5 text-center truncate">mystore.com/products/premium-headphones</div>
       </div>
       <div className="p-4 space-y-3">
         <div className="bg-gray-200 rounded-lg h-24 flex items-center justify-center">
@@ -328,7 +328,7 @@ function AgentFixMockup() {
             <div className="w-2 h-2 rounded-full bg-yellow-400"></div>
             <div className="w-2 h-2 rounded-full bg-green-400"></div>
           </div>
-          <span className="text-[10px] text-gray-400 font-mono">product-template.liquid</span>
+          <span className="text-[10px] text-gray-400 font-mono">product-template.html</span>
         </div>
         <div className="flex items-center gap-1.5">
           <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
@@ -371,7 +371,7 @@ function AgentFixMockup() {
         {codeLineIndex >= 5 && (
           <div className="flex items-center gap-2 mt-3">
             <CheckCircle2 className="w-3.5 h-3.5 text-green-400" />
-            <span className="text-[10px] text-green-400">Changes deployed to Shopify</span>
+            <span className="text-[10px] text-green-400">Changes deployed to store</span>
           </div>
         )}
       </div>
@@ -386,7 +386,7 @@ function AgentFixMockup() {
           <div className="w-2 h-2 rounded-full bg-yellow-400"></div>
           <div className="w-2 h-2 rounded-full bg-green-400"></div>
         </div>
-        <div className="flex-1 bg-white rounded text-[10px] text-gray-400 px-2 py-0.5 text-center truncate">mystore.myshopify.com/products/premium-headphones</div>
+        <div className="flex-1 bg-white rounded text-[10px] text-gray-400 px-2 py-0.5 text-center truncate">mystore.com/products/premium-headphones</div>
       </div>
       <div className="p-4 space-y-3">
         <div className="bg-gray-200 rounded-lg h-24 flex items-center justify-center">
@@ -434,7 +434,7 @@ function AgentFixMockup() {
 
   const phaseLabels = [
     { label: "Before", sublabel: "Issues detected by Grunt AI", icon: AlertTriangle, color: "text-red-600", bg: "bg-red-50", border: "border-red-200" },
-    { label: "Agent Fixing", sublabel: "Rewriting Shopify code live", icon: Code2, color: "text-green-600", bg: "bg-green-50", border: "border-green-200" },
+    { label: "Agent Fixing", sublabel: "Rewriting store code live", icon: Code2, color: "text-green-600", bg: "bg-green-50", border: "border-green-200" },
     { label: "After", sublabel: "Deployed in seconds", icon: CheckCircle2, color: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-200" },
   ];
 
@@ -488,7 +488,7 @@ function AccessControlMockups() {
             { label: "Disable auto-fix agents", on: true },
             { label: "Analyze visitor behavior", on: true },
             { label: "Read product pages", on: true },
-            { label: "Edit Shopify theme code", on: true },
+            { label: "Edit store theme code", on: true },
             { label: "Deploy to live store", on: false },
             { label: "Access customer data", on: false },
           ].map((item, i) => (
@@ -720,7 +720,7 @@ export default function Ecommerce() {
                   </div>
                   <div>
                     <p className="font-medium text-gray-900 text-sm">Rewrites the code automatically</p>
-                    <p className="text-gray-600 text-sm">The agent opens your Shopify theme, edits the Liquid template, and restructures the layout.</p>
+                    <p className="text-gray-600 text-sm">The agent opens your store theme, edits the template, and restructures the layout.</p>
                   </div>
                 </div>
 
@@ -888,7 +888,7 @@ export default function Ecommerce() {
               <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-semibold">1</div>
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2">Connect your store</h3>
-                <p className="text-gray-600">One script tag on your site. Works with Shopify, WooCommerce, or any platform. Takes 2 minutes.</p>
+                <p className="text-gray-600">One script tag on your site. Works with any e-commerce platform. Takes 2 minutes.</p>
               </div>
             </div>
             
@@ -930,7 +930,7 @@ export default function Ecommerce() {
             {[
               {
                 q: "How does the AI access my store?",
-                a: "Grunt connects via a simple script tag or our native Shopify app. It uses secure API credentials with specific, limited permissions that you control at all times."
+                a: "Grunt connects via a simple script tag or native app integrations. It uses secure API credentials with specific, limited permissions that you control at all times."
               },
               {
                 q: "Will it slow down my site's performance?",
@@ -942,7 +942,7 @@ export default function Ecommerce() {
               },
               {
                 q: "What platforms do you support?",
-                a: "We have deep integrations with Shopify, WooCommerce, Magento, and BigCommerce. Our behavior analysis script works on any custom web platform as well."
+                a: "We work with all major e-commerce platforms including Shopify, WooCommerce, Magento, and BigCommerce — plus any custom-built store."
               },
               {
                 q: "How soon will I see a conversion lift?",
