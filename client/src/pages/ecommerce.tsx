@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench } from "lucide-react";
+import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, Shield, Lock, Bell, Mail, MessageSquare, ToggleLeft, ToggleRight, Settings, FileText, ShieldCheck } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
 function BehaviorAnalysisMockup() {
@@ -469,6 +469,255 @@ function AgentFixMockup() {
   );
 }
 
+function AccessControlAnimation() {
+  const [progress, setProgress] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setIsVisible(true);
+      },
+      { threshold: 0.2 }
+    );
+    if (containerRef.current) observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible) return;
+    const timer = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) return 0;
+        return prev + 0.5;
+      });
+    }, 50);
+    return () => clearInterval(timer);
+  }, [isVisible]);
+
+  const phase1Active = progress >= 0 && progress < 25;
+  const phase2Active = progress >= 20 && progress < 50;
+  const phase3Active = progress >= 45 && progress < 70;
+  const phase4Active = progress >= 65 && progress < 90;
+  const phase5Active = progress >= 85;
+
+  const phase1Opacity = phase1Active ? 1 : progress < 0 ? 0 : progress >= 25 ? Math.max(0.3, 1 - (progress - 25) / 10) : 0;
+  const phase2Opacity = phase2Active ? Math.min(1, (progress - 20) / 5) : progress >= 50 ? Math.max(0.3, 1 - (progress - 50) / 10) : 0;
+  const phase3Opacity = phase3Active ? Math.min(1, (progress - 45) / 5) : progress >= 70 ? Math.max(0.3, 1 - (progress - 70) / 10) : 0;
+  const phase4Opacity = phase4Active ? Math.min(1, (progress - 65) / 5) : progress >= 90 ? Math.max(0.3, 1 - (progress - 90) / 10) : 0;
+  const phase5Opacity = phase5Active ? Math.min(1, (progress - 85) / 5) : 0;
+
+  const toggleOn = progress > 12;
+  const permissionSent = progress > 30;
+  const emailArrived = progress > 52;
+  const whatsappArrived = progress > 60;
+  const approved = progress > 75;
+
+  return (
+    <div ref={containerRef} className="relative">
+      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+        <div className="bg-gray-50 border-b border-gray-200 px-5 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Shield className="w-4 h-4 text-gray-900" />
+            <span className="text-sm font-semibold text-gray-900">Grunt AI — Access Control Panel</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <div className={`w-2 h-2 rounded-full ${approved ? 'bg-emerald-500' : 'bg-amber-500'} animate-pulse`}></div>
+            <span className="text-[10px] text-gray-500">{approved ? 'Agent Active' : 'Awaiting Approval'}</span>
+          </div>
+        </div>
+
+        <div className="p-5 space-y-0">
+          <div className="relative min-h-[420px] sm:min-h-[380px]">
+
+            <div className="absolute inset-0 flex flex-col gap-3" style={{ opacity: phase1Opacity, transition: 'opacity 0.5s ease' }}>
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Permission Toggles</p>
+              <div className="space-y-2.5">
+                {[
+                  { label: "Read product pages", desc: "View product HTML & layout structure", on: true },
+                  { label: "Analyze visitor behavior", desc: "Track scroll, hover & click patterns", on: true },
+                  { label: "Edit Shopify theme code", desc: "Modify Liquid templates & CSS", on: toggleOn },
+                  { label: "Deploy changes to live store", desc: "Push fixes directly to production", on: false },
+                  { label: "Access customer data", desc: "View PII or order information", on: false },
+                ].map((item, i) => (
+                  <div key={i} className={`flex items-center justify-between p-3 rounded-xl border transition-all duration-500 ${
+                    i === 2 && progress > 8 && progress < 18 ? 'border-blue-300 bg-blue-50 ring-2 ring-blue-200' : 'border-gray-100 bg-gray-50'
+                  }`}>
+                    <div className="flex items-center gap-3">
+                      <div className={`w-7 h-7 rounded-lg flex items-center justify-center ${item.on ? 'bg-emerald-100' : 'bg-gray-200'}`}>
+                        {item.on ? <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> : <Lock className="w-3.5 h-3.5 text-gray-400" />}
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-gray-900">{item.label}</p>
+                        <p className="text-[11px] text-gray-500">{item.desc}</p>
+                      </div>
+                    </div>
+                    <div className={`w-10 h-5.5 rounded-full relative transition-all duration-500 flex items-center ${item.on ? 'bg-emerald-500' : 'bg-gray-300'}`} style={{ width: 40, height: 22 }}>
+                      <div className={`w-4 h-4 rounded-full bg-white shadow-sm absolute transition-all duration-500 ${item.on ? 'left-[20px]' : 'left-[2px]'}`} style={{ top: 3 }}></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ opacity: phase2Opacity, transition: 'opacity 0.5s ease', pointerEvents: phase2Active ? 'auto' : 'none' }}>
+              <div className="w-full max-w-sm">
+                <div className={`bg-amber-50 border border-amber-200 rounded-2xl p-5 transition-all duration-700 ${permissionSent ? 'scale-100' : 'scale-95 opacity-70'}`}>
+                  <div className="flex items-start gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center flex-shrink-0">
+                      <Bell className="w-5 h-5 text-amber-600" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-gray-900 text-sm">Permission Request</p>
+                      <p className="text-xs text-gray-500 mt-0.5">Just now</p>
+                    </div>
+                  </div>
+                  <div className="bg-white rounded-xl p-3.5 border border-amber-100 mb-4">
+                    <p className="text-sm text-gray-800 font-medium mb-1">Grunt AI wants to:</p>
+                    <p className="text-sm text-gray-600">"Edit your Shopify theme to move the price section below the benefits area on the product page"</p>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-amber-700">
+                    <Settings className="w-3.5 h-3.5" />
+                    <span>Sending notification to your email & WhatsApp...</span>
+                  </div>
+
+                  <div className="flex gap-2 mt-4">
+                    {[
+                      { icon: Mail, label: "Email", color: "bg-blue-100 text-blue-600", delay: emailArrived },
+                      { icon: MessageSquare, label: "WhatsApp", color: "bg-emerald-100 text-emerald-600", delay: whatsappArrived },
+                    ].map((ch, ci) => (
+                      <div key={ci} className={`flex-1 flex items-center gap-2 p-2.5 rounded-xl border transition-all duration-500 ${
+                        ch.delay ? 'border-gray-200 bg-white' : 'border-transparent bg-gray-50 opacity-40'
+                      }`}>
+                        <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${ch.delay ? ch.color : 'bg-gray-200 text-gray-400'}`}>
+                          <ch.icon className="w-3.5 h-3.5" />
+                        </div>
+                        <div>
+                          <p className="text-[11px] font-medium text-gray-900">{ch.label}</p>
+                          <p className="text-[10px] text-gray-500">{ch.delay ? 'Delivered' : 'Sending...'}</p>
+                        </div>
+                        {ch.delay && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 ml-auto" />}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ opacity: phase3Opacity, transition: 'opacity 0.5s ease', pointerEvents: phase3Active ? 'auto' : 'none' }}>
+              <div className="w-full max-w-sm space-y-3">
+                <div className="bg-white border border-gray-200 rounded-2xl p-4 shadow-md">
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
+                      <Mail className="w-4 h-4 text-blue-600" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-gray-900">Email Notification</p>
+                      <p className="text-[10px] text-gray-500">noreply@trygrunt.co</p>
+                    </div>
+                  </div>
+                  <div className="bg-gray-50 rounded-xl p-3 border border-gray-100 text-sm space-y-2">
+                    <p className="text-gray-700"><span className="font-medium">Subject:</span> Grunt AI needs your approval</p>
+                    <div className="border-t border-gray-200 pt-2">
+                      <p className="text-gray-600 text-xs">Grunt AI detected an issue on your product page and wants to edit your Shopify theme code. Tap below to approve or deny.</p>
+                    </div>
+                    <div className="flex gap-2 pt-1">
+                      <div className="flex-1 bg-emerald-500 text-white text-xs font-medium text-center py-2 rounded-lg">Approve</div>
+                      <div className="flex-1 bg-gray-200 text-gray-600 text-xs font-medium text-center py-2 rounded-lg">Deny</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white border border-gray-200 rounded-2xl p-4 shadow-md">
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
+                      <MessageSquare className="w-4 h-4 text-emerald-600" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-gray-900">WhatsApp Message</p>
+                      <p className="text-[10px] text-gray-500">Grunt AI Assistant</p>
+                    </div>
+                  </div>
+                  <div className="bg-[#dcf8c6] rounded-xl rounded-tl-sm p-3 text-sm space-y-1.5">
+                    <p className="text-gray-800 text-xs">Your AI agent wants to make a change to your Shopify store:</p>
+                    <p className="text-gray-700 text-xs font-medium italic">"Move price below benefits section on product page"</p>
+                    <p className="text-gray-600 text-[11px]">Reply <span className="font-bold">YES</span> to approve or <span className="font-bold">NO</span> to deny.</p>
+                    <p className="text-[10px] text-gray-500 text-right">2:34 PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ opacity: phase4Opacity, transition: 'opacity 0.5s ease', pointerEvents: phase4Active ? 'auto' : 'none' }}>
+              <div className="w-full max-w-sm">
+                <div className="bg-white border border-gray-200 rounded-2xl p-4 shadow-md mb-3">
+                  <div className="bg-[#dcf8c6] rounded-xl rounded-tl-sm p-3 text-sm mb-2">
+                    <p className="text-gray-700 text-xs font-medium">YES</p>
+                    <p className="text-[10px] text-gray-500 text-right">2:35 PM</p>
+                  </div>
+                  <div className="bg-white border border-gray-200 rounded-xl rounded-tr-sm p-3 text-sm">
+                    <p className="text-gray-700 text-xs">Approved! Grunt AI is now making the changes to your store. You'll get a confirmation once it's done.</p>
+                    <p className="text-[10px] text-gray-500 text-right">2:35 PM</p>
+                  </div>
+                </div>
+                <div className={`bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center transition-all duration-700 ${approved ? 'scale-100' : 'scale-95 opacity-70'}`}>
+                  <div className="w-14 h-14 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-3">
+                    <ShieldCheck className="w-7 h-7 text-emerald-600" />
+                  </div>
+                  <p className="font-semibold text-gray-900 mb-1">Permission Granted</p>
+                  <p className="text-sm text-gray-600">Grunt AI is now editing your Shopify theme with your approved scope.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ opacity: phase5Opacity, transition: 'opacity 0.5s ease', pointerEvents: phase5Active ? 'auto' : 'none' }}>
+              <div className="w-full max-w-sm">
+                <div className="bg-gray-900 rounded-2xl p-5 text-white">
+                  <div className="flex items-center gap-2 mb-4">
+                    <FileText className="w-4 h-4 text-emerald-400" />
+                    <span className="text-sm font-semibold">Activity Log</span>
+                    <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full ml-auto">All Audited</span>
+                  </div>
+                  <div className="space-y-2.5">
+                    {[
+                      { time: "2:34 PM", action: "Permission requested", detail: "Edit Shopify theme code", color: "text-amber-400" },
+                      { time: "2:34 PM", action: "Email notification sent", detail: "Delivered to owner@store.com", color: "text-blue-400" },
+                      { time: "2:34 PM", action: "WhatsApp notification sent", detail: "Delivered to +1 *** *** 4829", color: "text-emerald-400" },
+                      { time: "2:35 PM", action: "Owner approved via WhatsApp", detail: "Replied YES", color: "text-emerald-400" },
+                      { time: "2:35 PM", action: "Theme code edited", detail: "product-template.liquid modified", color: "text-purple-400" },
+                      { time: "2:35 PM", action: "Changes deployed", detail: "Live on mystore.myshopify.com", color: "text-emerald-400" },
+                    ].map((log, li) => (
+                      <div key={li} className="flex items-start gap-3">
+                        <span className="text-[10px] text-gray-500 font-mono w-14 flex-shrink-0 pt-0.5">{log.time}</span>
+                        <div className="flex-1">
+                          <p className={`text-xs font-medium ${log.color}`}>{log.action}</p>
+                          <p className="text-[10px] text-gray-400">{log.detail}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center gap-1.5 mt-4">
+            {[0, 20, 45, 65, 85].map((threshold, i) => (
+              <div
+                key={i}
+                className={`h-1 rounded-full transition-all duration-300 ${
+                  progress >= threshold ? 'w-8 bg-gray-900' : 'w-2 bg-gray-300'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Ecommerce() {
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
@@ -665,6 +914,67 @@ export default function Ecommerce() {
 
             <div className="min-w-0 overflow-hidden">
               <AgentFixMockup />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Access Control Section */}
+      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div className="space-y-5 lg:order-1">
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-8 h-8 rounded-lg bg-gray-900 flex items-center justify-center">
+                    <Shield className="w-4 h-4 text-white" />
+                  </div>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-gray-600">Full Access Control</span>
+                </div>
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                  You decide what Grunt sees and does.
+                  <span className="block text-gray-400 italic mt-1">Nothing happens without your say-so.</span>
+                </h2>
+                <p className="text-gray-600">
+                  Every action Grunt takes requires your explicit permission. Toggle what data it can access, what it can change, and get notified instantly on email and WhatsApp before anything goes live.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 flex items-center justify-center">
+                    <Lock className="w-3 h-3 text-white" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Granular permission toggles</p>
+                    <p className="text-gray-600 text-sm">Control exactly what Grunt can read, analyze, edit, and deploy. Lock down anything you want.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center">
+                    <Mail className="w-3 h-3 text-blue-600" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Email & WhatsApp approval notifications</p>
+                    <p className="text-gray-600 text-sm">Get notified the moment Grunt needs to take action. Approve or deny from your inbox or chat.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center">
+                    <FileText className="w-3 h-3 text-emerald-600" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Full audit trail</p>
+                    <p className="text-gray-600 text-sm">Every action is logged with timestamps. See exactly what changed, when, and who approved it.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:order-2 min-w-0 overflow-hidden">
+              <AccessControlAnimation />
             </div>
           </div>
         </div>
