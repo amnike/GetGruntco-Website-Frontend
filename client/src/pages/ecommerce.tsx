@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, X as XIcon, Users, CalendarClock, CreditCard, MessageSquareMore } from "lucide-react";
+import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, X as XIcon, Users, CalendarClock, CreditCard, MessageSquareMore, Shield, Lock, Bell, Mail, Smartphone, ThumbsUp, Settings, ToggleLeft } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
 function BehaviorAnalysisMockup() {
