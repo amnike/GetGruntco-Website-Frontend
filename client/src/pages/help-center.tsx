@@ -1063,27 +1063,6 @@ const helpCategories: HelpCategory[] = [
         ]
       },
       {
-        id: "cq-7",
-        title: "is this a scam? how can software just \"fix\" my store automatically",
-        subtitle: "Asked by @suspicious_steve",
-        readTime: "2 min",
-        postedAt: "Jul 2025",
-        content: [
-          {
-            type: "text",
-            body: "Fair question, and honestly we'd be suspicious too if we heard this for the first time. Here's the real deal: Grunt doesn't do anything magical. It watches how people behave on your store (where they hesitate, what confuses them, when they leave) and then makes structural changes to your Shopify theme to fix those issues."
-          },
-          {
-            type: "text",
-            body: "The fixes are standard Liquid template changes deployed through Shopify's official Admin API. Your developer could look at them and immediately understand what changed. Every fix can be rolled back with one click."
-          },
-          {
-            type: "text",
-            body: "There's a free plan with zero credit card required. Install it, see what it finds, judge for yourself. If it's not useful, uninstall it. Your store stays exactly the same."
-          }
-        ]
-      },
-      {
         id: "cq-8",
         title: "Do I need wifi for this",
         subtitle: "Asked by Nana Kwame",
