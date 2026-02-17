@@ -128,7 +128,7 @@ export default function Pricing() {
           setStickyVisible(false);
         }
       },
-      { threshold: 0, rootMargin: "-80px 0px 0px 0px" }
+      { threshold: 0, rootMargin: "-100px 0px 0px 0px" }
     );
 
     const endObserver = new IntersectionObserver(
@@ -170,7 +170,6 @@ export default function Pricing() {
 
       <section className="pb-12 px-4 sm:px-8">
         <div className="max-w-5xl mx-auto">
-          <div ref={stickyTriggerRef} />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
             <div className="bg-white rounded-2xl border border-gray-200 p-6 flex flex-col">
               <div className="mb-5">
@@ -317,7 +316,7 @@ export default function Pricing() {
 
           <div className="hidden md:block">
             <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-              <div className="bg-gray-900 grid grid-cols-[1fr_120px_120px_120px] gap-0 items-center px-6 py-4">
+              <div ref={stickyTriggerRef} className="bg-gray-900 grid grid-cols-[1fr_120px_120px_120px] gap-0 items-center px-6 py-4">
                 <span className="text-xs font-mono text-gray-500 uppercase tracking-widest">Feature</span>
                 <div className="text-center">
                   <p className="text-sm font-semibold text-white">Free</p>
