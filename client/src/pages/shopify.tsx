@@ -187,9 +187,9 @@ export default function Shopify() {
             <SiShopify className="w-3.5 h-3.5 text-[#96bf48]" />
             BUILT FOR SHOPIFY MERCHANTS
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-900 mb-5 leading-[1.1]">
-            Your Shopify store is leaking revenue.
-            <span className="block text-emerald-700 mt-1">Grunt finds why and fixes it.</span>
+          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-gray-900 mb-5 leading-[1.1]">
+            Losing sales?
+            <span className="block text-emerald-700 mt-1">Grunt fixes it.</span>
           </h1>
           <p className="text-lg text-gray-600 max-w-xl mx-auto mb-4 leading-relaxed">
             One-click install from the Shopify App Store. AI-powered behavioral diagnosis. Automatic fixes deployed through the official Shopify Admin API. No code. No developers. No risk.
