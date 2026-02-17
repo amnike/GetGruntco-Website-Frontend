@@ -486,9 +486,9 @@ function AccessControlMockups() {
         <div className="p-4 space-y-1">
           <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Permission Toggles</p>
           {[
-            { label: "Read product pages", desc: "View product HTML & layout structure", on: true },
+            { label: "Ask permission before editing", desc: "Require approval before any content changes", on: true },
+            { label: "Disable auto-fix agents", desc: "Prevent agents from making automatic changes", on: true },
             { label: "Analyze visitor behavior", desc: "Track scroll, hover & click patterns", on: true },
-            { label: "Edit Shopify theme code", desc: "Modify Liquid templates & CSS", on: true },
             { label: "Deploy changes to live store", desc: "Push fixes directly to production", on: false },
             { label: "Access customer data", desc: "View PII or order information", on: false },
           ].map((item, i) => (
