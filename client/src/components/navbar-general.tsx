@@ -66,7 +66,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               size="sm" 
               className="bg-primary hover:bg-primary/90 text-white font-semibold px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl"
             >
-              Get Started
+              Try FREE
             </Button>
             <button
               onClick={() => window.location.href = 'https://app.getgrunt.co/'}
@@ -149,7 +149,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 onClick={() => { window.location.href = 'https://app.getgrunt.co/sign-up'; setIsMobileMenuOpen(false); }}
                 className="w-full py-3.5 h-auto text-center font-semibold bg-primary hover:bg-primary/90 text-white rounded-xl"
               >
-                Get Started
+                Try FREE
               </Button>
             </div>
           </div>

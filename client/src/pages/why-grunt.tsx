@@ -91,6 +91,17 @@ export default function WhyGrunt() {
             </div>
           </div>
 
+          <div className="text-center mb-12">
+            <Button
+              size="lg"
+              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-10"
+            >
+              See what Grunt finds
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </div>
+
           <div className="mb-24">
             <div className="flex items-center gap-3 mb-4">
               <span className="text-xs font-semibold text-emerald-600 uppercase tracking-widest">
@@ -143,6 +154,16 @@ export default function WhyGrunt() {
               Knowing why is half the battle.
               <br /><span className="text-emerald-600">Grunt fights the other half too.</span>
             </p>
+            <div className="mt-8">
+              <Button
+                size="lg"
+                onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-10"
+              >
+                Try FREE
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
           </div>
 
           <div>
