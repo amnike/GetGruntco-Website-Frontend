@@ -571,6 +571,7 @@ export default function Ecommerce() {
             <Button 
               size="lg" 
               variant="outline"
+              onClick={() => window.location.href = '/how-it-works'}
               className="border-gray-300 text-gray-700 rounded-full px-8 bg-white hover:bg-gray-100"
             >
               See it in action
