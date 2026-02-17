@@ -971,6 +971,23 @@ function DeviceContextDemo() {
   );
 }
 
+function FixStep({ number, label, status, detail }: { number: number; label: string; status: 'done' | 'active'; detail: string }) {
+  return (
+    <div className={`flex gap-3 p-3 rounded-xl ${status === 'active' ? 'bg-emerald-50 border border-emerald-200' : 'bg-gray-50'}`}>
+      <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold ${status === 'done' ? 'bg-emerald-100 text-emerald-600' : 'bg-emerald-500 text-white'}`}>
+        {status === 'done' ? '✓' : number}
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2 mb-0.5">
+          <span className="text-[10px] font-mono font-bold text-gray-500">{label}</span>
+          {status === 'active' && <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />}
+        </div>
+        <p className={`text-sm ${status === 'active' ? 'text-emerald-800' : 'text-gray-600'}`}>{detail}</p>
+      </div>
+    </div>
+  );
+}
+
 function MicroExpressionDemo() {
   const [activePattern, setActivePattern] = useState(0);
 
@@ -1026,7 +1043,7 @@ function MicroExpressionDemo() {
         <div className="flex items-center gap-2">
           <span className="text-[10px] font-mono text-gray-400">BEHAVIORAL PATTERN LIBRARY</span>
           <span className="text-[10px] font-mono text-gray-300">|</span>
-          <span className="text-[10px] font-mono text-gray-400">47 classified patterns</span>
+          <span className="text-[10px] font-mono text-gray-400">continuously expanding</span>
         </div>
         <span className="text-[10px] font-mono text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">ML-classified</span>
       </div>
@@ -1150,7 +1167,7 @@ export default function WhatWeSeeV2() {
       <section className="py-10 px-8">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
-            <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">Ten proprietary signals</p>
+            <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">Proprietary signals</p>
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900">The invisible language of intent</h2>
           </div>
 
@@ -1343,13 +1360,89 @@ export default function WhatWeSeeV2() {
       <section className="py-10 px-8">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8">
-            <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">Beyond the ten signals</p>
+            <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">Pattern recognition</p>
             <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3">Behavioral patterns we've classified</h2>
             <p className="text-gray-600 max-w-xl mx-auto">
-              Individual signals are powerful. Combinations of signals are diagnostic. Grunt has identified and classified 47 distinct behavioral patterns that predict specific conversion outcomes.
+              Individual signals are powerful. Combinations of signals are diagnostic. Grunt continuously identifies and classifies behavioral patterns that predict specific conversion outcomes.
             </p>
           </div>
           <MicroExpressionDemo />
+        </div>
+      </section>
+
+      <section className="py-10 px-8">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-8">
+            <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">What happens next</p>
+            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3">Grunt doesn't just diagnose. It fixes.</h2>
+            <p className="text-gray-600 max-w-xl mx-auto">
+              Every signal, every pattern, every diagnosis leads to the same place: an AI agent that writes and deploys the fix — automatically, in under 60 seconds, with zero developer involvement.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden mb-6">
+            <div className="bg-gray-50 px-4 py-2 border-b border-gray-100 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono text-gray-400">GRUNT AGENT — AUTO-FIX ENGINE</span>
+                <span className="text-[10px] font-mono text-gray-300">|</span>
+                <span className="text-[10px] font-mono text-gray-400">diagnosis → fix → deploy</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-[10px] text-emerald-600 font-mono">Active</span>
+              </div>
+            </div>
+            <div className="p-5">
+              <div className="space-y-3">
+                <FixStep number={1} label="SIGNALS COLLECTED" status="done" detail="Cursor drift, scroll entropy, hover duration, exit trajectory, device context — all processed" />
+                <FixStep number={2} label="DIAGNOSIS GENERATED" status="done" detail="Price-to-value gap identified. Visitors see $299 before understanding product benefits. 68% exhibit price hesitation." />
+                <FixStep number={3} label="FIX WRITTEN BY AI AGENT" status="done" detail="Product template restructured: value proposition moved above price, review highlights surfaced, trust badges added near CTA" />
+                <FixStep number={4} label="FIX DEPLOYED TO STORE" status="done" detail="Layout change pushed live. Zero downtime. No developer required. Time from diagnosis to deploy: 47 seconds." />
+                <FixStep number={5} label="MONITORING RESULTS" status="active" detail="Tracking behavioral changes in real time. Initial signal: price-hesitation patterns down 41% in first 2 hours." />
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-gray-900 rounded-2xl p-5 mb-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="text-center p-3 bg-gray-800 rounded-xl">
+                <p className="text-2xl font-bold text-emerald-400">47s</p>
+                <p className="text-[10px] text-gray-500 mt-1">Diagnosis to deploy</p>
+              </div>
+              <div className="text-center p-3 bg-gray-800 rounded-xl">
+                <p className="text-2xl font-bold text-emerald-400">+34%</p>
+                <p className="text-[10px] text-gray-500 mt-1">Avg. add-to-cart lift</p>
+              </div>
+              <div className="text-center p-3 bg-gray-800 rounded-xl">
+                <p className="text-2xl font-bold text-emerald-400">0</p>
+                <p className="text-[10px] text-gray-500 mt-1">Developers needed</p>
+              </div>
+              <div className="text-center p-3 bg-gray-800 rounded-xl">
+                <p className="text-2xl font-bold text-emerald-400">24/7</p>
+                <p className="text-[10px] text-gray-500 mt-1">Continuous optimization</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-gray-200 p-5">
+            <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">The loop that never stops</p>
+            <div className="flex items-center gap-2 flex-wrap justify-center">
+              <span className="bg-gray-100 text-gray-700 text-xs font-medium px-3 py-1.5 rounded-lg">Detect signals</span>
+              <span className="text-gray-300">→</span>
+              <span className="bg-gray-100 text-gray-700 text-xs font-medium px-3 py-1.5 rounded-lg">Diagnose blockers</span>
+              <span className="text-gray-300">→</span>
+              <span className="bg-gray-100 text-gray-700 text-xs font-medium px-3 py-1.5 rounded-lg">Generate fix</span>
+              <span className="text-gray-300">→</span>
+              <span className="bg-gray-100 text-gray-700 text-xs font-medium px-3 py-1.5 rounded-lg">Deploy instantly</span>
+              <span className="text-gray-300">→</span>
+              <span className="bg-gray-100 text-gray-700 text-xs font-medium px-3 py-1.5 rounded-lg">Measure impact</span>
+              <span className="text-gray-300">→</span>
+              <span className="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-200">Repeat</span>
+            </div>
+            <p className="text-sm text-gray-500 text-center mt-3">
+              While you sleep, Grunt is diagnosing, fixing, and optimizing. Every visitor interaction makes the system smarter. Every fix compounds.
+            </p>
+          </div>
         </div>
       </section>
 
