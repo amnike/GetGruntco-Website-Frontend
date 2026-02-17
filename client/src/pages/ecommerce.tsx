@@ -919,6 +919,49 @@ export default function Ecommerce() {
         </div>
       </section>
 
+      {/* FAQ Section */}
+      <section className="py-20 px-8 bg-white">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">Common Questions</h2>
+            <p className="text-gray-600">Everything you need to know about Grunt AI.</p>
+          </div>
+          <div className="space-y-6">
+            {[
+              {
+                q: "How does the AI access my store?",
+                a: "Grunt connects via a simple script tag or our native Shopify app. It uses secure API credentials with specific, limited permissions that you control at all times."
+              },
+              {
+                q: "Will it slow down my site's performance?",
+                a: "No. Our script is ultra-lightweight (under 10kb) and loads asynchronously, meaning it never interferes with your page load speed or customer experience."
+              },
+              {
+                q: "Do I really have to approve every change?",
+                a: "Yes. By default, Grunt is in 'Propose' mode. It finds issues and suggests fixes, but nothing goes live until you tap 'Approve' on your phone or computer."
+              },
+              {
+                q: "What platforms do you support?",
+                a: "We have deep integrations with Shopify, WooCommerce, Magento, and BigCommerce. Our behavior analysis script works on any custom web platform as well."
+              },
+              {
+                q: "How soon will I see a conversion lift?",
+                a: "Most stores see measurable changes in visitor behavior within 48 hours of deploying fixes. Revenue lift typically follows as the improved patterns scale."
+              },
+              {
+                q: "Is my customer data safe?",
+                a: "Completely. Grunt analyzes anonymized behavior patterns (hovers, scrolls, hesitations). we don't store PII or sensitive payment information."
+              }
+            ].map((faq, i) => (
+              <div key={i} className="border-b border-gray-100 pb-6">
+                <h3 className="text-lg font-medium text-gray-900 mb-2">{faq.q}</h3>
+                <p className="text-gray-600 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Stats Section */}
       <section className="py-16 px-8 bg-gray-900 text-white">
         <div className="max-w-6xl mx-auto">
