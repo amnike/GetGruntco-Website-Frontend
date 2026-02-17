@@ -1,546 +1,439 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
-import { ChevronDown, MessageSquare, Shield, Zap, Users, Settings, Globe, CreditCard, BarChart, HeartPulse, Home, Building2, HelpCircle } from "lucide-react";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+import { Search, Zap, Shield, Store, RotateCcw, BarChart3, Brain, Wrench, CreditCard, ArrowRight, BookOpen, Fingerprint, Eye } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
-import { ContactModal } from "@/components/contact-modal";
 
-interface FAQItem {
+interface HelpCategory {
   id: string;
-  question: string;
-  answer: string;
-  category: string;
-}
-
-interface Product {
-  id: string;
-  name: string;
-  icon: typeof HeartPulse;
+  title: string;
+  icon: typeof Zap;
   color: string;
   bgColor: string;
-  description: string;
-  href: string;
+  articles: { q: string; a: string }[];
 }
 
-const products: Product[] = [
+const helpCategories: HelpCategory[] = [
   {
-    id: "healthcare",
-    name: "Healthcare",
-    icon: HeartPulse,
-    color: "text-red-600",
-    bgColor: "bg-red-100",
-    description: "For dental practices, clinics, and healthcare providers",
-    href: "/health-care"
+    id: "getting-started",
+    title: "Getting Started",
+    icon: Zap,
+    color: "text-emerald-600",
+    bgColor: "bg-emerald-100",
+    articles: [
+      {
+        q: "What is Grunt?",
+        a: "Grunt is a conversion intelligence platform for e-commerce stores. It watches how visitors behave on your store — where they hesitate, what they skip, when they almost buy but don't — and then automatically fixes the issues causing lost sales. Think of it as a 24/7 conversion expert that diagnoses problems and deploys fixes while you sleep."
+      },
+      {
+        q: "How do I install Grunt on my store?",
+        a: "It's a one-click install. Go to the Shopify App Store, find Grunt, and click \"Add app.\" You'll authorize through Shopify's standard OAuth flow (no passwords shared), and Grunt connects to your store automatically. The whole process takes under 60 seconds. No code to paste, no theme files to edit, no developer needed."
+      },
+      {
+        q: "How long until I see my first results?",
+        a: "Grunt starts tracking visitor behavior immediately after install. Your first behavioral diagnosis is usually ready within 15 minutes. The first AI-generated fix can be deployed within 24 hours. Most stores see measurable conversion improvements within the first week."
+      },
+      {
+        q: "Do I need any technical skills?",
+        a: "No. Grunt is built for store owners, not developers. Everything happens automatically — the tracking, the diagnosis, the fix generation, and the deployment. You'll see plain-English reports explaining what's wrong and what Grunt is doing about it. If you can read an email, you can use Grunt."
+      },
+      {
+        q: "What kind of stores does Grunt work with?",
+        a: "Grunt works with any Shopify store, regardless of what you sell. Whether you're selling physical products, digital goods, or subscriptions, the behavioral intelligence engine adapts to your specific visitors and your specific conversion challenges. It works with any Shopify theme — Dawn, Prestige, custom themes, all of them."
+      },
+      {
+        q: "Is there a minimum traffic requirement?",
+        a: "Grunt works best with stores that get at least a few hundred visitors per month — enough for the behavioral engine to spot meaningful patterns. But there's no hard minimum. If you're getting traffic and want to convert more of it, Grunt can help."
+      },
+    ],
   },
   {
-    id: "real-estate",
-    name: "Real Estate",
-    icon: Home,
-    color: "text-green-600",
-    bgColor: "bg-green-100",
-    description: "For real estate agents, brokers, and property teams",
-    href: "/real-estate"
+    id: "behavioral-intelligence",
+    title: "Behavioral Intelligence",
+    icon: Brain,
+    color: "text-purple-600",
+    bgColor: "bg-purple-100",
+    articles: [
+      {
+        q: "What is behavioral intelligence?",
+        a: "Behavioral intelligence is the science of reading what your visitors can't put into words. Instead of just counting pageviews and clicks, Grunt analyzes micro-behaviors — cursor hesitation patterns, scroll velocity changes, hover durations, exit trajectories, and more. These invisible signals reveal why visitors aren't buying, not just that they left."
+      },
+      {
+        q: "What signals does Grunt track?",
+        a: "Grunt tracks a range of proprietary behavioral signals including: scroll depth and velocity patterns, cursor movement and hover intent, click hesitation and micro-drift, form field friction, device-aware context, exit trajectory prediction, and more. Each signal tells a different part of the story. Combined, they create a complete picture of visitor intent."
+      },
+      {
+        q: "How is this different from heatmaps?",
+        a: "Heatmaps show you where people clicked. Grunt tells you why they didn't click. A heatmap says \"100 people left the page.\" Grunt says \"68% of visitors hesitated on the price for 5+ seconds before scrolling to reviews, found only 3 reviews, and bounced — suggesting a price-to-value gap that can be fixed by moving the value proposition above the price.\" That's the difference between data and diagnosis."
+      },
+      {
+        q: "How is this different from Google Analytics?",
+        a: "Google Analytics tells you what happened — bounce rates, session duration, conversion rates. Grunt tells you why it happened. GA says your product page has a 67% bounce rate. Grunt says visitors are seeing the price before they understand the value, and the lack of social proof is killing purchase confidence. Then Grunt fixes it."
+      },
+      {
+        q: "What does \"patent-pending\" mean?",
+        a: "Grunt's behavioral intelligence technology is patent-pending, meaning we've filed for patent protection on our methods for analyzing visitor micro-behaviors and automatically generating conversion fixes. This technology doesn't exist anywhere else — no other tool can read the signals Grunt reads."
+      },
+      {
+        q: "Is the tracking pixel going to slow down my store?",
+        a: "No. Grunt's behavioral tracking pixel is lightweight and loads asynchronously — it doesn't block page rendering or affect your page speed score. Your Lighthouse performance score stays the same. We designed it specifically to have zero impact on the shopping experience."
+      },
+    ],
   },
   {
-    id: "internal-assistant",
-    name: "Internal Assistant",
-    icon: Building2,
+    id: "fixes",
+    title: "Fixes & Deployments",
+    icon: Wrench,
+    color: "text-blue-600",
+    bgColor: "bg-blue-100",
+    articles: [
+      {
+        q: "How do fixes get deployed?",
+        a: "All fixes are deployed through the official Shopify Admin API — the same API that Shopify's own tools use. We don't inject JavaScript into your storefront, we don't paste code into your theme files, and we don't use any hacky workarounds. Your theme stays clean, your store stays fast, and everything goes through proper channels."
+      },
+      {
+        q: "What kind of fixes does Grunt make?",
+        a: "Grunt makes structural changes to your theme templates — things like reorganizing your product page layout so the value proposition appears before the price, surfacing review highlights near the buy button, adjusting form fields to reduce friction, improving mobile layouts, and adding trust signals where visitors hesitate. Every fix is based on actual behavioral data from your visitors."
+      },
+      {
+        q: "Can I preview a fix before it goes live?",
+        a: "On the Max plan, you can A/B test fixes before full deployment. On all plans, you can see exactly what changes Grunt is proposing before they go live. And every fix includes one-click rollback, so if something doesn't feel right, you can undo it instantly."
+      },
+      {
+        q: "What if I don't like a fix?",
+        a: "One click to undo it. Every change Grunt makes is versioned, and your original theme is saved before any modification. Rolling back takes under 2 seconds. Your store goes right back to the way it was. No questions asked."
+      },
+      {
+        q: "Will fixes break my other Shopify apps?",
+        a: "No. Grunt works through the Admin API and modifies theme templates at the Liquid level. It doesn't interfere with app blocks, app embeds, or scripts from other apps. If you're using Klaviyo, Yotpo, ReCharge, or any other app, Grunt works alongside them without conflict."
+      },
+      {
+        q: "What happens to fixes if I uninstall Grunt?",
+        a: "You keep every fix. They're native Liquid template changes in your theme — not dependent on Grunt running. If you uninstall, your store continues working exactly as it was, with all improvements intact. No residual scripts, no broken layouts, no dependency on us."
+      },
+      {
+        q: "How fast are fixes deployed?",
+        a: "From diagnosis to deployment, the average time is 47 seconds. Zero downtime. Visitors on your site during a fix won't even notice the transition. The whole process — detect the problem, write the fix, validate it, deploy it — happens automatically."
+      },
+    ],
+  },
+  {
+    id: "rollback",
+    title: "Rollback & Safety",
+    icon: RotateCcw,
     color: "text-amber-600",
     bgColor: "bg-amber-100",
-    description: "For enterprise teams and internal knowledge management",
-    href: "/assistant"
-  }
-];
-
-const healthcareFAQs: FAQItem[] = [
-  {
-    id: "hc-what-is",
-    question: "What does Grunt do for healthcare practices?",
-    answer: "Grunt acts as your 24/7 patient communication assistant. It reactivates dormant patients, books appointments, answers common questions about treatments and insurance, detects potential no-shows before they happen, and follows up on unfinished treatment plans - all automatically.",
-    category: "Getting Started"
+    articles: [
+      {
+        q: "How does one-click rollback work?",
+        a: "Every change Grunt makes is saved as a versioned snapshot. Your original theme is preserved before any modification. To roll back, just click the \"Undo\" button next to any fix. In under 2 seconds, your previous version is restored. You can roll back individual fixes or go all the way back to your original theme."
+      },
+      {
+        q: "Is my original theme always safe?",
+        a: "Always. Before Grunt makes its very first change, it saves a complete copy of your original theme. This copy is never modified and is always available for one-click restore. No matter how many fixes Grunt deploys, your original starting point is preserved."
+      },
+      {
+        q: "Can Grunt break my store?",
+        a: "We run structural validation on every fix before deploying it. If a fix doesn't pass validation, it doesn't ship. Combined with one-click rollback on every change, the risk to your store is effectively zero. We're as protective of your store as you are."
+      },
+      {
+        q: "How many versions are saved?",
+        a: "It depends on your plan. Free saves the last 2 versions, Pro saves the last 30, and Max saves unlimited version history. On all plans, your original pre-Grunt theme is always preserved separately."
+      },
+    ],
   },
   {
-    id: "hc-patient-reactivation",
-    question: "How does patient reactivation work?",
-    answer: "We analyze your patient database to identify patients who haven't visited in a while or have unfinished treatments. Then we reach out via WhatsApp, SMS, or email with personalized messages to bring them back. Many practices recover tens of thousands of dollars in the first month.",
-    category: "Getting Started"
+    id: "shopify",
+    title: "Shopify Integration",
+    icon: Store,
+    color: "text-green-600",
+    bgColor: "bg-green-100",
+    articles: [
+      {
+        q: "How does Grunt connect to my Shopify store?",
+        a: "Through Shopify's standard OAuth 2.0 flow — the same way every legitimate Shopify app connects. You click \"Add app,\" Shopify asks you to authorize, and Grunt connects. We never see your login credentials. We only request the permissions we need (theme access for reading templates and deploying fixes)."
+      },
+      {
+        q: "What Shopify permissions does Grunt need?",
+        a: "Grunt requests read and write access to your theme files — that's how we read your templates to understand your store's structure, and how we deploy fixes through the Admin API. We don't access customer data, order data, payment information, or anything beyond what's needed for conversion optimization."
+      },
+      {
+        q: "Does Grunt work with Shopify Plus?",
+        a: "Yes. Grunt works with all Shopify plans — Basic, Shopify, Advanced, and Plus. The behavioral intelligence engine adapts to your store regardless of your Shopify plan level."
+      },
+      {
+        q: "Does it work with custom Shopify themes?",
+        a: "Yes. Grunt reads your theme's structure through the Admin API and generates fixes that are native to your specific template architecture. Whether you're using Dawn, a premium theme like Prestige or Impulse, or a fully custom theme built by a developer, Grunt adapts to your Liquid templates."
+      },
+      {
+        q: "Will Grunt affect my Shopify page speed score?",
+        a: "No. The tracking pixel loads asynchronously and doesn't block rendering. Fixes are native theme changes deployed through the Admin API, not injected scripts. Your Lighthouse score and Core Web Vitals stay the same."
+      },
+    ],
   },
   {
-    id: "hc-no-show-detection",
-    question: "How do you detect no-shows before they happen?",
-    answer: "We monitor patient engagement patterns and communication signals to identify appointments at risk of being missed. When we detect a potential no-show, we proactively reach out to confirm or reschedule, reducing empty chair time significantly.",
-    category: "Features"
+    id: "data-privacy",
+    title: "Data & Privacy",
+    icon: Shield,
+    color: "text-gray-600",
+    bgColor: "bg-gray-100",
+    articles: [
+      {
+        q: "What data does Grunt collect?",
+        a: "Grunt collects anonymous visitor behavior data — cursor movements, scroll patterns, click interactions, hover durations, and page navigation. We never collect personal information like names, emails, addresses, or payment details. All behavioral data is anonymized at collection."
+      },
+      {
+        q: "Is Grunt GDPR compliant?",
+        a: "Yes. Grunt is designed with privacy in mind. We collect only anonymized behavioral data, we don't use cookies for tracking, and we don't build personal profiles. Visitor behavior is analyzed in aggregate to identify conversion patterns, not to track individuals."
+      },
+      {
+        q: "Who owns my data?",
+        a: "You do. Your store data, behavioral insights, and conversion reports belong to you. We don't share your data with third parties, we don't sell it, and we don't use it to train models for other customers. Each store's behavioral data is isolated and private."
+      },
+      {
+        q: "Can I delete my data?",
+        a: "Yes. You can request a full data deletion at any time. If you uninstall Grunt, we'll delete all your behavioral data within 30 days. Your theme fixes stay (they're in your Shopify theme), but all data on our end is removed."
+      },
+    ],
   },
   {
-    id: "hc-insurance-questions",
-    question: "Can it handle insurance and pricing questions?",
-    answer: "Yes! The system can explain coverage, check eligibility, break down costs, and present payment plan options. This removes a major barrier to treatment acceptance by giving patients clear, instant answers about affordability.",
-    category: "Features"
+    id: "pricing-billing",
+    title: "Pricing & Billing",
+    icon: CreditCard,
+    color: "text-indigo-600",
+    bgColor: "bg-indigo-100",
+    articles: [
+      {
+        q: "What plans are available?",
+        a: "Grunt offers three plans: Free ($0/month — 2 AI fixes, basic tracking, 1 page diagnosed), Pro ($19/month — 10 fixes/month, advanced tracking, all pages, 24/7 monitoring), and Max ($199/month — unlimited fixes, full behavioral intelligence, auto-deploy, A/B testing, dedicated support). All plans include one-click rollback and Shopify Admin API deployment."
+      },
+      {
+        q: "Is there a free trial?",
+        a: "The Free plan is always free — no trial period, no credit card required. You get 2 AI-generated fixes and basic behavioral tracking to see what Grunt can do. When you're ready for more, upgrade to Pro or Max."
+      },
+      {
+        q: "Can I switch plans?",
+        a: "Yes, anytime. Upgrades take effect immediately. Downgrades take effect at the end of your current billing cycle. All fixes deployed on a higher plan stay in your theme even if you downgrade — they're permanent theme changes."
+      },
+      {
+        q: "What happens if I cancel?",
+        a: "You keep every fix that was deployed. They're native Liquid template changes, not dependent on Grunt running. Cancel anytime — no penalties, no lock-in, no broken layouts. Your store continues working exactly as it was."
+      },
+      {
+        q: "How does billing work?",
+        a: "Billing is handled through Shopify's standard app billing system. Charges appear on your regular Shopify invoice. No separate payment setup required."
+      },
+    ],
   },
   {
-    id: "hc-hipaa",
-    question: "Is it HIPAA compliant?",
-    answer: "Yes, we take patient privacy seriously. Our platform is built with HIPAA compliance in mind, with enterprise-grade encryption, secure data handling, and proper safeguards for protected health information.",
-    category: "Security"
+    id: "reports",
+    title: "Reports & Insights",
+    icon: BarChart3,
+    color: "text-rose-600",
+    bgColor: "bg-rose-100",
+    articles: [
+      {
+        q: "What's in a diagnosis report?",
+        a: "Each diagnosis report includes: the specific conversion blocker identified, the behavioral evidence behind it (which signals triggered it), the estimated revenue impact, the recommended fix, and a confidence score. Reports are written in plain English — no analytics jargon."
+      },
+      {
+        q: "How often do I get reports?",
+        a: "Grunt generates diagnosis reports continuously as it identifies new conversion blockers. On Pro and Max plans, you also get a weekly performance digest summarizing what was fixed, the impact of each fix, and new opportunities identified."
+      },
+      {
+        q: "Can I see which fixes are working?",
+        a: "Yes. On Pro and Max plans, every deployed fix includes performance tracking — you can see how visitor behavior changed after the fix, whether the conversion blocker was resolved, and the estimated revenue impact. On the Max plan, you can also A/B test fixes to compare performance directly."
+      },
+      {
+        q: "What does \"revenue impact\" mean?",
+        a: "Revenue impact is Grunt's estimate of how much money a specific conversion blocker is costing you. It's calculated based on the number of visitors affected by the blocker, the estimated conversion loss, and your average order value. It helps you understand the dollar value of each fix."
+      },
+    ],
   },
-  {
-    id: "hc-pms-integration",
-    question: "Does it integrate with my practice management system?",
-    answer: "We integrate with most major PMS platforms including Dentrix, Eaglesoft, Open Dental, and many others. This allows seamless appointment booking, patient data sync, and treatment plan access.",
-    category: "Technical"
-  },
-  {
-    id: "hc-treatment-followup",
-    question: "How does treatment follow-up work?",
-    answer: "When a patient leaves with an unscheduled treatment or incomplete plan, we automatically follow up with educational content about their recommended treatment, answer questions, address concerns, and make it easy to book their next appointment.",
-    category: "Features"
-  },
-  {
-    id: "hc-results",
-    question: "What results can I expect?",
-    answer: "Healthcare practices typically see: 30-50% reduction in no-shows, significant revenue recovery from dormant patients, higher treatment acceptance rates, and freed-up front desk time. Results vary based on practice size and patient database.",
-    category: "Results"
-  }
-];
-
-const realEstateFAQs: FAQItem[] = [
-  {
-    id: "re-what-is",
-    question: "What does Grunt do for real estate agents?",
-    answer: "Grunt qualifies leads automatically, verifies buyer identity (with ID and selfie), gets documents signed digitally, and schedules property viewings - all before you spend a minute on the phone. You only talk to serious, verified buyers.",
-    category: "Getting Started"
-  },
-  {
-    id: "re-lead-qualification",
-    question: "How does lead qualification work?",
-    answer: "When a lead inquires about a property, we engage them in conversation to understand their timeline, budget, financing status, and buying criteria. Leads are scored so you know who's ready to buy and who's just browsing.",
-    category: "Features"
-  },
-  {
-    id: "re-identity-verification",
-    question: "How does identity verification work?",
-    answer: "Serious buyers verify themselves by uploading their ID (front and back) plus a selfie. This filters out time-wasters and ensures you're meeting with real, verified prospects. The whole process takes under 2 minutes on their phone.",
-    category: "Features"
-  },
-  {
-    id: "re-document-signing",
-    question: "Can it handle document signing?",
-    answer: "Yes! Once a lead is verified, they can sign buyer representation agreements and other documents right from their phone. You can add multiple documents and they'll sign them in sequence. No more chasing signatures.",
-    category: "Features"
-  },
-  {
-    id: "re-viewing-scheduling",
-    question: "How does viewing scheduling work?",
-    answer: "Verified buyers pick a time from your availability, synced with your calendar. No emails, no phone tag, no back-and-forth. You get a confirmed appointment with a verified buyer, complete with their contact details and preferences.",
-    category: "Features"
-  },
-  {
-    id: "re-calendar-sync",
-    question: "Does it sync with my calendar?",
-    answer: "Yes, we integrate with Google Calendar, Outlook, and Apple Calendar. Viewings appear automatically with all the lead details attached. Your schedule stays organized without manual entry.",
-    category: "Technical"
-  },
-  {
-    id: "re-crm-integration",
-    question: "Does it integrate with my CRM?",
-    answer: "We integrate with popular real estate CRMs and can push lead data, conversation history, and qualification scores directly into your existing workflow. Ask us about your specific CRM.",
-    category: "Technical"
-  },
-  {
-    id: "re-results",
-    question: "What results can I expect?",
-    answer: "Real estate professionals typically see: 70%+ reduction in time wasted on unqualified leads, faster time to first showing, higher conversion rates from showing to offer, and more commission from the same lead volume.",
-    category: "Results"
-  }
-];
-
-const internalAssistantFAQs: FAQItem[] = [
-  {
-    id: "ia-what-is",
-    question: "What is the Internal Assistant?",
-    answer: "The Internal Assistant unifies your company knowledge across HR, Sales, Finance, and Operations into one searchable, conversational interface. Employees get instant answers instead of hunting through documents or waiting for someone to respond.",
-    category: "Getting Started"
-  },
-  {
-    id: "ia-knowledge-sources",
-    question: "What knowledge sources can it access?",
-    answer: "We can connect to your existing documentation - Google Drive, Notion, Confluence, SharePoint, internal wikis, policy documents, and more. The assistant learns from all your sources and provides unified answers.",
-    category: "Features"
-  },
-  {
-    id: "ia-use-cases",
-    question: "What questions can employees ask?",
-    answer: "Anything your documents can answer: HR policies, benefits questions, sales playbooks, product specs, company procedures, onboarding info, IT troubleshooting guides, and more. If it's documented somewhere, employees can find it instantly.",
-    category: "Features"
-  },
-  {
-    id: "ia-onboarding",
-    question: "How does it help with onboarding?",
-    answer: "New hires can ask questions and get instant answers instead of constantly interrupting their manager or searching through unfamiliar systems. This dramatically accelerates time-to-productivity and reduces onboarding burden on existing staff.",
-    category: "Features"
-  },
-  {
-    id: "ia-security",
-    question: "How is company data secured?",
-    answer: "Enterprise-grade security with role-based access controls. Employees only see information they're authorized to access. All data is encrypted in transit and at rest. We never train on or share your company data.",
-    category: "Security"
-  },
-  {
-    id: "ia-setup",
-    question: "How long does setup take?",
-    answer: "Basic setup can be done in a few days. We connect to your knowledge sources, index your documents, and configure access controls. More complex deployments with multiple departments may take 1-2 weeks.",
-    category: "Setup"
-  },
-  {
-    id: "ia-accuracy",
-    question: "How accurate are the answers?",
-    answer: "The assistant only answers based on your actual documentation and cites its sources. If it doesn't know something, it says so and can direct employees to the right person. This prevents hallucination and misinformation.",
-    category: "Features"
-  },
-  {
-    id: "ia-results",
-    question: "What results can I expect?",
-    answer: "Companies typically see: 60-80% reduction in repetitive questions to HR/IT/managers, faster onboarding, improved policy compliance, and better knowledge retention. Employees spend less time searching and more time doing.",
-    category: "Results"
-  }
-];
-
-const generalFAQs: FAQItem[] = [
-  {
-    id: "gen-pricing",
-    question: "What does Grunt cost?",
-    answer: "Pricing varies by product and business size. We offer flexible plans starting at $97/month with no long-term contracts. All plans include a free trial period. Contact us for a custom quote based on your specific needs.",
-    category: "Pricing"
-  },
-  {
-    id: "gen-setup-time",
-    question: "How long does setup take?",
-    answer: "Most setups are complete within 24-48 hours. We handle the technical integration, you provide your business information and preferences. More complex enterprise deployments may take 1-2 weeks.",
-    category: "Setup"
-  },
-  {
-    id: "gen-cancel",
-    question: "Can I cancel anytime?",
-    answer: "Yes, you can cancel your subscription anytime with 30 days notice. No long-term contracts, no cancellation fees. You own all your data and can export it when you leave.",
-    category: "Pricing"
-  },
-  {
-    id: "gen-support",
-    question: "What kind of support do you provide?",
-    answer: "All plans include email support and access to our help center. Professional and Enterprise plans include priority support, dedicated account management, and phone support.",
-    category: "Support"
-  },
-  {
-    id: "gen-data-ownership",
-    question: "Who owns my data?",
-    answer: "You do. Your customer conversations, contact information, and business data belong to you. We never share it with third parties. You can export everything at any time.",
-    category: "Security"
-  },
-  {
-    id: "gen-security",
-    question: "Is my data secure?",
-    answer: "Yes. We use enterprise-grade encryption, comply with GDPR and other privacy regulations, and follow security best practices. Your data is protected with the same standards used by major financial institutions.",
-    category: "Security"
-  },
-  {
-    id: "gen-human-takeover",
-    question: "Can I take over conversations manually?",
-    answer: "Absolutely. You have full control and can jump into any conversation at any time. The system is designed to handle routine tasks so you can focus on high-value interactions.",
-    category: "Features"
-  },
-  {
-    id: "gen-platforms",
-    question: "What communication platforms do you support?",
-    answer: "We support WhatsApp, SMS, Facebook Messenger, Instagram DMs, and website chat. Platform availability varies by product - contact us for specifics.",
-    category: "Technical"
-  }
-];
-
-const categories = [
-  { id: "Getting Started", icon: MessageSquare, color: "bg-blue-500" },
-  { id: "Features", icon: Zap, color: "bg-green-500" },
-  { id: "Technical", icon: Settings, color: "bg-purple-500" },
-  { id: "Security", icon: Shield, color: "bg-gray-500" },
-  { id: "Setup", icon: Globe, color: "bg-indigo-500" },
-  { id: "Pricing", icon: CreditCard, color: "bg-orange-500" },
-  { id: "Results", icon: BarChart, color: "bg-red-500" },
-  { id: "Support", icon: Users, color: "bg-teal-500" }
 ];
 
 export default function HelpCenter() {
-  const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [openFAQ, setOpenFAQ] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
-  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
-  const getProductFAQs = () => {
-    switch (selectedProduct) {
-      case "healthcare":
-        return healthcareFAQs;
-      case "real-estate":
-        return realEstateFAQs;
-      case "internal-assistant":
-        return internalAssistantFAQs;
-      default:
-        return [];
-    }
-  };
+  const filteredCategories = helpCategories.map((cat) => ({
+    ...cat,
+    articles: cat.articles.filter(
+      (a) =>
+        !searchTerm ||
+        a.q.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        a.a.toLowerCase().includes(searchTerm.toLowerCase())
+    ),
+  })).filter((cat) => cat.articles.length > 0);
 
-  const currentFAQs = getProductFAQs();
-  
-  const filteredFAQs = currentFAQs.filter(faq => {
-    const matchesCategory = !selectedCategory || faq.category === selectedCategory;
-    const matchesSearch = !searchTerm || 
-      faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      faq.answer.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  const displayCategories = activeCategory
+    ? filteredCategories.filter((c) => c.id === activeCategory)
+    : filteredCategories;
 
-  const toggleFAQ = (id: string) => {
-    setOpenFAQ(openFAQ === id ? null : id);
-  };
-
-  const currentCategories = Array.from(new Set(currentFAQs.map(faq => faq.category)));
+  const totalArticles = helpCategories.reduce((sum, cat) => sum + cat.articles.length, 0);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#f8f6f1]">
       <Navbar />
-      
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-50 to-indigo-100 py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center">
-              <HelpCircle className="text-white w-8 h-8" />
-            </div>
+
+      <section className="pt-28 sm:pt-32 pb-8 px-4 sm:px-8">
+        <div className="max-w-3xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 bg-white text-gray-600 text-[10px] font-mono px-3 py-1.5 rounded-full mb-6 tracking-widest border border-gray-200">
+            <BookOpen className="w-3 h-3" />
+            HELP CENTER
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-            Help Center
+          <h1 className="font-serif text-3xl sm:text-5xl text-gray-900 mb-4 leading-[1.1]">
+            How can we help?
           </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Find answers, get support, and learn how to get the most from Grunt.
+          <p className="text-gray-600 max-w-md mx-auto mb-8">
+            {totalArticles} articles across {helpCategories.length} topics. Find answers fast.
           </p>
-          
-          {/* Search Bar */}
-          <div className="max-w-2xl mx-auto">
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Search for answers..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full px-6 py-4 text-lg rounded-2xl border-2 border-gray-200 focus:border-primary focus:outline-none shadow-lg"
-                data-testid="input-search"
-              />
-              <MessageSquare className="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 text-gray-400" />
-            </div>
+
+          <div className="max-w-xl mx-auto relative">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <input
+              type="text"
+              placeholder="Search for anything..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-11 pr-4 py-3.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 shadow-sm"
+            />
           </div>
         </div>
       </section>
 
-      {/* Product Selector */}
-      <section className="py-12 bg-white border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-lg font-semibold text-gray-500 mb-8">
-            Choose a product for specific help
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {products.map((product) => {
-              const Icon = product.icon;
-              const isSelected = selectedProduct === product.id;
+      <section className="pb-6 px-4 sm:px-8">
+        <div className="max-w-4xl mx-auto">
+          <div className="flex flex-wrap justify-center gap-2">
+            <button
+              onClick={() => setActiveCategory(null)}
+              className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+                !activeCategory
+                  ? "bg-gray-900 text-white"
+                  : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
+              }`}
+            >
+              All topics
+            </button>
+            {helpCategories.map((cat) => {
+              const Icon = cat.icon;
               return (
                 <button
-                  key={product.id}
-                  onClick={() => {
-                    setSelectedProduct(isSelected ? null : product.id);
-                    setSelectedCategory(null);
-                    setOpenFAQ(null);
-                  }}
-                  className={`p-6 rounded-2xl border-2 transition-all text-left ${
-                    isSelected 
-                      ? 'border-primary bg-primary/5 shadow-lg' 
-                      : 'border-gray-200 hover:border-gray-300 hover:shadow-md'
+                  key={cat.id}
+                  onClick={() => setActiveCategory(activeCategory === cat.id ? null : cat.id)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 ${
+                    activeCategory === cat.id
+                      ? "bg-gray-900 text-white"
+                      : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
                   }`}
-                  data-testid={`button-product-${product.id}`}
                 >
-                  <div className="flex items-start gap-4">
-                    <div className={`w-12 h-12 ${product.bgColor} rounded-xl flex items-center justify-center flex-shrink-0`}>
-                      <Icon className={`w-6 h-6 ${product.color}`} />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 text-lg mb-1">{product.name}</h3>
-                      <p className="text-sm text-gray-500">{product.description}</p>
-                    </div>
-                  </div>
-                  {isSelected && (
-                    <div className="mt-4 pt-4 border-t border-gray-200">
-                      <Link 
-                        href={product.href}
-                        className="text-sm text-primary font-medium hover:underline"
-                      >
-                        Learn more about {product.name} →
-                      </Link>
-                    </div>
-                  )}
+                  <Icon className="w-3 h-3" />
+                  {cat.title}
                 </button>
               );
             })}
           </div>
-          
         </div>
       </section>
 
-      {/* Show prompt to select product if none selected */}
-      {!selectedProduct && (
-        <section className="py-16">
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="bg-gray-50 rounded-2xl p-12 border border-gray-200">
-              <HelpCircle className="w-16 h-16 text-gray-300 mx-auto mb-6" />
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                Select a product to get started
-              </h2>
-              <p className="text-gray-500">
-                Choose one of the products above to see relevant help articles and FAQs.
-              </p>
+      <section className="py-6 px-4 sm:px-8 pb-16">
+        <div className="max-w-3xl mx-auto space-y-8">
+          {displayCategories.length === 0 && (
+            <div className="text-center py-16">
+              <Search className="w-10 h-10 text-gray-300 mx-auto mb-4" />
+              <p className="text-gray-500 text-lg mb-1">No results found</p>
+              <p className="text-gray-400 text-sm">Try a different search term</p>
             </div>
-          </div>
-        </section>
-      )}
+          )}
 
-      {/* Category Filter - only show when product is selected */}
-      {selectedProduct && (
-        <section className="py-8 bg-gray-50">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap justify-center gap-3">
-              <button
-                onClick={() => setSelectedCategory(null)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                  !selectedCategory 
-                    ? 'bg-gray-900 text-white' 
-                    : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
-                }`}
-                data-testid="button-category-all"
-              >
-                All Topics
-              </button>
-              {currentCategories.map((cat) => {
-                const categoryInfo = categories.find(c => c.id === cat);
-                return (
-                  <button
-                    key={cat}
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                      selectedCategory === cat 
-                        ? 'bg-gray-900 text-white' 
-                        : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
-                    }`}
-                    data-testid={`button-category-${cat.toLowerCase().replace(' ', '-')}`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* FAQ List - only show when product is selected */}
-      {selectedProduct && (
-        <section className="py-12">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Section Title */}
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900">
-                {products.find(p => p.id === selectedProduct)?.name} Help
-              </h2>
-              <p className="text-gray-500 mt-1">
-                {filteredFAQs.length} {filteredFAQs.length === 1 ? 'article' : 'articles'} found
-              </p>
-            </div>
-
-            {filteredFAQs.length === 0 ? (
-              <div className="text-center py-12">
-                <p className="text-gray-500 text-lg">No results found. Try a different search term or category.</p>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {filteredFAQs.map((faq) => (
-                  <div
-                    key={faq.id}
-                    className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-md transition-shadow"
-                  >
-                    <button
-                      onClick={() => toggleFAQ(faq.id)}
-                      className="w-full px-6 py-5 text-left flex items-center justify-between"
-                      data-testid={`button-faq-${faq.id}`}
-                    >
-                      <div className="flex-1 pr-4">
-                        <span className="text-xs font-medium text-primary uppercase tracking-wide">
-                          {faq.category}
-                        </span>
-                        <h3 className="text-lg font-semibold text-gray-900 mt-1">
-                          {faq.question}
-                        </h3>
-                      </div>
-                      <ChevronDown 
-                        className={`w-5 h-5 text-gray-400 transition-transform flex-shrink-0 ${
-                          openFAQ === faq.id ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-                    
-                    {openFAQ === faq.id && (
-                      <div className="px-6 pb-5">
-                        <div className="pt-4 border-t border-gray-100">
-                          <p className="text-gray-600 leading-relaxed">
-                            {faq.answer}
-                          </p>
-                        </div>
-                      </div>
-                    )}
+          {displayCategories.map((cat) => {
+            const Icon = cat.icon;
+            return (
+              <div key={cat.id}>
+                <div className="flex items-center gap-2.5 mb-3">
+                  <div className={`w-7 h-7 rounded-lg ${cat.bgColor} flex items-center justify-center`}>
+                    <Icon className={`w-3.5 h-3.5 ${cat.color}`} />
                   </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-      )}
+                  <h2 className="font-semibold text-gray-900">{cat.title}</h2>
+                  <span className="text-xs text-gray-400 font-mono">{cat.articles.length}</span>
+                </div>
 
-      {/* Contact CTA */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="bg-white rounded-2xl p-8 shadow-lg">
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              Still have questions?
-            </h3>
-            <p className="text-gray-600 mb-6">
-              Our team is here to help you get started.
+                <Accordion type="single" collapsible className="space-y-1.5">
+                  {cat.articles.map((article, i) => (
+                    <AccordionItem
+                      key={`${cat.id}-${i}`}
+                      value={`${cat.id}-${i}`}
+                      className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden"
+                    >
+                      <AccordionTrigger className="text-sm font-medium text-gray-900 hover:no-underline py-4 text-left">
+                        {article.q}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-sm text-gray-600 pb-4 leading-relaxed">
+                        {article.a}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="py-10 px-4 sm:px-8">
+        <div className="max-w-3xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Link href="/how-it-works" className="block">
+              <div className="bg-white rounded-2xl border border-gray-200 p-5 hover:border-gray-300 hover:shadow-sm transition-all text-center">
+                <Eye className="w-5 h-5 text-emerald-600 mx-auto mb-3" />
+                <h3 className="font-semibold text-gray-900 text-sm mb-1">How It Works</h3>
+                <p className="text-xs text-gray-500">See the full visitor journey from landing to fix</p>
+              </div>
+            </Link>
+            <Link href="/what-we-see-v2" className="block">
+              <div className="bg-white rounded-2xl border border-gray-200 p-5 hover:border-gray-300 hover:shadow-sm transition-all text-center">
+                <Fingerprint className="w-5 h-5 text-purple-600 mx-auto mb-3" />
+                <h3 className="font-semibold text-gray-900 text-sm mb-1">What We Detect</h3>
+                <p className="text-xs text-gray-500">Explore the behavioral signals we track</p>
+              </div>
+            </Link>
+            <Link href="/pricing" className="block">
+              <div className="bg-white rounded-2xl border border-gray-200 p-5 hover:border-gray-300 hover:shadow-sm transition-all text-center">
+                <CreditCard className="w-5 h-5 text-indigo-600 mx-auto mb-3" />
+                <h3 className="font-semibold text-gray-900 text-sm mb-1">Pricing</h3>
+                <p className="text-xs text-gray-500">Free, Pro, and Max plans compared</p>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-10 px-4 sm:px-8 pb-24">
+        <div className="max-w-3xl mx-auto">
+          <div className="bg-gray-900 rounded-2xl p-8 md:p-10 text-center">
+            <h2 className="font-serif text-xl md:text-2xl text-white mb-3">
+              Can't find what you're looking for?
+            </h2>
+            <p className="text-gray-400 max-w-md mx-auto mb-6 text-sm">
+              Our team responds within a few hours. No bots, no tickets — just real people who know the product.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href="mailto:nick@getgrunt.co"
-                className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-primary hover:bg-primary/90 transition-colors"
-                data-testid="link-contact-support"
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Button
+                size="lg"
+                onClick={() => window.location.href = 'mailto:nick@getgrunt.co'}
+                className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8 font-semibold"
               >
-                Contact Support
-              </a>
-              <Link
-                href="/" 
-                className="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-base font-medium rounded-xl text-gray-700 bg-white hover:bg-gray-50 transition-colors"
-                data-testid="link-try-demo"
-              >
-                Try Demo First
-              </Link>
+                Email us
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
             </div>
           </div>
         </div>
       </section>
 
       <FooterGeneral />
-
-      <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
     </div>
   );
 }
