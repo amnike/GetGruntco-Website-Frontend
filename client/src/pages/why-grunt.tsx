@@ -2,10 +2,7 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { Plus } from "lucide-react";
-
-const ORANGE = "#E8983E";
-const YELLOW = "#F7CE46";
+import { Plus, ArrowRight } from "lucide-react";
 
 const othersShow = [
   "Someone visited your product page",
@@ -48,181 +45,166 @@ export default function WhyGrunt() {
   const [expanded, setExpanded] = useState<number | null>(null);
 
   return (
-    <div className="min-h-screen bg-[#0D0D0D] text-white">
+    <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
       <Navbar />
 
-      <div className="max-w-[720px] mx-auto px-6 pt-14 pb-18">
-
-        <div className="text-center mb-14 animate-fade-up">
-          <h1 className="font-serif text-4xl md:text-[36px] font-bold leading-[1.2] tracking-tight mb-4">
-            Understand <span style={{ color: ORANGE }}>why</span> visitors aren't buying.
-            <br />Then <span style={{ color: YELLOW }}>fix it</span>.
+      <section className="pt-32 pb-16 px-8">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">Why Grunt</p>
+          <h1 className="font-serif text-4xl md:text-5xl text-gray-900 leading-tight mb-6">
+            Understand <span className="text-emerald-600">why</span> visitors aren't buying.
+            <span className="block text-gray-400 italic mt-1">Then fix it.</span>
           </h1>
-          <p className="text-[17px] text-gray-500 max-w-[480px] mx-auto leading-relaxed font-light">
+          <p className="text-lg text-gray-600 max-w-xl mx-auto leading-relaxed">
             Analytics tools show you data and leave you guessing.
             <br />Grunt shows you the answer — and deploys the fix.
           </p>
         </div>
+      </section>
 
-        <div className="mb-12">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="text-[11px] font-bold text-gray-600 uppercase tracking-[2px] font-mono">
-              What analytics tools tell you
-            </span>
-            <div className="flex-1 h-px bg-white/[0.06]" />
-          </div>
+      <section className="pb-16 px-8">
+        <div className="max-w-2xl mx-auto">
 
-          <div className="bg-white/[0.02] rounded-[14px] border border-white/[0.05] px-6 py-4">
-            {othersShow.map((item, i) => (
-              <div
-                key={i}
-                className={`flex gap-3 py-2.5 ${i < othersShow.length - 1 ? "border-b border-white/[0.03]" : ""}`}
-              >
-                <div className="w-2 h-2 rounded-full bg-gray-700 flex-shrink-0 mt-[7px]" />
-                <span className="text-[15px] text-gray-500 leading-relaxed">{item}</span>
-              </div>
-            ))}
-            <div className="mt-3.5 p-3 bg-white/[0.02] rounded-lg border-l-2 border-gray-700">
-              <span className="text-sm text-gray-600 italic">
-                "Okay... so why didn't they buy? What do I do about this?"
+          <div className="mb-4">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-xs font-semibold text-gray-400 uppercase tracking-widest">
+                What analytics tools tell you
               </span>
+              <div className="flex-1 h-px bg-gray-300" />
+            </div>
+
+            <div className="bg-white rounded-2xl border border-gray-200 px-6 py-4 shadow-sm">
+              {othersShow.map((item, i) => (
+                <div
+                  key={i}
+                  className={`flex gap-3 py-3 ${i < othersShow.length - 1 ? "border-b border-gray-100" : ""}`}
+                >
+                  <div className="w-2 h-2 rounded-full bg-gray-300 flex-shrink-0 mt-[7px]" />
+                  <span className="text-[15px] text-gray-500 leading-relaxed">{item}</span>
+                </div>
+              ))}
+              <div className="mt-3 p-3 bg-gray-50 rounded-lg border-l-2 border-gray-300">
+                <span className="text-sm text-gray-500 italic">
+                  "Okay... so why didn't they buy? What do I do about this?"
+                </span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="mb-14">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="text-[11px] font-bold uppercase tracking-[2px] font-mono" style={{ color: ORANGE }}>
-              What Grunt shows you
-            </span>
-            <div className="flex-1 h-px" style={{ background: `linear-gradient(90deg, ${ORANGE}33, transparent)` }} />
-          </div>
+          <div className="mb-16">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-xs font-semibold text-emerald-600 uppercase tracking-widest">
+                What Grunt shows you
+              </span>
+              <div className="flex-1 h-px bg-emerald-200" />
+            </div>
 
-          <div
-            className="rounded-[14px] px-6 py-4"
-            style={{
-              background: "rgba(232, 152, 62, 0.03)",
-              border: "1px solid rgba(232, 152, 62, 0.12)",
-            }}
-          >
-            {gruntShows.map((item, i) => (
-              <div
-                key={i}
-                onClick={() => setExpanded(expanded === i ? null : i)}
-                className="cursor-pointer"
-                style={{
-                  padding: "12px 0",
-                  borderBottom: i < gruntShows.length - 1 ? "1px solid rgba(232, 152, 62, 0.06)" : "none",
-                }}
-              >
-                <div className="flex gap-3 items-start">
-                  <div className="w-2 h-2 rounded-full flex-shrink-0 mt-[7px]" style={{ background: ORANGE }} />
-                  <div className="flex-1">
-                    <span className="text-[15px] text-gray-200 leading-relaxed font-medium">
-                      {item.line}
-                    </span>
-                    <div
-                      className="overflow-hidden transition-all duration-300"
-                      style={{
-                        maxHeight: expanded === i ? 80 : 0,
-                        opacity: expanded === i ? 1 : 0,
-                        marginTop: expanded === i ? 6 : 0,
-                      }}
-                    >
-                      <span className="text-[13px] leading-relaxed font-light opacity-85" style={{ color: ORANGE }}>
-                        {item.sub}
+            <div className="bg-white rounded-2xl border border-emerald-200 px-6 py-4 shadow-sm">
+              {gruntShows.map((item, i) => (
+                <div
+                  key={i}
+                  onClick={() => setExpanded(expanded === i ? null : i)}
+                  className={`cursor-pointer py-3 ${i < gruntShows.length - 1 ? "border-b border-emerald-50" : ""}`}
+                >
+                  <div className="flex gap-3 items-start">
+                    <div className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0 mt-[7px]" />
+                    <div className="flex-1">
+                      <span className="text-[15px] text-gray-900 leading-relaxed font-medium">
+                        {item.line}
                       </span>
+                      <div
+                        className="overflow-hidden transition-all duration-300"
+                        style={{
+                          maxHeight: expanded === i ? 100 : 0,
+                          opacity: expanded === i ? 1 : 0,
+                          marginTop: expanded === i ? 6 : 0,
+                        }}
+                      >
+                        <span className="text-sm text-emerald-600 leading-relaxed">
+                          {item.sub}
+                        </span>
+                      </div>
+                    </div>
+                    <div
+                      className="text-gray-400 flex-shrink-0 mt-0.5 transition-transform duration-200"
+                      style={{ transform: expanded === i ? "rotate(45deg)" : "rotate(0deg)" }}
+                    >
+                      <Plus className="w-4 h-4" />
                     </div>
                   </div>
-                  <div
-                    className="text-gray-600 text-lg flex-shrink-0 mt-0.5 transition-transform duration-200"
-                    style={{ transform: expanded === i ? "rotate(45deg)" : "rotate(0deg)" }}
-                  >
-                    <Plus className="w-4 h-4" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="text-center mb-16">
+            <div className="w-8 h-px mx-auto mb-5 bg-emerald-400 opacity-60" />
+            <p className="font-serif text-2xl md:text-[26px] text-gray-900 leading-tight tracking-tight">
+              Knowing why is half the battle.
+              <br /><span className="text-emerald-600">Grunt fights the other half too.</span>
+            </p>
+          </div>
+
+          <div>
+            <div className="flex items-center gap-3 mb-5">
+              <span className="text-xs font-semibold text-gray-900 uppercase tracking-widest">
+                Then Grunt fixes it
+              </span>
+              <div className="flex-1 h-px bg-gray-300" />
+            </div>
+
+            <div className="space-y-3">
+              {fixSteps.map((step, i) => (
+                <div
+                  key={i}
+                  className="flex gap-4 p-4 bg-white rounded-xl border border-gray-200 items-start shadow-sm"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-gray-900 flex items-center justify-center text-sm font-semibold text-white flex-shrink-0">
+                    {i + 1}
+                  </div>
+                  <div>
+                    <div className="text-[15px] font-semibold text-gray-900 mb-0.5">{step.label}</div>
+                    <div className="text-sm text-gray-500 leading-relaxed">{step.detail}</div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="text-center mb-14">
-          <div className="w-8 h-px mx-auto mb-5 opacity-40" style={{ background: ORANGE }} />
-          <p className="text-[22px] font-bold text-white leading-tight tracking-tight">
-            Knowing why is half the battle.
-            <br /><span style={{ color: ORANGE }}>Grunt fights the other half too.</span>
-          </p>
-        </div>
-
-        <div>
-          <div className="flex items-center gap-3 mb-5">
-            <span className="text-[11px] font-bold uppercase tracking-[2px] font-mono" style={{ color: YELLOW }}>
-              Then Grunt fixes it
-            </span>
-            <div className="flex-1 h-px" style={{ background: `linear-gradient(90deg, ${YELLOW}33, transparent)` }} />
-          </div>
-
-          <div className="grid gap-2.5">
-            {fixSteps.map((step, i) => (
-              <div
-                key={i}
-                className="flex gap-4 p-4 rounded-xl items-start"
-                style={{
-                  background: "rgba(247, 206, 70, 0.03)",
-                  border: "1px solid rgba(247, 206, 70, 0.08)",
-                }}
-              >
-                <div
-                  className="w-7 h-7 rounded-lg flex items-center justify-center text-[13px] font-bold flex-shrink-0 font-mono"
-                  style={{
-                    background: `linear-gradient(135deg, ${ORANGE}, ${YELLOW})`,
-                    color: "#0D0D0D",
-                  }}
-                >
-                  {i + 1}
-                </div>
-                <div>
-                  <div className="text-[15px] font-semibold text-gray-200 mb-0.5">{step.label}</div>
-                  <div className="text-[13px] text-gray-500 leading-relaxed font-light">{step.detail}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-7 p-5 bg-white/[0.02] rounded-[14px] border border-white/[0.05] grid grid-cols-[1fr_auto_1fr] gap-5 items-center">
-            <div className="text-center">
-              <div className="text-[11px] text-gray-600 uppercase tracking-[1.5px] font-mono mb-1.5">
-                The old way
-              </div>
-              <div className="text-2xl font-bold text-gray-700 font-mono">$5k-$20k</div>
-              <div className="text-xs text-gray-600 mt-1">per month, results in 4-8 weeks</div>
+              ))}
             </div>
-            <div className="w-px h-14 bg-white/[0.06]" />
-            <div className="text-center">
-              <div className="text-[11px] uppercase tracking-[1.5px] font-mono font-bold mb-1.5" style={{ color: ORANGE }}>
-                With Grunt
+
+            <div className="mt-8 p-6 bg-white rounded-2xl border border-gray-200 shadow-sm grid grid-cols-[1fr_auto_1fr] gap-5 items-center">
+              <div className="text-center">
+                <div className="text-xs text-gray-400 uppercase tracking-widest mb-2">
+                  The old way
+                </div>
+                <div className="text-2xl font-bold text-gray-300 font-serif">$5k-$20k</div>
+                <div className="text-xs text-gray-400 mt-1">per month, results in 4-8 weeks</div>
               </div>
-              <div className="text-2xl font-bold font-mono" style={{ color: ORANGE }}>Seconds</div>
-              <div className="text-xs text-gray-500 mt-1">from diagnosis to deployed fix</div>
+              <div className="w-px h-14 bg-gray-200" />
+              <div className="text-center">
+                <div className="text-xs text-emerald-600 uppercase tracking-widest font-semibold mb-2">
+                  With Grunt
+                </div>
+                <div className="text-2xl font-bold text-gray-900 font-serif">Seconds</div>
+                <div className="text-xs text-gray-500 mt-1">from diagnosis to deployed fix</div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="text-center mt-14">
-          <a href="https://app.getgrunt.co/sign-up">
+          <div className="text-center mt-14">
             <Button
-              className="rounded-xl px-11 py-4 h-auto text-base font-bold text-[#0D0D0D] hover:scale-[1.02] transition-all duration-200 hover:shadow-[0_8px_32px_rgba(232,152,62,0.3)]"
-              style={{ background: `linear-gradient(135deg, ${ORANGE}, ${YELLOW})` }}
+              size="lg"
+              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-10"
             >
               Stop guessing. Start fixing.
+              <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
-          </a>
-          <p className="text-[13px] text-gray-600 mt-3.5 font-light">
-            Free to install · First diagnosis in minutes
-          </p>
-        </div>
+            <p className="text-sm text-gray-400 mt-4">
+              Free to install · First diagnosis in minutes
+            </p>
+          </div>
 
-      </div>
+        </div>
+      </section>
 
       <FooterGeneral />
     </div>
