@@ -507,7 +507,7 @@ function AccessControlMockups() {
         </div>
       </div>
 
-      <div className="absolute bg-white rounded-2xl border border-gray-200/80 shadow-[0_20px_60px_rgb(0,0,0,0.12)] overflow-hidden" style={{ width: '65%', zIndex: 10, bottom: 0, right: -8 }}>
+      <div className="absolute bg-white/80 backdrop-blur-sm rounded-2xl border border-gray-200/80 shadow-[0_8px_30px_rgb(0,0,0,0.06)] overflow-hidden" style={{ width: '65%', zIndex: 10, bottom: 0, right: -8 }}>
         <div className="px-3.5 py-2 flex items-center justify-between border-b border-gray-100/80">
           <div className="flex items-center gap-2">
             <div className="w-5 h-5 rounded-md bg-blue-500/10 flex items-center justify-center">
