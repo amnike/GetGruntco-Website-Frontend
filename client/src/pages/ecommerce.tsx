@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, Shield, Lock, Mail, MessageSquare, FileText, ShieldCheck } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
@@ -926,7 +927,7 @@ export default function Ecommerce() {
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">Common Questions</h2>
             <p className="text-gray-600">Everything you need to know about Grunt AI.</p>
           </div>
-          <div className="space-y-6">
+          <Accordion type="single" collapsible className="w-full">
             {[
               {
                 q: "How does the AI access my store?",
@@ -950,15 +951,19 @@ export default function Ecommerce() {
               },
               {
                 q: "Is my customer data safe?",
-                a: "Completely. Grunt analyzes anonymized behavior patterns (hovers, scrolls, hesitations). we don't store PII or sensitive payment information."
+                a: "Completely. Grunt analyzes anonymized behavior patterns (hovers, scrolls, hesitations). We don't store PII or sensitive payment information."
               }
             ].map((faq, i) => (
-              <div key={i} className="border-b border-gray-100 pb-6">
-                <h3 className="text-lg font-medium text-gray-900 mb-2">{faq.q}</h3>
-                <p className="text-gray-600 leading-relaxed">{faq.a}</p>
-              </div>
+              <AccordionItem key={i} value={`faq-${i}`} className="border-b border-gray-200">
+                <AccordionTrigger className="text-lg font-medium text-gray-900 hover:no-underline py-5">
+                  {faq.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-gray-600 leading-relaxed text-base">
+                  {faq.a}
+                </AccordionContent>
+              </AccordionItem>
             ))}
-          </div>
+          </Accordion>
         </div>
       </section>
 
