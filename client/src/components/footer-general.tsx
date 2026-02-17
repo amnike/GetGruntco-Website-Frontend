@@ -1,8 +1,8 @@
 import { useLanguage } from "@/hooks/use-language";
-import { MessageSquare } from "lucide-react";
 import { Link } from "wouter";
 import { ConsultationModal } from "@/components/consultation-modal";
 import { RegionSwitcher } from "@/components/region-switcher";
+import brandMark from "@/assets/ui-element.png";
 
 interface FooterProps {
   onScrollToIntegrations?: () => void;
@@ -27,14 +27,16 @@ export function FooterGeneral({
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
-            <div className="flex items-center space-x-2 sm:space-x-3 mb-4 sm:mb-6">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center">
-                <MessageSquare className="text-white w-4 h-4 sm:w-6 sm:h-6" />
-              </div>
-              <span className="text-lg sm:text-xl font-bold">Grunt AI</span>
+            <div className="mb-4 sm:mb-6">
+              <div
+                className="h-10 sm:h-12 w-[160px] sm:w-[200px] bg-contain bg-no-repeat bg-left brightness-0 invert"
+                style={{ backgroundImage: `url(${brandMark})` }}
+                role="img"
+                aria-label="Grunt AI"
+              />
             </div>
             <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
-              AI tools to help your business grow.
+              We ❤️ helping stores sell!
             </p>
           </div>
 
@@ -43,18 +45,23 @@ export function FooterGeneral({
             <h3 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">Solutions</h3>
             <ul className="space-y-2 sm:space-y-3">
               <li>
-                <Link href="/real-estate" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
-                  Real Estate
+                <Link href="/the-difference" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  The Difference
                 </Link>
               </li>
               <li>
-                <Link href="/health-care" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
-                  Healthcare
+                <Link href="/why-grunt" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  Why Grunt
                 </Link>
               </li>
               <li>
-                <Link href="/assistant" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
-                  Internal Assistant
+                <Link href="/how-it-works" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  How It Works
+                </Link>
+              </li>
+              <li>
+                <Link href="/pricing" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  Pricing
                 </Link>
               </li>
             </ul>
@@ -65,8 +72,8 @@ export function FooterGeneral({
             <h3 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">Resources</h3>
             <ul className="space-y-2 sm:space-y-3">
               <li>
-                <Link href="/founder" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
-                  Founders Story
+                <Link href="/tools" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  Free Tools
                 </Link>
               </li>
               <li>
@@ -75,16 +82,12 @@ export function FooterGeneral({
                 </Link>
               </li>
               <li>
-                <Link href="/integrations" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
-                  Integrations
-                </Link>
-              </li>
-              <li>
-                <ConsultationModal>
-                  <button className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200 text-left">
-                    Schedule Demo
-                  </button>
-                </ConsultationModal>
+                <a
+                  href="https://app.getgrunt.co/"
+                  className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
+                >
+                  Login
+                </a>
               </li>
             </ul>
           </div>
