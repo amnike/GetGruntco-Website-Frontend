@@ -1024,8 +1024,8 @@ export default function WhatWeSeeV2() {
             BEHAVIORAL INTELLIGENCE — PATENT PENDING
           </div>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
-            Your visitors are telling you
-            <span className="block text-gray-400 italic mt-1">exactly why they don't buy.</span>
+            Not sure why customers
+            <span className="block text-gray-400 italic mt-1">are leaving without buying?</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed mb-4">
             Not with words. Not with surveys. With the way they move, pause, hesitate, and leave. Every pixel of cursor movement is a sentence. Every scroll pattern is a paragraph. Every exit is a confession.
