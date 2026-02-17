@@ -934,16 +934,12 @@ export default function Ecommerce() {
                 a: "Grunt connects via a simple script tag or native app integrations. It uses secure API credentials with specific, limited permissions that you control at all times."
               },
               {
-                q: "Will it slow down my site's performance?",
-                a: "No. Our script is ultra-lightweight (under 10kb) and loads asynchronously, meaning it never interferes with your page load speed or customer experience."
+                q: "Which platforms do you support?",
+                a: "We work with all major e-commerce platforms including Shopify, WooCommerce, Magento, and BigCommerce — plus any custom-built store."
               },
               {
                 q: "Do I really have to approve every change?",
                 a: "For your comfort, you can approve every change before it goes live. But if you prefer, you can set your agent to fully autonomous mode and let it handle everything on its own."
-              },
-              {
-                q: "What platforms do you support?",
-                a: "We work with all major e-commerce platforms including Shopify, WooCommerce, Magento, and BigCommerce — plus any custom-built store."
               },
               {
                 q: "How soon will I see a conversion lift?",
