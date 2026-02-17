@@ -1054,7 +1054,8 @@ export default function Ecommerce() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
-              From "it's not converting" to "here's exactly why"
+              It's easy to set up.
+              <span className="block text-gray-400 italic mt-1">Seriously, just 4 steps.</span>
             </h2>
           </div>
 
