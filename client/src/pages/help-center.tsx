@@ -931,7 +931,7 @@ const helpCategories: HelpCategory[] = [
         title: "I'm getting like 500 visitors a day but barely any sales, will this actually help?",
         subtitle: "Asked by @shopify_sarah",
         readTime: "2 min",
-        postedAt: "Jun 2025",
+        postedAt: "9:12 AM, Jun 3, 2025",
         content: [
           {
             type: "text",
@@ -952,7 +952,7 @@ const helpCategories: HelpCategory[] = [
         title: "My developer spent $3,000 on my theme. I dont want anything messing it up",
         subtitle: "Asked by Priya Mehta",
         readTime: "2 min",
-        postedAt: "Jun 2025",
+        postedAt: "2:47 PM, Jun 11, 2025",
         content: [
           {
             type: "text",
@@ -979,7 +979,7 @@ const helpCategories: HelpCategory[] = [
         title: "I already use Hotjar and Google Analytics. Why do I need another tool?",
         subtitle: "Asked by Carlos Gutierrez",
         readTime: "2 min",
-        postedAt: "Jun 2025",
+        postedAt: "7:23 PM, Jun 19, 2025",
         content: [
           {
             type: "text",
@@ -1004,7 +1004,7 @@ const helpCategories: HelpCategory[] = [
         title: "What if Grunt makes a change and my conversion rate drops?",
         subtitle: "Asked by TheCandleGuy",
         readTime: "1 min",
-        postedAt: "Jul 2025",
+        postedAt: "11:05 AM, Jul 2, 2025",
         content: [
           {
             type: "text",
@@ -1025,7 +1025,7 @@ const helpCategories: HelpCategory[] = [
         title: "can i use this if my store is ugly lol",
         subtitle: "Asked by @vibes_only_shop",
         readTime: "1 min",
-        postedAt: "Jul 2025",
+        postedAt: "4:38 PM, Jul 9, 2025",
         content: [
           {
             type: "text",
@@ -1046,7 +1046,7 @@ const helpCategories: HelpCategory[] = [
         title: "How is this different from hiring a CRO agency?",
         subtitle: "Asked by Amara Okafor",
         readTime: "2 min",
-        postedAt: "Jul 2025",
+        postedAt: "8:51 AM, Jul 17, 2025",
         content: [
           {
             type: "text",
@@ -1067,7 +1067,7 @@ const helpCategories: HelpCategory[] = [
         title: "Do I need wifi for this",
         subtitle: "Asked by Nana Kwame",
         readTime: "1 min",
-        postedAt: "Jul 2025",
+        postedAt: "1:14 PM, Jul 28, 2025",
         content: [
           {
             type: "text",
@@ -1084,7 +1084,7 @@ const helpCategories: HelpCategory[] = [
         title: "I sell handmade jewelry and my avg order is like $35. Is the Pro plan even worth it for me?",
         subtitle: "Asked by mama_bee_store",
         readTime: "2 min",
-        postedAt: "Aug 2025",
+        postedAt: "6:42 AM, Aug 4, 2025",
         content: [
           {
             type: "text",
@@ -1105,7 +1105,7 @@ const helpCategories: HelpCategory[] = [
         title: "I tried like 5 conversion tools and nothing worked. Why would this be different?",
         subtitle: "Asked by Kenji Watanabe",
         readTime: "2 min",
-        postedAt: "Aug 2025",
+        postedAt: "3:19 PM, Aug 8, 2025",
         content: [
           {
             type: "text",
@@ -1126,7 +1126,7 @@ const helpCategories: HelpCategory[] = [
         title: "Does Grunt work during Black Friday / high traffic events?",
         subtitle: "Asked by @bfcm_ready_2026",
         readTime: "1 min",
-        postedAt: "Aug 2025",
+        postedAt: "10:33 PM, Aug 13, 2025",
         content: [
           {
             type: "text",
@@ -1147,7 +1147,7 @@ const helpCategories: HelpCategory[] = [
         title: "what if grunt deletes my whole store",
         subtitle: "Asked by @anxious_entrepreneur",
         readTime: "1 min",
-        postedAt: "Aug 2025",
+        postedAt: "7:56 AM, Aug 18, 2025",
         content: [
           {
             type: "text",
@@ -1164,7 +1164,7 @@ const helpCategories: HelpCategory[] = [
         title: "Im on Shopify Basic plan, does this work or do I need Plus?",
         subtitle: "Asked by Fatima Al-Rashid",
         readTime: "1 min",
-        postedAt: "Aug 2025",
+        postedAt: "12:27 PM, Aug 22, 2025",
         content: [
           {
             type: "text",
@@ -1181,7 +1181,7 @@ const helpCategories: HelpCategory[] = [
         title: "Can I use Grunt on multiple stores?",
         subtitle: "Asked by Wei Chen",
         readTime: "1 min",
-        postedAt: "Aug 2025",
+        postedAt: "5:41 PM, Aug 28, 2025",
         content: [
           {
             type: "text",
@@ -1198,7 +1198,7 @@ const helpCategories: HelpCategory[] = [
         title: "I run a food delivery service on shopify, not a regular store. will grunt still work?",
         subtitle: "Asked by Diego Morales",
         readTime: "1 min",
-        postedAt: "Sep 2025",
+        postedAt: "9:08 AM, Sep 1, 2025",
         content: [
           {
             type: "text",
@@ -1215,7 +1215,7 @@ const helpCategories: HelpCategory[] = [
         title: "does this slow down my site at all?? my pagespeed score is already trash",
         subtitle: "Asked by @speed_freak_dev",
         readTime: "1 min",
-        postedAt: "Sep 2025",
+        postedAt: "11:52 PM, Sep 5, 2025",
         content: [
           {
             type: "text",
@@ -1232,7 +1232,7 @@ const helpCategories: HelpCategory[] = [
         title: "How do I know Grunt isn't just making random changes to my store?",
         subtitle: "Asked by Oluwaseun Adeyemi",
         readTime: "2 min",
-        postedAt: "Sep 2025",
+        postedAt: "2:15 PM, Sep 10, 2025",
         content: [
           {
             type: "text",
@@ -1249,7 +1249,7 @@ const helpCategories: HelpCategory[] = [
         title: "whats the difference between the free and pro plan exactly",
         subtitle: "Asked by @just_starting_out",
         readTime: "2 min",
-        postedAt: "Sep 2025",
+        postedAt: "8:03 AM, Sep 14, 2025",
         content: [
           {
             type: "text",
@@ -1274,7 +1274,7 @@ const helpCategories: HelpCategory[] = [
         title: "My store gets traffic mostly from Instagram and TikTok. Does that matter?",
         subtitle: "Asked by Jihyun Park",
         readTime: "1 min",
-        postedAt: "Sep 2025",
+        postedAt: "4:29 PM, Sep 17, 2025",
         content: [
           {
             type: "text",
@@ -1295,7 +1295,7 @@ const helpCategories: HelpCategory[] = [
         title: "I'm not tech savvy at all. Is this going to be confusing?",
         subtitle: "Asked by Margaret O'Brien",
         readTime: "1 min",
-        postedAt: "Sep 2025",
+        postedAt: "10:47 AM, Sep 21, 2025",
         content: [
           {
             type: "text",
@@ -1316,7 +1316,7 @@ const helpCategories: HelpCategory[] = [
         title: "I only sell one product. Is Grunt still worth it?",
         subtitle: "Asked by @single_product_life",
         readTime: "1 min",
-        postedAt: "Sep 2025",
+        postedAt: "6:34 PM, Sep 26, 2025",
         content: [
           {
             type: "text",
@@ -1337,7 +1337,7 @@ const helpCategories: HelpCategory[] = [
         title: "is there a way to see what grunt changed before it goes live??",
         subtitle: "Asked by Tomoko Hayashi",
         readTime: "1 min",
-        postedAt: "Oct 2025",
+        postedAt: "1:18 AM, Oct 1, 2025",
         content: [
           {
             type: "text",
@@ -1354,7 +1354,7 @@ const helpCategories: HelpCategory[] = [
         title: "does grunt work with headless shopify or hydrogen stores",
         subtitle: "Asked by @dev_marcus",
         readTime: "1 min",
-        postedAt: "Oct 2025",
+        postedAt: "3:52 PM, Oct 4, 2025",
         content: [
           {
             type: "text",
@@ -1371,7 +1371,7 @@ const helpCategories: HelpCategory[] = [
         title: "what happens if I change my theme while grunt is running",
         subtitle: "Asked by Aisha Mohammed",
         readTime: "1 min",
-        postedAt: "Oct 2025",
+        postedAt: "9:41 AM, Oct 8, 2025",
         content: [
           {
             type: "text",
@@ -1388,7 +1388,7 @@ const helpCategories: HelpCategory[] = [
         title: "Can grunt help me with my bounce rate? its like 80% and im losing my mind",
         subtitle: "Asked by @bounce_rate_nightmare",
         readTime: "2 min",
-        postedAt: "Oct 2025",
+        postedAt: "7:13 PM, Oct 12, 2025",
         content: [
           {
             type: "text",
@@ -1409,7 +1409,7 @@ const helpCategories: HelpCategory[] = [
         title: "Does this comply with GDPR? I sell to customers in Europe",
         subtitle: "Asked by Henrik Johansson",
         readTime: "1 min",
-        postedAt: "Oct 2025",
+        postedAt: "11:26 AM, Oct 16, 2025",
         content: [
           {
             type: "text",
@@ -1426,7 +1426,7 @@ const helpCategories: HelpCategory[] = [
         title: "I sell digital products (ebooks and courses). Does grunt work for that or just physical stuff?",
         subtitle: "Asked by Rashida Patel",
         readTime: "1 min",
-        postedAt: "Oct 2025",
+        postedAt: "5:07 PM, Oct 19, 2025",
         content: [
           {
             type: "text",
@@ -1443,7 +1443,7 @@ const helpCategories: HelpCategory[] = [
         title: "my competitor uses some kind of AI optimization tool, is this the same thing as those generic ones",
         subtitle: "Asked by Lucas Fernandez",
         readTime: "2 min",
-        postedAt: "Oct 2025",
+        postedAt: "8:39 AM, Oct 23, 2025",
         content: [
           {
             type: "text",
@@ -1464,7 +1464,7 @@ const helpCategories: HelpCategory[] = [
         title: "how long until I see results? I need sales like yesterday",
         subtitle: "Asked by @desperate_dropshipper",
         readTime: "1 min",
-        postedAt: "Oct 2025",
+        postedAt: "2:54 PM, Oct 29, 2025",
         content: [
           {
             type: "text",
@@ -1481,7 +1481,7 @@ const helpCategories: HelpCategory[] = [
         title: "Will Grunt mess with my Klaviyo popups or my Judge.me reviews?",
         subtitle: "Asked by Sophie Laurent",
         readTime: "1 min",
-        postedAt: "Nov 2025",
+        postedAt: "10:11 AM, Nov 2, 2025",
         content: [
           {
             type: "text",
@@ -1498,7 +1498,7 @@ const helpCategories: HelpCategory[] = [
         title: "I have a custom theme that cost me $8000. Can my developer review what grunt does?",
         subtitle: "Asked by Mohammed Al-Sayed",
         readTime: "1 min",
-        postedAt: "Nov 2025",
+        postedAt: "6:48 PM, Nov 5, 2025",
         content: [
           {
             type: "text",
@@ -1515,7 +1515,7 @@ const helpCategories: HelpCategory[] = [
         title: "I sell plus-size fashion and my audience is really specific. Does grunt understand niche audiences?",
         subtitle: "Asked by @curvyqueenboutique",
         readTime: "2 min",
-        postedAt: "Nov 2025",
+        postedAt: "1:33 AM, Nov 8, 2025",
         content: [
           {
             type: "text",
@@ -1532,7 +1532,7 @@ const helpCategories: HelpCategory[] = [
         title: "ok real talk how is this only $19/mo. whats the catch",
         subtitle: "Asked by @skeptical_sam",
         readTime: "1 min",
-        postedAt: "Nov 2025",
+        postedAt: "4:17 PM, Nov 11, 2025",
         content: [
           {
             type: "text",
@@ -1549,7 +1549,7 @@ const helpCategories: HelpCategory[] = [
         title: "I just launched my store last week and have like 20 visitors a day. Should I wait to install grunt?",
         subtitle: "Asked by Yuki Tanaka",
         readTime: "1 min",
-        postedAt: "Nov 2025",
+        postedAt: "9:52 AM, Nov 14, 2025",
         content: [
           {
             type: "text",
@@ -1566,7 +1566,7 @@ const helpCategories: HelpCategory[] = [
         title: "Can Grunt help with my checkout page or just product pages?",
         subtitle: "Asked by Emeka Nwosu",
         readTime: "1 min",
-        postedAt: "Nov 2025",
+        postedAt: "7:04 PM, Nov 17, 2025",
         content: [
           {
             type: "text",
@@ -1583,7 +1583,7 @@ const helpCategories: HelpCategory[] = [
         title: "ive been burned by apps that are impossible to uninstall cleanly. what happens when I remove grunt",
         subtitle: "Asked by @once_bitten",
         readTime: "1 min",
-        postedAt: "Nov 2025",
+        postedAt: "12:38 PM, Nov 20, 2025",
         content: [
           {
             type: "text",
@@ -1600,7 +1600,7 @@ const helpCategories: HelpCategory[] = [
         title: "Does grunt work with the Dawn theme? Thats what I'm using",
         subtitle: "Asked by Ingrid Svensson",
         readTime: "1 min",
-        postedAt: "Nov 2025",
+        postedAt: "3:21 AM, Nov 23, 2025",
         content: [
           {
             type: "text",
@@ -1613,7 +1613,7 @@ const helpCategories: HelpCategory[] = [
         title: "my store is in spanish. does grunt understand non-english stores?",
         subtitle: "Asked by Valentina Reyes",
         readTime: "1 min",
-        postedAt: "Nov 2025",
+        postedAt: "8:46 PM, Nov 25, 2025",
         content: [
           {
             type: "text",
@@ -1630,7 +1630,7 @@ const helpCategories: HelpCategory[] = [
         title: "What if I already have a really good conversion rate? Like 4%. Can grunt still help?",
         subtitle: "Asked by @already_winning",
         readTime: "1 min",
-        postedAt: "Dec 2025",
+        postedAt: "5:13 AM, Dec 1, 2025",
         content: [
           {
             type: "text",
@@ -1647,7 +1647,7 @@ const helpCategories: HelpCategory[] = [
         title: "can i pause my subscription for a month if sales are slow and i want to save money",
         subtitle: "Asked by @budget_conscious_biz",
         readTime: "1 min",
-        postedAt: "Dec 2025",
+        postedAt: "11:29 AM, Dec 4, 2025",
         content: [
           {
             type: "text",
@@ -1664,7 +1664,7 @@ const helpCategories: HelpCategory[] = [
         title: "im worried grunt will make my store look generic. i spent alot of time on my branding",
         subtitle: "Asked by Chiara Bianchi",
         readTime: "2 min",
-        postedAt: "Dec 2025",
+        postedAt: "2:07 PM, Dec 7, 2025",
         content: [
           {
             type: "text",
@@ -1681,7 +1681,7 @@ const helpCategories: HelpCategory[] = [
         title: "How does Grunt compare to Lucky Orange or Crazy Egg?",
         subtitle: "Asked by Raj Krishnamurthy",
         readTime: "2 min",
-        postedAt: "Dec 2025",
+        postedAt: "10:43 PM, Dec 10, 2025",
         content: [
           {
             type: "text",
@@ -1702,7 +1702,7 @@ const helpCategories: HelpCategory[] = [
         title: "do you have an affiliate program? I want to reccomend this to my clients",
         subtitle: "Asked by @agency_mike",
         readTime: "1 min",
-        postedAt: "Dec 2025",
+        postedAt: "6:18 AM, Dec 13, 2025",
         content: [
           {
             type: "text",
@@ -1719,7 +1719,7 @@ const helpCategories: HelpCategory[] = [
         title: "Can grunt fix my mobile conversion rate? its way worse than desktop",
         subtitle: "Asked by @mobile_first_maria",
         readTime: "2 min",
-        postedAt: "Dec 2025",
+        postedAt: "4:51 PM, Dec 16, 2025",
         content: [
           {
             type: "text",
@@ -1740,7 +1740,7 @@ const helpCategories: HelpCategory[] = [
         title: "I sell CBD products. Are there any restrictions?",
         subtitle: "Asked by @green_leaf_wellness",
         readTime: "1 min",
-        postedAt: "Dec 2025",
+        postedAt: "9:37 AM, Dec 19, 2025",
         content: [
           {
             type: "text",
@@ -1757,7 +1757,7 @@ const helpCategories: HelpCategory[] = [
         title: "My store has like 5000 products. Can grunt handle that?",
         subtitle: "Asked by Sanjay Gupta",
         readTime: "1 min",
-        postedAt: "Dec 2025",
+        postedAt: "1:04 PM, Dec 22, 2025",
         content: [
           {
             type: "text",
@@ -1774,7 +1774,7 @@ const helpCategories: HelpCategory[] = [
         title: "is there a free trial for the Max plan or do I just have to go for it",
         subtitle: "Asked by @bigdreams_smallbudget",
         readTime: "1 min",
-        postedAt: "Dec 2025",
+        postedAt: "7:49 PM, Dec 25, 2025",
         content: [
           {
             type: "text",
@@ -1791,7 +1791,7 @@ const helpCategories: HelpCategory[] = [
         title: "What data does grunt collect about my customers? I dont want to violate anyones privacy",
         subtitle: "Asked by Anna Kowalski",
         readTime: "2 min",
-        postedAt: "Dec 2025",
+        postedAt: "3:26 AM, Dec 29, 2025",
         content: [
           {
             type: "text",
@@ -1820,7 +1820,7 @@ const helpCategories: HelpCategory[] = [
         title: "I have a subscription box store. Does grunt help with recurring purchase flows?",
         subtitle: "Asked by @boxoftheMonth_co",
         readTime: "1 min",
-        postedAt: "Jan 2026",
+        postedAt: "8:14 AM, Jan 2, 2026",
         content: [
           {
             type: "text",
@@ -1837,7 +1837,7 @@ const helpCategories: HelpCategory[] = [
         title: "can grunt tell me where my customers are coming from? like which country?",
         subtitle: "Asked by Mei Lin",
         readTime: "1 min",
-        postedAt: "Jan 2026",
+        postedAt: "12:53 PM, Jan 4, 2026",
         content: [
           {
             type: "text",
@@ -1854,7 +1854,7 @@ const helpCategories: HelpCategory[] = [
         title: "What if grunt and my developer make changes at the same time?",
         subtitle: "Asked by @overthinking_it_probably",
         readTime: "1 min",
-        postedAt: "Jan 2026",
+        postedAt: "5:37 PM, Jan 7, 2026",
         content: [
           {
             type: "text",
@@ -1871,7 +1871,7 @@ const helpCategories: HelpCategory[] = [
         title: "honestly im just looking for something that will increase my add to cart rate. can grunt do that specifically?",
         subtitle: "Asked by Tariq Hassan",
         readTime: "1 min",
-        postedAt: "Jan 2026",
+        postedAt: "10:22 AM, Jan 9, 2026",
         content: [
           {
             type: "text",
@@ -1888,7 +1888,7 @@ const helpCategories: HelpCategory[] = [
         title: "We're a B2B store selling wholesale. Does grunt make sense for B2B?",
         subtitle: "Asked by Katarina Novak",
         readTime: "2 min",
-        postedAt: "Jan 2026",
+        postedAt: "2:48 PM, Jan 12, 2026",
         content: [
           {
             type: "text",
@@ -1905,7 +1905,7 @@ const helpCategories: HelpCategory[] = [
         title: "does this work on shopify POS or just online stores",
         subtitle: "Asked by @retail_and_online",
         readTime: "1 min",
-        postedAt: "Jan 2026",
+        postedAt: "7:01 AM, Jan 14, 2026",
         content: [
           {
             type: "text",
@@ -1922,7 +1922,7 @@ const helpCategories: HelpCategory[] = [
         title: "Can I use grunt if I have a password-protected store thats not launched yet?",
         subtitle: "Asked by @prelaunch_jitters",
         readTime: "1 min",
-        postedAt: "Jan 2026",
+        postedAt: "11:39 PM, Jan 17, 2026",
         content: [
           {
             type: "text",
@@ -1939,7 +1939,7 @@ const helpCategories: HelpCategory[] = [
         title: "my theme developer said third party apps are bad and I shouldnt install anything. is he right?",
         subtitle: "Asked by @confused_store_owner",
         readTime: "2 min",
-        postedAt: "Jan 2026",
+        postedAt: "4:16 PM, Jan 20, 2026",
         content: [
           {
             type: "text",
@@ -1960,7 +1960,7 @@ const helpCategories: HelpCategory[] = [
         title: "how does the A/B testing work on the Max plan",
         subtitle: "Asked by Dr. James Chen",
         readTime: "2 min",
-        postedAt: "Jan 2026",
+        postedAt: "9:53 AM, Jan 23, 2026",
         content: [
           {
             type: "text",
@@ -1977,7 +1977,7 @@ const helpCategories: HelpCategory[] = [
         title: "I run a dropshipping store. Alot of people say those are harder to convert. Can grunt help?",
         subtitle: "Asked by @dropship_dynasty",
         readTime: "2 min",
-        postedAt: "Jan 2026",
+        postedAt: "6:27 PM, Jan 26, 2026",
         content: [
           {
             type: "text",
@@ -1994,7 +1994,7 @@ const helpCategories: HelpCategory[] = [
         title: "What happens to my store if Grunt goes down or has an outage?",
         subtitle: "Asked by Olga Petrova",
         readTime: "1 min",
-        postedAt: "Jan 2026",
+        postedAt: "1:42 PM, Jan 29, 2026",
         content: [
           {
             type: "text",
@@ -2011,7 +2011,7 @@ const helpCategories: HelpCategory[] = [
         title: "im a shopify developer and a client asked me about this. is it legit from a technical standpoint?",
         subtitle: "Asked by @dev_sarah_codes",
         readTime: "2 min",
-        postedAt: "Feb 2026",
+        postedAt: "8:35 AM, Feb 1, 2026",
         content: [
           {
             type: "text",
@@ -2032,7 +2032,7 @@ const helpCategories: HelpCategory[] = [
         title: "can grunt help if my problem is that nobody is finding my store in the first place? like SEO stuff",
         subtitle: "Asked by @where_are_my_customers",
         readTime: "1 min",
-        postedAt: "Feb 2026",
+        postedAt: "3:09 PM, Feb 3, 2026",
         content: [
           {
             type: "text",
@@ -2049,7 +2049,7 @@ const helpCategories: HelpCategory[] = [
         title: "Is there a Shopify Plus only feature or does everyone get the same stuff",
         subtitle: "Asked by Christina Mueller",
         readTime: "1 min",
-        postedAt: "Feb 2026",
+        postedAt: "10:57 AM, Feb 5, 2026",
         content: [
           {
             type: "text",
@@ -2066,7 +2066,7 @@ const helpCategories: HelpCategory[] = [
         title: "do u guys have customer support or am i just on my own if something breaks",
         subtitle: "Asked by @no_patience_nancy",
         readTime: "1 min",
-        postedAt: "Feb 2026",
+        postedAt: "5:23 PM, Feb 7, 2026",
         content: [
           {
             type: "text",
@@ -2083,7 +2083,7 @@ const helpCategories: HelpCategory[] = [
         title: "My products are expensive ($500+). Does grunt work differently for high-ticket items?",
         subtitle: "Asked by Alessandro Rossi",
         readTime: "2 min",
-        postedAt: "Feb 2026",
+        postedAt: "7:44 AM, Feb 9, 2026",
         content: [
           {
             type: "text",
@@ -2104,7 +2104,7 @@ const helpCategories: HelpCategory[] = [
         title: "ive seen other tools that say they use AI to optimize stores. How do i know grunt isnt just chatgpt writing my product descriptions",
         subtitle: "Asked by @ai_skeptic_2026",
         readTime: "2 min",
-        postedAt: "Feb 2026",
+        postedAt: "2:16 PM, Feb 11, 2026",
         content: [
           {
             type: "text",
@@ -2125,7 +2125,7 @@ const helpCategories: HelpCategory[] = [
         title: "Can I choose which pages grunt monitors? I only care about my homepage and product pages",
         subtitle: "Asked by Hyun-ji Kim",
         readTime: "1 min",
-        postedAt: "Feb 2026",
+        postedAt: "9:31 AM, Feb 13, 2026",
         content: [
           {
             type: "text",
@@ -2142,7 +2142,7 @@ const helpCategories: HelpCategory[] = [
         title: "my friend said grunt made his store look completly different. is that true??",
         subtitle: "Asked by @worried_wendy",
         readTime: "1 min",
-        postedAt: "Feb 2026",
+        postedAt: "6:08 PM, Feb 15, 2026",
         content: [
           {
             type: "text",
@@ -2159,7 +2159,7 @@ const helpCategories: HelpCategory[] = [
         title: "I want to install grunt but my business partner is nervous about giving app permissions. What exactly does grunt access?",
         subtitle: "Asked by Adebayo & Funmi",
         readTime: "2 min",
-        postedAt: "Feb 2026",
+        postedAt: "11:47 AM, Feb 16, 2026",
         content: [
           {
             type: "text",
