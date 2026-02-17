@@ -1,215 +1,228 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
-import { MessageSquare, ArrowLeft } from "lucide-react";
+import { Navbar } from "@/components/navbar-general";
+import { FooterGeneral } from "@/components/footer-general";
 
 export default function Terms() {
   useEffect(() => {
-    document.title = "Grunt AI - Terms of Service";
+    document.title = "Grunt - Terms of Service";
     window.scrollTo(0, 0);
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <Link href="/" className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-primary rounded-xl flex items-center justify-center">
-                <MessageSquare className="text-white w-4 h-4" />
-              </div>
-              <span className="text-lg font-bold text-gray-900">Grunt AI</span>
-            </Link>
-            <Link href="/" className="flex items-center text-gray-600 hover:text-gray-900 transition-colors" data-testid="link-back-home">
-              <ArrowLeft className="w-4 h-4 mr-1" />
-              <span className="text-sm">Back to Home</span>
-            </Link>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-[#f8f6f1]">
+      <Navbar />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 sm:p-12">
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2" data-testid="text-page-title">Terms of Service</h1>
-          <p className="text-gray-500 mb-8">Last updated: November 29, 2025</p>
+      <main className="pt-28 sm:pt-32 pb-16 px-4 sm:px-8">
+        <div className="max-w-3xl mx-auto">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 sm:p-12">
+            <h1 className="font-serif text-3xl sm:text-4xl text-gray-900 mb-2">Terms of Service</h1>
+            <p className="text-gray-500 mb-10">Last updated: February 17, 2026</p>
 
-          <div className="prose prose-gray max-w-none">
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">1. Acceptance of Terms</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                Welcome to Sales AI by Grunt. These Terms of Service ("Terms") govern your access to and use of our AI-powered sales agent platform, website, and related services (collectively, the "Services"). By accessing or using our Services, you agree to be bound by these Terms.
-              </p>
-              <p className="text-gray-600 leading-relaxed">
-                If you are using our Services on behalf of an organization, you represent and warrant that you have the authority to bind that organization to these Terms, and "you" refers to both you individually and that organization.
-              </p>
-            </section>
+            <div className="space-y-10 text-gray-600 leading-relaxed">
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">1. Acceptance of Terms</h2>
+                <p className="mb-4">
+                  These Terms of Service ("Terms") govern your use of the Grunt conversion intelligence platform, website, and related services (the "Services"). By creating an account or using Grunt, you agree to these Terms.
+                </p>
+                <p>
+                  If you are using Grunt on behalf of a business, you confirm that you have authority to bind that business to these Terms.
+                </p>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">2. Description of Services</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                Sales AI by Grunt provides an AI-powered platform that enables businesses to automate customer interactions across multiple messaging platforms including WhatsApp, Facebook Messenger, Instagram, SMS, and other communication channels. Our Services include:
-              </p>
-              <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                <li>AI-powered sales and customer service agents</li>
-                <li>Multi-platform messaging integration</li>
-                <li>Automated lead qualification and booking</li>
-                <li>Analytics and reporting tools</li>
-                <li>CRM and third-party integrations</li>
-              </ul>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">2. What Grunt Does</h2>
+                <p className="mb-4">
+                  Grunt is a conversion intelligence platform for e-commerce stores. Our Services include:
+                </p>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li>Behavioral analysis of anonymous visitor interactions on your store</li>
+                  <li>Automated diagnosis of conversion blockers</li>
+                  <li>Theme template modifications deployed through your platform's official API</li>
+                  <li>One-click rollback on every deployed fix</li>
+                  <li>A/B testing and auto-deployment (on eligible plans)</li>
+                  <li>Conversion reports and behavioral insights</li>
+                </ul>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">3. Account Registration</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                To access certain features of our Services, you must create an account. You agree to:
-              </p>
-              <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                <li>Provide accurate, current, and complete information during registration</li>
-                <li>Maintain and promptly update your account information</li>
-                <li>Maintain the security of your password and accept responsibility for all activities under your account</li>
-                <li>Notify us immediately of any unauthorized use of your account</li>
-              </ul>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">3. Your Account</h2>
+                <p className="mb-4">You agree to:</p>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li>Provide accurate information when creating your account</li>
+                  <li>Keep your login credentials secure</li>
+                  <li>Notify us immediately if you suspect unauthorized access</li>
+                  <li>Be responsible for all activity that occurs under your account</li>
+                </ul>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">4. Subscription and Payment</h2>
-              <h3 className="text-lg font-medium text-gray-800 mb-3">Fees and Billing</h3>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                Our Services are offered on a subscription basis. By subscribing, you agree to pay the fees indicated for your selected plan. Fees are billed in advance on a monthly or annual basis, depending on your subscription plan.
-              </p>
-              <h3 className="text-lg font-medium text-gray-800 mb-3">Automatic Renewal</h3>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                Unless you cancel your subscription before the end of your current billing period, your subscription will automatically renew for the same term at the then-current rate.
-              </p>
-              <h3 className="text-lg font-medium text-gray-800 mb-3">Refunds</h3>
-              <p className="text-gray-600 leading-relaxed">
-                Except as required by law, all fees are non-refundable. If you cancel your subscription, you will have access to the Services until the end of your current billing period.
-              </p>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">4. Plans and Billing</h2>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">5. Acceptable Use</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                You agree not to use our Services to:
-              </p>
-              <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                <li>Violate any applicable laws, regulations, or third-party rights</li>
-                <li>Send unsolicited messages, spam, or promotional content in violation of applicable laws</li>
-                <li>Transmit any malicious code, viruses, or harmful content</li>
-                <li>Attempt to gain unauthorized access to our systems or other users' accounts</li>
-                <li>Interfere with or disrupt the integrity or performance of our Services</li>
-                <li>Collect or harvest user data without proper authorization</li>
-                <li>Use the Services for any fraudulent, deceptive, or illegal purposes</li>
-                <li>Impersonate any person or entity or misrepresent your affiliation</li>
-              </ul>
-            </section>
+                <h3 className="text-lg font-medium text-gray-800 mb-3">Plans</h3>
+                <p className="mb-4">Grunt offers three plans:</p>
+                <ul className="list-disc pl-6 space-y-2 mb-6">
+                  <li><strong>Free:</strong> $0/month. 2 fixes, 1 monitored page. No credit card required.</li>
+                  <li><strong>Pro:</strong> $19/month. 10 fixes, all pages monitored, 24/7 continuous monitoring.</li>
+                  <li><strong>Max:</strong> $199/month. Full suite including A/B testing, auto-deploy, and priority support.</li>
+                </ul>
+                <p className="mb-4">
+                  Pricing may vary by region. Current pricing is always displayed on our <Link href="/pricing" className="text-emerald-600 hover:underline">pricing page</Link>.
+                </p>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">6. Intellectual Property</h2>
-              <h3 className="text-lg font-medium text-gray-800 mb-3">Our Rights</h3>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                The Services, including all content, features, and functionality, are owned by Sales AI by Grunt and are protected by copyright, trademark, and other intellectual property laws. You may not copy, modify, distribute, sell, or lease any part of our Services without our written permission.
-              </p>
-              <h3 className="text-lg font-medium text-gray-800 mb-3">Your Content</h3>
-              <p className="text-gray-600 leading-relaxed">
-                You retain ownership of any content you submit through our Services. By submitting content, you grant us a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, and display that content solely for the purpose of providing our Services.
-              </p>
-            </section>
+                <h3 className="text-lg font-medium text-gray-800 mb-3">Billing</h3>
+                <p className="mb-4">
+                  Paid plans are billed monthly through Stripe. Your subscription automatically renews each month unless you cancel before the next billing date.
+                </p>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">7. Third-Party Integrations</h2>
-              <p className="text-gray-600 leading-relaxed">
-                Our Services integrate with third-party platforms such as WhatsApp, Facebook, Instagram, and others. Your use of these integrations is subject to the terms and policies of those third parties. We are not responsible for the practices or content of third-party services.
-              </p>
-            </section>
+                <h3 className="text-lg font-medium text-gray-800 mb-3">Cancellation</h3>
+                <p className="mb-4">
+                  You can cancel anytime from your dashboard. When you cancel, you keep access until the end of your current billing period. No refunds are issued for partial months.
+                </p>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">8. Data Processing</h2>
-              <p className="text-gray-600 leading-relaxed">
-                When you use our Services, you may provide us with data about your customers and business. You are responsible for ensuring that you have the right to share such data and that your use of our Services complies with all applicable data protection laws. Please review our <Link href="/privacy" className="text-primary hover:underline">Privacy Policy</Link> for more information about how we handle data.
-              </p>
-            </section>
+                <h3 className="text-lg font-medium text-gray-800 mb-3">Free Plan</h3>
+                <p>
+                  The free plan has no time limit. You can use it indefinitely. No credit card is required to start.
+                </p>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">9. Disclaimer of Warranties</h2>
-              <p className="text-gray-600 leading-relaxed">
-                OUR SERVICES ARE PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. TO THE FULLEST EXTENT PERMITTED BY LAW, WE DISCLAIM ALL WARRANTIES, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE SERVICES WILL BE UNINTERRUPTED, ERROR-FREE, OR COMPLETELY SECURE.
-              </p>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">5. Store Access and Permissions</h2>
+                <p className="mb-4">
+                  By connecting your e-commerce store to Grunt, you authorize us to:
+                </p>
+                <ul className="list-disc pl-6 space-y-2 mb-4">
+                  <li>Install a lightweight tracking pixel on your store (under 5KB, loads asynchronously)</li>
+                  <li>Read your theme template files to understand your store's structure</li>
+                  <li>Write modifications to your theme template files to deploy fixes</li>
+                </ul>
+                <p className="mb-4">
+                  You acknowledge that:
+                </p>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li>All fixes are deployed as standard template changes through your platform's official API</li>
+                  <li>A complete backup of your original theme is saved before any modification</li>
+                  <li>Every fix can be rolled back with one click at any time</li>
+                  <li>If you uninstall Grunt, previously deployed fixes remain as standard theme code</li>
+                  <li>Grunt does not access customer data, orders, payments, inventory, or account settings</li>
+                </ul>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">10. Limitation of Liability</h2>
-              <p className="text-gray-600 leading-relaxed">
-                TO THE MAXIMUM EXTENT PERMITTED BY LAW, SALES AI BY GRUNT SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR REVENUES, WHETHER INCURRED DIRECTLY OR INDIRECTLY, OR ANY LOSS OF DATA, USE, GOODWILL, OR OTHER INTANGIBLE LOSSES RESULTING FROM YOUR USE OF OUR SERVICES. OUR TOTAL LIABILITY SHALL NOT EXCEED THE AMOUNT YOU PAID US IN THE TWELVE MONTHS PRECEDING THE CLAIM.
-              </p>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">6. Behavioral Data</h2>
+                <p className="mb-4">
+                  Grunt collects anonymous behavioral data from your store's visitors (cursor patterns, scroll behavior, hover duration, click timing, exit signals). This data:
+                </p>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li>Is fully anonymous and cannot identify individual visitors</li>
+                  <li>Is used solely to diagnose conversion issues and generate fixes for your store</li>
+                  <li>May be used in aggregate to improve Grunt's behavioral intelligence engine</li>
+                  <li>Is never sold to third parties</li>
+                  <li>Is deleted within 30 days of account closure</li>
+                </ul>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">11. Indemnification</h2>
-              <p className="text-gray-600 leading-relaxed">
-                You agree to indemnify, defend, and hold harmless Sales AI by Grunt and its officers, directors, employees, agents, and affiliates from and against any claims, liabilities, damages, losses, and expenses arising out of or in any way connected with your access to or use of our Services, your violation of these Terms, or your violation of any rights of another party.
-              </p>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">7. Patent-Pending Technology</h2>
+                <p>
+                  Grunt's behavioral intelligence technology is patent-pending. You may not reverse-engineer, decompile, or attempt to extract the algorithms, models, or methods used by our platform.
+                </p>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">12. Termination</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                We may terminate or suspend your access to our Services immediately, without prior notice, if you breach these Terms or for any other reason at our sole discretion. Upon termination:
-              </p>
-              <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                <li>Your right to use the Services will immediately cease</li>
-                <li>You must cease all use of the Services</li>
-                <li>We may delete your account and data</li>
-              </ul>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">8. Acceptable Use</h2>
+                <p className="mb-4">You agree not to:</p>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li>Use Grunt to collect personal data about your store's visitors beyond what our platform provides</li>
+                  <li>Attempt to re-identify anonymous behavioral data</li>
+                  <li>Interfere with or disrupt Grunt's services or infrastructure</li>
+                  <li>Use Grunt on stores that sell illegal products or services</li>
+                  <li>Resell or redistribute Grunt's services without written authorization</li>
+                  <li>Misrepresent Grunt's capabilities or results to third parties</li>
+                </ul>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">13. Changes to Terms</h2>
-              <p className="text-gray-600 leading-relaxed">
-                We reserve the right to modify these Terms at any time. If we make material changes, we will notify you by email or by posting a notice on our website. Your continued use of the Services after the effective date of the revised Terms constitutes your acceptance of the changes.
-              </p>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">9. Intellectual Property</h2>
+                <p className="mb-4">
+                  Grunt's platform, behavioral intelligence engine, algorithms, reports, and all related intellectual property belong to us. Your subscription grants you a license to use the Services, not ownership of any part of them.
+                </p>
+                <p>
+                  You retain full ownership of your store, your theme, your content, and any modifications Grunt deploys to your theme. Deployed fixes become part of your store's standard theme code.
+                </p>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">14. Governing Law</h2>
-              <p className="text-gray-600 leading-relaxed">
-                These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which Sales AI by Grunt operates, without regard to its conflict of law provisions.
-              </p>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">10. Disclaimer of Warranties</h2>
+                <p className="uppercase text-sm">
+                  Grunt is provided "as is" and "as available." We do not guarantee specific conversion improvements, revenue increases, or sales results. Results vary based on your store, traffic, products, and market conditions. We disclaim all warranties, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement.
+                </p>
+              </section>
 
-            <section>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">15. Contact Us</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                If you have any questions about these Terms of Service, please contact us:
-              </p>
-              <ul className="list-none text-gray-600 space-y-2">
-                <li><strong>Email:</strong> legal@salesai.grunt.com</li>
-                <li><strong>Website:</strong> <Link href="/" className="text-primary hover:underline">salesai.grunt.com</Link></li>
-              </ul>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">11. Limitation of Liability</h2>
+                <p className="uppercase text-sm">
+                  To the maximum extent permitted by law, Grunt shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, revenue, data, or business opportunities arising from your use of our services. Our total liability shall not exceed the amount you paid us in the twelve months preceding the claim.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">12. Rollback and Fix Safety</h2>
+                <p className="mb-4">
+                  While we design every fix to improve your store's conversion performance, we cannot guarantee that every fix will produce positive results for every store. That's why:
+                </p>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li>Every fix includes one-click rollback</li>
+                  <li>Your original theme is always preserved separately</li>
+                  <li>On applicable plans, A/B testing lets you validate fixes before full deployment</li>
+                  <li>You can review and approve fixes before they go live (on applicable plans)</li>
+                </ul>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">13. Termination</h2>
+                <p className="mb-4">
+                  You can stop using Grunt at any time by uninstalling the app from your store. We may suspend or terminate your account if you violate these Terms.
+                </p>
+                <p>Upon termination:</p>
+                <ul className="list-disc pl-6 space-y-2 mt-3">
+                  <li>Your access to the Grunt dashboard and reports ends</li>
+                  <li>Previously deployed fixes remain on your store as standard theme code</li>
+                  <li>Behavioral data is deleted within 30 days</li>
+                  <li>No refund is issued for the remaining billing period</li>
+                </ul>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">14. Changes to Terms</h2>
+                <p>
+                  We may update these Terms from time to time. Material changes will be communicated via email or through the Grunt dashboard. Continued use of our Services after changes take effect constitutes acceptance.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">15. Governing Law</h2>
+                <p>
+                  These Terms are governed by applicable law in the jurisdiction where Grunt operates, without regard to conflict of law provisions.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">16. Contact</h2>
+                <p className="mb-4">
+                  Questions about these Terms? Reach out:
+                </p>
+                <ul className="list-none space-y-2">
+                  <li><strong>Email:</strong> nick@getgrunt.co</li>
+                  <li><strong>Website:</strong> <Link href="/" className="text-emerald-600 hover:underline">getgrunt.co</Link></li>
+                </ul>
+              </section>
+            </div>
           </div>
         </div>
       </main>
 
-      <footer className="bg-gray-900 text-white py-8">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-primary rounded-xl flex items-center justify-center">
-                <MessageSquare className="text-white w-4 h-4" />
-              </div>
-              <span className="text-lg font-bold">Sales AI</span>
-              <span className="text-sm text-gray-400">by Grunt</span>
-            </div>
-            <div className="flex items-center space-x-6 text-sm text-gray-400">
-              <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-              <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-            </div>
-            <p className="text-sm text-gray-500">
-              © 2025 Sales AI by Grunt. All rights reserved.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <FooterGeneral />
     </div>
   );
 }

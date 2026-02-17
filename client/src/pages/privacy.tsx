@@ -1,185 +1,191 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
-import { MessageSquare, ArrowLeft } from "lucide-react";
+import { Navbar } from "@/components/navbar-general";
+import { FooterGeneral } from "@/components/footer-general";
 
 export default function Privacy() {
   useEffect(() => {
-    document.title = "Grunt AI - Privacy Policy";
+    document.title = "Grunt - Privacy Policy";
     window.scrollTo(0, 0);
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <Link href="/" className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-primary rounded-xl flex items-center justify-center">
-                <MessageSquare className="text-white w-4 h-4" />
-              </div>
-              <span className="text-lg font-bold text-gray-900">Grunt AI</span>
-            </Link>
-            <Link href="/" className="flex items-center text-gray-600 hover:text-gray-900 transition-colors" data-testid="link-back-home">
-              <ArrowLeft className="w-4 h-4 mr-1" />
-              <span className="text-sm">Back to Home</span>
-            </Link>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-[#f8f6f1]">
+      <Navbar />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 sm:p-12">
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2" data-testid="text-page-title">Privacy Policy</h1>
-          <p className="text-gray-500 mb-8">Last updated: November 29, 2025</p>
+      <main className="pt-28 sm:pt-32 pb-16 px-4 sm:px-8">
+        <div className="max-w-3xl mx-auto">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 sm:p-12">
+            <h1 className="font-serif text-3xl sm:text-4xl text-gray-900 mb-2">Privacy Policy</h1>
+            <p className="text-gray-500 mb-10">Last updated: February 17, 2026</p>
 
-          <div className="prose prose-gray max-w-none">
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">1. Introduction</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                Sales AI by Grunt ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our AI-powered sales agent platform and related services.
-              </p>
-              <p className="text-gray-600 leading-relaxed">
-                By accessing or using our services, you agree to this Privacy Policy. If you do not agree with the terms of this policy, please do not access our services.
-              </p>
-            </section>
+            <div className="space-y-10 text-gray-600 leading-relaxed">
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">1. Who We Are</h2>
+                <p className="mb-4">
+                  Grunt ("we," "our," or "us") provides a conversion intelligence platform for e-commerce stores. We analyze anonymous visitor behavior to diagnose conversion blockers and deploy fixes through your e-commerce platform's official APIs.
+                </p>
+                <p>
+                  This Privacy Policy explains what data we collect, how we use it, and your rights. By using Grunt, you agree to this policy.
+                </p>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">2. Information We Collect</h2>
-              <h3 className="text-lg font-medium text-gray-800 mb-3">Personal Information</h3>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                We may collect personal information that you voluntarily provide to us when you:
-              </p>
-              <ul className="list-disc pl-6 text-gray-600 space-y-2 mb-4">
-                <li>Register for an account</li>
-                <li>Request a demo or consultation</li>
-                <li>Subscribe to our newsletter</li>
-                <li>Contact us for support</li>
-                <li>Make a purchase or subscribe to our services</li>
-              </ul>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                This information may include your name, email address, phone number, company name, billing information, and any other information you choose to provide.
-              </p>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">2. What We Collect</h2>
 
-              <h3 className="text-lg font-medium text-gray-800 mb-3">Usage Data</h3>
-              <p className="text-gray-600 leading-relaxed">
-                We automatically collect certain information when you visit, use, or navigate our platform. This includes device information, browser type, IP address, pages visited, time spent on pages, and other diagnostic data.
-              </p>
-            </section>
+                <h3 className="text-lg font-medium text-gray-800 mb-3">Account Information</h3>
+                <p className="mb-4">
+                  When you create an account, we collect information you provide directly:
+                </p>
+                <ul className="list-disc pl-6 space-y-2 mb-6">
+                  <li>Name and email address</li>
+                  <li>Store URL and platform type (Shopify, WooCommerce, etc.)</li>
+                  <li>Billing information (processed securely by Stripe)</li>
+                </ul>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">3. How We Use Your Information</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                We use the information we collect to:
-              </p>
-              <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                <li>Provide, operate, and maintain our services</li>
-                <li>Improve, personalize, and expand our services</li>
-                <li>Process transactions and send related information</li>
-                <li>Send you technical notices, updates, and support messages</li>
-                <li>Respond to your comments, questions, and provide customer service</li>
-                <li>Communicate with you about products, services, offers, and events</li>
-                <li>Monitor and analyze trends, usage, and activities</li>
-                <li>Detect, investigate, and prevent fraudulent transactions and other illegal activities</li>
-              </ul>
-            </section>
+                <h3 className="text-lg font-medium text-gray-800 mb-3">Behavioral Data From Your Store's Visitors</h3>
+                <p className="mb-4">
+                  Our lightweight tracking pixel (under 5KB) collects anonymous behavioral signals from your store's visitors. This includes:
+                </p>
+                <ul className="list-disc pl-6 space-y-2 mb-4">
+                  <li>Cursor movement patterns and hover duration</li>
+                  <li>Scroll depth, velocity, and direction changes</li>
+                  <li>Click hesitation and interaction timing</li>
+                  <li>Exit trajectory patterns</li>
+                  <li>Device type and viewport size</li>
+                  <li>Page navigation flow</li>
+                </ul>
+                <p className="mb-4">
+                  <strong>What we do NOT collect from your visitors:</strong>
+                </p>
+                <ul className="list-disc pl-6 space-y-2 mb-6">
+                  <li>Names, email addresses, or any personal identifiers</li>
+                  <li>Payment or financial information</li>
+                  <li>Passwords or login credentials</li>
+                  <li>Keystrokes or form field contents</li>
+                  <li>IP addresses (we discard these immediately)</li>
+                  <li>Cookies that track users across websites</li>
+                </ul>
+                <p>
+                  All behavioral data is anonymous and aggregated. We cannot and do not identify individual visitors.
+                </p>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">4. Sharing of Your Information</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                We may share your information in the following situations:
-              </p>
-              <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                <li><strong>Service Providers:</strong> We may share your information with third-party vendors who perform services on our behalf</li>
-                <li><strong>Business Transfers:</strong> In connection with any merger, sale, or acquisition of our company</li>
-                <li><strong>Legal Requirements:</strong> If required to do so by law or in response to valid legal requests</li>
-                <li><strong>With Your Consent:</strong> We may share your information for any other purpose with your consent</li>
-              </ul>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">3. Theme and Store Access</h2>
+                <p className="mb-4">
+                  To diagnose and fix conversion issues, Grunt accesses your store's theme files through your platform's official API. Specifically, we can:
+                </p>
+                <ul className="list-disc pl-6 space-y-2 mb-4">
+                  <li>Read your theme template files (to understand your store's structure)</li>
+                  <li>Write to your theme template files (to deploy fixes)</li>
+                </ul>
+                <p className="mb-4">
+                  We do NOT have access to:
+                </p>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li>Customer data (names, emails, addresses, order history)</li>
+                  <li>Payment or financial information</li>
+                  <li>Product inventory or pricing controls</li>
+                  <li>Account settings or billing</li>
+                  <li>Other apps or their data</li>
+                </ul>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">5. Data Security</h2>
-              <p className="text-gray-600 leading-relaxed">
-                We implement appropriate technical and organizational security measures designed to protect your personal information. However, please note that no method of transmission over the Internet or method of electronic storage is 100% secure. While we strive to protect your personal information, we cannot guarantee its absolute security.
-              </p>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">4. How We Use Your Data</h2>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li>Analyze visitor behavior patterns to identify conversion blockers</li>
+                  <li>Generate and deploy theme fixes to improve your store's performance</li>
+                  <li>Create diagnosis reports and conversion insights</li>
+                  <li>Run A/B tests to validate fix effectiveness (Max plan)</li>
+                  <li>Process your subscription payments</li>
+                  <li>Send you fix notifications, diagnosis reports, and account updates</li>
+                  <li>Improve our behavioral intelligence engine</li>
+                </ul>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">6. Your Privacy Rights</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                Depending on your location, you may have certain rights regarding your personal information, including:
-              </p>
-              <ul className="list-disc pl-6 text-gray-600 space-y-2">
-                <li>The right to access your personal information</li>
-                <li>The right to correct inaccurate or incomplete information</li>
-                <li>The right to delete your personal information</li>
-                <li>The right to restrict or object to processing</li>
-                <li>The right to data portability</li>
-                <li>The right to withdraw consent</li>
-              </ul>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">5. Data Storage and Security</h2>
+                <p className="mb-4">
+                  Grunt runs on secure cloud infrastructure. Your data is protected by:
+                </p>
+                <ul className="list-disc pl-6 space-y-2 mb-4">
+                  <li>Encryption in transit (TLS/SSL) and at rest</li>
+                  <li>Secure OAuth 2.0 authentication for platform connections</li>
+                  <li>Regular security audits and monitoring</li>
+                  <li>Strict access controls and role-based permissions</li>
+                </ul>
+                <p>
+                  We retain behavioral data for as long as your account is active. When you uninstall Grunt, behavioral data associated with your store is deleted within 30 days.
+                </p>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">7. Cookies and Tracking Technologies</h2>
-              <p className="text-gray-600 leading-relaxed">
-                We use cookies and similar tracking technologies to track activity on our platform and hold certain information. Cookies are files with a small amount of data that are sent to your browser from a website and stored on your device. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
-              </p>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">6. Third-Party Services</h2>
+                <p className="mb-4">We use the following third-party services:</p>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li><strong>Stripe:</strong> Payment processing. Stripe handles all billing data under their own privacy policy.</li>
+                  <li><strong>E-commerce platforms (Shopify, WooCommerce, etc.):</strong> Theme access via official APIs for fix deployment.</li>
+                  <li><strong>Cloud hosting providers:</strong> Secure data storage and processing.</li>
+                </ul>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">8. Third-Party Services</h2>
-              <p className="text-gray-600 leading-relaxed">
-                Our platform may integrate with third-party services such as WhatsApp, Facebook Messenger, Instagram, and other messaging platforms. Your use of these services is subject to their respective privacy policies. We encourage you to review the privacy policies of any third-party services you access through our platform.
-              </p>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">7. GDPR and Data Rights</h2>
+                <p className="mb-4">
+                  Grunt is designed with privacy at its core. Our behavioral tracking is anonymous by design, meaning GDPR personal data requirements generally do not apply to visitor behavioral data we collect (since we cannot identify individuals).
+                </p>
+                <p className="mb-4">
+                  For your account data, you have the right to:
+                </p>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li>Access the personal information we hold about you</li>
+                  <li>Correct inaccurate information</li>
+                  <li>Request deletion of your account and associated data</li>
+                  <li>Export your data in a portable format</li>
+                  <li>Object to or restrict certain processing</li>
+                  <li>Withdraw consent at any time</li>
+                </ul>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">9. Children's Privacy</h2>
-              <p className="text-gray-600 leading-relaxed">
-                Our services are not intended for individuals under the age of 18. We do not knowingly collect personal information from children under 18. If we become aware that we have collected personal information from a child under 18, we will take steps to delete that information.
-              </p>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">8. Cookies</h2>
+                <p>
+                  The Grunt dashboard uses essential cookies for authentication and session management. Our tracking pixel on your store does not use cookies to track visitors across websites. We do not use advertising cookies or sell data to advertisers.
+                </p>
+              </section>
 
-            <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">10. Changes to This Privacy Policy</h2>
-              <p className="text-gray-600 leading-relaxed">
-                We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date. You are advised to review this Privacy Policy periodically for any changes.
-              </p>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">9. Children's Privacy</h2>
+                <p>
+                  Grunt is a business tool for e-commerce store owners. Our services are not directed at individuals under 18. We do not knowingly collect information from children.
+                </p>
+              </section>
 
-            <section>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">11. Contact Us</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                If you have any questions about this Privacy Policy, please contact us:
-              </p>
-              <ul className="list-none text-gray-600 space-y-2">
-                <li><strong>Email:</strong> privacy@salesai.grunt.com</li>
-                <li><strong>Website:</strong> <Link href="/" className="text-primary hover:underline">salesai.grunt.com</Link></li>
-              </ul>
-            </section>
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">10. Changes to This Policy</h2>
+                <p>
+                  We may update this policy from time to time. We will notify you of material changes by email or through the Grunt dashboard. Continued use of our services after changes constitutes acceptance of the updated policy.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-xl font-semibold text-gray-900 mb-4">11. Contact Us</h2>
+                <p className="mb-4">
+                  Questions about this Privacy Policy? Reach out:
+                </p>
+                <ul className="list-none space-y-2">
+                  <li><strong>Email:</strong> nick@getgrunt.co</li>
+                  <li><strong>Website:</strong> <Link href="/" className="text-emerald-600 hover:underline">getgrunt.co</Link></li>
+                </ul>
+              </section>
+            </div>
           </div>
         </div>
       </main>
 
-      <footer className="bg-gray-900 text-white py-8">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-primary rounded-xl flex items-center justify-center">
-                <MessageSquare className="text-white w-4 h-4" />
-              </div>
-              <span className="text-lg font-bold">Sales AI</span>
-              <span className="text-sm text-gray-400">by Grunt</span>
-            </div>
-            <div className="flex items-center space-x-6 text-sm text-gray-400">
-              <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-              <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-            </div>
-            <p className="text-sm text-gray-500">
-              © 2025 Sales AI by Grunt. All rights reserved.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <FooterGeneral />
     </div>
   );
 }
