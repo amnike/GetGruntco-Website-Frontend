@@ -382,83 +382,85 @@ function AutoFixDemo() {
           ))}
         </div>
 
-        {step === 0 && (
-          <div className="animate-fadeIn">
-            <StoreMockupBefore />
-          </div>
-        )}
+        <div className="h-[340px] overflow-hidden relative">
+          {step === 0 && (
+            <div className="animate-fadeIn absolute inset-0">
+              <StoreMockupBefore />
+            </div>
+          )}
 
-        {step === 1 && (
-          <div className="animate-fadeIn space-y-3">
-            <div className="flex items-center justify-center gap-3 py-4">
-              <div className="w-12 h-12 bg-white rounded-xl border-2 border-gray-200 flex items-center justify-center shadow-sm">
-                <ShoppingCart className="w-6 h-6 text-gray-700" />
-              </div>
-              <div className="flex-1 max-w-[100px] relative">
-                <div className="h-1 bg-gray-200 rounded-full overflow-hidden">
-                  <div className="h-full bg-blue-500 rounded-full animate-connectPulse" />
+          {step === 1 && (
+            <div className="animate-fadeIn absolute inset-0 space-y-3">
+              <div className="flex items-center justify-center gap-3 py-4">
+                <div className="w-12 h-12 bg-white rounded-xl border-2 border-gray-200 flex items-center justify-center shadow-sm">
+                  <ShoppingCart className="w-6 h-6 text-gray-700" />
                 </div>
-                <div className="absolute -top-5 left-1/2 -translate-x-1/2">
+                <div className="flex-1 max-w-[100px] relative">
+                  <div className="h-1 bg-gray-200 rounded-full overflow-hidden">
+                    <div className="h-full bg-blue-500 rounded-full animate-connectPulse" />
+                  </div>
+                  <div className="absolute -top-5 left-1/2 -translate-x-1/2">
+                    <div className="w-3 h-3 rounded-full border-2 border-blue-400 border-t-transparent animate-spin" />
+                  </div>
+                </div>
+                <div className="w-12 h-12 bg-gray-900 rounded-xl flex items-center justify-center shadow-sm">
+                  <Brain className="w-6 h-6 text-white" />
+                </div>
+              </div>
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                  <span className="text-[11px] text-gray-700">Store API connected securely</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                  <span className="text-[11px] text-gray-700">Product pages scanned (24 pages)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                  <span className="text-[11px] text-gray-700">2 conversion blockers identified</span>
+                </div>
+                <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full border-2 border-blue-400 border-t-transparent animate-spin" />
+                  <span className="text-[11px] text-blue-700">Generating fix...</span>
                 </div>
               </div>
-              <div className="w-12 h-12 bg-gray-900 rounded-xl flex items-center justify-center shadow-sm">
-                <Brain className="w-6 h-6 text-white" />
-              </div>
             </div>
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 space-y-1.5">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                <span className="text-[11px] text-gray-700">Store API connected securely</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                <span className="text-[11px] text-gray-700">Product pages scanned (24 pages)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                <span className="text-[11px] text-gray-700">2 conversion blockers identified</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full border-2 border-blue-400 border-t-transparent animate-spin" />
-                <span className="text-[11px] text-blue-700">Generating fix...</span>
-              </div>
-            </div>
-          </div>
-        )}
+          )}
 
-        {step === 2 && (
-          <div className="animate-fadeIn">
-            <div className="bg-gray-900 rounded-xl p-3 font-mono text-[11px] min-h-[220px]">
-              <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-700">
-                <Zap className="w-3 h-3 text-amber-400" />
-                <span className="text-amber-400 text-[10px]">grunt-agent is writing code...</span>
-                <div className="ml-auto w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              </div>
-              <div className="space-y-1">
-                {codeContent.slice(0, codeLines).map((line, i) => (
-                  <p key={i} className={`${line.color} leading-relaxed`}>{line.text}</p>
-                ))}
-                {codeLines < 8 && (
-                  <span className="inline-block w-1.5 h-3.5 bg-emerald-400 animate-pulse" />
-                )}
+          {step === 2 && (
+            <div className="animate-fadeIn absolute inset-0">
+              <div className="bg-gray-900 rounded-xl p-3 font-mono text-[11px] h-full">
+                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-700">
+                  <Zap className="w-3 h-3 text-amber-400" />
+                  <span className="text-amber-400 text-[10px]">grunt-agent is writing code...</span>
+                  <div className="ml-auto w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                </div>
+                <div className="space-y-1">
+                  {codeContent.slice(0, codeLines).map((line, i) => (
+                    <p key={i} className={`${line.color} leading-relaxed`}>{line.text}</p>
+                  ))}
+                  {codeLines < 8 && (
+                    <span className="inline-block w-1.5 h-3.5 bg-emerald-400 animate-pulse" />
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {step === 3 && (
-          <div className="animate-fadeIn">
-            <StoreMockupAfter />
-            <div className="mt-2 bg-emerald-50 border border-emerald-200 rounded-lg p-2 flex items-center justify-between">
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                <span className="text-[10px] font-semibold text-emerald-800">Live on your store</span>
+          {step === 3 && (
+            <div className="animate-fadeIn absolute inset-0">
+              <StoreMockupAfter />
+              <div className="mt-2 bg-emerald-50 border border-emerald-200 rounded-lg p-2 flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="text-[10px] font-semibold text-emerald-800">Live on your store</span>
+                </div>
+                <span className="text-[10px] font-mono text-emerald-700">12 seconds total</span>
               </div>
-              <span className="text-[10px] font-mono text-emerald-700">12 seconds total</span>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );
