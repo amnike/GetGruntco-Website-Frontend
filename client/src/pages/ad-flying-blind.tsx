@@ -1,8 +1,8 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
-import { ArrowRight, BarChart3, Eye, Film, Brain, Zap, CheckCircle2, Search, ShoppingCart, Target, DollarSign, TrendingUp, Rocket } from "lucide-react";
+import { ArrowRight, Film, CheckCircle2, AlertTriangle, Brain, BarChart3 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import { SiGoogleanalytics, SiShopify, SiHotjar } from "react-icons/si";
+import { SiGoogleanalytics, SiHotjar } from "react-icons/si";
 
 import _a from "@assets/frank-body-logo-black-cmyk_1771389838353.png";
 import _b from "@assets/Lush_logo_logotype_1771390160886.png";
@@ -93,11 +93,217 @@ function TwoVisitors() {
       </div>
 
       {active === "both" && (
-        <div className="mt-3 p-4 rounded-xl bg-gray-50 border border-gray-200 text-center animate-fadeIn">
-          <p className="text-sm font-medium text-gray-900 mb-1">Same product. Same exit point. Completely different problems.</p>
-          <p className="text-sm text-gray-500">Visitor A needs a lower price or a discount. Visitor B needs better copy. If you treat them the same, you fix neither.</p>
+        <div className="mt-3 p-4 rounded-xl bg-gray-50 border border-gray-200 animate-fadeIn">
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div className="flex items-start gap-2">
+              <div className="w-5 h-5 rounded bg-gray-100 flex items-center justify-center shrink-0 mt-0.5">
+                <BarChart3 className="w-3 h-3 text-gray-400" />
+              </div>
+              <div>
+                <p className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-0.5">Your analytics</p>
+                <p className="text-xs text-gray-400 italic">"2 bounces. 0 conversions."</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-2">
+              <div className="w-5 h-5 rounded bg-emerald-50 flex items-center justify-center shrink-0 mt-0.5">
+                <Brain className="w-3 h-3 text-emerald-600" />
+              </div>
+              <div>
+                <p className="text-[10px] font-mono text-emerald-600 uppercase tracking-widest mb-0.5">What Grunt sees</p>
+                <p className="text-xs text-gray-900 font-medium">"Two different problems. Visitor A needs a lower entry price. Visitor B needs better copy above the fold."</p>
+              </div>
+            </div>
+          </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function DiagnosisDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const vis = useVisible(ref);
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    if (!vis) return;
+    const timers = [
+      setTimeout(() => setStep(1), 500),
+      setTimeout(() => setStep(2), 1800),
+      setTimeout(() => setStep(3), 3200),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, [vis]);
+
+  return (
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+      <div className="bg-gray-50 px-4 py-2 border-b border-gray-100 flex items-center justify-between">
+        <span className="text-[10px] font-mono text-gray-400">GRUNT DIAGNOSIS REPORT</span>
+        <div className="flex items-center gap-1.5">
+          <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-[10px] text-emerald-600 font-mono">Live</span>
+        </div>
+      </div>
+      <div className="p-4 sm:p-5 space-y-3" style={{ minHeight: 260 }}>
+        <div className={`transition-all duration-500 ${step >= 1 ? "opacity-100" : "opacity-0 translate-y-2"}`}>
+          <div className="flex items-start gap-3 p-3 rounded-lg bg-red-50 border border-red-200">
+            <AlertTriangle className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
+            <div>
+              <p className="text-xs font-semibold text-red-700 mb-0.5">Problem #1: Price shown before value</p>
+              <p className="text-xs text-gray-600">68% of visitors see the price within 3 seconds. Only 12% have scrolled past the product benefits by then. They leave before understanding why it costs what it costs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className={`transition-all duration-500 ${step >= 2 ? "opacity-100" : "opacity-0 translate-y-2"}`}>
+          <div className="flex items-start gap-3 p-3 rounded-lg bg-amber-50 border border-amber-200">
+            <AlertTriangle className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
+            <div>
+              <p className="text-xs font-semibold text-amber-700 mb-0.5">Problem #2: Add to Cart hover-then-abandon</p>
+              <p className="text-xs text-gray-600">23% of visitors move their cursor to Add to Cart and pull away. They want to buy but something is stopping them at the last moment. Likely missing trust signals near the button.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className={`transition-all duration-500 ${step >= 3 ? "opacity-100" : "opacity-0 translate-y-2"}`}>
+          <div className="flex items-start gap-3 p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+            <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
+            <div>
+              <p className="text-xs font-semibold text-emerald-700 mb-0.5">Recommended fix</p>
+              <p className="text-xs text-gray-600">Move value callouts above the price. Add "Free shipping" and "30-day returns" badges next to Add to Cart. Estimated impact: +18-24% conversion rate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AutoFixDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const vis = useVisible(ref);
+  const [phase, setPhase] = useState<"before" | "fixing" | "after">("before");
+
+  useEffect(() => {
+    if (!vis) return;
+    const cycle = () => {
+      setPhase("before");
+      const t1 = setTimeout(() => setPhase("fixing"), 2500);
+      const t2 = setTimeout(() => setPhase("after"), 5000);
+      const t3 = setTimeout(cycle, 9000);
+      return [t1, t2, t3];
+    };
+    const timers = cycle();
+    return () => timers.forEach(clearTimeout);
+  }, [vis]);
+
+  const codeLines = [
+    "// grunt-fix: value-before-price",
+    "moveSection('.product-benefits', { before: '.price-block' });",
+    "addBadge('.add-to-cart', ['Free Shipping', '30-Day Returns']);",
+    "deploying to store...",
+  ];
+
+  return (
+    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+      <div className="bg-gray-50 px-4 py-2 border-b border-gray-100 flex items-center justify-between">
+        <div className="flex gap-2">
+          {(["before", "fixing", "after"] as const).map((p) => (
+            <span key={p} className={`text-[10px] font-mono uppercase tracking-widest transition-colors ${phase === p ? "text-gray-900" : "text-gray-300"}`}>
+              {p === "before" ? "Before" : p === "fixing" ? "Fixing..." : "After"}
+            </span>
+          ))}
+        </div>
+        {phase === "fixing" && (
+          <div className="flex items-center gap-1.5">
+            <div className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+            <span className="text-[10px] text-amber-600 font-mono">Deploying</span>
+          </div>
+        )}
+        {phase === "after" && (
+          <div className="flex items-center gap-1.5">
+            <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+            <span className="text-[10px] text-emerald-600 font-mono">Live</span>
+          </div>
+        )}
+      </div>
+
+      <div className="relative" style={{ height: 280 }}>
+        {/* Before state */}
+        <div className={`absolute inset-0 p-4 transition-opacity duration-500 ${phase === "before" ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+          <div className="bg-gray-50 rounded-xl border border-gray-200 p-3 space-y-2 h-full">
+            <div className="bg-gray-200 rounded h-14 flex items-center justify-center">
+              <span className="text-[9px] text-gray-400">Product Image</span>
+            </div>
+            <div className="bg-red-50 border border-red-200 rounded p-2 relative">
+              <span className="absolute -top-1.5 -right-1 bg-red-500 text-white text-[7px] font-bold px-1 py-0.5 rounded">Issue</span>
+              <p className="text-xs font-bold text-gray-900">$299.00</p>
+              <p className="text-[9px] text-red-500">Price shown before benefits</p>
+            </div>
+            <div className="space-y-1">
+              <div className="h-1.5 bg-gray-200 rounded w-full" />
+              <div className="h-1.5 bg-gray-200 rounded w-4/5" />
+            </div>
+            <div className="bg-red-50 border border-red-200 rounded p-2 relative">
+              <span className="absolute -top-1.5 -right-1 bg-red-500 text-white text-[7px] font-bold px-1 py-0.5 rounded">Issue</span>
+              <div className="bg-gray-300 rounded py-1.5 text-center">
+                <span className="text-[10px] text-gray-600 font-medium">Add to Cart</span>
+              </div>
+              <p className="text-[9px] text-red-500 mt-1">No trust signals near button</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Fixing state */}
+        <div className={`absolute inset-0 p-4 transition-opacity duration-500 ${phase === "fixing" ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+          <div className="bg-gray-900 rounded-xl p-4 h-full font-mono text-xs space-y-2 overflow-hidden">
+            {codeLines.map((line, i) => (
+              <div
+                key={i}
+                className="transition-all duration-500"
+                style={{
+                  opacity: phase === "fixing" ? 1 : 0,
+                  transform: phase === "fixing" ? "none" : "translateY(8px)",
+                  transitionDelay: `${i * 400}ms`,
+                }}
+              >
+                <span className={`${i === 0 ? "text-gray-500" : i === 3 ? "text-emerald-400" : "text-amber-300"}`}>{line}</span>
+              </div>
+            ))}
+            {phase === "fixing" && (
+              <div className="mt-4 flex items-center gap-2" style={{ animationDelay: "1.2s" }}>
+                <div className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                <span className="text-gray-500 text-[10px]">12.8 seconds total</span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* After state */}
+        <div className={`absolute inset-0 p-4 transition-opacity duration-500 ${phase === "after" ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+          <div className="bg-gray-50 rounded-xl border border-emerald-200 p-3 space-y-2 h-full">
+            <div className="bg-gray-200 rounded h-10 flex items-center justify-center">
+              <span className="text-[9px] text-gray-400">Product Image</span>
+            </div>
+            <div className="bg-emerald-50 border border-emerald-200 rounded p-2 relative">
+              <span className="absolute -top-1.5 -right-1 bg-emerald-500 text-white text-[7px] font-bold px-1 py-0.5 rounded">Fixed</span>
+              <p className="text-[10px] font-bold text-gray-900 mb-0.5">Why customers love it</p>
+              <div className="flex flex-wrap gap-x-2">
+                <p className="text-[9px] text-gray-600 flex items-center gap-0.5"><CheckCircle2 className="w-2 h-2 text-emerald-500" /> Noise cancellation</p>
+                <p className="text-[9px] text-gray-600 flex items-center gap-0.5"><CheckCircle2 className="w-2 h-2 text-emerald-500" /> 40hr battery</p>
+              </div>
+            </div>
+            <p className="text-xs font-bold text-gray-900">$299.00</p>
+            <div className="bg-emerald-600 rounded py-1.5 text-center relative">
+              <span className="text-[10px] text-white font-medium">Add to Cart</span>
+            </div>
+            <div className="flex gap-2 justify-center">
+              <span className="text-[8px] text-gray-500 flex items-center gap-0.5"><CheckCircle2 className="w-2 h-2 text-emerald-400" /> Free Shipping</span>
+              <span className="text-[8px] text-gray-500 flex items-center gap-0.5"><CheckCircle2 className="w-2 h-2 text-emerald-400" /> 30-Day Returns</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -206,38 +412,16 @@ export default function AdFlyingBlind() {
                 </div>
               ))}
             </div>
-
-            <p className="text-sm text-gray-900 font-medium leading-relaxed">
-              Every tool gives you data. None of them give you the answer. So you end up doing the only thing you can: guessing. Changing your price. Swapping photos. Trying a discount. Hoping one of them sticks.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* We Built The Thing That Fills The Gap */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center">
-          <FadeIn>
-            <img src="/favicon.png" alt="" className="w-12 h-12 mx-auto mb-4" />
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
-              We built the thing
-            </h2>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-6">
-              that fills the gap.
-            </h2>
-            <p className="text-gray-600 leading-relaxed max-w-lg mx-auto">
-              Grunt does not show you charts. It watches how every visitor behaves. The micro-movements, the hesitations, the patterns that reveal what they were thinking. Then it tells you, in plain English, what went wrong and what to do about it. Then it does it for you.
-            </p>
           </FadeIn>
         </div>
       </section>
 
       {/* Two Visitors Demo */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           <FadeIn>
             <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
-              This is the part people screenshot
+              Same page. Same exit. Different problems.
             </div>
             <h2 className="font-serif text-xl md:text-2xl text-gray-900 leading-tight mb-2">
               Two visitors leave from the same page.
@@ -250,21 +434,31 @@ export default function AdFlyingBlind() {
           <FadeIn delay={100}>
             <TwoVisitors />
           </FadeIn>
+        </div>
+      </section>
 
-          <FadeIn delay={200}>
-            <div className="mt-6 bg-gray-50 border border-gray-200 rounded-xl p-5 text-center">
-              <p className="text-sm font-medium text-gray-900 mb-1">
-                This is what "conversion intelligence" actually means.
-              </p>
-              <p className="text-sm text-gray-500">
-                Not "here is a chart." Not "watch this recording." Understanding <em>why</em> each visitor made the decision they made, and knowing exactly how to change it.
-              </p>
+      {/* Diagnosis Demo */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-3xl mx-auto">
+          <FadeIn>
+            <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
+              What a real diagnosis looks like
             </div>
+            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
+              Not charts. Not dashboards.
+            </h2>
+            <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-6">
+              Plain English answers.
+            </h2>
+          </FadeIn>
+
+          <FadeIn delay={100}>
+            <DiagnosisDemo />
           </FadeIn>
         </div>
       </section>
 
-      {/* And Then It Fixes It */}
+      {/* Auto Fix Demo */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           <FadeIn>
@@ -274,53 +468,36 @@ export default function AdFlyingBlind() {
             <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
               Grunt finds the problem.
             </h2>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-8">
+            <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-6">
               Then it fixes it for you.
             </h2>
-
-            <p className="text-sm text-gray-600 leading-relaxed mb-4">
-              Once Grunt figures out why visitors are leaving, it does not just hand you a report and walk away. It writes the actual fix, whether that is better product copy, a repositioned element, or a value callout, and deploys it to your live store in about 12 seconds.
-            </p>
-            <p className="text-sm text-gray-600 leading-relaxed mb-4">
-              No developer needed. No waiting days for changes. No guessing whether you implemented the fix correctly.
-            </p>
-            <p className="text-sm text-gray-600 leading-relaxed">
-              Do not like a change? One-click rollback. Your store goes right back to how it was. Zero risk.</p>
           </FadeIn>
-        </div>
-      </section>
 
-      {/* This Is For Everyone */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-3xl mx-auto">
-          <FadeIn>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 text-center mb-8">
-              It does not matter where you are.
-            </h2>
-            <div className="space-y-3">
-              {[
-                { icon: Target, stage: "Zero sales?", answer: "Grunt will show you exactly why your first visitors are not converting, so your next ad dollar actually means something." },
-                { icon: DollarSign, stage: "Burning money on ads?", answer: "Grunt will show you what happens after the click. Your ads might be fine. Your store might be the problem. Now you will know." },
-                { icon: TrendingUp, stage: "Making some sales but stuck?", answer: "Grunt will find the friction that is capping your growth. The specific pages, the specific moments, the specific reasons people drop off." },
-                { icon: Rocket, stage: "Doing well but want to scale?", answer: "Grunt will find the problems you did not know you had. The conversions you are leaving behind because you could not see the behavioral evidence." },
-              ].map((item, i) => (
-                <div key={i} className="flex items-start gap-4 bg-gray-50 rounded-xl border border-gray-200 p-4 sm:p-5">
-                  <div className="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
-                    <item.icon className="w-4 h-4 text-emerald-600" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-gray-900 mb-1">{item.stage}</p>
-                    <p className="text-sm text-gray-500 leading-relaxed">{item.answer}</p>
-                  </div>
-                </div>
-              ))}
+          <FadeIn delay={100}>
+            <AutoFixDemo />
+          </FadeIn>
+
+          <FadeIn delay={200}>
+            <div className="grid grid-cols-3 gap-2 mt-3">
+              <div className="bg-white rounded-xl border border-gray-200 p-3 text-center">
+                <p className="text-xs font-semibold text-gray-900">12.8s</p>
+                <p className="text-[10px] text-gray-400 mt-0.5">To deployed fix</p>
+              </div>
+              <div className="bg-white rounded-xl border border-gray-200 p-3 text-center">
+                <p className="text-xs font-semibold text-gray-900">1 click</p>
+                <p className="text-[10px] text-gray-400 mt-0.5">To rollback</p>
+              </div>
+              <div className="bg-white rounded-xl border border-gray-200 p-3 text-center">
+                <p className="text-xs font-semibold text-gray-900">0 devs</p>
+                <p className="text-[10px] text-gray-400 mt-0.5">Needed</p>
+              </div>
             </div>
           </FadeIn>
         </div>
       </section>
 
       {/* Stats */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8">
+      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-3xl mx-auto">
           <FadeIn>
             <div className="grid grid-cols-4 rounded-2xl border border-gray-200 overflow-hidden">
@@ -341,10 +518,10 @@ export default function AdFlyingBlind() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center">
           <FadeIn>
-            <div className="inline-block px-4 py-1.5 rounded-full bg-gray-50 border border-gray-200 text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-6">
+            <div className="inline-block px-4 py-1.5 rounded-full bg-white border border-gray-200 text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-6">
               Early access
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-gray-900 leading-tight mb-2">
@@ -377,10 +554,10 @@ export default function AdFlyingBlind() {
       </section>
 
       {/* Free Analysis */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-xl mx-auto">
           <FadeIn>
-            <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-10 text-center">
+            <div className="bg-gray-50 rounded-2xl border border-gray-200 p-6 sm:p-10 text-center">
               <h3 className="font-serif text-xl sm:text-2xl text-gray-900 mb-2">
                 Want proof before you install?
               </h3>
@@ -397,7 +574,7 @@ export default function AdFlyingBlind() {
                 <input
                   type="text"
                   placeholder="yourstore.myshopify.com"
-                  className="flex-1 bg-gray-50 border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+                  className="flex-1 bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
                 />
                 <button
                   type="submit"
