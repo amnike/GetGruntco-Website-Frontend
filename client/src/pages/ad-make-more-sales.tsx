@@ -514,18 +514,16 @@ export default function AdMakeMoreSales() {
                 <div className="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-[#f8f6f1] to-transparent z-10" />
                 <div className="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-[#f8f6f1] to-transparent z-10" />
                 <div className="flex animate-scroll-logos items-center">
-                  {[...Array(3)].map((_, setIndex) => (
-                    <div key={setIndex} className="flex items-center shrink-0">
-                      {_logos.map((src, i) => (
-                        <div
-                          key={i}
-                          className="h-6 shrink-0 opacity-30 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 cursor-pointer"
-                          style={{ backgroundImage: `url(${src})`, backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center", width: 72, marginLeft: 16, marginRight: 16 }}
-                          role="presentation"
-                        />
-                      ))}
-                    </div>
-                  ))}
+                  {[...Array(3)].flatMap((_, setIndex) =>
+                    _logos.map((src, i) => (
+                      <div
+                        key={`${setIndex}-${i}`}
+                        className="h-6 shrink-0 opacity-30 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 cursor-pointer"
+                        style={{ backgroundImage: `url(${src})`, backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center", width: 72, marginLeft: 16, marginRight: 16 }}
+                        role="presentation"
+                      />
+                    ))
+                  )}
                 </div>
               </div>
             </div>
