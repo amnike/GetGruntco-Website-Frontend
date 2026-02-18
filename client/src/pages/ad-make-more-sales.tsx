@@ -513,13 +513,13 @@ export default function AdMakeMoreSales() {
               <div className="relative max-w-lg mx-auto overflow-hidden">
                 <div className="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-[#f8f6f1] to-transparent z-10" />
                 <div className="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-[#f8f6f1] to-transparent z-10" />
-                <div className="flex animate-scroll-logos gap-10 items-center">
+                <div className="flex animate-scroll-logos gap-6 items-center">
                   {[...Array(2)].map((_, setIndex) => (
-                    <div key={setIndex} className="flex gap-10 items-center shrink-0">
+                    <div key={setIndex} className="flex gap-6 items-center shrink-0">
                       {_logos.map((src, i) => (
                         <div
                           key={i}
-                          className="h-7 w-24 shrink-0 opacity-30 grayscale"
+                          className="h-7 w-20 shrink-0 opacity-30 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 cursor-pointer"
                           style={{ backgroundImage: `url(${src})`, backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center" }}
                           role="presentation"
                         />
