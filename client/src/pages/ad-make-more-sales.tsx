@@ -345,14 +345,14 @@ function AutoFixDemo() {
   }, [step, codeLines]);
 
   const codeContent = [
-    { text: '> grunt-agent connecting to store API...', color: 'text-blue-400' },
-    { text: '> Authenticated. Reading product layout...', color: 'text-blue-400' },
-    { text: '> Moving value_props above price_block', color: 'text-emerald-400' },
-    { text: '> Injecting social_proof component', color: 'text-emerald-400' },
-    { text: '> Adding trust_badges to checkout_section', color: 'text-emerald-400' },
-    { text: '> Reordering: reviews -> value -> price -> CTA', color: 'text-amber-400' },
-    { text: '> Building optimized layout...', color: 'text-amber-400' },
-    { text: '> Deployed to live store. Done.', color: 'text-emerald-300' },
+    { text: '> Reading product layout for /premium-headphones', color: 'text-blue-400' },
+    { text: '> Issue 1: price_block renders before value_props', color: 'text-red-400' },
+    { text: '> Fix: moving value_props section above price_block', color: 'text-emerald-400' },
+    { text: '> Issue 2: reviews_count = 3, stars = 3.0 (low trust)', color: 'text-red-400' },
+    { text: '> Fix: surfacing 18 verified_reviews, avg 4.8 stars', color: 'text-emerald-400' },
+    { text: '> Reordering: benefits -> price -> reviews -> CTA', color: 'text-amber-400' },
+    { text: '> Compiling optimized layout...', color: 'text-amber-400' },
+    { text: '> Deployed to live store. 2 issues fixed.', color: 'text-emerald-300' },
   ];
 
   return (
