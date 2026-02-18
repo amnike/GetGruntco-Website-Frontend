@@ -15,6 +15,62 @@ const _logos = [_a, _b, _c, _e, _f, _g];
 
 const SIGNUP_URL = "https://app.getgrunt.co/sign-up";
 
+function BehaviorAnalysisMockup() {
+  const [activeStep, setActiveStep] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % 4);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const steps = [
+    { time: "0:00 - 0:03", action: "Landed on product page", detail: "Scrolled past hero image quickly", color: "bg-gray-100", icon: Eye },
+    { time: "0:03 - 0:11", action: "Hovered on price for 8 seconds", detail: "Mouse lingered on $299, price concern signal", color: "bg-amber-50", icon: DollarSign },
+    { time: "0:11 - 0:22", action: "Scrolled to reviews, re-read twice", detail: "Looking for social proof to justify purchase", color: "bg-blue-50", icon: Search },
+    { time: "0:22 - 0:25", action: "Mouse shot to top, bounced", detail: "Didn't find enough conviction to buy", color: "bg-red-50", icon: AlertTriangle },
+  ];
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
+      <div className="flex items-center justify-between mb-5">
+        <div className="flex items-center gap-2">
+          <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+          <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Live Session Analysis</span>
+        </div>
+        <span className="text-xs text-gray-400">Visitor #4,291</span>
+      </div>
+
+      <div className="space-y-3">
+        {steps.map((step, i) => (
+          <div
+            key={i}
+            className={`rounded-xl p-3.5 transition-all duration-500 border ${
+              i === activeStep ? `${step.color} border-gray-300 shadow-sm` : 'bg-gray-50/50 border-transparent opacity-60'
+            }`}
+          >
+            <div className="flex items-start gap-3">
+              <div className={`flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center ${
+                i === activeStep ? 'bg-gray-900 text-white' : 'bg-gray-200 text-gray-500'
+              }`}>
+                <step.icon className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 mb-0.5">
+                  <span className="text-xs text-gray-400 font-mono">{step.time}</span>
+                </div>
+                <p className="font-medium text-sm text-gray-900">{step.action}</p>
+                <p className="text-xs text-gray-500 mt-0.5">{step.detail}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function useVisible(ref: React.RefObject<HTMLElement | null>) {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -530,21 +586,52 @@ export default function AdMakeMoreSales() {
           <FadeIn>
             <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
-                  You are not short on traffic.
-                </h2>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic mb-6">
-                  You are short on answers.
-                </h2>
-                <p className="text-gray-600 leading-relaxed mb-4">
-                  People are coming to your store. They are looking at your products. Some of them are spending real time on your pages. But they are leaving without buying, and you do not know what to fix because none of your tools tell you what is actually going wrong.
-                </p>
-                <p className="text-gray-600 leading-relaxed">
-                  So you keep trying things. New photos. Lower prices. A sale. A different theme. And when nothing works, you think: <span className="text-gray-400 italic">"Maybe I need more traffic."</span> You do not. You need to understand the traffic you have.
-                </p>
+                <BehaviorAnalysisMockup />
               </div>
-              <div>
-                <StoreDashboardMockup />
+              <div className="space-y-5">
+                <div>
+                  <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                    Don't know why customers aren't buying?
+                  </h2>
+                  <p className="text-gray-600">
+                    Grunt helps you understand why your visitors aren't buying and fixes the issue. Unlike analytics tools that just show basic data and still leave you guessing.
+                  </p>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="flex gap-3">
+                    <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
+                    <div>
+                      <p className="font-medium text-gray-900 text-sm">Hover duration on price elements</p>
+                      <p className="text-gray-600 text-sm">8 seconds on price = price concern. 2 seconds = just scanning.</p>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3">
+                    <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
+                    <div>
+                      <p className="font-medium text-gray-900 text-sm">Scroll-to-review patterns</p>
+                      <p className="text-gray-600 text-sm">Jumping straight to reviews means they need social proof to justify the purchase.</p>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3">
+                    <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
+                    <div>
+                      <p className="font-medium text-gray-900 text-sm">Exit velocity tracking</p>
+                      <p className="text-gray-600 text-sm">A slow scroll-up means losing interest. A mouse shot to the top means a decision was made.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <a href={SIGNUP_URL}>
+                    <Button className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
+                      Try FREE
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </a>
+                </div>
               </div>
             </div>
           </FadeIn>
