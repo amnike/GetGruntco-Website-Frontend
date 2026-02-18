@@ -965,31 +965,68 @@ export default function AdMakeMoreSales() {
         </div>
       </section>
 
-      {/* Section 3 - What Grunt Does */}
+      {/* Section 3 - Install In Seconds */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-3xl mx-auto">
           <FadeIn>
             <div className="text-center mb-10 sm:mb-12">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center mx-auto mb-4">
-                <Brain className="w-6 h-6 text-emerald-600" />
-              </div>
-              <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
-                Grunt was built to
+              <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3">
+                Install In Seconds
               </h2>
-              <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic mb-5">
-                help you sell more.
-              </h2>
-              <p className="text-gray-600 leading-relaxed max-w-lg mx-auto">
-                It does not just watch your visitors. It understands them. It sees the exact moment they decided not to buy, figures out why, and fixes the problem on your store. Automatically.
-              </p>
+              <p className="text-gray-500 text-sm">No developers. No code. No waiting.</p>
             </div>
-          </FadeIn>
-
-          <FadeIn delay={100}>
-            <div className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-5 text-center">
-              What this looks like in real life
+            <div className="space-y-4">
+              {[
+                {
+                  step: "1",
+                  title: "Connect your store",
+                  desc: "Paste your store URL. Grunt connects through the official Shopify, WooCommerce, or platform API.",
+                  icon: <ShoppingCart className="w-5 h-5 text-emerald-600" />,
+                },
+                {
+                  step: "2",
+                  title: "Grunt scans your pages",
+                  desc: "The AI analyzes every product page, watches visitor behavior, and identifies conversion blockers.",
+                  icon: <Search className="w-5 h-5 text-emerald-600" />,
+                },
+                {
+                  step: "3",
+                  title: "Get your diagnosis report",
+                  desc: "See exactly what is stopping visitors from buying, with recommended fixes ranked by impact.",
+                  icon: <Brain className="w-5 h-5 text-emerald-600" />,
+                },
+                {
+                  step: "4",
+                  title: "Click Fix It For Me",
+                  desc: "Grunt writes the code and deploys the changes to your live store. You do not touch anything.",
+                  icon: <Zap className="w-5 h-5 text-emerald-600" />,
+                },
+              ].map((item, i) => (
+                <div key={i} className="flex items-start gap-4 bg-white rounded-xl border border-gray-200 p-4 sm:p-5">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
+                    {item.icon}
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-[10px] font-mono text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Step {item.step}</span>
+                      <h3 className="text-sm font-semibold text-gray-900">{item.title}</h3>
+                    </div>
+                    <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
             </div>
-            <BeforeAfterDemo />
+            <div className="mt-8 text-center">
+              <a
+                href="https://app.getgrunt.co/sign-up"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3 px-8 rounded-full transition-colors text-sm"
+              >
+                Start Free <ArrowRight className="w-4 h-4" />
+              </a>
+              <p className="text-xs text-gray-400 mt-2">Takes less than 60 seconds</p>
+            </div>
           </FadeIn>
         </div>
       </section>
