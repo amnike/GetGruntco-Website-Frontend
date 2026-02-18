@@ -477,14 +477,24 @@ export default function AdMakeMoreSales() {
             </p>
           </FadeIn>
           <FadeIn delay={300}>
-            <Button
-              onClick={() => window.location.href = SIGNUP_URL}
-              size="lg"
-              className="bg-gray-900 hover:bg-gray-800 text-white font-semibold px-8 py-6 text-base rounded-xl"
-            >
-              Fix My Store
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Button
+                onClick={() => window.location.href = SIGNUP_URL}
+                size="lg"
+                className="bg-gray-900 hover:bg-gray-800 text-white font-semibold px-8 py-6 text-base rounded-xl"
+              >
+                Fix My Store
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+              <Button
+                onClick={() => window.location.href = '/the-difference'}
+                size="lg"
+                variant="outline"
+                className="border-gray-300 text-gray-700 hover:text-gray-900 hover:border-gray-400 font-semibold px-8 py-6 text-base rounded-xl"
+              >
+                See How It Works
+              </Button>
+            </div>
           </FadeIn>
         </div>
       </section>
