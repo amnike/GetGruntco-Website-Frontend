@@ -237,6 +237,162 @@ function CursorDriftDemo() {
   );
 }
 
+function AutoFixDemo() {
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    const durations = [3000, 2500, 3000, 3500];
+    const timer = setTimeout(() => {
+      setStep((prev) => (prev + 1) % 4);
+    }, durations[step]);
+    return () => clearTimeout(timer);
+  }, [step]);
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+      <div className="bg-gray-50 px-4 py-2 border-b border-gray-100 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] font-mono text-gray-400">GRUNT AUTO-FIX ENGINE</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className={`w-1.5 h-1.5 rounded-full ${step === 3 ? 'bg-emerald-400' : 'bg-amber-400'} animate-pulse`} />
+          <span className={`text-[10px] font-mono ${step === 3 ? 'text-emerald-600' : 'text-amber-600'}`}>
+            {step === 3 ? 'Complete' : 'Working'}
+          </span>
+        </div>
+      </div>
+
+      <div className="p-4">
+        <div className="flex items-center gap-2 mb-4">
+          {[0, 1, 2, 3].map((s) => (
+            <div key={s} className="flex-1 flex items-center gap-1">
+              <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 transition-all duration-500 ${
+                s < step ? 'bg-emerald-500 text-white' : s === step ? 'bg-gray-900 text-white' : 'bg-gray-200 text-gray-400'
+              }`}>
+                {s < step ? '✓' : s + 1}
+              </div>
+              {s < 3 && <div className={`flex-1 h-0.5 rounded transition-all duration-500 ${s < step ? 'bg-emerald-400' : 'bg-gray-200'}`} />}
+            </div>
+          ))}
+        </div>
+
+        <div className="relative min-h-[200px]">
+          {step === 0 && (
+            <div className="animate-fadeIn">
+              <div className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-3">Step 1: Problem detected</div>
+              <div className="bg-red-50 border border-red-200 rounded-xl p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <AlertTriangle className="w-4 h-4 text-red-500" />
+                  <span className="text-sm font-semibold text-red-800">Conversion blocker found</span>
+                </div>
+                <div className="space-y-2">
+                  <div className="flex justify-between text-xs">
+                    <span className="text-gray-600">Page</span>
+                    <span className="text-gray-900 font-medium">Product: Summer Dress</span>
+                  </div>
+                  <div className="flex justify-between text-xs">
+                    <span className="text-gray-600">Issue</span>
+                    <span className="text-red-700 font-medium">Price shown before value proposition</span>
+                  </div>
+                  <div className="flex justify-between text-xs">
+                    <span className="text-gray-600">Impact</span>
+                    <span className="text-red-700 font-medium">73% of visitors bounce at price</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {step === 1 && (
+            <div className="animate-fadeIn">
+              <div className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-3">Step 2: Connecting to your store</div>
+              <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-white rounded-xl border border-gray-200 flex items-center justify-center">
+                    <ShoppingCart className="w-5 h-5 text-gray-700" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2">
+                      <div className="h-0.5 flex-1 bg-blue-300 rounded overflow-hidden">
+                        <div className="h-full bg-blue-500 rounded animate-pulse" style={{ width: '60%' }} />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="w-10 h-10 bg-gray-900 rounded-xl flex items-center justify-center">
+                    <Brain className="w-5 h-5 text-white" />
+                  </div>
+                </div>
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                    <span className="text-xs text-gray-700">Store connected securely</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                    <span className="text-xs text-gray-700">Product page accessed</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-3.5 h-3.5 rounded-full border-2 border-blue-400 border-t-transparent animate-spin" />
+                    <span className="text-xs text-blue-700">Preparing fix...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {step === 2 && (
+            <div className="animate-fadeIn">
+              <div className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-3">Step 3: Deploying the fix</div>
+              <div className="bg-gray-900 rounded-xl p-4 font-mono text-xs">
+                <div className="flex items-center gap-2 mb-3">
+                  <Zap className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="text-amber-400 text-[10px]">grunt-agent writing changes...</span>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-emerald-400"><span className="text-gray-500">1</span>  Moving reviews above price section</p>
+                  <p className="text-emerald-400"><span className="text-gray-500">2</span>  Adding trust badges near checkout</p>
+                  <p className="text-emerald-400"><span className="text-gray-500">3</span>  Repositioning value highlights</p>
+                  <p className="text-blue-400 animate-pulse"><span className="text-gray-500">4</span>  Deploying to live store...</p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {step === 3 && (
+            <div className="animate-fadeIn">
+              <div className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-3">Step 4: Fix deployed</div>
+              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <span className="text-sm font-semibold text-emerald-800">Live on your store now</span>
+                </div>
+                <div className="space-y-2">
+                  <div className="flex justify-between text-xs">
+                    <span className="text-gray-600">Changes made</span>
+                    <span className="text-emerald-700 font-medium">3 layout adjustments</span>
+                  </div>
+                  <div className="flex justify-between text-xs">
+                    <span className="text-gray-600">Time taken</span>
+                    <span className="text-emerald-700 font-medium">12 seconds</span>
+                  </div>
+                  <div className="flex justify-between text-xs">
+                    <span className="text-gray-600">Expected improvement</span>
+                    <span className="text-emerald-700 font-bold">+18% conversion rate</span>
+                  </div>
+                </div>
+                <div className="mt-3 bg-white rounded-lg border border-emerald-200 p-2.5 text-center">
+                  <p className="text-[10px] text-gray-500">Before: 0.8% conversion</p>
+                  <p className="text-sm font-bold text-emerald-700">After: 2.1% conversion</p>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ToolsComparisonMockup() {
   const [activeTab, setActiveTab] = useState(0);
 
@@ -680,6 +836,60 @@ export default function AdMakeMoreSales() {
                     </Button>
                   </a>
                 </div>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Section - Auto Fix */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+              <div className="space-y-5">
+                <div>
+                  <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                    Grunt will fix it for you.
+                  </h2>
+                  <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic mb-5">
+                    No developer needed.
+                  </h2>
+                  <p className="text-gray-600 leading-relaxed">
+                    Our AI agents connect directly to your store, find the problem, make the changes, and deploy the fix. All in seconds. No developer. No waiting. No guessing.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <p className="text-sm text-gray-700">Connects to Shopify, WooCommerce, and more</p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <p className="text-sm text-gray-700">Makes layout and content changes automatically</p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <p className="text-sm text-gray-700">Deploys to your live store in seconds</p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <p className="text-sm text-gray-700">Runs on our cloud servers, not yours</p>
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <a href={SIGNUP_URL}>
+                    <Button className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
+                      Fix My Store
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </a>
+                </div>
+              </div>
+              <div>
+                <AutoFixDemo />
               </div>
             </div>
           </FadeIn>
