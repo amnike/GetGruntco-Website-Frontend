@@ -188,30 +188,28 @@ function CursorDriftDemo() {
               {pos.label}
             </div>
           </div>
+        </div>
+      </div>
 
-          <div className="absolute bottom-3 left-3 right-3">
-            <div className="bg-white border border-gray-200 rounded-xl p-2.5 shadow-sm">
-              <div className="flex items-center justify-between mb-1.5">
-                <div className="flex items-center gap-2">
-                  <div className={`w-2 h-2 rounded-full ${phase >= 3 ? 'bg-red-500 animate-pulse' : phase >= 1 ? 'bg-emerald-500' : 'bg-gray-300'}`} />
-                  <span className="text-[10px] font-semibold text-gray-700">Purchase Intent Score</span>
-                </div>
-                <span className={`text-xs font-bold font-mono ${pos.intent > 60 ? 'text-emerald-600' : pos.intent > 30 ? 'text-amber-600' : 'text-red-600'}`}>
-                  {pos.intent}%
-                </span>
-              </div>
-              <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                <div
-                  className={`h-full rounded-full transition-all duration-[1500ms] ${pos.intent > 60 ? 'bg-emerald-400' : pos.intent > 30 ? 'bg-amber-400' : 'bg-red-400'}`}
-                  style={{ width: `${pos.intent}%` }}
-                />
-              </div>
-              <div className="flex justify-between mt-1">
-                <span className="text-[8px] text-gray-400 font-mono">0% browsing</span>
-                <span className="text-[8px] text-gray-400 font-mono">100% ready to buy</span>
-              </div>
-            </div>
+      <div className="bg-white border border-gray-200 rounded-xl p-3 mt-2">
+        <div className="flex items-center justify-between mb-1.5">
+          <div className="flex items-center gap-2">
+            <div className={`w-2 h-2 rounded-full ${phase >= 3 ? 'bg-red-500 animate-pulse' : phase >= 1 ? 'bg-emerald-500' : 'bg-gray-300'}`} />
+            <span className="text-[10px] font-semibold text-gray-700">How likely they are to buy</span>
           </div>
+          <span className={`text-xs font-bold font-mono ${pos.intent > 60 ? 'text-emerald-600' : pos.intent > 30 ? 'text-amber-600' : 'text-red-600'}`}>
+            {pos.intent}%
+          </span>
+        </div>
+        <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+          <div
+            className={`h-full rounded-full transition-all duration-[1500ms] ${pos.intent > 60 ? 'bg-emerald-400' : pos.intent > 30 ? 'bg-amber-400' : 'bg-red-400'}`}
+            style={{ width: `${pos.intent}%` }}
+          />
+        </div>
+        <div className="flex justify-between mt-1">
+          <span className="text-[8px] text-gray-400 font-mono">Just looking</span>
+          <span className="text-[8px] text-gray-400 font-mono">Ready to buy</span>
         </div>
       </div>
 
