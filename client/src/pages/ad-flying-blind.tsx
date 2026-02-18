@@ -339,7 +339,7 @@ export default function AdFlyingBlind() {
               href="#blind-spot"
               className="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3 px-8 rounded-full transition-colors text-sm"
             >
-              Show Me <ArrowRight className="w-4 h-4" />
+              Fix My Store <ArrowRight className="w-4 h-4" />
             </a>
           </FadeIn>
 
