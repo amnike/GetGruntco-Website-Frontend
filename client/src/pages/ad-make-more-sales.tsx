@@ -195,7 +195,7 @@ function CursorDriftDemo() {
         <div className="flex items-center justify-between mb-1.5">
           <div className="flex items-center gap-2">
             <div className={`w-2 h-2 rounded-full ${phase >= 3 ? 'bg-red-500 animate-pulse' : phase >= 1 ? 'bg-emerald-500' : 'bg-gray-300'}`} />
-            <span className="text-[10px] font-semibold text-gray-700">How likely they are to buy</span>
+            <span className="text-[10px] font-semibold text-gray-700">Tracking mouse movement to predict purchase likelihood</span>
           </div>
           <span className={`text-xs font-bold font-mono ${pos.intent > 60 ? 'text-emerald-600' : pos.intent > 30 ? 'text-amber-600' : 'text-red-600'}`}>
             {pos.intent}%
