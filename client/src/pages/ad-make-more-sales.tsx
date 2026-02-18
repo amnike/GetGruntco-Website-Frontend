@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, TrendingUp, TrendingDown, Eye, BarChart3, MousePointerClick, Brain, Search, AlertTriangle, CheckCircle2, DollarSign, Clock, Zap, ShoppingCart, Users, Target, Undo2, Store } from "lucide-react";
+import { ArrowRight, TrendingUp, TrendingDown, Eye, BarChart3, MousePointerClick, Brain, Search, AlertTriangle, CheckCircle2, DollarSign, Clock, Zap, ShoppingCart, Users, Target, Undo2 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
 import _a from "@assets/frank-body-logo-black-cmyk_1771389838353.png";
@@ -102,88 +102,138 @@ function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   );
 }
 
-function StoreDashboardMockup() {
-  const [week, setWeek] = useState(0);
+function CursorDriftDemo() {
+  const [phase, setPhase] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setWeek((prev) => (prev + 1) % 5);
-    }, 2500);
-    return () => clearInterval(timer);
+    const interval = setInterval(() => {
+      setPhase(p => (p + 1) % 5);
+    }, 1800);
+    return () => clearInterval(interval);
   }, []);
 
-  const weeks = [
-    { visitors: 312, sales: 3, rate: "0.96%", trend: "flat" },
-    { visitors: 347, sales: 2, rate: "0.58%", trend: "down" },
-    { visitors: 401, sales: 3, rate: "0.75%", trend: "flat" },
-    { visitors: 389, sales: 2, rate: "0.51%", trend: "down" },
-    { visitors: 425, sales: 3, rate: "0.71%", trend: "flat" },
+  const positions = [
+    { x: 20, y: 70, label: "Browsing content", intent: 12 },
+    { x: 45, y: 50, label: "Attention locked", intent: 47 },
+    { x: 72, y: 38, label: "Approaching CTA", intent: 82 },
+    { x: 68, y: 42, label: "Micro-retreat detected", intent: 61 },
+    { x: 30, y: 75, label: "Disengaged, lost", intent: 8 },
   ];
 
-  const current = weeks[week];
+  const pos = positions[phase];
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
-      <div className="flex items-center justify-between mb-5">
-        <div className="flex items-center gap-2">
-          <Store className="w-4 h-4 text-gray-500" />
-          <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Store Dashboard</span>
-        </div>
-        <span className="text-xs text-gray-400 font-mono">Week {week + 1}</span>
-      </div>
-
-      <div className="grid grid-cols-3 gap-3 mb-5">
-        <div className="bg-gray-50 rounded-xl p-3 text-center">
-          <div className="flex items-center justify-center gap-1 mb-1">
-            <TrendingUp className="w-3 h-3 text-emerald-500" />
+    <div className="space-y-3">
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+        <div className="bg-gray-50 px-4 py-2 border-b border-gray-100 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] font-mono text-gray-400">CURSOR VECTOR ANALYSIS</span>
+            <span className="text-[10px] font-mono text-gray-300">|</span>
+            <span className="text-[10px] font-mono text-gray-400">sampling @ 60fps</span>
           </div>
-          <p className="text-xl font-bold text-gray-900 transition-all duration-500">{current.visitors}</p>
-          <p className="text-[10px] text-gray-500">Visitors</p>
+          <div className="flex items-center gap-1.5">
+            <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-[10px] text-emerald-600 font-mono">Live</span>
+          </div>
         </div>
-        <div className="bg-red-50 rounded-xl p-3 text-center">
-          <div className="flex items-center justify-center gap-1 mb-1">
-            {current.trend === "down" ? (
-              <TrendingDown className="w-3 h-3 text-red-500" />
-            ) : (
-              <div className="w-3 h-0.5 bg-red-400 rounded" />
+        <div className="relative h-56 bg-gray-50/50 overflow-hidden">
+          <div className="absolute top-4 left-4 right-4">
+            <div className="h-2.5 bg-gray-200 rounded w-2/3 mb-2" />
+            <div className="h-2 bg-gray-100 rounded w-full mb-1" />
+            <div className="h-2 bg-gray-100 rounded w-5/6" />
+          </div>
+
+          <div className="absolute right-6 top-8 bg-emerald-600 text-white text-xs font-semibold px-5 py-2.5 rounded-lg shadow-lg">
+            Add to Cart
+          </div>
+
+          <svg className="absolute inset-0 w-full h-full" style={{ pointerEvents: 'none' }}>
+            <defs>
+              <linearGradient id="pathGradAd" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#d1d5db" stopOpacity="0.3" />
+                <stop offset="50%" stopColor="#10b981" stopOpacity="0.6" />
+                <stop offset="100%" stopColor="#ef4444" stopOpacity="0.8" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 60 200 Q 120 170 180 140 Q 230 110 280 95 Q 270 105 120 210"
+              fill="none"
+              stroke="url(#pathGradAd)"
+              strokeWidth="2.5"
+              strokeDasharray="6 4"
+              className="opacity-70"
+            />
+            {phase >= 2 && phase <= 3 && (
+              <circle cx="280" cy="95" r="18" fill="none" stroke="#ef4444" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.5">
+                <animate attributeName="r" values="18;24;18" dur="1.5s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.5;0.2;0.5" dur="1.5s" repeatCount="indefinite" />
+              </circle>
             )}
+          </svg>
+
+          <div
+            className="absolute transition-all duration-[1500ms] ease-in-out"
+            style={{ left: `${pos.x}%`, top: `${pos.y}%`, transform: 'translate(-50%, -50%)' }}
+          >
+            <svg width="20" height="24" viewBox="0 0 20 24" fill="none" className="drop-shadow-md">
+              <path d="M1 1L1 18L6 13L11 22L14 21L9 12L16 12L1 1Z" fill="#111827" stroke="white" strokeWidth="1.5"/>
+            </svg>
           </div>
-          <p className="text-xl font-bold text-red-600 transition-all duration-500">{current.sales}</p>
-          <p className="text-[10px] text-gray-500">Sales</p>
-        </div>
-        <div className="bg-amber-50 rounded-xl p-3 text-center">
-          <div className="flex items-center justify-center gap-1 mb-1">
-            <AlertTriangle className="w-3 h-3 text-amber-500" />
+
+          <div
+            className="absolute transition-all duration-[1500ms] ease-in-out"
+            style={{ left: `${pos.x}%`, top: `calc(${pos.y}% + 30px)`, transform: 'translateX(-50%)' }}
+          >
+            <div className={`px-2.5 py-1 rounded-lg text-[10px] font-mono whitespace-nowrap border ${phase >= 3 ? 'bg-red-50 text-red-700 border-red-200' : phase >= 1 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-gray-50 text-gray-500 border-gray-200'}`}>
+              {pos.label}
+            </div>
           </div>
-          <p className="text-xl font-bold text-amber-600 transition-all duration-500">{current.rate}</p>
-          <p className="text-[10px] text-gray-500">Conv. Rate</p>
+
+          <div className="absolute bottom-3 left-3 right-3">
+            <div className="bg-white border border-gray-200 rounded-xl p-2.5 shadow-sm">
+              <div className="flex items-center justify-between mb-1.5">
+                <div className="flex items-center gap-2">
+                  <div className={`w-2 h-2 rounded-full ${phase >= 3 ? 'bg-red-500 animate-pulse' : phase >= 1 ? 'bg-emerald-500' : 'bg-gray-300'}`} />
+                  <span className="text-[10px] font-semibold text-gray-700">Purchase Intent Score</span>
+                </div>
+                <span className={`text-xs font-bold font-mono ${pos.intent > 60 ? 'text-emerald-600' : pos.intent > 30 ? 'text-amber-600' : 'text-red-600'}`}>
+                  {pos.intent}%
+                </span>
+              </div>
+              <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                <div
+                  className={`h-full rounded-full transition-all duration-[1500ms] ${pos.intent > 60 ? 'bg-emerald-400' : pos.intent > 30 ? 'bg-amber-400' : 'bg-red-400'}`}
+                  style={{ width: `${pos.intent}%` }}
+                />
+              </div>
+              <div className="flex justify-between mt-1">
+                <span className="text-[8px] text-gray-400 font-mono">0% browsing</span>
+                <span className="text-[8px] text-gray-400 font-mono">100% ready to buy</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="space-y-2">
-        <div className="flex items-center gap-3">
-          <span className="text-[10px] text-gray-400 font-mono w-8">Visits</span>
-          <div className="flex-1 bg-gray-100 rounded-full h-2.5">
-            <div
-              className="bg-emerald-400 h-2.5 rounded-full transition-all duration-700"
-              style={{ width: `${(current.visitors / 500) * 100}%` }}
-            />
+      <div className="grid grid-cols-2 gap-2">
+        <div className="bg-white rounded-xl border border-gray-200 p-3">
+          <div className="flex items-center gap-1.5 mb-1.5">
+            <div className="w-4 h-4 rounded-full bg-gray-100 flex items-center justify-center">
+              <span className="text-[8px]">👁️</span>
+            </div>
+            <p className="text-[9px] font-mono text-gray-400 uppercase tracking-widest">What you see</p>
           </div>
+          <p className="text-xs text-gray-500 italic">"They looked at the page and left"</p>
         </div>
-        <div className="flex items-center gap-3">
-          <span className="text-[10px] text-gray-400 font-mono w-8">Sales</span>
-          <div className="flex-1 bg-gray-100 rounded-full h-2.5">
-            <div
-              className="bg-red-400 h-2.5 rounded-full transition-all duration-700"
-              style={{ width: `${(current.sales / 500) * 100}%` }}
-            />
+        <div className="bg-emerald-50 rounded-xl border border-emerald-200 p-3">
+          <div className="flex items-center gap-1.5 mb-1.5">
+            <div className="w-4 h-4 rounded-full bg-emerald-100 flex items-center justify-center">
+              <Brain className="w-2.5 h-2.5 text-emerald-600" />
+            </div>
+            <p className="text-[9px] font-mono text-emerald-600 uppercase tracking-widest">What Grunt decodes</p>
           </div>
+          <p className="text-xs text-gray-900 font-medium">"82% intent, price-triggered hesitation with high base intent"</p>
         </div>
-      </div>
-
-      <div className="mt-4 bg-red-50 border border-red-200 rounded-xl p-3 text-center">
-        <p className="text-xs text-red-700 font-medium">Traffic is growing. Sales are not.</p>
-        <p className="text-[10px] text-red-500 mt-0.5">Something on your store is stopping people from buying.</p>
       </div>
     </div>
   );
