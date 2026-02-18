@@ -323,15 +323,15 @@ export default function AdFlyingBlind() {
           </FadeIn>
           <FadeIn delay={100}>
             <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight mb-2">
-              Every e-commerce tool you own
+              Stop Wasting $$
             </h1>
             <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-400 italic leading-tight mb-6 sm:mb-8">
-              is missing the same thing.
+              On Ad Spend
             </h1>
           </FadeIn>
           <FadeIn delay={200}>
             <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto mb-8 sm:mb-10">
-              Your analytics, your heatmaps, your session recordings. They all have the same blind spot. And it is the reason you do not know why people are not buying.
+              Still do not know why people are seeing your ads but leaving without buying? Install Grunt AI within seconds to understand what your visitors want and turn them into paying customers.
             </p>
           </FadeIn>
           <FadeIn delay={300}>
