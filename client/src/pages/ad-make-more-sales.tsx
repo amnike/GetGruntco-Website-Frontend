@@ -465,15 +465,15 @@ export default function AdMakeMoreSales() {
           </FadeIn>
           <FadeIn delay={100}>
             <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight mb-2">
-              Make more sales
+              Turn Visitors
             </h1>
             <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-400 italic leading-tight mb-6 sm:mb-8">
-              from the traffic you already have.
+              Into Paying Customers
             </h1>
           </FadeIn>
           <FadeIn delay={200}>
             <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto mb-8 sm:mb-10">
-              You do not need more visitors. You need more of the visitors you already have to actually buy. Grunt figures out what is stopping them and fixes it automatically.
+              You spent weeks picking products, designing your store, running ads. People are clicking. They are landing on your pages. But then they just... leave. You have tried changing the price, swapping photos, running a sale. Nothing sticks because you are fixing things blindly. Grunt watches how every visitor actually behaves on your store, finds the exact reason they are not buying, and fixes it for you. Automatically.
             </p>
           </FadeIn>
           <FadeIn delay={300}>
