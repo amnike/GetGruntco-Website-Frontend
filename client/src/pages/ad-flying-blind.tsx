@@ -101,21 +101,32 @@ function VisitorStoryDemo() {
     const target = story[frame];
     const targetScroll = target.scroll;
     const targetCursor = target.cursor;
-    const lerp = 0.06;
+    let startTime: number | null = null;
+    const duration = 1400;
+    const startScroll = scrollRef.current;
+    const startCursor = { ...cursorRef.current };
 
-    const animate = () => {
-      scrollRef.current += (targetScroll - scrollRef.current) * lerp;
+    const easeInOut = (t: number) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    const animate = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeInOut(progress);
+
+      const jitterX = (Math.random() - 0.5) * 0.6;
+      const jitterY = (Math.random() - 0.5) * 0.4;
+
+      scrollRef.current = startScroll + (targetScroll - startScroll) * eased;
       cursorRef.current = {
-        x: cursorRef.current.x + (targetCursor.x - cursorRef.current.x) * lerp,
-        y: cursorRef.current.y + (targetCursor.y - cursorRef.current.y) * lerp,
+        x: startCursor.x + (targetCursor.x - startCursor.x) * eased + (progress < 1 ? jitterX : 0),
+        y: startCursor.y + (targetCursor.y - startCursor.y) * eased + (progress < 1 ? jitterY : 0),
       };
 
       setScrollY(scrollRef.current);
-      setCursorPos({ ...cursorRef.current });
+      setCursorPos({ x: cursorRef.current.x, y: cursorRef.current.y });
 
-      const scrollDiff = Math.abs(targetScroll - scrollRef.current);
-      const cursorDiff = Math.abs(targetCursor.x - cursorRef.current.x) + Math.abs(targetCursor.y - cursorRef.current.y);
-      if (scrollDiff > 0.3 || cursorDiff > 0.3) {
+      if (progress < 1) {
         animRef.current = requestAnimationFrame(animate);
       }
     };
