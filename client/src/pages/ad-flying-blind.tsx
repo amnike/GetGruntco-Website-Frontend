@@ -513,9 +513,12 @@ export default function AdFlyingBlind() {
             <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
               Your product might not be the problem.
             </h2>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-6">
+            <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-4">
               Your customers just can not find what they are looking for.
             </h2>
+            <p className="text-sm text-gray-400 leading-relaxed">
+              Google Analytics tells you they left. Hotjar shows you where they clicked. But neither one can tell you <span className="text-gray-600 font-medium">what they were looking for and why they could not find it.</span>
+            </p>
           </FadeIn>
 
           <FadeIn delay={100}>
