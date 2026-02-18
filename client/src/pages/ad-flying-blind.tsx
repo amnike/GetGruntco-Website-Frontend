@@ -366,7 +366,7 @@ export default function AdFlyingBlind() {
         <div className="max-w-3xl mx-auto">
           <FadeIn>
             <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
-              The Blind Spot
+              Analytics Tools Is Not Enough
             </div>
             <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
               Your tools can tell you <em>what</em> happened.
