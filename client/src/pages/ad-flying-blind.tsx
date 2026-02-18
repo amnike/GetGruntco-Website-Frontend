@@ -88,10 +88,22 @@ function VisitorStoryDemo() {
   useEffect(() => {
     if (!vis) return;
     let i = 0;
+    let pausing = false;
     const iv = setInterval(() => {
+      if (pausing) return;
       i++;
-      if (i < story.length) setFrame(i);
-      else clearInterval(iv);
+      if (i >= story.length) {
+        pausing = true;
+        setTimeout(() => {
+          i = 0;
+          scrollRef.current = 0;
+          cursorRef.current = { x: 50, y: 15 };
+          setFrame(0);
+          pausing = false;
+        }, 3000);
+        return;
+      }
+      setFrame(i);
     }, 1800);
     setFrame(0);
     return () => clearInterval(iv);
