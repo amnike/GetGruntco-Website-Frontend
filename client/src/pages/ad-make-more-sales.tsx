@@ -237,157 +237,228 @@ function CursorDriftDemo() {
   );
 }
 
+function StoreMockupBefore() {
+  return (
+    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+      <div className="bg-gray-100 px-3 py-1.5 flex items-center gap-1.5 border-b border-gray-200">
+        <div className="flex gap-1">
+          <div className="w-2 h-2 rounded-full bg-red-400" />
+          <div className="w-2 h-2 rounded-full bg-amber-400" />
+          <div className="w-2 h-2 rounded-full bg-emerald-400" />
+        </div>
+        <div className="flex-1 bg-white rounded px-2 py-0.5 text-[9px] text-gray-400 text-center font-mono">mystore.com/products/premium-headphones</div>
+      </div>
+      <div className="p-3 space-y-2.5">
+        <div className="bg-gray-100 rounded-lg h-16 flex items-center justify-center">
+          <span className="text-[10px] text-gray-400">Product Image</span>
+        </div>
+        <div className="relative bg-red-50 border border-red-200 rounded-lg p-2.5">
+          <span className="absolute -top-1.5 -right-1 bg-red-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">Issue</span>
+          <p className="text-sm font-bold text-gray-900">$299.00</p>
+          <p className="text-[10px] text-red-500">Price shown before value proposition</p>
+        </div>
+        <div className="space-y-1">
+          <div className="h-1.5 bg-gray-200 rounded w-full" />
+          <div className="h-1.5 bg-gray-200 rounded w-5/6" />
+          <div className="h-1.5 bg-gray-200 rounded w-4/6" />
+        </div>
+        <div className="relative bg-red-50 border border-red-200 rounded-lg p-2.5">
+          <span className="absolute -top-1.5 -right-1 bg-red-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">Issue</span>
+          <div className="flex items-center gap-0.5 mb-0.5">
+            <span className="text-amber-400 text-xs">★★★</span><span className="text-gray-300 text-xs">★★</span>
+          </div>
+          <p className="text-[10px] text-red-500">Only 3 reviews, not enough for $299</p>
+        </div>
+        <div className="bg-gray-200 rounded-lg py-2 text-center">
+          <span className="text-xs text-gray-500 font-medium">Add to Cart</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StoreMockupAfter() {
+  return (
+    <div className="bg-white rounded-xl border border-emerald-200 overflow-hidden shadow-sm">
+      <div className="bg-gray-100 px-3 py-1.5 flex items-center gap-1.5 border-b border-gray-200">
+        <div className="flex gap-1">
+          <div className="w-2 h-2 rounded-full bg-red-400" />
+          <div className="w-2 h-2 rounded-full bg-amber-400" />
+          <div className="w-2 h-2 rounded-full bg-emerald-400" />
+        </div>
+        <div className="flex-1 bg-white rounded px-2 py-0.5 text-[9px] text-gray-400 text-center font-mono">mystore.com/products/premium-headphones</div>
+      </div>
+      <div className="p-3 space-y-2.5">
+        <div className="bg-gray-100 rounded-lg h-16 flex items-center justify-center">
+          <span className="text-[10px] text-gray-400">Product Image</span>
+        </div>
+        <div className="relative bg-emerald-50 border border-emerald-200 rounded-lg p-2.5">
+          <span className="absolute -top-1.5 -right-1 bg-emerald-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">Fixed</span>
+          <p className="text-xs font-bold text-gray-900 mb-1">Why customers love it</p>
+          <div className="space-y-0.5">
+            <p className="text-[10px] text-gray-600 flex items-center gap-1"><CheckCircle2 className="w-2.5 h-2.5 text-emerald-500" /> Active noise cancellation</p>
+            <p className="text-[10px] text-gray-600 flex items-center gap-1"><CheckCircle2 className="w-2.5 h-2.5 text-emerald-500" /> 40hr battery life</p>
+            <p className="text-[10px] text-gray-600 flex items-center gap-1"><CheckCircle2 className="w-2.5 h-2.5 text-emerald-500" /> Premium comfort design</p>
+          </div>
+        </div>
+        <div className="text-center">
+          <p className="text-sm font-bold text-gray-900">$299.00</p>
+          <p className="text-[10px] text-emerald-600">Price now shown after value</p>
+        </div>
+        <div className="relative bg-emerald-50 border border-emerald-200 rounded-lg p-2.5">
+          <span className="absolute -top-1.5 -right-1 bg-emerald-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">Fixed</span>
+          <div className="flex items-center gap-1 mb-0.5">
+            <span className="text-amber-400 text-xs">★★★★★</span>
+            <span className="text-xs text-gray-700 font-medium">4.8/5 (18 verified reviews)</span>
+          </div>
+          <div className="flex gap-1">
+            <span className="text-[8px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-medium">Verified Buyer</span>
+            <span className="text-[8px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-medium">Top Rated</span>
+          </div>
+        </div>
+        <div className="bg-emerald-600 rounded-lg py-2 text-center">
+          <span className="text-xs text-white font-semibold">Add to Cart</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function AutoFixDemo() {
   const [step, setStep] = useState(0);
+  const [codeLines, setCodeLines] = useState(0);
 
   useEffect(() => {
-    const durations = [3000, 2500, 3000, 3500];
+    const durations = [4000, 3000, 4000, 4500];
     const timer = setTimeout(() => {
       setStep((prev) => (prev + 1) % 4);
+      setCodeLines(0);
     }, durations[step]);
     return () => clearTimeout(timer);
   }, [step]);
 
+  useEffect(() => {
+    if (step === 2 && codeLines < 8) {
+      const t = setTimeout(() => setCodeLines(c => c + 1), 350);
+      return () => clearTimeout(t);
+    }
+  }, [step, codeLines]);
+
+  const codeContent = [
+    { text: '> grunt-agent connecting to store API...', color: 'text-blue-400' },
+    { text: '> Authenticated. Reading product layout...', color: 'text-blue-400' },
+    { text: '> Moving value_props above price_block', color: 'text-emerald-400' },
+    { text: '> Injecting social_proof component', color: 'text-emerald-400' },
+    { text: '> Adding trust_badges to checkout_section', color: 'text-emerald-400' },
+    { text: '> Reordering: reviews -> value -> price -> CTA', color: 'text-amber-400' },
+    { text: '> Building optimized layout...', color: 'text-amber-400' },
+    { text: '> Deployed to live store. Done.', color: 'text-emerald-300' },
+  ];
+
   return (
     <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
       <div className="bg-gray-50 px-4 py-2 border-b border-gray-100 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono text-gray-400">GRUNT AUTO-FIX ENGINE</span>
-        </div>
+        <span className="text-[10px] font-mono text-gray-400">GRUNT AUTO-FIX ENGINE</span>
         <div className="flex items-center gap-1.5">
           <div className={`w-1.5 h-1.5 rounded-full ${step === 3 ? 'bg-emerald-400' : 'bg-amber-400'} animate-pulse`} />
           <span className={`text-[10px] font-mono ${step === 3 ? 'text-emerald-600' : 'text-amber-600'}`}>
-            {step === 3 ? 'Complete' : 'Working'}
+            {['Scanning', 'Connecting', 'Writing code', 'Deployed'][step]}
           </span>
         </div>
       </div>
 
-      <div className="p-4">
-        <div className="flex items-center gap-2 mb-4">
-          {[0, 1, 2, 3].map((s) => (
+      <div className="p-3">
+        <div className="flex items-center gap-1 mb-3">
+          {['Before', 'Connect', 'Code', 'After'].map((label, s) => (
             <div key={s} className="flex-1 flex items-center gap-1">
-              <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 transition-all duration-500 ${
+              <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold shrink-0 transition-all duration-500 ${
                 s < step ? 'bg-emerald-500 text-white' : s === step ? 'bg-gray-900 text-white' : 'bg-gray-200 text-gray-400'
               }`}>
                 {s < step ? '✓' : s + 1}
               </div>
+              <span className={`text-[8px] font-mono hidden sm:inline ${s <= step ? 'text-gray-600' : 'text-gray-300'}`}>{label}</span>
               {s < 3 && <div className={`flex-1 h-0.5 rounded transition-all duration-500 ${s < step ? 'bg-emerald-400' : 'bg-gray-200'}`} />}
             </div>
           ))}
         </div>
 
-        <div className="relative min-h-[200px]">
-          {step === 0 && (
-            <div className="animate-fadeIn">
-              <div className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-3">Step 1: Problem detected</div>
-              <div className="bg-red-50 border border-red-200 rounded-xl p-4">
-                <div className="flex items-center gap-2 mb-3">
-                  <AlertTriangle className="w-4 h-4 text-red-500" />
-                  <span className="text-sm font-semibold text-red-800">Conversion blocker found</span>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex justify-between text-xs">
-                    <span className="text-gray-600">Page</span>
-                    <span className="text-gray-900 font-medium">Product: Summer Dress</span>
-                  </div>
-                  <div className="flex justify-between text-xs">
-                    <span className="text-gray-600">Issue</span>
-                    <span className="text-red-700 font-medium">Price shown before value proposition</span>
-                  </div>
-                  <div className="flex justify-between text-xs">
-                    <span className="text-gray-600">Impact</span>
-                    <span className="text-red-700 font-medium">73% of visitors bounce at price</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
+        {step === 0 && (
+          <div className="animate-fadeIn">
+            <StoreMockupBefore />
+          </div>
+        )}
 
-          {step === 1 && (
-            <div className="animate-fadeIn">
-              <div className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-3">Step 2: Connecting to your store</div>
-              <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-white rounded-xl border border-gray-200 flex items-center justify-center">
-                    <ShoppingCart className="w-5 h-5 text-gray-700" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <div className="h-0.5 flex-1 bg-blue-300 rounded overflow-hidden">
-                        <div className="h-full bg-blue-500 rounded animate-pulse" style={{ width: '60%' }} />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="w-10 h-10 bg-gray-900 rounded-xl flex items-center justify-center">
-                    <Brain className="w-5 h-5 text-white" />
-                  </div>
+        {step === 1 && (
+          <div className="animate-fadeIn space-y-3">
+            <div className="flex items-center justify-center gap-3 py-4">
+              <div className="w-12 h-12 bg-white rounded-xl border-2 border-gray-200 flex items-center justify-center shadow-sm">
+                <ShoppingCart className="w-6 h-6 text-gray-700" />
+              </div>
+              <div className="flex-1 max-w-[100px] relative">
+                <div className="h-1 bg-gray-200 rounded-full overflow-hidden">
+                  <div className="h-full bg-blue-500 rounded-full animate-connectPulse" />
                 </div>
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                    <span className="text-xs text-gray-700">Store connected securely</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                    <span className="text-xs text-gray-700">Product page accessed</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3.5 h-3.5 rounded-full border-2 border-blue-400 border-t-transparent animate-spin" />
-                    <span className="text-xs text-blue-700">Preparing fix...</span>
-                  </div>
+                <div className="absolute -top-5 left-1/2 -translate-x-1/2">
+                  <div className="w-3 h-3 rounded-full border-2 border-blue-400 border-t-transparent animate-spin" />
                 </div>
               </div>
+              <div className="w-12 h-12 bg-gray-900 rounded-xl flex items-center justify-center shadow-sm">
+                <Brain className="w-6 h-6 text-white" />
+              </div>
             </div>
-          )}
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 space-y-1.5">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                <span className="text-[11px] text-gray-700">Store API connected securely</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                <span className="text-[11px] text-gray-700">Product pages scanned (24 pages)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                <span className="text-[11px] text-gray-700">2 conversion blockers identified</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full border-2 border-blue-400 border-t-transparent animate-spin" />
+                <span className="text-[11px] text-blue-700">Generating fix...</span>
+              </div>
+            </div>
+          </div>
+        )}
 
-          {step === 2 && (
-            <div className="animate-fadeIn">
-              <div className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-3">Step 3: Deploying the fix</div>
-              <div className="bg-gray-900 rounded-xl p-4 font-mono text-xs">
-                <div className="flex items-center gap-2 mb-3">
-                  <Zap className="w-3.5 h-3.5 text-amber-400" />
-                  <span className="text-amber-400 text-[10px]">grunt-agent writing changes...</span>
-                </div>
-                <div className="space-y-1">
-                  <p className="text-emerald-400"><span className="text-gray-500">1</span>  Moving reviews above price section</p>
-                  <p className="text-emerald-400"><span className="text-gray-500">2</span>  Adding trust badges near checkout</p>
-                  <p className="text-emerald-400"><span className="text-gray-500">3</span>  Repositioning value highlights</p>
-                  <p className="text-blue-400 animate-pulse"><span className="text-gray-500">4</span>  Deploying to live store...</p>
-                </div>
+        {step === 2 && (
+          <div className="animate-fadeIn">
+            <div className="bg-gray-900 rounded-xl p-3 font-mono text-[11px] min-h-[220px]">
+              <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-700">
+                <Zap className="w-3 h-3 text-amber-400" />
+                <span className="text-amber-400 text-[10px]">grunt-agent is writing code...</span>
+                <div className="ml-auto w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+              </div>
+              <div className="space-y-1">
+                {codeContent.slice(0, codeLines).map((line, i) => (
+                  <p key={i} className={`${line.color} leading-relaxed`}>{line.text}</p>
+                ))}
+                {codeLines < 8 && (
+                  <span className="inline-block w-1.5 h-3.5 bg-emerald-400 animate-pulse" />
+                )}
               </div>
             </div>
-          )}
+          </div>
+        )}
 
-          {step === 3 && (
-            <div className="animate-fadeIn">
-              <div className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-3">Step 4: Fix deployed</div>
-              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
-                <div className="flex items-center gap-2 mb-3">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  <span className="text-sm font-semibold text-emerald-800">Live on your store now</span>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex justify-between text-xs">
-                    <span className="text-gray-600">Changes made</span>
-                    <span className="text-emerald-700 font-medium">3 layout adjustments</span>
-                  </div>
-                  <div className="flex justify-between text-xs">
-                    <span className="text-gray-600">Time taken</span>
-                    <span className="text-emerald-700 font-medium">12 seconds</span>
-                  </div>
-                  <div className="flex justify-between text-xs">
-                    <span className="text-gray-600">Expected improvement</span>
-                    <span className="text-emerald-700 font-bold">+18% conversion rate</span>
-                  </div>
-                </div>
-                <div className="mt-3 bg-white rounded-lg border border-emerald-200 p-2.5 text-center">
-                  <p className="text-[10px] text-gray-500">Before: 0.8% conversion</p>
-                  <p className="text-sm font-bold text-emerald-700">After: 2.1% conversion</p>
-                </div>
+        {step === 3 && (
+          <div className="animate-fadeIn">
+            <StoreMockupAfter />
+            <div className="mt-2 bg-emerald-50 border border-emerald-200 rounded-lg p-2 flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="text-[10px] font-semibold text-emerald-800">Live on your store</span>
               </div>
+              <span className="text-[10px] font-mono text-emerald-700">12 seconds total</span>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

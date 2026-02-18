@@ -190,3 +190,13 @@
 .animate-fadeIn {
   animation: fadeIn 0.4s ease-out forwards;
 }
+
+@keyframes connectPulse {
+  0% { width: 0%; }
+  50% { width: 80%; }
+  100% { width: 30%; }
+}
+
+.animate-connectPulse {
+  animation: connectPulse 1.5s ease-in-out infinite;
+}
