@@ -89,22 +89,22 @@ function GruntDashboardMockup() {
           </div>
           <div className="bg-amber-50 border border-amber-100 rounded-xl p-4 mb-3">
             <p className="text-sm text-gray-900 font-medium leading-relaxed">
-              "Your biggest problem right now is not traffic. 142 visitors came to your Wireless Headphones page this week. <strong>38 of them wanted to buy.</strong> They read the description, checked the reviews, and 12 of them even moved their cursor to Add to Cart. But they all left."
+              "Your Wireless Headphones are not the problem. 142 people visited this page this week. <strong>38 of them were genuinely interested.</strong> They read everything, checked reviews, compared options. But your page never explained why these headphones are worth $299. So they left thinking they could find something cheaper."
             </p>
           </div>
         </div>
 
         <div className={`transition-all duration-500 ${step >= 2 ? "opacity-100" : "opacity-0 translate-y-2"}`}>
           <div className="bg-white rounded-xl border border-gray-200 p-4">
-            <div className="text-[10px] font-mono uppercase tracking-widest text-red-500 mb-2 font-semibold">Why they left</div>
+            <div className="text-[10px] font-mono uppercase tracking-widest text-red-500 mb-2 font-semibold">What your page is not communicating</div>
             <div className="space-y-2.5">
               <div className="flex items-start gap-3">
                 <div className="w-6 h-6 rounded-full bg-red-100 flex items-center justify-center shrink-0 mt-0.5">
                   <span className="text-[10px] font-bold text-red-600">1</span>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-900 font-medium">"They see $299 before they understand why it is worth $299"</p>
-                  <p className="text-xs text-gray-400 mt-0.5">68% of visitors hit the price within 3 seconds. Only 12% scrolled past the benefits first.</p>
+                  <p className="text-sm text-gray-900 font-medium">"Visitors do not know these have active noise cancellation"</p>
+                  <p className="text-xs text-gray-400 mt-0.5">Your best feature is buried in line 3 of a paragraph. 91% of visitors never scroll far enough to see it.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -112,8 +112,8 @@ function GruntDashboardMockup() {
                   <span className="text-[10px] font-bold text-red-600">2</span>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-900 font-medium">"12 visitors hovered over Add to Cart and pulled away"</p>
-                  <p className="text-xs text-gray-400 mt-0.5">No trust signals near the button. No shipping info. No return policy. They wanted to click but got nervous.</p>
+                  <p className="text-sm text-gray-900 font-medium">"They think $299 is expensive because they are comparing to basic headphones"</p>
+                  <p className="text-xs text-gray-400 mt-0.5">Your page never positions the product against competitors. Visitors do not understand what makes yours different.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -121,8 +121,8 @@ function GruntDashboardMockup() {
                   <span className="text-[10px] font-bold text-amber-600">3</span>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-900 font-medium">"Your product description is 4 lines. Your competitor has 3 paragraphs with bullet points."</p>
-                  <p className="text-xs text-gray-400 mt-0.5">Visitors who read reviews stayed 3x longer but still left. They were looking for information your page does not provide.</p>
+                  <p className="text-sm text-gray-900 font-medium">"Your happiest customers rave about battery life but it is not mentioned until the specs table"</p>
+                  <p className="text-xs text-gray-400 mt-0.5">14 five-star reviews mention "40 hour battery." Your product title and description say nothing about it.</p>
                 </div>
               </div>
             </div>
@@ -132,12 +132,12 @@ function GruntDashboardMockup() {
         <div className={`transition-all duration-500 ${step >= 3 ? "opacity-100" : "opacity-0 translate-y-2"}`}>
           <div className="grid grid-cols-3 gap-2">
             <div className="bg-gray-50 rounded-xl border border-gray-200 p-3 text-center">
-              <p className="text-lg font-bold text-red-500">$11,342</p>
-              <p className="text-[10px] text-gray-500">Revenue lost this week</p>
+              <p className="text-lg font-bold text-red-500">38</p>
+              <p className="text-[10px] text-gray-500">Interested but confused</p>
             </div>
             <div className="bg-gray-50 rounded-xl border border-gray-200 p-3 text-center">
-              <p className="text-lg font-bold text-amber-500">38</p>
-              <p className="text-[10px] text-gray-500">Ready buyers who left</p>
+              <p className="text-lg font-bold text-amber-500">91%</p>
+              <p className="text-[10px] text-gray-500">Never saw your best feature</p>
             </div>
             <div className="bg-gray-50 rounded-xl border border-gray-200 p-3 text-center">
               <p className="text-lg font-bold text-emerald-500">+24%</p>
@@ -153,7 +153,7 @@ function GruntDashboardMockup() {
               <span className="text-xs font-semibold text-emerald-700 uppercase tracking-widest">Ready to fix</span>
             </div>
             <p className="text-sm text-gray-700 leading-relaxed mb-3">
-              "I will move your value callouts above the price, add Free Shipping and 30-Day Returns badges next to Add to Cart, and rewrite your product description to highlight the 3 features your review readers care about most. This should recover approximately 9 of those 38 lost buyers per week."
+              "I will rewrite your product description to lead with noise cancellation and 40-hour battery life, the two things your customers actually care about. I will add a comparison callout so visitors understand why yours is worth $299 versus a $49 pair. And I will pull your best review quotes right next to the price so they see social proof at the moment it matters most."
             </p>
             <div className="flex gap-2">
               <div className="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg cursor-pointer transition-colors inline-flex items-center gap-2">
@@ -481,13 +481,13 @@ export default function AdFlyingBlind() {
         <div className="max-w-3xl mx-auto">
           <FadeIn>
             <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
-              How Grunt will help
+              It is not your product
             </div>
             <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
-              This is what Grunt shows you.
+              Your product might not be the problem.
             </h2>
             <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-6">
-              In plain English. No charts to decode.
+              Your customers just do not understand what you are selling.
             </h2>
           </FadeIn>
 
