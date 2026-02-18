@@ -636,7 +636,7 @@ export default function AdMakeMoreSales() {
           <FadeIn>
             <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div>
-                <BehaviorAnalysisMockup />
+                <CursorDriftDemo />
               </div>
               <div className="space-y-5">
                 <div>
