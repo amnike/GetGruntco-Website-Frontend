@@ -240,37 +240,36 @@ function CursorDriftDemo() {
 function StoreMockupBefore() {
   return (
     <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
-      <div className="bg-gray-100 px-3 py-1.5 flex items-center gap-1.5 border-b border-gray-200">
+      <div className="bg-gray-100 px-2 py-1 flex items-center gap-1.5 border-b border-gray-200">
         <div className="flex gap-1">
-          <div className="w-2 h-2 rounded-full bg-red-400" />
-          <div className="w-2 h-2 rounded-full bg-amber-400" />
-          <div className="w-2 h-2 rounded-full bg-emerald-400" />
+          <div className="w-1.5 h-1.5 rounded-full bg-red-400" />
+          <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+          <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
         </div>
-        <div className="flex-1 bg-white rounded px-2 py-0.5 text-[9px] text-gray-400 text-center font-mono">mystore.com/products/premium-headphones</div>
+        <div className="flex-1 bg-white rounded px-2 py-0.5 text-[8px] text-gray-400 text-center font-mono">mystore.com/products/premium-headphones</div>
       </div>
-      <div className="p-3 space-y-2.5">
-        <div className="bg-gray-100 rounded-lg h-16 flex items-center justify-center">
-          <span className="text-[10px] text-gray-400">Product Image</span>
+      <div className="p-2 space-y-1.5">
+        <div className="bg-gray-100 rounded h-10 flex items-center justify-center">
+          <span className="text-[9px] text-gray-400">Product Image</span>
         </div>
-        <div className="relative bg-red-50 border border-red-200 rounded-lg p-2.5">
-          <span className="absolute -top-1.5 -right-1 bg-red-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">Issue</span>
-          <p className="text-sm font-bold text-gray-900">$299.00</p>
-          <p className="text-[10px] text-red-500">Price shown before value proposition</p>
+        <div className="relative bg-red-50 border border-red-200 rounded p-2">
+          <span className="absolute -top-1.5 -right-1 bg-red-500 text-white text-[7px] font-bold px-1 py-0.5 rounded">Issue</span>
+          <p className="text-xs font-bold text-gray-900">$299.00</p>
+          <p className="text-[9px] text-red-500">Price shown before value proposition</p>
         </div>
-        <div className="space-y-1">
-          <div className="h-1.5 bg-gray-200 rounded w-full" />
-          <div className="h-1.5 bg-gray-200 rounded w-5/6" />
-          <div className="h-1.5 bg-gray-200 rounded w-4/6" />
+        <div className="space-y-0.5">
+          <div className="h-1 bg-gray-200 rounded w-full" />
+          <div className="h-1 bg-gray-200 rounded w-5/6" />
         </div>
-        <div className="relative bg-red-50 border border-red-200 rounded-lg p-2.5">
-          <span className="absolute -top-1.5 -right-1 bg-red-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">Issue</span>
-          <div className="flex items-center gap-0.5 mb-0.5">
-            <span className="text-amber-400 text-xs">★★★</span><span className="text-gray-300 text-xs">★★</span>
+        <div className="relative bg-red-50 border border-red-200 rounded p-2">
+          <span className="absolute -top-1.5 -right-1 bg-red-500 text-white text-[7px] font-bold px-1 py-0.5 rounded">Issue</span>
+          <div className="flex items-center gap-0.5">
+            <span className="text-amber-400 text-[10px]">★★★</span><span className="text-gray-300 text-[10px]">★★</span>
+            <span className="text-[9px] text-red-500 ml-1">Only 3 reviews</span>
           </div>
-          <p className="text-[10px] text-red-500">Only 3 reviews, not enough for $299</p>
         </div>
-        <div className="bg-gray-200 rounded-lg py-2 text-center">
-          <span className="text-xs text-gray-500 font-medium">Add to Cart</span>
+        <div className="bg-gray-200 rounded py-1.5 text-center">
+          <span className="text-[10px] text-gray-500 font-medium">Add to Cart</span>
         </div>
       </div>
     </div>
@@ -280,44 +279,40 @@ function StoreMockupBefore() {
 function StoreMockupAfter() {
   return (
     <div className="bg-white rounded-xl border border-emerald-200 overflow-hidden shadow-sm">
-      <div className="bg-gray-100 px-3 py-1.5 flex items-center gap-1.5 border-b border-gray-200">
+      <div className="bg-gray-100 px-2 py-1 flex items-center gap-1.5 border-b border-gray-200">
         <div className="flex gap-1">
-          <div className="w-2 h-2 rounded-full bg-red-400" />
-          <div className="w-2 h-2 rounded-full bg-amber-400" />
-          <div className="w-2 h-2 rounded-full bg-emerald-400" />
+          <div className="w-1.5 h-1.5 rounded-full bg-red-400" />
+          <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+          <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
         </div>
-        <div className="flex-1 bg-white rounded px-2 py-0.5 text-[9px] text-gray-400 text-center font-mono">mystore.com/products/premium-headphones</div>
+        <div className="flex-1 bg-white rounded px-2 py-0.5 text-[8px] text-gray-400 text-center font-mono">mystore.com/products/premium-headphones</div>
       </div>
-      <div className="p-3 space-y-2.5">
-        <div className="bg-gray-100 rounded-lg h-16 flex items-center justify-center">
-          <span className="text-[10px] text-gray-400">Product Image</span>
+      <div className="p-2 space-y-1.5">
+        <div className="bg-gray-100 rounded h-10 flex items-center justify-center">
+          <span className="text-[9px] text-gray-400">Product Image</span>
         </div>
-        <div className="relative bg-emerald-50 border border-emerald-200 rounded-lg p-2.5">
-          <span className="absolute -top-1.5 -right-1 bg-emerald-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">Fixed</span>
-          <p className="text-xs font-bold text-gray-900 mb-1">Why customers love it</p>
-          <div className="space-y-0.5">
-            <p className="text-[10px] text-gray-600 flex items-center gap-1"><CheckCircle2 className="w-2.5 h-2.5 text-emerald-500" /> Active noise cancellation</p>
-            <p className="text-[10px] text-gray-600 flex items-center gap-1"><CheckCircle2 className="w-2.5 h-2.5 text-emerald-500" /> 40hr battery life</p>
-            <p className="text-[10px] text-gray-600 flex items-center gap-1"><CheckCircle2 className="w-2.5 h-2.5 text-emerald-500" /> Premium comfort design</p>
+        <div className="relative bg-emerald-50 border border-emerald-200 rounded p-2">
+          <span className="absolute -top-1.5 -right-1 bg-emerald-500 text-white text-[7px] font-bold px-1 py-0.5 rounded">Fixed</span>
+          <p className="text-[10px] font-bold text-gray-900 mb-0.5">Why customers love it</p>
+          <div className="flex flex-wrap gap-x-2 gap-y-0">
+            <p className="text-[9px] text-gray-600 flex items-center gap-0.5"><CheckCircle2 className="w-2 h-2 text-emerald-500" /> Noise cancellation</p>
+            <p className="text-[9px] text-gray-600 flex items-center gap-0.5"><CheckCircle2 className="w-2 h-2 text-emerald-500" /> 40hr battery</p>
+            <p className="text-[9px] text-gray-600 flex items-center gap-0.5"><CheckCircle2 className="w-2 h-2 text-emerald-500" /> Premium comfort</p>
           </div>
         </div>
-        <div className="text-center">
-          <p className="text-sm font-bold text-gray-900">$299.00</p>
-          <p className="text-[10px] text-emerald-600">Price now shown after value</p>
+        <div className="text-center py-0.5">
+          <p className="text-xs font-bold text-gray-900">$299.00</p>
+          <p className="text-[8px] text-emerald-600">Price now shown after value</p>
         </div>
-        <div className="relative bg-emerald-50 border border-emerald-200 rounded-lg p-2.5">
-          <span className="absolute -top-1.5 -right-1 bg-emerald-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">Fixed</span>
-          <div className="flex items-center gap-1 mb-0.5">
-            <span className="text-amber-400 text-xs">★★★★★</span>
-            <span className="text-xs text-gray-700 font-medium">4.8/5 (18 verified reviews)</span>
-          </div>
-          <div className="flex gap-1">
-            <span className="text-[8px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-medium">Verified Buyer</span>
-            <span className="text-[8px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-medium">Top Rated</span>
+        <div className="relative bg-emerald-50 border border-emerald-200 rounded p-2">
+          <span className="absolute -top-1.5 -right-1 bg-emerald-500 text-white text-[7px] font-bold px-1 py-0.5 rounded">Fixed</span>
+          <div className="flex items-center gap-1">
+            <span className="text-amber-400 text-[10px]">★★★★★</span>
+            <span className="text-[10px] text-gray-700 font-medium">4.8/5 (18 verified)</span>
           </div>
         </div>
-        <div className="bg-emerald-600 rounded-lg py-2 text-center">
-          <span className="text-xs text-white font-semibold">Add to Cart</span>
+        <div className="bg-emerald-600 rounded py-1.5 text-center">
+          <span className="text-[10px] text-white font-semibold">Add to Cart</span>
         </div>
       </div>
     </div>
@@ -382,7 +377,7 @@ function AutoFixDemo() {
           ))}
         </div>
 
-        <div className="h-[340px] overflow-hidden relative">
+        <div className="h-[280px] overflow-hidden relative">
           {step === 0 && (
             <div className="animate-fadeIn absolute inset-0">
               <StoreMockupBefore />
@@ -390,39 +385,39 @@ function AutoFixDemo() {
           )}
 
           {step === 1 && (
-            <div className="animate-fadeIn absolute inset-0 space-y-3">
-              <div className="flex items-center justify-center gap-3 py-4">
-                <div className="w-12 h-12 bg-white rounded-xl border-2 border-gray-200 flex items-center justify-center shadow-sm">
-                  <ShoppingCart className="w-6 h-6 text-gray-700" />
+            <div className="animate-fadeIn absolute inset-0 space-y-2">
+              <div className="flex items-center justify-center gap-3 py-3">
+                <div className="w-10 h-10 bg-white rounded-xl border-2 border-gray-200 flex items-center justify-center shadow-sm">
+                  <ShoppingCart className="w-5 h-5 text-gray-700" />
                 </div>
                 <div className="flex-1 max-w-[100px] relative">
                   <div className="h-1 bg-gray-200 rounded-full overflow-hidden">
                     <div className="h-full bg-blue-500 rounded-full animate-connectPulse" />
                   </div>
-                  <div className="absolute -top-5 left-1/2 -translate-x-1/2">
-                    <div className="w-3 h-3 rounded-full border-2 border-blue-400 border-t-transparent animate-spin" />
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                    <div className="w-2.5 h-2.5 rounded-full border-2 border-blue-400 border-t-transparent animate-spin" />
                   </div>
                 </div>
-                <div className="w-12 h-12 bg-gray-900 rounded-xl flex items-center justify-center shadow-sm">
-                  <Brain className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 bg-gray-900 rounded-xl flex items-center justify-center shadow-sm">
+                  <Brain className="w-5 h-5 text-white" />
                 </div>
               </div>
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 space-y-1.5">
+              <div className="bg-blue-50 border border-blue-200 rounded p-2.5 space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                  <span className="text-[11px] text-gray-700">Store API connected securely</span>
+                  <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0" />
+                  <span className="text-[10px] text-gray-700">Store API connected securely</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                  <span className="text-[11px] text-gray-700">Product pages scanned (24 pages)</span>
+                  <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0" />
+                  <span className="text-[10px] text-gray-700">Product pages scanned (24 pages)</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                  <span className="text-[11px] text-gray-700">2 conversion blockers identified</span>
+                  <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0" />
+                  <span className="text-[10px] text-gray-700">2 conversion blockers identified</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full border-2 border-blue-400 border-t-transparent animate-spin" />
-                  <span className="text-[11px] text-blue-700">Generating fix...</span>
+                  <div className="w-3 h-3 rounded-full border-2 border-blue-400 border-t-transparent animate-spin shrink-0" />
+                  <span className="text-[10px] text-blue-700">Generating fix...</span>
                 </div>
               </div>
             </div>
@@ -430,18 +425,18 @@ function AutoFixDemo() {
 
           {step === 2 && (
             <div className="animate-fadeIn absolute inset-0">
-              <div className="bg-gray-900 rounded-xl p-3 font-mono text-[11px] h-full">
-                <div className="flex items-center gap-2 mb-3 pb-2 border-b border-gray-700">
+              <div className="bg-gray-900 rounded-xl p-2.5 font-mono text-[10px] h-full">
+                <div className="flex items-center gap-2 mb-2 pb-1.5 border-b border-gray-700">
                   <Zap className="w-3 h-3 text-amber-400" />
-                  <span className="text-amber-400 text-[10px]">grunt-agent is writing code...</span>
+                  <span className="text-amber-400 text-[9px]">grunt-agent is writing code...</span>
                   <div className="ml-auto w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
                 </div>
                 <div className="space-y-1">
                   {codeContent.slice(0, codeLines).map((line, i) => (
-                    <p key={i} className={`${line.color} leading-relaxed`}>{line.text}</p>
+                    <p key={i} className={`${line.color} leading-snug`}>{line.text}</p>
                   ))}
                   {codeLines < 8 && (
-                    <span className="inline-block w-1.5 h-3.5 bg-emerald-400 animate-pulse" />
+                    <span className="inline-block w-1.5 h-3 bg-emerald-400 animate-pulse" />
                   )}
                 </div>
               </div>
@@ -451,12 +446,12 @@ function AutoFixDemo() {
           {step === 3 && (
             <div className="animate-fadeIn absolute inset-0">
               <StoreMockupAfter />
-              <div className="mt-2 bg-emerald-50 border border-emerald-200 rounded-lg p-2 flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                  <span className="text-[10px] font-semibold text-emerald-800">Live on your store</span>
+              <div className="mt-1.5 bg-emerald-50 border border-emerald-200 rounded p-1.5 flex items-center justify-between">
+                <div className="flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                  <span className="text-[9px] font-semibold text-emerald-800">Live on your store</span>
                 </div>
-                <span className="text-[10px] font-mono text-emerald-700">12 seconds total</span>
+                <span className="text-[9px] font-mono text-emerald-700">12 sec</span>
               </div>
             </div>
           )}
