@@ -3,6 +3,7 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, TrendingUp, TrendingDown, Eye, BarChart3, MousePointerClick, Brain, Search, AlertTriangle, CheckCircle2, DollarSign, Clock, Zap, ShoppingCart, Users, Target, Undo2 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
+import { SiGoogleanalytics, SiShopify, SiHotjar } from "react-icons/si";
 
 import _a from "@assets/frank-body-logo-black-cmyk_1771389838353.png";
 import _b from "@assets/Lush_logo_logotype_1771390160886.png";
@@ -964,42 +965,48 @@ export default function AdMakeMoreSales() {
         </div>
       </section>
 
-      {/* Section 2 - Why Current Tools Fail */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+      {/* Section 2 - The Difference */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <FadeIn>
+            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 text-center mb-10">The Difference</h2>
             <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div className="order-2 md:order-1">
                 <ToolsComparisonMockup />
               </div>
               <div className="order-1 md:order-2">
-                <div className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-4">
-                  Your tools count things. They do not fix things.
-                </div>
-                <div className="space-y-5">
+                <div className="space-y-4">
                   {[
                     {
                       name: "Google Analytics",
-                      problem: "It counts your visitors. It tells you how many left. It shows you percentages. But it can not tell you why someone who spent 4 minutes on your product page did not buy.",
+                      logo: <SiGoogleanalytics className="w-4 h-4 text-amber-500" />,
+                      problem: "Counts visitors. Can not tell you why they left without buying.",
                     },
                     {
                       name: "Shopify Analytics",
-                      problem: "It shows you your conversion rate. Say, 1.2%. Great. Now what? Which products have the problem? What part of the page is causing it? It gives you the score. It does not give you the play.",
+                      logo: <SiShopify className="w-4 h-4 text-green-600" />,
+                      problem: "Shows your conversion rate. Does not tell you what is causing it.",
                     },
                     {
-                      name: "Heatmaps (Hotjar, Lucky Orange)",
-                      problem: "They show you colored blobs and session recordings. To find a pattern, you would need to watch 50+ recordings and take notes. A heatmap can not tell you why someone hesitated.",
+                      name: "Hotjar / Lucky Orange",
+                      logo: <SiHotjar className="w-4 h-4 text-orange-500" />,
+                      problem: "Colored blobs and recordings. Watch 50+ to maybe find a pattern.",
                     },
                   ].map((tool, i) => (
-                    <div key={i} className="border-b border-gray-200 pb-4 last:border-0 last:pb-0">
-                      <p className="text-sm font-semibold text-gray-900 mb-1">{tool.name}</p>
-                      <p className="text-sm text-gray-600 leading-relaxed">{tool.problem}</p>
+                    <div key={i} className="flex items-start gap-3 border-b border-gray-100 pb-3 last:border-0 last:pb-0">
+                      <div className="w-8 h-8 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-center shrink-0 mt-0.5">
+                        {tool.logo}
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-gray-900">{tool.name}</p>
+                        <p className="text-sm text-gray-500">{tool.problem}</p>
+                      </div>
                     </div>
                   ))}
                 </div>
-                <div className="mt-5 bg-white rounded-xl border border-gray-200 p-3 text-center">
+                <div className="mt-4 bg-gray-50 rounded-xl border border-gray-200 p-3 text-center">
                   <p className="text-sm text-gray-700 font-medium">
-                    These tools were built to measure your store. Not to grow it.
+                    These tools measure your store. They do not grow it.
                   </p>
                 </div>
               </div>
