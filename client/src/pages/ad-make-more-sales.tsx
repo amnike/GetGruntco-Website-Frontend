@@ -473,7 +473,7 @@ export default function AdMakeMoreSales() {
           </FadeIn>
           <FadeIn delay={200}>
             <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto mb-8 sm:mb-10">
-              You spent weeks picking products, designing your store, running ads. People are clicking. They are landing on your pages. But then they just... leave. You have tried changing the price, swapping photos, running a sale. Nothing sticks because you are fixing things blindly. Grunt watches how every visitor actually behaves on your store, finds the exact reason they are not buying, and fixes it for you. Automatically.
+              People are visiting your store but not buying, and you have no idea why. Grunt finds the exact reason and fixes it for you, automatically.
             </p>
           </FadeIn>
           <FadeIn delay={300}>
