@@ -469,7 +469,7 @@ function GruntDiagnosisMockup() {
         <img src="/favicon.png" alt="" className="w-6 h-6" />
         <span className="text-sm font-bold text-gray-900">AI Diagnosis Report</span>
       </div>
-      <p className="text-xs text-gray-500 mb-4 ml-[34px]">Here's how Grunt AI can help</p>
+      <p className="text-xs text-gray-500 mb-4 ml-[34px]">Here's what Grunt found</p>
 
       <div className="bg-purple-50 border-l-3 border-purple-400 rounded-r-lg p-3 mb-5">
         <p className="text-xs font-bold text-gray-900 mb-1">Primary Finding</p>
@@ -480,7 +480,7 @@ function GruntDiagnosisMockup() {
 
       <div className="mb-5">
         <p className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-1">Conversion Blockers</p>
-        <p className="text-[10px] text-gray-500 mb-3">What's stopping visitors from buying</p>
+        <p className="text-[10px] text-gray-500 mb-3">What is stopping visitors from buying</p>
         <div className="space-y-2.5">
           {[
             { label: "Price concern", pct: 78, color: "bg-red-500" },
@@ -918,12 +918,13 @@ export default function AdMakeMoreSales() {
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <FadeIn>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 text-center mb-10">The Difference</h2>
             <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div className="order-2 md:order-1">
                 <GruntDiagnosisMockup />
               </div>
               <div className="order-1 md:order-2">
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3">Other tools show you numbers. Grunt shows you what to fix.</h2>
+                <p className="text-sm text-gray-500 mb-6 leading-relaxed">Grunt was built to help you sell. Not just measure.</p>
                 <div className="space-y-4">
                   {[
                     {
