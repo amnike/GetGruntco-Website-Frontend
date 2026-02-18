@@ -102,6 +102,7 @@ import WhatWeSeeV2 from "@/pages/what-we-see-v2";
 import ShopifyPage from "@/pages/shopify";
 import PricingPage from "@/pages/pricing";
 import AdMakeMoreSales from "@/pages/ad-make-more-sales";
+import AdFlyingBlind from "@/pages/ad-flying-blind";
 
 function Router() {
   return (
@@ -179,6 +180,7 @@ function Router() {
       <Route path="/compare/respond-io" component={CompareRespondio} />
       <Route path="/compare/gohighlevel" component={CompareGoHighLevel} />
       <Route path="/ad/make-more-sales" component={AdMakeMoreSales} />
+      <Route path="/ad/flying-blind" component={AdFlyingBlind} />
       <Route component={NotFound} />
     </Switch>
   );
