@@ -7,12 +7,11 @@ import { useState, useEffect, useRef } from "react";
 import _a from "@assets/frank-body-logo-black-cmyk_1771389838353.png";
 import _b from "@assets/Lush_logo_logotype_1771390160886.png";
 import _c from "@assets/306-3062269_uniqlo-logo_1771390300984.png";
-import _d from "@assets/AWAY_Logo_Black_(1)_1771390458241.png";
 import _e from "@assets/Lululemon-Logo-PNG-Clipart_1771390492347.png";
 import _f from "@assets/aritzia-logo-2017-_1771390520617.png";
 import _g from "@assets/Luseta-logo_1771390523863.png";
 
-const _logos = [_a, _b, _c, _d, _e, _f, _g];
+const _logos = [_a, _b, _c, _e, _f, _g];
 
 const SIGNUP_URL = "https://app.getgrunt.co/sign-up";
 
