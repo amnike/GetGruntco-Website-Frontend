@@ -462,116 +462,65 @@ function AutoFixDemo() {
   );
 }
 
-function ToolsComparisonMockup() {
-  const [activeTab, setActiveTab] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveTab((prev) => (prev + 1) % 4);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const tools = [
-    {
-      name: "Google Analytics",
-      icon: BarChart3,
-      color: "text-blue-600",
-      bg: "bg-blue-50",
-      border: "border-blue-200",
-      outputs: [
-        { label: "Sessions", value: "2,847" },
-        { label: "Bounce Rate", value: "67%" },
-        { label: "Avg. Duration", value: "1:23" },
-      ],
-      verdict: "Counts visitors. Can not tell you why they left.",
-    },
-    {
-      name: "Shopify Analytics",
-      icon: ShoppingCart,
-      color: "text-green-600",
-      bg: "bg-green-50",
-      border: "border-green-200",
-      outputs: [
-        { label: "Conv. Rate", value: "1.2%" },
-        { label: "Sessions", value: "1,204" },
-        { label: "AOV", value: "$47" },
-      ],
-      verdict: "Shows the score. Does not give you the play.",
-    },
-    {
-      name: "Hotjar / Heatmaps",
-      icon: Eye,
-      color: "text-orange-600",
-      bg: "bg-orange-50",
-      border: "border-orange-200",
-      outputs: [
-        { label: "Clicks", value: "●●●" },
-        { label: "Scrolls", value: "▓▓▒░" },
-        { label: "Recordings", value: "127" },
-      ],
-      verdict: "Colored blobs. Watch 50+ recordings to maybe find a pattern.",
-    },
-    {
-      name: "Grunt AI",
-      icon: Brain,
-      color: "text-emerald-600",
-      bg: "bg-emerald-50",
-      border: "border-emerald-200",
-      outputs: [
-        { label: "Problem", value: "Price before value" },
-        { label: "Impact", value: "412 visitors lost" },
-        { label: "Fix", value: "Auto-deployed" },
-      ],
-      verdict: "Finds the problem. Explains it. Fixes it. Automatically.",
-    },
-  ];
-
-  const current = tools[activeTab];
-
+function GruntDiagnosisMockup() {
   return (
     <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
-      <div className="flex items-center gap-2 mb-4">
-        <div className="flex gap-1">
-          {tools.map((tool, i) => (
-            <button
-              key={i}
-              onClick={() => setActiveTab(i)}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === activeTab
-                  ? `w-8 ${i === 3 ? "bg-emerald-500" : "bg-gray-400"}`
-                  : "w-1.5 bg-gray-200"
-              }`}
-            />
+      <div className="flex items-center gap-2.5 mb-1">
+        <img src="/favicon.png" alt="" className="w-6 h-6" />
+        <span className="text-sm font-bold text-gray-900">AI Diagnosis Report</span>
+      </div>
+      <p className="text-xs text-gray-500 mb-4 ml-[34px]">Here's how Grunt AI can help</p>
+
+      <div className="bg-purple-50 border-l-3 border-purple-400 rounded-r-lg p-3 mb-5">
+        <p className="text-xs font-bold text-gray-900 mb-1">Primary Finding</p>
+        <p className="text-xs text-purple-700 leading-relaxed">
+          Price is showing before your value proposition. Visitors see $299 before understanding why it's worth it.
+        </p>
+      </div>
+
+      <div className="mb-5">
+        <p className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-1">Conversion Blockers</p>
+        <p className="text-[10px] text-gray-500 mb-3">What's stopping visitors from buying</p>
+        <div className="space-y-2.5">
+          {[
+            { label: "Price concern", pct: 78, color: "bg-red-500" },
+            { label: "Low social proof", pct: 62, color: "bg-amber-500" },
+            { label: "Unclear value prop", pct: 41, color: "bg-blue-500" },
+          ].map((item, i) => (
+            <div key={i}>
+              <div className="flex items-center gap-2">
+                <div className="flex-1 h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                  <div className={`h-full rounded-full ${item.color}`} style={{ width: `${item.pct}%` }} />
+                </div>
+                <span className="text-xs text-gray-600 whitespace-nowrap">{item.label} {item.pct}%</span>
+              </div>
+            </div>
           ))}
         </div>
       </div>
 
-      <div className={`rounded-xl p-4 ${current.bg} border ${current.border} transition-all duration-500`}>
-        <div className="flex items-center gap-2 mb-3">
-          <current.icon className={`w-5 h-5 ${current.color}`} />
-          <span className="text-sm font-semibold text-gray-900">{current.name}</span>
-          {activeTab === 3 && (
-            <span className="text-[9px] font-mono bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">DIFFERENT</span>
-          )}
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 mb-3">
-          {current.outputs.map((output, i) => (
-            <div key={i} className="bg-white/80 rounded-lg p-2 text-center">
-              <p className="text-[10px] text-gray-500 mb-0.5">{output.label}</p>
-              <p className={`text-sm font-bold ${activeTab === 3 ? "text-emerald-700" : "text-gray-700"}`}>
-                {output.value}
-              </p>
+      <div>
+        <p className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-3">Recommended Fixes</p>
+        <div className="space-y-2">
+          {[
+            "Move price below benefits section",
+            "Add 15+ reviews (3 is not enough for $299)",
+            "Add comparison table vs. competitors",
+          ].map((fix, i) => (
+            <div key={i} className="flex items-start gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
+              <span className="text-sm text-gray-700">{fix}</span>
             </div>
           ))}
         </div>
-
-        <div className={`rounded-lg p-2.5 text-center ${activeTab === 3 ? "bg-emerald-100 border border-emerald-200" : "bg-white/60 border border-dashed border-gray-300"}`}>
-          <p className={`text-xs ${activeTab === 3 ? "text-emerald-700 font-medium" : "text-gray-500 italic"}`}>
-            {current.verdict}
-          </p>
-        </div>
+        <a
+          href="https://app.getgrunt.co/sign-up"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 w-full block bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-2.5 rounded-xl text-center transition-colors"
+        >
+          Fix It For Me
+        </a>
       </div>
     </div>
   );
@@ -972,7 +921,7 @@ export default function AdMakeMoreSales() {
             <h2 className="font-serif text-2xl md:text-3xl text-gray-900 text-center mb-10">The Difference</h2>
             <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div className="order-2 md:order-1">
-                <ToolsComparisonMockup />
+                <GruntDiagnosisMockup />
               </div>
               <div className="order-1 md:order-2">
                 <div className="space-y-4">
