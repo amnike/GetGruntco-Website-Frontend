@@ -219,11 +219,11 @@ function CursorDriftDemo() {
         <div className="bg-white rounded-xl border border-gray-200 p-3">
           <div className="flex items-center gap-1.5 mb-1.5">
             <div className="w-4 h-4 rounded-full bg-gray-100 flex items-center justify-center">
-              <span className="text-[8px]">👁️</span>
+              <BarChart3 className="w-2.5 h-2.5 text-gray-400" />
             </div>
-            <p className="text-[9px] font-mono text-gray-400 uppercase tracking-widest">What you see</p>
+            <p className="text-[9px] font-mono text-gray-400 uppercase tracking-widest">Your analytics tool</p>
           </div>
-          <p className="text-xs text-gray-500 italic">"They looked at the page and left"</p>
+          <p className="text-xs text-gray-500 italic">"Bounce rate: 47%. Session ended."</p>
         </div>
         <div className="bg-emerald-50 rounded-xl border border-emerald-200 p-3">
           <div className="flex items-center gap-1.5 mb-1.5">
