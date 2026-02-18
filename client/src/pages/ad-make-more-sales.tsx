@@ -496,6 +496,28 @@ export default function AdMakeMoreSales() {
               </Button>
             </div>
           </FadeIn>
+
+          <FadeIn delay={400}>
+            <div className="mt-10 sm:mt-12">
+              <p className="text-xs text-gray-400 uppercase tracking-widest mb-4">Over 10,000 stores using Grunt</p>
+              <div className="relative max-w-[280px] mx-auto overflow-hidden">
+                <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-[#f8f6f1] to-transparent z-10" />
+                <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#f8f6f1] to-transparent z-10" />
+                <div className="flex animate-scroll-logos gap-8 items-center">
+                  {[...Array(2)].map((_, setIndex) => (
+                    <div key={setIndex} className="flex gap-8 items-center shrink-0">
+                      <span className="text-gray-300 font-semibold text-sm whitespace-nowrap">Shopify</span>
+                      <span className="text-gray-300 font-semibold text-sm whitespace-nowrap">WooCommerce</span>
+                      <span className="text-gray-300 font-semibold text-sm whitespace-nowrap">BigCommerce</span>
+                      <span className="text-gray-300 font-semibold text-sm whitespace-nowrap">Magento</span>
+                      <span className="text-gray-300 font-semibold text-sm whitespace-nowrap">Squarespace</span>
+                      <span className="text-gray-300 font-semibold text-sm whitespace-nowrap">Wix</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </FadeIn>
         </div>
       </section>
 
