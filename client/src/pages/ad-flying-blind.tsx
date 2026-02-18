@@ -314,21 +314,27 @@ export default function AdFlyingBlind() {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-16 sm:pt-24 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
-            <div className="inline-block px-4 py-1.5 rounded-full bg-white border border-gray-200 text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-6">
+            <div className="inline-block px-4 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-mono uppercase tracking-widest text-gray-500 mb-6 sm:mb-8">
               Something every store owner needs to see
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-gray-900 leading-tight mb-2">
+          </FadeIn>
+          <FadeIn delay={100}>
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight mb-2">
               Every e-commerce tool you own
             </h1>
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-gray-400 italic leading-tight mb-8">
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-400 italic leading-tight mb-6 sm:mb-8">
               is missing the same thing.
             </h1>
-            <p className="text-gray-600 leading-relaxed max-w-xl mx-auto mb-8">
+          </FadeIn>
+          <FadeIn delay={200}>
+            <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto mb-8 sm:mb-10">
               Your analytics, your heatmaps, your session recordings. They all have the same blind spot. And it is the reason you do not know why people are not buying.
             </p>
+          </FadeIn>
+          <FadeIn delay={300}>
             <a
               href="#blind-spot"
               className="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3 px-8 rounded-full transition-colors text-sm"
@@ -336,26 +342,20 @@ export default function AdFlyingBlind() {
               Show Me <ArrowRight className="w-4 h-4" />
             </a>
           </FadeIn>
-        </div>
-      </section>
 
-      {/* Brand Logos */}
-      <section className="pb-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto">
-          <FadeIn>
-            <div className="flex items-center justify-center gap-8 sm:gap-12 flex-wrap opacity-40">
-              {_logos.map((logo, i) => (
-                <div
-                  key={i}
-                  className="h-5 w-16 sm:w-20"
-                  style={{
-                    backgroundImage: `url(${logo})`,
-                    backgroundSize: "contain",
-                    backgroundRepeat: "no-repeat",
-                    backgroundPosition: "center",
-                  }}
-                />
-              ))}
+          <FadeIn delay={400}>
+            <div className="mt-10 sm:mt-12">
+              <p className="text-xs text-gray-400 uppercase tracking-widest mb-4">Over 10,000 stores using Grunt</p>
+              <div className="flex items-center justify-center gap-8 flex-wrap">
+                {_logos.map((src, i) => (
+                  <div
+                    key={i}
+                    className="h-8 opacity-60 hover:opacity-100 transition-all duration-300 cursor-pointer"
+                    style={{ backgroundImage: `url(${src})`, backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center", width: 85 }}
+                    role="presentation"
+                  />
+                ))}
+              </div>
             </div>
           </FadeIn>
         </div>
