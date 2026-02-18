@@ -108,8 +108,16 @@ function VisitorStoryDemo() {
       </div>
 
       <div className="grid sm:grid-cols-2 divide-x divide-gray-100">
-        {/* Left: Store page */}
-        <div className="relative overflow-hidden" style={{ height: 380 }}>
+        {/* Left: Session replay */}
+        <div className="flex flex-col" style={{ height: 380 }}>
+          <div className="px-4 py-2 border-b border-gray-100 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+              <span className="text-[10px] font-semibold text-gray-600 uppercase tracking-wider">Session Replay</span>
+            </div>
+            <span className="text-[9px] text-gray-400 font-mono">0:{String(Math.min(Math.floor((frame * 1.8) + 3), 18)).padStart(2, '0')}</span>
+          </div>
+        <div className="relative overflow-hidden flex-1">
           <div
             className="absolute inset-x-0 transition-transform duration-[1500ms] ease-in-out px-4 pt-3 space-y-3"
             style={{ transform: `translateY(-${cur.scroll}px)` }}
@@ -150,6 +158,7 @@ function VisitorStoryDemo() {
               <path d="M1 1L1 18L6 13L11 22L14 21L9 12L16 12L1 1Z" fill="#111827" stroke="white" strokeWidth="1.5"/>
             </svg>
           </div>
+        </div>
         </div>
 
         {/* Right: Grunt platform */}
