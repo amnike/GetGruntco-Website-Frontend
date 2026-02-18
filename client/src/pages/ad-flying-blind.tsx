@@ -46,71 +46,132 @@ function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   );
 }
 
-function GruntDashboardMockup() {
+function VisitorStoryDemo() {
   const ref = useRef<HTMLDivElement>(null);
   const vis = useVisible(ref);
-  const [step, setStep] = useState(0);
+  const [frame, setFrame] = useState(0);
+
+  const story = [
+    { cursor: { x: 50, y: 15 }, scroll: 0, log: "Visitor arrived from Facebook ad", logType: "info" as const },
+    { cursor: { x: 55, y: 25 }, scroll: 0, log: "Searching for \"waterproof\" in title...", logType: "info" as const },
+    { cursor: { x: 40, y: 40 }, scroll: 12, log: "Reading product description", logType: "info" as const },
+    { cursor: { x: 45, y: 50 }, scroll: 24, log: "\"Waterproof\" not found in description", logType: "warn" as const },
+    { cursor: { x: 50, y: 55 }, scroll: 36, log: "Scrolled past price. Did not react.", logType: "info" as const },
+    { cursor: { x: 48, y: 70 }, scroll: 55, log: "Jumped to reviews looking for answers", logType: "warn" as const },
+    { cursor: { x: 52, y: 78 }, scroll: 70, log: "Only 3 reviews found. None mention waterproof.", logType: "warn" as const },
+    { cursor: { x: 50, y: 82 }, scroll: 80, log: "Scrolled back up to description", logType: "warn" as const },
+    { cursor: { x: 30, y: 20 }, scroll: 5, log: "Re-read description one more time", logType: "warn" as const },
+    { cursor: { x: 10, y: 5 }, scroll: 0, log: "Visitor left. Could not find what they needed.", logType: "exit" as const },
+  ];
 
   useEffect(() => {
     if (!vis) return;
-    const timers = [
-      setTimeout(() => setStep(1), 500),
-      setTimeout(() => setStep(2), 2000),
-      setTimeout(() => setStep(3), 3500),
-    ];
-    return () => timers.forEach(clearTimeout);
+    let i = 0;
+    const iv = setInterval(() => {
+      i++;
+      if (i < story.length) setFrame(i);
+      else clearInterval(iv);
+    }, 1800);
+    setFrame(0);
+    return () => clearInterval(iv);
   }, [vis]);
 
+  const cur = story[frame];
+  const logColors = { info: "text-gray-500", warn: "text-amber-600", exit: "text-red-500 font-semibold" };
+  const dotColors = { info: "bg-gray-300", warn: "bg-amber-400", exit: "bg-red-500" };
+
   return (
-    <div ref={ref} className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-lg">
-      <div className="bg-gray-900 px-4 py-2.5 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="flex gap-1.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
-            <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-            <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+    <div ref={ref} className="grid sm:grid-cols-2 gap-3">
+      {/* Left: Store mockup */}
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+        <div className="bg-gray-100 px-3 py-1.5 flex items-center gap-1.5 border-b border-gray-200">
+          <div className="flex gap-1">
+            <div className="w-1.5 h-1.5 rounded-full bg-red-400" />
+            <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+            <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
           </div>
-          <span className="text-[11px] text-gray-400 font-mono">grunt.ai / my-store</span>
+          <div className="flex-1 bg-white rounded px-2 py-0.5 text-[8px] text-gray-400 text-center font-mono">stepstore.com/air-runner-pro</div>
         </div>
-        <div className="flex items-center gap-1.5">
-          <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[10px] text-emerald-400 font-mono">Live</span>
+        <div className="relative overflow-hidden" style={{ height: 320 }}>
+          <div
+            className="absolute inset-x-0 transition-transform duration-[1500ms] ease-in-out px-3 space-y-2"
+            style={{ transform: `translateY(-${cur.scroll}px)`, top: 8 }}
+          >
+            <div className="bg-gray-100 rounded-lg h-24 flex items-center justify-center">
+              <span className="text-xs text-gray-400">Air Runner Pro</span>
+            </div>
+            <div>
+              <p className="text-sm font-bold text-gray-900">Air Runner Pro</p>
+              <p className="text-xs text-gray-500 mt-0.5">Lightweight running shoe built for speed</p>
+            </div>
+            <p className="text-sm font-bold text-gray-900">$189.00</p>
+            <div className="space-y-1">
+              <p className="text-[10px] text-gray-600 leading-relaxed">Designed for serious runners. Features responsive cushioning, breathable mesh upper, and a carbon-fiber plate for energy return.</p>
+              <p className="text-[10px] text-gray-400 leading-relaxed">Available in 6 colors. True to size.</p>
+            </div>
+            <div className="bg-gray-900 rounded-lg py-2 text-center">
+              <span className="text-xs text-white font-semibold">Add to Cart</span>
+            </div>
+            <div className="pt-3 border-t border-gray-100">
+              <p className="text-[10px] font-semibold text-gray-700 mb-2">Reviews (3)</p>
+              <div className="space-y-2">
+                {["Great shoes, very comfortable for long runs.", "Love the look. Runs a tiny bit narrow.", "Fast shipping. Nice quality."].map((r, i) => (
+                  <div key={i} className="bg-gray-50 rounded-lg p-2">
+                    <div className="flex gap-0.5 mb-0.5">
+                      {[1,2,3,4,5].map(s => <span key={s} className="text-[8px] text-amber-400">&#9733;</span>)}
+                    </div>
+                    <p className="text-[9px] text-gray-500 leading-relaxed">{r}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="absolute transition-all duration-[1500ms] ease-in-out z-10 pointer-events-none"
+            style={{ left: `${cur.cursor.x}%`, top: `${cur.cursor.y}%`, transform: "translate(-50%, -50%)" }}
+          >
+            <svg width="16" height="20" viewBox="0 0 20 24" fill="none" className="drop-shadow-md">
+              <path d="M1 1L1 18L6 13L11 22L14 21L9 12L16 12L1 1Z" fill="#111827" stroke="white" strokeWidth="1.5"/>
+            </svg>
+          </div>
         </div>
       </div>
 
-      <div className="p-5 sm:p-7 space-y-6">
-        <div className={`transition-all duration-600 ${step >= 1 ? "opacity-100" : "opacity-0 translate-y-3"}`}>
-          <p className="text-base sm:text-lg text-gray-900 font-medium leading-relaxed">
-            "142 people looked at your headphones this week. <strong>38 wanted to buy.</strong> But they left because your page never told them why it is worth $299."
-          </p>
-        </div>
-
-        <div className={`transition-all duration-600 ${step >= 2 ? "opacity-100" : "opacity-0 translate-y-3"}`}>
-          <div className="grid grid-cols-3 gap-3">
-            <div className="text-center">
-              <p className="text-2xl sm:text-3xl font-serif text-red-500">38</p>
-              <p className="text-[11px] text-gray-400 mt-1">Wanted to buy</p>
-            </div>
-            <div className="text-center">
-              <p className="text-2xl sm:text-3xl font-serif text-amber-500">0</p>
-              <p className="text-[11px] text-gray-400 mt-1">Understood the value</p>
-            </div>
-            <div className="text-center">
-              <p className="text-2xl sm:text-3xl font-serif text-emerald-500">+24%</p>
-              <p className="text-[11px] text-gray-400 mt-1">After Grunt fixes it</p>
-            </div>
+      {/* Right: Grunt log */}
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden flex flex-col">
+        <div className="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Brain className="w-3.5 h-3.5 text-emerald-600" />
+            <span className="text-xs font-semibold text-gray-900">Grunt is watching</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-[10px] text-gray-400 font-mono">Live</span>
           </div>
         </div>
-
-        <div className={`transition-all duration-600 ${step >= 3 ? "opacity-100" : "opacity-0 translate-y-3"}`}>
-          <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4 sm:p-5">
-            <p className="text-sm text-emerald-800 leading-relaxed mb-4">
-              "I will rewrite your page so visitors see why it is worth $299 before they see the price. One click."
-            </p>
-            <div className="inline-flex items-center gap-2 bg-emerald-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg cursor-pointer hover:bg-emerald-700 transition-colors">
-              Fix It For Me <ArrowRight className="w-3.5 h-3.5" />
+        <div className="flex-1 p-4 space-y-0 overflow-hidden" style={{ minHeight: 290 }}>
+          {story.slice(0, frame + 1).map((s, i) => (
+            <div
+              key={i}
+              className={`flex items-start gap-2.5 py-2 transition-opacity duration-300 ${i === frame ? "opacity-100" : i >= frame - 2 ? "opacity-50" : "opacity-20"}`}
+            >
+              <div className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${dotColors[s.logType]}`} />
+              <p className={`text-xs leading-relaxed ${logColors[s.logType]}`}>{s.log}</p>
             </div>
-          </div>
+          ))}
+          {frame < story.length - 1 && (
+            <div className="py-2 pl-4">
+              <span className="inline-block w-1 h-1 rounded-full bg-gray-300 animate-pulse" />
+            </div>
+          )}
+          {frame === story.length - 1 && (
+            <div className="mt-3 bg-red-50 border border-red-100 rounded-lg p-3">
+              <p className="text-xs text-red-700 font-medium">
+                This visitor came looking for a waterproof running shoe. Your page never mentions it. Neither do your reviews. They left to find one that does.
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -415,7 +476,7 @@ export default function AdFlyingBlind() {
 
       {/* How Grunt Will Help */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <FadeIn>
             <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
               It is not your product
@@ -424,12 +485,12 @@ export default function AdFlyingBlind() {
               Your product might not be the problem.
             </h2>
             <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-6">
-              Your customers just do not understand what you are selling.
+              Your customers just can not find what they are looking for.
             </h2>
           </FadeIn>
 
           <FadeIn delay={100}>
-            <GruntDashboardMockup />
+            <VisitorStoryDemo />
           </FadeIn>
         </div>
       </section>
