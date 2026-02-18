@@ -1031,109 +1031,7 @@ export default function AdMakeMoreSales() {
         </div>
       </section>
 
-      {/* Section 4 - Three Things */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn>
-            <div className="text-center mb-10 sm:mb-12">
-              <div className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-4">
-                Three things. That is it.
-              </div>
-            </div>
-          </FadeIn>
-
-          {/* Step 1 - Left text, right visual */}
-          <FadeIn>
-            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-12 sm:mb-16">
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-9 h-9 rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center text-sm font-semibold text-gray-500">1</div>
-                  <h3 className="font-serif text-xl md:text-2xl text-gray-900">Finds the problem</h3>
-                </div>
-                <p className="text-gray-600 leading-relaxed">
-                  Grunt watches how every visitor behaves. Where they pause, what they go back to, whether they approach the Buy button, how they interact with the price. Then it connects the dots across all visitors and identifies the specific thing that is stopping people from buying on each page.
-                </p>
-              </div>
-              <div>
-                <ThreeThingsMockup step={1} />
-              </div>
-            </div>
-          </FadeIn>
-
-          {/* Step 2 - Right text, left visual */}
-          <FadeIn>
-            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-12 sm:mb-16">
-              <div className="order-2 md:order-1">
-                <ThreeThingsMockup step={2} />
-              </div>
-              <div className="order-1 md:order-2">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-9 h-9 rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center text-sm font-semibold text-gray-500">2</div>
-                  <h3 className="font-serif text-xl md:text-2xl text-gray-900">Explains it in plain English</h3>
-                </div>
-                <p className="text-gray-600 leading-relaxed">
-                  Not "your bounce rate is 78%." Instead: "Visitors on your hoodie page are interested in the product but do not see enough value at this price. They are reading reviews looking for justification and not finding it." Now you know exactly what is wrong.
-                </p>
-              </div>
-            </div>
-          </FadeIn>
-
-          {/* Step 3 - Left text, right visual */}
-          <FadeIn>
-            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-9 h-9 rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center text-sm font-semibold text-gray-500">3</div>
-                  <h3 className="font-serif text-xl md:text-2xl text-gray-900">Fixes it on your store</h3>
-                </div>
-                <p className="text-gray-600 leading-relaxed">
-                  Grunt has AI that writes the actual fix. New product copy, repositioned reviews, stronger value callouts. It deploys to your live store via Shopify or WooCommerce API. Takes about 12 seconds. You can undo it with one click if you do not like it. No developer needed. No freelancer. No waiting.
-                </p>
-              </div>
-              <div>
-                <ThreeThingsMockup step={3} />
-              </div>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Section 5 - Simple Math */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto">
-          <FadeIn>
-            <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
-              <div className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-5">
-                Simple Math
-              </div>
-              <p className="text-gray-700 leading-relaxed mb-4">
-                Say you get 50 visitors a week. Right now, maybe 1 of them buys.
-              </p>
-              <p className="text-gray-700 leading-relaxed mb-4">
-                That does not mean the other 49 hated your product. Some were just browsing. But some of them, maybe 5 or 10, were genuinely interested. They read your page. They looked at the price. They thought about it.
-              </p>
-              <p className="text-gray-900 leading-relaxed font-medium mb-4">
-                If you could turn just one more of those into a sale every week, that is double your sales. Same traffic. Same ads. Same product.
-              </p>
-              <p className="text-gray-600 leading-relaxed">
-                That is what Grunt does. It finds the visitors who almost bought, figures out what stopped them, and fixes the thing that would have gotten them over the line.
-              </p>
-
-              <div className="mt-6 pt-5 border-t border-gray-100 text-center">
-                <Button
-                  onClick={() => window.location.href = SIGNUP_URL}
-                  className="bg-gray-900 hover:bg-gray-800 text-white font-semibold px-6 py-5 rounded-xl"
-                >
-                  Start Selling More
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </div>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Section 6 - Works at Any Size */}
+      {/* Section - Works at Any Size */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           <FadeIn>
@@ -1173,35 +1071,7 @@ export default function AdMakeMoreSales() {
         </div>
       </section>
 
-      {/* Section 7 - VS Alternatives */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-          <FadeIn>
-            <div className="grid grid-cols-3 gap-3 sm:gap-5">
-              <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 text-center">
-                <div className="text-xs font-mono uppercase tracking-wider text-gray-400 mb-3">Hire someone</div>
-                <p className="font-serif text-xl sm:text-2xl text-gray-900 mb-2">$1,500+</p>
-                <p className="text-xs text-gray-400">Weeks. They guess too.</p>
-              </div>
-              <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 text-center">
-                <div className="text-xs font-mono uppercase tracking-wider text-gray-400 mb-3">More ad spend</div>
-                <p className="font-serif text-xl sm:text-2xl text-gray-900 mb-2">$$$</p>
-                <p className="text-xs text-gray-400">More traffic, same problem.</p>
-              </div>
-              <div className="bg-emerald-50 rounded-2xl border border-emerald-200 p-4 sm:p-6 text-center">
-                <div className="flex items-center justify-center gap-1.5 mb-3">
-                  <Brain className="w-3.5 h-3.5 text-emerald-600" />
-                  <span className="text-xs font-mono uppercase tracking-wider text-emerald-600">Grunt</span>
-                </div>
-                <p className="font-serif text-xl sm:text-2xl text-gray-900 mb-2">Free</p>
-                <p className="text-xs text-emerald-600">Minutes. Based on evidence.</p>
-              </div>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Section 8 - Final CTA */}
+      {/* Final CTA */}
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-gray-200">
         <div className="max-w-3xl mx-auto text-center">
           <FadeIn>
