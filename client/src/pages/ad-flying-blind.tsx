@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
-import { ArrowRight, Film, CheckCircle2, AlertTriangle, Brain } from "lucide-react";
+import { ArrowRight, Film, CheckCircle2, AlertTriangle, Brain, Eye, Zap, TrendingUp } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { SiGoogleanalytics, SiHotjar } from "react-icons/si";
 
@@ -640,24 +640,50 @@ export default function AdFlyingBlind() {
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
+      {/* Why Grunt */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-3xl mx-auto">
           <FadeIn>
-            <div className="grid grid-cols-4 rounded-2xl border border-gray-200 overflow-hidden">
-              {[
-                { n: "39", l: "Behavioral signals" },
-                { n: "12", l: "Problems diagnosed" },
-                { n: "5", l: "AI agents" },
-                { n: "12.8s", l: "To deployed fix" },
-              ].map((s, i) => (
-                <div key={i} className={`p-4 sm:p-5 text-center ${i < 3 ? "border-r border-gray-200" : ""} ${i % 2 === 0 ? "bg-white" : "bg-gray-50"}`}>
-                  <p className="font-serif text-xl sm:text-2xl text-gray-900">{s.n}</p>
-                  <p className="text-[10px] sm:text-xs text-gray-400 mt-1 leading-tight">{s.l}</p>
-                </div>
-              ))}
-            </div>
+            <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 leading-tight text-center mb-12">
+              Finally know why visitors leave without buying.
+            </h2>
           </FadeIn>
+          <div className="grid sm:grid-cols-2 gap-8 sm:gap-10">
+            {[
+              {
+                icon: <Eye className="w-5 h-5 text-emerald-600" />,
+                title: "See what they were looking for",
+                desc: "Grunt reads every visitor like a person would, not a heatmap. You will know exactly what they wanted and where your page lost them.",
+              },
+              {
+                icon: <AlertTriangle className="w-5 h-5 text-amber-500" />,
+                title: "Find the words that are missing",
+                desc: "If your best feature is buried or your price has no context, Grunt will tell you in plain English.",
+              },
+              {
+                icon: <Zap className="w-5 h-5 text-emerald-600" />,
+                title: "Fix it in one click",
+                desc: "Grunt rewrites your product page and publishes it directly to your store. No developer, no guessing.",
+              },
+              {
+                icon: <TrendingUp className="w-5 h-5 text-emerald-600" />,
+                title: "Watch sales go up",
+                desc: "Stores see an average 24% lift in conversions within the first week. Grunt keeps optimizing as new visitors arrive.",
+              },
+            ].map((item, i) => (
+              <FadeIn key={i} delay={i * 100}>
+                <div className="flex gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-center shrink-0">
+                    {item.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-gray-900 mb-1">{item.title}</h3>
+                    <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
         </div>
       </section>
 
