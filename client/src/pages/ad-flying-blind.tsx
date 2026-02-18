@@ -269,36 +269,23 @@ export default function AdFlyingBlind() {
         <div className="max-w-3xl mx-auto">
           <FadeIn>
             <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
-              The part that makes agencies nervous
+              You do not have to figure out the fix yourself
             </div>
             <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
-              After diagnosis, Grunt deploys the fix.
+              Grunt finds the problem.
             </h2>
             <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-8">
-              Automatically. In under 13 seconds.
+              Then it fixes it for you.
             </h2>
 
-            <div className="grid grid-cols-5 gap-2 mb-6">
-              {[
-                { step: "Research", time: "3.2s" },
-                { step: "Plan", time: "2.1s" },
-                { step: "Write", time: "4.6s" },
-                { step: "Review", time: "1.8s" },
-                { step: "Deploy", time: "1.1s" },
-              ].map((s, i) => (
-                <div key={i} className="bg-white rounded-xl border border-gray-200 p-3 text-center">
-                  <p className="text-xs font-semibold text-gray-900">{s.step}</p>
-                  <p className="text-[10px] text-gray-400 mt-0.5">{s.time}</p>
-                </div>
-              ))}
-            </div>
-
             <p className="text-sm text-gray-600 leading-relaxed mb-4">
-              Five AI agents. Each one specialized. The Research agent analyzes your product and what is going wrong. The Plan agent creates the strategy. The Write agent generates production-ready code. The Review agent runs 14 checks. Then it deploys via the official platform API.
+              Once Grunt figures out why visitors are leaving, it does not just hand you a report and walk away. It writes the actual fix, whether that is better product copy, a repositioned element, or a value callout, and deploys it to your live store in about 12 seconds.
+            </p>
+            <p className="text-sm text-gray-600 leading-relaxed mb-4">
+              No developer needed. No waiting days for changes. No guessing whether you implemented the fix correctly.
             </p>
             <p className="text-sm text-gray-600 leading-relaxed">
-              Do not like the change? One-click rollback. Your store is saved exactly as it was before. No risk.
-            </p>
+              Do not like a change? One-click rollback. Your store goes right back to how it was. Zero risk.</p>
           </FadeIn>
         </div>
       </section>
