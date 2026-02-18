@@ -500,7 +500,7 @@ export default function AdMakeMoreSales() {
           <FadeIn delay={400}>
             <div className="mt-10 sm:mt-12">
               <p className="text-xs text-gray-400 uppercase tracking-widest mb-4">Over 10,000 stores using Grunt</p>
-              <div className="relative max-w-[280px] mx-auto overflow-hidden">
+              <div className="relative max-w-md mx-auto overflow-hidden">
                 <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-[#f8f6f1] to-transparent z-10" />
                 <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#f8f6f1] to-transparent z-10" />
                 <div className="flex animate-scroll-logos gap-8 items-center">
