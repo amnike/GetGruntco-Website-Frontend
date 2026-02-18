@@ -232,7 +232,7 @@ function CursorDriftDemo() {
             </div>
             <p className="text-[9px] font-mono text-emerald-600 uppercase tracking-widest">What Grunt decodes</p>
           </div>
-          <p className="text-xs text-gray-900 font-medium">"82% intent, price-triggered hesitation with high base intent"</p>
+          <p className="text-xs text-gray-900 font-medium">"They wanted to buy. The price scared them. Show value first, price second."</p>
         </div>
       </div>
     </div>
