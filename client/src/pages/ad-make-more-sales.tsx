@@ -1071,34 +1071,36 @@ export default function AdMakeMoreSales() {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-gray-200">
-        <div className="max-w-3xl mx-auto text-center">
+      {/* Final CTA - Free Analysis */}
+      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-xl mx-auto">
           <FadeIn>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-gray-900 leading-tight mb-2">
-              Get more sales.
-            </h2>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-gray-400 italic leading-tight mb-6 sm:mb-8">
-              Without spending more on ads.
-            </h2>
-            <p className="text-gray-600 leading-relaxed max-w-lg mx-auto mb-8 sm:mb-10">
-              Install Grunt in 30 seconds. It starts watching your visitors immediately. Your first diagnosis is free. Works whether you get 5 visitors a day or 5,000.
-            </p>
-            <Button
-              onClick={() => window.location.href = SIGNUP_URL}
-              size="lg"
-              className="bg-gray-900 hover:bg-gray-800 text-white font-semibold px-8 py-6 text-base rounded-xl"
-            >
-              Try Grunt Free
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-            <div className="flex flex-wrap justify-center gap-4 sm:gap-6 mt-5">
-              {["30 second install", "No credit card", "Works with Shopify & WooCommerce"].map((text) => (
-                <span key={text} className="text-xs text-gray-400 flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                  {text}
-                </span>
-              ))}
+            <div className="bg-gray-50 rounded-2xl border border-gray-200 p-6 sm:p-10 text-center">
+              <h2 className="font-serif text-xl sm:text-2xl text-gray-900 mb-2">
+                Not ready to install?
+              </h2>
+              <p className="text-sm text-gray-500 mb-6">
+                Drop your store URL. We will show you what Grunt would find. Free. No strings.
+              </p>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  window.open(SIGNUP_URL, '_blank');
+                }}
+                className="flex gap-2"
+              >
+                <input
+                  type="text"
+                  placeholder="yourstore.myshopify.com"
+                  className="flex-1 bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+                />
+                <button
+                  type="submit"
+                  className="bg-gray-900 hover:bg-gray-800 text-white font-semibold px-5 py-3 rounded-xl text-sm transition-colors shrink-0"
+                >
+                  Analyze
+                </button>
+              </form>
             </div>
           </FadeIn>
         </div>
