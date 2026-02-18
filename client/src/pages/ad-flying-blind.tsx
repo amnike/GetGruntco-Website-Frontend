@@ -667,8 +667,8 @@ export default function AdFlyingBlind() {
               },
               {
                 icon: <TrendingUp className="w-5 h-5 text-emerald-600" />,
-                title: "Watch sales go up",
-                desc: "Stores see an average 24% lift in conversions within the first week. Grunt keeps optimizing as new visitors arrive.",
+                title: "It never stops working",
+                desc: "Grunt watches every new visitor and keeps finding problems as your store changes. You will always know what to fix next.",
               },
             ].map((item, i) => (
               <FadeIn key={i} delay={i * 100}>
