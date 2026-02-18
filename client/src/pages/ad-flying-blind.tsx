@@ -318,7 +318,7 @@ export default function AdFlyingBlind() {
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
             <div className="inline-block px-4 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-mono uppercase tracking-widest text-gray-500 mb-6 sm:mb-8">
-              Something every store owner needs to see
+              Struggling With Sales?
             </div>
           </FadeIn>
           <FadeIn delay={100}>
