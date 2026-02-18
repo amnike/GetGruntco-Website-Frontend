@@ -60,6 +60,11 @@ function VisitorStoryDemo() {
   const ref = useRef<HTMLDivElement>(null);
   const vis = useVisible(ref);
   const [frame, setFrame] = useState(0);
+  const [scrollY, setScrollY] = useState(0);
+  const [cursorPos, setCursorPos] = useState({ x: 50, y: 15 });
+  const scrollRef = useRef(0);
+  const cursorRef = useRef({ x: 50, y: 15 });
+  const animRef = useRef<number>(0);
 
   const reviews = [
     { stars: 5, text: "Super comfortable right out of the box. Wore them for a half marathon with zero blisters." },
@@ -92,7 +97,33 @@ function VisitorStoryDemo() {
     return () => clearInterval(iv);
   }, [vis]);
 
-  const cur = story[frame];
+  useEffect(() => {
+    const target = story[frame];
+    const targetScroll = target.scroll;
+    const targetCursor = target.cursor;
+    const lerp = 0.06;
+
+    const animate = () => {
+      scrollRef.current += (targetScroll - scrollRef.current) * lerp;
+      cursorRef.current = {
+        x: cursorRef.current.x + (targetCursor.x - cursorRef.current.x) * lerp,
+        y: cursorRef.current.y + (targetCursor.y - cursorRef.current.y) * lerp,
+      };
+
+      setScrollY(scrollRef.current);
+      setCursorPos({ ...cursorRef.current });
+
+      const scrollDiff = Math.abs(targetScroll - scrollRef.current);
+      const cursorDiff = Math.abs(targetCursor.x - cursorRef.current.x) + Math.abs(targetCursor.y - cursorRef.current.y);
+      if (scrollDiff > 0.3 || cursorDiff > 0.3) {
+        animRef.current = requestAnimationFrame(animate);
+      }
+    };
+
+    animRef.current = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animRef.current);
+  }, [frame]);
+
   const logColors = { info: "text-gray-500", warn: "text-amber-600", exit: "text-red-500 font-semibold" };
   const dotColors = { info: "bg-gray-300", warn: "bg-amber-400", exit: "bg-red-500" };
 
@@ -119,8 +150,8 @@ function VisitorStoryDemo() {
           </div>
         <div className="relative overflow-hidden flex-1">
           <div
-            className="absolute inset-x-0 transition-transform duration-[1500ms] ease-in-out px-4 pt-3 space-y-3"
-            style={{ transform: `translateY(-${cur.scroll}px)` }}
+            className="absolute inset-x-0 px-4 pt-3 space-y-3"
+            style={{ transform: `translateY(-${scrollY}px)` }}
           >
             <div className="bg-gray-100 rounded-lg h-28 flex items-center justify-center">
               <span className="text-xs text-gray-400">Air Runner Pro</span>
@@ -151,8 +182,8 @@ function VisitorStoryDemo() {
           </div>
 
           <div
-            className="absolute transition-all duration-[1500ms] ease-in-out z-10 pointer-events-none"
-            style={{ left: `${cur.cursor.x}%`, top: `${cur.cursor.y}%`, transform: "translate(-50%, -50%)" }}
+            className="absolute z-10 pointer-events-none"
+            style={{ left: `${cursorPos.x}%`, top: `${cursorPos.y}%`, transform: "translate(-50%, -50%)" }}
           >
             <svg width="16" height="20" viewBox="0 0 20 24" fill="none" className="drop-shadow-md">
               <path d="M1 1L1 18L6 13L11 22L14 21L9 12L16 12L1 1Z" fill="#111827" stroke="white" strokeWidth="1.5"/>
