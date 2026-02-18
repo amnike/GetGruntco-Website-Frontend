@@ -1,0 +1,798 @@
+import { Navbar } from "@/components/navbar-general";
+import { FooterGeneral } from "@/components/footer-general";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, TrendingUp, TrendingDown, Eye, BarChart3, MousePointerClick, Brain, Search, AlertTriangle, CheckCircle2, DollarSign, Clock, Zap, ShoppingCart, Users, Target, Undo2, Store } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+
+const SIGNUP_URL = "https://app.getgrunt.co/sign-up";
+
+function useVisible(ref: React.RefObject<HTMLElement | null>) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
+      { threshold: 0.08 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return visible;
+}
+
+function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useVisible(ref);
+  return (
+    <div
+      ref={ref}
+      className="transition-all duration-700 ease-out"
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "none" : "translateY(16px)",
+        transitionDelay: `${delay}ms`,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function StoreDashboardMockup() {
+  const [week, setWeek] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setWeek((prev) => (prev + 1) % 5);
+    }, 2500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const weeks = [
+    { visitors: 312, sales: 3, rate: "0.96%", trend: "flat" },
+    { visitors: 347, sales: 2, rate: "0.58%", trend: "down" },
+    { visitors: 401, sales: 3, rate: "0.75%", trend: "flat" },
+    { visitors: 389, sales: 2, rate: "0.51%", trend: "down" },
+    { visitors: 425, sales: 3, rate: "0.71%", trend: "flat" },
+  ];
+
+  const current = weeks[week];
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
+      <div className="flex items-center justify-between mb-5">
+        <div className="flex items-center gap-2">
+          <Store className="w-4 h-4 text-gray-500" />
+          <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Store Dashboard</span>
+        </div>
+        <span className="text-xs text-gray-400 font-mono">Week {week + 1}</span>
+      </div>
+
+      <div className="grid grid-cols-3 gap-3 mb-5">
+        <div className="bg-gray-50 rounded-xl p-3 text-center">
+          <div className="flex items-center justify-center gap-1 mb-1">
+            <TrendingUp className="w-3 h-3 text-emerald-500" />
+          </div>
+          <p className="text-xl font-bold text-gray-900 transition-all duration-500">{current.visitors}</p>
+          <p className="text-[10px] text-gray-500">Visitors</p>
+        </div>
+        <div className="bg-red-50 rounded-xl p-3 text-center">
+          <div className="flex items-center justify-center gap-1 mb-1">
+            {current.trend === "down" ? (
+              <TrendingDown className="w-3 h-3 text-red-500" />
+            ) : (
+              <div className="w-3 h-0.5 bg-red-400 rounded" />
+            )}
+          </div>
+          <p className="text-xl font-bold text-red-600 transition-all duration-500">{current.sales}</p>
+          <p className="text-[10px] text-gray-500">Sales</p>
+        </div>
+        <div className="bg-amber-50 rounded-xl p-3 text-center">
+          <div className="flex items-center justify-center gap-1 mb-1">
+            <AlertTriangle className="w-3 h-3 text-amber-500" />
+          </div>
+          <p className="text-xl font-bold text-amber-600 transition-all duration-500">{current.rate}</p>
+          <p className="text-[10px] text-gray-500">Conv. Rate</p>
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <div className="flex items-center gap-3">
+          <span className="text-[10px] text-gray-400 font-mono w-8">Visits</span>
+          <div className="flex-1 bg-gray-100 rounded-full h-2.5">
+            <div
+              className="bg-emerald-400 h-2.5 rounded-full transition-all duration-700"
+              style={{ width: `${(current.visitors / 500) * 100}%` }}
+            />
+          </div>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="text-[10px] text-gray-400 font-mono w-8">Sales</span>
+          <div className="flex-1 bg-gray-100 rounded-full h-2.5">
+            <div
+              className="bg-red-400 h-2.5 rounded-full transition-all duration-700"
+              style={{ width: `${(current.sales / 500) * 100}%` }}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-4 bg-red-50 border border-red-200 rounded-xl p-3 text-center">
+        <p className="text-xs text-red-700 font-medium">Traffic is growing. Sales are not.</p>
+        <p className="text-[10px] text-red-500 mt-0.5">Something on your store is stopping people from buying.</p>
+      </div>
+    </div>
+  );
+}
+
+function ToolsComparisonMockup() {
+  const [activeTab, setActiveTab] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveTab((prev) => (prev + 1) % 4);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const tools = [
+    {
+      name: "Google Analytics",
+      icon: BarChart3,
+      color: "text-blue-600",
+      bg: "bg-blue-50",
+      border: "border-blue-200",
+      outputs: [
+        { label: "Sessions", value: "2,847" },
+        { label: "Bounce Rate", value: "67%" },
+        { label: "Avg. Duration", value: "1:23" },
+      ],
+      verdict: "Counts visitors. Can not tell you why they left.",
+    },
+    {
+      name: "Shopify Analytics",
+      icon: ShoppingCart,
+      color: "text-green-600",
+      bg: "bg-green-50",
+      border: "border-green-200",
+      outputs: [
+        { label: "Conv. Rate", value: "1.2%" },
+        { label: "Sessions", value: "1,204" },
+        { label: "AOV", value: "$47" },
+      ],
+      verdict: "Shows the score. Does not give you the play.",
+    },
+    {
+      name: "Hotjar / Heatmaps",
+      icon: Eye,
+      color: "text-orange-600",
+      bg: "bg-orange-50",
+      border: "border-orange-200",
+      outputs: [
+        { label: "Clicks", value: "●●●" },
+        { label: "Scrolls", value: "▓▓▒░" },
+        { label: "Recordings", value: "127" },
+      ],
+      verdict: "Colored blobs. Watch 50+ recordings to maybe find a pattern.",
+    },
+    {
+      name: "Grunt AI",
+      icon: Brain,
+      color: "text-emerald-600",
+      bg: "bg-emerald-50",
+      border: "border-emerald-200",
+      outputs: [
+        { label: "Problem", value: "Price before value" },
+        { label: "Impact", value: "412 visitors lost" },
+        { label: "Fix", value: "Auto-deployed" },
+      ],
+      verdict: "Finds the problem. Explains it. Fixes it. Automatically.",
+    },
+  ];
+
+  const current = tools[activeTab];
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
+      <div className="flex items-center gap-2 mb-4">
+        <div className="flex gap-1">
+          {tools.map((tool, i) => (
+            <button
+              key={i}
+              onClick={() => setActiveTab(i)}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                i === activeTab
+                  ? `w-8 ${i === 3 ? "bg-emerald-500" : "bg-gray-400"}`
+                  : "w-1.5 bg-gray-200"
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className={`rounded-xl p-4 ${current.bg} border ${current.border} transition-all duration-500`}>
+        <div className="flex items-center gap-2 mb-3">
+          <current.icon className={`w-5 h-5 ${current.color}`} />
+          <span className="text-sm font-semibold text-gray-900">{current.name}</span>
+          {activeTab === 3 && (
+            <span className="text-[9px] font-mono bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">DIFFERENT</span>
+          )}
+        </div>
+
+        <div className="grid grid-cols-3 gap-2 mb-3">
+          {current.outputs.map((output, i) => (
+            <div key={i} className="bg-white/80 rounded-lg p-2 text-center">
+              <p className="text-[10px] text-gray-500 mb-0.5">{output.label}</p>
+              <p className={`text-sm font-bold ${activeTab === 3 ? "text-emerald-700" : "text-gray-700"}`}>
+                {output.value}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className={`rounded-lg p-2.5 text-center ${activeTab === 3 ? "bg-emerald-100 border border-emerald-200" : "bg-white/60 border border-dashed border-gray-300"}`}>
+          <p className={`text-xs ${activeTab === 3 ? "text-emerald-700 font-medium" : "text-gray-500 italic"}`}>
+            {current.verdict}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BeforeAfterDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useVisible(ref);
+  const [phase, setPhase] = useState(0);
+
+  useEffect(() => {
+    if (!visible) return;
+    const t1 = setTimeout(() => setPhase(1), 1000);
+    const t2 = setTimeout(() => setPhase(2), 3000);
+    const t3 = setTimeout(() => setPhase(3), 5000);
+    const t4 = setTimeout(() => {
+      setPhase(0);
+      setTimeout(() => setPhase(1), 1000);
+      setTimeout(() => setPhase(2), 3000);
+      setTimeout(() => setPhase(3), 5000);
+    }, 9000);
+    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4); };
+  }, [visible]);
+
+  useEffect(() => {
+    if (!visible || phase < 3) return;
+    const loop = setTimeout(() => {
+      setPhase(0);
+      setTimeout(() => setPhase(1), 1000);
+      setTimeout(() => setPhase(2), 3000);
+      setTimeout(() => setPhase(3), 5000);
+    }, 4000);
+    return () => clearTimeout(loop);
+  }, [visible, phase]);
+
+  return (
+    <div ref={ref} className="space-y-3 max-w-2xl mx-auto">
+      <div className={`bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm transition-all duration-500 ${phase >= 0 ? "opacity-100" : "opacity-30"}`}>
+        <div className="text-xs font-mono uppercase tracking-wider text-gray-400 mb-3">Before Grunt</div>
+        <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+          47 visitors this week. 0 sales. You check Google Analytics, 78% bounce rate. You check Shopify, sessions are averaging 1 minute. You look at the numbers and think: <span className="text-gray-400 italic">"Something is wrong but I have no idea what."</span>
+        </p>
+        <div className="flex flex-wrap gap-2 mt-3">
+          <span className="px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200 text-xs text-gray-400">Changed price ✕</span>
+          <span className="px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200 text-xs text-gray-400">New photos ✕</span>
+          <span className="px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200 text-xs text-gray-400">Ran a sale ✕</span>
+        </div>
+      </div>
+
+      {phase >= 1 && (
+        <div className="bg-[#f8f6f1] rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm animate-fade-in">
+          <div className="flex items-center gap-2 mb-3">
+            <Brain className="w-4 h-4 text-emerald-600" />
+            <span className="text-xs font-mono uppercase tracking-wider text-gray-900 font-semibold">Grunt finds the problem</span>
+          </div>
+          <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+            "8 of your 47 visitors were genuinely interested. They read everything, went back to the price multiple times, and one even moved their cursor to Add to Cart. <strong className="text-gray-900">Your product description does not sell the value at this price point.</strong> They want to buy. They are just not convinced."
+          </p>
+        </div>
+      )}
+
+      {phase >= 2 && (
+        <div className="bg-[#f8f6f1] rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm animate-fade-in">
+          <div className="text-xs font-mono uppercase tracking-wider text-amber-600 font-semibold mb-3">
+            Grunt applies the fix. 12 seconds.
+          </div>
+          <p className="text-sm text-gray-600 leading-relaxed">
+            Rewrites product description to lead with value. Pulls strongest customer review quotes next to the price. Adds a size comparison visual. Deploys to your live store via API.
+          </p>
+        </div>
+      )}
+
+      {phase >= 3 && (
+        <div className="bg-emerald-50 rounded-2xl border border-emerald-200 p-5 sm:p-6 shadow-sm animate-fade-in">
+          <div className="text-xs font-mono uppercase tracking-wider text-emerald-600 font-semibold mb-3">After</div>
+          <p className="text-sm sm:text-base text-gray-800 leading-relaxed">
+            Next week: 52 visitors. 4 sales. Same traffic source. Same product. Same price. The only thing that changed was what visitors saw when they landed on the page, because now the page actually sells the product.
+          </p>
+          <div className="grid grid-cols-3 gap-3 mt-4">
+            <div className="bg-white rounded-xl p-3 text-center border border-emerald-100">
+              <p className="text-lg font-bold text-emerald-600">52</p>
+              <p className="text-[10px] text-gray-500">Visitors</p>
+            </div>
+            <div className="bg-white rounded-xl p-3 text-center border border-emerald-100">
+              <p className="text-lg font-bold text-emerald-600">4</p>
+              <p className="text-[10px] text-gray-500">Sales</p>
+            </div>
+            <div className="bg-white rounded-xl p-3 text-center border border-emerald-100">
+              <p className="text-lg font-bold text-emerald-600">7.7%</p>
+              <p className="text-[10px] text-gray-500">Conv. Rate</p>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ThreeThingsMockup({ step }: { step: 1 | 2 | 3 }) {
+  if (step === 1) {
+    const [activeSignal, setActiveSignal] = useState(0);
+    useEffect(() => {
+      const timer = setInterval(() => setActiveSignal((p) => (p + 1) % 4), 2200);
+      return () => clearInterval(timer);
+    }, []);
+
+    const signals = [
+      { action: "Scrolled past price quickly", intent: "Low interest signal", icon: Eye, color: "bg-gray-100" },
+      { action: "Hovered on price for 6 seconds", intent: "Price concern detected", icon: DollarSign, color: "bg-amber-50" },
+      { action: "Re-read reviews twice", intent: "Seeking social proof", icon: Search, color: "bg-blue-50" },
+      { action: "Cursor approached Buy button, retreated", intent: "Almost converted, not convinced", icon: MousePointerClick, color: "bg-red-50" },
+    ];
+
+    return (
+      <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
+        <div className="flex items-center gap-2 mb-4">
+          <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+          <span className="text-xs font-mono text-gray-400 uppercase tracking-wider">Behavior Tracking</span>
+        </div>
+        <div className="space-y-2">
+          {signals.map((signal, i) => (
+            <div
+              key={i}
+              className={`rounded-xl p-3 border transition-all duration-500 ${
+                i === activeSignal ? `${signal.color} border-gray-300 shadow-sm` : "bg-gray-50/50 border-transparent opacity-50"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <signal.icon className={`w-4 h-4 flex-shrink-0 ${i === activeSignal ? "text-gray-900" : "text-gray-400"}`} />
+                <div>
+                  <p className="text-sm font-medium text-gray-900">{signal.action}</p>
+                  <p className="text-xs text-gray-500">{signal.intent}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (step === 2) {
+    return (
+      <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
+        <div className="flex items-center gap-2 mb-4">
+          <Brain className="w-5 h-5 text-purple-600" />
+          <span className="text-sm font-semibold text-gray-900">Grunt Diagnosis</span>
+        </div>
+        <div className="space-y-3">
+          <div className="bg-red-50 rounded-xl p-3 border border-red-100">
+            <p className="text-xs text-gray-400 mb-1">Old tools say:</p>
+            <p className="text-sm text-gray-500 italic">"Bounce rate 78%"</p>
+          </div>
+          <div className="flex items-center justify-center">
+            <ArrowRight className="w-4 h-4 text-gray-300 rotate-90" />
+          </div>
+          <div className="bg-emerald-50 rounded-xl p-3 border border-emerald-100">
+            <p className="text-xs text-emerald-600 mb-1">Grunt says:</p>
+            <p className="text-sm text-gray-900 font-medium">
+              "Visitors on your hoodie page are interested in the product but do not see enough value at this price. They are reading reviews looking for justification and not finding it."
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const [deployed, setDeployed] = useState(false);
+  useEffect(() => {
+    const timer = setInterval(() => setDeployed((p) => !p), 3000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
+      <div className="flex items-center gap-2 mb-4">
+        <Zap className="w-5 h-5 text-amber-500" />
+        <span className="text-sm font-semibold text-gray-900">Auto-Deploy</span>
+      </div>
+      <div className="space-y-3">
+        <div className="flex items-center gap-3">
+          <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors duration-500 ${deployed ? "bg-emerald-100" : "bg-gray-100"}`}>
+            <CheckCircle2 className={`w-4 h-4 transition-colors duration-500 ${deployed ? "text-emerald-600" : "text-gray-400"}`} />
+          </div>
+          <div>
+            <p className="text-sm font-medium text-gray-900">Product copy rewritten</p>
+            <p className="text-xs text-gray-500">Value-first approach</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3">
+          <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors duration-700 ${deployed ? "bg-emerald-100" : "bg-gray-100"}`}>
+            <CheckCircle2 className={`w-4 h-4 transition-colors duration-700 ${deployed ? "text-emerald-600" : "text-gray-400"}`} />
+          </div>
+          <div>
+            <p className="text-sm font-medium text-gray-900">Reviews repositioned</p>
+            <p className="text-xs text-gray-500">Strongest quotes next to price</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3">
+          <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors duration-1000 ${deployed ? "bg-emerald-100" : "bg-gray-100"}`}>
+            <CheckCircle2 className={`w-4 h-4 transition-colors duration-1000 ${deployed ? "text-emerald-600" : "text-gray-400"}`} />
+          </div>
+          <div>
+            <p className="text-sm font-medium text-gray-900">Deployed via API</p>
+            <p className="text-xs text-gray-500">12 seconds. Live on your store.</p>
+          </div>
+        </div>
+      </div>
+      <div className="mt-4 flex items-center gap-2 text-xs text-gray-400">
+        <Undo2 className="w-3 h-3" />
+        <span>One-click undo. No developer needed.</span>
+      </div>
+    </div>
+  );
+}
+
+export default function AdMakeMoreSales() {
+  return (
+    <div className="min-h-screen bg-[#f8f6f1]">
+      <Navbar />
+
+      {/* Hero */}
+      <section className="pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto text-center">
+          <FadeIn>
+            <div className="inline-block px-4 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-mono uppercase tracking-widest text-gray-500 mb-6 sm:mb-8">
+              For E-Commerce Stores
+            </div>
+          </FadeIn>
+          <FadeIn delay={100}>
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight mb-2">
+              Make more sales
+            </h1>
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-400 italic leading-tight mb-6 sm:mb-8">
+              from the traffic you already have.
+            </h1>
+          </FadeIn>
+          <FadeIn delay={200}>
+            <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto mb-8 sm:mb-10">
+              You do not need more visitors. You need more of the visitors you already have to actually buy. Grunt figures out what is stopping them and fixes it automatically.
+            </p>
+          </FadeIn>
+          <FadeIn delay={300}>
+            <Button
+              onClick={() => window.location.href = SIGNUP_URL}
+              size="lg"
+              className="bg-gray-900 hover:bg-gray-800 text-white font-semibold px-8 py-6 text-base rounded-xl"
+            >
+              Fix My Store
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Section 1 - The Real Problem */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+              <div>
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                  You are not short on traffic.
+                </h2>
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic mb-6">
+                  You are short on answers.
+                </h2>
+                <p className="text-gray-600 leading-relaxed mb-4">
+                  People are coming to your store. They are looking at your products. Some of them are spending real time on your pages. But they are leaving without buying, and you do not know what to fix because none of your tools tell you what is actually going wrong.
+                </p>
+                <p className="text-gray-600 leading-relaxed">
+                  So you keep trying things. New photos. Lower prices. A sale. A different theme. And when nothing works, you think: <span className="text-gray-400 italic">"Maybe I need more traffic."</span> You do not. You need to understand the traffic you have.
+                </p>
+              </div>
+              <div>
+                <StoreDashboardMockup />
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Section 2 - Why Current Tools Fail */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+              <div className="order-2 md:order-1">
+                <ToolsComparisonMockup />
+              </div>
+              <div className="order-1 md:order-2">
+                <div className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-4">
+                  Your tools count things. They do not fix things.
+                </div>
+                <div className="space-y-5">
+                  {[
+                    {
+                      name: "Google Analytics",
+                      problem: "It counts your visitors. It tells you how many left. It shows you percentages. But it can not tell you why someone who spent 4 minutes on your product page did not buy.",
+                    },
+                    {
+                      name: "Shopify Analytics",
+                      problem: "It shows you your conversion rate. Say, 1.2%. Great. Now what? Which products have the problem? What part of the page is causing it? It gives you the score. It does not give you the play.",
+                    },
+                    {
+                      name: "Heatmaps (Hotjar, Lucky Orange)",
+                      problem: "They show you colored blobs and session recordings. To find a pattern, you would need to watch 50+ recordings and take notes. A heatmap can not tell you why someone hesitated.",
+                    },
+                  ].map((tool, i) => (
+                    <div key={i} className="border-b border-gray-200 pb-4 last:border-0 last:pb-0">
+                      <p className="text-sm font-semibold text-gray-900 mb-1">{tool.name}</p>
+                      <p className="text-sm text-gray-600 leading-relaxed">{tool.problem}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-5 bg-white rounded-xl border border-gray-200 p-3 text-center">
+                  <p className="text-sm text-gray-700 font-medium">
+                    These tools were built to measure your store. Not to grow it.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Section 3 - What Grunt Does */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <FadeIn>
+            <div className="text-center mb-10 sm:mb-12">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center mx-auto mb-4">
+                <Brain className="w-6 h-6 text-emerald-600" />
+              </div>
+              <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                Grunt was built to
+              </h2>
+              <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic mb-5">
+                help you sell more.
+              </h2>
+              <p className="text-gray-600 leading-relaxed max-w-lg mx-auto">
+                It does not just watch your visitors. It understands them. It sees the exact moment they decided not to buy, figures out why, and fixes the problem on your store. Automatically.
+              </p>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={100}>
+            <div className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-5 text-center">
+              What this looks like in real life
+            </div>
+            <BeforeAfterDemo />
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Section 4 - Three Things */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <div className="text-center mb-10 sm:mb-12">
+              <div className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-4">
+                Three things. That is it.
+              </div>
+            </div>
+          </FadeIn>
+
+          {/* Step 1 - Left text, right visual */}
+          <FadeIn>
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-12 sm:mb-16">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-9 h-9 rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center text-sm font-semibold text-gray-500">1</div>
+                  <h3 className="font-serif text-xl md:text-2xl text-gray-900">Finds the problem</h3>
+                </div>
+                <p className="text-gray-600 leading-relaxed">
+                  Grunt watches how every visitor behaves. Where they pause, what they go back to, whether they approach the Buy button, how they interact with the price. Then it connects the dots across all visitors and identifies the specific thing that is stopping people from buying on each page.
+                </p>
+              </div>
+              <div>
+                <ThreeThingsMockup step={1} />
+              </div>
+            </div>
+          </FadeIn>
+
+          {/* Step 2 - Right text, left visual */}
+          <FadeIn>
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-12 sm:mb-16">
+              <div className="order-2 md:order-1">
+                <ThreeThingsMockup step={2} />
+              </div>
+              <div className="order-1 md:order-2">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-9 h-9 rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center text-sm font-semibold text-gray-500">2</div>
+                  <h3 className="font-serif text-xl md:text-2xl text-gray-900">Explains it in plain English</h3>
+                </div>
+                <p className="text-gray-600 leading-relaxed">
+                  Not "your bounce rate is 78%." Instead: "Visitors on your hoodie page are interested in the product but do not see enough value at this price. They are reading reviews looking for justification and not finding it." Now you know exactly what is wrong.
+                </p>
+              </div>
+            </div>
+          </FadeIn>
+
+          {/* Step 3 - Left text, right visual */}
+          <FadeIn>
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-9 h-9 rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center text-sm font-semibold text-gray-500">3</div>
+                  <h3 className="font-serif text-xl md:text-2xl text-gray-900">Fixes it on your store</h3>
+                </div>
+                <p className="text-gray-600 leading-relaxed">
+                  Grunt has AI that writes the actual fix. New product copy, repositioned reviews, stronger value callouts. It deploys to your live store via Shopify or WooCommerce API. Takes about 12 seconds. You can undo it with one click if you do not like it. No developer needed. No freelancer. No waiting.
+                </p>
+              </div>
+              <div>
+                <ThreeThingsMockup step={3} />
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Section 5 - Simple Math */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mx-auto">
+          <FadeIn>
+            <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
+              <div className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-5">
+                Simple Math
+              </div>
+              <p className="text-gray-700 leading-relaxed mb-4">
+                Say you get 50 visitors a week. Right now, maybe 1 of them buys.
+              </p>
+              <p className="text-gray-700 leading-relaxed mb-4">
+                That does not mean the other 49 hated your product. Some were just browsing. But some of them, maybe 5 or 10, were genuinely interested. They read your page. They looked at the price. They thought about it.
+              </p>
+              <p className="text-gray-900 leading-relaxed font-medium mb-4">
+                If you could turn just one more of those into a sale every week, that is double your sales. Same traffic. Same ads. Same product.
+              </p>
+              <p className="text-gray-600 leading-relaxed">
+                That is what Grunt does. It finds the visitors who almost bought, figures out what stopped them, and fixes the thing that would have gotten them over the line.
+              </p>
+
+              <div className="mt-6 pt-5 border-t border-gray-100 text-center">
+                <Button
+                  onClick={() => window.location.href = SIGNUP_URL}
+                  className="bg-gray-900 hover:bg-gray-800 text-white font-semibold px-6 py-5 rounded-xl"
+                >
+                  Start Selling More
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Section 6 - Works at Any Size */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto">
+          <FadeIn>
+            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 text-center mb-8 sm:mb-10">
+              This works at any size.
+            </h2>
+          </FadeIn>
+          <div className="grid sm:grid-cols-3 gap-4 sm:gap-6">
+            {[
+              {
+                icon: Target,
+                stage: "Just launched, no sales yet?",
+                answer: "Perfect. Grunt will help you understand why your first visitors are not converting, so you are not guessing from day one.",
+              },
+              {
+                icon: TrendingUp,
+                stage: "A few sales but can not grow?",
+                answer: "Grunt will find the specific thing that is capping your growth. Not a vague suggestion. The exact problem on the exact page.",
+              },
+              {
+                icon: DollarSign,
+                stage: "Spending on ads but not making it back?",
+                answer: "Your ads might be fine. The problem might be what happens after the click. Grunt shows you what visitors do on your store and why they are not converting.",
+              },
+            ].map((item, i) => (
+              <FadeIn key={i} delay={i * 100}>
+                <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm h-full">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center mb-4">
+                    <item.icon className="w-5 h-5 text-emerald-600" />
+                  </div>
+                  <p className="text-base font-semibold text-gray-900 mb-2">{item.stage}</p>
+                  <p className="text-sm text-gray-600 leading-relaxed">{item.answer}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 7 - VS Alternatives */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <FadeIn>
+            <div className="grid grid-cols-3 gap-3 sm:gap-5">
+              <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 text-center">
+                <div className="text-xs font-mono uppercase tracking-wider text-gray-400 mb-3">Hire someone</div>
+                <p className="font-serif text-xl sm:text-2xl text-gray-900 mb-2">$1,500+</p>
+                <p className="text-xs text-gray-400">Weeks. They guess too.</p>
+              </div>
+              <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 text-center">
+                <div className="text-xs font-mono uppercase tracking-wider text-gray-400 mb-3">More ad spend</div>
+                <p className="font-serif text-xl sm:text-2xl text-gray-900 mb-2">$$$</p>
+                <p className="text-xs text-gray-400">More traffic, same problem.</p>
+              </div>
+              <div className="bg-emerald-50 rounded-2xl border border-emerald-200 p-4 sm:p-6 text-center">
+                <div className="flex items-center justify-center gap-1.5 mb-3">
+                  <Brain className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="text-xs font-mono uppercase tracking-wider text-emerald-600">Grunt</span>
+                </div>
+                <p className="font-serif text-xl sm:text-2xl text-gray-900 mb-2">Free</p>
+                <p className="text-xs text-emerald-600">Minutes. Based on evidence.</p>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Section 8 - Final CTA */}
+      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-gray-200">
+        <div className="max-w-3xl mx-auto text-center">
+          <FadeIn>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-gray-900 leading-tight mb-2">
+              Get more sales.
+            </h2>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-gray-400 italic leading-tight mb-6 sm:mb-8">
+              Without spending more on ads.
+            </h2>
+            <p className="text-gray-600 leading-relaxed max-w-lg mx-auto mb-8 sm:mb-10">
+              Install Grunt in 30 seconds. It starts watching your visitors immediately. Your first diagnosis is free. Works whether you get 5 visitors a day or 5,000.
+            </p>
+            <Button
+              onClick={() => window.location.href = SIGNUP_URL}
+              size="lg"
+              className="bg-gray-900 hover:bg-gray-800 text-white font-semibold px-8 py-6 text-base rounded-xl"
+            >
+              Try Grunt Free
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+            <div className="flex flex-wrap justify-center gap-4 sm:gap-6 mt-5">
+              {["30 second install", "No credit card", "Works with Shopify & WooCommerce"].map((text) => (
+                <span key={text} className="text-xs text-gray-400 flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                  {text}
+                </span>
+              ))}
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      <FooterGeneral />
+    </div>
+  );
+}
