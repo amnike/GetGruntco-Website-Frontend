@@ -513,8 +513,8 @@ export default function AdMakeMoreSales() {
                 {_logos.map((src, i) => (
                   <div
                     key={i}
-                    className="h-10 opacity-60 hover:opacity-100 transition-all duration-300 cursor-pointer"
-                    style={{ backgroundImage: `url(${src})`, backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center", width: 100 }}
+                    className="h-8 opacity-60 hover:opacity-100 transition-all duration-300 cursor-pointer"
+                    style={{ backgroundImage: `url(${src})`, backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center", width: 85 }}
                     role="presentation"
                   />
                 ))}
