@@ -4,6 +4,16 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, TrendingUp, TrendingDown, Eye, BarChart3, MousePointerClick, Brain, Search, AlertTriangle, CheckCircle2, DollarSign, Clock, Zap, ShoppingCart, Users, Target, Undo2, Store } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
+import _a from "@assets/frank-body-logo-black-cmyk_1771389838353.png";
+import _b from "@assets/Lush_logo_logotype_1771390160886.png";
+import _c from "@assets/306-3062269_uniqlo-logo_1771390300984.png";
+import _d from "@assets/AWAY_Logo_Black_(1)_1771390458241.png";
+import _e from "@assets/Lululemon-Logo-PNG-Clipart_1771390492347.png";
+import _f from "@assets/aritzia-logo-2017-_1771390520617.png";
+import _g from "@assets/Luseta-logo_1771390523863.png";
+
+const _logos = [_a, _b, _c, _d, _e, _f, _g];
+
 const SIGNUP_URL = "https://app.getgrunt.co/sign-up";
 
 function useVisible(ref: React.RefObject<HTMLElement | null>) {
@@ -500,18 +510,20 @@ export default function AdMakeMoreSales() {
           <FadeIn delay={400}>
             <div className="mt-10 sm:mt-12">
               <p className="text-xs text-gray-400 uppercase tracking-widest mb-4">Over 10,000 stores using Grunt</p>
-              <div className="relative max-w-md mx-auto overflow-hidden">
-                <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-[#f8f6f1] to-transparent z-10" />
-                <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#f8f6f1] to-transparent z-10" />
-                <div className="flex animate-scroll-logos gap-8 items-center">
+              <div className="relative max-w-lg mx-auto overflow-hidden">
+                <div className="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-[#f8f6f1] to-transparent z-10" />
+                <div className="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-[#f8f6f1] to-transparent z-10" />
+                <div className="flex animate-scroll-logos gap-10 items-center">
                   {[...Array(2)].map((_, setIndex) => (
-                    <div key={setIndex} className="flex gap-8 items-center shrink-0">
-                      <span className="text-gray-300 font-semibold text-sm whitespace-nowrap">Shopify</span>
-                      <span className="text-gray-300 font-semibold text-sm whitespace-nowrap">WooCommerce</span>
-                      <span className="text-gray-300 font-semibold text-sm whitespace-nowrap">BigCommerce</span>
-                      <span className="text-gray-300 font-semibold text-sm whitespace-nowrap">Magento</span>
-                      <span className="text-gray-300 font-semibold text-sm whitespace-nowrap">Squarespace</span>
-                      <span className="text-gray-300 font-semibold text-sm whitespace-nowrap">Wix</span>
+                    <div key={setIndex} className="flex gap-10 items-center shrink-0">
+                      {_logos.map((src, i) => (
+                        <div
+                          key={i}
+                          className="h-7 w-24 shrink-0 opacity-30 grayscale"
+                          style={{ backgroundImage: `url(${src})`, backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "center" }}
+                          role="presentation"
+                        />
+                      ))}
                     </div>
                   ))}
                 </div>
