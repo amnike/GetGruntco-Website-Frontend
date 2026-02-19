@@ -459,7 +459,7 @@ export default function AdFlyingBlind() {
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
             <div className="inline-block px-4 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-mono uppercase tracking-widest text-gray-500 mb-6 sm:mb-8">
-              Behavioral Intelligence for E-Commerce
+              AI Agents for E-Commerce
             </div>
           </FadeIn>
           <FadeIn delay={100}>
@@ -502,18 +502,46 @@ export default function AdFlyingBlind() {
         </div>
       </section>
 
-      {/* The Blind Spot */}
+      {/* Grunt's World First — The Visitor Story */}
       <section id="blind-spot" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <FadeIn>
+            <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
+              This is what Grunt sees
+            </div>
+            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
+              A visitor clicked your ad. They landed on your page.
+            </h2>
+            <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-4">
+              Grunt watched every second of what happened next.
+            </h2>
+          </FadeIn>
+
+          <FadeIn delay={100}>
+            <VisitorStoryDemo />
+          </FadeIn>
+
+          <FadeIn delay={200}>
+            <p className="font-serif text-xl sm:text-2xl text-gray-900 text-center mt-12 leading-snug">
+              No amount of heatmaps or traffic reports would have told you that.<br />
+              <span className="text-emerald-600">Only Grunt.</span>
+            </p>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Now tear down the alternatives — from Grunt's world, looking back */}
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           <FadeIn>
             <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
-              Analytics Tools Are Not Enough
+              This is not better analytics
             </div>
             <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
-              Your tools can tell you <em>what</em> happened.
+              Your other tools could never do that.
             </h2>
             <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-8">
-              None of them can tell you why.
+              Here is why.
             </h2>
 
             <div className="space-y-3 mb-8">
@@ -522,13 +550,13 @@ export default function AdFlyingBlind() {
                   tool: "Google Analytics",
                   logo: <SiGoogleanalytics className="w-4 h-4 text-amber-500" />,
                   says: "\"73% bounced.\"",
-                  missing: "But why did they bounce? You paid to get them there. Were they confused? Did the price scare them? Was your best feature even visible?",
+                  missing: "But why did they bounce? You paid to get them there. GA cannot tell you what they wanted or why your page did not show it.",
                 },
                 {
                   tool: "Heatmaps",
                   logo: <SiHotjar className="w-4 h-4 text-orange-500" />,
                   says: "\"People clicked here.\"",
-                  missing: "What about the visitors who almost clicked and pulled away? Those are the buyers you are losing. Heatmaps cannot see hesitation.",
+                  missing: "Heatmaps cannot see the visitor who hovered over Add to Cart and pulled away. Those are the buyers you are losing.",
                 },
                 {
                   tool: "Session Replays",
@@ -548,41 +576,14 @@ export default function AdFlyingBlind() {
                     <span className="text-xs text-gray-400 italic">{item.says}</span>
                   </div>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    <span className="font-semibold text-gray-900">What it can not tell you: </span>{item.missing}
+                    <span className="font-semibold text-gray-900">Why it could not: </span>{item.missing}
                   </p>
                 </div>
               ))}
             </div>
-          </FadeIn>
-        </div>
-      </section>
 
-      {/* How Grunt Will Help */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-          <FadeIn>
-            <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
-              It is not your product
-            </div>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
-              Your product is not the problem.
-            </h2>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-4">
-              Your page is not showing visitors what they came for.
-            </h2>
-            <p className="text-base text-gray-500 leading-relaxed">
+            <p className="text-base text-gray-500 leading-relaxed text-center">
               Google Analytics <span className="text-gray-700 font-medium">counts</span> them. Hotjar <span className="text-gray-700 font-medium">films</span> them. Grunt <span className="text-emerald-600 font-semibold">understands</span> them.
-            </p>
-          </FadeIn>
-
-          <FadeIn delay={100}>
-            <VisitorStoryDemo />
-          </FadeIn>
-
-          <FadeIn delay={200}>
-            <p className="font-serif text-xl sm:text-2xl text-gray-900 text-center mt-12 leading-snug">
-              No other tool can tell you why your visitors did not buy.<br />
-              <span className="text-emerald-600">Only Grunt.</span>
             </p>
           </FadeIn>
         </div>
