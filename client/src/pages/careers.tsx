@@ -52,6 +52,14 @@ const openPositions = [
     languages: "Arabic & English",
     description: "Go out and bring in new business across Egypt. Break into a sales career at a fast-growing AI startup — this role grows into Head of Sales.",
   },
+  {
+    title: "Video Content Creator",
+    slug: "video-content-creator",
+    type: "Early Career",
+    location: "Hybrid · Egypt",
+    languages: "Arabic & English",
+    description: "Shoot and edit compelling video content — product demos, social media clips, and marketing videos for our AI platform.",
+  },
 ];
 
 export default function Careers() {

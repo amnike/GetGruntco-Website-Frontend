@@ -107,6 +107,7 @@ import AdFigureOutWhy from "@/pages/ad-figure-out-why";
 import Careers from "@/pages/careers";
 import ProductEducatorJob from "@/pages/careers/product-educator";
 import BusinessDeveloperJob from "@/pages/careers/business-developer";
+import VideoContentCreatorJob from "@/pages/careers/video-content-creator";
 
 function Router() {
   return (
@@ -189,6 +190,7 @@ function Router() {
       <Route path="/careers" component={Careers} />
       <Route path="/careers/product-educator" component={ProductEducatorJob} />
       <Route path="/careers/business-developer" component={BusinessDeveloperJob} />
+      <Route path="/careers/video-content-creator" component={VideoContentCreatorJob} />
       <Route component={NotFound} />
     </Switch>
   );
