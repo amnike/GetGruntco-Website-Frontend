@@ -1,0 +1,739 @@
+# tactiq.io free youtube transcript
+# Powerful Product Positioning - INDUSTRY The Product Conference 2019
+# https://www.youtube.com/watch/ziznWTAeLYc
+
+00:00:00.510 [Music]
+00:00:09.650 today I want to teach you something
+00:00:11.340 about what I think is one of the most
+00:00:14.370 powerful tools we have at our disposal
+00:00:16.020 as product people and in my experience
+00:00:20.640 which by the way includes seven
+00:00:24.000 successful startups six acquisitions
+00:00:26.640 five big companies sixteen product
+00:00:29.580 launches in my experience mastery of
+00:00:32.850 this concept can often mean the
+00:00:35.820 difference between success and failure
+00:00:37.230 of your product
+00:00:38.579 sometimes your company sometimes your
+00:00:41.070 career this is a talk about positioning
+00:00:44.550 one of the most misunderstood concepts
+00:00:47.309 in product ever
+00:00:48.719 in fact it's so misunderstood that
+00:00:53.340 whenever I talk about positioning I
+00:00:55.410 usually have to start by telling you
+00:00:57.390 what positioning is not it is not a
+00:01:00.930 tagline it is not the same thing as
+00:01:03.539 messaging it is not this is my personal
+00:01:06.030 pet peeve when people say brand
+00:01:07.920 positioning there is branding there is
+00:01:10.409 positioning those two things are
+00:01:12.360 completely separate in fact every single
+00:01:15.270 thing on this chart flows from
+00:01:18.570 positioning you need positioning first
+00:01:21.000 before you can do any of these things I
+00:01:23.780 like to think of it this way if
+00:01:25.770 everything the company does in marketing
+00:01:28.140 and sales is the house positioning is
+00:01:30.659 the foundation upon which the house is
+00:01:33.000 built I like to define it this way
+00:01:35.700 positioning defines how our product is
+00:01:38.310 the best in the world at providing
+00:01:40.259 something that a well-defined set of
+00:01:42.540 customers cares a lot about that's a bit
+00:01:45.060 of a mouthful I do it once more
+00:01:46.439 positioning defines how our product is
+00:01:48.600 the best in the world at something that
+00:01:50.790 a well-defined set of customers cares a
+00:01:52.979 lot about it answers the basic questions
+00:01:56.070 like what is this thing why should I
+00:01:58.469 care now you can think of it a little
+00:02:01.469 bit like context setting for products
+00:02:03.630 and context is really important
+00:02:05.549 particularly when we're talking about a
+00:02:07.259 new product because that's how we make
+00:02:09.899 sense of things that we've never
+00:02:11.430 encountered before when we
+00:02:13.310 see a product outside of context it's
+00:02:15.950 frequently really hard to figure out
+00:02:17.750 here's an example this is an example of
+00:02:20.690 a product that I encountered once
+00:02:22.489 completely out of context on Amazon and
+00:02:24.920 when I first saw this product I was
+00:02:27.080 convinced you know what I thought this
+00:02:28.190 thing was I thought it was a shoe yeah I
+00:02:31.519 thought that Crocs was gonna double down
+00:02:33.800 on that whole super ugly shoe thing and
+00:02:35.959 they'd like cut out the toe and like put
+00:02:38.900 this super ugly thing at the back I sent
+00:02:42.019 to my friend I might get a little these
+00:02:43.310 ugly shoes and then later I saw the
+00:02:45.890 product in context and it became clear
+00:02:48.950 what it was and what it was good for
+00:02:51.140 what it is is a dog muzzle what it's
+00:02:53.750 good for is embarrassing your dog in
+00:02:55.850 public you know what even a little hint
+00:02:59.900 of context can sometimes completely
+00:03:02.269 change the way we think about a product
+00:03:04.580 so I show you this dog thing and then I
+00:03:08.000 show you this product and you might
+00:03:09.500 think oh that must be a dog thing to me
+00:03:11.720 this is one of those like cone things so
+00:03:13.880 your dog doesn't bite himself or
+00:03:16.250 something and then you see it in context
+00:03:19.670 you're like no actually this is a cone
+00:03:21.140 for humans and and what it does is you
+00:03:25.130 put it on and and it stops when you're
+00:03:28.070 eating noodles it stops you from getting
+00:03:29.989 like I have no idea what it is actually
+00:03:32.510 but you know what because we have
+00:03:35.600 context here the marketers have given
+00:03:37.850 you a big clue about what this thing is
+00:03:39.470 good for is they put that guy up there
+00:03:41.060 you know what this thing is good for is
+00:03:42.709 for making people fall in love with you
+00:03:46.209 yeah sometimes the marketers lie you got
+00:03:50.000 to be careful the point is a shift in
+00:03:54.139 positioning can completely transform the
+00:03:56.690 way we see a product so how do customers
+00:04:01.130 figure things out like a brand new thing
+00:04:02.870 that they've never seen before and the
+00:04:05.209 research on this tells us that customers
+00:04:08.030 use what they know to make sense of what
+00:04:11.030 they don't so they use what they already
+00:04:13.569 understand to make sense of the things
+00:04:16.010 that they don't yet understand and
+00:04:18.019 that's important because we operate in
+00:04:21.550 ridiculously crowded markets so crowd
+00:04:26.000 here's an example
+00:04:27.050 just how bad this is so this thing has
+00:04:31.490 got Brinker's marketing technology
+00:04:33.319 landscape if you think about software
+00:04:34.910 solutions to solve any problem on the
+00:04:37.430 planet this is one guys attempt to model
+00:04:40.419 just the solutions to solve marketing
+00:04:43.430 problems and it's terrifying there's
+00:04:45.289 7,000 products on there you might wonder
+00:04:47.750 how does anybody ever figure this thing
+00:04:49.400 out one of the main ways we figure this
+00:04:52.250 out or we set context for products is by
+00:04:54.949 market categories so you can see on this
+00:04:58.009 chart
+00:04:58.669 Scott's attempted to do that a little
+00:05:00.169 bit with colors like the red stuff is
+00:05:02.659 advertising and the orange stuff is
+00:05:05.150 content so let's say I'm a marketer and
+00:05:07.550 I want a solution to put live chat on my
+00:05:09.770 website I might look at this thing and
+00:05:11.900 say hmm that yellow stuff is social in
+00:05:14.720 relationships and oh yeah sure enough
+00:05:17.509 here's a box that says bots and live
+00:05:19.430 chat that's pretty good so by
+00:05:21.770 positioning a thing in a market category
+00:05:23.659 now I'm not comparing to 7000 products
+00:05:27.050 now I'm down to you know what it's not
+00:05:29.479 great even with this but it's better
+00:05:32.300 than 7000 I've got a few dozen but
+00:05:36.440 that's not all positioning a product in
+00:05:39.080 a market category does so one of the
+00:05:41.990 things it does is it sets off a really
+00:05:44.449 powerful set of assumptions in the minds
+00:05:47.750 of customers about what your product is
+00:05:50.389 all about it works a bit like this
+00:05:53.810 actually what like will do this as an
+00:05:55.729 experiment so you ever watch that TV
+00:05:58.130 show shark tank at like pitch contest
+00:06:01.789 start you received startup pitch contest
+00:06:03.830 okay so let's pretend we're doing a
+00:06:05.960 pitch contest here except all I get to
+00:06:08.630 tell you is the market category that I'm
+00:06:10.460 in okay so I'm gonna be the pitcher okay
+00:06:12.319 here I am all right oh my god I'm on TV
+00:06:16.389 okay so I'm here to pitch you my amazing
+00:06:19.430 product and what it is is a super
+00:06:22.130 revolutionary brand-new amazing CRM
+00:06:26.680 that's it that's all you get all right
+00:06:29.240 now here's the experiment who's my
+00:06:31.099 competitor Salesforce exactly name me
+00:06:35.509 two features that you expect my product
+00:06:38.300 to have pipeline track
+00:06:40.969 tracking an account right what is the
+00:06:43.789 title of the person that I sell this
+00:06:46.659 product to VP sales head of sales yeah
+00:06:51.259 you expect that now here's where it gets
+00:06:53.329 interesting what's my price I didn't
+00:06:56.329 tell you my price but what's my price
+00:06:58.999 what better not be more than Salesforce
+00:07:00.879 they're the leader in that market so I
+00:07:03.469 didn't give you a price I didn't give
+00:07:04.759 you anything all I told you was it was a
+00:07:06.679 CRM and you made a whole bunch of
+00:07:08.839 assumptions about what that product was
+00:07:10.639 all about now here's how this works if I
+00:07:13.729 do a good job of positioning my product
+00:07:17.209 in a category where the assumptions that
+00:07:20.029 it triggers about my product are true
+00:07:22.360 great
+00:07:23.599 I just saved my marketing and sales team
+00:07:25.429 a lot of work I don't have to tell you
+00:07:26.959 my competitor is it's assumed I don't
+00:07:29.539 have to list every single feature half
+00:07:31.279 of that stuff is table stakes
+00:07:33.429 unfortunately it works the same if I do
+00:07:36.559 a lousy job of positioning my product so
+00:07:39.889 if I position my product in a market
+00:07:42.079 category where the assumptions that it
+00:07:44.539 triggers about my product are not true
+00:07:47.619 then my marketing and sales teams are
+00:07:50.599 gonna have to make a significant effort
+00:07:52.959 undoing the damage that my positioning
+00:07:55.789 has already done so I'll give you an
+00:07:59.809 example of this I get a call from this
+00:08:01.669 company in Silicon Valley and they said
+00:08:05.689 look we have super happy customers
+00:08:08.239 people that use our stuff love us they
+00:08:10.459 never turn but our problem is the first
+00:08:12.439 two three times we pitch it to them
+00:08:13.939 nobody can understand what the heck the
+00:08:15.619 thing is you're the positioning lady
+00:08:17.509 maybe you can help us out I said sure
+00:08:19.369 pitch it to me
+00:08:20.179 they said okay so the deal is were
+00:08:23.299 lawyers X lawyers and we decided we're
+00:08:27.199 gonna make this thing it's email for
+00:08:29.029 lawyers well my first thought was funky
+00:08:34.039 email like you know what I know I'm not
+00:08:36.469 lawyers
+00:08:36.889 thank God and so I'm like okay so then
+00:08:40.490 they get into the demo and they start
+00:08:42.679 showing me this thing it looks cool it's
+00:08:44.058 got like an inbox thing and at one point
+00:08:46.160 I interrupt the guy I say hey so how
+00:08:48.230 does the calendar work on your email for
+00:08:50.990 lawyers and they say oh we don't have a
+00:08:52.309 calendar and I'm like
+00:08:54.690 you know wait how does that work so
+00:08:56.810 aren't you gonna displace Gmail and
+00:08:59.820 Outlook and they're like no no we can't
+00:09:02.160 actually do that we don't have a
+00:09:03.270 calendar and I'm like do you know what
+00:09:06.480 they call email that doesn't have a
+00:09:08.100 calendar that's email you don't want to
+00:09:10.440 buy this email that nobody buys and and
+00:09:14.310 and I said wait so but everybody loves
+00:09:16.590 you so what is it that your customers
+00:09:18.120 love about you and they said well we
+00:09:19.350 have this thing it's neat we have a
+00:09:20.940 patent on it it says super secure
+00:09:23.100 context-aware file-sharing so I got
+00:09:25.740 lawyers I got their clients they want to
+00:09:27.930 collaborate on some documents it will
+00:09:29.970 automatically see who should have access
+00:09:31.740 to the documents puts them in a super
+00:09:33.840 secure place and only the people that
+00:09:35.430 are allowed to see it see it that's
+00:09:37.500 actually pretty cool but it is also not
+00:09:40.680 email wanted to do that would I buy
+00:09:43.260 email it no I wouldn't buy email to do
+00:09:45.330 that so what these folks have is a
+00:09:48.150 really neat innovative product
+00:09:50.840 masquerading as crappy email so let's do
+00:09:55.830 an experiment let's pick it up and put
+00:09:57.420 it in another category what if it was
+00:09:59.640 team collaboration for lawyers well
+00:10:02.670 that's different now I got different
+00:10:04.620 competitors my competitors slack ish
+00:10:07.290 they don't do anything special for
+00:10:09.030 lawyers this one thing must do something
+00:10:11.220 special for lawyers oh yeah it does
+00:10:13.470 super secure context-aware
+00:10:15.500 file-sharing doodad thing all of a
+00:10:17.970 sudden their product makes a ton of
+00:10:19.950 sense we had the best conversation about
+00:10:23.520 pricing so problem with being in the
+00:10:26.220 email space is everybody expects your
+00:10:27.720 product to be free so so team
+00:10:30.420 collaboration is better because people
+00:10:31.860 pay for that so I said oh your team
+00:10:34.230 collaboration for lawyers you know what
+00:10:35.730 you should do when you get the lawyers
+00:10:37.740 on the phone and they ask you about
+00:10:39.300 pricing you just lean in there and you
+00:10:41.580 go look we built this thing special for
+00:10:43.380 lawyers so we got this pricing and we're
+00:10:45.690 gonna charge you by the minute
+00:10:48.940 and then you just let that dangle and
+00:10:52.830 then you wait for them to say but that's
+00:10:55.390 not fair and you say I know they didn't
+00:11:02.260 do that but I think that's a missed
+00:11:03.640 opportunity anyway so how do we actually
+00:11:07.300 position products that the the first
+00:11:10.810 problem we have is most of the products
+00:11:13.150 at least this is true for almost every
+00:11:14.800 product I've ever worked on most of the
+00:11:17.320 products I've worked on were not
+00:11:19.650 positioned deliberately meaning the
+00:11:23.050 positioning was just like my email for
+00:11:24.910 lawyers it came from the idea that the
+00:11:27.610 inventors had when they first came up
+00:11:29.710 with the idea for the product and then
+00:11:31.780 it was never revisited again but
+00:11:34.090 meanwhile the market changed we added
+00:11:36.250 and removed features the attitudes of
+00:11:38.080 customers changed and all of a sudden
+00:11:40.330 that positioning doesn't actually work
+00:11:41.800 but the inventors because they're so
+00:11:43.330 close to it we don't actually see it
+00:11:45.490 here's another example that this is a
+00:11:47.920 company I've worked with in in Canada
+00:11:50.020 and it was founded by two guys with
+00:11:54.160 advanced degrees in mechatronics
+00:11:55.630 engineering and so they're robot guys
+00:11:58.120 they start a startup doing robots and so
+00:12:01.750 what this thing does is it's a robot
+00:12:03.640 that drives around a manufacturing plant
+00:12:05.470 and it delivers things from one place to
+00:12:07.360 the other
+00:12:07.870 so if you don't know much about robotics
+00:12:09.730 maybe that sounds easy it turns out this
+00:12:11.860 is actually a super hard problem to
+00:12:13.510 solve this thing is like a modern
+00:12:16.930 technology masterpiece full of
+00:12:19.150 artificial intelligence and mapping and
+00:12:21.130 sensors and whatever so they get the
+00:12:23.020 meeting with the people and the
+00:12:24.700 manufacturing plant to sell them this
+00:12:26.320 thing and we say hey we're clear price
+00:12:27.910 robotics and what we got here is a fancy
+00:12:29.620 new robot and what they're thinking
+00:12:32.440 about is that thing over on the right
+00:12:34.030 hand side they're like robots
+00:12:35.890 we got robots man we've been using
+00:12:37.930 robots for decades and you know what
+00:12:40.480 else we've got
+00:12:40.990 we've got approved robot vendors and
+00:12:43.660 maybe they do something like you and we
+00:12:45.490 know what robots cost and your thing
+00:12:47.260 seems kind of expensive and I don't
+00:12:49.690 understand why it's so expensive and
+00:12:51.310 they would say no no no no you don't
+00:12:53.110 understand these are special robots
+00:12:56.010 special robots they're like they're
+00:12:59.020 they're amazing they have artificial
+00:13:00.880 intelligence and they're
+00:13:02.000 like any other robot you've ever
+00:13:03.770 encountered before and so finally they
+00:13:07.970 asked themselves he said you know what
+00:13:09.440 maybe this robot thing isn't doing us
+00:13:13.100 any favors so they went back to the
+00:13:15.710 office and said okay maybe we're not a
+00:13:17.270 robot what else could we be so let's
+00:13:19.970 think about what our key differentiators
+00:13:21.560 are it's mobility it's the fact that we
+00:13:24.350 have artificial intelligence and mapping
+00:13:26.060 and sensors maybe we could position
+00:13:28.280 ourselves in a market where that stuff
+00:13:30.110 is right at the center and so the more
+00:13:33.470 they thought about they said maybe what
+00:13:35.630 we've invented is actually a
+00:13:37.700 self-driving car
+00:13:39.080 and so they reposition the product as an
+00:13:42.770 autonomous vehicle for industrial uses
+00:13:45.770 essentially self-driving car technology
+00:13:47.270 for a manufacturing plant in that
+00:13:50.270 positioning of course it drives around
+00:13:52.940 of course it's got mapping and sensors
+00:13:55.370 and artificial intelligence of course
+00:13:57.350 you're not going to get that from the
+00:13:59.090 same vendor that tells you that little
+00:14:00.950 arm thing so how do we actually do
+00:14:04.730 positioning this is a question that
+00:14:08.030 bothered me for I'm not lying 15 years
+00:14:11.060 so my background is I have a degree in
+00:14:14.570 systems design engineering I didn't
+00:14:17.450 study product I didn't study marketing I
+00:14:20.450 got a job in product marketing right out
+00:14:22.400 of school and what happened was that
+00:14:23.990 company got acquired my boss quit I was
+00:14:26.420 last person standing around the office
+00:14:28.190 so I inherited this giant team that was
+00:14:31.310 worldwide with tens of millions of
+00:14:33.950 dollars of budget and like literally I
+00:14:36.230 can't spell marketing at this point and
+00:14:39.350 so I embarked on this kind of journey of
+00:14:42.050 self-study to figure it out and I
+00:14:44.540 learned a lot of things but one of the
+00:14:46.610 things I learned was we kept coming back
+00:14:49.070 to this concept of positioning and at
+00:14:51.890 the time there was a book that we were
+00:14:53.360 told to read it's called positioning the
+00:14:54.980 battle for your mind by these guys
+00:14:56.450 raising trout it was published in 1982
+00:14:58.700 and it did this great job of telling you
+00:15:02.180 what positioning is it just didn't tell
+00:15:04.610 you how you were gonna do it what you're
+00:15:06.950 supposed to do is call them they ran an
+00:15:08.630 ad agency and they would tell you
+00:15:09.980 something but so this bothered me so
+00:15:12.620 finally I took a class at Northwestern
+00:15:15.830 University
+00:15:16.430 and professor was teaching a class and
+00:15:18.800 one of the things you were going to
+00:15:19.700 teach us was positioning and and we got
+00:15:21.470 this thing the positioning statement you
+00:15:25.190 ever done one of these anybody ever done
+00:15:26.600 one of these this is like a mad libs
+00:15:28.820 kind of an exercise where you're
+00:15:31.250 supposed to go and fill in the blanks
+00:15:33.350 and the blanks are things like market
+00:15:35.510 category you know who my competitors are
+00:15:38.330 stuff like this and so I was sitting in
+00:15:41.030 the back of the class and I had just
+00:15:42.680 repositioned this database product as a
+00:15:45.020 personal use database that's what we
+00:15:46.880 thought it was then we repositioned it
+00:15:48.770 as an embeddable database for mobile
+00:15:50.480 devices and so the professor gets up he
+00:15:53.450 shows us this thing and and he says so
+00:15:56.120 all you got to do is fill in the blanks
+00:15:57.410 and then you got positioning and and I'm
+00:15:59.570 at the back of the room going my dude
+00:16:02.990 like how do we know what goes in the
+00:16:05.570 blanks and he's this old guy you know
+00:16:08.750 like he's up at the front and he did one
+00:16:10.370 of these like professor things where you
+00:16:11.930 guys glass is all low and he did this
+00:16:14.000 like thing where he looked down at me
+00:16:15.410 over his glasses and I said come on come
+00:16:18.050 on how do we know like market category
+00:16:19.550 how do we know if it's this and not that
+00:16:20.930 how do we figure it out and he says
+00:16:22.300 trust me April you'll just know and I
+00:16:28.490 was like I have a degree in engineering
+00:16:30.850 nothing in that was something that I
+00:16:33.470 just knew I didn't just know advanced
+00:16:35.750 calculus I didn't just know mechanics of
+00:16:37.760 deformable solids I'm in a start-up
+00:16:39.980 right now where half the people have
+00:16:41.750 PhDs in computer science and we didn't
+00:16:45.290 just know that the things should have
+00:16:46.820 been an embeddable database for mobile
+00:16:48.260 devices this is baloney not only that
+00:16:51.230 this is potentially harmful it tricks
+00:16:54.230 you into thinking there's only one right
+00:16:56.450 answer and it tricks you into thinking
+00:16:59.150 that the right answer for these blanks
+00:17:00.920 is whatever pops into your head that day
+00:17:02.630 that's fine you'll just know so I
+00:17:06.079 decided no that's wrong
+00:17:07.550 that's not how we do it and so I started
+00:17:10.849 thinking that my little engineering
+00:17:12.260 brain was we can break this problem down
+00:17:14.240 into pieces so all I have to do is split
+00:17:17.060 positioning down and it fit into its
+00:17:19.040 component pieces solve for the pieces
+00:17:21.410 put them together and then I have good
+00:17:23.150 positioning right so the pieces are
+00:17:26.680 essentially these five things
+00:17:29.430 and what they are the blanks in the
+00:17:31.380 positioning statement so they are what's
+00:17:33.750 my market category what are the
+00:17:35.700 competitive alternatives what are my
+00:17:37.920 unique features what is the value that I
+00:17:40.920 can deliver for customers and who are my
+00:17:43.110 customer segments that's it I solve for
+00:17:45.630 each of those put them together I got
+00:17:46.890 good positioning now here's where this
+00:17:48.750 gets tricky it turns out you can pick
+00:17:52.170 any one of these things and you start to
+00:17:54.390 realize all the pieces have a
+00:17:56.700 relationship to all the other pieces so
+00:17:59.400 let's pick one value the unique value
+00:18:02.610 that I can deliver for customers is
+00:18:04.670 completely dependent on my unique
+00:18:07.140 features but my unique features are only
+00:18:10.470 unique when I compare them to a
+00:18:12.000 competitive alternative my customer
+00:18:15.120 segments that I am going to choose these
+00:18:17.520 are the people that care the most about
+00:18:19.110 the value I can deliver and my market
+00:18:21.810 category is actually the context that
+00:18:25.290 makes that value obvious to those people
+00:18:28.400 so where do I start literally I had no
+00:18:32.460 idea like I spent years monkeying around
+00:18:34.650 with this thinking maybe I could start
+00:18:36.480 here maybe I could start there and where
+00:18:38.010 I got to was you actually have to do
+00:18:40.560 these in a very specific order if what
+00:18:43.830 you want is differentiated positioning
+00:18:46.200 if you start anywhere else it doesn't
+00:18:47.940 work so it looks like this you actually
+00:18:50.160 have to start with competitive
+00:18:52.410 alternatives because the competitive
+00:18:54.600 alternatives are the things you compare
+00:18:56.310 against to decide what your unique
+00:18:58.050 features are those unique features drive
+00:19:00.510 your differentiated value that
+00:19:02.640 differentiated value determines who your
+00:19:04.770 target customers are and then that lets
+00:19:07.740 you determine the context which is this
+00:19:10.380 value to these people now there's a
+00:19:13.440 thousand ways to screw this up actually
+00:19:15.690 the biggest way people mess this up is
+00:19:18.210 step one which is the competitive
+00:19:19.830 alternatives so I do a lot of work with
+00:19:21.810 startups and here's how they usually
+00:19:23.490 mess this up so I'll say hey who are
+00:19:26.340 your competitors and they'll say oh we
+00:19:28.290 got competitors and they'll give me a
+00:19:29.760 list of all these little startups with
+00:19:31.770 three people working out of somebody's
+00:19:33.390 basement that nobody's ever heard of
+00:19:35.040 let's say there's my competitors and
+00:19:36.990 I'll say hmm that's interesting so what
+00:19:39.570 do you have that they don't have and
+00:19:40.950 they'll say well our big thing is ease
+00:19:42.300 of you
+00:19:42.840 like look at theirs it takes 15 kliks to
+00:19:46.019 do this thing and with us it only takes
+00:19:47.909 2 clicks so we're much easier to use
+00:19:50.480 then I go talk to their customers and I
+00:19:53.220 say hey let's see these guys all got hit
+00:19:55.980 by a bus next week and they didn't exist
+00:19:58.590 anymore what would you do instead and
+00:20:01.320 you know what the customers say the
+00:20:02.759 customers say I don't know man use a
+00:20:04.769 spreadsheet maybe I'd hire an intern to
+00:20:07.950 do it so do you actually think that you
+00:20:12.330 can be easier to use than an intern the
+00:20:15.389 intern is really easy to use trust me
+00:20:17.700 later like they did turn super easy
+00:20:19.529 you're like Joey I need a coffee cream
+00:20:22.919 and sugar plus I need you to fill out
+00:20:24.809 that spreadsheet and when you're done
+00:20:26.070 come on back here we'll be doing it so
+00:20:27.659 if you start in the wrong place because
+00:20:30.210 you're thinking about competitors
+00:20:31.470 instead of the actual competitive
+00:20:33.119 alternatives in the minds of your
+00:20:35.129 customers you'll get all of this wrong
+00:20:38.149 there's lots of other ways you can mess
+00:20:40.230 this up and I could go on and on but I
+00:20:42.539 don't have that much time and so instead
+00:20:45.149 what I did was I took copious notes for
+00:20:47.369 you 200 pages worth and I put it all
+00:20:50.429 down in a book and for like the price of
+00:20:52.830 a beer you can get access to a thing
+00:20:55.200 that took me like 15 years to figure out
+00:20:58.039 what a world we live in all right one
+00:21:02.850 more story this is an old story but I
+00:21:06.629 like it and so I'm going to tell it
+00:21:08.610 again so this is early my career and
+00:21:12.659 quite a few years back I got a job at a
+00:21:14.879 company that was Enterprise CRM and
+00:21:18.499 Salesforce was around at that time but
+00:21:20.879 they were selling at a really really low
+00:21:23.070 end of the market like small medium
+00:21:24.720 businesses and the leader in the market
+00:21:26.999 at the time was this giant company in
+00:21:28.889 the valley called Siebel and so not
+00:21:31.559 surprisingly every time we got a meeting
+00:21:33.179 with a client a prospect prospect would
+00:21:36.690 ask a so how are you different than
+00:21:38.249 Siebel and the answer that question was
+00:21:39.809 we just kind of weren't so it in fact in
+00:21:44.460 every measure you could measure they
+00:21:46.080 were pretty much better than us they had
+00:21:47.669 8,000 employees we had I think I was
+00:21:50.070 employee 28 they had two billion revenue
+00:21:54.299 we had 1.2
+00:21:57.510 they had 400 customers we had four and
+00:22:01.130 but we did have two things that we
+00:22:03.600 thought were really differentiating one
+00:22:05.280 was this feature that your product
+00:22:09.540 people so you probably want to know what
+00:22:11.100 did it let you do was model a
+00:22:12.360 many-to-many relationship between people
+00:22:14.190 instead of companies no CRM even on the
+00:22:16.560 market today does this the problem was
+00:22:19.080 we never figured out how it really
+00:22:21.120 translated into value therefore we never
+00:22:24.210 really understand stood who really
+00:22:26.400 wanted it so we always showed it in
+00:22:28.200 demos have we'd show it to people we say
+00:22:30.390 hey look you can model this many-to-many
+00:22:32.420 thingamajig and the customers will go
+00:22:34.410 wow that seems kind of cool what's it
+00:22:36.540 good for what do you use it for and we'd
+00:22:38.460 say anything you want and they'd say you
+00:22:43.470 got anything else and we'd say yeah we
+00:22:46.170 do and our other thing was we just
+00:22:48.810 complete utter desperation in the close
+00:22:50.940 of business because we were always broke
+00:22:52.590 and so if you asked for a discount we'd
+00:22:54.450 give you one yeah I don't recommend that
+00:22:57.450 as positioning but like I remember once
+00:22:59.970 we were pitching to CIO at a big telco
+00:23:03.330 and so we did the whole pitch if we
+00:23:04.920 showed him our special feature and he
+00:23:06.600 didn't care and then he said what else
+00:23:08.280 have you got so we showed him the
+00:23:09.480 pricing and at the end he says oh now I
+00:23:12.150 get what you are you're the cheap crappy
+00:23:15.240 Siebel this is not good positioning so
+00:23:19.860 so this way I know this that this was
+00:23:21.480 kind of bad for a long time and and how
+00:23:25.020 we got out of this was a bit by accident
+00:23:27.470 so we had a really hard time keeping
+00:23:29.730 salespeople as you might imagine because
+00:23:31.650 we weren't selling anything and so we
+00:23:34.320 were always hiring new sales rep and my
+00:23:37.170 CEO was kind of a jerk and he had this
+00:23:40.530 thing when he interviewed sales reps as
+00:23:42.240 he was all sort of a jerk to them so
+00:23:44.700 this sales rep came in for an interview
+00:23:46.440 of my CEO sits him down and says give me
+00:23:48.960 one good reason why we should hire you
+00:23:50.520 to be sales rep at our company this
+00:23:52.770 guy's from New York and he had a bit of
+00:23:54.300 attitude and he like leans over the desk
+00:23:56.100 and he goes I'll give you one good
+00:23:57.570 reason cuz my buddy is the head of
+00:23:59.490 Investment Banking at Goldman Sachs and
+00:24:01.470 I'm gonna get you a meeting and we're
+00:24:03.330 like sounds good does
+00:24:06.309 that's good so we hired the guy and then
+00:24:09.739 and then and then he gets us the meeting
+00:24:12.169 with the head of Investment Banking
+00:24:13.460 Goldman Sachs so I decide I'm gonna go
+00:24:15.859 on the ride-along just to see how this
+00:24:17.749 meeting goes and Bailey what I wanted to
+00:24:20.119 see was I wanted to see what the office
+00:24:22.429 of the head of investment bank and
+00:24:24.139 Goldman Sachs looks like it's a lot like
+00:24:26.749 this room maybe a little smaller so
+00:24:30.710 anyways we get into the meeting and my
+00:24:32.659 rep is excellent so he goes in he does
+00:24:34.609 that he does the demo and he gets to the
+00:24:36.710 part where he gets our special feature
+00:24:38.269 and the guy gets really excited he's
+00:24:40.879 like wait wait what backup so are you
+00:24:43.399 saying if this person and this person
+00:24:45.379 sit on a board together we can model
+00:24:47.450 that we're like yeah you can and he says
+00:24:49.309 but so if this person used to work with
+00:24:51.830 that person and now they don't you can
+00:24:54.409 model that we're like yeah you can't
+00:24:55.850 he's like hang up I need the
+00:24:57.679 vice-president's and he runs down Hall
+00:24:59.570 get some guys that work for him they're
+00:25:01.940 vice presidents it comes back and he's
+00:25:03.350 like show them the things show them the
+00:25:04.789 thing so we show them the special
+00:25:06.590 feature again they get all excited
+00:25:08.029 they're like what so you're saying if
+00:25:10.340 these people used to work they work they
+00:25:12.019 belong to the same Golf Club we can
+00:25:14.330 measure that or we're like yeah you can
+00:25:15.830 model that in the software and then they
+00:25:17.419 all turn to each other and started
+00:25:19.220 speaking their secret banker language
+00:25:21.200 and jumping up and down and man my sales
+00:25:24.440 rep rinna corner and it was like have
+00:25:26.480 you ever been in a room full of really
+00:25:27.889 excited investment bankers it's
+00:25:29.929 terrifying anyway so we get to the end
+00:25:33.679 of the meeting and the guys like I gotta
+00:25:34.999 have it it's amazing let's do it
+00:25:36.889 it's we're like wow maybe the bankers
+00:25:39.379 dig our stuff so we get a meeting with
+00:25:41.480 Merrill Lynch we go in the exact same
+00:25:43.669 thing happens we go in we show them the
+00:25:46.070 thing everybody jumps up and down we
+00:25:48.259 close some business so we're happy we're
+00:25:51.559 selling some stuff but more importantly
+00:25:53.720 it triggered a conversation back in the
+00:25:56.570 office about what we were and the
+00:26:00.409 conversation was maybe were not an
+00:26:02.749 enterprise CRM maybe we're CRM for
+00:26:06.049 investment banks if we positioned
+00:26:08.389 ourselves in that way maybe an
+00:26:10.580 investment bank would actually call us
+00:26:12.200 instead of us having to figure out - how
+00:26:14.090 to go in and maybe we wouldn't get in a
+00:26:16.730 head-to-head against Siebel every single
+00:26:18.750 time were in a deal so now that might
+00:26:22.290 not seem like a big change to you but
+00:26:24.660 I'm telling you this was a fight like
+00:26:26.490 you know we didn't like that our board
+00:26:27.990 didn't like him our investors didn't
+00:26:30.120 like it they're like look we wrote you a
+00:26:31.980 check and invested in you and you're
+00:26:34.560 supposed to be out there taking Siebel
+00:26:36.330 out and now you're saying you're gonna
+00:26:38.430 be this little Nietzsche thing like how
+00:26:40.650 are you ever gonna make any money doing
+00:26:41.760 that and we eventually convinced them
+00:26:45.620 using two arguments the first argument
+00:26:47.940 was dudes we're not telling anything
+00:26:50.820 anyway it's not like we're giving
+00:26:52.020 anything up here you know so you know
+00:26:54.960 it's not like it's not like people are
+00:26:56.670 calling us we're gonna say no we're not
+00:26:58.140 selling to you like that didn't happen
+00:26:59.430 the second thing was we said look we're
+00:27:02.460 not gonna be an investment banking
+00:27:03.660 forever we're gonna do Investment
+00:27:05.640 Banking then we're gonna do retail
+00:27:07.500 banking then we're gonna do commercial
+00:27:09.600 banking then we're gonna do insurance
+00:27:11.070 and once we dominate that then we're
+00:27:13.380 gonna be giant then we're gonna take
+00:27:14.940 Siebel out and everything will be great
+00:27:16.230 we'll make money it'll be fantastic so
+00:27:18.120 they said sure go ahead reposition it so
+00:27:20.250 we did and this repositioning was
+00:27:23.400 utterly transformational to the business
+00:27:26.070 the first thing was we never got in a
+00:27:28.350 head-to-head against Siebel again so we
+00:27:31.230 would walk into meetings and we'd say
+00:27:33.000 hey we're CRM for investment banks and
+00:27:35.520 the bankers would be like wait so don't
+00:27:38.580 you compete with Siebel we'd say Siebel
+00:27:41.600 we love them they are fantastic company
+00:27:46.260 they make so much money they have this
+00:27:48.540 really fantastic general-purpose CRM for
+00:27:54.000 like call centers in India or
+00:27:56.220 manufacturing plants or something but
+00:27:58.140 not you wolf of Wall Street
+00:28:00.030 you need something special let me show
+00:28:02.070 you the thing then we show them the
+00:28:03.480 thing they jump up and down we close the
+00:28:05.220 business so it was amazing and we went
+00:28:09.180 from about two million revenue to a
+00:28:12.450 little under 80 million revenue in just
+00:28:15.390 under 18 months and then the end of that
+00:28:18.450 story is that Siebel got so sick of us
+00:28:21.090 kicking their tail all up and down Wall
+00:28:23.040 Street and then all around London and
+00:28:25.710 all around
+00:28:26.430 other places where there's bankers in
+00:28:28.650 Europe that they came and acquired us
+00:28:30.090 for 1.3 billion
+00:28:32.610 yeah not bad for cheap crappy siebel
+00:28:37.460 anyways that's it so I want to leave you
+00:28:39.630 with a couple of takeaways the first one
+00:28:41.490 is we need to think about positioning
+00:28:43.560 and I think the first step is to think
+00:28:45.570 about it and to attempt to the position
+00:28:48.300 deliberately once we decide we're going
+00:28:50.910 to do that we need to make sure that
+00:28:53.160 we're positioning around our
+00:28:54.650 differentiated strengths and then lastly
+00:28:57.510 you need to follow a process not just
+00:28:59.700 guess we need to actually follow a
+00:29:01.800 positioning process to get to the right
+00:29:03.540 thing that we need to get to there's a
+00:29:05.970 few ways that you can reach me I'm going
+00:29:07.830 to do a Q&A later thanks
+00:29:11.410 [Applause]
+00:29:12.810 [Music]
