@@ -472,7 +472,7 @@ export default function AdFlyingBlind() {
           </FadeIn>
           <FadeIn delay={200}>
             <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto mb-8 sm:mb-10">
-              Still do not know why people are seeing your ads but leaving without buying? Install Grunt AI within seconds to understand what your visitors want and turn them into paying customers.
+              Grunt watches and studies your visitors, figures out what they wanted, and restructures your page to turn them into paying customers.
             </p>
           </FadeIn>
           <FadeIn delay={300}>
@@ -570,13 +570,20 @@ export default function AdFlyingBlind() {
             <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-4">
               Your customers just can not find what they are looking for.
             </h2>
-            <p className="text-sm text-gray-400 leading-relaxed">
-              Google Analytics tells you they left. Hotjar shows you where they clicked. But neither one can tell you <span className="text-gray-600 font-medium">what they were looking for and why they could not find it.</span>
+            <p className="text-base text-gray-500 leading-relaxed">
+              Google Analytics <span className="text-gray-700 font-medium">counts</span> them. Hotjar <span className="text-gray-700 font-medium">films</span> them. Grunt <span className="text-emerald-600 font-semibold">understands</span> them.
             </p>
           </FadeIn>
 
           <FadeIn delay={100}>
             <VisitorStoryDemo />
+          </FadeIn>
+
+          <FadeIn delay={200}>
+            <p className="font-serif text-xl sm:text-2xl text-gray-900 text-center mt-12 leading-snug">
+              No other tool can tell you why your visitors did not buy.<br />
+              <span className="text-emerald-600">Only Grunt.</span>
+            </p>
           </FadeIn>
         </div>
       </section>
@@ -653,22 +660,22 @@ export default function AdFlyingBlind() {
               {
                 icon: <Eye className="w-5 h-5 text-emerald-600" />,
                 title: "See what they were looking for",
-                desc: "Grunt reads every visitor like a person would, not a heatmap. You will know exactly what they wanted and where your page lost them.",
+                desc: "Every visitor you pay for has a reason they came. Grunt tells you exactly what it was and where your page failed to show it.",
               },
               {
                 icon: <AlertTriangle className="w-5 h-5 text-amber-500" />,
                 title: "Find the words that are missing",
-                desc: "If your best feature is buried or your price has no context, Grunt will tell you in plain English.",
+                desc: "You are spending money to drive traffic. Grunt tells you why that traffic is not converting, in plain English, not charts.",
               },
               {
                 icon: <Zap className="w-5 h-5 text-emerald-600" />,
                 title: "Fix it in one click",
-                desc: "Grunt rewrites your product page and publishes it directly to your store. No developer, no guessing.",
+                desc: "Grunt rewrites your product page and publishes it directly to your store. Every click that leaves without buying is money you already spent.",
               },
               {
                 icon: <TrendingUp className="w-5 h-5 text-emerald-600" />,
                 title: "It never stops working",
-                desc: "Grunt watches every new visitor and keeps finding problems as your store changes. You will always know what to fix next.",
+                desc: "New visitors, new patterns, new fixes. Grunt keeps watching the traffic you are paying for so nothing goes to waste.",
               },
             ].map((item, i) => (
               <FadeIn key={i} delay={i * 100}>
