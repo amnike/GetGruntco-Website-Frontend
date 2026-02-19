@@ -557,7 +557,7 @@ export default function Ecommerce() {
             <span className="block text-gray-400 italic">without buying?</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
-            You have heatmaps. You have session recordings. But you're still guessing WHY people leave without buying. We built the detective that tells you exactly what's broken and how to fix it.
+            You have analytics, heatmaps, session recordings — all the data in the world. But you're still guessing WHY visitors leave without buying. We built an AI agent that studies your store's visitors, finds what's stopping them, and fixes it so they convert.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <Button 
