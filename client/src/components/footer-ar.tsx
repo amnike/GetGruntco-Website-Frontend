@@ -140,12 +140,12 @@ export function FooterAr({
             <h3 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">{t.support}</h3>
             <ul className="space-y-2 sm:space-y-3">
               <li>
-                <a 
-                  href="mailto:nick@getgrunt.co"
+                <Link 
+                  href="/contact"
                   className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
                 >
                   {t.speakWithUs}
-                </a>
+                </Link>
               </li>
               <li>
                 <Link href={`${prefix}/help-center`} className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">

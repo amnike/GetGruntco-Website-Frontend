@@ -1,8 +1,14 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
-import { ArrowRight, MapPin, Clock, Globe } from "lucide-react";
+import { ArrowRight, MapPin, Clock, Globe, CheckCircle2, Loader2 } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect, useRef } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 function useVisible(ref: React.RefObject<HTMLElement | null>) {
   const [visible, setVisible] = useState(false);
@@ -61,6 +67,112 @@ const openPositions = [
     description: "Shoot and edit compelling video content — product demos, social media clips, and marketing videos for our AI platform.",
   },
 ];
+
+const openAppSchema = z.object({
+  fullName: z.string().min(2, "Please enter your full name"),
+  email: z.string().email("Please enter a valid email"),
+  whyInterested: z.string().min(20, "Please tell us a bit more (at least 20 characters)"),
+});
+
+function OpenApplicationSection() {
+  const [submitted, setSubmitted] = useState(false);
+  const { toast } = useToast();
+
+  const { register, handleSubmit, formState: { errors } } = useForm<z.infer<typeof openAppSchema>>({
+    resolver: zodResolver(openAppSchema),
+    defaultValues: { fullName: "", email: "", whyInterested: "" },
+  });
+
+  const mutation = useMutation({
+    mutationFn: async (data: z.infer<typeof openAppSchema>) => {
+      await apiRequest("POST", "/api/job-applications", {
+        ...data,
+        role: "General Application",
+      });
+    },
+    onSuccess: () => {
+      setSubmitted(true);
+      toast({ title: "Message sent!", description: "We will get back to you soon." });
+    },
+    onError: () => {
+      toast({ title: "Something went wrong", description: "Please try again.", variant: "destructive" });
+    },
+  });
+
+  return (
+    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <div className="max-w-xl mx-auto">
+        <FadeIn>
+          <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 leading-tight mb-4 text-center">
+            Do not see a role that fits?
+          </h2>
+          <p className="text-sm text-gray-500 leading-relaxed max-w-md mx-auto mb-8 text-center">
+            We are always looking for curious, driven people. Send us a note and tell us what you are good at.
+          </p>
+        </FadeIn>
+
+        {submitted ? (
+          <FadeIn>
+            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-8 text-center">
+              <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto mb-3" />
+              <h3 className="font-serif text-lg text-gray-900 mb-1">Message received!</h3>
+              <p className="text-sm text-gray-600">We will review it and get back to you soon.</p>
+            </div>
+          </FadeIn>
+        ) : (
+          <FadeIn delay={100}>
+            <form onSubmit={handleSubmit((data) => mutation.mutate(data))} className="space-y-5">
+              <div className="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Full Name *</label>
+                  <input
+                    {...register("fullName")}
+                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+                    placeholder="Your full name"
+                  />
+                  {errors.fullName && <p className="text-xs text-red-500 mt-1">{errors.fullName.message}</p>}
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Email *</label>
+                  <input
+                    {...register("email")}
+                    type="email"
+                    className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+                    placeholder="you@email.com"
+                  />
+                  {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>}
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">What are you good at? *</label>
+                <textarea
+                  {...register("whyInterested")}
+                  rows={4}
+                  className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent resize-y"
+                  placeholder="Tell us about yourself and what you could bring to the team..."
+                />
+                {errors.whyInterested && <p className="text-xs text-red-500 mt-1">{errors.whyInterested.message}</p>}
+              </div>
+              <div className="text-center">
+                <button
+                  type="submit"
+                  disabled={mutation.isPending}
+                  className="bg-gray-900 hover:bg-gray-800 disabled:bg-gray-400 text-white font-semibold py-3 px-10 rounded-full transition-colors text-sm inline-flex items-center gap-2"
+                >
+                  {mutation.isPending ? (
+                    <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
+                  ) : (
+                    <>Send Message <ArrowRight className="w-4 h-4" /></>
+                  )}
+                </button>
+              </div>
+            </form>
+          </FadeIn>
+        )}
+      </div>
+    </section>
+  );
+}
 
 export default function Careers() {
   return (
@@ -137,24 +249,7 @@ export default function Careers() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-3xl mx-auto text-center">
-          <FadeIn>
-            <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 leading-tight mb-4">
-              Do not see a role that fits?
-            </h2>
-            <p className="text-sm text-gray-500 leading-relaxed max-w-md mx-auto mb-6">
-              We are always looking for curious, driven people. Send us a note and tell us what you are good at.
-            </p>
-            <a
-              href="mailto:nick@getgrunt.co"
-              className="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3 px-8 rounded-full transition-colors text-sm"
-            >
-              Get In Touch <ArrowRight className="w-4 h-4" />
-            </a>
-          </FadeIn>
-        </div>
-      </section>
+      <OpenApplicationSection />
 
       <FooterGeneral />
     </div>

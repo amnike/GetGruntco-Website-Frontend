@@ -2600,14 +2600,15 @@ export default function HelpCenter() {
             <p className="text-gray-400 max-w-md mx-auto mb-6 text-sm">
               Real people, real answers. No bots, no ticket queues.
             </p>
-            <Button
-              size="lg"
-              onClick={() => window.location.href = 'mailto:nick@getgrunt.co'}
-              className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8 font-semibold"
-            >
-              Email our team
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+            <Link href="/contact">
+              <Button
+                size="lg"
+                className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8 font-semibold"
+              >
+                Contact our team
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
           </div>
         </div>
       </section>

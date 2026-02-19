@@ -95,11 +95,11 @@ export default function FounderStory() {
                 <ExternalLink className="w-4 h-4 ml-2" />
               </Button>
             </a>
-            <a href="mailto:nick@getgrunt.co">
+            <Link href="/contact">
               <Button variant="outline" className="rounded-full px-6 py-5 text-sm">
-                nick@getgrunt.co
+                Speak With Us
               </Button>
-            </a>
+            </Link>
             <Link href="/case-study/airline-boarding">
               <Button className="rounded-full px-6 py-5 text-sm bg-gray-900 hover:bg-gray-800">
                 Why we built this

@@ -101,12 +101,12 @@ export function FooterGeneral({
                 </Link>
               </li>
               <li>
-                <a 
-                  href="mailto:nick@getgrunt.co"
+                <Link 
+                  href="/contact"
                   className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
                 >
                   Speak With Us
-                </a>
+                </Link>
               </li>
               <li>
                 <Link href="/help-center" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
