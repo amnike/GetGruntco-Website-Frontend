@@ -63,7 +63,7 @@ export default function Contact() {
         fullName: data.name,
         email: data.email,
         whyInterested: data.message,
-        role: "Contact Form",
+        jobSlug: "contact-form",
       });
     },
     onSuccess: () => {

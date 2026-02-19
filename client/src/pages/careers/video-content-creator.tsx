@@ -79,7 +79,7 @@ export default function VideoContentCreatorJob() {
     mutationFn: async (data: FormData) => {
       await apiRequest("POST", "/api/job-applications", {
         ...data,
-        role: "Video Content Creator",
+        jobSlug: "video-content-creator",
       });
     },
     onSuccess: () => {

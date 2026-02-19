@@ -87,7 +87,7 @@ function OpenApplicationSection() {
     mutationFn: async (data: z.infer<typeof openAppSchema>) => {
       await apiRequest("POST", "/api/job-applications", {
         ...data,
-        role: "General Application",
+        jobSlug: "general-application",
       });
     },
     onSuccess: () => {

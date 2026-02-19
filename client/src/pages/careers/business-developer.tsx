@@ -79,7 +79,7 @@ export default function BusinessDeveloperJob() {
     mutationFn: async (data: FormData) => {
       await apiRequest("POST", "/api/job-applications", {
         ...data,
-        role: "Business Developer",
+        jobSlug: "business-developer",
       });
     },
     onSuccess: () => {
