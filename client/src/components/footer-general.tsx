@@ -96,6 +96,11 @@ export function FooterGeneral({
             <h3 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">Support</h3>
             <ul className="space-y-2 sm:space-y-3">
               <li>
+                <Link href="/careers" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  Careers
+                </Link>
+              </li>
+              <li>
                 <a 
                   href="mailto:nick@getgrunt.co"
                   className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"

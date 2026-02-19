@@ -99,6 +99,29 @@ export type InsertConsultation = z.infer<typeof insertConsultationSchema>;
 export type PricingPlan = typeof pricingPlans.$inferSelect;
 export type InsertPricingPlan = z.infer<typeof insertPricingPlanSchema>;
 
+export const jobApplications = pgTable("job_applications", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  jobSlug: text("job_slug").notNull(),
+  fullName: text("full_name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone"),
+  location: text("location"),
+  linkedinUrl: text("linkedin_url"),
+  whyInterested: text("why_interested").notNull(),
+  relevantExperience: text("relevant_experience"),
+  languageComfort: text("language_comfort"),
+  portfolioUrl: text("portfolio_url"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertJobApplicationSchema = createInsertSchema(jobApplications).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type JobApplication = typeof jobApplications.$inferSelect;
+export type InsertJobApplication = z.infer<typeof insertJobApplicationSchema>;
+
 // Status page schema
 export const statusIncidents = pgTable("status_incidents", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),

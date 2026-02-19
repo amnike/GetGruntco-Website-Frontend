@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type DemoScenario, type InsertDemoScenario, type Lead, type InsertLead, type Consultation, type InsertConsultation, type PricingPlan, type InsertPricingPlan, users, demoScenarios, leads, consultations, pricingPlans } from "@shared/schema";
+import { type User, type InsertUser, type DemoScenario, type InsertDemoScenario, type Lead, type InsertLead, type Consultation, type InsertConsultation, type PricingPlan, type InsertPricingPlan, type JobApplication, type InsertJobApplication, users, demoScenarios, leads, consultations, pricingPlans, jobApplications } from "@shared/schema";
 import { db } from "./db";
 import { eq, asc } from "drizzle-orm";
 
@@ -14,6 +14,7 @@ export interface IStorage {
   getConsultations(): Promise<Consultation[]>;
   getPricingPlans(): Promise<PricingPlan[]>;
   createPricingPlan(plan: InsertPricingPlan): Promise<PricingPlan>;
+  createJobApplication(application: InsertJobApplication): Promise<JobApplication>;
 }
 
 
@@ -170,6 +171,14 @@ export class DatabaseStorage implements IStorage {
       .values(insertPlan)
       .returning();
     return plan;
+  }
+
+  async createJobApplication(insertApplication: InsertJobApplication): Promise<JobApplication> {
+    const [application] = await db
+      .insert(jobApplications)
+      .values(insertApplication)
+      .returning();
+    return application;
   }
 
   private async initializePricingPlans() {

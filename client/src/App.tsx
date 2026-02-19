@@ -104,6 +104,8 @@ import PricingPage from "@/pages/pricing";
 import AdMakeMoreSales from "@/pages/ad-make-more-sales";
 import AdFlyingBlind from "@/pages/ad-flying-blind";
 import AdFigureOutWhy from "@/pages/ad-figure-out-why";
+import Careers from "@/pages/careers";
+import ProductEducatorJob from "@/pages/careers/product-educator";
 
 function Router() {
   return (
@@ -183,6 +185,8 @@ function Router() {
       <Route path="/ad/make-more-sales" component={AdMakeMoreSales} />
       <Route path="/ad/flying-blind" component={AdFlyingBlind} />
       <Route path="/ad/figure-out-why" component={AdFigureOutWhy} />
+      <Route path="/careers" component={Careers} />
+      <Route path="/careers/product-educator" component={ProductEducatorJob} />
       <Route component={NotFound} />
     </Switch>
   );

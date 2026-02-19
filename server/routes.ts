@@ -1,7 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import Stripe from "stripe";
-import { demoScenarios, leads, users, pricingPlans, insertLeadSchema, insertDemoScenarioSchema, type DemoScenario, type Lead } from "@shared/schema";
+import { demoScenarios, leads, users, pricingPlans, insertLeadSchema, insertDemoScenarioSchema, insertJobApplicationSchema, type DemoScenario, type Lead } from "@shared/schema";
+import { z } from "zod";
 import { db } from "./db";
 import { storage } from "./storage";
 import { eq } from "drizzle-orm";
@@ -735,6 +736,66 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         error: 'Failed to send founders welcome email: ' + error.message 
       });
+    }
+  });
+
+  app.post("/api/job-applications", async (req, res) => {
+    try {
+      const jobAppSchema = insertJobApplicationSchema.extend({
+        email: insertJobApplicationSchema.shape.email.pipe(z.string().email()),
+        fullName: insertJobApplicationSchema.shape.fullName.pipe(z.string().min(2)),
+        whyInterested: insertJobApplicationSchema.shape.whyInterested.pipe(z.string().min(20)),
+      });
+      const validatedData = jobAppSchema.parse(req.body);
+      const application = await storage.createJobApplication(validatedData);
+
+      if (process.env.SENDGRID_API_KEY) {
+        try {
+          const adminMsg = {
+            to: 'nick@getgrunt.co',
+            from: 'noreply@getgrunt.co',
+            subject: `New Job Application: ${validatedData.jobSlug} - ${validatedData.fullName}`,
+            html: `
+              <div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
+                <div style="background:#111827;color:white;padding:30px;border-radius:12px 12px 0 0;">
+                  <h1 style="margin:0;font-size:22px;">New Job Application</h1>
+                  <p style="margin:8px 0 0;opacity:0.8;">Position: ${validatedData.jobSlug}</p>
+                </div>
+                <div style="background:#f9fafb;padding:30px;border-radius:0 0 12px 12px;">
+                  <div style="background:white;padding:24px;border-radius:8px;margin-bottom:16px;">
+                    <h2 style="color:#1f2937;margin:0 0 16px;font-size:18px;">Applicant Details</h2>
+                    <table style="width:100%;border-collapse:collapse;">
+                      <tr><td style="padding:8px 0;color:#6b7280;font-weight:600;width:140px;">Name:</td><td style="padding:8px 0;color:#1f2937;">${validatedData.fullName}</td></tr>
+                      <tr><td style="padding:8px 0;color:#6b7280;font-weight:600;">Email:</td><td style="padding:8px 0;color:#1f2937;">${validatedData.email}</td></tr>
+                      <tr><td style="padding:8px 0;color:#6b7280;font-weight:600;">Phone:</td><td style="padding:8px 0;color:#1f2937;">${validatedData.phone || 'Not provided'}</td></tr>
+                      <tr><td style="padding:8px 0;color:#6b7280;font-weight:600;">Location:</td><td style="padding:8px 0;color:#1f2937;">${validatedData.location || 'Not provided'}</td></tr>
+                      <tr><td style="padding:8px 0;color:#6b7280;font-weight:600;">LinkedIn:</td><td style="padding:8px 0;color:#1f2937;">${validatedData.linkedinUrl || 'Not provided'}</td></tr>
+                      <tr><td style="padding:8px 0;color:#6b7280;font-weight:600;">Portfolio:</td><td style="padding:8px 0;color:#1f2937;">${validatedData.portfolioUrl || 'Not provided'}</td></tr>
+                      <tr><td style="padding:8px 0;color:#6b7280;font-weight:600;">Language Comfort:</td><td style="padding:8px 0;color:#1f2937;">${validatedData.languageComfort || 'Not provided'}</td></tr>
+                    </table>
+                  </div>
+                  <div style="background:white;padding:24px;border-radius:8px;margin-bottom:16px;">
+                    <h3 style="color:#1f2937;margin:0 0 12px;font-size:16px;">Why are you interested?</h3>
+                    <div style="background:#f3f4f6;padding:16px;border-radius:6px;color:#1f2937;line-height:1.6;">${validatedData.whyInterested.replace(/\n/g, '<br>')}</div>
+                  </div>
+                  ${validatedData.relevantExperience ? `<div style="background:white;padding:24px;border-radius:8px;">
+                    <h3 style="color:#1f2937;margin:0 0 12px;font-size:16px;">Relevant Experience</h3>
+                    <div style="background:#f3f4f6;padding:16px;border-radius:6px;color:#1f2937;line-height:1.6;">${validatedData.relevantExperience.replace(/\n/g, '<br>')}</div>
+                  </div>` : ''}
+                </div>
+              </div>
+            `,
+          };
+          await sgMail.send(adminMsg);
+        } catch (emailErr) {
+          console.error("Failed to send job application email:", emailErr);
+        }
+      }
+
+      res.json({ success: true, id: application.id });
+    } catch (error) {
+      console.error("Error submitting job application:", error);
+      res.status(400).json({ success: false, message: "Failed to submit application" });
     }
   });
 
