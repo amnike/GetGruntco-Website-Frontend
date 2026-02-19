@@ -44,6 +44,14 @@ const openPositions = [
     languages: "Arabic & English",
     description: "Join our team as a Product Educator — learn the product, create tutorials, and help users understand AI-powered tools clearly.",
   },
+  {
+    title: "Business Developer",
+    slug: "business-developer",
+    type: "Early Career",
+    location: "Hybrid · Egypt",
+    languages: "Arabic & English",
+    description: "Go out and bring in new business across Egypt. Break into a sales career at a fast-growing AI startup — this role grows into Head of Sales.",
+  },
 ];
 
 export default function Careers() {
