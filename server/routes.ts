@@ -752,7 +752,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (process.env.SENDGRID_API_KEY) {
         try {
           const adminMsg = {
-            to: 'nick@getgrunt.co',
+            to: ['nick@getgrunt.co', 'nejat@getgrunt.co'],
             from: 'noreply@getgrunt.co',
             subject: `New Job Application: ${validatedData.jobSlug} - ${validatedData.fullName}`,
             html: `
