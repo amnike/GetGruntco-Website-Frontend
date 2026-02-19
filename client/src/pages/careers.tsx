@@ -40,7 +40,7 @@ const openPositions = [
     title: "Product Educator (AI SaaS)",
     slug: "product-educator",
     type: "Early Career",
-    location: "Remote",
+    location: "Hybrid · Egypt",
     languages: "Arabic & English",
     description: "Join our team as a Product Educator — learn the product, create tutorials, and help users understand AI-powered tools clearly.",
   },

@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
-import { ArrowLeft, MapPin, Clock, Globe, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowLeft, MapPin, Clock, Globe, CheckCircle2, Loader2, Sparkles } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
@@ -120,10 +120,16 @@ export default function ProductEducatorJob() {
                 <Clock className="w-4 h-4" /> Early Career
               </span>
               <span className="inline-flex items-center gap-1.5 text-sm text-gray-500">
-                <MapPin className="w-4 h-4" /> Remote
+                <MapPin className="w-4 h-4" /> Hybrid
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-sm text-gray-500">
+                <MapPin className="w-4 h-4" /> Egypt
               </span>
               <span className="inline-flex items-center gap-1.5 text-sm text-gray-500">
                 <Globe className="w-4 h-4" /> Arabic & English
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-sm text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+                <Sparkles className="w-4 h-4" /> Perfect for fresh graduates
               </span>
             </div>
           </FadeIn>
