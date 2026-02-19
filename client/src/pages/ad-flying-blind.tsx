@@ -459,7 +459,7 @@ export default function AdFlyingBlind() {
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>
             <div className="inline-block px-4 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-mono uppercase tracking-widest text-gray-500 mb-6 sm:mb-8">
-              Struggling With Sales?
+              Behavioral Intelligence for E-Commerce
             </div>
           </FadeIn>
           <FadeIn delay={100}>
@@ -486,7 +486,7 @@ export default function AdFlyingBlind() {
 
           <FadeIn delay={400}>
             <div className="mt-10 sm:mt-12">
-              <p className="text-xs text-gray-400 uppercase tracking-widest mb-4">Over 10,000 stores using Grunt</p>
+              <p className="text-xs text-gray-400 uppercase tracking-widest mb-4">Trusted by e-commerce brands</p>
               <div className="flex items-center justify-center gap-8 flex-wrap">
                 {_logos.map((src, i) => (
                   <div
@@ -507,7 +507,7 @@ export default function AdFlyingBlind() {
         <div className="max-w-3xl mx-auto">
           <FadeIn>
             <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
-              Analytics Tools Is Not Enough
+              Analytics Tools Are Not Enough
             </div>
             <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
               Your tools can tell you <em>what</em> happened.
@@ -522,19 +522,19 @@ export default function AdFlyingBlind() {
                   tool: "Google Analytics",
                   logo: <SiGoogleanalytics className="w-4 h-4 text-amber-500" />,
                   says: "\"73% bounced.\"",
-                  missing: "Why? Were they confused? Unimpressed? Did the price scare them? Was the Buy button even visible?",
+                  missing: "But why did they bounce? You paid to get them there. Were they confused? Did the price scare them? Was your best feature even visible?",
                 },
                 {
                   tool: "Heatmaps",
                   logo: <SiHotjar className="w-4 h-4 text-orange-500" />,
                   says: "\"People clicked here.\"",
-                  missing: "What about the people who almost clicked and did not? What about the ones who hovered and pulled away?",
+                  missing: "What about the visitors who almost clicked and pulled away? Those are the buyers you are losing. Heatmaps cannot see hesitation.",
                 },
                 {
                   tool: "Session Replays",
                   logo: <Film className="w-4 h-4 text-blue-500" />,
                   says: "\"Watch this 4-minute recording.\"",
-                  missing: "You would need to watch hundreds of these to spot a pattern. Nobody does that. The data sits there unused.",
+                  missing: "You would need to watch hundreds of these to spot a pattern. Meanwhile your ads keep running and the same visitors keep leaving.",
                 },
               ].map((item, i) => (
                 <div key={i} className="rounded-xl border border-gray-200 p-5">
@@ -565,10 +565,10 @@ export default function AdFlyingBlind() {
               It is not your product
             </div>
             <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
-              Your product might not be the problem.
+              Your product is not the problem.
             </h2>
             <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-4">
-              Your customers just can not find what they are looking for.
+              Your page is not showing visitors what they came for.
             </h2>
             <p className="text-base text-gray-500 leading-relaxed">
               Google Analytics <span className="text-gray-700 font-medium">counts</span> them. Hotjar <span className="text-gray-700 font-medium">films</span> them. Grunt <span className="text-emerald-600 font-semibold">understands</span> them.
@@ -651,9 +651,12 @@ export default function AdFlyingBlind() {
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-3xl mx-auto">
           <FadeIn>
-            <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 leading-tight text-center mb-12">
-              Finally know why visitors leave without buying.
+            <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 leading-tight text-center mb-3">
+              What changes when you stop guessing.
             </h2>
+            <p className="text-sm text-gray-500 text-center mb-12">
+              Every dollar you spend on ads deserves a page that converts. Here is what Grunt does with the traffic you are already paying for.
+            </p>
           </FadeIn>
           <div className="grid sm:grid-cols-2 gap-8 sm:gap-10">
             {[
@@ -702,13 +705,13 @@ export default function AdFlyingBlind() {
               Early access
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-gray-900 leading-tight mb-2">
-              Stop guessing.
+              Your ads bring them in.
             </h2>
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-gray-400 italic leading-tight mb-6">
-              Start knowing.
+              Grunt turns them into buyers.
             </h2>
             <p className="text-sm text-gray-500 leading-relaxed max-w-md mx-auto mb-8">
-              Free to install. First diagnosis in minutes. Works whether you have 5 visitors a day or 5,000.
+              Free to install. First behavioral diagnosis in minutes. Works whether you have 50 visitors a day or 50,000.
             </p>
             <a
               href={SIGNUP_URL}
