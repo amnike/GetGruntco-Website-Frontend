@@ -594,9 +594,6 @@ export default function Ecommerce() {
       <section className="py-12 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div className="h-auto">
-              <BehaviorAnalysisMockup />
-            </div>
             <div className="space-y-5">
               <div>
                 <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
@@ -642,6 +639,9 @@ export default function Ecommerce() {
                 </Button>
               </div>
             </div>
+            <div className="h-auto">
+              <BehaviorAnalysisMockup />
+            </div>
           </div>
         </div>
       </section>
@@ -650,7 +650,10 @@ export default function Ecommerce() {
       <section className="py-12 px-8 overflow-hidden" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-5xl mx-auto overflow-hidden">
           <div className="grid lg:grid-cols-2 gap-10 items-center overflow-hidden">
-            <div className="space-y-5 lg:order-1">
+            <div className="min-w-0 overflow-hidden">
+              <DiagnosisReportMockup />
+            </div>
+            <div className="space-y-5">
               <div>
                 <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
                   Not guesses. Diagnoses with evidence.
@@ -694,9 +697,6 @@ export default function Ecommerce() {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </div>
-            </div>
-            <div className="lg:order-2 min-w-0 overflow-hidden">
-              <DiagnosisReportMockup />
             </div>
           </div>
         </div>
@@ -776,7 +776,10 @@ export default function Ecommerce() {
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div className="space-y-5 lg:order-1">
+            <div className="min-w-0 overflow-hidden">
+              <AccessControlMockups />
+            </div>
+            <div className="space-y-5">
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <div className="w-8 h-8 rounded-lg bg-gray-900 flex items-center justify-center">
@@ -833,10 +836,6 @@ export default function Ecommerce() {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </div>
-            </div>
-
-            <div className="lg:order-2 min-w-0 overflow-hidden">
-              <AccessControlMockups />
             </div>
           </div>
         </div>
