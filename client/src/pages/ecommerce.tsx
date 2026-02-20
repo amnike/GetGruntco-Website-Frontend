@@ -79,7 +79,7 @@ function DiagnosisReportMockup() {
       <div className="space-y-4">
         <div>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Conversion Blockers</span>
+            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Problems Found</span>
           </div>
           <div className="space-y-2">
             <div className="flex items-center gap-3">
@@ -672,7 +672,7 @@ export default function Ecommerce() {
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">2</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Quantified conversion blockers</p>
+                    <p className="font-medium text-gray-900 text-sm">Quantified problems</p>
                     <p className="text-gray-600 text-sm">Know exactly how many visitors are affected by each issue and the revenue impact.</p>
                   </div>
                 </div>
@@ -706,7 +706,7 @@ export default function Ecommerce() {
       <section className="py-20 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div className="space-y-5">
+            <div className="lg:order-2 space-y-5">
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <div className="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center">
@@ -765,7 +765,7 @@ export default function Ecommerce() {
               </div>
             </div>
 
-            <div className="min-w-0 overflow-hidden">
+            <div className="lg:order-1 min-w-0 overflow-hidden">
               <AgentFixMockup />
             </div>
           </div>
@@ -888,7 +888,7 @@ export default function Ecommerce() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-1">Visitor-level attribution</h3>
-                    <p className="text-gray-600 text-sm">See exactly how many visitors hit each blocker. From "67% bounce" to "412 people left because of price placement."</p>
+                    <p className="text-gray-600 text-sm">See exactly how many visitors hit each problem. From "67% bounce" to "412 people left because of price placement."</p>
                   </div>
                 </div>
                 
@@ -938,7 +938,7 @@ export default function Ecommerce() {
               {
                 step: 3,
                 title: "Get your diagnosis report",
-                desc: "Within 48 hours, a ranked list of conversion blockers with evidence and specific recommendations.",
+                desc: "Within 48 hours, a ranked list of problems with evidence and specific recommendations.",
                 icon: BarChart3,
               },
               {
