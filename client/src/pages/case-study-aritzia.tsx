@@ -5,8 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import aritziaLogo from "@assets/aritzia-logo-2017-_1771390520617.png";
-import aritziaBefore from "../assets/images/case-study-aritzia-before.png";
-import aritziaAfter from "../assets/images/case-study-aritzia-after.png";
 
 export default function CaseStudyAritzia() {
   useEffect(() => {
@@ -107,24 +105,6 @@ export default function CaseStudyAritzia() {
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
               <p className="text-gray-600">Added a one-line return policy reminder on the checkout page itself, right above the payment button</p>
-            </div>
-          </div>
-
-          <h2 className="text-2xl font-semibold text-gray-900 mb-6 mt-12" style={{ fontFamily: 'Georgia, serif' }}>Before & After</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <div className="text-sm font-medium text-red-600 mb-2 uppercase tracking-wide">Before</div>
-              <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm">
-                <img src={aritziaBefore} alt="Aritzia checkout before — no return policy visible" className="w-full" />
-              </div>
-              <p className="text-xs text-gray-400 mt-2">Checkout page with no return policy visible — felt risky at $148</p>
-            </div>
-            <div>
-              <div className="text-sm font-medium text-emerald-600 mb-2 uppercase tracking-wide">After</div>
-              <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm">
-                <img src={aritziaAfter} alt="Aritzia checkout after — return policy badge and reassurance" className="w-full" />
-              </div>
-              <p className="text-xs text-gray-400 mt-2">Return policy badge + "order two, keep the one that fits" reassurance</p>
             </div>
           </div>
         </div>

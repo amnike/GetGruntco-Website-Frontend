@@ -5,8 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import lushLogo from "@assets/Lush_logo_logotype_1771390160886.png";
-import lushBefore from "../assets/images/case-study-lush-before.png";
-import lushAfter from "../assets/images/case-study-lush-after.png";
 
 export default function CaseStudyLush() {
   useEffect(() => {
@@ -107,24 +105,6 @@ export default function CaseStudyLush() {
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
               <p className="text-gray-600">Added individual prices of each item with "value: $78 worth of products for $55" framing</p>
-            </div>
-          </div>
-
-          <h2 className="text-2xl font-semibold text-gray-900 mb-6 mt-12" style={{ fontFamily: 'Georgia, serif' }}>Before & After</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <div className="text-sm font-medium text-red-600 mb-2 uppercase tracking-wide">Before</div>
-              <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm">
-                <img src={lushBefore} alt="Lush gift set page before — wrapped box with no product details" className="w-full" />
-              </div>
-              <p className="text-xs text-gray-400 mt-2">Wrapped box photo — visitors couldn't see what was inside</p>
-            </div>
-            <div>
-              <div className="text-sm font-medium text-emerald-600 mb-2 uppercase tracking-wide">After</div>
-              <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm">
-                <img src={lushAfter} alt="Lush gift set page after — items laid out with descriptions and value framing" className="w-full" />
-              </div>
-              <p className="text-xs text-gray-400 mt-2">Items laid out individually with descriptions and value framing</p>
             </div>
           </div>
         </div>

@@ -5,8 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import lululemonLogo from "@assets/Lululemon-Logo-PNG-Clipart_1771390492347.png";
-import lululemonBefore from "../assets/images/case-study-lululemon-before.png";
-import lululemonAfter from "../assets/images/case-study-lululemon-after.png";
 
 export default function CaseStudyLululemon() {
   useEffect(() => {
@@ -107,24 +105,6 @@ export default function CaseStudyLululemon() {
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
               <p className="text-gray-600">Replaced the fabric trademark link with an expandable section that stays on the same page</p>
-            </div>
-          </div>
-
-          <h2 className="text-2xl font-semibold text-gray-900 mb-6 mt-12" style={{ fontFamily: 'Georgia, serif' }}>Before & After</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <div className="text-sm font-medium text-red-600 mb-2 uppercase tracking-wide">Before</div>
-              <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm">
-                <img src={lululemonBefore} alt="Lululemon Align page before — Nulu trademark link with no explanation" className="w-full" />
-              </div>
-              <p className="text-xs text-gray-400 mt-2">"Nulu™" as a link — visitors clicked and bounced to a specs page</p>
-            </div>
-            <div>
-              <div className="text-sm font-medium text-emerald-600 mb-2 uppercase tracking-wide">After</div>
-              <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm">
-                <img src={lululemonAfter} alt="Lululemon Align page after — inline tooltip and fabric comparison" className="w-full" />
-              </div>
-              <p className="text-xs text-gray-400 mt-2">Inline tooltip + "How this compares" table right on the page</p>
             </div>
           </div>
         </div>
