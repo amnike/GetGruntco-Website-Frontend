@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import lusetaLogo from "@assets/Luseta-logo_1771390523863.png";
+import lusetaBefore from "../assets/images/case-study-luseta-before.png";
+import lusetaAfter from "../assets/images/case-study-luseta-after.png";
 
 export default function CaseStudyLuseta() {
   useEffect(() => {
@@ -105,6 +107,24 @@ export default function CaseStudyLuseta() {
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
               <p className="text-gray-600">Replaced "works for all hair types" with "See how it works on your hair type" — same message, but invites the visitor to find their match</p>
+            </div>
+          </div>
+
+          <h2 className="text-2xl font-semibold text-gray-900 mb-6 mt-12" style={{ fontFamily: 'Georgia, serif' }}>Before & After</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <div className="text-sm font-medium text-red-600 mb-2 uppercase tracking-wide">Before</div>
+              <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm">
+                <img src={lusetaBefore} alt="Luseta page before — generic 'works for all hair types' with no filters" className="w-full" />
+              </div>
+              <p className="text-xs text-gray-400 mt-2">Generic "works for all hair types" — visitors couldn't find proof for their hair</p>
+            </div>
+            <div>
+              <div className="text-sm font-medium text-emerald-600 mb-2 uppercase tracking-wide">After</div>
+              <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm">
+                <img src={lusetaAfter} alt="Luseta page after — hair type filters and personalized results" className="w-full" />
+              </div>
+              <p className="text-xs text-gray-400 mt-2">Hair type filters + before-and-after photos organized by hair type</p>
             </div>
           </div>
         </div>

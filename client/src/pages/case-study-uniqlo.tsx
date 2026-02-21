@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import uniqloLogo from "@assets/306-3062269_uniqlo-logo_1771390300984.png";
+import uniqcloBefore from "../assets/images/case-study-uniqlo-before.png";
+import uniqcloAfter from "../assets/images/case-study-uniqlo-after.png";
 
 export default function CaseStudyUniqlo() {
   useEffect(() => {
@@ -105,6 +107,24 @@ export default function CaseStudyUniqlo() {
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
               <p className="text-gray-600">Moved the "best for" use cases above the fold — gym, commuting, travel, everyday — so visitors immediately saw the relevance</p>
+            </div>
+          </div>
+
+          <h2 className="text-2xl font-semibold text-gray-900 mb-6 mt-12" style={{ fontFamily: 'Georgia, serif' }}>Before & After</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <div className="text-sm font-medium text-red-600 mb-2 uppercase tracking-wide">Before</div>
+              <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm">
+                <img src={uniqcloBefore} alt="Uniqlo AIRism page before — technical jargon nobody understands" className="w-full" />
+              </div>
+              <p className="text-xs text-gray-400 mt-2">Technical jargon like "micro-mesh ventilation" — visitors scrolled right past</p>
+            </div>
+            <div>
+              <div className="text-sm font-medium text-emerald-600 mb-2 uppercase tracking-wide">After</div>
+              <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm">
+                <img src={uniqcloAfter} alt="Uniqlo AIRism page after — plain language with comparison table" className="w-full" />
+              </div>
+              <p className="text-xs text-gray-400 mt-2">Plain language copy with "vs. regular cotton" comparison</p>
             </div>
           </div>
         </div>
