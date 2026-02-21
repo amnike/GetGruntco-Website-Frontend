@@ -56,6 +56,11 @@ import CaseStudySagicor from "@/pages/case-study-atlantic-financial";
 import CaseStudyFlorDeCana from "@/pages/case-study-flor-de-cana";
 import CaseStudyMapleDental from "@/pages/case-study-maple-dental";
 import CaseStudyFrankBody from "@/pages/case-study-frank-body";
+import CaseStudyLush from "@/pages/case-study-lush";
+import CaseStudyUniqlo from "@/pages/case-study-uniqlo";
+import CaseStudyLululemon from "@/pages/case-study-lululemon";
+import CaseStudyAritzia from "@/pages/case-study-aritzia";
+import CaseStudyLuseta from "@/pages/case-study-luseta";
 import FounderStory from "@/pages/founder-story";
 import UnifiedService from "@/pages/unified-service";
 import Integrations from "@/pages/integrations";
@@ -142,6 +147,11 @@ function Router() {
       <Route path="/case-study/flor-de-cana" component={CaseStudyFlorDeCana} />
       <Route path="/case-study/maple-dental" component={CaseStudyMapleDental} />
       <Route path="/case-study/frank-body" component={CaseStudyFrankBody} />
+      <Route path="/case-study/lush" component={CaseStudyLush} />
+      <Route path="/case-study/uniqlo" component={CaseStudyUniqlo} />
+      <Route path="/case-study/lululemon" component={CaseStudyLululemon} />
+      <Route path="/case-study/aritzia" component={CaseStudyAritzia} />
+      <Route path="/case-study/luseta" component={CaseStudyLuseta} />
       <Route path="/founder" component={FounderStory} />
       <Route path="/assistant" component={UnifiedService} />
       <Route path="/integrations" component={Integrations} />
