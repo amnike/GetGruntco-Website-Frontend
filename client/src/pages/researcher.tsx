@@ -265,29 +265,48 @@ function Examples() {
           </div>
         </div>
       </div>
-      <div className="space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200">
-          <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
-          <span className="text-xs font-medium text-emerald-700">Researcher findings</span>
+      <div className="bg-gray-50 border border-gray-200 rounded-2xl p-4 space-y-3 text-xs">
+        <div>
+          <p className="font-medium text-gray-900 mb-1.5">What visitors said</p>
+          <div className="space-y-1">
+            <div className="flex items-center justify-between">
+              <span className="text-gray-600">"Not sure what I need"</span>
+              <div className="flex items-center gap-1.5">
+                <div className="w-20 h-1.5 bg-gray-200 rounded-full overflow-hidden"><div className="h-full bg-rose-400 rounded-full" style={{width: '73%'}} /></div>
+                <span className="text-gray-900 font-semibold w-7 text-right">73%</span>
+              </div>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-gray-600">"Too many options"</span>
+              <div className="flex items-center gap-1.5">
+                <div className="w-20 h-1.5 bg-gray-200 rounded-full overflow-hidden"><div className="h-full bg-amber-400 rounded-full" style={{width: '21%'}} /></div>
+                <span className="text-gray-900 font-semibold w-7 text-right">21%</span>
+              </div>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-gray-600">Other</span>
+              <div className="flex items-center gap-1.5">
+                <div className="w-20 h-1.5 bg-gray-200 rounded-full overflow-hidden"><div className="h-full bg-gray-400 rounded-full" style={{width: '6%'}} /></div>
+                <span className="text-gray-900 font-semibold w-7 text-right">6%</span>
+              </div>
+            </div>
+          </div>
         </div>
-        <p className="text-sm text-gray-500">After confirming the problem and deploying the fix, here's what changed:</p>
-        <div className="space-y-4">
-          <div className="flex items-baseline gap-3">
-            <span className="text-2xl font-bold text-emerald-700">+23%</span>
-            <span className="text-sm text-gray-500">Revenue per visit</span>
+        <div className="border-t border-gray-200 pt-3">
+          <p className="font-medium text-gray-900 mb-1.5">What Grunt observed</p>
+          <div className="space-y-0.5 text-gray-500">
+            <p><span className="text-blue-600 font-semibold">3x</span> same-page revisits per user</p>
+            <p><span className="text-blue-600 font-semibold">12</span> scroll reversals avg</p>
+            <p><span className="text-blue-600 font-semibold">145</span> sessions flagged this week</p>
           </div>
-          <div className="flex items-baseline gap-3">
-            <span className="text-2xl font-bold text-blue-700">+18%</span>
-            <span className="text-sm text-gray-500">Add-to-cart rate</span>
-          </div>
-          <div className="flex items-baseline gap-3">
-            <span className="text-2xl font-bold text-amber-700">−31%</span>
-            <span className="text-sm text-gray-500">Bounce rate</span>
-          </div>
-          <div className="flex items-baseline gap-3">
-            <span className="text-2xl font-bold text-purple-700">+14%</span>
-            <span className="text-sm text-gray-500">Conversion rate</span>
-          </div>
+        </div>
+        <div className="border-t border-gray-200 pt-3">
+          <p className="font-medium text-gray-900 mb-1">Recommended change</p>
+          <p className="text-gray-500 leading-relaxed">Add "Shop By Concern" navigation so visitors find products by need, not guesswork.</p>
+        </div>
+        <div className="flex items-center gap-1.5 pt-1">
+          <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="text-emerald-600 font-medium">Auto-deploying fix</span>
         </div>
       </div>
     </div>
