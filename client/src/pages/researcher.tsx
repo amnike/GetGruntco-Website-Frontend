@@ -274,7 +274,7 @@ export default function ResearcherPage() {
 
       <section className="pt-32 pb-12 lg:pt-40 lg:pb-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="inline-block text-xs font-medium uppercase tracking-widest text-gray-400 mb-4">Researcher 2.0 Is Here</span>
+          <span className="inline-block text-xs font-medium uppercase tracking-widest text-emerald-700 bg-emerald-100 px-4 py-1.5 rounded-full mb-4">Researcher 2.0 Is Here</span>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-gray-900 leading-tight mb-5">
             Talking to customers<br />is hard
           </h1>
