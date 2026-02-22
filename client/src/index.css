@@ -229,9 +229,15 @@
   position: absolute;
   inset: 0;
   border-radius: 16px;
-  border: 2.5px dashed #374151;
-  animation: dashRotate 12s linear infinite;
   z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #374151 60%, transparent 60%) top / 12px 2.5px repeat-x,
+    linear-gradient(90deg, #374151 60%, transparent 60%) bottom / 12px 2.5px repeat-x,
+    linear-gradient(0deg, #374151 60%, transparent 60%) left / 2.5px 12px repeat-y,
+    linear-gradient(0deg, #374151 60%, transparent 60%) right / 2.5px 12px repeat-y;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  animation: marchingAnts 0.6s linear infinite;
 }
 
 .animated-dash-border-sm {
@@ -244,13 +250,22 @@
   position: absolute;
   inset: 0;
   border-radius: 8px;
-  border: 2px dashed #374151;
-  animation: dashRotate 12s linear infinite;
   z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #374151 60%, transparent 60%) top / 10px 2px repeat-x,
+    linear-gradient(90deg, #374151 60%, transparent 60%) bottom / 10px 2px repeat-x,
+    linear-gradient(0deg, #374151 60%, transparent 60%) left / 2px 10px repeat-y,
+    linear-gradient(0deg, #374151 60%, transparent 60%) right / 2px 10px repeat-y;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  animation: marchingAnts 0.6s linear infinite;
 }
 
-@keyframes dashRotate {
-  0% { stroke-dashoffset: 0; border-color: #374151; }
-  50% { border-color: #6b7280; }
-  100% { stroke-dashoffset: 100; border-color: #374151; }
+@keyframes marchingAnts {
+  0% {
+    background-position: 0 0, 12px 100%, 0 12px, 100% 0;
+  }
+  100% {
+    background-position: 12px 0, 0 100%, 0 0, 100% 12px;
+  }
 }
