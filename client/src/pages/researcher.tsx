@@ -202,11 +202,13 @@ function Examples() {
         </div>
         <div className="relative">
           <img src={frankBodyImg} alt="Frank Body website" className="w-full block" />
-          <div className="absolute bottom-2 right-2" style={{ maxWidth: '140px' }}>
-            <div className="bg-white/90 backdrop-blur-sm rounded-md p-1.5 shadow-sm border border-gray-100/80">
-              <p className="text-[8px] text-gray-500 mb-1">Quick question before you go —</p>
-              <div className="text-[7px] px-1.5 py-0.5 rounded border bg-white border-gray-200 text-gray-400 mb-0.5">Not sure which fits</div>
-              <div className="text-[7px] px-1.5 py-0.5 rounded border bg-white border-gray-200 text-gray-400">Just browsing</div>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="bg-white/95 backdrop-blur rounded px-3 py-2 shadow-sm border border-gray-200/60" style={{ maxWidth: '180px' }}>
+              <p className="text-[10px] text-gray-700 text-center mb-1.5">Curious — what would make this a yes?</p>
+              <div className="flex gap-1">
+                <div className="text-[8px] flex-1 text-center px-1.5 py-1 rounded-sm bg-gray-900 text-white cursor-pointer">Tell me</div>
+                <div className="text-[8px] flex-1 text-center px-1.5 py-1 rounded-sm bg-gray-100 text-gray-500 cursor-pointer">No thanks</div>
+              </div>
             </div>
           </div>
         </div>
