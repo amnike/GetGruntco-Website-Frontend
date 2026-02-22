@@ -527,7 +527,7 @@ export default function ResearcherPage() {
             {[
               {
                 q: "Will Researcher annoy my visitors?",
-                a: "No. Researcher only appears when it detects exit intent — like a cursor moving toward the browser close button or prolonged inactivity. It asks one short question and disappears. Most visitors don't even realize it's there unless they're about to leave."
+                a: "No. Researcher only appears when it detects signals like confusion, frustration, or exit intent — things like repeated scrolling, bouncing between pages, or a cursor moving to close the tab. It asks one short question and disappears. Visitors barely notice it's there."
               },
               {
                 q: "Does it slow down my website?",
