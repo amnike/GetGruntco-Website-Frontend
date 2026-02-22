@@ -275,7 +275,7 @@ export default function ResearcherPage() {
       <section className="pt-32 pb-12 lg:pt-40 lg:pb-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="inline-block text-xs font-medium uppercase tracking-widest text-gray-400 mb-4">Researcher 2.0 Is Here</span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-gray-900 tracking-tight leading-tight mb-5" style={{ fontFamily: 'Georgia, serif' }}>
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-gray-900 leading-tight mb-5">
             Talking to customers<br />is hard
           </h1>
           <p className="text-lg text-gray-500 max-w-xl mx-auto mb-8">
@@ -314,7 +314,7 @@ export default function ResearcherPage() {
 
       <section className="pb-20 lg:pb-28">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 tracking-tight text-center mb-10" style={{ fontFamily: 'Georgia, serif' }}>
+          <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-10">
             How it works
           </h2>
           <LiveDemo />
@@ -323,7 +323,7 @@ export default function ResearcherPage() {
 
       <section className="py-16 lg:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 tracking-tight text-center mb-10" style={{ fontFamily: 'Georgia, serif' }}>
+          <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-10">
             Real examples
           </h2>
           <Examples />
@@ -332,7 +332,7 @@ export default function ResearcherPage() {
 
       <section className="py-16 lg:py-20 bg-gray-900 text-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-4" style={{ fontFamily: 'Georgia, serif' }}>
+          <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
             Your visitors already know why they're leaving.
           </h2>
           <p className="text-gray-400 mb-8">Let Grunt ask them.</p>
