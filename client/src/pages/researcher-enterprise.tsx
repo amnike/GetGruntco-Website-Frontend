@@ -4,9 +4,6 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Camera, Eye, ClipboardList, BarChart3, Users, ShoppingCart, ArrowDown, Zap, Clock, Brain, CheckCircle2, Store, Baby, MapPin } from "lucide-react";
 import storeCameraImg from "@/assets/images/store-camera-ai.png";
-import heatmapImg from "@/assets/images/enterprise-heatmap.png";
-import journeyImg from "@/assets/images/enterprise-journey.png";
-import planogramImg from "@/assets/images/enterprise-planogram.png";
 
 function CameraViewMockup() {
   return (
@@ -155,7 +152,7 @@ export default function ResearcherEnterprise() {
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none">
+            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none" draggable={false}>
               <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
                 <div className="flex gap-1">
                   <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
@@ -164,7 +161,59 @@ export default function ResearcherEnterprise() {
                 </div>
                 <span className="text-[10px] text-gray-400 mx-auto">Researcher — Zone Performance</span>
               </div>
-              <img src={heatmapImg} alt="Store zone heatmap showing dwell time and traffic density" className="w-full block" draggable={false} />
+              <div className="flex">
+                <div className="w-[140px] bg-gray-900 p-3 border-r border-gray-800 shrink-0 hidden sm:block">
+                  <div className="flex items-center gap-1.5 mb-4">
+                    <BarChart3 className="w-3.5 h-3.5 text-white" />
+                    <span className="text-[10px] font-semibold text-white">Analytics</span>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-[9px] text-white bg-white/10 rounded px-2 py-1">Heatmap</div>
+                    <div className="text-[9px] text-gray-500 px-2 py-1">Traffic</div>
+                    <div className="text-[9px] text-gray-500 px-2 py-1">Dwell Time</div>
+                    <div className="text-[9px] text-gray-500 px-2 py-1">Conversion</div>
+                  </div>
+                </div>
+                <div className="flex-1 p-4 bg-gray-50">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-semibold text-gray-800">Store Heatmap</span>
+                    <span className="text-[9px] text-gray-400">Last 7 days</span>
+                  </div>
+                  <div className="relative bg-white rounded-lg border border-gray-200 p-3 aspect-[4/3]">
+                    <div className="absolute inset-3 grid grid-cols-4 grid-rows-3 gap-1">
+                      <div className="rounded bg-red-400/60"></div>
+                      <div className="rounded bg-red-500/70"></div>
+                      <div className="rounded bg-blue-300/40"></div>
+                      <div className="rounded bg-blue-200/30"></div>
+                      <div className="rounded bg-red-300/50"></div>
+                      <div className="rounded bg-amber-300/50"></div>
+                      <div className="rounded bg-blue-400/50"></div>
+                      <div className="rounded bg-blue-300/40"></div>
+                      <div className="rounded bg-amber-200/40"></div>
+                      <div className="rounded bg-red-400/60"></div>
+                      <div className="rounded bg-blue-200/30"></div>
+                      <div className="rounded bg-blue-400/50"></div>
+                    </div>
+                    <div className="absolute bottom-6 left-4 bg-white rounded-lg shadow-md border border-gray-100 px-2.5 py-1.5">
+                      <p className="text-[8px] text-gray-400">Avg Dwell</p>
+                      <p className="text-xs font-bold text-gray-900">4m 12s</p>
+                    </div>
+                    <div className="absolute top-4 right-4 bg-white rounded-lg shadow-md border border-gray-100 px-2.5 py-1.5">
+                      <p className="text-[8px] text-gray-400">Peak Hours</p>
+                      <p className="text-xs font-bold text-gray-900">11am–2pm</p>
+                    </div>
+                    <div className="absolute bottom-4 right-4 bg-white rounded-lg shadow-md border border-gray-100 px-2.5 py-1.5">
+                      <p className="text-[8px] text-gray-400">Dead Zone</p>
+                      <p className="text-xs font-bold text-red-500">Aisle 7</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 mt-3 justify-center">
+                    <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-red-400/70" /><span className="text-[8px] text-gray-500">High traffic</span></div>
+                    <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-amber-300/50" /><span className="text-[8px] text-gray-500">Medium</span></div>
+                    <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-blue-300/40" /><span className="text-[8px] text-gray-500">Low traffic</span></div>
+                  </div>
+                </div>
+              </div>
             </div>
             <div>
               <span className="inline-block text-xs font-medium uppercase tracking-widest text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-3">Zone-Level Intelligence</span>
@@ -207,7 +256,7 @@ export default function ResearcherEnterprise() {
                 ))}
               </div>
             </div>
-            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none order-1 lg:order-2">
+            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none order-1 lg:order-2" draggable={false}>
               <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
                 <div className="flex gap-1">
                   <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
@@ -216,7 +265,48 @@ export default function ResearcherEnterprise() {
                 </div>
                 <span className="text-[10px] text-gray-400 mx-auto">Researcher — Journey Analysis</span>
               </div>
-              <img src={journeyImg} alt="Shopper journey flow analysis by customer segment" className="w-full block" draggable={false} />
+              <div className="p-4 bg-gray-50">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-semibold text-gray-800">Shopper Journey Flow</span>
+                  <div className="flex items-center gap-1 bg-white border border-gray-200 rounded-md px-2 py-0.5">
+                    <Users className="w-3 h-3 text-gray-400" />
+                    <span className="text-[9px] text-gray-600">Family</span>
+                    <ArrowDown className="w-2.5 h-2.5 text-gray-400" />
+                  </div>
+                </div>
+                <div className="bg-white rounded-lg border border-gray-200 p-4">
+                  <div className="space-y-3">
+                    {[
+                      { label: "Entrance", next: "Produce", pct: "100%", color: "bg-blue-500" },
+                      { label: "Produce", next: "Snacks", pct: "87%", color: "bg-indigo-500" },
+                      { label: "Snacks", next: "Baby", pct: "73%", color: "bg-purple-500" },
+                      { label: "Baby", next: "Checkout", pct: "61%", color: "bg-violet-500" },
+                      { label: "Checkout", next: "", pct: "52%", color: "bg-pink-500" },
+                    ].map((step, i) => (
+                      <div key={i} className="flex items-center gap-2">
+                        <div className={`h-2 rounded-full ${step.color}`} style={{ width: step.pct }} />
+                        <span className="text-[9px] text-gray-600 font-medium whitespace-nowrap w-14">{step.label}</span>
+                        <span className="text-[9px] text-gray-400 ml-auto">{step.pct}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-4 grid grid-cols-2 gap-2">
+                    <div className="bg-gray-50 rounded-md p-2 text-center">
+                      <p className="text-[8px] text-gray-400">Conversion</p>
+                      <p className="text-sm font-bold text-gray-900">30.8%</p>
+                    </div>
+                    <div className="bg-gray-50 rounded-md p-2 text-center">
+                      <p className="text-[8px] text-gray-400">Avg Basket</p>
+                      <p className="text-sm font-bold text-gray-900">$47.20</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 mt-3 justify-center">
+                  <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-blue-500" /><span className="text-[8px] text-gray-500">Family</span></div>
+                  <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-emerald-500" /><span className="text-[8px] text-gray-500">Solo</span></div>
+                  <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-purple-500" /><span className="text-[8px] text-gray-500">Couples</span></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -225,7 +315,7 @@ export default function ResearcherEnterprise() {
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none">
+            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none" draggable={false}>
               <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
                 <div className="flex gap-1">
                   <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
@@ -234,7 +324,86 @@ export default function ResearcherEnterprise() {
                 </div>
                 <span className="text-[10px] text-gray-400 mx-auto">Researcher — Planogram Recommendations</span>
               </div>
-              <img src={planogramImg} alt="AI-generated planogram optimization recommendations" className="w-full block" draggable={false} />
+              <div className="p-4 bg-gray-50">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-semibold text-gray-800">Planogram Recommendation</span>
+                  <div className="flex items-center gap-1">
+                    <span className="text-[9px] text-gray-400">3 pending</span>
+                  </div>
+                </div>
+                <div className="bg-white rounded-lg border border-gray-200 p-4">
+                  <div className="grid grid-cols-2 gap-3 mb-3">
+                    <div>
+                      <p className="text-[8px] text-gray-400 uppercase tracking-wider mb-1.5">Before</p>
+                      <div className="bg-gray-50 rounded-md border border-gray-100 p-2 space-y-1">
+                        <div className="flex gap-1">
+                          <div className="h-3 flex-1 rounded-sm bg-amber-200"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-amber-300"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-amber-200"></div>
+                        </div>
+                        <div className="flex gap-1">
+                          <div className="h-3 flex-1 rounded-sm bg-emerald-200"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-emerald-300"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-emerald-200"></div>
+                        </div>
+                        <div className="flex gap-1">
+                          <div className="h-3 flex-1 rounded-sm bg-blue-200"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-blue-300"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-blue-200"></div>
+                        </div>
+                        <div className="flex gap-1">
+                          <div className="h-3 flex-1 rounded-sm bg-pink-200"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-pink-300"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-pink-200"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-[8px] text-gray-400 uppercase tracking-wider mb-1.5">After</p>
+                      <div className="bg-gray-50 rounded-md border border-emerald-200 p-2 space-y-1">
+                        <div className="flex gap-1">
+                          <div className="h-3 flex-1 rounded-sm bg-amber-200"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-pink-300 ring-1 ring-emerald-400"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-amber-300"></div>
+                        </div>
+                        <div className="flex gap-1">
+                          <div className="h-3 flex-1 rounded-sm bg-emerald-200"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-emerald-300"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-emerald-200"></div>
+                        </div>
+                        <div className="flex gap-1">
+                          <div className="h-3 flex-1 rounded-sm bg-blue-200"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-blue-300"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-blue-200"></div>
+                        </div>
+                        <div className="flex gap-1">
+                          <div className="h-3 flex-1 rounded-sm bg-pink-200"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-amber-200"></div>
+                          <div className="h-3 flex-1 rounded-sm bg-pink-200"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
+                    <div className="flex items-center gap-1.5 mb-1">
+                      <Brain className="w-3.5 h-3.5 text-emerald-600" />
+                      <span className="text-[10px] font-semibold text-emerald-700">AI Recommendation</span>
+                    </div>
+                    <p className="text-xs font-semibold text-gray-900 mb-1">Move baby essentials to Aisle 4 endcap</p>
+                    <p className="text-[9px] text-gray-500 mb-2">Adjacent to snacks — aligns with family path data</p>
+                    <div className="flex items-center gap-4">
+                      <div>
+                        <p className="text-[8px] text-gray-400">Confidence</p>
+                        <p className="text-sm font-bold text-gray-900">94%</p>
+                      </div>
+                      <div>
+                        <p className="text-[8px] text-gray-400">Projected Impact</p>
+                        <p className="text-sm font-bold text-emerald-600">+12% basket size</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
             <div>
               <span className="inline-block text-xs font-medium uppercase tracking-widest text-amber-600 bg-amber-50 px-3 py-1 rounded-full mb-3">Actionable Output</span>
