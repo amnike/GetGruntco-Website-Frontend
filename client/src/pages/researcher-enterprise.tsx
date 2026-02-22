@@ -2,49 +2,45 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Camera, Eye, ClipboardList, BarChart3, Users, ShoppingCart, ArrowRight, Zap, Clock, Brain, CheckCircle2, Store, Baby, Heart, MapPin } from "lucide-react";
+import storeCameraImg from "@/assets/images/store-camera-ai.png";
 
 function CameraViewMockup() {
   return (
-    <div className="bg-gray-950 rounded-2xl border border-gray-800 p-4 max-w-2xl mx-auto select-none pointer-events-none" draggable={false}>
+    <div className="bg-gray-950 rounded-2xl border border-gray-800 p-3 sm:p-4 max-w-4xl mx-auto select-none pointer-events-none" draggable={false}>
       <div className="flex items-center gap-2 mb-3">
         <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-        <span className="text-[11px] text-gray-500 font-mono">LIVE — Aisle 3 · Skincare</span>
-        <span className="text-[11px] text-gray-600 ml-auto font-mono">14:32:07</span>
+        <span className="text-[11px] text-gray-500 font-mono">LIVE — Aisle 3 · Grocery</span>
+        <span className="text-[11px] text-gray-600 ml-auto font-mono">CAM-03 · 14:32:07</span>
       </div>
-      <div className="bg-gray-900 rounded-xl p-6 relative">
-        <div className="grid grid-cols-3 gap-4">
-          <div className="bg-gray-800/50 rounded-lg p-3 border border-gray-700/50">
-            <div className="flex items-center gap-2 mb-2">
-              <Users className="w-3.5 h-3.5 text-blue-400" />
-              <span className="text-[10px] text-gray-400">Couple, 30s</span>
-            </div>
-            <p className="text-[10px] text-gray-500">Browsing moisturizers</p>
-            <p className="text-[10px] text-amber-400 mt-1">Hesitating 2+ min</p>
-          </div>
-          <div className="bg-gray-800/50 rounded-lg p-3 border border-gray-700/50">
-            <div className="flex items-center gap-2 mb-2">
-              <Baby className="w-3.5 h-3.5 text-pink-400" />
-              <span className="text-[10px] text-gray-400">Parent + toddler</span>
-            </div>
-            <p className="text-[10px] text-gray-500">Went to snacks first</p>
-            <p className="text-[10px] text-emerald-400 mt-1">Now in baby aisle</p>
-          </div>
-          <div className="bg-gray-800/50 rounded-lg p-3 border border-gray-700/50">
-            <div className="flex items-center gap-2 mb-2">
-              <ShoppingCart className="w-3.5 h-3.5 text-purple-400" />
-              <span className="text-[10px] text-gray-400">Solo shopper</span>
-            </div>
-            <p className="text-[10px] text-gray-500">Holding competitor brand</p>
-            <p className="text-[10px] text-red-400 mt-1">Comparing prices</p>
+
+      <div className="relative rounded-xl overflow-hidden">
+        <img src={storeCameraImg} alt="AI-powered grocery store camera feed with detection overlays" className="w-full rounded-xl" />
+
+        <div className="absolute top-[15%] left-[10%] w-[22%] h-[55%] border-2 border-emerald-400 rounded-md">
+          <div className="absolute -top-5 left-0 bg-emerald-500 text-white text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded whitespace-nowrap">
+            Couple · Aisle 3
           </div>
         </div>
-        <div className="mt-4 bg-gray-800/30 rounded-lg p-3 border border-dashed border-gray-700">
-          <div className="flex items-center gap-2">
-            <Brain className="w-4 h-4 text-emerald-400" />
-            <span className="text-[11px] text-emerald-400 font-medium">Researcher Insight</span>
+
+        <div className="absolute top-[20%] right-[12%] w-[20%] h-[50%] border-2 border-blue-400 rounded-md">
+          <div className="absolute -top-5 right-0 bg-blue-500 text-white text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded whitespace-nowrap">
+            Parent + Child
           </div>
-          <p className="text-[11px] text-gray-400 mt-1">Parents with kids go to snacks before baby aisle 73% of the time. Moving baby essentials closer to snacks could increase basket size.</p>
         </div>
+
+        <div className="absolute bottom-[15%] left-[40%] w-[18%] h-[45%] border-2 border-amber-400 rounded-md">
+          <div className="absolute -bottom-5 left-0 bg-amber-500 text-white text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded whitespace-nowrap">
+            Solo · Comparing
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-3 bg-gray-900 rounded-xl p-3 sm:p-4 border border-gray-800">
+        <div className="flex items-center gap-2 mb-2">
+          <Brain className="w-4 h-4 text-emerald-400" />
+          <span className="text-[11px] text-emerald-400 font-medium">Researcher Insight</span>
+        </div>
+        <p className="text-[11px] sm:text-xs text-gray-400">Parents with kids go to snacks before the baby aisle 73% of the time. Moving baby essentials closer to snacks could increase basket size.</p>
       </div>
     </div>
   );
