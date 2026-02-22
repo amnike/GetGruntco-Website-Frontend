@@ -4,6 +4,9 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Camera, Eye, ClipboardList, BarChart3, Users, ShoppingCart, ArrowDown, Zap, Clock, Brain, CheckCircle2, Store, Baby, MapPin } from "lucide-react";
 import storeCameraImg from "@/assets/images/store-camera-ai.png";
+import heatmapImg from "@/assets/images/enterprise-heatmap.png";
+import journeyImg from "@/assets/images/enterprise-journey.png";
+import planogramImg from "@/assets/images/enterprise-planogram.png";
 
 function CameraViewMockup() {
   return (
@@ -49,67 +52,6 @@ function CameraViewMockup() {
   );
 }
 
-function ComparisonSection() {
-  return (
-    <div className="max-w-4xl mx-auto">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white rounded-2xl border border-gray-200 p-8">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center">
-              <Eye className="w-5 h-5 text-gray-400" />
-            </div>
-            <div>
-              <h3 className="font-serif font-semibold text-gray-900">Manual Process</h3>
-              <p className="text-sm text-gray-400">Staff monitoring camera feeds</p>
-            </div>
-          </div>
-          <div className="space-y-3">
-            {[
-              "Single-feed monitoring per operator",
-              "Unstructured, manual note-taking",
-              "Gaps between shift changes",
-              "Weekly or monthly reporting cycles",
-              "Subjective interpretation of behavior",
-              "No individual journey tracking",
-            ].map((item, i) => (
-              <div key={i} className="flex items-start gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-gray-300 mt-1.5 shrink-0" />
-                <span className="text-sm text-gray-500">{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="bg-gray-900 rounded-2xl border border-gray-700 p-8">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center">
-              <Brain className="w-5 h-5 text-emerald-400" />
-            </div>
-            <div>
-              <h3 className="font-serif font-semibold text-white">With Researcher</h3>
-              <p className="text-sm text-gray-400">Automated analysis across all feeds</p>
-            </div>
-          </div>
-          <div className="space-y-3">
-            {[
-              "Simultaneous multi-feed analysis",
-              "Structured data capture in real-time",
-              "Pattern recognition across weeks and months",
-              "Automated reporting to ops and merchandising",
-              "Evidence-backed planogram recommendations",
-              "Full shopper journey mapping, entrance to exit",
-            ].map((item, i) => (
-              <div key={i} className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-                <span className="text-sm text-gray-300">{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 const faqs = [
   {
@@ -212,40 +154,105 @@ export default function ResearcherEnterprise() {
 
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-3">
-            Manual observation vs. continuous intelligence
-          </h2>
-          <p className="text-center text-sm text-gray-500 max-w-xl mx-auto mb-10">
-            Your team already tracks shopper behavior through camera feeds. Researcher automates the entire process — with higher accuracy, zero gaps in coverage, and structured output your ops team can act on.
-          </p>
-          <ComparisonSection />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none">
+              <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
+                <div className="flex gap-1">
+                  <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                </div>
+                <span className="text-[10px] text-gray-400 mx-auto">Researcher — Zone Performance</span>
+              </div>
+              <img src={heatmapImg} alt="Store zone heatmap showing dwell time and traffic density" className="w-full block" draggable={false} />
+            </div>
+            <div>
+              <span className="inline-block text-xs font-medium uppercase tracking-widest text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-3">Zone-Level Intelligence</span>
+              <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 mb-4">
+                See where shoppers spend time — and where they don't
+              </h2>
+              <p className="text-sm text-gray-500 leading-relaxed mb-4">
+                Real-time dwell-time heatmaps across every zone in your store. Identify high-traffic areas that underconvert, dead zones with untapped potential, and peak-hour bottlenecks — all without manual observation.
+              </p>
+              <div className="space-y-2">
+                {["Dwell time per zone, per hour", "Traffic density by day and season", "Underperforming zones flagged automatically"].map((item, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span className="text-sm text-gray-600">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="py-16 lg:py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-3">
-            Data points captured
-          </h2>
-          <p className="text-center text-sm text-gray-500 max-w-md mx-auto mb-10">
-            Every metric your team currently tracks manually — structured, continuous, and ready for action.
-          </p>
-
-          <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {[
-              { icon: Users, title: "Traffic composition", desc: "Group size, demographics, party type (solo, couple, family) — logged per entrance, per hour, per day.", color: "text-blue-500", bg: "bg-blue-50" },
-              { icon: ShoppingCart, title: "Product interaction", desc: "Items picked up, compared, returned to shelf. Basket vs. cart selection. Competitor brand handling.", color: "text-purple-500", bg: "bg-purple-50" },
-              { icon: MapPin, title: "Path & dwell analysis", desc: "Section-by-section journey mapping. Dwell time per zone. Aisle sequence and repeat visits.", color: "text-emerald-500", bg: "bg-emerald-50" },
-              { icon: BarChart3, title: "Actionable output", desc: "Structured recommendations for planogram changes, category adjacency, and promotional placement — with supporting evidence.", color: "text-amber-500", bg: "bg-amber-50" },
-            ].map((item, i) => (
-              <div key={i} className="bg-white rounded-2xl border border-gray-200 p-6">
-                <div className={`w-10 h-10 rounded-xl ${item.bg} flex items-center justify-center mb-4`}>
-                  <item.icon className={`w-5 h-5 ${item.color}`} />
-                </div>
-                <h3 className="font-serif font-semibold text-gray-900 mb-1">{item.title}</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="order-2 lg:order-1">
+              <span className="inline-block text-xs font-medium uppercase tracking-widest text-purple-600 bg-purple-50 px-3 py-1 rounded-full mb-3">Shopper Journey Mapping</span>
+              <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 mb-4">
+                Full path analysis, entrance to checkout
+              </h2>
+              <p className="text-sm text-gray-500 leading-relaxed mb-4">
+                Track how different customer segments move through your store. Families, couples, and solo shoppers follow different paths — Researcher maps each one and surfaces category adjacency opportunities your team can act on.
+              </p>
+              <div className="space-y-2">
+                {["Journey flows segmented by group type", "Category adjacency patterns identified", "Cross-sell placement recommendations"].map((item, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span className="text-sm text-gray-600">{item}</span>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none order-1 lg:order-2">
+              <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
+                <div className="flex gap-1">
+                  <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                </div>
+                <span className="text-[10px] text-gray-400 mx-auto">Researcher — Journey Analysis</span>
+              </div>
+              <img src={journeyImg} alt="Shopper journey flow analysis by customer segment" className="w-full block" draggable={false} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 lg:py-24 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none">
+              <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
+                <div className="flex gap-1">
+                  <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                </div>
+                <span className="text-[10px] text-gray-400 mx-auto">Researcher — Planogram Recommendations</span>
+              </div>
+              <img src={planogramImg} alt="AI-generated planogram optimization recommendations" className="w-full block" draggable={false} />
+            </div>
+            <div>
+              <span className="inline-block text-xs font-medium uppercase tracking-widest text-amber-600 bg-amber-50 px-3 py-1 rounded-full mb-3">Actionable Output</span>
+              <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 mb-4">
+                Evidence-backed planogram recommendations
+              </h2>
+              <p className="text-sm text-gray-500 leading-relaxed mb-4">
+                Researcher doesn't just collect data. It delivers prioritized recommendations to your merchandising team — what to move, where to place it, and the projected impact on basket size and conversion, backed by weeks of behavioral evidence.
+              </p>
+              <div className="space-y-2">
+                {["Projected impact per recommendation", "Before/after layout comparisons", "Confidence scoring based on data volume"].map((item, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span className="text-sm text-gray-600">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
