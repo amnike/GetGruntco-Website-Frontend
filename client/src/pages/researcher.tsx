@@ -191,7 +191,7 @@ function LiveDemo() {
 function DetectionAnimation() {
   return (
     <div className="max-w-3xl mx-auto mb-16">
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none">
         <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
           <div className="flex gap-1">
             <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
@@ -244,7 +244,7 @@ function DetectionAnimation() {
 function Examples() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden relative">
+      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden relative select-none pointer-events-none">
         <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
           <div className="flex gap-1">
             <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
@@ -254,7 +254,7 @@ function Examples() {
           <span className="text-[10px] text-gray-400 mx-auto">frankbody.com</span>
         </div>
         <div className="relative">
-          <img src={frankBodyImg} alt="Frank Body website" className="w-full block" />
+          <img src={frankBodyImg} alt="Frank Body website" className="w-full block" draggable={false} />
           <div className="absolute bottom-0 left-0 right-0 bg-white/85 backdrop-blur-sm border-t border-gray-100/50 px-2.5 py-1 flex items-center gap-2">
             <p className="text-[8px] text-gray-400 whitespace-nowrap">Having trouble finding the right product?</p>
             <div className="flex gap-1">
