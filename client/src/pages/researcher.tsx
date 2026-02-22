@@ -410,9 +410,10 @@ export default function ResearcherPage() {
             Case study: Frank Body
           </h2>
           <p className="text-center text-sm text-gray-500 max-w-xl mx-auto mb-10">
-            Frank Body is an Australian skincare brand selling 50+ products across multiple categories. As one of Grunt's first design partners, they wanted to understand why so many new visitors were browsing but never buying.
+            Frank Body — Australian skincare, 50+ products, one of Grunt's first design partners.
           </p>
-          <p className="text-center text-sm text-gray-500 max-w-lg mx-auto mb-6">Grunt flagged 145 visitors browsing multiple products but leaving without adding to cart. Here's what the data looked like:</p>
+          <div className="w-16 h-px bg-gray-200 mx-auto mb-10" />
+          <p className="text-center text-sm text-gray-500 max-w-lg mx-auto mb-6">Grunt flagged 145 visitors browsing but never adding to cart:</p>
           <DetectionAnimation />
           <p className="text-center text-sm text-gray-500 max-w-lg mx-auto mb-6">So Researcher stepped in with one simple question to confirm the problem:</p>
           <Examples />
