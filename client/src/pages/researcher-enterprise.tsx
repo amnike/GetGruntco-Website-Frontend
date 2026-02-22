@@ -171,7 +171,7 @@ export default function ResearcherEnterprise() {
             <div className="order-2 lg:order-1">
               <span className="inline-block text-xs font-medium uppercase tracking-widest text-purple-600 bg-purple-50 px-3 py-1 rounded-full mb-3">Shopper Journey Mapping</span>
               <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 mb-4">
-                Full path analysis, entrance to checkout
+                Monetize Every Step of the Shopper Journey
               </h2>
               <p className="text-sm text-gray-500 leading-relaxed mb-4">
                 Track how different customer segments move through your store. Families, couples, and solo shoppers follow different paths — Researcher maps each one and surfaces category adjacency opportunities your team can act on.
