@@ -66,7 +66,6 @@ export default function ResearcherEnterprise() {
           <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-amber-700 bg-amber-100 px-4 py-1.5 rounded-full mb-4">
             <Store className="w-3.5 h-3.5" />
             Enterprise · Physical Stores
-            <span className="text-[9px] font-semibold bg-amber-200 text-amber-800 px-1.5 py-0.5 rounded-full leading-none normal-case tracking-normal">Coming Soon</span>
           </span>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight mb-5">
             <span className="text-gray-900">Turn every shelf</span><br />
