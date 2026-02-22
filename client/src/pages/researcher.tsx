@@ -9,6 +9,11 @@ function LiveDemo() {
     <div className="max-w-4xl mx-auto">
       <div className="grid grid-cols-1 lg:grid-cols-[1fr,auto,1fr] gap-4 lg:gap-6 items-start">
 
+        <div>
+          <div className="mb-3 px-1">
+            <p className="text-sm font-semibold text-gray-900 mb-1">Detects exit intent from behavior</p>
+            <p className="text-xs text-gray-500 leading-relaxed">Researcher reads mouse movement, scroll pauses, and tab switches — then steps in with one quiet question that doesn't interrupt the experience.</p>
+          </div>
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden relative" style={{ height: 380 }}>
           <svg className="absolute animate-cursor-click pointer-events-none" width="16" height="20" viewBox="0 0 16 20" fill="none" style={{ zIndex: 20 }}>
             <path d="M1 1L1 12.5L4 9.5L7 15L9 14L6 8L10 8L1 1Z" fill="white" stroke="#1f2937" strokeWidth="1.5" strokeLinejoin="round" />
@@ -73,6 +78,7 @@ function LiveDemo() {
             </div>
           </div>
         </div>
+        </div>
 
         <div className="hidden lg:flex items-center justify-center self-center">
           <svg width="80" height="24" viewBox="0 0 80 24" fill="none">
@@ -89,6 +95,11 @@ function LiveDemo() {
           </svg>
         </div>
 
+        <div>
+          <div className="mb-3 px-1">
+            <p className="text-sm font-semibold text-gray-900 mb-1">Turns feedback into action</p>
+            <p className="text-xs text-gray-500 leading-relaxed">Combines visitor behavior data with their exact words to diagnose the problem and recommend a specific fix — automatically.</p>
+          </div>
         <div className="rounded-2xl relative shadow-sm">
           <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 3 }}>
             <rect x="1.5" y="1.5" rx="16" ry="16" fill="none" stroke="#374151" strokeWidth="2.5" strokeDasharray="10 7" className="animate-dash-flow" style={{ width: 'calc(100% - 3px)', height: 'calc(100% - 3px)' }} />
@@ -156,6 +167,7 @@ function LiveDemo() {
 
           </div>
           </div>
+        </div>
         </div>
       </div>
     </div>
