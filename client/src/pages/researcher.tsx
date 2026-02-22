@@ -267,7 +267,7 @@ function Examples() {
       </div>
       <div className="bg-gray-50 border border-gray-200 rounded-2xl p-4 space-y-3 text-xs">
         <div>
-          <p className="font-medium text-gray-900 mb-1.5">What visitors said</p>
+          <p className="font-medium text-gray-900 mb-1.5">Having trouble finding the right product?</p>
           <div className="space-y-1">
             <div className="flex items-center justify-between">
               <span className="text-gray-600">"Not sure what I need"</span>
@@ -277,27 +277,19 @@ function Examples() {
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-gray-600">"Too many options"</span>
+              <span className="text-gray-600">"Found it, thanks"</span>
               <div className="flex items-center gap-1.5">
-                <div className="w-20 h-1.5 bg-gray-200 rounded-full overflow-hidden"><div className="h-full bg-amber-400 rounded-full" style={{width: '21%'}} /></div>
+                <div className="w-20 h-1.5 bg-gray-200 rounded-full overflow-hidden"><div className="h-full bg-emerald-400 rounded-full" style={{width: '21%'}} /></div>
                 <span className="text-gray-900 font-semibold w-7 text-right">21%</span>
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-gray-600">Other</span>
+              <span className="text-gray-600">Dismissed</span>
               <div className="flex items-center gap-1.5">
                 <div className="w-20 h-1.5 bg-gray-200 rounded-full overflow-hidden"><div className="h-full bg-gray-400 rounded-full" style={{width: '6%'}} /></div>
                 <span className="text-gray-900 font-semibold w-7 text-right">6%</span>
               </div>
             </div>
-          </div>
-        </div>
-        <div className="border-t border-gray-200 pt-3">
-          <p className="font-medium text-gray-900 mb-1.5">What Grunt observed</p>
-          <div className="space-y-0.5 text-gray-500">
-            <p><span className="text-blue-600 font-semibold">3x</span> same-page revisits per user</p>
-            <p><span className="text-blue-600 font-semibold">12</span> scroll reversals avg</p>
-            <p><span className="text-blue-600 font-semibold">145</span> sessions flagged this week</p>
           </div>
         </div>
         <div className="border-t border-gray-200 pt-3">
