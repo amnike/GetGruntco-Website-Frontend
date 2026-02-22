@@ -208,22 +208,22 @@ function DetectionAnimation() {
               <span className="text-[8px] text-amber-600 font-medium">Pattern detected</span>
             </div>
           </div>
-          <div className="grid grid-cols-4 gap-3 mb-4">
-            <div className="bg-gray-50 rounded-lg p-3 text-center">
-              <p className="text-lg font-semibold text-gray-900">4.2</p>
-              <p className="text-[9px] text-gray-400">Avg pages / session</p>
+          <div className="space-y-2 mb-4">
+            <div className="flex items-center justify-between bg-gray-50 rounded-lg px-3 py-2">
+              <span className="text-[10px] text-gray-500">Visited 6 product pages in one session</span>
+              <span className="text-[9px] text-amber-500 font-medium">Unusual</span>
             </div>
-            <div className="bg-gray-50 rounded-lg p-3 text-center">
-              <p className="text-lg font-semibold text-red-500">73%</p>
-              <p className="text-[9px] text-gray-400">Leave without buying</p>
+            <div className="flex items-center justify-between bg-gray-50 rounded-lg px-3 py-2">
+              <span className="text-[10px] text-gray-500">Went back to the same 2 pages 3 times</span>
+              <span className="text-[9px] text-amber-500 font-medium">Looping</span>
             </div>
-            <div className="bg-gray-50 rounded-lg p-3 text-center">
-              <p className="text-lg font-semibold text-amber-500">2.8x</p>
-              <p className="text-[9px] text-gray-400">Revisits same pages</p>
+            <div className="flex items-center justify-between bg-gray-50 rounded-lg px-3 py-2">
+              <span className="text-[10px] text-gray-500">Scrolled to bottom then back to top on each page</span>
+              <span className="text-[9px] text-amber-500 font-medium">Scanning</span>
             </div>
-            <div className="bg-gray-50 rounded-lg p-3 text-center">
-              <p className="text-lg font-semibold text-gray-900">38s</p>
-              <p className="text-[9px] text-gray-400">Avg time before exit</p>
+            <div className="flex items-center justify-between bg-gray-50 rounded-lg px-3 py-2">
+              <span className="text-[10px] text-gray-500">Left without adding anything to cart</span>
+              <span className="text-[9px] text-red-400 font-medium">Dropped</span>
             </div>
           </div>
           <div className="bg-amber-50/50 border border-amber-100 rounded-lg p-3">
