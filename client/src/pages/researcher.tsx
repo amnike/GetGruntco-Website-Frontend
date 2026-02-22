@@ -425,7 +425,7 @@ export default function ResearcherPage() {
       <section className="py-16 lg:py-24 bg-gray-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-3">
-            One line of code. Any platform.
+            Works with any platform!
           </h2>
           <p className="text-center text-sm text-gray-500 max-w-md mx-auto mb-10">
             Drop Researcher into your site in under 2 minutes — no dev work needed.
