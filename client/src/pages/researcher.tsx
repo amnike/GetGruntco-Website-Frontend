@@ -71,18 +71,18 @@ function LiveDemo() {
           </div>
         </div>
 
-        <div className="hidden lg:flex flex-col items-center pt-44">
-          <svg width="80" height="24" viewBox="0 0 80 24" fill="none" className="overflow-visible">
-            <circle cx="8" cy="12" r="5" fill="#1f2937" />
-            <line x1="16" y1="12" x2="60" y2="12" stroke="#1f2937" strokeWidth="2" strokeDasharray="6 4" className="animate-dash-flow" />
-            <polygon points="60,6 72,12 60,18" fill="#1f2937" />
+        <div className="hidden lg:flex items-center justify-center self-center">
+          <svg width="80" height="24" viewBox="0 0 80 24" fill="none">
+            <circle cx="8" cy="12" r="6" fill="#1f2937" />
+            <line x1="18" y1="12" x2="58" y2="12" stroke="#1f2937" strokeWidth="2.5" strokeDasharray="6 5" className="animate-dash-flow" />
+            <polygon points="58,5 72,12 58,19" fill="#1f2937" />
           </svg>
         </div>
         <div className="flex lg:hidden justify-center py-2">
-          <svg width="24" height="60" viewBox="0 0 24 60" fill="none" className="overflow-visible">
-            <circle cx="12" cy="8" r="5" fill="#1f2937" />
-            <line x1="12" y1="16" x2="12" y2="44" stroke="#1f2937" strokeWidth="2" strokeDasharray="6 4" className="animate-dash-flow-down" />
-            <polygon points="6,44 12,56 18,44" fill="#1f2937" />
+          <svg width="24" height="60" viewBox="0 0 24 60" fill="none">
+            <circle cx="12" cy="8" r="6" fill="#1f2937" />
+            <line x1="12" y1="18" x2="12" y2="42" stroke="#1f2937" strokeWidth="2.5" strokeDasharray="6 5" className="animate-dash-flow-down" />
+            <polygon points="5,42 12,56 19,42" fill="#1f2937" />
           </svg>
         </div>
 
