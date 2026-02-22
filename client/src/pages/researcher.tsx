@@ -53,7 +53,10 @@ function LiveDemo() {
             </div>
 
             <div className="absolute bottom-3 left-3 right-3">
-              <div className="animated-dash-border-sm rounded-lg">
+              <div className="rounded-lg relative">
+                <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 3 }}>
+                  <rect x="1" y="1" rx="8" ry="8" fill="none" stroke="#374151" strokeWidth="2" strokeDasharray="8 6" className="animate-dash-flow" style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)' }} />
+                </svg>
                 <div className="bg-white rounded-lg p-2.5 relative" style={{ zIndex: 2 }}>
                   <div className="flex items-start gap-2">
                     <div className="w-4 h-4 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -86,7 +89,10 @@ function LiveDemo() {
           </svg>
         </div>
 
-        <div className="rounded-2xl relative shadow-sm animated-dash-border">
+        <div className="rounded-2xl relative shadow-sm">
+          <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 3 }}>
+            <rect x="1.5" y="1.5" rx="16" ry="16" fill="none" stroke="#374151" strokeWidth="2.5" strokeDasharray="10 7" className="animate-dash-flow" style={{ width: 'calc(100% - 3px)', height: 'calc(100% - 3px)' }} />
+          </svg>
           <div className="bg-white rounded-2xl relative" style={{ zIndex: 2 }}>
           <div className="border-b border-gray-100 px-4 py-3 flex items-center gap-2">
             <div className="w-5 h-5 rounded bg-gray-900 flex items-center justify-center">

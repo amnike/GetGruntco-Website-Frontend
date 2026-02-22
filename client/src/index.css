@@ -219,47 +219,6 @@
   animation: dashFlowDown 0.8s linear infinite;
 }
 
-.animated-dash-border {
-  position: relative;
-  padding: 3px;
-}
-
-.animated-dash-border::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, #374151 60%, transparent 60%) top / 12px 2.5px repeat-x,
-    linear-gradient(90deg, #374151 60%, transparent 60%) bottom / 12px 2.5px repeat-x,
-    linear-gradient(0deg, #374151 60%, transparent 60%) left / 2.5px 12px repeat-y,
-    linear-gradient(0deg, #374151 60%, transparent 60%) right / 2.5px 12px repeat-y;
-  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
-  animation: marchingAnts 0.6s linear infinite;
-}
-
-.animated-dash-border-sm {
-  position: relative;
-  padding: 3px;
-}
-
-.animated-dash-border-sm::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 8px;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, #374151 60%, transparent 60%) top / 10px 2px repeat-x,
-    linear-gradient(90deg, #374151 60%, transparent 60%) bottom / 10px 2px repeat-x,
-    linear-gradient(0deg, #374151 60%, transparent 60%) left / 2px 10px repeat-y,
-    linear-gradient(0deg, #374151 60%, transparent 60%) right / 2px 10px repeat-y;
-  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
-  animation: marchingAnts 0.6s linear infinite;
-}
 
 @keyframes scalePulse {
   0%, 100% { transform: scale(1); }
@@ -287,11 +246,3 @@
   animation: cursorClick 4s ease-in-out infinite;
 }
 
-@keyframes marchingAnts {
-  0% {
-    background-position: 0 0, 12px 100%, 0 12px, 100% 0;
-  }
-  100% {
-    background-position: 12px 0, 0 100%, 0 0, 100% 12px;
-  }
-}
