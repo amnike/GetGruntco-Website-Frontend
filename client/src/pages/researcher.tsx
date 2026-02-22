@@ -1,33 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Eye, Brain, MessageCircle, Sparkles, Star, ShoppingCart, ArrowDown, ArrowRight, Wrench, TrendingUp, CheckCircle2 } from "lucide-react";
 
 function LiveDemo() {
-  const [step, setStep] = useState(0);
-
-  useEffect(() => {
-    let cancelled = false;
-    const run = async () => {
-      while (!cancelled) {
-        setStep(0);
-        await new Promise(r => setTimeout(r, 2500));
-        if (cancelled) return;
-        setStep(1);
-        await new Promise(r => setTimeout(r, 2000));
-        if (cancelled) return;
-        setStep(2);
-        await new Promise(r => setTimeout(r, 2500));
-        if (cancelled) return;
-        setStep(3);
-        await new Promise(r => setTimeout(r, 3000));
-      }
-    };
-    run();
-    return () => { cancelled = true; };
-  }, []);
-
   return (
     <div className="max-w-4xl mx-auto">
       <div className="grid grid-cols-1 lg:grid-cols-[1fr,auto,1fr] gap-4 lg:gap-6 items-start">
@@ -72,9 +49,7 @@ function LiveDemo() {
               <div className="h-1.5 bg-gray-100 rounded-full w-2/3"></div>
             </div>
 
-            <div className={`absolute bottom-3 left-3 right-3 transition-all duration-500 ${
-              step >= 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            }`}>
+            <div className="absolute bottom-3 left-3 right-3">
               <div className="animated-dash-border-sm rounded-lg">
                 <div className="bg-white rounded-lg p-2.5 relative" style={{ zIndex: 2 }}>
                   <div className="flex items-start gap-2">
@@ -83,9 +58,7 @@ function LiveDemo() {
                     </div>
                     <div className="flex-1">
                       <p className="text-[10px] text-gray-700 mb-1.5">What's holding you back?</p>
-                      <div className={`text-[9px] px-2 py-1 rounded border transition-all mb-1 ${
-                        step >= 2 ? 'bg-gray-900 text-white border-gray-900' : 'bg-white border-gray-200 text-gray-500'
-                      }`}>Not sure the price is worth it</div>
+                      <div className="text-[9px] px-2 py-1 rounded border bg-gray-900 text-white border-gray-900 mb-1 animate-selected-pulse">Not sure the price is worth it</div>
                       <div className="text-[9px] px-2 py-1 rounded border bg-white border-gray-200 text-gray-500">Want more reviews first</div>
                     </div>
                   </div>
