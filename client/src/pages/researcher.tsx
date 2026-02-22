@@ -56,10 +56,13 @@ function LiveDemo() {
                     <div className="w-4 h-4 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0 mt-0.5">
                       <Sparkles className="w-2 h-2 text-white" />
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 relative">
                       <p className="text-[10px] text-gray-700 mb-1.5">What's holding you back?</p>
-                      <div className="text-[9px] px-2 py-1 rounded border bg-gray-900 text-white border-gray-900 mb-1 animate-selected-pulse">Not sure the price is worth it</div>
+                      <div className="text-[9px] px-2 py-1 rounded border bg-gray-900 text-white border-gray-900 mb-1 animate-scale-pulse origin-center">Not sure the price is worth it</div>
                       <div className="text-[9px] px-2 py-1 rounded border bg-white border-gray-200 text-gray-500">Want more reviews first</div>
+                      <svg className="absolute animate-cursor-click" width="16" height="20" viewBox="0 0 16 20" fill="none" style={{ zIndex: 10, left: '40%', bottom: '18px' }}>
+                        <path d="M1 1L1 12.5L4 9.5L7 15L9 14L6 8L10 8L1 1Z" fill="white" stroke="#1f2937" strokeWidth="1.5" strokeLinejoin="round" />
+                      </svg>
                     </div>
                   </div>
                 </div>
