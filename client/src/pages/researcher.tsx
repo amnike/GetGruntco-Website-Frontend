@@ -28,7 +28,7 @@ function LiveDemo() {
 
         <div>
           <div className="mb-3 px-1">
-            <p className="text-sm font-semibold text-gray-900 mb-1">Detects exit intent from behavior</p>
+            <p className="text-sm font-semibold text-gray-900 mb-1">Detects when something's off</p>
             <p className="text-xs text-gray-500 leading-relaxed">Researcher reads mouse movement, scroll pauses, and tab switches — then steps in with one quiet question that doesn't interrupt the experience.</p>
           </div>
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden relative" style={{ height: 380 }}>
@@ -370,7 +370,7 @@ const faqs = [
   },
   {
     q: "Will Researcher annoy my visitors?",
-    a: "No. Researcher only appears when it detects signals like confusion, frustration, or exit intent — things like repeated scrolling, bouncing between pages, or a cursor moving to close the tab. It asks one short question and disappears. Visitors barely notice it's there."
+    a: "No. Researcher only appears when it detects something's off — confusion, frustration, hesitation, concerns, or signs a visitor is about to leave. It asks one short question and disappears. Visitors barely notice it's there."
   },
   {
     q: "Does it slow down my website?",
