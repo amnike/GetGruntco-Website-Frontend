@@ -188,7 +188,7 @@ function LiveDemo() {
         <div className="h-px w-12 bg-gray-200" />
         <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 shadow-sm">
           <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-          <p className="text-sm text-gray-700">Grunt writes the code and deploys it — <span className="font-medium text-gray-900">no developer needed</span></p>
+          <p className="text-sm text-gray-700">Grunt writes the code within seconds and deploys the changes to your site with your approval — <span className="font-medium text-gray-900">no developer needed</span></p>
         </div>
         <div className="h-px w-12 bg-gray-200" />
       </div>
