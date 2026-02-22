@@ -82,7 +82,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               </button>
 
               {isProductOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[480px]">
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[620px]">
                   <div className="grid grid-cols-2 gap-0 divide-x divide-gray-100 p-6">
                     <div className="pr-6">
                       <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Features</span>
