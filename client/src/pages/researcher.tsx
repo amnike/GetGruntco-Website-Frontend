@@ -362,7 +362,9 @@ export default function ResearcherPage() {
           <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-10">
             Real examples
           </h2>
+          <p className="text-center text-sm text-gray-500 max-w-lg mx-auto mb-6">Grunt noticed 145 visitors on Frank Body's site were browsing multiple products but leaving without buying. Here's what the data looked like:</p>
           <DetectionAnimation />
+          <p className="text-center text-sm text-gray-500 max-w-lg mx-auto mb-6">So Researcher stepped in with one simple question to confirm the problem:</p>
           <Examples />
         </div>
       </section>
