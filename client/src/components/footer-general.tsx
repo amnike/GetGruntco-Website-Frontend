@@ -22,10 +22,7 @@ export function FooterGeneral({
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-gray-900 text-white pt-12 sm:pt-16 pb-12 sm:pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12">
-        <hr className="border-gray-700" />
-      </div>
+    <footer className="bg-gray-950 text-white py-12 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12">
           {/* Brand */}
