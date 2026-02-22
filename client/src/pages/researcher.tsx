@@ -357,6 +357,10 @@ function Resolution() {
 
 const faqs = [
   {
+    q: "How do you make sure visitors actually respond?",
+    a: "Researcher uses AI to craft questions based on each visitor's real-time behavior and sentiment — so the question always feels relevant, not random. You can also incentivize responses with a discount or coupon code for genuine engagement, turning a moment of hesitation into a conversion."
+  },
+  {
     q: "Will Researcher annoy my visitors?",
     a: "No. Researcher only appears when it detects signals like confusion, frustration, or exit intent — things like repeated scrolling, bouncing between pages, or a cursor moving to close the tab. It asks one short question and disappears. Visitors barely notice it's there."
   },
@@ -371,10 +375,6 @@ const faqs = [
   {
     q: "How does Grunt deploy fixes without a developer?",
     a: "Grunt's AI writes the actual code change — whether it's adding a navigation tab, moving a section, or restructuring a page. You review and approve the change before it goes live. Nothing ships without your say-so."
-  },
-  {
-    q: "How do you make sure visitors actually respond?",
-    a: "Researcher uses AI to craft questions based on each visitor's real-time behavior and sentiment — so the question always feels relevant, not random. You can also incentivize responses with a discount or coupon code for genuine engagement, turning a moment of hesitation into a conversion."
   },
   {
     q: "What kind of results can I expect?",
