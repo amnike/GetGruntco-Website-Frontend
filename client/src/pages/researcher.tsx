@@ -205,8 +205,8 @@ function Examples() {
           <div className="absolute bottom-0 left-0 right-0 bg-white/85 backdrop-blur-sm border-t border-gray-100/50 px-2.5 py-1 flex items-center gap-2">
             <p className="text-[8px] text-gray-400 whitespace-nowrap">Having trouble finding the right product?</p>
             <div className="flex gap-1">
-              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Not sure which product fits</div>
-              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">I'm lost</div>
+              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Too many options</div>
+              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Yes, help me pick</div>
             </div>
           </div>
         </div>
