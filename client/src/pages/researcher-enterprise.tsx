@@ -77,7 +77,7 @@ export default function ResearcherEnterprise() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button
-              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              onClick={() => window.open('https://calendly.com/nick-getgrunt/schedule-demo', '_blank')}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
               size="lg"
             >
@@ -341,7 +341,7 @@ export default function ResearcherEnterprise() {
           </h2>
           <p className="text-gray-400 mb-8">Schedule a walkthrough with our enterprise team.</p>
           <Button
-            onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+            onClick={() => window.open('https://calendly.com/nick-getgrunt/schedule-demo', '_blank')}
             className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8"
             size="lg"
           >
