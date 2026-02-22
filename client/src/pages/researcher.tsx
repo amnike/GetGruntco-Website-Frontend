@@ -184,18 +184,13 @@ function LiveDemo() {
         </div>
         </div>
       </div>
-      <div className="mt-10 max-w-lg mx-auto">
-        <div className="bg-gray-900 rounded-2xl px-6 py-5 text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-950" />
-          <div className="relative">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 mb-3">
-              <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-[10px] text-emerald-300 font-medium">Fully automated</span>
-            </div>
-            <p className="text-white font-serif text-lg mb-1">Grunt writes the code for you</p>
-            <p className="text-gray-400 text-xs">Every fix is deployed directly to your site — no developer, no tickets, no waiting.</p>
-          </div>
+      <div className="mt-10 flex items-center gap-3 justify-center">
+        <div className="h-px w-12 bg-gray-200" />
+        <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 shadow-sm">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <p className="text-sm text-gray-700">Grunt writes the code and deploys it — <span className="font-medium text-gray-900">no developer needed</span></p>
         </div>
+        <div className="h-px w-12 bg-gray-200" />
       </div>
     </div>
   );
