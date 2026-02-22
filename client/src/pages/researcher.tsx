@@ -202,7 +202,7 @@ function DetectionAnimation() {
         </div>
         <div className="p-5">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-[11px] font-medium text-gray-700">What Grunt sees when a visitor is lost</span>
+            <span className="text-[11px] font-medium text-gray-700">145 users flagged — Last 7 days</span>
             <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-200/60 rounded-full px-2 py-0.5 animate-fade-in-delayed">
               <AlertCircle className="w-2.5 h-2.5 text-amber-500" />
               <span className="text-[8px] text-amber-600 font-medium">Pattern detected</span>
@@ -211,19 +211,19 @@ function DetectionAnimation() {
           <div className="grid grid-cols-4 gap-3 mb-4">
             <div className="bg-gray-50 rounded-lg p-3 text-center">
               <p className="text-lg font-semibold text-gray-900">6</p>
-              <p className="text-[9px] text-gray-400">Pages visited</p>
+              <p className="text-[9px] text-gray-400">Pages visited / user</p>
             </div>
             <div className="bg-gray-50 rounded-lg p-3 text-center">
               <p className="text-lg font-semibold text-amber-500">3x</p>
-              <p className="text-[9px] text-gray-400">Same page revisits</p>
+              <p className="text-[9px] text-gray-400">Same page revisits / user</p>
             </div>
             <div className="bg-gray-50 rounded-lg p-3 text-center">
               <p className="text-lg font-semibold text-amber-500">12</p>
-              <p className="text-[9px] text-gray-400">Scroll reversals</p>
+              <p className="text-[9px] text-gray-400">Scroll reversals / user</p>
             </div>
             <div className="bg-gray-50 rounded-lg p-3 text-center">
               <p className="text-lg font-semibold text-red-400">0</p>
-              <p className="text-[9px] text-gray-400">Added to cart</p>
+              <p className="text-[9px] text-gray-400">Added to cart / user</p>
             </div>
           </div>
           <div className="bg-amber-50/50 border border-amber-100 rounded-lg p-3">
