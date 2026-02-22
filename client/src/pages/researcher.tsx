@@ -407,7 +407,7 @@ export default function ResearcherPage() {
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-3">
-            Case study: Frank Body
+            Real example: Frank Body
           </h2>
           <p className="text-center text-sm text-gray-500 max-w-xl mx-auto mb-10">
             Frank Body — Australian skincare, 50+ products, one of Grunt's first design partners.
