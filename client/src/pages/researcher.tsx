@@ -198,40 +198,45 @@ function DetectionAnimation() {
             <div className="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
             <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
           </div>
-          <span className="text-[10px] text-gray-400 mx-auto">yourstore.com</span>
+          <span className="text-[10px] text-gray-400 mx-auto">Grunt Dashboard</span>
         </div>
-        <div className="relative p-6 h-[220px] bg-white">
-          <div className="flex gap-4 mb-4">
-            <div className="w-16 h-16 rounded-lg bg-gray-100 flex items-center justify-center">
-              <ShoppingCart className="w-5 h-5 text-gray-300" />
-            </div>
-            <div className="flex-1 space-y-2">
-              <div className="h-3 bg-gray-100 rounded w-3/4"></div>
-              <div className="h-2.5 bg-gray-50 rounded w-1/2"></div>
-              <div className="h-2.5 bg-gray-50 rounded w-2/3"></div>
+        <div className="p-5">
+          <div className="flex items-center justify-between mb-4">
+            <span className="text-[11px] font-medium text-gray-700">Visitor Behavior — Last 7 days</span>
+            <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-200/60 rounded-full px-2 py-0.5 animate-fade-in-delayed">
+              <AlertCircle className="w-2.5 h-2.5 text-amber-500" />
+              <span className="text-[8px] text-amber-600 font-medium">Pattern detected</span>
             </div>
           </div>
-          <div className="flex gap-3 mb-3">
-            <div className="h-14 flex-1 rounded-lg bg-gray-50 border border-gray-100"></div>
-            <div className="h-14 flex-1 rounded-lg bg-gray-50 border border-gray-100"></div>
-            <div className="h-14 flex-1 rounded-lg bg-gray-50 border border-gray-100"></div>
+          <div className="grid grid-cols-4 gap-3 mb-4">
+            <div className="bg-gray-50 rounded-lg p-3 text-center">
+              <p className="text-lg font-semibold text-gray-900">4.2</p>
+              <p className="text-[9px] text-gray-400">Avg pages / session</p>
+            </div>
+            <div className="bg-gray-50 rounded-lg p-3 text-center">
+              <p className="text-lg font-semibold text-red-500">73%</p>
+              <p className="text-[9px] text-gray-400">Leave without buying</p>
+            </div>
+            <div className="bg-gray-50 rounded-lg p-3 text-center">
+              <p className="text-lg font-semibold text-amber-500">2.8x</p>
+              <p className="text-[9px] text-gray-400">Revisits same pages</p>
+            </div>
+            <div className="bg-gray-50 rounded-lg p-3 text-center">
+              <p className="text-lg font-semibold text-gray-900">38s</p>
+              <p className="text-[9px] text-gray-400">Avg time before exit</p>
+            </div>
           </div>
-          <div className="space-y-1.5">
-            <div className="h-2 bg-gray-100 rounded w-full"></div>
-            <div className="h-2 bg-gray-50 rounded w-4/5"></div>
-          </div>
-
-          <div className="absolute animate-confused-cursor" style={{ top: '40%', left: '30%' }}>
-            <MousePointer2 className="w-4 h-4 text-gray-800 drop-shadow-sm" />
-          </div>
-
-          <div className="absolute bottom-3 right-3 flex items-center gap-1.5 bg-amber-50 border border-amber-200/60 rounded-full px-2.5 py-1 animate-fade-in-delayed">
-            <AlertCircle className="w-3 h-3 text-amber-500" />
-            <span className="text-[9px] text-amber-600 font-medium">Lost behavior detected</span>
+          <div className="bg-amber-50/50 border border-amber-100 rounded-lg p-3">
+            <div className="flex items-start gap-2">
+              <Eye className="w-3.5 h-3.5 text-amber-500 mt-0.5 flex-shrink-0" />
+              <div>
+                <p className="text-[10px] font-medium text-gray-700">Grunt's observation</p>
+                <p className="text-[10px] text-gray-500 mt-0.5">Visitors are browsing many products but not converting. High page revisits suggest they can't find what fits their need. Deploying Researcher to confirm.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <p className="text-center text-xs text-gray-400 mt-3">Grunt watches scroll patterns, click paths, and hesitation signals</p>
     </div>
   );
 }
