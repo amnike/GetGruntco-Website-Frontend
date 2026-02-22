@@ -6,6 +6,8 @@ import { Eye, Brain, MessageCircle, Sparkles, Star, ShoppingCart, ArrowDown, Arr
 import { SiShopify, SiWordpress, SiSquarespace, SiWix, SiWebflow, SiMagento, SiBigcommerce, SiWoo } from "react-icons/si";
 import frankBodyImg from "@assets/image_1771738859935.png";
 
+const detectionImg: string | null = null;
+
 const platformLogos = [
   { name: "Shopify", Icon: SiShopify, color: "#7AB55C" },
   { name: "WordPress", Icon: SiWordpress, color: "#21759B" },
@@ -191,52 +193,56 @@ function LiveDemo() {
 function DetectionAnimation() {
   return (
     <div className="max-w-3xl mx-auto mb-16">
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none">
-        <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
-          <div className="flex gap-1">
-            <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
-            <div className="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
-            <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+      {detectionImg ? (
+        <img src={detectionImg} alt="Grunt detection dashboard" className="w-full rounded-2xl border border-gray-200 shadow-sm select-none pointer-events-none" draggable={false} />
+      ) : (
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none">
+          <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
+            <div className="flex gap-1">
+              <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+            </div>
+            <span className="text-[10px] text-gray-400 mx-auto">Grunt Dashboard</span>
           </div>
-          <span className="text-[10px] text-gray-400 mx-auto">Grunt Dashboard</span>
-        </div>
-        <div className="p-5">
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-[11px] font-medium text-gray-700">145 users flagged — Last 7 days</span>
-            <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-200/60 rounded-full px-2 py-0.5">
-              <AlertCircle className="w-2.5 h-2.5 text-amber-500" />
-              <span className="text-[8px] text-amber-600 font-medium">Pattern detected</span>
+          <div className="p-5">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-[11px] font-medium text-gray-700">145 users flagged — Last 7 days</span>
+              <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-200/60 rounded-full px-2 py-0.5">
+                <AlertCircle className="w-2.5 h-2.5 text-amber-500" />
+                <span className="text-[8px] text-amber-600 font-medium">Pattern detected</span>
+              </div>
             </div>
-          </div>
-          <div className="grid grid-cols-4 gap-3 mb-4">
-            <div className="bg-gray-50 rounded-lg p-3 text-center">
-              <p className="text-lg font-semibold text-gray-900">6</p>
-              <p className="text-[9px] text-gray-400">Pages visited / user</p>
+            <div className="grid grid-cols-4 gap-3 mb-4">
+              <div className="bg-gray-50 rounded-lg p-3 text-center">
+                <p className="text-lg font-semibold text-gray-900">6</p>
+                <p className="text-[9px] text-gray-400">Pages visited / user</p>
+              </div>
+              <div className="bg-gray-50 rounded-lg p-3 text-center">
+                <p className="text-lg font-semibold text-amber-500">3x</p>
+                <p className="text-[9px] text-gray-400">Same page revisits / user</p>
+              </div>
+              <div className="bg-gray-50 rounded-lg p-3 text-center">
+                <p className="text-lg font-semibold text-amber-500">12</p>
+                <p className="text-[9px] text-gray-400">Scroll reversals / user</p>
+              </div>
+              <div className="bg-gray-50 rounded-lg p-3 text-center">
+                <p className="text-lg font-semibold text-red-400">0</p>
+                <p className="text-[9px] text-gray-400">Added to cart / user</p>
+              </div>
             </div>
-            <div className="bg-gray-50 rounded-lg p-3 text-center">
-              <p className="text-lg font-semibold text-amber-500">3x</p>
-              <p className="text-[9px] text-gray-400">Same page revisits / user</p>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-3 text-center">
-              <p className="text-lg font-semibold text-amber-500">12</p>
-              <p className="text-[9px] text-gray-400">Scroll reversals / user</p>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-3 text-center">
-              <p className="text-lg font-semibold text-red-400">0</p>
-              <p className="text-[9px] text-gray-400">Added to cart / user</p>
-            </div>
-          </div>
-          <div className="bg-amber-50/50 border border-amber-100 rounded-lg p-3">
-            <div className="flex items-start gap-2">
-              <Eye className="w-3.5 h-3.5 text-amber-500 mt-0.5 flex-shrink-0" />
-              <div>
-                <p className="text-[10px] font-medium text-gray-700">Grunt's observation</p>
-                <p className="text-[10px] text-gray-500 mt-0.5">Visitors are browsing many products but not converting. High page revisits suggest they can't find what fits their need. Deploying Researcher to confirm.</p>
+            <div className="bg-amber-50/50 border border-amber-100 rounded-lg p-3">
+              <div className="flex items-start gap-2">
+                <Eye className="w-3.5 h-3.5 text-amber-500 mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-[10px] font-medium text-gray-700">Grunt's observation</p>
+                  <p className="text-[10px] text-gray-500 mt-0.5">Visitors are browsing many products but not converting. High page revisits suggest they can't find what fits their need. Deploying Researcher to confirm.</p>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
