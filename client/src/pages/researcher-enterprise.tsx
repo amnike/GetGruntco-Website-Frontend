@@ -147,7 +147,7 @@ export default function ResearcherEnterprise() {
             <div>
               <span className="inline-block text-xs font-medium uppercase tracking-widest text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-3">Zone-Level Intelligence</span>
               <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 mb-4">
-                See where shoppers spend time — and where they don't
+                Expose High-Traffic Zones That Underperform Revenue
               </h2>
               <p className="text-sm text-gray-500 leading-relaxed mb-4">
                 Real-time dwell-time heatmaps across every zone in your store. Identify high-traffic areas that underconvert, dead zones with untapped potential, and peak-hour bottlenecks — all without manual observation.
