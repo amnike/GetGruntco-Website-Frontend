@@ -141,9 +141,9 @@ export default function ResearcherEnterprise() {
                     <div className="absolute inset-0" />
                   </div>
                   <div className="flex items-center gap-3 py-2.5 justify-center">
-                    <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-red-400/70" /><span className="text-[8px] text-gray-500">High traffic</span></div>
-                    <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-amber-300/50" /><span className="text-[8px] text-gray-500">Medium</span></div>
-                    <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-blue-300/40" /><span className="text-[8px] text-gray-500">Low traffic</span></div>
+                    <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-red-500" /><span className="text-[8px] text-gray-500">High traffic</span></div>
+                    <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-red-200" /><span className="text-[8px] text-gray-500">Medium</span></div>
+                    <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-blue-400" /><span className="text-[8px] text-gray-500">Low traffic</span></div>
                   </div>
                 </div>
               </div>
