@@ -518,6 +518,46 @@ export default function ResearcherPage() {
         </div>
       </section>
 
+      <section className="py-16 lg:py-24 bg-white">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-10">
+            Frequently asked questions
+          </h2>
+          <div className="divide-y divide-gray-200">
+            {[
+              {
+                q: "Will Researcher annoy my visitors?",
+                a: "No. Researcher only appears when it detects exit intent — like a cursor moving toward the browser close button or prolonged inactivity. It asks one short question and disappears. Most visitors don't even realize it's there unless they're about to leave."
+              },
+              {
+                q: "Does it slow down my website?",
+                a: "Not at all. Researcher loads asynchronously and weighs less than 5KB. It has zero impact on your page speed or Core Web Vitals scores."
+              },
+              {
+                q: "Do I need a developer to set it up?",
+                a: "No. You paste one line of code into your site — or use our native integrations with Shopify, WordPress, Webflow, and others. Setup takes under 2 minutes."
+              },
+              {
+                q: "How does Grunt deploy fixes without a developer?",
+                a: "Grunt's AI writes the actual code change — whether it's adding a navigation tab, moving a section, or restructuring a page. You review and approve the change before it goes live. Nothing ships without your say-so."
+              },
+              {
+                q: "What kind of results can I expect?",
+                a: "It depends on your site and traffic, but our early partners have seen 15–25% lifts in revenue per visit within the first few weeks. Researcher identifies problems you didn't know existed — that's where the biggest gains hide."
+              },
+            ].map((faq, i) => (
+              <details key={i} className="group py-4">
+                <summary className="flex items-center justify-between cursor-pointer list-none">
+                  <span className="text-sm font-medium text-gray-900 pr-4">{faq.q}</span>
+                  <ArrowDown className="w-4 h-4 text-gray-400 flex-shrink-0 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="text-sm text-gray-500 mt-3 leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="py-16 lg:py-20 bg-gray-900 text-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
