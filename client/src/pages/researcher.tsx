@@ -317,20 +317,32 @@ function Resolution() {
   return (
     <div className="space-y-10">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-        <div className="space-y-4 order-2 lg:order-1">
+        <div className="space-y-5 order-2 lg:order-1">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
             <span className="text-xs font-medium text-emerald-700">Fix deployed</span>
           </div>
-          <h3 className="font-serif text-xl sm:text-2xl text-gray-900">
-            Grunt added "Shop By Concern" to the menu
-          </h3>
           <p className="text-sm text-gray-500 leading-relaxed">
-            Visitors couldn't figure out which product was right for them. So Grunt added a clear navigation tab — "Shop By Concerns" — letting users browse by what they actually care about: Anti-Aging, Acne, Pregnancy & Post Natal, and more.
+            Grunt added a "Shop By Concern" tab so visitors could browse by need — Anti-Aging, Acne, Pregnancy & Post Natal — instead of guessing which product to pick.
           </p>
-          <p className="text-sm text-gray-500 leading-relaxed">
-            Instead of scrolling through dozens of products, visitors now land exactly where they need to be. The confusion disappeared.
-          </p>
+          <div className="grid grid-cols-2 gap-4 pt-1">
+            <div>
+              <p className="text-2xl font-bold text-emerald-700">+23%</p>
+              <p className="text-xs text-gray-500">Revenue per visit</p>
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-blue-700">+18%</p>
+              <p className="text-xs text-gray-500">Add-to-cart rate</p>
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-amber-700">−31%</p>
+              <p className="text-xs text-gray-500">Bounce rate</p>
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-purple-700">+14%</p>
+              <p className="text-xs text-gray-500">Conversion rate</p>
+            </div>
+          </div>
         </div>
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none order-1 lg:order-2">
           <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
