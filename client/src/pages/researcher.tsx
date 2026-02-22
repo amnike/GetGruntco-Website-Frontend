@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
@@ -355,6 +355,51 @@ function Resolution() {
   );
 }
 
+const faqs = [
+  {
+    q: "Will Researcher annoy my visitors?",
+    a: "No. Researcher only appears when it detects signals like confusion, frustration, or exit intent — things like repeated scrolling, bouncing between pages, or a cursor moving to close the tab. It asks one short question and disappears. Visitors barely notice it's there."
+  },
+  {
+    q: "Does it slow down my website?",
+    a: "Not at all. Researcher loads asynchronously and weighs less than 5KB. It has zero impact on your page speed or Core Web Vitals scores."
+  },
+  {
+    q: "Do I need a developer to set it up?",
+    a: "No. You paste one line of code into your site — or use our native integrations with Shopify, WordPress, Webflow, and others. Setup takes under 2 minutes."
+  },
+  {
+    q: "How does Grunt deploy fixes without a developer?",
+    a: "Grunt's AI writes the actual code change — whether it's adding a navigation tab, moving a section, or restructuring a page. You review and approve the change before it goes live. Nothing ships without your say-so."
+  },
+  {
+    q: "What kind of results can I expect?",
+    a: "It depends on your site and traffic, but our early partners have seen 15–25% lifts in revenue per visit within the first few weeks. Researcher identifies problems you didn't know existed — that's where the biggest gains hide."
+  },
+];
+
+function FaqAccordion() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  return (
+    <div className="divide-y divide-gray-200">
+      {faqs.map((faq, i) => (
+        <div key={i} className="py-4">
+          <button
+            onClick={() => setOpenIndex(openIndex === i ? null : i)}
+            className="flex items-center justify-between w-full text-left"
+          >
+            <span className="text-sm font-medium text-gray-900 pr-4">{faq.q}</span>
+            <ArrowDown className={`w-4 h-4 text-gray-400 flex-shrink-0 transition-transform ${openIndex === i ? 'rotate-180' : ''}`} />
+          </button>
+          {openIndex === i && (
+            <p className="text-sm text-gray-500 mt-3 leading-relaxed">{faq.a}</p>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function ResearcherPage() {
   useEffect(() => {
     document.title = "Grunt Researcher — Ask Your Visitors Why They Left";
@@ -523,38 +568,7 @@ export default function ResearcherPage() {
           <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-10">
             Frequently asked questions
           </h2>
-          <div className="divide-y divide-gray-200">
-            {[
-              {
-                q: "Will Researcher annoy my visitors?",
-                a: "No. Researcher only appears when it detects signals like confusion, frustration, or exit intent — things like repeated scrolling, bouncing between pages, or a cursor moving to close the tab. It asks one short question and disappears. Visitors barely notice it's there."
-              },
-              {
-                q: "Does it slow down my website?",
-                a: "Not at all. Researcher loads asynchronously and weighs less than 5KB. It has zero impact on your page speed or Core Web Vitals scores."
-              },
-              {
-                q: "Do I need a developer to set it up?",
-                a: "No. You paste one line of code into your site — or use our native integrations with Shopify, WordPress, Webflow, and others. Setup takes under 2 minutes."
-              },
-              {
-                q: "How does Grunt deploy fixes without a developer?",
-                a: "Grunt's AI writes the actual code change — whether it's adding a navigation tab, moving a section, or restructuring a page. You review and approve the change before it goes live. Nothing ships without your say-so."
-              },
-              {
-                q: "What kind of results can I expect?",
-                a: "It depends on your site and traffic, but our early partners have seen 15–25% lifts in revenue per visit within the first few weeks. Researcher identifies problems you didn't know existed — that's where the biggest gains hide."
-              },
-            ].map((faq, i) => (
-              <details key={i} className="group py-4">
-                <summary className="flex items-center justify-between cursor-pointer list-none">
-                  <span className="text-sm font-medium text-gray-900 pr-4">{faq.q}</span>
-                  <ArrowDown className="w-4 h-4 text-gray-400 flex-shrink-0 transition-transform group-open:rotate-180" />
-                </summary>
-                <p className="text-sm text-gray-500 mt-3 leading-relaxed">{faq.a}</p>
-              </details>
-            ))}
-          </div>
+          <FaqAccordion />
         </div>
       </section>
 
