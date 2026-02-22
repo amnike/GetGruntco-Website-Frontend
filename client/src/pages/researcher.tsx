@@ -280,10 +280,10 @@ export default function ResearcherPage() {
       <section className="pt-32 pb-12 lg:pt-40 lg:pb-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-gray-900 tracking-tight leading-tight mb-5" style={{ fontFamily: 'Georgia, serif' }}>
-            Stop guessing why<br />visitors leave
+            Talking to customers<br />is hard
           </h1>
-          <p className="text-lg text-gray-500 max-w-lg mx-auto mb-8">
-            Grunt watches what visitors do, asks them one question, and fixes your store automatically.
+          <p className="text-lg text-gray-500 max-w-xl mx-auto mb-8">
+            Grunt Researcher talks to your customers to understand their concerns without interrupting user experience.
           </p>
           <Button
             onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
