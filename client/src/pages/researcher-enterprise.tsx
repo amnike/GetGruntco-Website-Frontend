@@ -120,8 +120,8 @@ export default function ResearcherEnterprise() {
             <span className="text-[9px] font-semibold bg-amber-200 text-amber-800 px-1.5 py-0.5 rounded-full leading-none normal-case tracking-normal">Coming Soon</span>
           </span>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight mb-5">
-            <span className="text-gray-900">Your cameras,</span><br />
-            <span className="text-gray-400 italic">smarter</span>
+            <span className="text-gray-900">Turn every shelf</span><br />
+            <span className="text-gray-400 italic">into a profit driver</span>
           </h1>
           <p className="text-lg text-gray-500 max-w-xl mx-auto mb-8">
             Continuous shopper behavior analysis across every camera feed — delivering planogram recommendations, dwell-time insights, and conversion data directly to your merchandising team.
