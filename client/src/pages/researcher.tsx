@@ -100,17 +100,17 @@ function LiveDemo() {
           <ArrowDown className={`w-5 h-5 transition-all duration-500 ${step >= 2 ? 'text-gray-900' : 'text-gray-200'}`} />
         </div>
 
-        <div className={`bg-white rounded-2xl border transition-all duration-500 shadow-sm overflow-hidden ${step >= 2 ? 'border-gray-200' : 'border-gray-100 opacity-30'}`}>
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
           <div className="border-b border-gray-100 px-4 py-3 flex items-center gap-2">
             <div className="w-5 h-5 rounded bg-gray-900 flex items-center justify-center">
               <Brain className="w-3 h-3 text-white" />
             </div>
             <span className="text-xs font-semibold text-gray-900">Grunt Report</span>
-            {step >= 3 && <span className="text-[9px] px-1.5 py-0.5 bg-emerald-100 text-emerald-700 rounded-full font-medium ml-auto">Ready</span>}
+            <span className="text-[9px] px-1.5 py-0.5 bg-emerald-100 text-emerald-700 rounded-full font-medium ml-auto">Live</span>
           </div>
           <div className="p-4 space-y-3">
 
-            <div className={`transition-all duration-500 ${step >= 2 ? 'opacity-100' : 'opacity-0'}`}>
+            <div>
               <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-1.5">What visitors said</p>
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between bg-gray-50 rounded-lg px-3 py-2">
@@ -128,7 +128,7 @@ function LiveDemo() {
               </div>
             </div>
 
-            <div className={`transition-all duration-500 ${step >= 2 ? 'opacity-100' : 'opacity-0'}`}>
+            <div>
               <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-1.5">What Grunt observed</p>
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-[11px] text-gray-600">
@@ -146,7 +146,7 @@ function LiveDemo() {
               </div>
             </div>
 
-            <div className={`transition-all duration-700 ${step >= 3 ? 'opacity-100' : 'opacity-0'}`}>
+            <div>
               <div className="border-t border-gray-100 pt-3">
                 <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-1.5">Recommended change</p>
                 <div className="bg-emerald-50 rounded-lg p-3 border border-emerald-100">
