@@ -366,7 +366,7 @@ const faqs = [
   },
   {
     q: "Is Researcher a chatbot?",
-    a: "No — and that's the point. Chatbots sit in a corner waiting for visitors to ask for help. Most people never click them. Researcher is the opposite: it watches behavior silently, detects when someone is struggling, and asks one targeted question at exactly the right moment. There's no chat window, no back-and-forth conversation, no \"How can I help you today?\" It's a single, smart question that gets a real answer — then disappears."
+    a: "No. Researcher is a research assistant that asks your visitors directly why they're not buying, compares their answer to their actual behavior, figures out what needs to change, and deploys the fix. Think of it as A/B testing — except instead of guessing what to test, your customers tell you exactly what's wrong."
   },
   {
     q: "Will Researcher annoy my visitors?",
