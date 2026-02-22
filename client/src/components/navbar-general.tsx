@@ -11,12 +11,12 @@ interface NavbarProps {
 }
 
 const featuresLinks = [
-  { href: "/how-it-works", label: "How It Works", desc: "See the full workflow from detection to fix" },
+  { href: "/how-it-works", label: "How It Works", desc: "See how Grunt turns visitors into paying customers" },
 ];
 
 const whyBetterLinks = [
-  { href: "/why-grunt", label: "Why Grunt", desc: "What makes Grunt different from other tools" },
-  { href: "/the-difference", label: "The Difference", desc: "Compare before and after Grunt" },
+  { href: "/why-grunt", label: "Why Grunt", desc: "Why businesses choose Grunt over everything else" },
+  { href: "/the-difference", label: "The Difference", desc: "See what changes when Grunt is on your site" },
 ];
 
 export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegrations }: NavbarProps) {
