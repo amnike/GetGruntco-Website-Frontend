@@ -182,10 +182,14 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                         <span className="text-[9px] font-semibold bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full leading-none">Coming Soon</span>
                       </span>
                       <div className="mt-3 space-y-1">
-                        <div className="py-2">
-                          <span className="block text-sm font-semibold text-gray-900">Enterprise Solution</span>
+                        <Link
+                          href="/researcher/enterprise"
+                          onClick={() => setIsResearcherOpen(false)}
+                          className="block py-2 group"
+                        >
+                          <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">Enterprise Solution</span>
                           <span className="block text-xs text-gray-500 mt-0.5">Deploy Grunt Researcher in your storefront to understand customers and increase sales</span>
-                        </div>
+                        </Link>
                         <a
                           href="https://app.getgrunt.co/sign-up"
                           onClick={() => setIsResearcherOpen(false)}
@@ -329,10 +333,10 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     <span className="text-[9px] font-semibold bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full leading-none">Coming Soon</span>
                   </span>
                   <div className="mt-2 space-y-1">
-                    <div className="py-2">
+                    <Link href="/researcher/enterprise" className="block py-2" onClick={() => setIsMobileMenuOpen(false)}>
                       <span className="text-lg font-medium text-gray-700">Enterprise Solution</span>
                       <span className="block text-sm text-gray-400 mt-0.5">Deploy Researcher in your storefront to increase sales</span>
-                    </div>
+                    </Link>
                     <a href="https://app.getgrunt.co/sign-up" className="block py-2" onClick={() => setIsMobileMenuOpen(false)}>
                       <span className="text-lg font-medium text-gray-700">Book a Demo</span>
                       <span className="block text-sm text-gray-400 mt-0.5">Talk to our team about your retail needs</span>
