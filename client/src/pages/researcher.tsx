@@ -93,14 +93,21 @@ function LiveDemo() {
           </div>
         </div>
 
-        <div className="hidden lg:flex flex-col items-center gap-2 pt-44">
-          <ArrowRight className={`w-5 h-5 transition-all duration-500 ${step >= 2 ? 'text-gray-900' : 'text-gray-200'}`} />
+        <div className="hidden lg:flex flex-col items-center pt-44">
+          <svg width="60" height="20" viewBox="0 0 60 20" fill="none" className="overflow-visible">
+            <line x1="0" y1="10" x2="50" y2="10" stroke="#1f2937" strokeWidth="2" strokeDasharray="6 4" className="animate-dash-flow" />
+            <polygon points="50,4 60,10 50,16" fill="#1f2937" />
+          </svg>
         </div>
-        <div className="flex lg:hidden justify-center">
-          <ArrowDown className={`w-5 h-5 transition-all duration-500 ${step >= 2 ? 'text-gray-900' : 'text-gray-200'}`} />
+        <div className="flex lg:hidden justify-center py-2">
+          <svg width="20" height="40" viewBox="0 0 20 40" fill="none" className="overflow-visible">
+            <line x1="10" y1="0" x2="10" y2="30" stroke="#1f2937" strokeWidth="2" strokeDasharray="6 4" className="animate-dash-flow-down" />
+            <polygon points="4,30 10,40 16,30" fill="#1f2937" />
+          </svg>
         </div>
 
-        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+        <div className="rounded-2xl relative shadow-sm animated-dash-border">
+          <div className="bg-white rounded-2xl relative" style={{ zIndex: 2 }}>
           <div className="border-b border-gray-100 px-4 py-3 flex items-center gap-2">
             <div className="w-5 h-5 rounded bg-gray-900 flex items-center justify-center">
               <Brain className="w-3 h-3 text-white" />
@@ -162,6 +169,7 @@ function LiveDemo() {
               </div>
             </div>
 
+          </div>
           </div>
         </div>
       </div>
