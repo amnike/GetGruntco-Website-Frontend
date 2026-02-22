@@ -220,8 +220,8 @@
 }
 
 .animated-dash-border {
-  background: white;
   position: relative;
+  padding: 3px;
 }
 
 .animated-dash-border::before {
@@ -229,27 +229,28 @@
   position: absolute;
   inset: 0;
   border-radius: 16px;
-  padding: 2px;
-  background: repeating-linear-gradient(
-    90deg,
-    #9ca3af 0,
-    #9ca3af 8px,
-    transparent 8px,
-    transparent 14px
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: rotateDash 3s linear infinite;
+  border: 2.5px dashed #374151;
+  animation: dashRotate 12s linear infinite;
   z-index: 1;
 }
 
-@keyframes rotateDash {
-  0% { background-position: 0 0; }
-  100% { background-position: 28px 0; }
+.animated-dash-border-sm {
+  position: relative;
+  padding: 3px;
+}
+
+.animated-dash-border-sm::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  border: 2px dashed #374151;
+  animation: dashRotate 12s linear infinite;
+  z-index: 1;
+}
+
+@keyframes dashRotate {
+  0% { stroke-dashoffset: 0; border-color: #374151; }
+  50% { border-color: #6b7280; }
+  100% { stroke-dashoffset: 100; border-color: #374151; }
 }

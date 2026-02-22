@@ -75,17 +75,19 @@ function LiveDemo() {
             <div className={`absolute bottom-3 left-3 right-3 transition-all duration-500 ${
               step >= 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}>
-              <div className="bg-white/95 backdrop-blur-sm rounded-lg border border-gray-200 p-2.5 shadow-sm">
-                <div className="flex items-start gap-2">
-                  <div className="w-4 h-4 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Sparkles className="w-2 h-2 text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-[10px] text-gray-700 mb-1.5">What's holding you back?</p>
-                    <div className={`text-[9px] px-2 py-1 rounded border transition-all mb-1 ${
-                      step >= 2 ? 'bg-gray-900 text-white border-gray-900' : 'bg-white border-gray-200 text-gray-500'
-                    }`}>Not sure the price is worth it</div>
-                    <div className="text-[9px] px-2 py-1 rounded border bg-white border-gray-200 text-gray-500">Want more reviews first</div>
+              <div className="animated-dash-border-sm rounded-lg">
+                <div className="bg-white rounded-lg p-2.5 relative" style={{ zIndex: 2 }}>
+                  <div className="flex items-start gap-2">
+                    <div className="w-4 h-4 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Sparkles className="w-2 h-2 text-white" />
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-[10px] text-gray-700 mb-1.5">What's holding you back?</p>
+                      <div className={`text-[9px] px-2 py-1 rounded border transition-all mb-1 ${
+                        step >= 2 ? 'bg-gray-900 text-white border-gray-900' : 'bg-white border-gray-200 text-gray-500'
+                      }`}>Not sure the price is worth it</div>
+                      <div className="text-[9px] px-2 py-1 rounded border bg-white border-gray-200 text-gray-500">Want more reviews first</div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -94,15 +96,17 @@ function LiveDemo() {
         </div>
 
         <div className="hidden lg:flex flex-col items-center pt-44">
-          <svg width="60" height="20" viewBox="0 0 60 20" fill="none" className="overflow-visible">
-            <line x1="0" y1="10" x2="50" y2="10" stroke="#1f2937" strokeWidth="2" strokeDasharray="6 4" className="animate-dash-flow" />
-            <polygon points="50,4 60,10 50,16" fill="#1f2937" />
+          <svg width="80" height="24" viewBox="0 0 80 24" fill="none" className="overflow-visible">
+            <circle cx="8" cy="12" r="5" fill="#1f2937" />
+            <line x1="16" y1="12" x2="60" y2="12" stroke="#1f2937" strokeWidth="2" strokeDasharray="6 4" className="animate-dash-flow" />
+            <polygon points="60,6 72,12 60,18" fill="#1f2937" />
           </svg>
         </div>
         <div className="flex lg:hidden justify-center py-2">
-          <svg width="20" height="40" viewBox="0 0 20 40" fill="none" className="overflow-visible">
-            <line x1="10" y1="0" x2="10" y2="30" stroke="#1f2937" strokeWidth="2" strokeDasharray="6 4" className="animate-dash-flow-down" />
-            <polygon points="4,30 10,40 16,30" fill="#1f2937" />
+          <svg width="24" height="60" viewBox="0 0 24 60" fill="none" className="overflow-visible">
+            <circle cx="12" cy="8" r="5" fill="#1f2937" />
+            <line x1="12" y1="16" x2="12" y2="44" stroke="#1f2937" strokeWidth="2" strokeDasharray="6 4" className="animate-dash-flow-down" />
+            <polygon points="6,44 12,56 18,44" fill="#1f2937" />
           </svg>
         </div>
 
