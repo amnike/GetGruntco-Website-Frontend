@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { ChevronRight, Menu, X } from "lucide-react";
+import { ChevronRight, ChevronDown, Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import brandMark from "@/assets/ui-element.png";
 
 interface NavbarProps {
@@ -10,9 +10,18 @@ interface NavbarProps {
   onScrollToIntegrations?: () => void;
 }
 
+const productLinks = [
+  { href: "/how-it-works", label: "How It Works", desc: "See the full workflow from detection to fix" },
+  { href: "/why-grunt", label: "Why Grunt", desc: "What makes Grunt different from other tools" },
+  { href: "/the-difference", label: "The Difference", desc: "Compare before and after Grunt" },
+];
+
 export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegrations }: NavbarProps) {
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isProductOpen, setIsProductOpen] = useState(false);
+  const [isMobileProductOpen, setIsMobileProductOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -23,13 +32,15 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
     return () => { document.body.style.overflow = ''; };
   }, [isMobileMenuOpen]);
 
-  const handleDemoClick = () => {
-    if (location === '/') {
-      onScrollToDemo?.();
-    } else {
-      window.location.href = '/#demo-section';
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsProductOpen(false);
+      }
     }
-  };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <header className="bg-white shadow-sm fixed top-0 left-0 right-0 z-50">
@@ -47,27 +58,40 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
           </div>
           
           <div className="hidden md:flex items-center space-x-6">
-            {/* Overview */}
-            <Link href="/" className="text-gray-700 hover:text-gray-900 font-medium">
-              Overview
+            <div ref={dropdownRef} className="relative">
+              <button
+                onClick={() => setIsProductOpen(!isProductOpen)}
+                className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium"
+              >
+                The Product
+                <ChevronDown className={`w-4 h-4 transition-transform ${isProductOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {isProductOpen && (
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[320px] bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50">
+                  {productLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setIsProductOpen(false)}
+                      className="block px-5 py-3 hover:bg-gray-50 transition-colors"
+                    >
+                      <span className="block text-sm font-semibold text-gray-900">{item.label}</span>
+                      <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <Link href="/researcher" className="text-gray-700 hover:text-gray-900 font-medium">
+              Researcher
             </Link>
 
-            {/* Why Grunt */}
-            <Link href="/why-grunt" className="text-gray-700 hover:text-gray-900 font-medium">
-              Why Grunt
-            </Link>
-
-            {/* How It Works */}
-            <Link href="/how-it-works" className="text-gray-700 hover:text-gray-900 font-medium">
-              How It Works
-            </Link>
-
-            {/* Case Studies */}
             <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
               Case Studies
             </Link>
 
-            {/* Free Tools */}
             <Link href="/tools" className="text-gray-700 hover:text-gray-900 font-medium">
               Free Tools
             </Link>
@@ -88,7 +112,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               Login
             </button>
             
-            {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="md:hidden p-2 text-gray-700 hover:text-gray-900"
@@ -99,7 +122,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
         </div>
       </div>
 
-      {/* Mobile Menu - Full Screen Overlay */}
       {isMobileMenuOpen && (
         <div className="md:hidden fixed inset-0 top-0 bg-white z-[100] overflow-y-auto">
           <div className="flex justify-between items-center px-4 sm:px-6 py-4 border-b border-gray-100">
@@ -122,37 +144,40 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
           </div>
 
           <div className="px-6 pt-6 pb-8">
-            {/* Overview */}
+            <div className="border-b border-gray-100">
+              <button
+                onClick={() => setIsMobileProductOpen(!isMobileProductOpen)}
+                className="flex items-center justify-between w-full py-4"
+              >
+                <span className="text-2xl font-semibold text-gray-900">The Product</span>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileProductOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {isMobileProductOpen && (
+                <div className="pb-3 pl-4 space-y-1">
+                  {productLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="block py-3"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      <span className="text-lg font-medium text-gray-700">{item.label}</span>
+                      <span className="block text-sm text-gray-400 mt-0.5">{item.desc}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <Link 
-              href="/" 
+              href="/researcher" 
               className="flex items-center justify-between py-4 border-b border-gray-100"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <span className="text-2xl font-semibold text-gray-900">Overview</span>
+              <span className="text-2xl font-semibold text-gray-900">Researcher</span>
               <ChevronRight className="w-5 h-5 text-gray-400" />
             </Link>
 
-            {/* Why Grunt */}
-            <Link 
-              href="/why-grunt" 
-              className="flex items-center justify-between py-4 border-b border-gray-100"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <span className="text-2xl font-semibold text-gray-900">Why Grunt</span>
-              <ChevronRight className="w-5 h-5 text-gray-400" />
-            </Link>
-
-            {/* How It Works */}
-            <Link 
-              href="/how-it-works" 
-              className="flex items-center justify-between py-4 border-b border-gray-100"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <span className="text-2xl font-semibold text-gray-900">How It Works</span>
-              <ChevronRight className="w-5 h-5 text-gray-400" />
-            </Link>
-
-            {/* Case Studies */}
             <Link 
               href="/case-studies" 
               className="flex items-center justify-between py-4 border-b border-gray-100"
@@ -162,7 +187,15 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               <ChevronRight className="w-5 h-5 text-gray-400" />
             </Link>
 
-            {/* Bottom CTA Buttons */}
+            <Link 
+              href="/tools" 
+              className="flex items-center justify-between py-4 border-b border-gray-100"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <span className="text-2xl font-semibold text-gray-900">Free Tools</span>
+              <ChevronRight className="w-5 h-5 text-gray-400" />
+            </Link>
+
             <div className="mt-8 space-y-3">
               <button
                 onClick={() => { window.location.href = 'https://app.getgrunt.co/'; setIsMobileMenuOpen(false); }}
