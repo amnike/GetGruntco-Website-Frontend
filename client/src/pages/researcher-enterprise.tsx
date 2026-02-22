@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { BarChart3, Users, ArrowDown, Brain, CheckCircle2, Store } from "lucide-react";
 import storeCameraImg from "@/assets/images/store-camera-ai.png";
 import heatmapContentImg from "@assets/CleanShot_2026-02-22_at_10.14.49@2x_1771748109535.png";
+import journeyContentImg from "@assets/CleanShot_2026-02-22_at_10.31.56@2x_1771749129210.png";
 
 function CameraViewMockup() {
   return (
@@ -198,46 +199,16 @@ export default function ResearcherEnterprise() {
                 </div>
                 <span className="text-[10px] text-gray-400 mx-auto">Researcher — Journey Analysis</span>
               </div>
-              <div className="p-4 bg-gray-50">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-semibold text-gray-800">Shopper Journey Flow</span>
-                  <div className="flex items-center gap-1 bg-white border border-gray-200 rounded-md px-2 py-0.5">
-                    <Users className="w-3 h-3 text-gray-400" />
-                    <span className="text-[9px] text-gray-600">Family</span>
-                    <ArrowDown className="w-2.5 h-2.5 text-gray-400" />
-                  </div>
-                </div>
-                <div className="bg-white rounded-lg border border-gray-200 p-4">
-                  <div className="space-y-3">
-                    {[
-                      { label: "Entrance", next: "Produce", pct: "100%", color: "bg-blue-500" },
-                      { label: "Produce", next: "Snacks", pct: "87%", color: "bg-indigo-500" },
-                      { label: "Snacks", next: "Baby", pct: "73%", color: "bg-purple-500" },
-                      { label: "Baby", next: "Checkout", pct: "61%", color: "bg-violet-500" },
-                      { label: "Checkout", next: "", pct: "52%", color: "bg-pink-500" },
-                    ].map((step, i) => (
-                      <div key={i} className="flex items-center gap-2">
-                        <div className={`h-2 rounded-full ${step.color}`} style={{ width: step.pct }} />
-                        <span className="text-[9px] text-gray-600 font-medium whitespace-nowrap w-14">{step.label}</span>
-                        <span className="text-[9px] text-gray-400 ml-auto">{step.pct}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-4 grid grid-cols-2 gap-2">
-                    <div className="bg-gray-50 rounded-md p-2 text-center">
-                      <p className="text-[8px] text-gray-400">Conversion</p>
-                      <p className="text-sm font-bold text-gray-900">30.8%</p>
-                    </div>
-                    <div className="bg-gray-50 rounded-md p-2 text-center">
-                      <p className="text-[8px] text-gray-400">Avg Basket</p>
-                      <p className="text-sm font-bold text-gray-900">$47.20</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 mt-3 justify-center">
-                  <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-blue-500" /><span className="text-[8px] text-gray-500">Family</span></div>
-                  <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-emerald-500" /><span className="text-[8px] text-gray-500">Solo</span></div>
-                  <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-purple-500" /><span className="text-[8px] text-gray-500">Couples</span></div>
+              <div className="bg-gray-50 relative" onContextMenu={(e) => e.preventDefault()}>
+                <div className="relative">
+                  <img
+                    src={journeyContentImg}
+                    alt=""
+                    className="w-full block"
+                    draggable={false}
+                    style={{ WebkitUserDrag: 'none' } as any}
+                  />
+                  <div className="absolute inset-0" />
                 </div>
               </div>
             </div>
