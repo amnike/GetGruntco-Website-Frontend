@@ -23,9 +23,13 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileProductOpen, setIsMobileProductOpen] = useState(false);
+  const [isMobileResearcherOpen, setIsMobileResearcherOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const researcherRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const researcherTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isProductOpen, setIsProductOpen] = useState(false);
+  const [isResearcherOpen, setIsResearcherOpen] = useState(false);
 
   const openDropdown = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -33,6 +37,13 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
   };
   const closeDropdown = () => {
     closeTimer.current = setTimeout(() => setIsProductOpen(false), 150);
+  };
+  const openResearcher = () => {
+    if (researcherTimer.current) clearTimeout(researcherTimer.current);
+    setIsResearcherOpen(true);
+  };
+  const closeResearcher = () => {
+    researcherTimer.current = setTimeout(() => setIsResearcherOpen(false), 150);
   };
 
   useEffect(() => {
@@ -121,10 +132,74 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               )}
             </div>
 
-            <Link href="/researcher" className="text-gray-700 hover:text-gray-900 font-medium flex items-center gap-1.5">
-              Researcher
-              <span className="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full leading-none">New</span>
-            </Link>
+            <div
+              ref={researcherRef}
+              className="relative"
+              onMouseEnter={openResearcher}
+              onMouseLeave={closeResearcher}
+            >
+              <button className="flex items-center gap-1.5 text-gray-700 hover:text-gray-900 font-medium">
+                Researcher
+                <span className="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full leading-none">New</span>
+                <ChevronDown className={`w-4 h-4 transition-transform ${isResearcherOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {isResearcherOpen && (
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[620px]">
+                  <div className="grid grid-cols-2 gap-0 divide-x divide-gray-100 p-6">
+                    <div className="pr-6">
+                      <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">For Online Stores</span>
+                      <div className="mt-3 space-y-1">
+                        <Link
+                          href="/researcher"
+                          onClick={() => setIsResearcherOpen(false)}
+                          className="block py-2 group"
+                        >
+                          <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">How It Works</span>
+                          <span className="block text-xs text-gray-500 mt-0.5">See how Grunt Researcher can help you uplift conversion in seconds</span>
+                        </Link>
+                        <Link
+                          href="/case-study/frank-body"
+                          onClick={() => setIsResearcherOpen(false)}
+                          className="block py-2 group"
+                        >
+                          <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">See Example</span>
+                          <span className="block text-xs text-gray-500 mt-0.5">Real results from Frank Body's online store</span>
+                        </Link>
+                        <a
+                          href="https://app.getgrunt.co/sign-up"
+                          onClick={() => setIsResearcherOpen(false)}
+                          className="block py-2 group"
+                        >
+                          <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">Try Researcher</span>
+                          <span className="block text-xs text-gray-500 mt-0.5">Get started for free — no credit card required</span>
+                        </a>
+                      </div>
+                    </div>
+                    <div className="pl-6">
+                      <span className="text-xs font-medium text-gray-400 uppercase tracking-wider flex items-center gap-2">
+                        For Physical Stores
+                        <span className="text-[9px] font-semibold bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full leading-none">Coming Soon</span>
+                      </span>
+                      <div className="mt-3 space-y-1">
+                        <div className="py-2">
+                          <span className="block text-sm font-semibold text-gray-900">Enterprise Solution</span>
+                          <span className="block text-xs text-gray-500 mt-0.5">Deploy Grunt Researcher in your storefront to understand customers and increase sales</span>
+                        </div>
+                        <a
+                          href="https://app.getgrunt.co/sign-up"
+                          onClick={() => setIsResearcherOpen(false)}
+                          className="block py-2 group"
+                        >
+                          <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">Book a Demo</span>
+                          <span className="block text-xs text-gray-500 mt-0.5">Talk to our team about your retail needs</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
 
             <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
               Customer Stories
@@ -224,14 +299,48 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               )}
             </div>
 
-            <Link 
-              href="/researcher" 
-              className="flex items-center justify-between py-4 border-b border-gray-100"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <span className="text-2xl font-semibold text-gray-900 flex items-center gap-2">Researcher <span className="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full leading-none">New</span></span>
-              <ChevronRight className="w-5 h-5 text-gray-400" />
-            </Link>
+            <div className="border-b border-gray-100">
+              <button
+                onClick={() => setIsMobileResearcherOpen(!isMobileResearcherOpen)}
+                className="flex items-center justify-between w-full py-4"
+              >
+                <span className="text-2xl font-semibold text-gray-900 flex items-center gap-2">Researcher <span className="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full leading-none">New</span></span>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileResearcherOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {isMobileResearcherOpen && (
+                <div className="pb-4 pl-4">
+                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">For Online Stores</span>
+                  <div className="mt-2 space-y-1">
+                    <Link href="/researcher" className="block py-2" onClick={() => setIsMobileMenuOpen(false)}>
+                      <span className="text-lg font-medium text-gray-700">How It Works</span>
+                      <span className="block text-sm text-gray-400 mt-0.5">See how Researcher can help you uplift conversion</span>
+                    </Link>
+                    <Link href="/case-study/frank-body" className="block py-2" onClick={() => setIsMobileMenuOpen(false)}>
+                      <span className="text-lg font-medium text-gray-700">See Example</span>
+                      <span className="block text-sm text-gray-400 mt-0.5">Real results from Frank Body's online store</span>
+                    </Link>
+                    <a href="https://app.getgrunt.co/sign-up" className="block py-2" onClick={() => setIsMobileMenuOpen(false)}>
+                      <span className="text-lg font-medium text-gray-700">Try Researcher</span>
+                      <span className="block text-sm text-gray-400 mt-0.5">Get started for free</span>
+                    </a>
+                  </div>
+                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider mt-4 flex items-center gap-2">
+                    For Physical Stores
+                    <span className="text-[9px] font-semibold bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full leading-none">Coming Soon</span>
+                  </span>
+                  <div className="mt-2 space-y-1">
+                    <div className="py-2">
+                      <span className="text-lg font-medium text-gray-700">Enterprise Solution</span>
+                      <span className="block text-sm text-gray-400 mt-0.5">Deploy Researcher in your storefront to increase sales</span>
+                    </div>
+                    <a href="https://app.getgrunt.co/sign-up" className="block py-2" onClick={() => setIsMobileMenuOpen(false)}>
+                      <span className="text-lg font-medium text-gray-700">Book a Demo</span>
+                      <span className="block text-sm text-gray-400 mt-0.5">Talk to our team about your retail needs</span>
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
 
             <Link 
               href="/case-studies" 
