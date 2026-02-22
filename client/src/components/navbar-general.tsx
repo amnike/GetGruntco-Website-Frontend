@@ -127,7 +127,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             </Link>
 
             <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
-              Case Studies
+              Customer Stories
             </Link>
 
             <Link href="/tools" className="text-gray-700 hover:text-gray-900 font-medium">
@@ -238,7 +238,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               className="flex items-center justify-between py-4 border-b border-gray-100"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <span className="text-2xl font-semibold text-gray-900">Case Studies</span>
+              <span className="text-2xl font-semibold text-gray-900">Customer Stories</span>
               <ChevronRight className="w-5 h-5 text-gray-400" />
             </Link>
 
