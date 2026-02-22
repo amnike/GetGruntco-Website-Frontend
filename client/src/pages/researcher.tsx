@@ -63,7 +63,7 @@ function LiveDemo() {
                       <Sparkles className="w-2 h-2 text-white" />
                     </div>
                     <div className="flex-1">
-                      <p className="text-[10px] text-gray-700 mb-1.5">What's holding you back?</p>
+                      <p className="text-[10px] text-gray-700 mb-1.5">Curious — what would make this a yes?</p>
                       <div className="text-[9px] px-2 py-1 rounded border bg-gray-900 text-white border-gray-900 mb-1 animate-scale-pulse origin-center">Not sure the price is worth it</div>
                       <div className="text-[9px] px-2 py-1 rounded border bg-white border-gray-200 text-gray-500">Want more reviews first</div>
                     </div>
