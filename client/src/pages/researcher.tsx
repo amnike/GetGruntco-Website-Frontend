@@ -365,6 +365,10 @@ const faqs = [
     a: "Great products are built on customer feedback — not assumptions. Most founders build something they believe in, only to find it doesn't sell because it's not what customers actually wanted. Or they build the right product but fail to position it the way customers think about it. Researcher closes that gap by talking directly to your visitors in real time, so you know exactly what to sell and how to sell it — straight from the people who matter most."
   },
   {
+    q: "Is Researcher a chatbot?",
+    a: "No — and that's the point. Chatbots sit in a corner waiting for visitors to ask for help. Most people never click them. Researcher is the opposite: it watches behavior silently, detects when someone is struggling, and asks one targeted question at exactly the right moment. There's no chat window, no back-and-forth conversation, no \"How can I help you today?\" It's a single, smart question that gets a real answer — then disappears."
+  },
+  {
     q: "Will Researcher annoy my visitors?",
     a: "No. Researcher only appears when it detects signals like confusion, frustration, or exit intent — things like repeated scrolling, bouncing between pages, or a cursor moving to close the tab. It asks one short question and disappears. Visitors barely notice it's there."
   },
