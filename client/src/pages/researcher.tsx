@@ -314,45 +314,10 @@ export default function ResearcherPage() {
 
       <section className="pb-20 lg:pb-28">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <LiveDemo />
-        </div>
-      </section>
-
-      <section className="py-16 lg:py-24 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 tracking-tight text-center mb-10" style={{ fontFamily: 'Georgia, serif' }}>
             How it works
           </h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white rounded-xl p-5 border border-gray-200">
-              <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center mb-3">
-                <Eye className="w-5 h-5 text-gray-600" />
-              </div>
-              <p className="text-sm font-semibold text-gray-900 mb-1">Detects exit intent</p>
-              <p className="text-xs text-gray-500 leading-relaxed">Reads mouse movement, scroll pauses, and tab switches to know when a visitor is about to leave.</p>
-            </div>
-            <div className="bg-white rounded-xl p-5 border border-gray-200">
-              <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center mb-3">
-                <MessageCircle className="w-5 h-5 text-gray-600" />
-              </div>
-              <p className="text-sm font-semibold text-gray-900 mb-1">Asks one question</p>
-              <p className="text-xs text-gray-500 leading-relaxed">Steps in with a single, quiet question that doesn't interrupt the experience.</p>
-            </div>
-            <div className="bg-white rounded-xl p-5 border border-gray-200">
-              <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center mb-3">
-                <Brain className="w-5 h-5 text-gray-600" />
-              </div>
-              <p className="text-sm font-semibold text-gray-900 mb-1">Diagnoses the problem</p>
-              <p className="text-xs text-gray-500 leading-relaxed">Combines their exact words with behavior data to find the real reason they're leaving.</p>
-            </div>
-            <div className="bg-white rounded-xl p-5 border border-gray-200">
-              <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center mb-3">
-                <TrendingUp className="w-5 h-5 text-gray-600" />
-              </div>
-              <p className="text-sm font-semibold text-gray-900 mb-1">Deploys the fix</p>
-              <p className="text-xs text-gray-500 leading-relaxed">Recommends a specific change and auto-deploys it — no dev work needed.</p>
-            </div>
-          </div>
+          <LiveDemo />
         </div>
       </section>
 
