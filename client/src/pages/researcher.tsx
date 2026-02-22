@@ -203,7 +203,7 @@ function DetectionAnimation() {
         <div className="p-5">
           <div className="flex items-center justify-between mb-4">
             <span className="text-[11px] font-medium text-gray-700">145 users flagged — Last 7 days</span>
-            <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-200/60 rounded-full px-2 py-0.5 animate-fade-in-delayed">
+            <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-200/60 rounded-full px-2 py-0.5">
               <AlertCircle className="w-2.5 h-2.5 text-amber-500" />
               <span className="text-[8px] text-amber-600 font-medium">Pattern detected</span>
             </div>
