@@ -174,7 +174,8 @@ export default function ResearcherEnterprise() {
                 Monetize Every Step of the Shopper Journey
               </h2>
               <p className="text-sm text-gray-500 leading-relaxed mb-4">
-                Track how different customer segments move through your store. Families, couples, and solo shoppers follow different paths — Researcher maps each one and surfaces category adjacency opportunities your team can act on.
+                See exactly where revenue is won — and where it's leaking.
+                Quantify the financial impact of shopper movement and category adjacency.
               </p>
               <div className="space-y-2">
                 {["Journey flows segmented by group type", "Category adjacency patterns identified", "Cross-sell placement recommendations"].map((item, i) => (
