@@ -312,7 +312,7 @@ export default function ResearcherPage() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-white">
+      <section className="pb-20 lg:pb-28">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 tracking-tight text-center mb-10" style={{ fontFamily: 'Georgia, serif' }}>
             How it works
