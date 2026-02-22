@@ -203,11 +203,10 @@ function Examples() {
         <div className="relative">
           <img src={frankBodyImg} alt="Frank Body website" className="w-full block" />
           <div className="absolute bottom-0 left-0 right-0 bg-white/85 backdrop-blur-sm border-t border-gray-100/50 px-2.5 py-1 flex items-center gap-2">
-            <p className="text-[8px] text-gray-400 whitespace-nowrap">Not sure which product is right for you?</p>
+            <p className="text-[8px] text-gray-400 whitespace-nowrap">Did you find what you came for?</p>
             <div className="flex gap-1">
-              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Dry skin</div>
-              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Acne</div>
-              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Anti-aging</div>
+              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Not sure which product fits</div>
+              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">I'm lost</div>
             </div>
           </div>
         </div>
@@ -218,8 +217,8 @@ function Examples() {
             <Eye className="w-4 h-4 text-amber-600" />
           </div>
           <div>
-            <p className="text-sm font-medium text-gray-900 mb-1">Exit intent detected</p>
-            <p className="text-sm text-gray-500">Researcher notices the visitor is about to leave the product page without adding to cart.</p>
+            <p className="text-sm font-medium text-gray-900 mb-1">Users seemed lost</p>
+            <p className="text-sm text-gray-500">Researcher noticed visitors bouncing between products without adding anything to cart.</p>
           </div>
         </div>
         <div className="flex items-start gap-3">
@@ -227,8 +226,8 @@ function Examples() {
             <MessageCircle className="w-4 h-4 text-blue-600" />
           </div>
           <div>
-            <p className="text-sm font-medium text-gray-900 mb-1">One contextual question</p>
-            <p className="text-sm text-gray-500">Instead of a generic popup, Researcher asks a question tailored to the visitor's browsing behavior.</p>
+            <p className="text-sm font-medium text-gray-900 mb-1">Asked one question to confirm</p>
+            <p className="text-sm text-gray-500">"Did you find what you came for?" — most visitors said they weren't sure which product was right for them.</p>
           </div>
         </div>
         <div className="flex items-start gap-3">
@@ -236,8 +235,8 @@ function Examples() {
             <Brain className="w-4 h-4 text-emerald-600" />
           </div>
           <div>
-            <p className="text-sm font-medium text-gray-900 mb-1">Feeds into Grunt's engine</p>
-            <p className="text-sm text-gray-500">The answer combines with behavioral data to diagnose the real problem — and deploy a fix automatically.</p>
+            <p className="text-sm font-medium text-gray-900 mb-1">Grunt deployed a fix</p>
+            <p className="text-sm text-gray-500">Added a "Shop by Concern" section so visitors could filter by their skin need — conversions jumped.</p>
           </div>
         </div>
       </div>
