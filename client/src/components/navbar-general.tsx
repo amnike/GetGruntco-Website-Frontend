@@ -10,8 +10,11 @@ interface NavbarProps {
   onScrollToIntegrations?: () => void;
 }
 
-const productLinks = [
+const featuresLinks = [
   { href: "/how-it-works", label: "How It Works", desc: "See the full workflow from detection to fix" },
+];
+
+const whyBetterLinks = [
   { href: "/why-grunt", label: "Why Grunt", desc: "What makes Grunt different from other tools" },
   { href: "/the-difference", label: "The Difference", desc: "Compare before and after Grunt" },
 ];
@@ -19,9 +22,18 @@ const productLinks = [
 export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegrations }: NavbarProps) {
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isProductOpen, setIsProductOpen] = useState(false);
   const [isMobileProductOpen, setIsMobileProductOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [isProductOpen, setIsProductOpen] = useState(false);
+
+  const openDropdown = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setIsProductOpen(true);
+  };
+  const closeDropdown = () => {
+    closeTimer.current = setTimeout(() => setIsProductOpen(false), 150);
+  };
 
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -58,28 +70,53 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
           </div>
           
           <div className="hidden md:flex items-center space-x-6">
-            <div ref={dropdownRef} className="relative">
-              <button
-                onClick={() => setIsProductOpen(!isProductOpen)}
-                className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium"
-              >
+            <div
+              ref={dropdownRef}
+              className="relative"
+              onMouseEnter={openDropdown}
+              onMouseLeave={closeDropdown}
+            >
+              <button className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium">
                 The Product
                 <ChevronDown className={`w-4 h-4 transition-transform ${isProductOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {isProductOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[320px] bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50">
-                  {productLinks.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setIsProductOpen(false)}
-                      className="block px-5 py-3 hover:bg-gray-50 transition-colors"
-                    >
-                      <span className="block text-sm font-semibold text-gray-900">{item.label}</span>
-                      <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
-                    </Link>
-                  ))}
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[480px]">
+                  <div className="grid grid-cols-2 gap-0 divide-x divide-gray-100 p-6">
+                    <div className="pr-6">
+                      <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Features</span>
+                      <div className="mt-3 space-y-1">
+                        {featuresLinks.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setIsProductOpen(false)}
+                            className="block py-2 group"
+                          >
+                            <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.label}</span>
+                            <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="pl-6">
+                      <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Why We're Better</span>
+                      <div className="mt-3 space-y-1">
+                        {whyBetterLinks.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setIsProductOpen(false)}
+                            className="block py-2 group"
+                          >
+                            <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.label}</span>
+                            <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
@@ -153,18 +190,35 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileProductOpen ? 'rotate-180' : ''}`} />
               </button>
               {isMobileProductOpen && (
-                <div className="pb-3 pl-4 space-y-1">
-                  {productLinks.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="block py-3"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      <span className="text-lg font-medium text-gray-700">{item.label}</span>
-                      <span className="block text-sm text-gray-400 mt-0.5">{item.desc}</span>
-                    </Link>
-                  ))}
+                <div className="pb-4 pl-4">
+                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Features</span>
+                  <div className="mt-2 space-y-1">
+                    {featuresLinks.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="block py-2"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        <span className="text-lg font-medium text-gray-700">{item.label}</span>
+                        <span className="block text-sm text-gray-400 mt-0.5">{item.desc}</span>
+                      </Link>
+                    ))}
+                  </div>
+                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider mt-4 block">Why We're Better</span>
+                  <div className="mt-2 space-y-1">
+                    {whyBetterLinks.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="block py-2"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        <span className="text-lg font-medium text-gray-700">{item.label}</span>
+                        <span className="block text-sm text-gray-400 mt-0.5">{item.desc}</span>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
