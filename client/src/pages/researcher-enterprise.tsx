@@ -150,10 +150,10 @@ export default function ResearcherEnterprise() {
                 Expose High-Traffic Zones That Underperform Revenue
               </h2>
               <p className="text-sm text-gray-500 leading-relaxed mb-4">
-                Real-time dwell-time heatmaps across every zone in your store. Identify high-traffic areas that underconvert, dead zones with untapped potential, and peak-hour bottlenecks — all without manual observation.
+                Identify where shoppers linger without buying, where space is underperforming, and where layout changes can unlock incremental revenue — automatically.
               </p>
               <div className="space-y-2">
-                {["Dwell time per zone, per hour", "Traffic density by day and season", "Underperforming zones flagged automatically"].map((item, i) => (
+                {["Detect high-traffic zones that fail to monetize", "Reveal underproductive space costing revenue", "Surface layout opportunities before costly resets"].map((item, i) => (
                   <div key={i} className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                     <span className="text-sm text-gray-600">{item}</span>
