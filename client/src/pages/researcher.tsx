@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { Eye, Brain, MessageCircle, Sparkles, Star, ShoppingCart, ArrowDown, ArrowRight, Wrench, TrendingUp, CheckCircle2 } from "lucide-react";
+import { Eye, Brain, MessageCircle, Sparkles, Star, ShoppingCart, ArrowDown, ArrowRight, TrendingUp, CheckCircle2 } from "lucide-react";
 
 function LiveDemo() {
   return (
@@ -174,28 +174,6 @@ function LiveDemo() {
   );
 }
 
-function HowItWorks() {
-  const steps = [
-    { icon: Eye, label: "Watches", desc: "Tracks what visitors do on your site — scroll patterns, hesitation, where they stop." },
-    { icon: Brain, label: "Thinks", desc: "Compares this visitor to thousands of others. Generates two guesses about what's wrong." },
-    { icon: MessageCircle, label: "Asks", desc: "One question appears at the right moment. Visitor picks an answer or ignores it." },
-    { icon: Wrench, label: "Fixes", desc: "Response feeds into Grunt's system. Combined with behavior data, it deploys a fix automatically." },
-  ];
-
-  return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      {steps.map((s, i) => (
-        <div key={i} className="bg-white rounded-xl p-5 border border-gray-200">
-          <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center mb-3">
-            <s.icon className="w-5 h-5 text-gray-600" />
-          </div>
-          <p className="text-sm font-semibold text-gray-900 mb-1">{s.label}</p>
-          <p className="text-xs text-gray-500 leading-relaxed">{s.desc}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 function Examples() {
   const examples = [
@@ -304,15 +282,6 @@ export default function ResearcherPage() {
       <section className="pb-20 lg:pb-28">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <LiveDemo />
-        </div>
-      </section>
-
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 tracking-tight text-center mb-10" style={{ fontFamily: 'Georgia, serif' }}>
-            How it works
-          </h2>
-          <HowItWorks />
         </div>
       </section>
 
