@@ -61,6 +61,7 @@ import CaseStudyUniqlo from "@/pages/case-study-uniqlo";
 import CaseStudyLululemon from "@/pages/case-study-lululemon";
 import CaseStudyAritzia from "@/pages/case-study-aritzia";
 import CaseStudyLuseta from "@/pages/case-study-luseta";
+import ResearcherPage from "@/pages/researcher";
 import FounderStory from "@/pages/founder-story";
 import UnifiedService from "@/pages/unified-service";
 import Integrations from "@/pages/integrations";
@@ -152,6 +153,7 @@ function Router() {
       <Route path="/case-study/lululemon" component={CaseStudyLululemon} />
       <Route path="/case-study/aritzia" component={CaseStudyAritzia} />
       <Route path="/case-study/luseta" component={CaseStudyLuseta} />
+      <Route path="/researcher" component={ResearcherPage} />
       <Route path="/founder" component={FounderStory} />
       <Route path="/assistant" component={UnifiedService} />
       <Route path="/integrations" component={Integrations} />
