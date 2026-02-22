@@ -468,6 +468,40 @@ export default function ResearcherPage() {
         </div>
       </section>
 
+      <section className="py-16 lg:py-20 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-gray-50 rounded-2xl border border-gray-200 p-6 flex flex-col">
+              <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center mb-4">
+                <Eye className="w-5 h-5 text-amber-600" />
+              </div>
+              <h3 className="font-serif text-lg text-gray-900 mb-2">Watches your visitors</h3>
+              <p className="text-sm text-gray-500 leading-relaxed">
+                Grunt silently tracks how people browse your site — scrolling, clicking, revisiting pages — and flags anyone who looks confused, frustrated, or about to leave.
+              </p>
+            </div>
+            <div className="bg-gray-50 rounded-2xl border border-gray-200 p-6 flex flex-col">
+              <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center mb-4">
+                <MessageCircle className="w-5 h-5 text-blue-600" />
+              </div>
+              <h3 className="font-serif text-lg text-gray-900 mb-2">Asks one smart question</h3>
+              <p className="text-sm text-gray-500 leading-relaxed">
+                Instead of guessing, Researcher asks a quick, AI-crafted question based on what the visitor is doing — and gets an answer in under 2 seconds.
+              </p>
+            </div>
+            <div className="bg-gray-50 rounded-2xl border border-gray-200 p-6 flex flex-col">
+              <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center mb-4">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+              </div>
+              <h3 className="font-serif text-lg text-gray-900 mb-2">Fixes it for you</h3>
+              <p className="text-sm text-gray-500 leading-relaxed">
+                Grunt diagnoses the problem, writes the code to fix it, and deploys it to your site with your approval. No developer, no waiting, no guessing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-3">
