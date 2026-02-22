@@ -361,6 +361,10 @@ const faqs = [
     a: "Researcher uses AI to craft questions based on each visitor's real-time behavior and sentiment — so the question always feels relevant, not random. You can also incentivize responses with a discount or coupon code for genuine engagement, turning a moment of hesitation into a conversion."
   },
   {
+    q: "Why do I need Researcher?",
+    a: "Great products are built on customer feedback — not assumptions. Most founders build something they believe in, only to find it doesn't sell because it's not what customers actually wanted. Or they build the right product but fail to position it the way customers think about it. Researcher closes that gap by talking directly to your visitors in real time, so you know exactly what to sell and how to sell it — straight from the people who matter most."
+  },
+  {
     q: "Will Researcher annoy my visitors?",
     a: "No. Researcher only appears when it detects signals like confusion, frustration, or exit intent — things like repeated scrolling, bouncing between pages, or a cursor moving to close the tab. It asks one short question and disappears. Visitors barely notice it's there."
   },
