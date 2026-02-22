@@ -460,7 +460,7 @@ export default function ResearcherPage() {
             3 subtle widget styles
           </h3>
           <p className="text-center text-xs text-gray-400 mb-8">
-            Researcher blends into your site — visitors barely notice it's there.
+            Researcher blends into your site — without disturbing the user experience.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
