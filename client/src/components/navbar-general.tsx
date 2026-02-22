@@ -85,7 +85,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[620px]">
                   <div className="grid grid-cols-2 gap-0 divide-x divide-gray-100 p-6">
                     <div className="pr-6">
-                      <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Features</span>
+                      <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Learn About Grunt</span>
                       <div className="mt-3 space-y-1">
                         {featuresLinks.map((item) => (
                           <Link
@@ -192,7 +192,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               </button>
               {isMobileProductOpen && (
                 <div className="pb-4 pl-4">
-                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Features</span>
+                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Learn About Grunt</span>
                   <div className="mt-2 space-y-1">
                     {featuresLinks.map((item) => (
                       <Link
