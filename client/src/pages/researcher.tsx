@@ -3,6 +3,18 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Eye, Brain, MessageCircle, Sparkles, Star, ShoppingCart, ArrowDown, ArrowRight, TrendingUp, CheckCircle2 } from "lucide-react";
+import { SiShopify, SiWordpress, SiSquarespace, SiWix, SiWebflow, SiMagento, SiBigcommerce, SiWoo } from "react-icons/si";
+
+const platformLogos = [
+  { name: "Shopify", Icon: SiShopify, color: "#7AB55C" },
+  { name: "WordPress", Icon: SiWordpress, color: "#21759B" },
+  { name: "Squarespace", Icon: SiSquarespace, color: "#000000" },
+  { name: "Wix", Icon: SiWix, color: "#0C6EFC" },
+  { name: "Webflow", Icon: SiWebflow, color: "#4353FF" },
+  { name: "Magento", Icon: SiMagento, color: "#EE672F" },
+  { name: "BigCommerce", Icon: SiBigcommerce, color: "#121118" },
+  { name: "WooCommerce", Icon: SiWoo, color: "#96588A" },
+];
 
 function LiveDemo() {
   return (
@@ -276,6 +288,27 @@ export default function ResearcherPage() {
           >
             Try it free
           </Button>
+        </div>
+      </section>
+
+      <section className="pb-8">
+        <div className="max-w-4xl mx-auto px-4 overflow-hidden relative">
+          <p className="text-center text-xs uppercase tracking-wider text-gray-400 mb-4">Works with your favorite platforms</p>
+          <div className="relative">
+            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#f8f6f1] to-transparent z-10" />
+            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#f8f6f1] to-transparent z-10" />
+            <div className="flex gap-8 items-center animate-scroll-logos">
+              {[...platformLogos, ...platformLogos, ...platformLogos].map((logo, index) => (
+                <div
+                  key={`${logo.name}-${index}`}
+                  className="flex-shrink-0 flex items-center gap-2.5 px-5 py-2.5 bg-white/60 rounded-xl border border-gray-200/60 opacity-60 hover:opacity-100 transition-opacity"
+                >
+                  <logo.Icon className="w-6 h-6" style={{ color: logo.color }} />
+                  <span className="text-xs font-medium text-gray-500">{logo.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

@@ -246,3 +246,12 @@
   animation: cursorClick 4s ease-in-out infinite;
 }
 
+@keyframes scrollLogos {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+
+.animate-scroll-logos {
+  animation: scrollLogos 25s linear infinite;
+}
+
