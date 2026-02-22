@@ -271,17 +271,20 @@
 }
 
 @keyframes cursorClick {
-  0% { transform: translate(0, -30px); opacity: 1; }
-  30% { transform: translate(10px, -50px); opacity: 1; }
-  50% { transform: translate(0, 0); opacity: 1; }
-  60% { transform: translate(0, 2px) scale(0.9); opacity: 1; }
-  70% { transform: translate(0, 0) scale(1); opacity: 1; }
-  85% { transform: translate(0, 0); opacity: 1; }
-  100% { transform: translate(0, -30px); opacity: 1; }
+  0% { left: 100px; top: 310px; }
+  15% { left: 60px; top: 200px; }
+  30% { left: 18px; top: 14px; }
+  40% { left: 18px; top: 14px; transform: scale(0.85); }
+  45% { left: 18px; top: 14px; transform: scale(1); }
+  60% { left: 60px; top: 200px; }
+  75% { left: 100px; top: 310px; }
+  80% { left: 100px; top: 310px; transform: scale(0.85); }
+  85% { left: 100px; top: 310px; transform: scale(1); }
+  100% { left: 100px; top: 310px; }
 }
 
 .animate-cursor-click {
-  animation: cursorClick 3s ease-in-out infinite;
+  animation: cursorClick 4s ease-in-out infinite;
 }
 
 @keyframes marchingAnts {
