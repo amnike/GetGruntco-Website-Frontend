@@ -4,6 +4,7 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { BarChart3, Users, ArrowDown, Brain, CheckCircle2, Store } from "lucide-react";
 import storeCameraImg from "@/assets/images/store-camera-ai.png";
+import heatmapContentImg from "@assets/CleanShot_2026-02-22_at_10.14.49@2x_1771748109535.png";
 
 function CameraViewMockup() {
   return (
@@ -124,40 +125,22 @@ export default function ResearcherEnterprise() {
                     <div className="text-[9px] text-gray-500 px-2 py-1">Conversion</div>
                   </div>
                 </div>
-                <div className="flex-1 p-4 bg-gray-50">
-                  <div className="flex items-center justify-between mb-3">
+                <div className="flex-1 bg-gray-50 relative" onContextMenu={(e) => e.preventDefault()}>
+                  <div className="flex items-center justify-between px-4 pt-3 pb-2">
                     <span className="text-xs font-semibold text-gray-800">Store Heatmap</span>
                     <span className="text-[9px] text-gray-400">Last 7 days</span>
                   </div>
-                  <div className="relative bg-white rounded-lg border border-gray-200 p-3 aspect-[4/3]">
-                    <div className="absolute inset-3 grid grid-cols-4 grid-rows-3 gap-1">
-                      <div className="rounded bg-red-400/60"></div>
-                      <div className="rounded bg-red-500/70"></div>
-                      <div className="rounded bg-blue-300/40"></div>
-                      <div className="rounded bg-blue-200/30"></div>
-                      <div className="rounded bg-red-300/50"></div>
-                      <div className="rounded bg-amber-300/50"></div>
-                      <div className="rounded bg-blue-400/50"></div>
-                      <div className="rounded bg-blue-300/40"></div>
-                      <div className="rounded bg-amber-200/40"></div>
-                      <div className="rounded bg-red-400/60"></div>
-                      <div className="rounded bg-blue-200/30"></div>
-                      <div className="rounded bg-blue-400/50"></div>
-                    </div>
-                    <div className="absolute bottom-6 left-4 bg-white rounded-lg shadow-md border border-gray-100 px-2.5 py-1.5">
-                      <p className="text-[8px] text-gray-400">Avg Dwell</p>
-                      <p className="text-xs font-bold text-gray-900">4m 12s</p>
-                    </div>
-                    <div className="absolute top-4 right-4 bg-white rounded-lg shadow-md border border-gray-100 px-2.5 py-1.5">
-                      <p className="text-[8px] text-gray-400">Peak Hours</p>
-                      <p className="text-xs font-bold text-gray-900">11am–2pm</p>
-                    </div>
-                    <div className="absolute bottom-4 right-4 bg-white rounded-lg shadow-md border border-gray-100 px-2.5 py-1.5">
-                      <p className="text-[8px] text-gray-400">Dead Zone</p>
-                      <p className="text-xs font-bold text-red-500">Aisle 7</p>
-                    </div>
+                  <div className="relative">
+                    <img
+                      src={heatmapContentImg}
+                      alt=""
+                      className="w-full block"
+                      draggable={false}
+                      style={{ WebkitUserDrag: 'none' } as any}
+                    />
+                    <div className="absolute inset-0" />
                   </div>
-                  <div className="flex items-center gap-3 mt-3 justify-center">
+                  <div className="flex items-center gap-3 py-2.5 justify-center">
                     <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-red-400/70" /><span className="text-[8px] text-gray-500">High traffic</span></div>
                     <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-amber-300/50" /><span className="text-[8px] text-gray-500">Medium</span></div>
                     <div className="flex items-center gap-1"><div className="w-2.5 h-2.5 rounded-sm bg-blue-300/40" /><span className="text-[8px] text-gray-500">Low traffic</span></div>
