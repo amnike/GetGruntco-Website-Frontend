@@ -422,6 +422,91 @@ export default function ResearcherPage() {
         </div>
       </section>
 
+      <section className="py-16 lg:py-24 bg-gray-50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-3">
+            One line of code. Any platform.
+          </h2>
+          <p className="text-center text-sm text-gray-500 max-w-md mx-auto mb-10">
+            Drop Researcher into your site in under 2 minutes — no dev work needed.
+          </p>
+
+          <div className="flex flex-wrap justify-center gap-4 mb-16">
+            {platformLogos.map((logo) => (
+              <div
+                key={logo.name}
+                className="flex items-center gap-2.5 px-5 py-3 bg-white rounded-xl border border-gray-200 shadow-sm"
+              >
+                <logo.Icon className="w-5 h-5" style={{ color: logo.color }} />
+                <span className="text-sm font-medium text-gray-700">{logo.name}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="w-16 h-px bg-gray-200 mx-auto mb-12" />
+
+          <h3 className="font-serif text-lg sm:text-xl text-gray-900 text-center mb-2">
+            3 subtle widget styles
+          </h3>
+          <p className="text-center text-xs text-gray-400 mb-8">
+            Researcher blends into your site — visitors barely notice it's there.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none">
+              <div className="bg-gray-100 h-24 flex items-end justify-center px-4 pb-0 relative">
+                <div className="w-full bg-white/90 backdrop-blur-sm border-t border-gray-100 rounded-t-lg px-3 py-2 flex items-center gap-2">
+                  <p className="text-[9px] text-gray-500 whitespace-nowrap">Quick question before you go?</p>
+                  <div className="flex gap-1 ml-auto">
+                    <div className="text-[7px] px-2 py-0.5 rounded-full bg-gray-900 text-white">Yes</div>
+                    <div className="text-[7px] px-2 py-0.5 rounded-full border border-gray-200 text-gray-500">No thanks</div>
+                  </div>
+                </div>
+              </div>
+              <div className="px-4 py-3 text-center">
+                <p className="text-xs font-medium text-gray-900">Bottom bar</p>
+                <p className="text-[10px] text-gray-400">Slim, non-intrusive strip</p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none">
+              <div className="bg-gray-100 h-24 flex items-end justify-end px-3 pb-3 relative">
+                <div className="bg-white rounded-xl shadow-lg border border-gray-100 px-3 py-2.5 w-40">
+                  <p className="text-[8px] text-gray-500 mb-1.5">Having trouble finding what you need?</p>
+                  <div className="space-y-1">
+                    <div className="text-[7px] px-2 py-1 rounded-lg bg-gray-50 border border-gray-100 text-gray-600 text-center">Yes, I'm stuck</div>
+                    <div className="text-[7px] px-2 py-1 rounded-lg bg-gray-50 border border-gray-100 text-gray-600 text-center">No, all good</div>
+                  </div>
+                </div>
+              </div>
+              <div className="px-4 py-3 text-center">
+                <p className="text-xs font-medium text-gray-900">Corner card</p>
+                <p className="text-[10px] text-gray-400">Small floating tooltip</p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none">
+              <div className="bg-gray-100 h-24 flex items-center justify-center px-4 relative">
+                <div className="absolute inset-0 bg-black/20" />
+                <div className="relative bg-white rounded-xl shadow-xl px-4 py-3 w-48 text-center">
+                  <p className="text-[9px] text-gray-700 font-medium mb-2">Before you go —</p>
+                  <p className="text-[7px] text-gray-400 mb-2">What stopped you from buying today?</p>
+                  <div className="flex gap-1 justify-center">
+                    <div className="text-[7px] px-2 py-1 rounded-full bg-gray-900 text-white">Price</div>
+                    <div className="text-[7px] px-2 py-1 rounded-full border border-gray-200 text-gray-500">Not sure</div>
+                    <div className="text-[7px] px-2 py-1 rounded-full border border-gray-200 text-gray-500">Other</div>
+                  </div>
+                </div>
+              </div>
+              <div className="px-4 py-3 text-center">
+                <p className="text-xs font-medium text-gray-900">Center modal</p>
+                <p className="text-[10px] text-gray-400">Focused exit-intent popup</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="py-16 lg:py-20 bg-gray-900 text-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
