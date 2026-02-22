@@ -4,6 +4,7 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Eye, Brain, MessageCircle, Sparkles, Star, ShoppingCart, ArrowDown, ArrowRight, TrendingUp, CheckCircle2 } from "lucide-react";
 import { SiShopify, SiWordpress, SiSquarespace, SiWix, SiWebflow, SiMagento, SiBigcommerce, SiWoo } from "react-icons/si";
+import frankBodyImg from "@assets/image_1771738859935.png";
 
 const platformLogos = [
   { name: "Shopify", Icon: SiShopify, color: "#7AB55C" },
@@ -188,76 +189,40 @@ function LiveDemo() {
 
 
 function Examples() {
-  const examples = [
-    {
-      page: "Product Page",
-      behavior: "Scrolled between price and reviews 4x",
-      question: "Did you find what you needed?",
-      answer: "Not sure the price is worth it",
-      finding: "Move value proposition above pricing",
-      confidence: 91,
-      result: "+24% add-to-cart",
-    },
-    {
-      page: "Checkout",
-      behavior: "45 seconds idle at checkout total",
-      question: "Anything holding you back?",
-      answer: "I'm not sure about the return policy",
-      finding: "Surface 'Free 30-day returns' badge on checkout",
-      confidence: 88,
-      result: "+18% completion",
-    },
-    {
-      page: "Category Page",
-      behavior: "Bounced between Product A and B 3x each",
-      question: "Having trouble picking?",
-      answer: "I can't tell the difference between these",
-      finding: "Deploy comparison table on product pages",
-      confidence: 85,
-      result: "+31% product selection",
-    },
-  ];
-
   return (
-    <div className="space-y-4">
-      {examples.map((ex, i) => (
-        <div key={i} className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-          <div className="grid grid-cols-1 md:grid-cols-[1fr,1fr,1fr] divide-y md:divide-y-0 md:divide-x divide-gray-100">
-            <div className="p-4 sm:p-5">
-              <span className="text-[10px] uppercase tracking-widest text-gray-400 block mb-2">{ex.page}</span>
-              <div className="flex items-start gap-2 mb-2">
-                <Eye className="w-3.5 h-3.5 text-amber-500 mt-0.5 flex-shrink-0" />
-                <p className="text-xs text-gray-600">{ex.behavior}</p>
-              </div>
-              <div className="flex items-start gap-2">
-                <MessageCircle className="w-3.5 h-3.5 text-blue-500 mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-[10px] text-gray-400">{ex.question}</p>
-                  <p className="text-xs text-gray-900 font-medium">"{ex.answer}"</p>
+    <div className="max-w-3xl mx-auto">
+      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden relative">
+        <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
+          <div className="flex gap-1">
+            <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+          </div>
+          <span className="text-[10px] text-gray-400 mx-auto">frankbody.com</span>
+        </div>
+        <div className="relative">
+          <img src={frankBodyImg} alt="Frank Body website" className="w-full block" />
+          <div className="absolute bottom-4 left-4 right-4">
+            <div className="rounded-lg relative">
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 3 }}>
+                <rect x="1" y="1" rx="8" ry="8" fill="none" stroke="#374151" strokeWidth="2" strokeDasharray="8 6" className="animate-dash-flow" style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)' }} />
+              </svg>
+              <div className="bg-white rounded-lg p-3 relative shadow-lg" style={{ zIndex: 2 }}>
+                <div className="flex items-start gap-2">
+                  <div className="w-5 h-5 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Sparkles className="w-3 h-3 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs text-gray-700 mb-2">What would help you decide today?</p>
+                    <div className="text-[11px] px-3 py-1.5 rounded border bg-gray-900 text-white border-gray-900 mb-1.5 animate-scale-pulse origin-center">Not sure which product is right for me</div>
+                    <div className="text-[11px] px-3 py-1.5 rounded border bg-white border-gray-200 text-gray-500">Just browsing for now</div>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <div className="p-4 sm:p-5 flex flex-col justify-center">
-              <div className="flex items-start gap-2">
-                <Brain className="w-3.5 h-3.5 text-emerald-500 mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-xs text-gray-900 font-medium">{ex.finding}</p>
-                  <p className="text-[10px] text-gray-400 mt-1">Confidence: {ex.confidence}%</p>
-                </div>
-              </div>
-            </div>
-            <div className="p-4 sm:p-5 flex items-center justify-center bg-gray-50">
-              <div className="text-center">
-                <div className="flex items-center justify-center gap-1 mb-0.5">
-                  <TrendingUp className="w-4 h-4 text-emerald-600" />
-                </div>
-                <p className="text-lg font-bold text-emerald-600">{ex.result}</p>
-                <p className="text-[10px] text-gray-400">after auto-fix</p>
               </div>
             </div>
           </div>
         </div>
-      ))}
+      </div>
     </div>
   );
 }
