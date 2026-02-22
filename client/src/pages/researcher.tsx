@@ -4,7 +4,7 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Eye, Brain, MessageCircle, Sparkles, Star, ShoppingCart, ArrowDown, ArrowRight, TrendingUp, CheckCircle2, MousePointer2, AlertCircle } from "lucide-react";
 import { SiShopify, SiWordpress, SiSquarespace, SiWix, SiWebflow, SiMagento, SiBigcommerce, SiWoo } from "react-icons/si";
-import frankBodyImg from "@assets/image_1771738859935.png";
+import frankBodyImg from "@assets/CleanShot_2026-02-22_at_08.12.23@2x_1771740759459.png";
 
 const detectionImg: string | null = null;
 
@@ -250,26 +250,7 @@ function DetectionAnimation() {
 function Examples() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden relative select-none pointer-events-none">
-        <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
-          <div className="flex gap-1">
-            <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
-            <div className="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
-            <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
-          </div>
-          <span className="text-[10px] text-gray-400 mx-auto">frankbody.com</span>
-        </div>
-        <div className="relative">
-          <img src={frankBodyImg} alt="Frank Body website" className="w-full block" draggable={false} />
-          <div className="absolute bottom-0 left-0 right-0 bg-white/85 backdrop-blur-sm border-t border-gray-100/50 px-2.5 py-1 flex items-center gap-2">
-            <p className="text-[8px] text-gray-400 whitespace-nowrap">Having trouble finding the right product?</p>
-            <div className="flex gap-1">
-              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Not sure what I need</div>
-              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Found it, thanks</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <img src={frankBodyImg} alt="Frank Body website with Researcher popup" className="w-full rounded-2xl shadow-sm select-none pointer-events-none" draggable={false} />
       <div className="space-y-6">
         <div className="flex items-start gap-3">
           <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0 mt-0.5">
