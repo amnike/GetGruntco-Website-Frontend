@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Eye, Brain, MessageCircle, Sparkles, Star, ShoppingCart, ArrowDown, ArrowRight, TrendingUp, CheckCircle2, MousePointer2, AlertCircle } from "lucide-react";
 import { SiShopify, SiWordpress, SiSquarespace, SiWix, SiWebflow, SiMagento, SiBigcommerce, SiWoo } from "react-icons/si";
 import frankBodyImg from "@assets/image_1771738859935.png";
+import shopByConcernImg from "@assets/CleanShot_2026-02-22_at_08.18.11@2x_1771741204026.png";
 
 const platformLogos = [
   { name: "Shopify", Icon: SiShopify, color: "#7AB55C" },
@@ -297,6 +298,60 @@ function Examples() {
   );
 }
 
+function Resolution() {
+  return (
+    <div className="space-y-10">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div className="space-y-4 order-2 lg:order-1">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            <span className="text-xs font-medium text-emerald-700">Fix deployed</span>
+          </div>
+          <h3 className="font-serif text-xl sm:text-2xl text-gray-900">
+            Grunt added "Shop By Concern" to the menu
+          </h3>
+          <p className="text-sm text-gray-500 leading-relaxed">
+            Visitors couldn't figure out which product was right for them. So Grunt added a clear navigation tab — "Shop By Concerns" — letting users browse by what they actually care about: Anti-Aging, Acne, Pregnancy & Post Natal, and more.
+          </p>
+          <p className="text-sm text-gray-500 leading-relaxed">
+            Instead of scrolling through dozens of products, visitors now land exactly where they need to be. The confusion disappeared.
+          </p>
+        </div>
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none order-1 lg:order-2">
+          <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
+            <div className="flex gap-1">
+              <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+            </div>
+            <span className="text-[10px] text-gray-400 mx-auto">frankbody.com</span>
+          </div>
+          <img src={shopByConcernImg} alt="Shop By Concern navigation added to Frank Body" className="w-full block" draggable={false} />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-5 text-center">
+          <p className="text-2xl sm:text-3xl font-bold text-emerald-700">+23%</p>
+          <p className="text-xs text-emerald-600 mt-1">Revenue per visit</p>
+        </div>
+        <div className="bg-blue-50 border border-blue-100 rounded-xl p-5 text-center">
+          <p className="text-2xl sm:text-3xl font-bold text-blue-700">+18%</p>
+          <p className="text-xs text-blue-600 mt-1">Add-to-cart rate</p>
+        </div>
+        <div className="bg-amber-50 border border-amber-100 rounded-xl p-5 text-center">
+          <p className="text-2xl sm:text-3xl font-bold text-amber-700">−31%</p>
+          <p className="text-xs text-amber-600 mt-1">Bounce rate</p>
+        </div>
+        <div className="bg-purple-50 border border-purple-100 rounded-xl p-5 text-center">
+          <p className="text-2xl sm:text-3xl font-bold text-purple-700">+14%</p>
+          <p className="text-xs text-purple-600 mt-1">Conversion rate</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ResearcherPage() {
   useEffect(() => {
     document.title = "Grunt Researcher — Ask Your Visitors Why They Left";
@@ -366,6 +421,8 @@ export default function ResearcherPage() {
           <DetectionAnimation />
           <p className="text-center text-sm text-gray-500 max-w-lg mx-auto mb-6">So Researcher stepped in with one simple question to confirm the problem:</p>
           <Examples />
+          <p className="text-center text-sm text-gray-500 max-w-lg mx-auto mt-12 mb-6">With the problem confirmed, Grunt automatically deployed a fix:</p>
+          <Resolution />
         </div>
       </section>
 
