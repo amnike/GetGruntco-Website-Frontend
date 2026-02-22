@@ -326,14 +326,6 @@ function Resolution() {
               <p className="text-2xl font-bold text-blue-700">+18%</p>
               <p className="text-xs text-gray-500">Add-to-cart rate</p>
             </div>
-            <div>
-              <p className="text-2xl font-bold text-amber-700">−31%</p>
-              <p className="text-xs text-gray-500">Bounce rate</p>
-            </div>
-            <div>
-              <p className="text-2xl font-bold text-purple-700">+14%</p>
-              <p className="text-xs text-gray-500">Conversion rate</p>
-            </div>
           </div>
         </div>
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none order-1 lg:order-2">
