@@ -178,7 +178,7 @@ export default function ResearcherEnterprise() {
                 Quantify the financial impact of shopper movement and category adjacency.
               </p>
               <div className="space-y-2">
-                {["Journey flows segmented by group type", "Category adjacency patterns identified", "Cross-sell placement recommendations"].map((item, i) => (
+                {["Identify under-monetized shopper paths", "Surface high-yield category adjacencies", "Quantify incremental lift before resetting shelves"].map((item, i) => (
                   <div key={i} className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                     <span className="text-sm text-gray-600">{item}</span>
