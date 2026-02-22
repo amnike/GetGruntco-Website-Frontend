@@ -312,7 +312,7 @@ function Resolution() {
         <div className="space-y-5 order-2 lg:order-1">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-            <span className="text-xs font-medium text-emerald-700">Fix deployed</span>
+            <span className="text-xs font-medium text-emerald-700">Fix deployed - No Developer Needed!</span>
           </div>
           <p className="text-sm text-gray-500 leading-relaxed">
             Grunt added a "Shop By Concern" tab so visitors could browse by need — Anti-Aging, Acne, Pregnancy & Post Natal — instead of guessing which product to pick.
