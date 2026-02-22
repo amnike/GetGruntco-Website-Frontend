@@ -3,7 +3,7 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Eye, Brain, MessageCircle, Sparkles, Star, ShoppingCart, ArrowDown, ArrowRight, TrendingUp, CheckCircle2, MousePointer2, AlertCircle } from "lucide-react";
-import { SiShopify, SiWordpress, SiSquarespace, SiWix, SiWebflow, SiMagento, SiBigcommerce, SiWoo } from "react-icons/si";
+import { SiShopify, SiWordpress, SiSquarespace, SiWix, SiWebflow, SiMagento, SiBigcommerce, SiWoo, SiWhatsapp, SiInstagram, SiFacebook } from "react-icons/si";
 import frankBodyImg from "@assets/image_1771738859935.png";
 import shopByConcernImg from "@assets/CleanShot_2026-02-22_at_08.18.11@2x_1771741204026.png";
 
@@ -16,6 +16,9 @@ const platformLogos = [
   { name: "Magento", Icon: SiMagento, color: "#EE672F" },
   { name: "BigCommerce", Icon: SiBigcommerce, color: "#121118" },
   { name: "WooCommerce", Icon: SiWoo, color: "#96588A" },
+  { name: "WhatsApp", Icon: SiWhatsapp, color: "#25D366" },
+  { name: "Instagram", Icon: SiInstagram, color: "#E4405F" },
+  { name: "Facebook", Icon: SiFacebook, color: "#1877F2" },
 ];
 
 function LiveDemo() {
