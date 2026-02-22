@@ -202,16 +202,16 @@ function Examples() {
         </div>
         <div className="relative">
           <img src={frankBodyImg} alt="Frank Body website" className="w-full block" />
-          <div className="absolute bottom-4 left-4 right-4">
-            <div className="bg-white rounded-lg p-3 shadow-lg">
-              <div className="flex items-start gap-2">
-                <div className="w-5 h-5 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Sparkles className="w-3 h-3 text-white" />
+          <div className="absolute bottom-3 right-3" style={{ maxWidth: '200px' }}>
+            <div className="bg-white/95 backdrop-blur-sm rounded-lg p-2.5 shadow-sm border border-gray-100">
+              <div className="flex items-start gap-1.5">
+                <div className="w-4 h-4 rounded-full bg-gray-800 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Sparkles className="w-2.5 h-2.5 text-white" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-xs text-gray-700 mb-2">What would help you decide today?</p>
-                  <div className="text-[11px] px-3 py-1.5 rounded border bg-white border-gray-200 text-gray-500 mb-1.5">Not sure which product is right for me</div>
-                  <div className="text-[11px] px-3 py-1.5 rounded border bg-white border-gray-200 text-gray-500">Just browsing for now</div>
+                  <p className="text-[10px] text-gray-600 mb-1.5">What would help you decide?</p>
+                  <div className="text-[9px] px-2 py-1 rounded border bg-white border-gray-200 text-gray-500 mb-1">Not sure which product fits</div>
+                  <div className="text-[9px] px-2 py-1 rounded border bg-white border-gray-200 text-gray-500">Just browsing</div>
                 </div>
               </div>
             </div>
