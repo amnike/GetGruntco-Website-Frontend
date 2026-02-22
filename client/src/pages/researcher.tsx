@@ -190,7 +190,7 @@ function LiveDemo() {
 
 function Examples() {
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden relative">
         <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
           <div className="flex gap-1">
@@ -203,23 +203,47 @@ function Examples() {
         <div className="relative">
           <img src={frankBodyImg} alt="Frank Body website" className="w-full block" />
           <div className="absolute bottom-4 left-4 right-4">
-            <div className="rounded-lg relative">
-              <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 3 }}>
-                <rect x="1" y="1" rx="8" ry="8" fill="none" stroke="#374151" strokeWidth="2" strokeDasharray="8 6" className="animate-dash-flow" style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)' }} />
-              </svg>
-              <div className="bg-white rounded-lg p-3 relative shadow-lg" style={{ zIndex: 2 }}>
-                <div className="flex items-start gap-2">
-                  <div className="w-5 h-5 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Sparkles className="w-3 h-3 text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-xs text-gray-700 mb-2">What would help you decide today?</p>
-                    <div className="text-[11px] px-3 py-1.5 rounded border bg-gray-900 text-white border-gray-900 mb-1.5 animate-scale-pulse origin-center">Not sure which product is right for me</div>
-                    <div className="text-[11px] px-3 py-1.5 rounded border bg-white border-gray-200 text-gray-500">Just browsing for now</div>
-                  </div>
+            <div className="bg-white rounded-lg p-3 shadow-lg">
+              <div className="flex items-start gap-2">
+                <div className="w-5 h-5 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Sparkles className="w-3 h-3 text-white" />
+                </div>
+                <div className="flex-1">
+                  <p className="text-xs text-gray-700 mb-2">What would help you decide today?</p>
+                  <div className="text-[11px] px-3 py-1.5 rounded border bg-gray-900 text-white border-gray-900 mb-1.5 animate-scale-pulse origin-center">Not sure which product is right for me</div>
+                  <div className="text-[11px] px-3 py-1.5 rounded border bg-white border-gray-200 text-gray-500">Just browsing for now</div>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+      <div className="space-y-6">
+        <div className="flex items-start gap-3">
+          <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <Eye className="w-4 h-4 text-amber-600" />
+          </div>
+          <div>
+            <p className="text-sm font-medium text-gray-900 mb-1">Exit intent detected</p>
+            <p className="text-sm text-gray-500">Researcher notices the visitor is about to leave the product page without adding to cart.</p>
+          </div>
+        </div>
+        <div className="flex items-start gap-3">
+          <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <MessageCircle className="w-4 h-4 text-blue-600" />
+          </div>
+          <div>
+            <p className="text-sm font-medium text-gray-900 mb-1">One contextual question</p>
+            <p className="text-sm text-gray-500">Instead of a generic popup, Researcher asks a question tailored to the visitor's browsing behavior.</p>
+          </div>
+        </div>
+        <div className="flex items-start gap-3">
+          <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <Brain className="w-4 h-4 text-emerald-600" />
+          </div>
+          <div>
+            <p className="text-sm font-medium text-gray-900 mb-1">Feeds into Grunt's engine</p>
+            <p className="text-sm text-gray-500">The answer combines with behavioral data to diagnose the real problem — and deploy a fix automatically.</p>
           </div>
         </div>
       </div>
@@ -288,7 +312,7 @@ export default function ResearcherPage() {
       </section>
 
       <section className="py-16 lg:py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-10">
             Real examples
           </h2>
