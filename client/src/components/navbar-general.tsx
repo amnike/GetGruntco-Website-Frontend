@@ -121,8 +121,9 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               )}
             </div>
 
-            <Link href="/researcher" className="text-gray-700 hover:text-gray-900 font-medium">
+            <Link href="/researcher" className="text-gray-700 hover:text-gray-900 font-medium flex items-center gap-1.5">
               Researcher
+              <span className="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full leading-none">New</span>
             </Link>
 
             <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
@@ -228,7 +229,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               className="flex items-center justify-between py-4 border-b border-gray-100"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <span className="text-2xl font-semibold text-gray-900">Researcher</span>
+              <span className="text-2xl font-semibold text-gray-900 flex items-center gap-2">Researcher <span className="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full leading-none">New</span></span>
               <ChevronRight className="w-5 h-5 text-gray-400" />
             </Link>
 
