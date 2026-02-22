@@ -20,19 +20,19 @@ function CameraViewMockup() {
 
           <div className="absolute top-[15%] left-[10%] w-[22%] h-[55%] border-2 border-emerald-400 rounded-md">
             <div className="absolute -top-5 left-0 bg-emerald-500 text-white text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded whitespace-nowrap">
-              Couple · Aisle 3
+              Group: 2 · Dwell: 3m12s
             </div>
           </div>
 
           <div className="absolute top-[20%] right-[12%] w-[20%] h-[50%] border-2 border-blue-400 rounded-md">
             <div className="absolute -top-5 right-0 bg-blue-500 text-white text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded whitespace-nowrap">
-              Parent + Child
+              Family · Path: Snacks → Baby
             </div>
           </div>
 
           <div className="absolute bottom-[15%] left-[40%] w-[18%] h-[45%] border-2 border-amber-400 rounded-md">
             <div className="absolute -bottom-5 left-0 bg-amber-500 text-white text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded whitespace-nowrap">
-              Solo · Comparing
+              Solo · Product comparison
             </div>
           </div>
         </div>
@@ -40,9 +40,9 @@ function CameraViewMockup() {
         <div className="mt-3 bg-gray-900 rounded-xl p-3 sm:p-4 border border-gray-800">
           <div className="flex items-center gap-2 mb-2">
             <Brain className="w-4 h-4 text-emerald-400" />
-            <span className="text-[11px] text-emerald-400 font-medium">Researcher Insight</span>
+            <span className="text-[11px] text-emerald-400 font-medium">Category Adjacency Signal</span>
           </div>
-          <p className="text-[11px] sm:text-xs text-gray-400">Parents with kids go to snacks before the baby aisle 73% of the time. Moving baby essentials closer to snacks could increase basket size.</p>
+          <p className="text-[11px] sm:text-xs text-gray-400">73% of family groups (parent + child) route through snacks before baby essentials. Recommend relocating top baby SKUs to adjacent endcap — projected +8–12% basket size lift.</p>
         </div>
       </div>
     </div>
@@ -59,18 +59,18 @@ function ComparisonSection() {
               <Eye className="w-5 h-5 text-gray-400" />
             </div>
             <div>
-              <h3 className="font-serif font-semibold text-gray-900">Today</h3>
-              <p className="text-sm text-gray-400">A person watching cameras</p>
+              <h3 className="font-serif font-semibold text-gray-900">Manual Process</h3>
+              <p className="text-sm text-gray-400">Staff monitoring camera feeds</p>
             </div>
           </div>
           <div className="space-y-3">
             {[
-              "Watches one camera at a time",
-              "Takes handwritten notes",
-              "Misses patterns across shifts",
-              "Reports take days to compile",
-              "Subjective observations",
-              "Can't track individual journeys",
+              "Single-feed monitoring per operator",
+              "Unstructured, manual note-taking",
+              "Gaps between shift changes",
+              "Weekly or monthly reporting cycles",
+              "Subjective interpretation of behavior",
+              "No individual journey tracking",
             ].map((item, i) => (
               <div key={i} className="flex items-start gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-gray-300 mt-1.5 shrink-0" />
@@ -87,17 +87,17 @@ function ComparisonSection() {
             </div>
             <div>
               <h3 className="font-serif font-semibold text-white">With Researcher</h3>
-              <p className="text-sm text-gray-400">AI watching every camera, 24/7</p>
+              <p className="text-sm text-gray-400">Automated analysis across all feeds</p>
             </div>
           </div>
           <div className="space-y-3">
             {[
-              "Watches every camera simultaneously",
-              "Logs data automatically in real-time",
-              "Spots patterns across weeks and months",
-              "Sends reports instantly to your team",
-              "Evidence-backed recommendations",
-              "Tracks full customer journeys through the store",
+              "Simultaneous multi-feed analysis",
+              "Structured data capture in real-time",
+              "Pattern recognition across weeks and months",
+              "Automated reporting to ops and merchandising",
+              "Evidence-backed planogram recommendations",
+              "Full shopper journey mapping, entrance to exit",
             ].map((item, i) => (
               <div key={i} className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
@@ -113,24 +113,28 @@ function ComparisonSection() {
 
 const faqs = [
   {
-    q: "How does Researcher connect to my cameras?",
-    a: "Researcher connects to your existing CCTV system — no new hardware needed. It works with any IP-based camera setup, which most modern stores already have."
+    q: "What infrastructure is required?",
+    a: "Researcher integrates with any IP-based camera system. No new hardware, no additional installations. If your store has CCTV, it's compatible."
   },
   {
-    q: "Does it record or store video footage?",
-    a: "No. Researcher processes the video feed in real-time to extract behavioral data, but it doesn't store any footage. Only anonymized insights and patterns are logged."
+    q: "Is video footage stored or retained?",
+    a: "No. Researcher processes feeds in real-time to extract structured behavioral data. No footage is stored or retained — only anonymized, aggregated insights."
   },
   {
-    q: "How is this different from existing retail analytics?",
-    a: "Most retail analytics tools count foot traffic. Researcher goes deeper — it tracks who walks in, what they're holding, where they go, who they're with, and how long they stay. Then it tells your team exactly what to change and why."
+    q: "How does this differ from foot traffic counters?",
+    a: "Traffic counters measure volume. Researcher captures behavior — path sequencing, dwell time by zone, product interaction, group composition, and category adjacency patterns. The output isn't a count, it's a merchandising recommendation with evidence."
   },
   {
-    q: "How long before I see actionable insights?",
-    a: "Researcher starts logging data immediately. Within the first week, you'll have enough data to see clear patterns. By week two, you'll receive your first set of recommendations."
+    q: "What's the time to first actionable insight?",
+    a: "Data capture begins immediately on deployment. Within the first week, you'll have sufficient volume for initial pattern recognition. By week two, your team receives prioritized recommendations."
   },
   {
-    q: "What size store does this work for?",
-    a: "Researcher works for any store with camera coverage — from single-location boutiques to multi-location supermarket chains. The system scales with the number of cameras, not the store size."
+    q: "Does it scale across multiple locations?",
+    a: "Yes. Researcher is designed for multi-location deployment. Each store feeds into a centralized dashboard, allowing your team to compare behavior patterns and performance across your entire portfolio."
+  },
+  {
+    q: "What teams typically use the output?",
+    a: "Merchandising, category management, and store operations are the primary consumers. Researcher's output is structured for planogram optimization, promotional placement, and layout decisions."
   },
 ];
 
@@ -174,11 +178,11 @@ export default function ResearcherEnterprise() {
             <span className="text-[9px] font-semibold bg-amber-200 text-amber-800 px-1.5 py-0.5 rounded-full leading-none normal-case tracking-normal">Coming Soon</span>
           </span>
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight mb-5">
-            <span className="text-gray-900">Replace the guy</span><br />
-            <span className="text-gray-400 italic">watching the cameras</span>
+            <span className="text-gray-900">In-store behavior intelligence</span><br />
+            <span className="text-gray-400 italic">without the headcount</span>
           </h1>
           <p className="text-lg text-gray-500 max-w-xl mx-auto mb-8">
-            Right now, someone sits in your back office watching cameras and taking notes. Researcher does the same thing — but watches every camera, 24/7, and sends your team actionable data with evidence.
+            Continuous shopper behavior analysis across every camera feed — delivering planogram recommendations, dwell-time insights, and conversion data directly to your merchandising team.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button
@@ -209,10 +213,10 @@ export default function ResearcherEnterprise() {
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-3">
-            Same job. Done better.
+            Manual observation vs. continuous intelligence
           </h2>
           <p className="text-center text-sm text-gray-500 max-w-xl mx-auto mb-10">
-            Your camera watcher checks who comes in, what they hold, where they go, who they're with. Researcher does all of that — but never takes a break.
+            Your team already tracks shopper behavior through camera feeds. Researcher automates the entire process — with higher accuracy, zero gaps in coverage, and structured output your ops team can act on.
           </p>
           <ComparisonSection />
         </div>
@@ -221,18 +225,18 @@ export default function ResearcherEnterprise() {
       <section className="py-16 lg:py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-3">
-            Everything it watches
+            Data points captured
           </h2>
           <p className="text-center text-sm text-gray-500 max-w-md mx-auto mb-10">
-            The same things your team tracks manually — automated and backed by data.
+            Every metric your team currently tracks manually — structured, continuous, and ready for action.
           </p>
 
           <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-5">
             {[
-              { icon: Users, title: "Who walks in", desc: "Demographics, group size, couples, families — logged automatically for every entrance.", color: "text-blue-500", bg: "bg-blue-50" },
-              { icon: ShoppingCart, title: "What they're holding", desc: "Competitor products, baskets vs. carts, items being compared — all captured.", color: "text-purple-500", bg: "bg-purple-50" },
-              { icon: MapPin, title: "Where they go", desc: "Which aisles, which sections, how long they spend, and in what order.", color: "text-emerald-500", bg: "bg-emerald-50" },
-              { icon: BarChart3, title: "What it means", desc: "Researcher doesn't just collect data — it tells your team exactly what to rearrange and why.", color: "text-amber-500", bg: "bg-amber-50" },
+              { icon: Users, title: "Traffic composition", desc: "Group size, demographics, party type (solo, couple, family) — logged per entrance, per hour, per day.", color: "text-blue-500", bg: "bg-blue-50" },
+              { icon: ShoppingCart, title: "Product interaction", desc: "Items picked up, compared, returned to shelf. Basket vs. cart selection. Competitor brand handling.", color: "text-purple-500", bg: "bg-purple-50" },
+              { icon: MapPin, title: "Path & dwell analysis", desc: "Section-by-section journey mapping. Dwell time per zone. Aisle sequence and repeat visits.", color: "text-emerald-500", bg: "bg-emerald-50" },
+              { icon: BarChart3, title: "Actionable output", desc: "Structured recommendations for planogram changes, category adjacency, and promotional placement — with supporting evidence.", color: "text-amber-500", bg: "bg-amber-50" },
             ].map((item, i) => (
               <div key={i} className="bg-white rounded-2xl border border-gray-200 p-6">
                 <div className={`w-10 h-10 rounded-xl ${item.bg} flex items-center justify-center mb-4`}>
@@ -249,14 +253,14 @@ export default function ResearcherEnterprise() {
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-10">
-            How it works
+            Implementation
           </h2>
           <div className="max-w-3xl mx-auto">
             {[
-              { step: "1", title: "Researcher watches your cameras", desc: "Connects to your existing CCTV system. No new hardware needed. It watches every angle, every entrance, every aisle — simultaneously.", icon: Camera },
-              { step: "2", title: "Logs everything automatically", desc: "Who walks in, how many people they're with, what they're carrying, which sections they visit, how long they stay, and what they pick up.", icon: ClipboardList },
-              { step: "3", title: "Spots the patterns", desc: "Families with kids go to snacks first? Couples skip the home aisle? Solo shoppers leave without buying from aisle 7? Researcher finds the patterns your team can't see.", icon: BarChart3 },
-              { step: "4", title: "Sends your team the playbook", desc: "Your merchandising or operations team gets a report with exactly what to move, where to put it, and the evidence behind the recommendation.", icon: Zap },
+              { step: "1", title: "Connect to existing infrastructure", desc: "Integrates with your current IP camera system. No additional hardware, no new installations. Researcher processes feeds from every camera simultaneously.", icon: Camera },
+              { step: "2", title: "Continuous data capture", desc: "Shopper traffic composition, product interactions, path sequencing, dwell times, and zone-level conversion — logged automatically across every operating hour.", icon: ClipboardList },
+              { step: "3", title: "Pattern detection & analysis", desc: "Cross-references behavior data across days, weeks, and seasons. Surfaces category adjacency opportunities, underperforming zones, and high-intent traffic patterns.", icon: BarChart3 },
+              { step: "4", title: "Structured reporting to your team", desc: "Merchandising and operations receive prioritized recommendations with evidence — what to move, where to place it, and the projected impact on basket size and conversion.", icon: Zap },
             ].map((item, i) => (
               <div key={i} className="flex gap-6 pb-10 relative">
                 <div className="flex flex-col items-center">
@@ -278,29 +282,29 @@ export default function ResearcherEnterprise() {
       <section className="py-16 lg:py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-10">
-            Why not just keep the guy?
+            The cost of manual observation
           </h2>
           <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div className="text-center">
               <div className="w-12 h-12 rounded-2xl bg-red-50 flex items-center justify-center mx-auto mb-3">
                 <Clock className="w-6 h-6 text-red-500" />
               </div>
-              <h3 className="font-serif font-semibold text-gray-900 mb-1">They work 8 hours</h3>
-              <p className="text-sm text-gray-500">Researcher works 24/7/365. No breaks, no sick days, no shift changes.</p>
+              <h3 className="font-serif font-semibold text-gray-900 mb-1">Limited coverage</h3>
+              <p className="text-sm text-gray-500">Single-shift operators cover 8 hours. Researcher runs 24/7/365 with no coverage gaps.</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center mx-auto mb-3">
                 <Eye className="w-6 h-6 text-amber-500" />
               </div>
-              <h3 className="font-serif font-semibold text-gray-900 mb-1">They watch one screen</h3>
-              <p className="text-sm text-gray-500">Researcher watches every camera at once. Nothing is missed.</p>
+              <h3 className="font-serif font-semibold text-gray-900 mb-1">Single-feed bottleneck</h3>
+              <p className="text-sm text-gray-500">One operator monitors one feed at a time. Researcher analyzes every camera simultaneously.</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center mx-auto mb-3">
                 <Brain className="w-6 h-6 text-blue-500" />
               </div>
-              <h3 className="font-serif font-semibold text-gray-900 mb-1">They guess patterns</h3>
-              <p className="text-sm text-gray-500">Researcher shows you the pattern with weeks of evidence to back it up.</p>
+              <h3 className="font-serif font-semibold text-gray-900 mb-1">Anecdotal vs. evidence</h3>
+              <p className="text-sm text-gray-500">Manual observations are subjective. Researcher delivers data-backed insights across weeks of continuous analysis.</p>
             </div>
           </div>
         </div>
@@ -318,9 +322,9 @@ export default function ResearcherEnterprise() {
       <section className="py-16 lg:py-20 bg-gray-900 text-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
-            Ready to see what your cameras are missing?
+            Turn your camera infrastructure into a merchandising advantage.
           </h2>
-          <p className="text-gray-400 mb-8">Talk to our team about deploying Researcher in your stores.</p>
+          <p className="text-gray-400 mb-8">Schedule a walkthrough with our enterprise team.</p>
           <Button
             onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
             className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8"
