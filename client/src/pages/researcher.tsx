@@ -202,18 +202,11 @@ function Examples() {
         </div>
         <div className="relative">
           <img src={frankBodyImg} alt="Frank Body website" className="w-full block" />
-          <div className="absolute bottom-3 right-3" style={{ maxWidth: '200px' }}>
-            <div className="bg-white/95 backdrop-blur-sm rounded-lg p-2.5 shadow-sm border border-gray-100">
-              <div className="flex items-start gap-1.5">
-                <div className="w-4 h-4 rounded-full bg-gray-800 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Sparkles className="w-2.5 h-2.5 text-white" />
-                </div>
-                <div className="flex-1">
-                  <p className="text-[10px] text-gray-600 mb-1.5">What would help you decide?</p>
-                  <div className="text-[9px] px-2 py-1 rounded border bg-white border-gray-200 text-gray-500 mb-1">Not sure which product fits</div>
-                  <div className="text-[9px] px-2 py-1 rounded border bg-white border-gray-200 text-gray-500">Just browsing</div>
-                </div>
-              </div>
+          <div className="absolute bottom-2 right-2" style={{ maxWidth: '140px' }}>
+            <div className="bg-white/90 backdrop-blur-sm rounded-md p-1.5 shadow-sm border border-gray-100/80">
+              <p className="text-[8px] text-gray-500 mb-1">Quick question before you go —</p>
+              <div className="text-[7px] px-1.5 py-0.5 rounded border bg-white border-gray-200 text-gray-400 mb-0.5">Not sure which fits</div>
+              <div className="text-[7px] px-1.5 py-0.5 rounded border bg-white border-gray-200 text-gray-400">Just browsing</div>
             </div>
           </div>
         </div>
