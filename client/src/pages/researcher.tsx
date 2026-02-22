@@ -316,6 +316,24 @@ function Resolution() {
           <p className="text-sm text-gray-500 leading-relaxed">
             Instead of scrolling through dozens of products, visitors now land exactly where they need to be. The confusion disappeared.
           </p>
+          <div className="grid grid-cols-2 gap-3 pt-2">
+            <div className="flex items-baseline gap-2">
+              <span className="text-xl font-bold text-emerald-700">+23%</span>
+              <span className="text-xs text-gray-500">Revenue per visit</span>
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-xl font-bold text-blue-700">+18%</span>
+              <span className="text-xs text-gray-500">Add-to-cart rate</span>
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-xl font-bold text-amber-700">−31%</span>
+              <span className="text-xs text-gray-500">Bounce rate</span>
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-xl font-bold text-purple-700">+14%</span>
+              <span className="text-xs text-gray-500">Conversion rate</span>
+            </div>
+          </div>
         </div>
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none order-1 lg:order-2">
           <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
@@ -327,25 +345,6 @@ function Resolution() {
             <span className="text-[10px] text-gray-400 mx-auto">frankbody.com</span>
           </div>
           <img src={shopByConcernImg} alt="Shop By Concern navigation added to Frank Body" className="w-full block" draggable={false} />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-5 text-center">
-          <p className="text-2xl sm:text-3xl font-bold text-emerald-700">+23%</p>
-          <p className="text-xs text-emerald-600 mt-1">Revenue per visit</p>
-        </div>
-        <div className="bg-blue-50 border border-blue-100 rounded-xl p-5 text-center">
-          <p className="text-2xl sm:text-3xl font-bold text-blue-700">+18%</p>
-          <p className="text-xs text-blue-600 mt-1">Add-to-cart rate</p>
-        </div>
-        <div className="bg-amber-50 border border-amber-100 rounded-xl p-5 text-center">
-          <p className="text-2xl sm:text-3xl font-bold text-amber-700">−31%</p>
-          <p className="text-xs text-amber-600 mt-1">Bounce rate</p>
-        </div>
-        <div className="bg-purple-50 border border-purple-100 rounded-xl p-5 text-center">
-          <p className="text-2xl sm:text-3xl font-bold text-purple-700">+14%</p>
-          <p className="text-xs text-purple-600 mt-1">Conversion rate</p>
         </div>
       </div>
     </div>
