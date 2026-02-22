@@ -184,6 +184,9 @@ function LiveDemo() {
         </div>
         </div>
       </div>
+      <div className="mt-8 text-center">
+        <p className="text-sm text-gray-400 italic">Grunt automatically writes code to update your website — no developer needed.</p>
+      </div>
     </div>
   );
 }
