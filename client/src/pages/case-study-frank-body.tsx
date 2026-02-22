@@ -388,7 +388,7 @@ export default function CaseStudyFrankBody() {
               Try FREE
             </Button>
             <Link href="/researcher">
-              <Button size="lg" variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800 w-full sm:w-auto">
+              <Button size="lg" variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800 hover:text-white w-full sm:w-auto">
                 Learn About Researcher
               </Button>
             </Link>

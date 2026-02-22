@@ -86,7 +86,7 @@ export default function ResearcherEnterprise() {
             <Button
               onClick={() => window.location.href = '/researcher'}
               variant="outline"
-              className="border-gray-300 text-gray-700 hover:bg-white rounded-full px-8"
+              className="border-gray-300 text-gray-700 hover:bg-gray-100 hover:text-gray-900 rounded-full px-8"
               size="lg"
             >
               See Online Store Version
