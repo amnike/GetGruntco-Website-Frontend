@@ -85,7 +85,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[620px]">
                   <div className="grid grid-cols-2 gap-0 divide-x divide-gray-100 p-6">
                     <div className="pr-6">
-                      <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Learn About Grunt</span>
+                      <Link href="/how-it-works" onClick={() => setIsProductOpen(false)} className="text-xs font-medium text-gray-400 uppercase tracking-wider hover:text-primary transition-colors cursor-pointer">Learn About Grunt</Link>
                       <div className="mt-3 space-y-1">
                         {featuresLinks.map((item) => (
                           <Link
@@ -101,7 +101,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                       </div>
                     </div>
                     <div className="pl-6">
-                      <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Why We're Better</span>
+                      <Link href="/why-grunt" onClick={() => setIsProductOpen(false)} className="text-xs font-medium text-gray-400 uppercase tracking-wider hover:text-primary transition-colors cursor-pointer">Why We're Better</Link>
                       <div className="mt-3 space-y-1">
                         {whyBetterLinks.map((item) => (
                           <Link
@@ -192,7 +192,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               </button>
               {isMobileProductOpen && (
                 <div className="pb-4 pl-4">
-                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Learn About Grunt</span>
+                  <Link href="/how-it-works" onClick={() => setIsMobileMenuOpen(false)} className="text-xs font-medium text-gray-400 uppercase tracking-wider hover:text-primary transition-colors">Learn About Grunt</Link>
                   <div className="mt-2 space-y-1">
                     {featuresLinks.map((item) => (
                       <Link
@@ -206,7 +206,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                       </Link>
                     ))}
                   </div>
-                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider mt-4 block">Why We're Better</span>
+                  <Link href="/why-grunt" onClick={() => setIsMobileMenuOpen(false)} className="text-xs font-medium text-gray-400 uppercase tracking-wider mt-4 block hover:text-primary transition-colors">Why We're Better</Link>
                   <div className="mt-2 space-y-1">
                     {whyBetterLinks.map((item) => (
                       <Link
