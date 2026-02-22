@@ -414,10 +414,13 @@ export default function ResearcherPage() {
 
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-10">
-            Real examples
+          <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 text-center mb-3">
+            Case study: Frank Body
           </h2>
-          <p className="text-center text-sm text-gray-500 max-w-lg mx-auto mb-6">Grunt noticed 145 visitors on Frank Body's site were browsing multiple products but leaving without buying. Here's what the data looked like:</p>
+          <p className="text-center text-sm text-gray-500 max-w-xl mx-auto mb-10">
+            Frank Body is an Australian skincare brand selling 50+ products across multiple categories. As one of Grunt's first design partners, they wanted to understand why so many new visitors were browsing but never buying.
+          </p>
+          <p className="text-center text-sm text-gray-500 max-w-lg mx-auto mb-6">Grunt flagged 145 visitors browsing multiple products but leaving without adding to cart. Here's what the data looked like:</p>
           <DetectionAnimation />
           <p className="text-center text-sm text-gray-500 max-w-lg mx-auto mb-6">So Researcher stepped in with one simple question to confirm the problem:</p>
           <Examples />
