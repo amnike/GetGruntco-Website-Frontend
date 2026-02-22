@@ -203,11 +203,11 @@ function Examples() {
         <div className="relative">
           <img src={frankBodyImg} alt="Frank Body website" className="w-full block" />
           <div className="absolute bottom-0 left-0 right-0 bg-white/85 backdrop-blur-sm border-t border-gray-100/50 px-2.5 py-1 flex items-center gap-2">
-            <p className="text-[8px] text-gray-400 whitespace-nowrap">What would make this a yes?</p>
+            <p className="text-[8px] text-gray-400 whitespace-nowrap">Not sure which product is right for you?</p>
             <div className="flex gap-1">
-              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Price</div>
-              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Info</div>
-              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Browsing</div>
+              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Dry skin</div>
+              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Acne</div>
+              <div className="text-[7px] px-1.5 py-0.5 rounded-full border border-gray-200/80 text-gray-400 bg-white cursor-pointer">Anti-aging</div>
             </div>
           </div>
         </div>
