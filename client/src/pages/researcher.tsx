@@ -266,31 +266,27 @@ function Examples() {
         </div>
       </div>
       <div className="space-y-6">
-        <div className="flex items-start gap-3">
-          <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-            <Eye className="w-4 h-4 text-amber-600" />
-          </div>
-          <div>
-            <p className="text-sm font-medium text-gray-900 mb-1">Users seemed lost</p>
-            <p className="text-sm text-gray-500">Researcher noticed visitors bouncing between products without adding anything to cart.</p>
-          </div>
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200">
+          <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
+          <span className="text-xs font-medium text-emerald-700">Researcher findings</span>
         </div>
-        <div className="flex items-start gap-3">
-          <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-            <MessageCircle className="w-4 h-4 text-blue-600" />
+        <p className="text-sm text-gray-500">After confirming the problem and deploying the fix, here's what changed:</p>
+        <div className="space-y-4">
+          <div className="flex items-baseline gap-3">
+            <span className="text-2xl font-bold text-emerald-700">+23%</span>
+            <span className="text-sm text-gray-500">Revenue per visit</span>
           </div>
-          <div>
-            <p className="text-sm font-medium text-gray-900 mb-1">Asked one question to confirm</p>
-            <p className="text-sm text-gray-500">"Did you find what you came for?" — most visitors said they weren't sure which product was right for them.</p>
+          <div className="flex items-baseline gap-3">
+            <span className="text-2xl font-bold text-blue-700">+18%</span>
+            <span className="text-sm text-gray-500">Add-to-cart rate</span>
           </div>
-        </div>
-        <div className="flex items-start gap-3">
-          <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-            <Brain className="w-4 h-4 text-emerald-600" />
+          <div className="flex items-baseline gap-3">
+            <span className="text-2xl font-bold text-amber-700">−31%</span>
+            <span className="text-sm text-gray-500">Bounce rate</span>
           </div>
-          <div>
-            <p className="text-sm font-medium text-gray-900 mb-1">Grunt deployed a fix</p>
-            <p className="text-sm text-gray-500">Added a "Shop by Concern" section so visitors could filter by their skin need — conversions jumped.</p>
+          <div className="flex items-baseline gap-3">
+            <span className="text-2xl font-bold text-purple-700">+14%</span>
+            <span className="text-sm text-gray-500">Conversion rate</span>
           </div>
         </div>
       </div>
@@ -316,24 +312,6 @@ function Resolution() {
           <p className="text-sm text-gray-500 leading-relaxed">
             Instead of scrolling through dozens of products, visitors now land exactly where they need to be. The confusion disappeared.
           </p>
-          <div className="grid grid-cols-2 gap-3 pt-2">
-            <div className="flex items-baseline gap-2">
-              <span className="text-xl font-bold text-emerald-700">+23%</span>
-              <span className="text-xs text-gray-500">Revenue per visit</span>
-            </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-xl font-bold text-blue-700">+18%</span>
-              <span className="text-xs text-gray-500">Add-to-cart rate</span>
-            </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-xl font-bold text-amber-700">−31%</span>
-              <span className="text-xs text-gray-500">Bounce rate</span>
-            </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-xl font-bold text-purple-700">+14%</span>
-              <span className="text-xs text-gray-500">Conversion rate</span>
-            </div>
-          </div>
         </div>
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden select-none pointer-events-none order-1 lg:order-2">
           <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
