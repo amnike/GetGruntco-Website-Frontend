@@ -11,7 +11,7 @@ function LiveDemo() {
 
         <div>
           <div className="mb-3 px-1">
-            <p className="text-sm font-semibold text-gray-900 mb-1">Detects exit intent from behavior</p>
+            <p className="text-sm font-semibold text-emerald-700 mb-1">Detects exit intent from behavior</p>
             <p className="text-xs text-gray-500 leading-relaxed">Researcher reads mouse movement, scroll pauses, and tab switches — then steps in with one quiet question that doesn't interrupt the experience.</p>
           </div>
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden relative" style={{ height: 380 }}>
@@ -97,7 +97,7 @@ function LiveDemo() {
 
         <div>
           <div className="mb-3 px-1">
-            <p className="text-sm font-semibold text-gray-900 mb-1">Turns feedback into action</p>
+            <p className="text-sm font-semibold text-emerald-700 mb-1">Turns feedback into action</p>
             <p className="text-xs text-gray-500 leading-relaxed">Combines visitor behavior data with their exact words to diagnose the problem and recommend a specific fix — automatically.</p>
           </div>
         <div className="rounded-2xl relative shadow-sm">
