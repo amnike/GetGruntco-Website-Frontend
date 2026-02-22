@@ -210,7 +210,7 @@ function Examples() {
                 </div>
                 <div className="flex-1">
                   <p className="text-xs text-gray-700 mb-2">What would help you decide today?</p>
-                  <div className="text-[11px] px-3 py-1.5 rounded border bg-gray-900 text-white border-gray-900 mb-1.5 animate-scale-pulse origin-center">Not sure which product is right for me</div>
+                  <div className="text-[11px] px-3 py-1.5 rounded border bg-white border-gray-200 text-gray-500 mb-1.5">Not sure which product is right for me</div>
                   <div className="text-[11px] px-3 py-1.5 rounded border bg-white border-gray-200 text-gray-500">Just browsing for now</div>
                 </div>
               </div>
