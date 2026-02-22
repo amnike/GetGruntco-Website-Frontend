@@ -202,14 +202,9 @@ function Examples() {
         </div>
         <div className="relative">
           <img src={frankBodyImg} alt="Frank Body website" className="w-full block" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="bg-white/95 backdrop-blur rounded px-3 py-2 shadow-sm border border-gray-200/60" style={{ maxWidth: '180px' }}>
-              <p className="text-[10px] text-gray-700 text-center mb-1.5">Curious — what would make this a yes?</p>
-              <div className="flex gap-1">
-                <div className="text-[8px] flex-1 text-center px-1.5 py-1 rounded-sm bg-gray-900 text-white cursor-pointer">Tell me</div>
-                <div className="text-[8px] flex-1 text-center px-1.5 py-1 rounded-sm bg-gray-100 text-gray-500 cursor-pointer">No thanks</div>
-              </div>
-            </div>
+          <div className="absolute bottom-0 left-0 right-0 bg-white/80 backdrop-blur-sm border-t border-gray-200/50 px-3 py-1.5 flex items-center justify-between">
+            <p className="text-[9px] text-gray-500">Curious — what would make this a yes?</p>
+            <div className="text-[8px] text-gray-400 underline cursor-pointer whitespace-nowrap ml-2">Answer</div>
           </div>
         </div>
       </div>
