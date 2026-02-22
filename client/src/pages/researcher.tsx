@@ -373,6 +373,10 @@ const faqs = [
     a: "Grunt's AI writes the actual code change — whether it's adding a navigation tab, moving a section, or restructuring a page. You review and approve the change before it goes live. Nothing ships without your say-so."
   },
   {
+    q: "How do you make sure visitors actually respond?",
+    a: "Researcher uses AI to craft questions based on each visitor's real-time behavior and sentiment — so the question always feels relevant, not random. You can also incentivize responses with a discount or coupon code for genuine engagement, turning a moment of hesitation into a conversion."
+  },
+  {
     q: "What kind of results can I expect?",
     a: "It depends on your site and traffic, but our early partners have seen 15–25% lifts in revenue per visit within the first few weeks. Researcher identifies problems you didn't know existed — that's where the biggest gains hide."
   },
