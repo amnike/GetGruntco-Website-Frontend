@@ -2,7 +2,8 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
-import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, Shield, Lock, Mail, MessageSquare, FileText, ShieldCheck } from "lucide-react";
+import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, Shield, Lock, Mail, MessageSquare, FileText, ShieldCheck, Plug } from "lucide-react";
+import { SiShopify, SiWoo, SiMagento, SiBigcommerce, SiSquarespace, SiWordpress, SiWhatsapp, SiMeta, SiInstagram, SiFacebook, SiTiktok, SiGoogle } from "react-icons/si";
 import { useState, useEffect, useRef } from "react";
 
 function BehaviorAnalysisMockup() {
@@ -964,6 +965,62 @@ export default function Ecommerce() {
                 )}
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Integrations Section */}
+      <section className="py-20 px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-14">
+            <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-500 mb-4">
+              <Plug className="w-3.5 h-3.5" />
+              Integrations
+            </span>
+            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">Connects to your entire stack</h2>
+            <p className="text-gray-500 max-w-xl mx-auto">One script. Every platform. Grunt plugs into the tools you already use — no migration, no disruption.</p>
+          </div>
+
+          <div className="mb-10">
+            <p className="text-xs font-medium uppercase tracking-widest text-gray-400 text-center mb-6">E-Commerce Platforms</p>
+            <div className="flex flex-wrap justify-center gap-6 md:gap-10">
+              {[
+                { icon: SiShopify, name: "Shopify", color: "#95BF47" },
+                { icon: SiWoo, name: "WooCommerce", color: "#96588A" },
+                { icon: SiBigcommerce, name: "BigCommerce", color: "#121118" },
+                { icon: SiMagento, name: "Magento", color: "#EE672F" },
+                { icon: SiSquarespace, name: "Squarespace", color: "#000000" },
+                { icon: SiWordpress, name: "WordPress", color: "#21759B" },
+              ].map((platform) => (
+                <div key={platform.name} className="flex flex-col items-center gap-2 group">
+                  <div className="w-14 h-14 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-center group-hover:border-gray-300 group-hover:shadow-sm transition-all">
+                    <platform.icon className="w-7 h-7" style={{ color: platform.color }} />
+                  </div>
+                  <span className="text-xs text-gray-500 font-medium">{platform.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="text-xs font-medium uppercase tracking-widest text-gray-400 text-center mb-6">Channels & Ecosystem</p>
+            <div className="flex flex-wrap justify-center gap-6 md:gap-10">
+              {[
+                { icon: SiWhatsapp, name: "WhatsApp", color: "#25D366" },
+                { icon: SiMeta, name: "Meta", color: "#0081FB" },
+                { icon: SiInstagram, name: "Instagram", color: "#E4405F" },
+                { icon: SiFacebook, name: "Facebook", color: "#1877F2" },
+                { icon: SiTiktok, name: "TikTok", color: "#000000" },
+                { icon: SiGoogle, name: "Google", color: "#4285F4" },
+              ].map((platform) => (
+                <div key={platform.name} className="flex flex-col items-center gap-2 group">
+                  <div className="w-14 h-14 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-center group-hover:border-gray-300 group-hover:shadow-sm transition-all">
+                    <platform.icon className="w-7 h-7" style={{ color: platform.color }} />
+                  </div>
+                  <span className="text-xs text-gray-500 font-medium">{platform.name}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
