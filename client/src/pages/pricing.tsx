@@ -121,39 +121,37 @@ export default function Pricing() {
               </div>
             </div>
 
-            <div className="bg-gray-900 rounded-2xl border border-gray-800 p-6 flex flex-col relative">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-gray-900 text-[10px] font-mono font-bold px-3 py-1 rounded-full tracking-widest">
-                MAX RESULTS
-              </div>
+            <div className="bg-white rounded-2xl border border-gray-200 p-6 flex flex-col relative">
               <div className="mb-5">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center mb-3">
-                  <Crown className="w-5 h-5 text-amber-400" />
+                <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center mb-3">
+                  <Crown className="w-5 h-5 text-gray-600" />
                 </div>
-                <h3 className="font-serif text-xl text-white mb-1">Max</h3>
-                <p className="text-sm text-gray-400">{isEgypt ? "Full power. Maximum optimization." : "Fully autonomous. Unhinged optimization."}</p>
+                <h3 className="font-serif text-xl text-gray-900 mb-1">Max</h3>
+                <p className="text-sm text-gray-500">{isEgypt ? "Full power. Maximum optimization." : "Fully autonomous. Unhinged optimization."}</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
-                <span className="font-serif text-4xl text-white">{isEgypt ? maxPrice : `$${maxPrice}`}</span>
-                {isEgypt && <span className="text-gray-500 text-sm ml-1">LE</span>}
-                <span className="text-gray-500 text-sm">/month</span>
+                <span className="font-serif text-4xl text-gray-900">{isEgypt ? maxPrice : `$${maxPrice}`}</span>
+                {isEgypt && <span className="text-gray-400 text-sm ml-1">LE</span>}
+                <span className="text-gray-400 text-sm">/month</span>
               </div>
-              <p className="text-xs text-gray-500 mb-6">For stores serious about growth</p>
+              <p className="text-xs text-gray-400 mb-6">For stores serious about growth</p>
               <Button
                 onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
-                className="w-full bg-amber-500 hover:bg-amber-400 text-gray-900 rounded-full font-bold mb-6"
+                variant="outline"
+                className="w-full rounded-full font-semibold mb-6"
               >
                 Go Max
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
               <div className="space-y-2.5 flex-1">
-                <IncludedItemDark text="Full spectrum behavioral intelligence" />
-                <IncludedItemDark text={isEgypt ? "50 AI fixes per month" : "Unlimited AI fixes"} />
-                <IncludedItemDark text="Auto-deploy fixes 24/7" />
-                <IncludedItemDark text="A/B test before full deploy" />
-                <IncludedItemDark text="Exit trajectory prediction" />
-                <IncludedItemDark text="Micro-hesitation detection" />
-                <IncludedItemDark text="API access & custom integrations" />
-                <IncludedItemDark text="Priority support" />
+                <IncludedItem text="Full spectrum behavioral intelligence" />
+                <IncludedItem text={isEgypt ? "50 AI fixes per month" : "Unlimited AI fixes"} />
+                <IncludedItem text="Auto-deploy fixes 24/7" />
+                <IncludedItem text="A/B test before full deploy" />
+                <IncludedItem text="Exit trajectory prediction" />
+                <IncludedItem text="Micro-hesitation detection" />
+                <IncludedItem text="API access & custom integrations" />
+                <IncludedItem text="Priority support" />
               </div>
             </div>
           </div>
