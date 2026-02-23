@@ -976,7 +976,7 @@ export default function Ecommerce() {
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
               Works where you already sell.
             </h2>
-            <p className="text-gray-400 italic text-lg">One script. Every platform. Zero migration.</p>
+            <p className="text-gray-400 italic text-lg">Just connect your store. Grunt handles the rest.</p>
           </div>
 
           <div className="mb-10">
