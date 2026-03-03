@@ -12,7 +12,7 @@ interface NavbarProps {
 
 const productLeftItems = [
   { id: "how-it-works", label: "How It Works", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
-  { id: "sales-assistant", label: "Sales Assistant", href: "/researcher", desc: "AI that talks to visitors to bring feedback and help sell your product 24/7" },
+  { id: "sales-assistant", label: "Sales & Marketing Assistant", href: "/researcher", desc: "AI that talks to visitors to bring feedback and help sell your product 24/7" },
   { id: "market-research", label: "Market Research", href: "/market-research", desc: "Find trending products with real margins" },
 ];
 
