@@ -36,7 +36,7 @@ Preferred communication style: Simple, everyday language.
 - **API Endpoints**: CRUD operations for demo scenarios and leads; Stripe payment intent and subscription management; proxy for external API calls.
 - **External Live API Integration**: Integration with `https://app.getgrunt.co/api/demo/trigger-scenario` for live outbound WhatsApp messages, supporting scenarios like `crown-treatment-followup`, `root-canal-followup`.
 - **Frontend Features**:
-    - **Landing Pages**: Multi-section marketing pages (dental, real estate, resellers) with hero, benefits, testimonials, pricing, and FAQ.
+    - **Landing Pages**: Multi-section marketing pages (dental, real estate, resellers, e-commerce, market research) with hero, benefits, testimonials, pricing, and FAQ.
     - **Demo Interface**: Interactive chat simulation for inbound scenarios and live API integration for outbound.
     - **Language Support**: English and Arabic with automatic RTL layout switching.
     - **Payment Flow**: Secure Stripe integration for one-time setup fees and recurring subscriptions, including a multi-step consultation modal with form validation.

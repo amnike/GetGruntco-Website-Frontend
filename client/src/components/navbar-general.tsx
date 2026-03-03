@@ -12,6 +12,7 @@ interface NavbarProps {
 
 const featuresLinks = [
   { href: "/how-it-works", label: "How It Works", desc: "See how Grunt turns visitors into paying customers" },
+  { href: "/market-research", label: "Market Research", desc: "Find trending products with real margins before you stock them" },
 ];
 
 const whyBetterLinks = [

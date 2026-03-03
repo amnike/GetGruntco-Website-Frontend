@@ -79,6 +79,7 @@ import ProductResearch from "@/pages/product-research";
 import ProductSales from "@/pages/product-sales";
 import ProductSDR from "@/pages/product-sdr";
 import Ecommerce from "@/pages/ecommerce";
+import MarketResearch from "@/pages/market-research";
 import NotFound from "@/pages/not-found";
 
 import ToolsPage from "@/pages/tools";
@@ -171,6 +172,7 @@ function Router() {
       <Route path="/product/sales" component={ProductSales} />
       <Route path="/product/sdr" component={ProductSDR} />
       <Route path="/ecommerce" component={Ecommerce} />
+      <Route path="/market-research" component={MarketResearch} />
       <Route path="/why-grunt" component={WhyGrunt} />
       <Route path="/how-it-works" component={HowItWorks} />
       <Route path="/what-we-see" component={WhatWeSee} />
