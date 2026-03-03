@@ -10,27 +10,35 @@ interface NavbarProps {
   onScrollToIntegrations?: () => void;
 }
 
-const featuresLinks = [
-  { href: "/how-it-works", label: "How It Works", desc: "See how Grunt turns visitors into paying customers" },
+const salesAssistantLinks = [
+  { href: "/researcher", label: "How It Works", desc: "See how Grunt's Sales Assistant helps you sell more" },
+  { href: "/case-study/frank-body", label: "See Example", desc: "Real results from Frank Body's online store" },
   { href: "/market-research", label: "Market Research", desc: "Find trending products with real margins before you stock them" },
+  { href: "https://app.getgrunt.co/sign-up", label: "Try Sales Assistant", desc: "Get started for free — no credit card required", external: true },
 ];
 
 const whyBetterLinks = [
+  { href: "/how-it-works", label: "How It Works", desc: "See how Grunt turns visitors into paying customers" },
   { href: "/why-grunt", label: "Why Grunt", desc: "Why businesses choose Grunt over everything else" },
   { href: "/the-difference", label: "The Difference", desc: "See what changes when Grunt is on your site" },
+];
+
+const physicalStoreLinks = [
+  { href: "/researcher/enterprise", label: "Enterprise Solution", desc: "Deploy Grunt in your storefront to understand customers and increase sales" },
+  { href: "https://calendly.com/nick-getgrunt/schedule-demo", label: "Book a Demo", desc: "Talk to our team about your retail needs", external: true },
 ];
 
 export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegrations }: NavbarProps) {
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileProductOpen, setIsMobileProductOpen] = useState(false);
-  const [isMobileResearcherOpen, setIsMobileResearcherOpen] = useState(false);
+  const [isMobilePhysicalOpen, setIsMobilePhysicalOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const researcherRef = useRef<HTMLDivElement>(null);
+  const physicalRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const researcherTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const physicalTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isProductOpen, setIsProductOpen] = useState(false);
-  const [isResearcherOpen, setIsResearcherOpen] = useState(false);
+  const [isPhysicalOpen, setIsPhysicalOpen] = useState(false);
 
   const openDropdown = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -39,12 +47,12 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
   const closeDropdown = () => {
     closeTimer.current = setTimeout(() => setIsProductOpen(false), 150);
   };
-  const openResearcher = () => {
-    if (researcherTimer.current) clearTimeout(researcherTimer.current);
-    setIsResearcherOpen(true);
+  const openPhysical = () => {
+    if (physicalTimer.current) clearTimeout(physicalTimer.current);
+    setIsPhysicalOpen(true);
   };
-  const closeResearcher = () => {
-    researcherTimer.current = setTimeout(() => setIsResearcherOpen(false), 150);
+  const closePhysical = () => {
+    physicalTimer.current = setTimeout(() => setIsPhysicalOpen(false), 150);
   };
 
   useEffect(() => {
@@ -97,18 +105,30 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[620px]">
                   <div className="grid grid-cols-2 gap-0 divide-x divide-gray-100 p-6">
                     <div className="pr-6">
-                      <Link href="/how-it-works" onClick={() => setIsProductOpen(false)} className="text-xs font-medium text-gray-400 uppercase tracking-wider hover:text-primary transition-colors cursor-pointer">Learn About Grunt</Link>
+                      <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">For Online Stores</span>
                       <div className="mt-3 space-y-1">
-                        {featuresLinks.map((item) => (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            onClick={() => setIsProductOpen(false)}
-                            className="block py-2 group"
-                          >
-                            <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.label}</span>
-                            <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
-                          </Link>
+                        {salesAssistantLinks.map((item) => (
+                          item.external ? (
+                            <a
+                              key={item.href}
+                              href={item.href}
+                              onClick={() => setIsProductOpen(false)}
+                              className="block py-2 group"
+                            >
+                              <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.label}</span>
+                              <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
+                            </a>
+                          ) : (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              onClick={() => setIsProductOpen(false)}
+                              className="block py-2 group"
+                            >
+                              <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.label}</span>
+                              <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
+                            </Link>
+                          )
                         ))}
                       </div>
                     </div>
@@ -134,72 +154,46 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             </div>
 
             <div
-              ref={researcherRef}
+              ref={physicalRef}
               className="relative"
-              onMouseEnter={openResearcher}
-              onMouseLeave={closeResearcher}
+              onMouseEnter={openPhysical}
+              onMouseLeave={closePhysical}
             >
               <button className="flex items-center gap-1.5 text-gray-700 hover:text-gray-900 font-medium">
-                Researcher
-                <span className="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full leading-none">New</span>
-                <ChevronDown className={`w-4 h-4 transition-transform ${isResearcherOpen ? 'rotate-180' : ''}`} />
+                For Physical Stores
+                <ChevronDown className={`w-4 h-4 transition-transform ${isPhysicalOpen ? 'rotate-180' : ''}`} />
               </button>
 
-              {isResearcherOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[620px]">
-                  <div className="grid grid-cols-2 gap-0 divide-x divide-gray-100 p-6">
-                    <div className="pr-6">
-                      <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">For Online Stores</span>
-                      <div className="mt-3 space-y-1">
-                        <Link
-                          href="/researcher"
-                          onClick={() => setIsResearcherOpen(false)}
-                          className="block py-2 group"
-                        >
-                          <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">How It Works</span>
-                          <span className="block text-xs text-gray-500 mt-0.5">See how Grunt Researcher can help you uplift conversion in seconds</span>
-                        </Link>
-                        <Link
-                          href="/case-study/frank-body"
-                          onClick={() => setIsResearcherOpen(false)}
-                          className="block py-2 group"
-                        >
-                          <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">See Example</span>
-                          <span className="block text-xs text-gray-500 mt-0.5">Real results from Frank Body's online store</span>
-                        </Link>
-                        <a
-                          href="https://app.getgrunt.co/sign-up"
-                          onClick={() => setIsResearcherOpen(false)}
-                          className="block py-2 group"
-                        >
-                          <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">Try Researcher</span>
-                          <span className="block text-xs text-gray-500 mt-0.5">Get started for free — no credit card required</span>
-                        </a>
-                      </div>
-                    </div>
-                    <div className="pl-6">
-                      <span className="text-xs font-medium text-gray-400 uppercase tracking-wider flex items-center gap-2">
-                        For Physical Stores
-                        <span className="text-[9px] font-semibold bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full leading-none">Coming Soon</span>
-                      </span>
-                      <div className="mt-3 space-y-1">
-                        <Link
-                          href="/researcher/enterprise"
-                          onClick={() => setIsResearcherOpen(false)}
-                          className="block py-2 group"
-                        >
-                          <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">Enterprise Solution</span>
-                          <span className="block text-xs text-gray-500 mt-0.5">Deploy Grunt Researcher in your storefront to understand customers and increase sales</span>
-                        </Link>
-                        <a
-                          href="https://app.getgrunt.co/sign-up"
-                          onClick={() => setIsResearcherOpen(false)}
-                          className="block py-2 group"
-                        >
-                          <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">Book a Demo</span>
-                          <span className="block text-xs text-gray-500 mt-0.5">Talk to our team about your retail needs</span>
-                        </a>
-                      </div>
+              {isPhysicalOpen && (
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[340px]">
+                  <div className="p-6">
+                    <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Enterprise</span>
+                    <div className="mt-3 space-y-1">
+                      {physicalStoreLinks.map((item) => (
+                        item.external ? (
+                          <a
+                            key={item.href}
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setIsPhysicalOpen(false)}
+                            className="block py-2 group"
+                          >
+                            <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.label}</span>
+                            <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
+                          </a>
+                        ) : (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setIsPhysicalOpen(false)}
+                            className="block py-2 group"
+                          >
+                            <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.label}</span>
+                            <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
+                          </Link>
+                        )
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -272,21 +266,33 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               </button>
               {isMobileProductOpen && (
                 <div className="pb-4 pl-4">
-                  <Link href="/how-it-works" onClick={() => setIsMobileMenuOpen(false)} className="text-xs font-medium text-gray-400 uppercase tracking-wider hover:text-primary transition-colors">Learn About Grunt</Link>
+                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">For Online Stores</span>
                   <div className="mt-2 space-y-1">
-                    {featuresLinks.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="block py-2"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        <span className="text-lg font-medium text-gray-700">{item.label}</span>
-                        <span className="block text-sm text-gray-400 mt-0.5">{item.desc}</span>
-                      </Link>
+                    {salesAssistantLinks.map((item) => (
+                      item.external ? (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          className="block py-2"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          <span className="text-lg font-medium text-gray-700">{item.label}</span>
+                          <span className="block text-sm text-gray-400 mt-0.5">{item.desc}</span>
+                        </a>
+                      ) : (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className="block py-2"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          <span className="text-lg font-medium text-gray-700">{item.label}</span>
+                          <span className="block text-sm text-gray-400 mt-0.5">{item.desc}</span>
+                        </Link>
+                      )
                     ))}
                   </div>
-                  <Link href="/why-grunt" onClick={() => setIsMobileMenuOpen(false)} className="text-xs font-medium text-gray-400 uppercase tracking-wider mt-4 block hover:text-primary transition-colors">Why We're Better</Link>
+                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider mt-4 block">Why We're Better</span>
                   <div className="mt-2 space-y-1">
                     {whyBetterLinks.map((item) => (
                       <Link
@@ -306,42 +312,41 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
 
             <div className="border-b border-gray-100">
               <button
-                onClick={() => setIsMobileResearcherOpen(!isMobileResearcherOpen)}
+                onClick={() => setIsMobilePhysicalOpen(!isMobilePhysicalOpen)}
                 className="flex items-center justify-between w-full py-4"
               >
-                <span className="text-2xl font-semibold text-gray-900 flex items-center gap-2">Researcher <span className="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full leading-none">New</span></span>
-                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileResearcherOpen ? 'rotate-180' : ''}`} />
+                <span className="text-2xl font-semibold text-gray-900">For Physical Stores</span>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobilePhysicalOpen ? 'rotate-180' : ''}`} />
               </button>
-              {isMobileResearcherOpen && (
+              {isMobilePhysicalOpen && (
                 <div className="pb-4 pl-4">
-                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">For Online Stores</span>
+                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Enterprise</span>
                   <div className="mt-2 space-y-1">
-                    <Link href="/researcher" className="block py-2" onClick={() => setIsMobileMenuOpen(false)}>
-                      <span className="text-lg font-medium text-gray-700">How It Works</span>
-                      <span className="block text-sm text-gray-400 mt-0.5">See how Researcher can help you uplift conversion</span>
-                    </Link>
-                    <Link href="/case-study/frank-body" className="block py-2" onClick={() => setIsMobileMenuOpen(false)}>
-                      <span className="text-lg font-medium text-gray-700">See Example</span>
-                      <span className="block text-sm text-gray-400 mt-0.5">Real results from Frank Body's online store</span>
-                    </Link>
-                    <a href="https://app.getgrunt.co/sign-up" className="block py-2" onClick={() => setIsMobileMenuOpen(false)}>
-                      <span className="text-lg font-medium text-gray-700">Try Researcher</span>
-                      <span className="block text-sm text-gray-400 mt-0.5">Get started for free</span>
-                    </a>
-                  </div>
-                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider mt-4 flex items-center gap-2">
-                    For Physical Stores
-                    <span className="text-[9px] font-semibold bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full leading-none">Coming Soon</span>
-                  </span>
-                  <div className="mt-2 space-y-1">
-                    <Link href="/researcher/enterprise" className="block py-2" onClick={() => setIsMobileMenuOpen(false)}>
-                      <span className="text-lg font-medium text-gray-700">Enterprise Solution</span>
-                      <span className="block text-sm text-gray-400 mt-0.5">Deploy Researcher in your storefront to increase sales</span>
-                    </Link>
-                    <a href="https://app.getgrunt.co/sign-up" className="block py-2" onClick={() => setIsMobileMenuOpen(false)}>
-                      <span className="text-lg font-medium text-gray-700">Book a Demo</span>
-                      <span className="block text-sm text-gray-400 mt-0.5">Talk to our team about your retail needs</span>
-                    </a>
+                    {physicalStoreLinks.map((item) => (
+                      item.external ? (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block py-2"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          <span className="text-lg font-medium text-gray-700">{item.label}</span>
+                          <span className="block text-sm text-gray-400 mt-0.5">{item.desc}</span>
+                        </a>
+                      ) : (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className="block py-2"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          <span className="text-lg font-medium text-gray-700">{item.label}</span>
+                          <span className="block text-sm text-gray-400 mt-0.5">{item.desc}</span>
+                        </Link>
+                      )
+                    ))}
                   </div>
                 </div>
               )}
