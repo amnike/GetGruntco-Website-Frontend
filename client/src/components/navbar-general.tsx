@@ -23,10 +23,10 @@ const rightPanels: Record<string, { href: string; label: string; desc: string; e
     { href: "https://app.getgrunt.co/sign-up", label: "Try Grunt AI", desc: "Get started for free — no credit card required", external: true },
   ],
   "sales-assistant": [
-    { href: "/researcher", label: "How It Works", desc: "See how the Sales Assistant helps you sell more" },
+    { href: "/researcher", label: "How It Works", desc: "See how the Sales & Marketing Assistant helps you sell more" },
     { href: "/sales/how-it-works", label: "Sell Products 24/7", desc: "Let Grunt sell for you around the clock" },
     { href: "/case-study/frank-body", label: "See Example", desc: "Real results from Frank Body's online store" },
-    { href: "https://app.getgrunt.co/sign-up", label: "Try Sales Assistant", desc: "Get started for free — no credit card required", external: true },
+    { href: "https://app.getgrunt.co/sign-up", label: "Try It Free", desc: "Get started for free — no credit card required", external: true },
   ],
   "market-research": [
     { href: "/market-research", label: "How It Works", desc: "See how Market Research finds winning products" },
@@ -256,7 +256,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
 
                   <div className="mt-3">
                     <button onClick={() => setMobileSalesOpen(!mobileSalesOpen)} className="flex items-center justify-between w-full py-2">
-                      <span className="text-lg font-medium text-gray-700">Sales Assistant</span>
+                      <span className="text-lg font-medium text-gray-700">Sales & Marketing Assistant</span>
                       <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileSalesOpen ? 'rotate-180' : ''}`} />
                     </button>
                     {mobileSalesOpen && (
