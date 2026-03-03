@@ -156,7 +156,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     <div className="pl-6">
                       <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">
                         {activePanel === "how-it-works" && "Learn More"}
-                        {activePanel === "sales-assistant" && "Sales & Marketing"}
+                        {activePanel === "sales-assistant" && "Sales & Marketing Assistant"}
                         {activePanel === "market-research" && "Market Research"}
                       </span>
                       <div className="mt-3 space-y-1">
