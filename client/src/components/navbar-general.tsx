@@ -11,7 +11,7 @@ interface NavbarProps {
 }
 
 const productLeftItems = [
-  { id: "how-it-works", label: "How It Works", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
+  { id: "how-it-works", label: "Increase Your Sales", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
   { id: "sales-assistant", label: "Sales & Marketing Assistant", href: "/researcher", desc: "AI that talks to visitors to bring feedback and help sell your product 24/7" },
   { id: "market-research", label: "Market Research", href: "/market-research", desc: "Find trending products with real margins" },
 ];
@@ -250,7 +250,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 <div className="pb-4 pl-4">
                   <div>
                     <button onClick={() => setMobileActiveSection(mobileActiveSection === "how-it-works" ? "" : "how-it-works")} className="flex items-center justify-between w-full py-2">
-                      <span className="text-lg font-medium text-gray-700">How It Works</span>
+                      <span className="text-lg font-medium text-gray-700">Increase Your Sales</span>
                       <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "how-it-works" ? 'rotate-180' : ''}`} />
                     </button>
                     {mobileActiveSection === "how-it-works" && (
