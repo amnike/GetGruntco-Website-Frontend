@@ -10,28 +10,35 @@ interface NavbarProps {
   onScrollToIntegrations?: () => void;
 }
 
-const featuresLinks = [
-  { href: "/how-it-works", label: "How It Works", desc: "See how Grunt turns visitors into paying customers" },
+const productLeftItems = [
+  { id: "how-it-works", label: "How It Works", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
+  { id: "sales-assistant", label: "Sales Assistant", href: "/researcher", desc: "AI that watches, diagnoses, and fixes your store" },
+  { id: "market-research", label: "Market Research", href: "/market-research", desc: "Find trending products with real margins" },
 ];
 
-const whyBetterLinks = [
-  { href: "/why-grunt", label: "Why Grunt", desc: "Why businesses choose Grunt over everything else" },
-  { href: "/the-difference", label: "The Difference", desc: "See what changes when Grunt is on your site" },
-];
-
-const salesAssistantLinks = [
-  { href: "/researcher", label: "How It Works", desc: "See how Grunt's Sales Assistant helps you sell more" },
-  { href: "/case-study/frank-body", label: "See Example", desc: "Real results from Frank Body's online store" },
-  { href: "/market-research", label: "Market Research", desc: "Find trending products with real margins" },
-  { href: "https://app.getgrunt.co/sign-up", label: "Try Sales Assistant", desc: "Get started for free — no credit card required", external: true },
-];
+const rightPanels: Record<string, { href: string; label: string; desc: string; external?: boolean }[]> = {
+  "how-it-works": [
+    { href: "/why-grunt", label: "Why Grunt", desc: "Why businesses choose Grunt over everything else" },
+    { href: "/the-difference", label: "The Difference", desc: "See what changes when Grunt is on your site" },
+    { href: "https://app.getgrunt.co/sign-up", label: "Try Grunt AI", desc: "Get started for free — no credit card required", external: true },
+  ],
+  "sales-assistant": [
+    { href: "/researcher", label: "How It Works", desc: "See how the Sales Assistant helps you sell more" },
+    { href: "/case-study/frank-body", label: "See Example", desc: "Real results from Frank Body's online store" },
+    { href: "https://app.getgrunt.co/sign-up", label: "Try Sales Assistant", desc: "Get started for free — no credit card required", external: true },
+  ],
+  "market-research": [
+    { href: "/market-research", label: "How It Works", desc: "See how Market Research finds winning products" },
+    { href: "https://app.getgrunt.co/sign-up", label: "Try Market Research", desc: "Get started for free — no credit card required", external: true },
+  ],
+};
 
 const physicalStoreLinks = [
   { href: "/researcher/enterprise", label: "Enterprise Solution", desc: "Deploy Grunt in your storefront to understand customers and increase sales" },
   { href: "https://calendly.com/nick-getgrunt/schedule-demo", label: "Book a Demo", desc: "Talk to our team about your retail needs", external: true },
 ];
 
-function NavLink({ item, onClose }: { item: { href: string; label: string; desc: string; external?: boolean }; onClose: () => void }) {
+function DropdownLink({ item, onClose }: { item: { href: string; label: string; desc: string; external?: boolean }; onClose: () => void }) {
   if (item.external) {
     return (
       <a href={item.href} onClick={onClose} className="block py-2 group" target={item.href.startsWith('https://calendly') ? '_blank' : undefined} rel={item.href.startsWith('https://calendly') ? 'noopener noreferrer' : undefined}>
@@ -48,7 +55,7 @@ function NavLink({ item, onClose }: { item: { href: string; label: string; desc:
   );
 }
 
-function MobileNavLink({ item, onClose }: { item: { href: string; label: string; desc: string; external?: boolean }; onClose: () => void }) {
+function MobileLink({ item, onClose }: { item: { href: string; label: string; desc: string; external?: boolean }; onClose: () => void }) {
   if (item.external) {
     return (
       <a href={item.href} className="block py-2" onClick={onClose} target={item.href.startsWith('https://calendly') ? '_blank' : undefined} rel={item.href.startsWith('https://calendly') ? 'noopener noreferrer' : undefined}>
@@ -69,25 +76,21 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileProductOpen, setIsMobileProductOpen] = useState(false);
-  const [isMobileSalesOpen, setIsMobileSalesOpen] = useState(false);
   const [isMobilePhysicalOpen, setIsMobilePhysicalOpen] = useState(false);
+  const [mobileSalesOpen, setMobileSalesOpen] = useState(false);
+  const [mobileResearchOpen, setMobileResearchOpen] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const salesRef = useRef<HTMLDivElement>(null);
   const physicalRef = useRef<HTMLDivElement>(null);
-
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const salesTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const physicalTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [isProductOpen, setIsProductOpen] = useState(false);
-  const [isSalesOpen, setIsSalesOpen] = useState(false);
   const [isPhysicalOpen, setIsPhysicalOpen] = useState(false);
+  const [activePanel, setActivePanel] = useState("how-it-works");
 
   const openDropdown = () => { if (closeTimer.current) clearTimeout(closeTimer.current); setIsProductOpen(true); };
-  const closeDropdown = () => { closeTimer.current = setTimeout(() => setIsProductOpen(false), 150); };
-  const openSales = () => { if (salesTimer.current) clearTimeout(salesTimer.current); setIsSalesOpen(true); };
-  const closeSales = () => { salesTimer.current = setTimeout(() => setIsSalesOpen(false), 150); };
+  const closeDropdown = () => { closeTimer.current = setTimeout(() => { setIsProductOpen(false); setActivePanel("how-it-works"); }, 150); };
   const openPhysical = () => { if (physicalTimer.current) clearTimeout(physicalTimer.current); setIsPhysicalOpen(true); };
   const closePhysical = () => { physicalTimer.current = setTimeout(() => setIsPhysicalOpen(false), 150); };
 
@@ -102,8 +105,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) setIsProductOpen(false);
-      if (salesRef.current && !salesRef.current.contains(e.target as Node)) setIsSalesOpen(false);
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) { setIsProductOpen(false); setActivePanel("how-it-works"); }
       if (physicalRef.current && !physicalRef.current.contains(e.target as Node)) setIsPhysicalOpen(false);
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -126,7 +128,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
           </div>
           
           <div className="hidden md:flex items-center space-x-6">
-            {/* The Product */}
             <div ref={dropdownRef} className="relative" onMouseEnter={openDropdown} onMouseLeave={closeDropdown}>
               <button className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium">
                 The Product
@@ -136,18 +137,30 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[620px]">
                   <div className="grid grid-cols-2 gap-0 divide-x divide-gray-100 p-6">
                     <div className="pr-6">
-                      <Link href="/how-it-works" onClick={() => setIsProductOpen(false)} className="text-xs font-medium text-gray-400 uppercase tracking-wider hover:text-primary transition-colors cursor-pointer">Learn About Grunt</Link>
-                      <div className="mt-3 space-y-1">
-                        {featuresLinks.map((item) => (
-                          <NavLink key={item.href} item={item} onClose={() => setIsProductOpen(false)} />
+                      <div className="space-y-0.5">
+                        {productLeftItems.map((item) => (
+                          <div
+                            key={item.id}
+                            onMouseEnter={() => setActivePanel(item.id)}
+                            className={`rounded-lg px-3 py-2.5 cursor-pointer transition-colors ${activePanel === item.id ? 'bg-gray-50' : 'hover:bg-gray-50/50'}`}
+                          >
+                            <Link href={item.href} onClick={() => setIsProductOpen(false)} className="block">
+                              <span className={`block text-sm font-semibold transition-colors ${activePanel === item.id ? 'text-primary' : 'text-gray-900'}`}>{item.label}</span>
+                              <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
+                            </Link>
+                          </div>
                         ))}
                       </div>
                     </div>
                     <div className="pl-6">
-                      <Link href="/why-grunt" onClick={() => setIsProductOpen(false)} className="text-xs font-medium text-gray-400 uppercase tracking-wider hover:text-primary transition-colors cursor-pointer">Why We're Better</Link>
+                      <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">
+                        {activePanel === "how-it-works" && "Learn More"}
+                        {activePanel === "sales-assistant" && "Sales Assistant"}
+                        {activePanel === "market-research" && "Market Research"}
+                      </span>
                       <div className="mt-3 space-y-1">
-                        {whyBetterLinks.map((item) => (
-                          <NavLink key={item.href} item={item} onClose={() => setIsProductOpen(false)} />
+                        {rightPanels[activePanel]?.map((item) => (
+                          <DropdownLink key={item.href + item.label} item={item} onClose={() => setIsProductOpen(false)} />
                         ))}
                       </div>
                     </div>
@@ -156,28 +169,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               )}
             </div>
 
-            {/* Sales Assistant */}
-            <div ref={salesRef} className="relative" onMouseEnter={openSales} onMouseLeave={closeSales}>
-              <button className="flex items-center gap-1.5 text-gray-700 hover:text-gray-900 font-medium">
-                Sales Assistant
-                <span className="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full leading-none">New</span>
-                <ChevronDown className={`w-4 h-4 transition-transform ${isSalesOpen ? 'rotate-180' : ''}`} />
-              </button>
-              {isSalesOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[340px]">
-                  <div className="p-6">
-                    <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">For Online Stores</span>
-                    <div className="mt-3 space-y-1">
-                      {salesAssistantLinks.map((item) => (
-                        <NavLink key={item.href} item={item} onClose={() => setIsSalesOpen(false)} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* For Physical Stores */}
             <div ref={physicalRef} className="relative" onMouseEnter={openPhysical} onMouseLeave={closePhysical}>
               <button className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium">
                 For Physical Stores
@@ -189,7 +180,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Enterprise</span>
                     <div className="mt-3 space-y-1">
                       {physicalStoreLinks.map((item) => (
-                        <NavLink key={item.href} item={item} onClose={() => setIsPhysicalOpen(false)} />
+                        <DropdownLink key={item.href} item={item} onClose={() => setIsPhysicalOpen(false)} />
                       ))}
                     </div>
                   </div>
@@ -250,7 +241,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
           </div>
 
           <div className="px-6 pt-6 pb-8">
-            {/* The Product - Mobile */}
             <div className="border-b border-gray-100">
               <button onClick={() => setIsMobileProductOpen(!isMobileProductOpen)} className="flex items-center justify-between w-full py-4">
                 <span className="text-2xl font-semibold text-gray-900">The Product</span>
@@ -258,41 +248,49 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               </button>
               {isMobileProductOpen && (
                 <div className="pb-4 pl-4">
-                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Learn About Grunt</span>
-                  <div className="mt-2 space-y-1">
-                    {featuresLinks.map((item) => (
-                      <MobileNavLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
-                    ))}
+                  <Link href="/how-it-works" className="block py-2" onClick={() => setIsMobileMenuOpen(false)}>
+                    <span className="text-lg font-medium text-gray-700">How It Works</span>
+                    <span className="block text-sm text-gray-400 mt-0.5">See how Grunt turns visitors into paying customers</span>
+                  </Link>
+
+                  <div className="mt-3">
+                    <button onClick={() => setMobileSalesOpen(!mobileSalesOpen)} className="flex items-center justify-between w-full py-2">
+                      <span className="text-lg font-medium text-gray-700">Sales Assistant</span>
+                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileSalesOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                    {mobileSalesOpen && (
+                      <div className="pl-4 mt-1 space-y-1">
+                        {rightPanels["sales-assistant"].map((item) => (
+                          <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
+                        ))}
+                      </div>
+                    )}
                   </div>
+
+                  <div className="mt-1">
+                    <button onClick={() => setMobileResearchOpen(!mobileResearchOpen)} className="flex items-center justify-between w-full py-2">
+                      <span className="text-lg font-medium text-gray-700">Market Research</span>
+                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileResearchOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                    {mobileResearchOpen && (
+                      <div className="pl-4 mt-1 space-y-1">
+                        {rightPanels["market-research"].map((item) => (
+                          <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
                   <span className="text-xs font-medium text-gray-400 uppercase tracking-wider mt-4 block">Why We're Better</span>
                   <div className="mt-2 space-y-1">
-                    {whyBetterLinks.map((item) => (
-                      <MobileNavLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
+                    {rightPanels["how-it-works"].map((item) => (
+                      <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
                     ))}
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Sales Assistant - Mobile */}
-            <div className="border-b border-gray-100">
-              <button onClick={() => setIsMobileSalesOpen(!isMobileSalesOpen)} className="flex items-center justify-between w-full py-4">
-                <span className="text-2xl font-semibold text-gray-900 flex items-center gap-2">Sales Assistant <span className="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full leading-none">New</span></span>
-                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileSalesOpen ? 'rotate-180' : ''}`} />
-              </button>
-              {isMobileSalesOpen && (
-                <div className="pb-4 pl-4">
-                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">For Online Stores</span>
-                  <div className="mt-2 space-y-1">
-                    {salesAssistantLinks.map((item) => (
-                      <MobileNavLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* For Physical Stores - Mobile */}
             <div className="border-b border-gray-100">
               <button onClick={() => setIsMobilePhysicalOpen(!isMobilePhysicalOpen)} className="flex items-center justify-between w-full py-4">
                 <span className="text-2xl font-semibold text-gray-900">For Physical Stores</span>
@@ -303,7 +301,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                   <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Enterprise</span>
                   <div className="mt-2 space-y-1">
                     {physicalStoreLinks.map((item) => (
-                      <MobileNavLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
+                      <MobileLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
                     ))}
                   </div>
                 </div>
