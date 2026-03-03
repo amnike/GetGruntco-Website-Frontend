@@ -24,6 +24,7 @@ const rightPanels: Record<string, { href: string; label: string; desc: string; e
   ],
   "sales-assistant": [
     { href: "/researcher", label: "How It Works", desc: "See how the Sales Assistant helps you sell more" },
+    { href: "/sales/how-it-works", label: "Sell Products 24/7", desc: "Let Grunt sell for you around the clock" },
     { href: "/case-study/frank-body", label: "See Example", desc: "Real results from Frank Body's online store" },
     { href: "https://app.getgrunt.co/sign-up", label: "Try Sales Assistant", desc: "Get started for free — no credit card required", external: true },
   ],
