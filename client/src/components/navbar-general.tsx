@@ -78,9 +78,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileProductOpen, setIsMobileProductOpen] = useState(false);
   const [isMobilePhysicalOpen, setIsMobilePhysicalOpen] = useState(false);
-  const [mobileHowItWorksOpen, setMobileHowItWorksOpen] = useState(false);
-  const [mobileSalesOpen, setMobileSalesOpen] = useState(false);
-  const [mobileResearchOpen, setMobileResearchOpen] = useState(false);
+  const [mobileActiveSection, setMobileActiveSection] = useState<string>("how-it-works");
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const physicalRef = useRef<HTMLDivElement>(null);
@@ -251,11 +249,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               {isMobileProductOpen && (
                 <div className="pb-4 pl-4">
                   <div>
-                    <button onClick={() => setMobileHowItWorksOpen(!mobileHowItWorksOpen)} className="flex items-center justify-between w-full py-2">
+                    <button onClick={() => setMobileActiveSection(mobileActiveSection === "how-it-works" ? "" : "how-it-works")} className="flex items-center justify-between w-full py-2">
                       <span className="text-lg font-medium text-gray-700">How It Works</span>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileHowItWorksOpen ? 'rotate-180' : ''}`} />
+                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "how-it-works" ? 'rotate-180' : ''}`} />
                     </button>
-                    {mobileHowItWorksOpen && (
+                    {mobileActiveSection === "how-it-works" && (
                       <div className="pl-4 mt-1 space-y-1">
                         <Link href="/how-it-works" className="block py-2" onClick={() => setIsMobileMenuOpen(false)}>
                           <span className="text-base font-medium text-gray-700">Overview</span>
@@ -269,11 +267,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                   </div>
 
                   <div className="mt-1">
-                    <button onClick={() => setMobileSalesOpen(!mobileSalesOpen)} className="flex items-center justify-between w-full py-2">
+                    <button onClick={() => setMobileActiveSection(mobileActiveSection === "sales-assistant" ? "how-it-works" : "sales-assistant")} className="flex items-center justify-between w-full py-2">
                       <span className="text-lg font-medium text-gray-700">Sales & Marketing Assistant</span>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileSalesOpen ? 'rotate-180' : ''}`} />
+                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "sales-assistant" ? 'rotate-180' : ''}`} />
                     </button>
-                    {mobileSalesOpen && (
+                    {mobileActiveSection === "sales-assistant" && (
                       <div className="pl-4 mt-1 space-y-1">
                         {rightPanels["sales-assistant"].map((item) => (
                           <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
@@ -283,11 +281,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                   </div>
 
                   <div className="mt-1">
-                    <button onClick={() => setMobileResearchOpen(!mobileResearchOpen)} className="flex items-center justify-between w-full py-2">
+                    <button onClick={() => setMobileActiveSection(mobileActiveSection === "market-research" ? "how-it-works" : "market-research")} className="flex items-center justify-between w-full py-2">
                       <span className="text-lg font-medium text-gray-700">Market Research</span>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileResearchOpen ? 'rotate-180' : ''}`} />
+                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "market-research" ? 'rotate-180' : ''}`} />
                     </button>
-                    {mobileResearchOpen && (
+                    {mobileActiveSection === "market-research" && (
                       <div className="pl-4 mt-1 space-y-1">
                         {rightPanels["market-research"].map((item) => (
                           <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
