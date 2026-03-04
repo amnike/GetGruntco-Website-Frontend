@@ -544,14 +544,7 @@ const STAGES = [
 ];
 
 export default function AgencyWhatsAppMarketing() {
-  const [activeStage, setActiveStage] = useState(0);
-
   useEffect(() => { document.title = "WhatsApp Marketing for Agencies | Grunt AI"; }, []);
-
-  useEffect(() => {
-    const timer = setInterval(() => setActiveStage((p) => (p + 1) % 5), 12000);
-    return () => clearInterval(timer);
-  }, []);
 
   const stageComponents = [
     <Step1ClientProfile key="s1" />,
@@ -586,38 +579,33 @@ export default function AgencyWhatsAppMarketing() {
         </div>
       </section>
 
-      <section className="py-10 md:py-16 px-4 md:px-8 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex gap-1.5 md:gap-2 mb-6 md:mb-8 overflow-x-auto pb-2 -mx-1 px-1 scrollbar-hide">
-            {STAGES.map((s, i) => (
-              <button
-                key={s.num}
-                onClick={() => setActiveStage(i)}
-                className={`flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-2 md:py-2.5 rounded-full whitespace-nowrap transition-all text-xs md:text-sm flex-shrink-0 ${
-                  i === activeStage
-                    ? 'bg-gray-900 text-white shadow-sm'
-                    : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
-                }`}
-              >
-                <span className="font-mono text-[10px] md:text-xs">{s.num}</span>
-                <span className="font-medium hidden sm:inline">{s.title}</span>
-                <span className="font-medium sm:hidden">{s.title.length > 15 ? s.title.slice(0, 12) + '...' : s.title}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="mb-4 md:mb-6">
-            <h2 className="font-serif text-xl md:text-3xl text-gray-900">
-              {STAGES[activeStage].title}
-            </h2>
-            <p className="text-gray-500 mt-1 text-sm md:text-base">{STAGES[activeStage].subtitle}</p>
-          </div>
-
-          <div className="transition-all duration-500">
-            {stageComponents[activeStage]}
-          </div>
-        </div>
-      </section>
+      {STAGES.map((stage, i) => {
+        const isEven = i % 2 === 0;
+        return (
+          <section
+            key={stage.num}
+            className="py-12 md:py-20 px-4 md:px-8"
+            style={{ backgroundColor: isEven ? "#ffffff" : "#f8f6f1" }}
+          >
+            <div className="max-w-6xl mx-auto">
+              <div className={`grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-start`}>
+                <div className={`lg:col-span-4 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                  <div className={`${isEven ? 'lg:text-left' : 'lg:text-right'}`}>
+                    <span className="inline-block font-mono text-[10px] md:text-xs bg-gray-900 text-white px-2.5 py-1 rounded-full mb-3 md:mb-4">{stage.num}</span>
+                    <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-gray-900 mb-2 md:mb-3">
+                      {stage.title}
+                    </h2>
+                    <p className="text-sm md:text-base text-gray-500">{stage.subtitle}</p>
+                  </div>
+                </div>
+                <div className={`lg:col-span-8 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+                  {stageComponents[i]}
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })}
 
       <section className="py-12 md:py-16 px-4 md:px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-4xl mx-auto">
