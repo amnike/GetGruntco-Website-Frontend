@@ -14,6 +14,7 @@ const productLeftItems = [
   { id: "how-it-works", label: "Optimize Conversions", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
   { id: "sales-assistant", label: "Sales & Marketing Assistant", href: "/researcher", desc: "AI that talks to visitors to bring feedback and help sell your product 24/7" },
   { id: "market-research", label: "Market Research", href: "/market-research", desc: "Find trending products with real margins" },
+  { id: "whatsapp-sales", label: "WhatsApp Sales", href: "https://getgrunt.co/product/sales", desc: "AI that sells for you on WhatsApp 24/7", external: true },
 ];
 
 const rightPanels: Record<string, { href: string; label: string; desc: string; external?: boolean }[]> = {
@@ -21,6 +22,12 @@ const rightPanels: Record<string, { href: string; label: string; desc: string; e
     { href: "/why-grunt", label: "Why Grunt", desc: "Why businesses choose Grunt over everything else" },
     { href: "/the-difference", label: "The Difference", desc: "See what changes when Grunt is on your site" },
     { href: "https://app.getgrunt.co/sign-up", label: "Try Grunt AI", desc: "Get started for free — no credit card required", external: true },
+  ],
+  "whatsapp-sales": [
+    { href: "https://trygrunt.co/the-difference", label: "The Difference", desc: "See what changes when Grunt is on your site", external: true },
+    { href: "/sales/how-it-works", label: "How It Works", desc: "See how Grunt sells via WhatsApp around the clock" },
+    { href: "/sales/use-cases", label: "Use Cases", desc: "See the scenarios where WhatsApp Sales works best" },
+    { href: "https://getgrunt.co/product/sales", label: "See the Product", desc: "Full overview of the WhatsApp Sales product", external: true },
   ],
   "sales-assistant": [
     { href: "/researcher", label: "How It Works", desc: "See how the Sales & Marketing Assistant helps you sell more" },
@@ -89,23 +96,17 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const physicalRef = useRef<HTMLDivElement>(null);
-  const whatsappRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const physicalTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const whatsappTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [isProductOpen, setIsProductOpen] = useState(false);
   const [isPhysicalOpen, setIsPhysicalOpen] = useState(false);
-  const [isWhatsappOpen, setIsWhatsappOpen] = useState(false);
-  const [isMobileWhatsappOpen, setIsMobileWhatsappOpen] = useState(false);
   const [activePanel, setActivePanel] = useState("how-it-works");
 
   const openDropdown = () => { if (closeTimer.current) clearTimeout(closeTimer.current); setIsProductOpen(true); };
   const closeDropdown = () => { closeTimer.current = setTimeout(() => { setIsProductOpen(false); setActivePanel("how-it-works"); }, 150); };
   const openPhysical = () => { if (physicalTimer.current) clearTimeout(physicalTimer.current); setIsPhysicalOpen(true); };
   const closePhysical = () => { physicalTimer.current = setTimeout(() => setIsPhysicalOpen(false), 150); };
-  const openWhatsapp = () => { if (whatsappTimer.current) clearTimeout(whatsappTimer.current); setIsWhatsappOpen(true); };
-  const closeWhatsapp = () => { whatsappTimer.current = setTimeout(() => setIsWhatsappOpen(false), 150); };
 
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -157,10 +158,17 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                             onMouseEnter={() => setActivePanel(item.id)}
                             className={`rounded-lg px-3 py-2.5 cursor-pointer transition-colors ${activePanel === item.id ? 'bg-gray-50' : 'hover:bg-gray-50/50'}`}
                           >
-                            <Link href={item.href} onClick={() => setIsProductOpen(false)} className="block">
-                              <span className={`block text-sm font-semibold transition-colors ${activePanel === item.id ? 'text-primary' : 'text-gray-900'}`}>{item.label}</span>
-                              <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
-                            </Link>
+                            {item.external ? (
+                              <a href={item.href} onClick={() => setIsProductOpen(false)} className="block" target="_blank" rel="noopener noreferrer">
+                                <span className={`block text-sm font-semibold transition-colors ${activePanel === item.id ? 'text-primary' : 'text-gray-900'}`}>{item.label}</span>
+                                <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
+                              </a>
+                            ) : (
+                              <Link href={item.href} onClick={() => setIsProductOpen(false)} className="block">
+                                <span className={`block text-sm font-semibold transition-colors ${activePanel === item.id ? 'text-primary' : 'text-gray-900'}`}>{item.label}</span>
+                                <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
+                              </Link>
+                            )}
                           </div>
                         ))}
                       </div>
@@ -170,6 +178,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                         {activePanel === "how-it-works" && "Learn More"}
                         {activePanel === "sales-assistant" && "Sales & Marketing Assistant"}
                         {activePanel === "market-research" && "Market Research"}
+                        {activePanel === "whatsapp-sales" && "WhatsApp Sales"}
                       </span>
                       <div className="mt-3 space-y-1">
                         {rightPanels[activePanel]?.map((item) => (
@@ -194,25 +203,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     <div className="mt-3 space-y-1">
                       {physicalStoreLinks.map((item) => (
                         <DropdownLink key={item.href} item={item} onClose={() => setIsPhysicalOpen(false)} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div ref={whatsappRef} className="relative" onMouseEnter={openWhatsapp} onMouseLeave={closeWhatsapp}>
-              <a href="https://getgrunt.co/product/sales" className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium">
-                WhatsApp Sales
-                <ChevronDown className={`w-4 h-4 transition-transform ${isWhatsappOpen ? 'rotate-180' : ''}`} />
-              </a>
-              {isWhatsappOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[340px]">
-                  <div className="p-6">
-                    <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">WhatsApp Sales</span>
-                    <div className="mt-3 space-y-1">
-                      {whatsappLinks.map((item) => (
-                        <DropdownLink key={item.href} item={item} onClose={() => setIsWhatsappOpen(false)} />
                       ))}
                     </div>
                   </div>
@@ -325,6 +315,20 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                       </div>
                     )}
                   </div>
+
+                  <div className="mt-1">
+                    <button onClick={() => setMobileActiveSection(mobileActiveSection === "whatsapp-sales" ? "how-it-works" : "whatsapp-sales")} className="flex items-center justify-between w-full py-2">
+                      <span className="text-lg font-medium text-gray-700">WhatsApp Sales</span>
+                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "whatsapp-sales" ? 'rotate-180' : ''}`} />
+                    </button>
+                    {mobileActiveSection === "whatsapp-sales" && (
+                      <div className="pl-4 mt-1 space-y-1">
+                        {rightPanels["whatsapp-sales"].map((item) => (
+                          <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
@@ -342,20 +346,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                       <MobileLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
                     ))}
                   </div>
-                </div>
-              )}
-            </div>
-
-            <div className="border-b border-gray-100">
-              <button onClick={() => setIsMobileWhatsappOpen(!isMobileWhatsappOpen)} className="flex items-center justify-between w-full py-4">
-                <span className="text-2xl font-semibold text-gray-900">WhatsApp Sales</span>
-                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileWhatsappOpen ? 'rotate-180' : ''}`} />
-              </button>
-              {isMobileWhatsappOpen && (
-                <div className="pb-4 pl-4 space-y-1">
-                  {whatsappLinks.map((item) => (
-                    <MobileLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
-                  ))}
                 </div>
               )}
             </div>
