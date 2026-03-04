@@ -550,6 +550,15 @@ export default function AgencyWhatsAppSales() {
         </div>
       </section>
 
+      <section className="pt-10 md:pt-16 pb-0 px-4 md:px-8" style={{ backgroundColor: "#ffffff" }}>
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="font-serif text-2xl md:text-4xl text-gray-900">
+            Deploy WhatsApp sales agents for your clients
+            <span className="text-gray-400 italic"> in seconds.</span>
+          </h2>
+        </div>
+      </section>
+
       {STAGES.map((stage, i) => {
         const isEven = i % 2 === 0;
         return (
