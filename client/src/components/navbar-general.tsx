@@ -11,7 +11,7 @@ interface NavbarProps {
 }
 
 const productLeftItems = [
-  { id: "how-it-works", label: "Optimize Conversions", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
+  { id: "how-it-works", label: "Optimize Conversions", href: "https://getgrunt.co/product/sales", desc: "See how Grunt turns visitors into paying customers", external: true },
   { id: "sales-assistant", label: "Sales & Marketing Assistant", href: "/researcher", desc: "AI that talks to visitors to bring feedback and help sell your product 24/7" },
   { id: "market-research", label: "Market Research", href: "/market-research", desc: "Find trending products with real margins" },
   { id: "whatsapp-sales", label: "WhatsApp Sales", href: "https://getgrunt.co/product/sales", desc: "AI that sells for you on WhatsApp 24/7", external: true },
@@ -24,7 +24,7 @@ const rightPanels: Record<string, { href: string; label: string; desc: string; e
     { href: "https://app.getgrunt.co/sign-up", label: "Try Grunt AI", desc: "Get started for free — no credit card required", external: true },
   ],
   "whatsapp-sales": [
-    { href: "https://trygrunt.co/the-difference", label: "The Difference", desc: "See what changes when Grunt is on your site", external: true },
+    { href: "https://getgrunt.co/the-difference", label: "The Difference", desc: "See what changes when Grunt is on your site", external: true },
     { href: "/sales/how-it-works", label: "How It Works", desc: "See how Grunt sells via WhatsApp around the clock" },
     { href: "/sales/use-cases", label: "Use Cases", desc: "See the scenarios where WhatsApp Sales works best" },
     { href: "https://getgrunt.co/product/sales", label: "See the Product", desc: "Full overview of the WhatsApp Sales product", external: true },
