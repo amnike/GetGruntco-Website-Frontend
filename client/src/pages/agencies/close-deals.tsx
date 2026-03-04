@@ -1,186 +1,282 @@
+import { useState, useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
-import { ArrowRight, MessageCircle, Users, Clock, TrendingUp, Zap, BarChart3, CheckCircle } from "lucide-react";
+import { ArrowRight, MessageSquare, Clock, CheckCircle2, Send, User, DollarSign, TrendingUp } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
-import { useEffect } from "react";
 
-const benefits = [
-  { icon: MessageCircle, title: "Every lead gets a reply", desc: "Grunt responds to inquiries on WhatsApp instantly — no more missed leads at 2am." },
-  { icon: Clock, title: "Follow up without thinking", desc: "Automatic follow-ups on proposals, quotes, and cold leads. Grunt keeps the pipeline warm." },
-  { icon: Users, title: "Manage all conversations", desc: "One dashboard for every client conversation. See who's hot, who's cold, who needs a nudge." },
-  { icon: TrendingUp, title: "Close more, chase less", desc: "Grunt handles objections, answers FAQs, and moves leads toward a decision — 24/7." },
-  { icon: Zap, title: "Set up in minutes", desc: "Connect your WhatsApp Business, import your contacts, and start closing deals today." },
-  { icon: BarChart3, title: "Track everything", desc: "See response rates, deal velocity, and revenue attributed to every conversation." },
-];
+function PipelineMockup() {
+  const [activeRow, setActiveRow] = useState(0);
+  const deals = [
+    { name: "Website redesign", client: "Sarah M.", value: "$4,200", stage: "Followed up", stageColor: "bg-emerald-100 text-emerald-700", time: "2 min ago" },
+    { name: "SEO retainer", client: "James K.", value: "$3,200/mo", stage: "Objection handled", stageColor: "bg-blue-100 text-blue-700", time: "8 min ago" },
+    { name: "Brand strategy", client: "Lina R.", value: "$6,500", stage: "Closing today", stageColor: "bg-purple-100 text-purple-700", time: "12 min ago" },
+    { name: "Social media mgmt", client: "Omar A.", value: "$1,800/mo", stage: "Meeting booked", stageColor: "bg-amber-100 text-amber-700", time: "25 min ago" },
+    { name: "App development", client: "David W.", value: "$12,000", stage: "Proposal sent", stageColor: "bg-gray-100 text-gray-700", time: "1 hr ago" },
+  ];
 
-const steps = [
-  { number: "01", title: "Connect WhatsApp Business", desc: "Link your agency's WhatsApp number. Grunt syncs with your existing contacts and conversations." },
-  { number: "02", title: "Import your pipeline", desc: "Bring in your leads, proposals, and deal stages. Grunt picks up where you left off." },
-  { number: "03", title: "Set follow-up rules", desc: "Define when Grunt reaches out — after proposals, after meetings, when deals go quiet." },
-  { number: "04", title: "Close deals on autopilot", desc: "Grunt handles the back-and-forth while you focus on delivering great work for clients." },
-];
+  useEffect(() => {
+    const timer = setInterval(() => setActiveRow((p) => (p + 1) % deals.length), 2500);
+    return () => clearInterval(timer);
+  }, []);
 
-const faqs = [
-  { q: "Is this a full CRM?", a: "It's a WhatsApp-native CRM built specifically for closing deals through conversations. It tracks your pipeline, manages follow-ups, and gives you a clear view of every deal — all inside WhatsApp." },
-  { q: "Can I use my existing WhatsApp number?", a: "Yes. Grunt connects to your WhatsApp Business account directly. No need to change numbers." },
-  { q: "How is this different from a regular CRM?", a: "Traditional CRMs track deals but don't close them. Grunt actually has the conversations — following up, answering questions, and moving leads to a decision." },
-  { q: "Can I hand off to a human mid-conversation?", a: "Absolutely. Grunt detects when a deal needs your personal touch and hands off with full context." },
-  { q: "What kind of agencies is this for?", a: "Any agency that sells services — marketing, development, design, consulting. If you close deals over WhatsApp, this is for you." },
-];
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-2">
+          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Live Pipeline</span>
+        </div>
+        <span className="text-xs text-gray-400">5 active deals</span>
+      </div>
+      <div className="space-y-2">
+        {deals.map((deal, i) => (
+          <div
+            key={deal.name}
+            className={`rounded-xl p-3 transition-all duration-500 border ${
+              i === activeRow ? 'bg-gray-50 border-gray-200 shadow-sm' : 'border-transparent opacity-60'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-gray-900 truncate">{deal.name}</p>
+                <div className="flex items-center gap-2 mt-0.5">
+                  <span className="text-xs text-gray-400">{deal.client}</span>
+                  <span className="text-xs text-gray-300">·</span>
+                  <span className="text-xs font-semibold text-gray-700">{deal.value}</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 flex-shrink-0">
+                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${deal.stageColor}`}>{deal.stage}</span>
+                {i === activeRow && <span className="text-[10px] text-gray-400">{deal.time}</span>}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ChatFlowMockup() {
+  const [step, setStep] = useState(0);
+  const flow = [
+    { from: "lead", text: "I'm interested in the SEO retainer but $3,200 feels steep." },
+    { from: "grunt", text: "Totally fair. Most clients see 2-3× ROI within 90 days. Want me to share a case study from a similar business?" },
+    { from: "lead", text: "Yeah that would help" },
+    { from: "grunt", text: "Here's a breakdown from a client in your space → grnt.co/seo-roi\n\nThey went from 200 to 1,400 organic visits/mo. Want to hop on a quick call this week?" },
+    { from: "lead", text: "Thursday works" },
+    { from: "grunt", text: "Done — booked for Thursday 2pm. You'll get a calendar invite shortly. 📅" },
+  ];
+
+  useEffect(() => {
+    let cancelled = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const runCycle = () => {
+      if (cancelled) return;
+      setStep(0);
+      let delay = 800;
+      flow.forEach((_, i) => {
+        timers.push(setTimeout(() => { if (!cancelled) setStep(i + 1); }, delay));
+        delay += 1200;
+      });
+      timers.push(setTimeout(() => { if (!cancelled) runCycle(); }, delay + 2000));
+    };
+    runCycle();
+    return () => { cancelled = true; timers.forEach(clearTimeout); };
+  }, []);
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+      <div className="bg-gray-900 text-white px-4 py-2.5 flex items-center gap-2">
+        <SiWhatsapp className="w-4 h-4 text-green-400" />
+        <span className="text-xs font-semibold">James K. — SEO Retainer</span>
+        <span className="ml-auto text-[10px] text-gray-400">Grunt handling</span>
+      </div>
+      <div className="p-4 space-y-2 min-h-[300px] flex flex-col justify-end">
+        {flow.slice(0, step).map((msg, i) => (
+          <div key={i} className={`flex ${msg.from === "grunt" ? "justify-start" : "justify-end"}`}>
+            <div className={`max-w-[80%] px-3 py-2 rounded-2xl text-sm shadow-sm whitespace-pre-line leading-snug ${
+              msg.from === "grunt" ? "bg-gray-100 text-gray-800 rounded-tl-sm" : "bg-blue-500 text-white rounded-tr-sm"
+            }`}>
+              {msg.text}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function StatCard({ value, label, icon: Icon }: { value: string; label: string; icon: typeof DollarSign }) {
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 p-5 text-center">
+      <Icon className="w-5 h-5 text-gray-400 mx-auto mb-2" />
+      <p className="text-2xl font-bold text-gray-900">{value}</p>
+      <p className="text-xs text-gray-500 mt-1">{label}</p>
+    </div>
+  );
+}
 
 export default function CloseDeals() {
   useEffect(() => { document.title = "Close Deals — WhatsApp CRM for Agencies | Grunt AI"; }, []);
 
   return (
-    <div className="min-h-screen bg-white flex flex-col">
+    <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
       <Navbar />
-      <main className="flex-1">
-        <section className="pt-28 pb-20 px-4">
-          <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mb-6">
-                <SiWhatsapp className="w-3.5 h-3.5" />
-                For Agencies
+
+      <section className="pt-32 pb-16 px-8">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For Agencies</p>
+          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+            Close deals
+            <span className="block text-gray-400 italic">while you sleep.</span>
+          </h1>
+          <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+            A WhatsApp CRM that follows up with every lead, handles objections, and books meetings — automatically.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
+              Start Closing Deals <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+            <Button size="lg" variant="outline" onClick={() => window.open("https://calendly.com/nick-getgrunt/schedule-demo", "_blank")} className="border-gray-300 text-gray-700 rounded-full px-8 bg-white">
+              Book a Demo
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <PipelineMockup />
+            <div className="space-y-5">
+              <div>
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                  Your pipeline, always moving.
+                </h2>
+                <p className="text-gray-600">
+                  Grunt follows up with every lead on WhatsApp — no more deals going cold because you forgot to reply.
+                </p>
               </div>
-              <h1 className="font-serif text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-5">
-                Close deals<br />
-                <em className="not-italic text-blue-600">while you sleep.</em>
-              </h1>
-              <p className="text-xl text-gray-500 leading-relaxed mb-8 max-w-md">
-                A WhatsApp CRM that follows up, handles objections, and closes deals for your agency — 24/7.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white text-base px-8 py-6 rounded-xl" onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")}>
-                  Start Closing Deals <ArrowRight className="ml-2 w-4 h-4" />
+              <div className="space-y-4">
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2" />
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Instant follow-up on every lead</p>
+                    <p className="text-gray-600 text-sm">New inquiry? Grunt replies within seconds. Even at 3am.</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2" />
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Smart deal tracking</p>
+                    <p className="text-gray-600 text-sm">See every deal's status, last touch, and next action at a glance.</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2" />
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Proposals that don't sit unopened</p>
+                    <p className="text-gray-600 text-sm">Grunt nudges leads who haven't responded — with context, not spam.</p>
+                  </div>
+                </div>
+              </div>
+              <div className="pt-2">
+                <Button onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
+                  Try FREE <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
-                <Button size="lg" variant="outline" className="border-gray-200 text-gray-700 hover:bg-gray-50 text-base px-8 py-6 rounded-xl" onClick={() => window.open("https://calendly.com/nick-getgrunt/schedule-demo", "_blank")}>
-                  Book a Demo
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 px-8" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div className="space-y-5 lg:order-1">
+              <div>
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                  Handles objections
+                  <span className="block text-gray-400 italic mt-1">before you wake up.</span>
+                </h2>
+                <p className="text-gray-600">
+                  "Too expensive." "Need to think about it." Grunt handles these conversations naturally — and moves leads toward a decision.
+                </p>
+              </div>
+              <div className="space-y-4">
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">1</div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Lead raises a concern</p>
+                    <p className="text-gray-600 text-sm">Price, timing, scope — whatever it is.</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">2</div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Grunt responds with proof</p>
+                    <p className="text-gray-600 text-sm">Case studies, ROI data, testimonials — specific to their objection.</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">3</div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Books the meeting</p>
+                    <p className="text-gray-600 text-sm">Moves from "maybe" to "let's talk Thursday" — automatically.</p>
+                  </div>
+                </div>
+              </div>
+              <div className="pt-2">
+                <Button onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
+                  Try FREE <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </div>
-              <p className="text-sm text-gray-400 mt-4">No credit card required · Set up in minutes</p>
             </div>
-            <div className="flex justify-center lg:justify-end">
-              <div className="bg-gray-50 rounded-3xl p-8 border border-gray-100 shadow-lg w-full max-w-sm">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center"><Users className="w-5 h-5 text-blue-600" /></div>
-                  <div><p className="font-semibold text-gray-900">Your Pipeline</p><p className="text-xs text-gray-400">Live overview</p></div>
-                </div>
-                <div className="space-y-3">
-                  {[
-                    { name: "Website redesign proposal", status: "Followed up", color: "bg-green-100 text-green-700" },
-                    { name: "SEO audit — $3,200/mo", status: "Objection handled", color: "bg-blue-100 text-blue-700" },
-                    { name: "Social media management", status: "Closing today", color: "bg-purple-100 text-purple-700" },
-                    { name: "Brand strategy package", status: "Meeting booked", color: "bg-amber-100 text-amber-700" },
-                  ].map((deal) => (
-                    <div key={deal.name} className="flex items-center justify-between bg-white rounded-xl px-4 py-3 border border-gray-100">
-                      <span className="text-sm text-gray-800 font-medium">{deal.name}</span>
-                      <span className={`text-xs font-semibold px-2 py-1 rounded-full ${deal.color}`}>{deal.status}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            <div className="lg:order-2 min-w-0 overflow-hidden">
+              <ChatFlowMockup />
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="bg-gray-950 text-white py-10 px-4">
-          <div className="max-w-4xl mx-auto grid grid-cols-3 gap-8 text-center">
-            {[{ stat: "24/7", label: "Deal follow-up" }, { stat: "3×", label: "Faster close rate" }, { stat: "0", label: "Missed leads" }].map((s) => (
-              <div key={s.stat}><p className="text-3xl lg:text-4xl font-bold text-blue-400">{s.stat}</p><p className="text-sm text-gray-400 mt-1">{s.label}</p></div>
-            ))}
+      <section className="py-16 px-8 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-10">
+            <h2 className="font-serif text-2xl md:text-3xl text-gray-900">
+              The numbers
+              <span className="text-gray-400 italic"> speak for themselves.</span>
+            </h2>
           </div>
-        </section>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <StatCard value="24/7" label="Follow-up coverage" icon={Clock} />
+            <StatCard value="3×" label="Faster close rate" icon={TrendingUp} />
+            <StatCard value="0" label="Missed leads" icon={User} />
+            <StatCard value="98%" label="Message open rate" icon={MessageSquare} />
+          </div>
+        </div>
+      </section>
 
-        <section className="py-24 px-4">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="font-serif text-4xl lg:text-5xl font-bold text-gray-900 mb-4">Built for agencies that sell on WhatsApp</h2>
-              <p className="text-lg text-gray-500 max-w-xl mx-auto">Stop losing deals to slow follow-ups and forgotten leads.</p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {benefits.map((b) => (
-                <div key={b.title} className="p-6 rounded-2xl border border-gray-100 hover:border-blue-100 hover:shadow-md transition-all">
-                  <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center mb-4"><b.icon className="w-5 h-5 text-blue-600" /></div>
-                  <h3 className="font-semibold text-gray-900 text-lg mb-2">{b.title}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{b.desc}</p>
-                </div>
-              ))}
-            </div>
+      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
+            Stop losing deals to slow replies.
+          </h2>
+          <p className="text-gray-600 mb-8 max-w-xl mx-auto">
+            Your leads are waiting. Grunt makes sure they don't wait too long.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
+              Start Closing Deals <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+            <Button size="lg" variant="outline" onClick={() => window.open("https://calendly.com/nick-getgrunt/schedule-demo", "_blank")} className="border-gray-300 text-gray-700 rounded-full px-8 bg-white">
+              Book a Demo
+            </Button>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="py-24 px-4 bg-gray-50">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="font-serif text-4xl lg:text-5xl font-bold text-gray-900 mb-4">How it works</h2>
-              <p className="text-lg text-gray-500">Four steps from setup to closed deals.</p>
-            </div>
-            <div className="space-y-10">
-              {steps.map((step) => (
-                <div key={step.number} className="flex gap-8 items-start">
-                  <div className="flex-shrink-0 w-14 h-14 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-bold text-lg">{step.number}</div>
-                  <div className="pt-2"><h3 className="font-semibold text-xl text-gray-900 mb-2">{step.title}</h3><p className="text-gray-500 leading-relaxed">{step.desc}</p></div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="py-24 px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-16"><h2 className="font-serif text-4xl lg:text-5xl font-bold text-gray-900 mb-4">Before vs. After Grunt</h2></div>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="rounded-2xl border border-red-100 bg-red-50 p-8">
-                <p className="font-bold text-red-600 text-sm uppercase tracking-wider mb-6">Without Grunt</p>
-                <ul className="space-y-4">
-                  {["Leads go cold after 24 hours", "Manual follow-ups you forget to send", "No visibility into deal progress", "Proposals sit unopened for days", "Revenue lost to slow responses"].map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-gray-700 text-sm"><span className="text-red-400 mt-0.5 flex-shrink-0">✕</span>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="rounded-2xl border border-green-200 bg-green-50 p-8">
-                <p className="font-bold text-green-600 text-sm uppercase tracking-wider mb-6">With Grunt</p>
-                <ul className="space-y-4">
-                  {["Every lead followed up within minutes", "Automatic, intelligent follow-up sequences", "Full pipeline visibility in one dashboard", "Objections handled before you wake up", "More deals closed, less time chasing"].map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-gray-700 text-sm"><CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-24 px-4 bg-gray-50">
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-12"><h2 className="font-serif text-4xl font-bold text-gray-900 mb-3">Common questions</h2></div>
-            <Accordion type="single" collapsible className="space-y-3">
-              {faqs.map((faq, i) => (
-                <AccordionItem key={i} value={`faq-${i}`} className="bg-white border border-gray-100 rounded-2xl px-6">
-                  <AccordionTrigger className="text-left font-medium text-gray-900 py-5 hover:no-underline">{faq.q}</AccordionTrigger>
-                  <AccordionContent className="text-gray-500 pb-5 leading-relaxed">{faq.a}</AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
-        </section>
-
-        <section className="py-24 px-4 bg-blue-600">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-serif text-4xl lg:text-5xl font-bold text-white mb-5">Start closing deals today.</h2>
-            <p className="text-blue-100 text-lg mb-10 max-w-xl mx-auto">Your leads are waiting. Grunt makes sure they don't wait too long.</p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Button size="lg" className="bg-white text-blue-700 hover:bg-blue-50 text-base px-10 py-6 rounded-xl font-semibold" onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")}>
-                Start Closing Deals <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-blue-700 text-base px-10 py-6 rounded-xl" onClick={() => window.open("https://calendly.com/nick-getgrunt/schedule-demo", "_blank")}>
-                Book a Demo
-              </Button>
-            </div>
-          </div>
-        </section>
-      </main>
       <FooterGeneral />
     </div>
   );
