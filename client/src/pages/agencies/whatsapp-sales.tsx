@@ -1,8 +1,8 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Plus, Brain, FileText, Link2, ShoppingBag, Gauge, MessageSquare, Zap, Phone, Shield, Wifi, Send, TrendingUp, Clock, Users, DollarSign, SmilePlus } from "lucide-react";
+import { ArrowRight, CheckCircle2, Plus, Brain, FileText, Link2, ShoppingBag, Gauge, MessageSquare, Zap, Phone, Wifi, Send, Clock, DollarSign, SmilePlus } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 
 const TONES = [
@@ -47,8 +47,8 @@ function Step1ClientProfile() {
   }, []);
 
   return (
-    <div className="grid lg:grid-cols-2 gap-8 items-start">
-      <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+    <div className="grid lg:grid-cols-2 gap-4 md:gap-8 items-start">
+      <div className="bg-white rounded-2xl border border-gray-200 p-4 md:p-5 shadow-sm">
         <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Client Profile</span>
         <div className="mt-4 space-y-3">
           <div>
@@ -63,15 +63,15 @@ function Step1ClientProfile() {
           </div>
           <div>
             <label className="text-[10px] text-gray-400 uppercase tracking-wider block mb-1">Brand Voice</label>
-            <div className="flex gap-2 mt-1">
+            <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-1">
               {TONES.map((t, i) => (
                 <button
                   key={t.label}
-                  className={`text-[10px] px-2.5 py-1.5 rounded-full font-medium transition-all ${
+                  className={`text-[10px] px-2 sm:px-2.5 py-1.5 rounded-full font-medium transition-all ${
                     i === toneIndex ? 'bg-gray-900 text-white shadow-sm' : 'bg-gray-100 text-gray-500'
                   }`}
                 >
-                  {t.emoji} {t.label}
+                  {t.emoji} <span className="hidden sm:inline">{t.label}</span><span className="sm:hidden">{t.label.split(' ')[0]}</span>
                 </button>
               ))}
             </div>
@@ -81,14 +81,14 @@ function Step1ClientProfile() {
 
       <div className="relative">
         <div className="bg-[#ECE5DD] rounded-2xl shadow-lg overflow-hidden border border-gray-200">
-          <div className="bg-[#075E54] text-white px-4 py-2.5 flex items-center gap-2">
+          <div className="bg-[#075E54] text-white px-3 md:px-4 py-2 md:py-2.5 flex items-center gap-2">
             <SiWhatsapp className="w-4 h-4 text-green-300" />
-            <span className="text-xs font-semibold">{nameTyped || "..."} Agent</span>
-            <span className="ml-auto text-[10px] text-green-200">Preview</span>
+            <span className="text-xs font-semibold truncate">{nameTyped || "..."} Agent</span>
+            <span className="ml-auto text-[10px] text-green-200 flex-shrink-0">Preview</span>
           </div>
-          <div className="p-4 min-h-[160px] flex flex-col justify-end">
+          <div className="p-3 md:p-4 min-h-[140px] md:min-h-[160px] flex flex-col justify-end">
             <div className="flex justify-start">
-              <div className="max-w-[85%] px-3 py-2 rounded-2xl rounded-tl-sm bg-white text-gray-800 text-sm shadow-sm leading-snug transition-all duration-500">
+              <div className="max-w-[90%] md:max-w-[85%] px-3 py-2 rounded-2xl rounded-tl-sm bg-white text-gray-800 text-xs md:text-sm shadow-sm leading-snug transition-all duration-500">
                 {TONES[toneIndex].greeting}
               </div>
             </div>
@@ -136,8 +136,8 @@ function Step2TeachAgent() {
   }, []);
 
   return (
-    <div className="grid lg:grid-cols-2 gap-8 items-start">
-      <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+    <div className="grid lg:grid-cols-2 gap-4 md:gap-8 items-start">
+      <div className="bg-white rounded-2xl border border-gray-200 p-4 md:p-5 shadow-sm">
         <div className="flex items-center gap-2 mb-4">
           <Brain className="w-4 h-4 text-purple-600" />
           <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Agent Knowledge Base</span>
@@ -157,9 +157,9 @@ function Step2TeachAgent() {
                 <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${loaded ? src.bg : 'bg-gray-100'}`}>
                   <Icon className={`w-4 h-4 ${loaded ? src.color : 'text-gray-400'}`} />
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <p className={`text-xs font-medium ${loaded ? 'text-gray-900' : 'text-gray-400'}`}>{src.label}</p>
-                  <p className="text-[10px] text-gray-400">{src.detail}</p>
+                  <p className="text-[10px] text-gray-400 truncate">{src.detail}</p>
                 </div>
                 {loaded && <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />}
               </div>
@@ -168,13 +168,13 @@ function Step2TeachAgent() {
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+      <div className="bg-white rounded-2xl border border-gray-200 p-4 md:p-5 shadow-sm">
         <div className="flex items-center gap-2 mb-4">
           <Gauge className="w-4 h-4 text-emerald-600" />
           <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Agent Readiness</span>
         </div>
-        <div className="flex items-center justify-center py-4">
-          <div className="relative w-32 h-32">
+        <div className="flex items-center justify-center py-3 md:py-4">
+          <div className="relative w-28 h-28 md:w-32 md:h-32">
             <svg className="w-full h-full -rotate-90" viewBox="0 0 128 128">
               <circle cx="64" cy="64" r="56" fill="none" stroke="#f3f4f6" strokeWidth="10" />
               <circle cx="64" cy="64" r="56" fill="none" stroke={confidence >= 70 ? "#10b981" : "#f59e0b"} strokeWidth="10" strokeDasharray={`${confidence * 3.52} 352`} strokeLinecap="round" className="transition-all duration-1000" />
@@ -244,8 +244,8 @@ function Step3Playbook() {
   const current = PLAYBOOK_STEPS_DATA[activePlaybook];
 
   return (
-    <div className="grid lg:grid-cols-2 gap-8 items-start">
-      <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+    <div className="grid lg:grid-cols-2 gap-4 md:gap-8 items-start">
+      <div className="bg-white rounded-2xl border border-gray-200 p-4 md:p-5 shadow-sm">
         <div className="flex items-center gap-2 mb-4">
           <Zap className="w-4 h-4 text-amber-600" />
           <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Sales Playbook</span>
@@ -254,13 +254,13 @@ function Step3Playbook() {
           {PLAYBOOK_STEPS_DATA.map((p, i) => (
             <div
               key={p.trigger}
-              className={`rounded-xl px-3.5 py-3 border cursor-pointer transition-all duration-300 ${
+              className={`rounded-xl px-3 md:px-3.5 py-2.5 md:py-3 border cursor-pointer transition-all duration-300 ${
                 i === activePlaybook ? 'bg-amber-50 border-amber-200 shadow-sm' : 'border-gray-100 opacity-60 hover:opacity-80'
               }`}
               onClick={() => setActivePlaybook(i)}
             >
               <div className="flex items-center gap-2">
-                <div className={`w-2 h-2 rounded-full ${i === activePlaybook ? 'bg-amber-500' : 'bg-gray-300'}`} />
+                <div className={`w-2 h-2 rounded-full flex-shrink-0 ${i === activePlaybook ? 'bg-amber-500' : 'bg-gray-300'}`} />
                 <span className={`text-xs font-medium ${i === activePlaybook ? 'text-gray-900' : 'text-gray-500'}`}>{p.trigger}</span>
               </div>
             </div>
@@ -275,15 +275,15 @@ function Step3Playbook() {
       </div>
 
       <div className="bg-[#ECE5DD] rounded-2xl shadow-lg overflow-hidden border border-gray-200">
-        <div className="bg-[#075E54] text-white px-4 py-2.5 flex items-center gap-2">
-          <SiWhatsapp className="w-4 h-4 text-green-300" />
-          <span className="text-xs font-semibold">Conversation Preview</span>
-          <span className="ml-auto text-[10px] text-amber-300">When: {current.trigger}</span>
+        <div className="bg-[#075E54] text-white px-3 md:px-4 py-2 md:py-2.5 flex items-center gap-2">
+          <SiWhatsapp className="w-4 h-4 text-green-300 flex-shrink-0" />
+          <span className="text-xs font-semibold truncate">Conversation Preview</span>
+          <span className="ml-auto text-[10px] text-amber-300 flex-shrink-0 hidden sm:inline">When: {current.trigger}</span>
         </div>
-        <div className="p-4 space-y-2 min-h-[220px] flex flex-col justify-end">
+        <div className="p-3 md:p-4 space-y-2 min-h-[180px] md:min-h-[220px] flex flex-col justify-end">
           {current.messages.map((msg, i) => (
             <div key={i} className={`flex ${msg.from === "agent" ? "justify-start" : "justify-end"}`}>
-              <div className={`max-w-[82%] px-3 py-2 rounded-2xl text-sm shadow-sm whitespace-pre-line leading-snug ${
+              <div className={`max-w-[88%] md:max-w-[82%] px-3 py-2 rounded-2xl text-xs md:text-sm shadow-sm whitespace-pre-line leading-snug ${
                 msg.from === "agent" ? "bg-white text-gray-800 rounded-tl-sm" : "bg-[#DCF8C6] text-gray-800 rounded-tr-sm"
               }`}>
                 {msg.text}
@@ -292,7 +292,7 @@ function Step3Playbook() {
           ))}
           <div className="flex gap-1.5 flex-wrap mt-1">
             {current.quickReplies.map((r) => (
-              <span key={r} className="text-[11px] bg-white border border-emerald-200 text-emerald-700 px-2.5 py-1 rounded-full shadow-sm">{r}</span>
+              <span key={r} className="text-[10px] md:text-[11px] bg-white border border-emerald-200 text-emerald-700 px-2 md:px-2.5 py-1 rounded-full shadow-sm">{r}</span>
             ))}
           </div>
         </div>
@@ -350,9 +350,9 @@ function Step4ConnectGoLive() {
   ];
 
   return (
-    <div className="grid lg:grid-cols-2 gap-8 items-start">
-      <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-        <div className="flex items-center gap-2 mb-5">
+    <div className="grid lg:grid-cols-2 gap-4 md:gap-8 items-start">
+      <div className="bg-white rounded-2xl border border-gray-200 p-4 md:p-5 shadow-sm">
+        <div className="flex items-center gap-2 mb-4 md:mb-5">
           <Wifi className="w-4 h-4 text-emerald-600" />
           <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">WhatsApp Business API</span>
         </div>
@@ -360,54 +360,51 @@ function Step4ConnectGoLive() {
         <div className="space-y-3">
           {CONNECTION_STEPS.map((step, i) => (
             <div key={step.label} className="flex items-center gap-3">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-500 ${
+              <div className={`w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-500 ${
                 i <= activeStep ? 'bg-emerald-100' : 'bg-gray-100'
               }`}>
                 {i <= activeStep
-                  ? <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  ? <CheckCircle2 className="w-3.5 h-3.5 md:w-4 md:h-4 text-emerald-600" />
                   : <div className="w-2 h-2 rounded-full bg-gray-300" />
                 }
               </div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <p className={`text-sm font-medium transition-colors ${i <= activeStep ? 'text-gray-900' : 'text-gray-400'}`}>{step.label}</p>
-                {i <= activeStep && <p className="text-[10px] text-gray-400">{step.status}</p>}
+                {i <= activeStep && <p className="text-[10px] text-gray-400 truncate">{step.status}</p>}
               </div>
-              {i < CONNECTION_STEPS.length - 1 && i <= activeStep && (
-                <div className="w-px h-4 bg-emerald-200 absolute ml-4 mt-12" />
-              )}
             </div>
           ))}
         </div>
 
-        <div className="mt-5 pt-4 border-t border-gray-100">
-          <div className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all ${
+        <div className="mt-4 md:mt-5 pt-3 md:pt-4 border-t border-gray-100">
+          <div className={`flex items-center gap-2 px-3 md:px-4 py-2 md:py-2.5 rounded-xl transition-all ${
             testSent ? 'bg-emerald-50 border border-emerald-200' : 'bg-gray-100 border border-gray-200'
           }`}>
-            <Send className={`w-4 h-4 ${testSent ? 'text-emerald-600' : 'text-gray-400'}`} />
+            <Send className={`w-4 h-4 flex-shrink-0 ${testSent ? 'text-emerald-600' : 'text-gray-400'}`} />
             <span className={`text-xs font-medium ${testSent ? 'text-emerald-700' : 'text-gray-500'}`}>
               {testSent ? 'Test message sent!' : 'Send test message...'}
             </span>
-            {testSent && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 ml-auto" />}
+            {testSent && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 ml-auto flex-shrink-0" />}
           </div>
         </div>
       </div>
 
       <div className="bg-[#ECE5DD] rounded-2xl shadow-lg overflow-hidden border border-gray-200">
-        <div className="bg-[#075E54] text-white px-4 py-2.5 flex items-center gap-2">
-          <SiWhatsapp className="w-4 h-4 text-green-300" />
+        <div className="bg-[#075E54] text-white px-3 md:px-4 py-2 md:py-2.5 flex items-center gap-2">
+          <SiWhatsapp className="w-4 h-4 text-green-300 flex-shrink-0" />
           <span className="text-xs font-semibold">Test Conversation</span>
-          <span className="ml-auto text-[10px] text-green-200">Glow Beauty Agent</span>
+          <span className="ml-auto text-[10px] text-green-200 flex-shrink-0">Glow Beauty</span>
         </div>
-        <div className="p-4 space-y-2 min-h-[200px] flex flex-col justify-end">
+        <div className="p-3 md:p-4 space-y-2 min-h-[160px] md:min-h-[200px] flex flex-col justify-end">
           {!testSent && (
-            <div className="text-center py-8">
+            <div className="text-center py-6 md:py-8">
               <Phone className="w-6 h-6 text-gray-400 mx-auto mb-2" />
               <p className="text-xs text-gray-500">Click "Send test message" to preview</p>
             </div>
           )}
           {testSent && testConvo.slice(0, testMessages).map((msg, i) => (
             <div key={i} className={`flex ${msg.from === "agent" ? "justify-start" : "justify-end"}`}>
-              <div className={`max-w-[82%] px-3 py-2 rounded-2xl text-sm shadow-sm whitespace-pre-line leading-snug ${
+              <div className={`max-w-[88%] md:max-w-[82%] px-3 py-2 rounded-2xl text-xs md:text-sm shadow-sm whitespace-pre-line leading-snug ${
                 msg.from === "agent" ? "bg-white text-gray-800 rounded-tl-sm" : "bg-[#DCF8C6] text-gray-800 rounded-tr-sm"
               }`}>
                 {msg.text}
@@ -434,39 +431,39 @@ function Step5Dashboard() {
   const satisfaction = "4.8";
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-      <div className="flex items-center justify-between mb-5">
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Glow Beauty — Command Center</span>
+    <div className="bg-white rounded-2xl border border-gray-200 p-4 md:p-5 shadow-sm">
+      <div className="flex items-center justify-between mb-4 md:mb-5">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
+          <span className="text-[10px] md:text-xs font-medium text-gray-500 uppercase tracking-wider truncate">Glow Beauty — Command Center</span>
         </div>
-        <span className="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">Agent Live</span>
+        <span className="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold flex-shrink-0">Agent Live</span>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
-        <div className="bg-gray-50 rounded-xl p-3.5 text-center">
-          <MessageSquare className="w-4 h-4 text-gray-400 mx-auto mb-1.5" />
-          <p className="text-xl font-bold text-gray-900">{conversations}</p>
-          <p className="text-[9px] text-gray-400">Conversations</p>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3 mb-4 md:mb-5">
+        <div className="bg-gray-50 rounded-xl p-2.5 md:p-3.5 text-center">
+          <MessageSquare className="w-3.5 h-3.5 md:w-4 md:h-4 text-gray-400 mx-auto mb-1" />
+          <p className="text-lg md:text-xl font-bold text-gray-900">{conversations}</p>
+          <p className="text-[8px] md:text-[9px] text-gray-400">Conversations</p>
         </div>
-        <div className="bg-gray-50 rounded-xl p-3.5 text-center">
-          <DollarSign className="w-4 h-4 text-emerald-500 mx-auto mb-1.5" />
-          <p className="text-xl font-bold text-emerald-600">${revenue.toLocaleString()}</p>
-          <p className="text-[9px] text-gray-400">Revenue influenced</p>
+        <div className="bg-gray-50 rounded-xl p-2.5 md:p-3.5 text-center">
+          <DollarSign className="w-3.5 h-3.5 md:w-4 md:h-4 text-emerald-500 mx-auto mb-1" />
+          <p className="text-lg md:text-xl font-bold text-emerald-600">${revenue.toLocaleString()}</p>
+          <p className="text-[8px] md:text-[9px] text-gray-400">Revenue</p>
         </div>
-        <div className="bg-gray-50 rounded-xl p-3.5 text-center">
-          <Clock className="w-4 h-4 text-blue-500 mx-auto mb-1.5" />
-          <p className="text-xl font-bold text-gray-900">{responseTime}</p>
-          <p className="text-[9px] text-gray-400">Avg response</p>
+        <div className="bg-gray-50 rounded-xl p-2.5 md:p-3.5 text-center">
+          <Clock className="w-3.5 h-3.5 md:w-4 md:h-4 text-blue-500 mx-auto mb-1" />
+          <p className="text-lg md:text-xl font-bold text-gray-900">{responseTime}</p>
+          <p className="text-[8px] md:text-[9px] text-gray-400">Avg response</p>
         </div>
-        <div className="bg-gray-50 rounded-xl p-3.5 text-center">
-          <SmilePlus className="w-4 h-4 text-amber-500 mx-auto mb-1.5" />
-          <p className="text-xl font-bold text-gray-900">{satisfaction}</p>
-          <p className="text-[9px] text-gray-400">Satisfaction</p>
+        <div className="bg-gray-50 rounded-xl p-2.5 md:p-3.5 text-center">
+          <SmilePlus className="w-3.5 h-3.5 md:w-4 md:h-4 text-amber-500 mx-auto mb-1" />
+          <p className="text-lg md:text-xl font-bold text-gray-900">{satisfaction}</p>
+          <p className="text-[8px] md:text-[9px] text-gray-400">Satisfaction</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3">
         <div className="bg-gray-50 rounded-xl p-3">
           <span className="text-[10px] text-gray-400 uppercase tracking-wider">Top conversations</span>
           <div className="mt-2 space-y-1.5">
@@ -496,11 +493,11 @@ function Step5Dashboard() {
               { name: "Omar A.", item: "Retinol Cream", amount: "$68" },
             ].map((c) => (
               <div key={c.name} className="flex items-center justify-between">
-                <div>
+                <div className="min-w-0">
                   <span className="text-[10px] font-medium text-gray-800">{c.name}</span>
-                  <span className="text-[9px] text-gray-400 ml-1">{c.item}</span>
+                  <span className="text-[9px] text-gray-400 ml-1 hidden sm:inline">{c.item}</span>
                 </div>
-                <span className="text-[10px] font-bold text-emerald-600">{c.amount}</span>
+                <span className="text-[10px] font-bold text-emerald-600 flex-shrink-0">{c.amount}</span>
               </div>
             ))}
           </div>
@@ -540,17 +537,17 @@ export default function AgencyWhatsAppSales() {
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
       <Navbar />
 
-      <section className="pt-32 pb-16 px-8">
+      <section className="pt-28 md:pt-32 pb-12 md:pb-16 px-4 md:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For Agencies</p>
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+          <p className="text-xs md:text-sm uppercase tracking-wider text-gray-500 mb-3 md:mb-4">For Agencies</p>
+          <h1 className="font-serif text-3xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-4 md:mb-6">
             Build WhatsApp sales agents
             <span className="block text-gray-400 italic">for your clients.</span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+          <p className="text-base md:text-xl text-gray-600 mb-8 md:mb-10 max-w-2xl mx-auto">
             We're the infrastructure. You build, deploy, and charge your clients monthly.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
             <Button size="lg" onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
               Start Building <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
@@ -561,30 +558,31 @@ export default function AgencyWhatsAppSales() {
         </div>
       </section>
 
-      <section className="py-16 px-8 bg-white">
+      <section className="py-10 md:py-16 px-4 md:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
-          <div className="flex gap-2 mb-8 overflow-x-auto pb-2">
+          <div className="flex gap-1.5 md:gap-2 mb-6 md:mb-8 overflow-x-auto pb-2 -mx-1 px-1 scrollbar-hide">
             {STAGES.map((s, i) => (
               <button
                 key={s.num}
                 onClick={() => setActiveStage(i)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-full whitespace-nowrap transition-all text-sm ${
+                className={`flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-2 md:py-2.5 rounded-full whitespace-nowrap transition-all text-xs md:text-sm flex-shrink-0 ${
                   i === activeStage
                     ? 'bg-gray-900 text-white shadow-sm'
                     : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
                 }`}
               >
-                <span className="font-mono text-xs">{s.num}</span>
-                <span className="font-medium">{s.title}</span>
+                <span className="font-mono text-[10px] md:text-xs">{s.num}</span>
+                <span className="font-medium hidden sm:inline">{s.title}</span>
+                <span className="font-medium sm:hidden">{s.title.length > 15 ? s.title.slice(0, 12) + '...' : s.title}</span>
               </button>
             ))}
           </div>
 
-          <div className="mb-6">
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900">
+          <div className="mb-4 md:mb-6">
+            <h2 className="font-serif text-xl md:text-3xl text-gray-900">
               {STAGES[activeStage].title}
             </h2>
-            <p className="text-gray-500 mt-1">{STAGES[activeStage].subtitle}</p>
+            <p className="text-gray-500 mt-1 text-sm md:text-base">{STAGES[activeStage].subtitle}</p>
           </div>
 
           <div className="transition-all duration-500">
@@ -593,40 +591,40 @@ export default function AgencyWhatsAppSales() {
         </div>
       </section>
 
-      <section className="py-16 px-8" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-12 md:py-16 px-4 md:px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900">
+          <div className="text-center mb-8 md:mb-10">
+            <h2 className="font-serif text-xl md:text-3xl text-gray-900">
               You build. You deploy. You bill.
               <span className="text-gray-400 italic"> We're the infra.</span>
             </h2>
           </div>
-          <div className="grid grid-cols-3 gap-4">
-            <div className="bg-white rounded-2xl border border-gray-100 p-5 text-center shadow-sm">
-              <p className="text-2xl font-bold text-gray-900">5 min</p>
-              <p className="text-xs text-gray-500 mt-1">To deploy an agent</p>
+          <div className="grid grid-cols-3 gap-2 md:gap-4">
+            <div className="bg-white rounded-2xl border border-gray-100 p-3 md:p-5 text-center shadow-sm">
+              <p className="text-lg md:text-2xl font-bold text-gray-900">5 min</p>
+              <p className="text-[10px] md:text-xs text-gray-500 mt-1">To deploy an agent</p>
             </div>
-            <div className="bg-white rounded-2xl border border-gray-100 p-5 text-center shadow-sm">
-              <p className="text-2xl font-bold text-gray-900">$$$</p>
-              <p className="text-xs text-gray-500 mt-1">Monthly recurring revenue</p>
+            <div className="bg-white rounded-2xl border border-gray-100 p-3 md:p-5 text-center shadow-sm">
+              <p className="text-lg md:text-2xl font-bold text-gray-900">$$$</p>
+              <p className="text-[10px] md:text-xs text-gray-500 mt-1">Recurring revenue</p>
             </div>
-            <div className="bg-white rounded-2xl border border-gray-100 p-5 text-center shadow-sm">
-              <p className="text-2xl font-bold text-gray-900">∞</p>
-              <p className="text-xs text-gray-500 mt-1">Clients per account</p>
+            <div className="bg-white rounded-2xl border border-gray-100 p-3 md:p-5 text-center shadow-sm">
+              <p className="text-lg md:text-2xl font-bold text-gray-900">∞</p>
+              <p className="text-[10px] md:text-xs text-gray-500 mt-1">Clients per account</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-20 px-8 bg-white">
+      <section className="py-16 md:py-20 px-4 md:px-8 bg-white">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
+          <h2 className="font-serif text-2xl md:text-4xl text-gray-900 mb-4">
             Start deploying agents for your clients.
           </h2>
-          <p className="text-gray-600 mb-8 max-w-xl mx-auto">
+          <p className="text-gray-600 mb-6 md:mb-8 max-w-xl mx-auto text-sm md:text-base">
             Build your first WhatsApp sales agent in 5 minutes. Charge your clients monthly. We handle the infrastructure.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
             <Button size="lg" onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
               Start Building <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
