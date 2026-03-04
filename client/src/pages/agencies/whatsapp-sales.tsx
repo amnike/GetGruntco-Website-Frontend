@@ -87,8 +87,8 @@ function Step1ClientProfile() {
             <span className="ml-auto text-[10px] text-green-200 flex-shrink-0">Preview</span>
           </div>
           <div className="p-3 md:p-4 min-h-[140px] md:min-h-[160px] flex flex-col justify-end">
-            <div className="flex justify-start">
-              <div className="max-w-[90%] md:max-w-[85%] px-3 py-2 rounded-2xl rounded-tl-sm bg-white text-gray-800 text-xs md:text-sm shadow-sm leading-snug transition-all duration-500">
+            <div className="flex justify-end">
+              <div className="max-w-[90%] md:max-w-[85%] px-3 py-2 rounded-2xl rounded-tr-sm bg-[#DCF8C6] text-gray-800 text-xs md:text-sm shadow-sm leading-snug transition-all duration-500">
                 {TONES[toneIndex].greeting}
               </div>
             </div>
@@ -281,9 +281,9 @@ function Step3Playbook() {
         </div>
         <div className="p-3 md:p-4 space-y-2 min-h-[180px] md:min-h-[220px] flex flex-col justify-end">
           {current.messages.map((msg, i) => (
-            <div key={i} className={`flex ${msg.from === "agent" ? "justify-start" : "justify-end"}`}>
+            <div key={i} className={`flex ${msg.from === "agent" ? "justify-end" : "justify-start"}`}>
               <div className={`max-w-[88%] md:max-w-[82%] px-3 py-2 rounded-2xl text-xs md:text-sm shadow-sm whitespace-pre-line leading-snug ${
-                msg.from === "agent" ? "bg-white text-gray-800 rounded-tl-sm" : "bg-[#DCF8C6] text-gray-800 rounded-tr-sm"
+                msg.from === "agent" ? "bg-[#DCF8C6] text-gray-800 rounded-tr-sm" : "bg-white text-gray-800 rounded-tl-sm"
               }`}>
                 {msg.text}
               </div>
@@ -402,9 +402,9 @@ function Step4ConnectGoLive() {
             </div>
           )}
           {testSent && testConvo.slice(0, testMessages).map((msg, i) => (
-            <div key={i} className={`flex ${msg.from === "agent" ? "justify-start" : "justify-end"}`}>
+            <div key={i} className={`flex ${msg.from === "agent" ? "justify-end" : "justify-start"}`}>
               <div className={`max-w-[88%] md:max-w-[82%] px-3 py-2 rounded-2xl text-xs md:text-sm shadow-sm whitespace-pre-line leading-snug ${
-                msg.from === "agent" ? "bg-white text-gray-800 rounded-tl-sm" : "bg-[#DCF8C6] text-gray-800 rounded-tr-sm"
+                msg.from === "agent" ? "bg-[#DCF8C6] text-gray-800 rounded-tr-sm" : "bg-white text-gray-800 rounded-tl-sm"
               }`}>
                 {msg.text}
               </div>
