@@ -587,6 +587,81 @@ export default function AgencyWhatsAppSales() {
         );
       })}
 
+      <section className="py-12 md:py-20 px-4 md:px-8 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-start">
+            <div className="lg:col-span-4 lg:order-1">
+              <div className="lg:text-left">
+                <span className="inline-block font-mono text-[10px] md:text-xs bg-emerald-600 text-white px-2.5 py-1 rounded-full mb-3 md:mb-4">Billing</span>
+                <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-gray-900 mb-2 md:mb-3">
+                  You control the billing.
+                </h2>
+                <p className="text-sm md:text-base text-gray-500 mb-4">
+                  Create packages, set your own prices, and charge your clients monthly. You keep the margin — we stay in the background.
+                </p>
+                <ul className="space-y-2">
+                  <li className="flex items-center gap-2 text-sm text-gray-600">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+                    <span>Create unlimited packages</span>
+                  </li>
+                  <li className="flex items-center gap-2 text-sm text-gray-600">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+                    <span>Set your own monthly price</span>
+                  </li>
+                  <li className="flex items-center gap-2 text-sm text-gray-600">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+                    <span>Bill clients directly</span>
+                  </li>
+                  <li className="flex items-center gap-2 text-sm text-gray-600">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+                    <span>White-label — your brand, not ours</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="lg:col-span-8 lg:order-2">
+              <div className="bg-white rounded-2xl border border-gray-200 p-4 md:p-6 shadow-sm">
+                <div className="flex items-center justify-between mb-4 md:mb-5">
+                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Your packages</span>
+                  <span className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">3 active</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {[
+                    { name: "Starter", price: "$497", features: ["1 WhatsApp agent", "500 conversations/mo", "Basic analytics"], popular: false },
+                    { name: "Growth", price: "$997", features: ["3 WhatsApp agents", "2,000 conversations/mo", "Priority support", "Advanced analytics"], popular: true },
+                    { name: "Scale", price: "$1,997", features: ["Unlimited agents", "Unlimited conversations", "Dedicated support", "Custom integrations"], popular: false },
+                  ].map((pkg) => (
+                    <div key={pkg.name} className={`rounded-xl border p-3 md:p-4 relative ${pkg.popular ? 'border-emerald-300 bg-emerald-50/50' : 'border-gray-100 bg-gray-50'}`}>
+                      {pkg.popular && <span className="absolute -top-2 left-3 text-[9px] bg-emerald-600 text-white px-2 py-0.5 rounded-full font-semibold">Most popular</span>}
+                      <p className="text-xs font-semibold text-gray-900 mt-1">{pkg.name}</p>
+                      <p className="text-xl md:text-2xl font-bold text-gray-900 mt-1">{pkg.price}<span className="text-[10px] font-normal text-gray-400">/mo</span></p>
+                      <div className="mt-2 md:mt-3 space-y-1">
+                        {pkg.features.map((f) => (
+                          <div key={f} className="flex items-center gap-1.5">
+                            <CheckCircle2 className="w-3 h-3 text-emerald-500 flex-shrink-0" />
+                            <span className="text-[10px] text-gray-600">{f}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
+                  <div>
+                    <p className="text-[10px] text-gray-400 uppercase tracking-wider">Monthly recurring revenue</p>
+                    <p className="text-lg md:text-xl font-bold text-emerald-600">$8,470/mo</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-[10px] text-gray-400 uppercase tracking-wider">Active clients</p>
+                    <p className="text-lg md:text-xl font-bold text-gray-900">12</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="py-12 md:py-16 px-4 md:px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8 md:mb-10">
