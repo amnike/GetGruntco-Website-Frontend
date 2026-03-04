@@ -11,10 +11,9 @@ interface NavbarProps {
 }
 
 const productLeftItems = [
-  { id: "how-it-works", label: "Optimize Conversions", href: "https://getgrunt.co/product/sales", desc: "See how Grunt turns visitors into paying customers", external: true },
+  { id: "how-it-works", label: "Optimize Conversions", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
   { id: "sales-assistant", label: "Sales & Marketing Assistant", href: "/researcher", desc: "AI that talks to visitors to bring feedback and help sell your product 24/7" },
   { id: "market-research", label: "Market Research", href: "/market-research", desc: "Find trending products with real margins" },
-  { id: "whatsapp-sales", label: "WhatsApp Sales", href: "https://getgrunt.co/product/sales", desc: "AI that sells for you on WhatsApp 24/7", external: true },
 ];
 
 const rightPanels: Record<string, { href: string; label: string; desc: string; external?: boolean }[]> = {
@@ -22,12 +21,6 @@ const rightPanels: Record<string, { href: string; label: string; desc: string; e
     { href: "/why-grunt", label: "Why Grunt", desc: "Why businesses choose Grunt over everything else" },
     { href: "/the-difference", label: "The Difference", desc: "See what changes when Grunt is on your site" },
     { href: "https://app.getgrunt.co/sign-up", label: "Try Grunt AI", desc: "Get started for free — no credit card required", external: true },
-  ],
-  "whatsapp-sales": [
-    { href: "https://getgrunt.co/the-difference", label: "The Difference", desc: "See what changes when Grunt is on your site", external: true },
-    { href: "/sales/how-it-works", label: "How It Works", desc: "See how Grunt sells via WhatsApp around the clock" },
-    { href: "/sales/use-cases", label: "Use Cases", desc: "See the scenarios where WhatsApp Sales works best" },
-    { href: "https://getgrunt.co/product/sales", label: "See the Product", desc: "Full overview of the WhatsApp Sales product", external: true },
   ],
   "sales-assistant": [
     { href: "/researcher", label: "How It Works", desc: "See how the Sales & Marketing Assistant helps you sell more" },
@@ -40,13 +33,6 @@ const rightPanels: Record<string, { href: string; label: string; desc: string; e
     { href: "https://app.getgrunt.co/sign-up", label: "Try Market Research", desc: "Get started for free — no credit card required", external: true },
   ],
 };
-
-const whatsappLinks = [
-  { href: "/the-difference", label: "The Difference", desc: "See what changes when Grunt is on your site" },
-  { href: "/sales/how-it-works", label: "How It Works", desc: "See how Grunt sells via WhatsApp around the clock" },
-  { href: "/sales/use-cases", label: "Use Cases", desc: "See the scenarios where WhatsApp Sales works best" },
-  { href: "https://getgrunt.co/product/sales", label: "See the Product", desc: "Full overview of the WhatsApp Sales product", external: true },
-];
 
 const physicalStoreLinks = [
   { href: "/researcher/enterprise", label: "Enterprise Solution", desc: "Deploy Grunt in your storefront to understand customers and increase sales" },
@@ -158,17 +144,10 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                             onMouseEnter={() => setActivePanel(item.id)}
                             className={`rounded-lg px-3 py-2.5 cursor-pointer transition-colors ${activePanel === item.id ? 'bg-gray-50' : 'hover:bg-gray-50/50'}`}
                           >
-                            {item.external ? (
-                              <a href={item.href} onClick={() => setIsProductOpen(false)} className="block" target="_blank" rel="noopener noreferrer">
-                                <span className={`block text-sm font-semibold transition-colors ${activePanel === item.id ? 'text-primary' : 'text-gray-900'}`}>{item.label}</span>
-                                <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
-                              </a>
-                            ) : (
-                              <Link href={item.href} onClick={() => setIsProductOpen(false)} className="block">
-                                <span className={`block text-sm font-semibold transition-colors ${activePanel === item.id ? 'text-primary' : 'text-gray-900'}`}>{item.label}</span>
-                                <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
-                              </Link>
-                            )}
+                            <Link href={item.href} onClick={() => setIsProductOpen(false)} className="block">
+                              <span className={`block text-sm font-semibold transition-colors ${activePanel === item.id ? 'text-primary' : 'text-gray-900'}`}>{item.label}</span>
+                              <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
+                            </Link>
                           </div>
                         ))}
                       </div>
@@ -178,7 +157,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                         {activePanel === "how-it-works" && "Learn More"}
                         {activePanel === "sales-assistant" && "Sales & Marketing Assistant"}
                         {activePanel === "market-research" && "Market Research"}
-                        {activePanel === "whatsapp-sales" && "WhatsApp Sales"}
                       </span>
                       <div className="mt-3 space-y-1">
                         {rightPanels[activePanel]?.map((item) => (
@@ -310,20 +288,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     {mobileActiveSection === "market-research" && (
                       <div className="pl-4 mt-1 space-y-1">
                         {rightPanels["market-research"].map((item) => (
-                          <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="mt-1">
-                    <button onClick={() => setMobileActiveSection(mobileActiveSection === "whatsapp-sales" ? "how-it-works" : "whatsapp-sales")} className="flex items-center justify-between w-full py-2">
-                      <span className="text-lg font-medium text-gray-700">WhatsApp Sales</span>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "whatsapp-sales" ? 'rotate-180' : ''}`} />
-                    </button>
-                    {mobileActiveSection === "whatsapp-sales" && (
-                      <div className="pl-4 mt-1 space-y-1">
-                        {rightPanels["whatsapp-sales"].map((item) => (
                           <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
                         ))}
                       </div>
