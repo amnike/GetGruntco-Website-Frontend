@@ -98,6 +98,7 @@ import FreeConsultation from "@/pages/tools/consultation";
 import SignDocument from "@/pages/tools/sign-document";
 import WebsiteDesign from "@/pages/tools/website-design";
 
+import WhatsAppSalesPage from "@/pages/product/sales";
 import CompareZapier from "@/pages/compare/zapier";
 import CompareMake from "@/pages/compare/make";
 import CompareN8N from "@/pages/compare/n8n";
@@ -195,6 +196,7 @@ function Router() {
       <Route path="/tools/sign-document" component={SignDocument} />
       <Route path="/tools/website-design" component={WebsiteDesign} />
       {/* Competitor Comparison Pages */}
+      <Route path="/product/sales" component={WhatsAppSalesPage} />
       <Route path="/the-difference" component={WhatWeSeeV2} />
       <Route path="/compare/zapier" component={CompareZapier} />
       <Route path="/compare/make" component={CompareMake} />
