@@ -5,14 +5,23 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, Plus, Brain, FileText, Link2, ShoppingBag, Gauge, Zap, Phone, Wifi, Send, TrendingUp, Clock, Users, DollarSign, SmilePlus, MessageSquare, Eye, Megaphone, Image, Gift, Calendar } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 
-const TONES = [
-  { label: "Warm & Inviting", greeting: "Hey there! 🎉 Big news from Glow Beauty — you're getting early access to something special...", emoji: "✨" },
-  { label: "Urgent & Bold", greeting: "🔥 FLASH SALE — 40% off everything at Glow Beauty for the next 6 hours. Don't miss this.", emoji: "🔥" },
-  { label: "Personal & Soft", greeting: "Hi Sarah, hope you're loving your new serum! We made something we think you'll love too 💕", emoji: "💕" },
+const SAMPLE_MESSAGES = [
+  {
+    style: "Promotional",
+    message: "Hey Sarah! 🌟 Glow Beauty just dropped 3 new products — and you get first access before anyone else. Tap to see what's new!",
+  },
+  {
+    style: "Re-engagement",
+    message: "We miss you at Glow Beauty! 💕 It's been a while — here's 25% off your next order. Code: WELCOME25",
+  },
+  {
+    style: "Post-purchase",
+    message: "Hi Sarah! How are you liking your Vitamin C Serum? 🧴 Customers who love it also swear by our Hyaluronic Mist — want to see it?",
+  },
 ];
 
 function Step1ClientProfile() {
-  const [toneIndex, setToneIndex] = useState(0);
+  const [msgIndex, setMsgIndex] = useState(0);
   const [nameTyped, setNameTyped] = useState("");
   const fullName = "Glow Beauty";
 
@@ -24,7 +33,7 @@ function Step1ClientProfile() {
     const runCycle = () => {
       if (cancelled) return;
       setNameTyped("");
-      setToneIndex(0);
+      setMsgIndex(0);
       charIndex = 0;
 
       const typeInterval = setInterval(() => {
@@ -33,10 +42,10 @@ function Step1ClientProfile() {
         setNameTyped(fullName.slice(0, charIndex));
         if (charIndex >= fullName.length) {
           clearInterval(typeInterval);
-          timers.push(setTimeout(() => { if (!cancelled) setToneIndex(1); }, 2000));
-          timers.push(setTimeout(() => { if (!cancelled) setToneIndex(2); }, 4000));
-          timers.push(setTimeout(() => { if (!cancelled) setToneIndex(0); }, 6000));
-          timers.push(setTimeout(() => { if (!cancelled) runCycle(); }, 8000));
+          timers.push(setTimeout(() => { if (!cancelled) setMsgIndex(1); }, 3000));
+          timers.push(setTimeout(() => { if (!cancelled) setMsgIndex(2); }, 6000));
+          timers.push(setTimeout(() => { if (!cancelled) setMsgIndex(0); }, 9000));
+          timers.push(setTimeout(() => { if (!cancelled) runCycle(); }, 11000));
         }
       }, 80);
       timers.push(typeInterval as unknown as ReturnType<typeof setTimeout>);
@@ -45,6 +54,8 @@ function Step1ClientProfile() {
     runCycle();
     return () => { cancelled = true; timers.forEach(clearTimeout); };
   }, []);
+
+  const current = SAMPLE_MESSAGES[msgIndex];
 
   return (
     <div className="grid lg:grid-cols-2 gap-4 md:gap-8 items-start">
@@ -62,17 +73,21 @@ function Step1ClientProfile() {
             <div className="bg-gray-50 rounded-lg px-3 py-2.5 border border-gray-200 text-sm text-gray-700">Skincare & Beauty</div>
           </div>
           <div>
-            <label className="text-[10px] text-gray-400 uppercase tracking-wider block mb-1">Campaign Tone</label>
+            <label className="text-[10px] text-gray-400 uppercase tracking-wider block mb-1">WhatsApp Number</label>
+            <div className="bg-gray-50 rounded-lg px-3 py-2.5 border border-gray-200 text-sm text-gray-700">+1 (555) 012-3456</div>
+          </div>
+          <div>
+            <label className="text-[10px] text-gray-400 uppercase tracking-wider block mb-1">Message Type</label>
             <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-1">
-              {TONES.map((t, i) => (
-                <button
-                  key={t.label}
+              {SAMPLE_MESSAGES.map((m, i) => (
+                <span
+                  key={m.style}
                   className={`text-[10px] px-2 sm:px-2.5 py-1.5 rounded-full font-medium transition-all ${
-                    i === toneIndex ? 'bg-gray-900 text-white shadow-sm' : 'bg-gray-100 text-gray-500'
+                    i === msgIndex ? 'bg-gray-900 text-white shadow-sm' : 'bg-gray-100 text-gray-500'
                   }`}
                 >
-                  {t.emoji} <span className="hidden sm:inline">{t.label}</span><span className="sm:hidden">{t.label.split(' ')[0]}</span>
-                </button>
+                  {m.style}
+                </span>
               ))}
             </div>
           </div>
@@ -83,13 +98,12 @@ function Step1ClientProfile() {
         <div className="bg-[#ECE5DD] rounded-2xl shadow-lg overflow-hidden border border-gray-200">
           <div className="bg-[#075E54] text-white px-3 md:px-4 py-2 md:py-2.5 flex items-center gap-2">
             <SiWhatsapp className="w-4 h-4 text-green-300" />
-            <span className="text-xs font-semibold truncate">{nameTyped || "..."} Campaign</span>
-            <span className="ml-auto text-[10px] text-green-200 flex-shrink-0">Preview</span>
+            <span className="text-xs font-semibold truncate">{nameTyped || "..."}</span>
           </div>
-          <div className="p-3 md:p-4 min-h-[140px] md:min-h-[160px] flex flex-col justify-end">
+          <div className="p-3 md:p-4 min-h-[160px] md:min-h-[180px] flex flex-col justify-end space-y-2 transition-all duration-500">
             <div className="flex justify-end">
-              <div className="max-w-[90%] md:max-w-[85%] px-3 py-2 rounded-2xl rounded-tr-sm bg-[#DCF8C6] text-gray-800 text-xs md:text-sm shadow-sm leading-snug transition-all duration-500">
-                {TONES[toneIndex].greeting}
+              <div className="max-w-[90%] md:max-w-[85%] px-3 py-2 rounded-2xl rounded-tr-sm bg-[#DCF8C6] text-gray-800 text-xs md:text-sm shadow-sm leading-snug">
+                {current.message}
               </div>
             </div>
           </div>

@@ -5,14 +5,23 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, Plus, Brain, FileText, Link2, ShoppingBag, Gauge, MessageSquare, Zap, Phone, Wifi, Send, Clock, DollarSign, SmilePlus } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 
-const TONES = [
-  { label: "Friendly & Casual", greeting: "Hey there! 👋 Welcome to Glow Beauty! What are you looking for today? I'm here to help!", emoji: "😊" },
-  { label: "Professional", greeting: "Hello, welcome to Glow Beauty. How can I assist you with our skincare products today?", emoji: "🤝" },
-  { label: "Bold & Playful", greeting: "Yooo welcome to Glow Beauty! 🔥 Ready to find your next favorite product? Let's goooo", emoji: "🎯" },
+const SAMPLE_CONVERSATIONS = [
+  {
+    customer: "Hi, I saw your Vitamin C serum. Does it work for sensitive skin?",
+    agent: "Hey! Yes — our Vitamin C Serum is fragrance-free and dermatologist-tested. Want me to send you the full ingredients list? 🧴",
+  },
+  {
+    customer: "How much is the bundle pack?",
+    agent: "The Glow Bundle is $79 — it includes the serum, moisturizer, and SPF. Want me to send you the checkout link? ✨",
+  },
+  {
+    customer: "I ordered 3 days ago, where's my package?",
+    agent: "Let me check! Your order #4821 shipped yesterday — here's your tracking link. Should arrive by Thursday 📦",
+  },
 ];
 
 function Step1ClientProfile() {
-  const [toneIndex, setToneIndex] = useState(0);
+  const [convoIndex, setConvoIndex] = useState(0);
   const [nameTyped, setNameTyped] = useState("");
   const fullName = "Glow Beauty";
 
@@ -24,7 +33,7 @@ function Step1ClientProfile() {
     const runCycle = () => {
       if (cancelled) return;
       setNameTyped("");
-      setToneIndex(0);
+      setConvoIndex(0);
       charIndex = 0;
 
       const typeInterval = setInterval(() => {
@@ -33,10 +42,10 @@ function Step1ClientProfile() {
         setNameTyped(fullName.slice(0, charIndex));
         if (charIndex >= fullName.length) {
           clearInterval(typeInterval);
-          timers.push(setTimeout(() => { if (!cancelled) setToneIndex(1); }, 2000));
-          timers.push(setTimeout(() => { if (!cancelled) setToneIndex(2); }, 4000));
-          timers.push(setTimeout(() => { if (!cancelled) setToneIndex(0); }, 6000));
-          timers.push(setTimeout(() => { if (!cancelled) runCycle(); }, 8000));
+          timers.push(setTimeout(() => { if (!cancelled) setConvoIndex(1); }, 3000));
+          timers.push(setTimeout(() => { if (!cancelled) setConvoIndex(2); }, 6000));
+          timers.push(setTimeout(() => { if (!cancelled) setConvoIndex(0); }, 9000));
+          timers.push(setTimeout(() => { if (!cancelled) runCycle(); }, 11000));
         }
       }, 80);
       timers.push(typeInterval as unknown as ReturnType<typeof setTimeout>);
@@ -45,6 +54,8 @@ function Step1ClientProfile() {
     runCycle();
     return () => { cancelled = true; timers.forEach(clearTimeout); };
   }, []);
+
+  const convo = SAMPLE_CONVERSATIONS[convoIndex];
 
   return (
     <div className="grid lg:grid-cols-2 gap-4 md:gap-8 items-start">
@@ -62,19 +73,12 @@ function Step1ClientProfile() {
             <div className="bg-gray-50 rounded-lg px-3 py-2.5 border border-gray-200 text-sm text-gray-700">Skincare & Beauty</div>
           </div>
           <div>
-            <label className="text-[10px] text-gray-400 uppercase tracking-wider block mb-1">Brand Voice</label>
-            <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-1">
-              {TONES.map((t, i) => (
-                <button
-                  key={t.label}
-                  className={`text-[10px] px-2 sm:px-2.5 py-1.5 rounded-full font-medium transition-all ${
-                    i === toneIndex ? 'bg-gray-900 text-white shadow-sm' : 'bg-gray-100 text-gray-500'
-                  }`}
-                >
-                  {t.emoji} <span className="hidden sm:inline">{t.label}</span><span className="sm:hidden">{t.label.split(' ')[0]}</span>
-                </button>
-              ))}
-            </div>
+            <label className="text-[10px] text-gray-400 uppercase tracking-wider block mb-1">WhatsApp Number</label>
+            <div className="bg-gray-50 rounded-lg px-3 py-2.5 border border-gray-200 text-sm text-gray-700">+1 (555) 012-3456</div>
+          </div>
+          <div>
+            <label className="text-[10px] text-gray-400 uppercase tracking-wider block mb-1">Website</label>
+            <div className="bg-gray-50 rounded-lg px-3 py-2.5 border border-gray-200 text-sm text-gray-700">glowbeauty.com</div>
           </div>
         </div>
       </div>
@@ -83,13 +87,17 @@ function Step1ClientProfile() {
         <div className="bg-[#ECE5DD] rounded-2xl shadow-lg overflow-hidden border border-gray-200">
           <div className="bg-[#075E54] text-white px-3 md:px-4 py-2 md:py-2.5 flex items-center gap-2">
             <SiWhatsapp className="w-4 h-4 text-green-300" />
-            <span className="text-xs font-semibold truncate">{nameTyped || "..."} Agent</span>
-            <span className="ml-auto text-[10px] text-green-200 flex-shrink-0">Preview</span>
+            <span className="text-xs font-semibold truncate">{nameTyped || "..."}</span>
           </div>
-          <div className="p-3 md:p-4 min-h-[140px] md:min-h-[160px] flex flex-col justify-end">
+          <div className="p-3 md:p-4 min-h-[160px] md:min-h-[180px] flex flex-col justify-end space-y-2 transition-all duration-500">
+            <div className="flex justify-start">
+              <div className="max-w-[88%] md:max-w-[82%] px-3 py-2 rounded-2xl rounded-tl-sm bg-white text-gray-800 text-xs md:text-sm shadow-sm leading-snug">
+                {convo.customer}
+              </div>
+            </div>
             <div className="flex justify-end">
-              <div className="max-w-[90%] md:max-w-[85%] px-3 py-2 rounded-2xl rounded-tr-sm bg-[#DCF8C6] text-gray-800 text-xs md:text-sm shadow-sm leading-snug transition-all duration-500">
-                {TONES[toneIndex].greeting}
+              <div className="max-w-[88%] md:max-w-[82%] px-3 py-2 rounded-2xl rounded-tr-sm bg-[#DCF8C6] text-gray-800 text-xs md:text-sm shadow-sm leading-snug">
+                {convo.agent}
               </div>
             </div>
           </div>
