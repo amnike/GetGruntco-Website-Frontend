@@ -35,7 +35,7 @@ const rightPanels: Record<string, { href: string; label: string; desc: string; e
   ],
   "whatsapp-sales": [
     { href: "/product/sales", label: "How It Works", desc: "See how WhatsApp Sales closes deals automatically" },
-    { href: "/the-difference", label: "The Difference", desc: "See how Grunt compares to Zapier, Make.com, and others" },
+    { href: "/compare", label: "The Difference", desc: "See how Grunt compares to Zapier, Make.com, and others" },
     { href: "https://app.getgrunt.co/sign-up", label: "Try WhatsApp Sales Today", desc: "Get started for free — no credit card required", external: true },
   ],
 };
