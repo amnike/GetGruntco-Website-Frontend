@@ -45,6 +45,13 @@ const physicalStoreLinks = [
   { href: "https://calendly.com/nick-getgrunt/schedule-demo", label: "Book a Demo", desc: "Talk to our team about your retail needs", external: true },
 ];
 
+const agencyLinks = [
+  { href: "/agencies/close-deals", label: "Close Deals", desc: "CRM for WhatsApp — sell your services and close more deals 24/7" },
+  { href: "/agencies/whatsapp-sales", label: "WhatsApp Sales", desc: "Build and deploy WhatsApp sales agents for your clients in seconds" },
+  { href: "/agencies/whatsapp-marketing", label: "WhatsApp Marketing", desc: "Deploy intelligent WhatsApp marketing for your clients and grow their revenue" },
+  { href: "https://calendly.com/nick-getgrunt/schedule-demo", label: "Book a Demo", desc: "Talk to our team about agency partnerships", external: true },
+];
+
 function DropdownLink({ item, onClose }: { item: { href: string; label: string; desc: string; external?: boolean }; onClose: () => void }) {
   if (item.external) {
     return (
@@ -84,21 +91,27 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileProductOpen, setIsMobileProductOpen] = useState(false);
   const [isMobilePhysicalOpen, setIsMobilePhysicalOpen] = useState(false);
+  const [isMobileAgenciesOpen, setIsMobileAgenciesOpen] = useState(false);
   const [mobileActiveSection, setMobileActiveSection] = useState<string>("how-it-works");
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const physicalRef = useRef<HTMLDivElement>(null);
+  const agenciesRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const physicalTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const agenciesTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [isProductOpen, setIsProductOpen] = useState(false);
   const [isPhysicalOpen, setIsPhysicalOpen] = useState(false);
+  const [isAgenciesOpen, setIsAgenciesOpen] = useState(false);
   const [activePanel, setActivePanel] = useState("how-it-works");
 
   const openDropdown = () => { if (closeTimer.current) clearTimeout(closeTimer.current); setIsProductOpen(true); };
   const closeDropdown = () => { closeTimer.current = setTimeout(() => { setIsProductOpen(false); setActivePanel("how-it-works"); }, 150); };
   const openPhysical = () => { if (physicalTimer.current) clearTimeout(physicalTimer.current); setIsPhysicalOpen(true); };
   const closePhysical = () => { physicalTimer.current = setTimeout(() => setIsPhysicalOpen(false), 150); };
+  const openAgencies = () => { if (agenciesTimer.current) clearTimeout(agenciesTimer.current); setIsAgenciesOpen(true); };
+  const closeAgencies = () => { agenciesTimer.current = setTimeout(() => setIsAgenciesOpen(false), 150); };
 
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -113,6 +126,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
     function handleClickOutside(e: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) { setIsProductOpen(false); setActivePanel("how-it-works"); }
       if (physicalRef.current && !physicalRef.current.contains(e.target as Node)) setIsPhysicalOpen(false);
+      if (agenciesRef.current && !agenciesRef.current.contains(e.target as Node)) setIsAgenciesOpen(false);
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
@@ -187,6 +201,25 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     <div className="mt-3 space-y-1">
                       {physicalStoreLinks.map((item) => (
                         <DropdownLink key={item.href} item={item} onClose={() => setIsPhysicalOpen(false)} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div ref={agenciesRef} className="relative" onMouseEnter={openAgencies} onMouseLeave={closeAgencies}>
+              <button className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium">
+                For Agencies
+                <ChevronDown className={`w-4 h-4 transition-transform ${isAgenciesOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {isAgenciesOpen && (
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[340px]">
+                  <div className="p-6">
+                    <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Agency Tools</span>
+                    <div className="mt-3 space-y-1">
+                      {agencyLinks.map((item) => (
+                        <DropdownLink key={item.href} item={item} onClose={() => setIsAgenciesOpen(false)} />
                       ))}
                     </div>
                   </div>
@@ -327,6 +360,23 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                   <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Enterprise</span>
                   <div className="mt-2 space-y-1">
                     {physicalStoreLinks.map((item) => (
+                      <MobileLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="border-b border-gray-100">
+              <button onClick={() => setIsMobileAgenciesOpen(!isMobileAgenciesOpen)} className="flex items-center justify-between w-full py-4">
+                <span className="text-2xl font-semibold text-gray-900">For Agencies</span>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileAgenciesOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {isMobileAgenciesOpen && (
+                <div className="pb-4 pl-4">
+                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Agency Tools</span>
+                  <div className="mt-2 space-y-1">
+                    {agencyLinks.map((item) => (
                       <MobileLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
                     ))}
                   </div>
