@@ -34,6 +34,13 @@ const rightPanels: Record<string, { href: string; label: string; desc: string; e
   ],
 };
 
+const whatsappLinks = [
+  { href: "/the-difference", label: "The Difference", desc: "See what changes when Grunt is on your site" },
+  { href: "/sales/how-it-works", label: "How It Works", desc: "See how Grunt sells via WhatsApp around the clock" },
+  { href: "/sales/use-cases", label: "Use Cases", desc: "See the scenarios where WhatsApp Sales works best" },
+  { href: "https://getgrunt.co/product/sales", label: "See the Product", desc: "Full overview of the WhatsApp Sales product", external: true },
+];
+
 const physicalStoreLinks = [
   { href: "/researcher/enterprise", label: "Enterprise Solution", desc: "Deploy Grunt in your storefront to understand customers and increase sales" },
   { href: "https://calendly.com/nick-getgrunt/schedule-demo", label: "Book a Demo", desc: "Talk to our team about your retail needs", external: true },
@@ -82,17 +89,23 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const physicalRef = useRef<HTMLDivElement>(null);
+  const whatsappRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const physicalTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const whatsappTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [isProductOpen, setIsProductOpen] = useState(false);
   const [isPhysicalOpen, setIsPhysicalOpen] = useState(false);
+  const [isWhatsappOpen, setIsWhatsappOpen] = useState(false);
+  const [isMobileWhatsappOpen, setIsMobileWhatsappOpen] = useState(false);
   const [activePanel, setActivePanel] = useState("how-it-works");
 
   const openDropdown = () => { if (closeTimer.current) clearTimeout(closeTimer.current); setIsProductOpen(true); };
   const closeDropdown = () => { closeTimer.current = setTimeout(() => { setIsProductOpen(false); setActivePanel("how-it-works"); }, 150); };
   const openPhysical = () => { if (physicalTimer.current) clearTimeout(physicalTimer.current); setIsPhysicalOpen(true); };
   const closePhysical = () => { physicalTimer.current = setTimeout(() => setIsPhysicalOpen(false), 150); };
+  const openWhatsapp = () => { if (whatsappTimer.current) clearTimeout(whatsappTimer.current); setIsWhatsappOpen(true); };
+  const closeWhatsapp = () => { whatsappTimer.current = setTimeout(() => setIsWhatsappOpen(false), 150); };
 
   useEffect(() => {
     if (isMobileMenuOpen) {
@@ -181,6 +194,25 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     <div className="mt-3 space-y-1">
                       {physicalStoreLinks.map((item) => (
                         <DropdownLink key={item.href} item={item} onClose={() => setIsPhysicalOpen(false)} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div ref={whatsappRef} className="relative" onMouseEnter={openWhatsapp} onMouseLeave={closeWhatsapp}>
+              <a href="https://getgrunt.co/product/sales" className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium">
+                WhatsApp Sales
+                <ChevronDown className={`w-4 h-4 transition-transform ${isWhatsappOpen ? 'rotate-180' : ''}`} />
+              </a>
+              {isWhatsappOpen && (
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[340px]">
+                  <div className="p-6">
+                    <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">WhatsApp Sales</span>
+                    <div className="mt-3 space-y-1">
+                      {whatsappLinks.map((item) => (
+                        <DropdownLink key={item.href} item={item} onClose={() => setIsWhatsappOpen(false)} />
                       ))}
                     </div>
                   </div>
@@ -310,6 +342,20 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                       <MobileLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
                     ))}
                   </div>
+                </div>
+              )}
+            </div>
+
+            <div className="border-b border-gray-100">
+              <button onClick={() => setIsMobileWhatsappOpen(!isMobileWhatsappOpen)} className="flex items-center justify-between w-full py-4">
+                <span className="text-2xl font-semibold text-gray-900">WhatsApp Sales</span>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileWhatsappOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {isMobileWhatsappOpen && (
+                <div className="pb-4 pl-4 space-y-1">
+                  {whatsappLinks.map((item) => (
+                    <MobileLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
+                  ))}
                 </div>
               )}
             </div>
