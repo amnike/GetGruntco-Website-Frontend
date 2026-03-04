@@ -94,7 +94,6 @@ function Step1ClientProfile() {
             </div>
           </div>
         </div>
-        <div className="absolute -top-2 -right-2 bg-emerald-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow">Live Preview</div>
       </div>
     </div>
   );
