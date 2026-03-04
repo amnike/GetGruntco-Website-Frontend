@@ -2,214 +2,564 @@ import { useState, useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Plus, Users, Megaphone, Settings, Send, Eye, MessageSquare, TrendingUp } from "lucide-react";
+import { ArrowRight, CheckCircle2, Plus, Brain, FileText, Link2, ShoppingBag, Gauge, Zap, Phone, Wifi, Send, TrendingUp, Clock, Users, DollarSign, SmilePlus, MessageSquare, Eye, Megaphone, Image, Gift, Calendar } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 
-function BuildCampaignMockup() {
-  const [phase, setPhase] = useState(0);
+const TONES = [
+  { label: "Warm & Inviting", greeting: "Hey there! 🎉 Big news from Glow Beauty — you're getting early access to something special...", emoji: "✨" },
+  { label: "Urgent & Bold", greeting: "🔥 FLASH SALE — 40% off everything at Glow Beauty for the next 6 hours. Don't miss this.", emoji: "🔥" },
+  { label: "Personal & Soft", greeting: "Hi Sarah, hope you're loving your new serum! We made something we think you'll love too 💕", emoji: "💕" },
+];
+
+function Step1ClientProfile() {
+  const [toneIndex, setToneIndex] = useState(0);
+  const [nameTyped, setNameTyped] = useState("");
+  const fullName = "Glow Beauty";
 
   useEffect(() => {
-    const timer = setInterval(() => setPhase((p) => (p + 1) % 5), 3000);
-    return () => clearInterval(timer);
+    let cancelled = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    let charIndex = 0;
+
+    const runCycle = () => {
+      if (cancelled) return;
+      setNameTyped("");
+      setToneIndex(0);
+      charIndex = 0;
+
+      const typeInterval = setInterval(() => {
+        if (cancelled) return;
+        charIndex++;
+        setNameTyped(fullName.slice(0, charIndex));
+        if (charIndex >= fullName.length) {
+          clearInterval(typeInterval);
+          timers.push(setTimeout(() => { if (!cancelled) setToneIndex(1); }, 2000));
+          timers.push(setTimeout(() => { if (!cancelled) setToneIndex(2); }, 4000));
+          timers.push(setTimeout(() => { if (!cancelled) setToneIndex(0); }, 6000));
+          timers.push(setTimeout(() => { if (!cancelled) runCycle(); }, 8000));
+        }
+      }, 80);
+      timers.push(typeInterval as unknown as ReturnType<typeof setTimeout>);
+    };
+
+    runCycle();
+    return () => { cancelled = true; timers.forEach(clearTimeout); };
   }, []);
 
-  const steps = [
-    {
-      label: "Select client",
-      icon: Users,
-      bg: "bg-blue-50",
-      color: "text-blue-600",
-      detail: (
-        <div className="space-y-2 mt-3">
-          {["Beauty Co", "FitGear", "PetLove"].map((name, i) => (
-            <div key={name} className={`flex items-center gap-2 rounded-lg px-3 py-2 border transition-all ${i === 0 ? 'bg-blue-50 border-blue-200' : 'bg-white border-gray-100 opacity-60'}`}>
-              <div className="w-6 h-6 rounded-md bg-gray-200 flex items-center justify-center text-[9px] font-bold text-gray-500">{name[0]}</div>
-              <div>
-                <span className="text-xs font-medium text-gray-800">{name}</span>
-                <span className="text-[9px] text-gray-400 block">{i === 0 ? '8,200 customers' : i === 1 ? '4,100 customers' : '6,500 customers'}</span>
-              </div>
-              {i === 0 && <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 ml-auto" />}
-            </div>
-          ))}
-        </div>
-      ),
-    },
-    {
-      label: "Choose campaign type",
-      icon: Megaphone,
-      bg: "bg-purple-50",
-      color: "text-purple-600",
-      detail: (
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          {[
-            { name: "Flash Sale", selected: true },
-            { name: "New Arrivals", selected: false },
-            { name: "Re-engage", selected: false },
-            { name: "Post-purchase", selected: false },
-          ].map((t) => (
-            <div key={t.name} className={`rounded-lg p-2.5 text-center border text-xs font-medium ${t.selected ? 'bg-purple-100 border-purple-200 text-purple-700' : 'bg-white border-gray-100 text-gray-500'}`}>
-              {t.name}
-              {t.selected && <CheckCircle2 className="w-3 h-3 text-purple-600 mx-auto mt-1" />}
-            </div>
-          ))}
-        </div>
-      ),
-    },
-    {
-      label: "Set audience & message",
-      icon: Settings,
-      bg: "bg-amber-50",
-      color: "text-amber-600",
-      detail: (
-        <div className="mt-3 space-y-2">
-          <div className="bg-white rounded-lg p-2.5 border border-gray-100">
-            <span className="text-[10px] text-gray-400 uppercase tracking-wider">Audience</span>
-            <div className="flex gap-1.5 mt-1.5">
-              <span className="text-[10px] px-2 py-1 rounded-full bg-amber-100 text-amber-700 font-semibold">All customers</span>
-              <span className="text-[10px] px-2 py-1 rounded-full bg-gray-100 text-gray-500">Repeat buyers</span>
-              <span className="text-[10px] px-2 py-1 rounded-full bg-gray-100 text-gray-500">Inactive</span>
-            </div>
-          </div>
-          <div className="bg-white rounded-lg p-2.5 border border-gray-100">
-            <span className="text-[10px] text-gray-400 uppercase tracking-wider">Preview</span>
-            <div className="mt-1.5 bg-gray-50 rounded-lg p-2 text-xs text-gray-700 leading-relaxed">
-              "Hey Sarah! 🔥 Beauty Co just dropped new serums — and you get first access. Use code FIRST20 for 20% off!"
-            </div>
-          </div>
-        </div>
-      ),
-    },
-    {
-      label: "Launch campaign",
-      icon: Send,
-      bg: "bg-green-50",
-      color: "text-green-600",
-      detail: (
-        <div className="mt-3 bg-green-50 rounded-xl p-4 border border-green-100">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-semibold text-green-800">Sending...</span>
-            <span className="text-[10px] text-green-600">8,200 recipients</span>
-          </div>
-          <div className="w-full bg-green-200 rounded-full h-2 mb-2">
-            <div className="bg-green-500 h-2 rounded-full animate-pulse" style={{ width: '72%' }} />
-          </div>
-          <div className="flex justify-between text-[10px] text-green-600">
-            <span>5,904 delivered</span>
-            <span>72%</span>
-          </div>
-        </div>
-      ),
-    },
-    {
-      label: "Track results",
-      icon: TrendingUp,
-      bg: "bg-emerald-50",
-      color: "text-emerald-600",
-      detail: (
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          <div className="bg-white rounded-lg p-2.5 text-center border border-gray-100">
-            <p className="text-sm font-bold text-gray-900">98%</p>
-            <p className="text-[9px] text-gray-400">Opened</p>
-          </div>
-          <div className="bg-white rounded-lg p-2.5 text-center border border-gray-100">
-            <p className="text-sm font-bold text-gray-900">42%</p>
-            <p className="text-[9px] text-gray-400">Replied</p>
-          </div>
-          <div className="bg-white rounded-lg p-2.5 text-center border border-gray-100">
-            <p className="text-sm font-bold text-emerald-600">+$8,400</p>
-            <p className="text-[9px] text-gray-400">Revenue</p>
-          </div>
-        </div>
-      ),
-    },
-  ];
-
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Build Campaign</span>
+    <div className="grid lg:grid-cols-2 gap-8 items-start">
+      <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+        <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Client Profile</span>
+        <div className="mt-4 space-y-3">
+          <div>
+            <label className="text-[10px] text-gray-400 uppercase tracking-wider block mb-1">Business Name</label>
+            <div className="bg-gray-50 rounded-lg px-3 py-2.5 border border-gray-200 text-sm font-medium text-gray-900 min-h-[36px]">
+              {nameTyped}<span className="animate-pulse text-gray-400">|</span>
+            </div>
+          </div>
+          <div>
+            <label className="text-[10px] text-gray-400 uppercase tracking-wider block mb-1">Industry</label>
+            <div className="bg-gray-50 rounded-lg px-3 py-2.5 border border-gray-200 text-sm text-gray-700">Skincare & Beauty</div>
+          </div>
+          <div>
+            <label className="text-[10px] text-gray-400 uppercase tracking-wider block mb-1">Campaign Tone</label>
+            <div className="flex gap-2 mt-1 flex-wrap">
+              {TONES.map((t, i) => (
+                <button
+                  key={t.label}
+                  className={`text-[10px] px-2.5 py-1.5 rounded-full font-medium transition-all ${
+                    i === toneIndex ? 'bg-gray-900 text-white shadow-sm' : 'bg-gray-100 text-gray-500'
+                  }`}
+                >
+                  {t.emoji} {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-        <span className="text-xs text-gray-400">Step {phase + 1} of 5</span>
       </div>
 
-      <div className="flex gap-1 mb-4">
-        {steps.map((_, i) => (
-          <div key={i} className={`h-1 flex-1 rounded-full transition-all duration-500 ${i <= phase ? 'bg-emerald-500' : 'bg-gray-200'}`} />
-        ))}
-      </div>
-
-      <div className="transition-all duration-500">
-        <div className="flex items-center gap-2 mb-1">
-          {(() => { const StepIcon = steps[phase].icon; return <StepIcon className={`w-4 h-4 ${steps[phase].color}`} />; })()}
-          <span className="text-sm font-semibold text-gray-900">{steps[phase].label}</span>
+      <div className="relative">
+        <div className="bg-[#ECE5DD] rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+          <div className="bg-[#075E54] text-white px-4 py-2.5 flex items-center gap-2">
+            <SiWhatsapp className="w-4 h-4 text-green-300" />
+            <span className="text-xs font-semibold">{nameTyped || "..."} Campaign</span>
+            <span className="ml-auto text-[10px] text-green-200">Preview</span>
+          </div>
+          <div className="p-4 min-h-[160px] flex flex-col justify-end">
+            <div className="flex justify-start">
+              <div className="max-w-[85%] px-3 py-2 rounded-2xl rounded-tl-sm bg-white text-gray-800 text-sm shadow-sm leading-snug transition-all duration-500">
+                {TONES[toneIndex].greeting}
+              </div>
+            </div>
+          </div>
         </div>
-        {steps[phase].detail}
+        <div className="absolute -top-2 -right-2 bg-emerald-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow">Live Preview</div>
       </div>
     </div>
   );
 }
 
-function ClientCampaignsMockup() {
-  const [activeRow, setActiveRow] = useState(0);
-  const campaigns = [
-    { client: "Beauty Co", type: "Flash Sale", sent: "8.2k", status: "Sent", conversations: "3,444 replies" },
-    { client: "FitGear", type: "New Arrivals", sent: "4.1k", status: "Sent", conversations: "1,722 replies" },
-    { client: "HomeStyle", type: "Re-engage", sent: "2.8k", status: "Scheduled", conversations: "Launches 3pm" },
-    { client: "PetLove", type: "Holiday Promo", sent: "6.5k", status: "Building", conversations: "Draft ready" },
-  ];
+const KNOWLEDGE_SOURCES = [
+  { icon: ShoppingBag, label: "Product Catalog", detail: "142 products synced", color: "text-blue-600", bg: "bg-blue-50" },
+  { icon: Gift, label: "Promotions & Offers", detail: "Active discounts loaded", color: "text-purple-600", bg: "bg-purple-50" },
+  { icon: FileText, label: "Brand Guidelines", detail: "brand-voice.pdf", color: "text-amber-600", bg: "bg-amber-50" },
+  { icon: Users, label: "Customer Segments", detail: "8,200 contacts imported", color: "text-green-600", bg: "bg-green-50" },
+];
+
+function Step2TeachAgent() {
+  const [loadedSources, setLoadedSources] = useState(0);
+  const [confidence, setConfidence] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => setActiveRow((p) => (p + 1) % campaigns.length), 2500);
-    return () => clearInterval(timer);
+    let cancelled = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+
+    const runCycle = () => {
+      if (cancelled) return;
+      setLoadedSources(0);
+      setConfidence(0);
+
+      KNOWLEDGE_SOURCES.forEach((_, i) => {
+        timers.push(setTimeout(() => {
+          if (cancelled) return;
+          setLoadedSources(i + 1);
+          setConfidence([28, 52, 71, 94][i]);
+        }, (i + 1) * 1800));
+      });
+
+      timers.push(setTimeout(() => { if (!cancelled) runCycle(); }, KNOWLEDGE_SOURCES.length * 1800 + 3000));
+    };
+
+    runCycle();
+    return () => { cancelled = true; timers.forEach(clearTimeout); };
   }, []);
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Client Campaigns</span>
+    <div className="grid lg:grid-cols-2 gap-8 items-start">
+      <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+        <div className="flex items-center gap-2 mb-4">
+          <Brain className="w-4 h-4 text-purple-600" />
+          <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Campaign Knowledge Base</span>
         </div>
-        <div className="flex items-center gap-1 bg-gray-100 rounded-full px-2.5 py-1 cursor-pointer">
-          <Plus className="w-3 h-3 text-gray-500" />
-          <span className="text-[10px] font-medium text-gray-500">New Campaign</span>
+        <div className="space-y-2">
+          {KNOWLEDGE_SOURCES.map((src, i) => {
+            const Icon = src.icon;
+            const loaded = i < loadedSources;
+            return (
+              <div
+                key={src.label}
+                className={`rounded-xl p-3 border flex items-center gap-3 transition-all duration-700 ${
+                  loaded ? `${src.bg} border-gray-200 shadow-sm` : 'border-dashed border-gray-200 opacity-40'
+                }`}
+                style={{ transform: loaded ? 'translateY(0)' : 'translateY(8px)', opacity: loaded ? 1 : 0.3 }}
+              >
+                <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${loaded ? src.bg : 'bg-gray-100'}`}>
+                  <Icon className={`w-4 h-4 ${loaded ? src.color : 'text-gray-400'}`} />
+                </div>
+                <div className="flex-1">
+                  <p className={`text-xs font-medium ${loaded ? 'text-gray-900' : 'text-gray-400'}`}>{src.label}</p>
+                  <p className="text-[10px] text-gray-400">{src.detail}</p>
+                </div>
+                {loaded && <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />}
+              </div>
+            );
+          })}
         </div>
       </div>
-      <div className="space-y-2">
-        {campaigns.map((c, i) => (
-          <div key={c.client} className={`rounded-xl p-3.5 transition-all duration-500 border ${i === activeRow ? 'bg-gray-50 border-gray-200 shadow-sm' : 'border-transparent opacity-60'}`}>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center flex-shrink-0">
-                  <Megaphone className="w-4 h-4 text-purple-600" />
+
+      <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+        <div className="flex items-center gap-2 mb-4">
+          <Gauge className="w-4 h-4 text-emerald-600" />
+          <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Campaign Readiness</span>
+        </div>
+        <div className="flex items-center justify-center py-4">
+          <div className="relative w-32 h-32">
+            <svg className="w-full h-full -rotate-90" viewBox="0 0 128 128">
+              <circle cx="64" cy="64" r="56" fill="none" stroke="#f3f4f6" strokeWidth="10" />
+              <circle cx="64" cy="64" r="56" fill="none" stroke={confidence >= 70 ? "#10b981" : "#f59e0b"} strokeWidth="10" strokeDasharray={`${confidence * 3.52} 352`} strokeLinecap="round" className="transition-all duration-1000" />
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="text-2xl font-bold text-gray-900">{confidence}%</span>
+              <span className="text-[9px] text-gray-400">Ready</span>
+            </div>
+          </div>
+        </div>
+        <p className="text-xs text-center text-gray-500 mt-2">
+          {confidence < 50 && "Add more sources to personalize campaigns..."}
+          {confidence >= 50 && confidence < 75 && "Campaigns will feel personal and relevant."}
+          {confidence >= 75 && "Agent can personalize messages for 94% of customer segments."}
+        </p>
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <div className="bg-gray-50 rounded-lg p-2 text-center">
+            <p className="text-sm font-bold text-gray-900">{loadedSources}</p>
+            <p className="text-[9px] text-gray-400">Sources loaded</p>
+          </div>
+          <div className="bg-gray-50 rounded-lg p-2 text-center">
+            <p className="text-sm font-bold text-gray-900">{Math.min(8200, loadedSources * 2050).toLocaleString()}</p>
+            <p className="text-[9px] text-gray-400">Contacts reachable</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const CAMPAIGN_TYPES = [
+  {
+    trigger: "Flash sale campaign",
+    messages: [
+      { from: "agent", text: "🔥 FLASH SALE at Glow Beauty!\n\n40% off our best-selling Vitamin C Serum — today only.\n\nYour price: $27 (was $45)" },
+    ],
+    quickReplies: ["Shop now", "See all deals", "Remind me later"],
+    card: { type: "product", name: "Vitamin C Serum", price: "$27", originalPrice: "$45", img: "🧴" },
+  },
+  {
+    trigger: "New arrivals announcement",
+    messages: [
+      { from: "agent", text: "Hey Sarah! 🌟\n\nGlow Beauty just launched 3 new products and you get to see them first." },
+    ],
+    quickReplies: ["Show me", "Not now"],
+    carousel: [
+      { name: "Hyaluronic Mist", price: "$32", emoji: "💧" },
+      { name: "Glow Drops", price: "$38", emoji: "✨" },
+      { name: "Night Repair", price: "$55", emoji: "🌙" },
+    ],
+  },
+  {
+    trigger: "Win-back inactive customers",
+    messages: [
+      { from: "agent", text: "We miss you at Glow Beauty! 💕\n\nIt's been 60 days — here's 25% off your next order.\n\nCode: COMEBACK25" },
+      { from: "customer", text: "Oh that's nice! What's new?" },
+      { from: "agent", text: "Glad you asked! Our new Snail Mucin Set is everyone's obsession right now 🐌" },
+    ],
+    quickReplies: ["Use my code", "Show me the set", "Unsubscribe"],
+  },
+];
+
+function Step3Playbook() {
+  const [activeCampaign, setActiveCampaign] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => setActiveCampaign((p) => (p + 1) % CAMPAIGN_TYPES.length), 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const current = CAMPAIGN_TYPES[activeCampaign];
+
+  return (
+    <div className="grid lg:grid-cols-2 gap-8 items-start">
+      <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+        <div className="flex items-center gap-2 mb-4">
+          <Megaphone className="w-4 h-4 text-purple-600" />
+          <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Campaign Playbook</span>
+        </div>
+        <div className="space-y-2">
+          {CAMPAIGN_TYPES.map((c, i) => (
+            <div
+              key={c.trigger}
+              className={`rounded-xl px-3.5 py-3 border cursor-pointer transition-all duration-300 ${
+                i === activeCampaign ? 'bg-purple-50 border-purple-200 shadow-sm' : 'border-gray-100 opacity-60 hover:opacity-80'
+              }`}
+              onClick={() => setActiveCampaign(i)}
+            >
+              <div className="flex items-center gap-2">
+                <div className={`w-2 h-2 rounded-full ${i === activeCampaign ? 'bg-purple-500' : 'bg-gray-300'}`} />
+                <span className={`text-xs font-medium ${i === activeCampaign ? 'text-gray-900' : 'text-gray-500'}`}>{c.trigger}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 border-t border-gray-100 pt-3">
+          <div className="flex items-center gap-1 text-[10px] text-gray-400">
+            <Plus className="w-3 h-3" />
+            <span>Add campaign type...</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-[#ECE5DD] rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+        <div className="bg-[#075E54] text-white px-4 py-2.5 flex items-center gap-2">
+          <SiWhatsapp className="w-4 h-4 text-green-300" />
+          <span className="text-xs font-semibold">Campaign Preview</span>
+          <span className="ml-auto text-[10px] text-purple-300">{current.trigger}</span>
+        </div>
+        <div className="p-4 space-y-2 min-h-[240px] flex flex-col justify-end">
+          {current.messages.map((msg, i) => (
+            <div key={i} className={`flex ${msg.from === "agent" ? "justify-start" : "justify-end"}`}>
+              <div className={`max-w-[82%] px-3 py-2 rounded-2xl text-sm shadow-sm whitespace-pre-line leading-snug ${
+                msg.from === "agent" ? "bg-white text-gray-800 rounded-tl-sm" : "bg-[#DCF8C6] text-gray-800 rounded-tr-sm"
+              }`}>
+                {msg.text}
+              </div>
+            </div>
+          ))}
+
+          {"card" in current && current.card && (
+            <div className="flex justify-start">
+              <div className="max-w-[82%] bg-white rounded-2xl rounded-tl-sm shadow-sm overflow-hidden border border-gray-100">
+                <div className="bg-gray-50 p-3 text-center text-3xl">{current.card.img}</div>
+                <div className="p-2.5">
+                  <p className="text-xs font-semibold text-gray-900">{current.card.name}</p>
+                  <div className="flex items-center gap-1.5 mt-0.5">
+                    <span className="text-sm font-bold text-emerald-600">{current.card.price}</span>
+                    <span className="text-[10px] text-gray-400 line-through">{current.card.originalPrice}</span>
+                  </div>
                 </div>
+              </div>
+            </div>
+          )}
+
+          {"carousel" in current && current.carousel && (
+            <div className="flex gap-2 overflow-x-auto pb-1">
+              {current.carousel.map((item) => (
+                <div key={item.name} className="min-w-[100px] bg-white rounded-xl shadow-sm border border-gray-100 p-2 text-center flex-shrink-0">
+                  <div className="text-2xl mb-1">{item.emoji}</div>
+                  <p className="text-[10px] font-semibold text-gray-800">{item.name}</p>
+                  <p className="text-[10px] text-emerald-600 font-bold">{item.price}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="flex gap-1.5 flex-wrap mt-1">
+            {current.quickReplies.map((r) => (
+              <span key={r} className="text-[11px] bg-white border border-emerald-200 text-emerald-700 px-2.5 py-1 rounded-full shadow-sm">{r}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const CONNECTION_STEPS_DATA = [
+  { label: "Phone Number", status: "+1 (555) 012-3456" },
+  { label: "Verified", status: "Meta verified" },
+  { label: "Connected", status: "API linked" },
+  { label: "Live", status: "Ready to broadcast" },
+];
+
+function Step4ConnectGoLive() {
+  const [activeStep, setActiveStep] = useState(0);
+  const [testSent, setTestSent] = useState(false);
+  const [testMessages, setTestMessages] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+
+    const runCycle = () => {
+      if (cancelled) return;
+      setActiveStep(0);
+      setTestSent(false);
+      setTestMessages(0);
+
+      CONNECTION_STEPS_DATA.forEach((_, i) => {
+        timers.push(setTimeout(() => { if (!cancelled) setActiveStep(i); }, (i + 1) * 1500));
+      });
+
+      timers.push(setTimeout(() => {
+        if (cancelled) return;
+        setTestSent(true);
+        [1, 2, 3].forEach((m, i) => {
+          timers.push(setTimeout(() => { if (!cancelled) setTestMessages(m); }, (i + 1) * 1000));
+        });
+      }, CONNECTION_STEPS_DATA.length * 1500 + 1000));
+
+      timers.push(setTimeout(() => { if (!cancelled) runCycle(); }, CONNECTION_STEPS_DATA.length * 1500 + 6000));
+    };
+
+    runCycle();
+    return () => { cancelled = true; timers.forEach(clearTimeout); };
+  }, []);
+
+  const testConvo = [
+    { from: "agent", text: "🔥 FLASH SALE at Glow Beauty! 40% off our Vitamin C Serum — today only." },
+    { from: "customer", text: "Ooh yes! How do I order?" },
+    { from: "agent", text: "Here's your link — your discount is already applied! 🧴" },
+  ];
+
+  return (
+    <div className="grid lg:grid-cols-2 gap-8 items-start">
+      <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+        <div className="flex items-center gap-2 mb-5">
+          <Wifi className="w-4 h-4 text-emerald-600" />
+          <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">WhatsApp Business API</span>
+        </div>
+        <div className="space-y-3">
+          {CONNECTION_STEPS_DATA.map((step, i) => (
+            <div key={step.label} className="flex items-center gap-3">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-500 ${
+                i <= activeStep ? 'bg-emerald-100' : 'bg-gray-100'
+              }`}>
+                {i <= activeStep
+                  ? <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  : <div className="w-2 h-2 rounded-full bg-gray-300" />
+                }
+              </div>
+              <div className="flex-1">
+                <p className={`text-sm font-medium transition-colors ${i <= activeStep ? 'text-gray-900' : 'text-gray-400'}`}>{step.label}</p>
+                {i <= activeStep && <p className="text-[10px] text-gray-400">{step.status}</p>}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-5 pt-4 border-t border-gray-100">
+          <div className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all ${
+            testSent ? 'bg-emerald-50 border border-emerald-200' : 'bg-gray-100 border border-gray-200'
+          }`}>
+            <Send className={`w-4 h-4 ${testSent ? 'text-emerald-600' : 'text-gray-400'}`} />
+            <span className={`text-xs font-medium ${testSent ? 'text-emerald-700' : 'text-gray-500'}`}>
+              {testSent ? 'Test broadcast sent!' : 'Send test broadcast...'}
+            </span>
+            {testSent && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 ml-auto" />}
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-[#ECE5DD] rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+        <div className="bg-[#075E54] text-white px-4 py-2.5 flex items-center gap-2">
+          <SiWhatsapp className="w-4 h-4 text-green-300" />
+          <span className="text-xs font-semibold">Test Broadcast</span>
+          <span className="ml-auto text-[10px] text-green-200">Glow Beauty</span>
+        </div>
+        <div className="p-4 space-y-2 min-h-[200px] flex flex-col justify-end">
+          {!testSent && (
+            <div className="text-center py-8">
+              <Phone className="w-6 h-6 text-gray-400 mx-auto mb-2" />
+              <p className="text-xs text-gray-500">Click "Send test broadcast" to preview</p>
+            </div>
+          )}
+          {testSent && testConvo.slice(0, testMessages).map((msg, i) => (
+            <div key={i} className={`flex ${msg.from === "agent" ? "justify-start" : "justify-end"}`}>
+              <div className={`max-w-[82%] px-3 py-2 rounded-2xl text-sm shadow-sm whitespace-pre-line leading-snug ${
+                msg.from === "agent" ? "bg-white text-gray-800 rounded-tl-sm" : "bg-[#DCF8C6] text-gray-800 rounded-tr-sm"
+              }`}>
+                {msg.text}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Step5Dashboard() {
+  const [elapsed, setElapsed] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => setElapsed((p) => (p + 1) % 20), 500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const sent = Math.min(8200, Math.floor(elapsed * 430));
+  const opened = Math.min(98, Math.floor(elapsed * 5.2));
+  const replied = Math.min(42, Math.floor(elapsed * 2.2));
+  const revenue = Math.min(12400, Math.floor(elapsed * 650));
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+      <div className="flex items-center justify-between mb-5">
+        <div className="flex items-center gap-2">
+          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Glow Beauty — Campaign Command Center</span>
+        </div>
+        <span className="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">Campaign Live</span>
+      </div>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+        <div className="bg-gray-50 rounded-xl p-3.5 text-center">
+          <Send className="w-4 h-4 text-gray-400 mx-auto mb-1.5" />
+          <p className="text-xl font-bold text-gray-900">{sent.toLocaleString()}</p>
+          <p className="text-[9px] text-gray-400">Messages sent</p>
+        </div>
+        <div className="bg-gray-50 rounded-xl p-3.5 text-center">
+          <Eye className="w-4 h-4 text-blue-500 mx-auto mb-1.5" />
+          <p className="text-xl font-bold text-gray-900">{opened}%</p>
+          <p className="text-[9px] text-gray-400">Open rate</p>
+        </div>
+        <div className="bg-gray-50 rounded-xl p-3.5 text-center">
+          <MessageSquare className="w-4 h-4 text-purple-500 mx-auto mb-1.5" />
+          <p className="text-xl font-bold text-gray-900">{replied}%</p>
+          <p className="text-[9px] text-gray-400">Reply rate</p>
+        </div>
+        <div className="bg-gray-50 rounded-xl p-3.5 text-center">
+          <DollarSign className="w-4 h-4 text-emerald-500 mx-auto mb-1.5" />
+          <p className="text-xl font-bold text-emerald-600">${revenue.toLocaleString()}</p>
+          <p className="text-[9px] text-gray-400">Revenue generated</p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div className="bg-gray-50 rounded-xl p-3">
+          <span className="text-[10px] text-gray-400 uppercase tracking-wider">Campaign performance</span>
+          <div className="mt-2 space-y-1.5">
+            {[
+              { name: "Flash Sale", sent: "8.2k", revenue: "$8,400", status: "Live" },
+              { name: "New Arrivals", sent: "6.1k", revenue: "$3,200", status: "Live" },
+              { name: "Win-back", sent: "2.4k", revenue: "$800", status: "Scheduled" },
+            ].map((c) => (
+              <div key={c.name} className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-900">{c.client}</p>
-                  <p className="text-[10px] text-gray-400">{c.type} · {c.sent} recipients</p>
+                  <span className="text-[10px] font-medium text-gray-800">{c.name}</span>
+                  <span className="text-[9px] text-gray-400 ml-1">· {c.sent} sent</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[10px] font-bold text-emerald-600">{c.revenue}</span>
+                  <span className={`text-[8px] px-1.5 py-0.5 rounded-full font-semibold ${c.status === 'Live' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}`}>{c.status}</span>
                 </div>
               </div>
-              <div className="text-right">
-                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                  c.status === 'Sent' ? 'bg-emerald-100 text-emerald-700' : c.status === 'Scheduled' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'
-                }`}>{c.status}</span>
-                <p className="text-[10px] text-gray-400 mt-1">{c.conversations}</p>
-              </div>
-            </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
-        <span className="text-xs text-gray-400">Campaigns deployed this month</span>
-        <span className="text-lg font-bold text-gray-900">12</span>
+        </div>
+        <div className="bg-gray-50 rounded-xl p-3">
+          <span className="text-[10px] text-gray-400 uppercase tracking-wider">Top converting messages</span>
+          <div className="mt-2 space-y-1.5">
+            {[
+              { msg: "Flash sale 40% off", conv: "18%" },
+              { msg: "New arrivals first access", conv: "12%" },
+              { msg: "Come back + 25% code", conv: "8%" },
+              { msg: "Post-purchase upsell", conv: "6%" },
+            ].map((m) => (
+              <div key={m.msg} className="flex items-center justify-between">
+                <span className="text-[10px] text-gray-700 truncate max-w-[70%]">{m.msg}</span>
+                <span className="text-[10px] font-bold text-gray-900">{m.conv}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
 }
+
+const STAGES = [
+  { num: "01", title: "Who's the client?", subtitle: "Set up client profile and campaign tone." },
+  { num: "02", title: "Teach the agent", subtitle: "Feed it products, promos, and customer data." },
+  { num: "03", title: "Design the campaign", subtitle: "Build message flows with product cards and quick replies." },
+  { num: "04", title: "Connect & go live", subtitle: "Link WhatsApp Business API and test the broadcast." },
+  { num: "05", title: "Your command center", subtitle: "Track opens, replies, and revenue in real time." },
+];
 
 export default function AgencyWhatsAppMarketing() {
+  const [activeStage, setActiveStage] = useState(0);
+
   useEffect(() => { document.title = "WhatsApp Marketing for Agencies | Grunt AI"; }, []);
+
+  useEffect(() => {
+    const timer = setInterval(() => setActiveStage((p) => (p + 1) % 5), 12000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const stageComponents = [
+    <Step1ClientProfile key="s1" />,
+    <Step2TeachAgent key="s2" />,
+    <Step3Playbook key="s3" />,
+    <Step4ConnectGoLive key="s4" />,
+    <Step5Dashboard key="s5" />,
+  ];
 
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
@@ -236,103 +586,39 @@ export default function AgencyWhatsAppMarketing() {
         </div>
       </section>
 
-      <section className="py-12 px-8 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <BuildCampaignMockup />
-            <div className="space-y-5">
-              <div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
-                  Build a campaign for any client
-                  <span className="block text-gray-400 italic mt-1">in under 5 minutes.</span>
-                </h2>
-                <p className="text-gray-600">
-                  Select the client, pick the campaign type, set the audience, and launch. Their customers start receiving personalized WhatsApp messages immediately.
-                </p>
-              </div>
-              <div className="space-y-4">
-                <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2" />
-                  <div>
-                    <p className="font-medium text-gray-900 text-sm">Pick the client and audience</p>
-                    <p className="text-gray-600 text-sm">All customers, repeat buyers, inactive — you choose who gets the message.</p>
-                  </div>
-                </div>
-                <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2" />
-                  <div>
-                    <p className="font-medium text-gray-900 text-sm">Grunt writes the messages</p>
-                    <p className="text-gray-600 text-sm">Personalized to each customer based on purchase history and behavior.</p>
-                  </div>
-                </div>
-                <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2" />
-                  <div>
-                    <p className="font-medium text-gray-900 text-sm">Two-way conversations, not blasts</p>
-                    <p className="text-gray-600 text-sm">Their customers reply, ask questions, and buy — right inside WhatsApp.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="pt-2">
-                <Button onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
-                  Try FREE <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-12 px-8" style={{ backgroundColor: "#f8f6f1" }}>
-        <div className="max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div className="space-y-5 lg:order-1">
-              <div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
-                  Manage every client's campaigns
-                  <span className="block text-gray-400 italic mt-1">from one dashboard.</span>
-                </h2>
-                <p className="text-gray-600">
-                  See which campaigns are live, scheduled, or being built. Track replies and status across all your clients.
-                </p>
-              </div>
-              <div className="space-y-4">
-                <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">1</div>
-                  <div>
-                    <p className="font-medium text-gray-900 text-sm">All clients, one view</p>
-                    <p className="text-gray-600 text-sm">See campaigns across every client — sent, scheduled, and in progress.</p>
-                  </div>
-                </div>
-                <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">2</div>
-                  <div>
-                    <p className="font-medium text-gray-900 text-sm">Results you can show clients</p>
-                    <p className="text-gray-600 text-sm">Open rates, replies, and revenue per campaign. Retention made easy.</p>
-                  </div>
-                </div>
-                <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">3</div>
-                  <div>
-                    <p className="font-medium text-gray-900 text-sm">Scale without extra staff</p>
-                    <p className="text-gray-600 text-sm">Go from 5 clients to 50. Grunt handles the conversations for all of them.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="pt-2">
-                <Button onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
-                  Try FREE <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-            <div className="lg:order-2 min-w-0 overflow-hidden">
-              <ClientCampaignsMockup />
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="py-16 px-8 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex gap-2 mb-8 overflow-x-auto pb-2">
+            {STAGES.map((s, i) => (
+              <button
+                key={s.num}
+                onClick={() => setActiveStage(i)}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-full whitespace-nowrap transition-all text-sm ${
+                  i === activeStage
+                    ? 'bg-gray-900 text-white shadow-sm'
+                    : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                }`}
+              >
+                <span className="font-mono text-xs">{s.num}</span>
+                <span className="font-medium">{s.title}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="mb-6">
+            <h2 className="font-serif text-2xl md:text-3xl text-gray-900">
+              {STAGES[activeStage].title}
+            </h2>
+            <p className="text-gray-500 mt-1">{STAGES[activeStage].subtitle}</p>
+          </div>
+
+          <div className="transition-all duration-500">
+            {stageComponents[activeStage]}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10">
             <h2 className="font-serif text-2xl md:text-3xl text-gray-900">
@@ -340,18 +626,18 @@ export default function AgencyWhatsAppMarketing() {
               <span className="text-gray-400 italic"> We're the infra.</span>
             </h2>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            <div className="bg-gray-50 rounded-2xl border border-gray-100 p-5 text-center">
+          <div className="grid grid-cols-3 gap-4">
+            <div className="bg-white rounded-2xl border border-gray-100 p-5 text-center shadow-sm">
               <Eye className="w-5 h-5 text-gray-400 mx-auto mb-2" />
               <p className="text-2xl font-bold text-gray-900">98%</p>
               <p className="text-xs text-gray-500 mt-1">Open rate</p>
             </div>
-            <div className="bg-gray-50 rounded-2xl border border-gray-100 p-5 text-center">
+            <div className="bg-white rounded-2xl border border-gray-100 p-5 text-center shadow-sm">
               <MessageSquare className="w-5 h-5 text-gray-400 mx-auto mb-2" />
               <p className="text-2xl font-bold text-gray-900">45%</p>
               <p className="text-xs text-gray-500 mt-1">Reply rate</p>
             </div>
-            <div className="bg-gray-50 rounded-2xl border border-gray-100 p-5 text-center">
+            <div className="bg-white rounded-2xl border border-gray-100 p-5 text-center shadow-sm">
               <TrendingUp className="w-5 h-5 text-gray-400 mx-auto mb-2" />
               <p className="text-2xl font-bold text-gray-900">12×</p>
               <p className="text-xs text-gray-500 mt-1">ROI vs email</p>
@@ -360,7 +646,7 @@ export default function AgencyWhatsAppMarketing() {
         </div>
       </section>
 
-      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-20 px-8 bg-white">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
             Start building campaigns for your clients.
