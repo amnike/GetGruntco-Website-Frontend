@@ -108,6 +108,7 @@ import CompareMake from "@/pages/compare/make";
 import CompareN8N from "@/pages/compare/n8n";
 import CompareRespondio from "@/pages/compare/respondio";
 import CompareGoHighLevel from "@/pages/compare/gohighlevel";
+import CompareHotjarClarity from "@/pages/compare/hotjar-clarity";
 import WhyGrunt from "@/pages/why-grunt";
 import HowItWorks from "@/pages/how-it-works";
 import WhatWeSee from "@/pages/what-we-see";
@@ -211,6 +212,7 @@ function Router() {
       <Route path="/compare/n8n" component={CompareN8N} />
       <Route path="/compare/respond-io" component={CompareRespondio} />
       <Route path="/compare/gohighlevel" component={CompareGoHighLevel} />
+      <Route path="/compare/hotjar-clarity" component={CompareHotjarClarity} />
       <Route path="/ad/make-more-sales" component={AdMakeMoreSales} />
       <Route path="/ad/flying-blind" component={AdFlyingBlind} />
       <Route path="/ad/figure-out-why" component={AdFigureOutWhy} />

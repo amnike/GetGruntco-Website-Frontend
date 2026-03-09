@@ -7,6 +7,15 @@ import { ArrowRight } from "lucide-react";
 
 const comparisons = [
   {
+    href: "/compare/hotjar-clarity",
+    name: "Grunt vs Hotjar vs Clarity",
+    logo: (
+      <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-500 text-white font-bold text-xs">
+        H/C
+      </span>
+    ),
+  },
+  {
     href: "/compare/zapier",
     name: "Grunt vs Zapier",
     logo: (
