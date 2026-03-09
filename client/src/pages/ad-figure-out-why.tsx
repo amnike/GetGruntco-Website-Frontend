@@ -188,61 +188,72 @@ export default function AdFigureOutWhy() {
               Same goal: more sales. Very different results.
             </p>
 
-            <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-gray-200 bg-gray-50">
-                    <th className="text-left py-3 px-4 text-xs font-medium text-gray-400 uppercase tracking-wider w-[40%]"></th>
-                    <th className="text-center py-3 px-3 text-xs font-medium text-gray-400 uppercase tracking-wider">
-                      <div className="flex items-center justify-center gap-1.5">
-                        <SiHotjar className="w-3.5 h-3.5 text-orange-500" />
-                        Hotjar
+            {(() => {
+              const rows = [
+                { feature: "Tells you why visitors aren't buying", hotjar: false, clarity: false, grunt: true },
+                { feature: "Shows you exactly what to fix on your page", hotjar: false, clarity: false, grunt: true },
+                { feature: "Fixes problems on your site for you", hotjar: false, clarity: false, grunt: true },
+                { feature: "No developer needed", hotjar: true, clarity: true, grunt: true },
+                { feature: "Helps you increase conversions", hotjar: false, clarity: false, grunt: true },
+                { feature: "Tells you which products to push", hotjar: false, clarity: false, grunt: true },
+              ];
+              return (
+                <>
+                  <div className="hidden md:block overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="border-b border-gray-200 bg-gray-50">
+                          <th className="text-left py-3 px-4 text-xs font-medium text-gray-400 uppercase tracking-wider w-[40%]"></th>
+                          <th className="text-center py-3 px-3 text-xs font-medium text-gray-400 uppercase tracking-wider">
+                            <div className="flex items-center justify-center gap-1.5"><SiHotjar className="w-3.5 h-3.5 text-orange-500" /> Hotjar</div>
+                          </th>
+                          <th className="text-center py-3 px-3 text-xs font-medium text-gray-400 uppercase tracking-wider">
+                            <div className="flex items-center justify-center gap-1.5"><Eye className="w-3.5 h-3.5 text-blue-500" /> Clarity</div>
+                          </th>
+                          <th className="text-center py-3 px-3 text-xs font-medium text-emerald-600 uppercase tracking-wider bg-emerald-50/50">
+                            <div className="flex items-center justify-center gap-1.5 font-semibold">Grunt</div>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {rows.map((row, i) => (
+                          <tr key={i} className={`border-b border-gray-100 last:border-0 ${i % 2 === 0 ? '' : 'bg-gray-50/30'}`}>
+                            <td className="py-3 px-4 text-sm text-gray-700 font-medium">{row.feature}</td>
+                            <td className="py-3 px-3 text-center">{row.hotjar ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" /> : <span className="text-gray-300 text-lg">✕</span>}</td>
+                            <td className="py-3 px-3 text-center">{row.clarity ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" /> : <span className="text-gray-300 text-lg">✕</span>}</td>
+                            <td className="py-3 px-3 text-center bg-emerald-50/30">{row.grunt ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" /> : <span className="text-gray-300 text-lg">✕</span>}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="md:hidden space-y-3">
+                    {rows.map((row, i) => (
+                      <div key={i} className="bg-white rounded-xl border border-gray-200 p-4">
+                        <p className="text-sm text-gray-900 font-semibold mb-3">{row.feature}</p>
+                        <div className="grid grid-cols-3 gap-2">
+                          <div className="flex flex-col items-center gap-1 bg-gray-50 rounded-lg py-2.5">
+                            <SiHotjar className="w-4 h-4 text-orange-500" />
+                            <span className="text-[10px] text-gray-400 font-medium">Hotjar</span>
+                            {row.hotjar ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <span className="text-gray-300 text-sm">✕</span>}
+                          </div>
+                          <div className="flex flex-col items-center gap-1 bg-gray-50 rounded-lg py-2.5">
+                            <Eye className="w-4 h-4 text-blue-500" />
+                            <span className="text-[10px] text-gray-400 font-medium">Clarity</span>
+                            {row.clarity ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <span className="text-gray-300 text-sm">✕</span>}
+                          </div>
+                          <div className="flex flex-col items-center gap-1 bg-emerald-50 rounded-lg py-2.5 border border-emerald-100">
+                            <span className="text-[10px] font-bold text-emerald-700">Grunt</span>
+                            <span className="text-[10px] text-emerald-600">&nbsp;</span>
+                            {row.grunt ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <span className="text-gray-300 text-sm">✕</span>}
+                          </div>
+                        </div>
                       </div>
-                    </th>
-                    <th className="text-center py-3 px-3 text-xs font-medium text-gray-400 uppercase tracking-wider">
-                      <div className="flex items-center justify-center gap-1.5">
-                        <Eye className="w-3.5 h-3.5 text-blue-500" />
-                        Clarity
-                      </div>
-                    </th>
-                    <th className="text-center py-3 px-3 text-xs font-medium text-emerald-600 uppercase tracking-wider bg-emerald-50/50">
-                      <div className="flex items-center justify-center gap-1.5 font-semibold">
-                        Grunt
-                      </div>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    { feature: "Tells you why visitors aren't buying", hotjar: false, clarity: false, grunt: true },
-                    { feature: "Shows you exactly what to fix on your page", hotjar: false, clarity: false, grunt: true },
-                    { feature: "Fixes problems on your site for you", hotjar: false, clarity: false, grunt: true },
-                    { feature: "No developer needed", hotjar: true, clarity: true, grunt: true },
-                    { feature: "Helps you increase conversions", hotjar: false, clarity: false, grunt: true },
-                    { feature: "Tells you which products to push", hotjar: false, clarity: false, grunt: true },
-                  ].map((row, i) => (
-                    <tr key={i} className={`border-b border-gray-100 last:border-0 ${i % 2 === 0 ? '' : 'bg-gray-50/30'}`}>
-                      <td className="py-3 px-4 text-sm text-gray-700 font-medium">{row.feature}</td>
-                      <td className="py-3 px-3 text-center">
-                        {row.hotjar
-                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" />
-                          : <span className="text-gray-300 text-lg">✕</span>}
-                      </td>
-                      <td className="py-3 px-3 text-center">
-                        {row.clarity
-                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" />
-                          : <span className="text-gray-300 text-lg">✕</span>}
-                      </td>
-                      <td className="py-3 px-3 text-center bg-emerald-50/30">
-                        {row.grunt
-                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" />
-                          : <span className="text-gray-300 text-lg">✕</span>}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                    ))}
+                  </div>
+                </>
+              );
+            })()}
 
             <p className="text-sm text-gray-500 text-center mt-6">
               Hotjar and Clarity show you what happened. Grunt tells you why — and fixes it.

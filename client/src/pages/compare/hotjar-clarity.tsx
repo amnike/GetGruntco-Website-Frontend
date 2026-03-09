@@ -139,7 +139,8 @@ export default function CompareHotjarClarity() {
 
           <section className="mb-20">
             <FadeIn>
-              <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+              {/* Desktop table */}
+              <div className="hidden md:block overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-gray-200 bg-gray-50">
@@ -192,6 +193,41 @@ export default function CompareHotjarClarity() {
                     ))}
                   </tbody>
                 </table>
+              </div>
+
+              {/* Mobile cards */}
+              <div className="md:hidden space-y-3">
+                {COMPARISON_ROWS.map((row, i) => (
+                  <div key={i} className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
+                    <div className="flex items-center gap-2.5 mb-3">
+                      <div className="text-gray-400 flex-shrink-0">{row.icon}</div>
+                      <span className="text-sm text-gray-900 font-semibold">{row.outcome}</span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      <div className="flex flex-col items-center gap-1 bg-gray-50 rounded-lg py-2.5 px-2">
+                        <SiHotjar className="w-4 h-4 text-orange-500" />
+                        <span className="text-[10px] text-gray-400 font-medium">Hotjar</span>
+                        {row.hotjar
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                          : <X className="w-4 h-4 text-gray-300" />}
+                      </div>
+                      <div className="flex flex-col items-center gap-1 bg-gray-50 rounded-lg py-2.5 px-2">
+                        <Eye className="w-4 h-4 text-blue-500" />
+                        <span className="text-[10px] text-gray-400 font-medium">Clarity</span>
+                        {row.clarity
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                          : <X className="w-4 h-4 text-gray-300" />}
+                      </div>
+                      <div className="flex flex-col items-center gap-1 bg-emerald-50 rounded-lg py-2.5 px-2 border border-emerald-100">
+                        <img src="/favicon.png" alt="Grunt" className="w-4 h-4" />
+                        <span className="text-[10px] text-emerald-700 font-semibold">Grunt</span>
+                        {row.grunt
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                          : <X className="w-4 h-4 text-gray-300" />}
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             </FadeIn>
           </section>
