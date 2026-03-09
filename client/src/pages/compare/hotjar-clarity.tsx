@@ -72,12 +72,12 @@ const COMPARISON_ROWS = [
     detail: "Hotjar and Clarity stop at showing you data. You still need a developer to make changes. Grunt writes the fix and deploys it to your live store.",
   },
   {
-    outcome: "No developer needed",
+    outcome: "Makes changes without a developer",
     icon: <CheckCircle2 className="w-4 h-4" />,
-    hotjar: true,
-    clarity: true,
+    hotjar: false,
+    clarity: false,
     grunt: true,
-    detail: "All three tools are easy to install. But only Grunt actually makes changes to your store without needing a developer.",
+    detail: "Hotjar and Clarity show you what's wrong, but you still need a developer to fix it. Grunt makes the changes and deploys them for you.",
   },
   {
     outcome: "Tells you which products to push",

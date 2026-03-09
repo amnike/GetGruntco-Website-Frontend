@@ -930,7 +930,7 @@ export default function AdMakeMoreSales() {
                 { feature: "Tells you why visitors aren't buying", hotjar: false, clarity: false, grunt: true },
                 { feature: "Shows you exactly what to fix on your page", hotjar: false, clarity: false, grunt: true },
                 { feature: "Fixes problems on your site for you", hotjar: false, clarity: false, grunt: true },
-                { feature: "No developer needed", hotjar: true, clarity: true, grunt: true },
+                { feature: "Makes changes without a developer", hotjar: false, clarity: false, grunt: true },
                 { feature: "Helps you increase conversions", hotjar: false, clarity: false, grunt: true },
                 { feature: "Tells you which products to push", hotjar: false, clarity: false, grunt: true },
               ];
