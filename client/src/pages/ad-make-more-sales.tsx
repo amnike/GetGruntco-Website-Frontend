@@ -914,53 +914,76 @@ export default function AdMakeMoreSales() {
         </div>
       </section>
 
-      {/* Section 2 - The Difference */}
+      {/* Comparison Table */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-3xl mx-auto">
           <FadeIn>
-            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-              <div className="order-2 md:order-1">
-                <GruntDiagnosisMockup />
-              </div>
-              <div className="order-1 md:order-2">
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3">Other tools show you numbers. Grunt shows you what to fix.</h2>
-                <p className="text-sm text-gray-500 mb-6 leading-relaxed">Grunt was built to help you sell. Not just measure.</p>
-                <div className="space-y-4">
+            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2 text-center">
+              Grunt vs. what you're using now
+            </h2>
+            <p className="text-sm text-gray-500 text-center mb-8">
+              Same goal: more sales. Very different results.
+            </p>
+
+            <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-gray-200 bg-gray-50">
+                    <th className="text-left py-3 px-4 text-xs font-medium text-gray-400 uppercase tracking-wider w-[40%]"></th>
+                    <th className="text-center py-3 px-3 text-xs font-medium text-gray-400 uppercase tracking-wider">
+                      <div className="flex items-center justify-center gap-1.5">
+                        <SiHotjar className="w-3.5 h-3.5 text-orange-500" />
+                        Hotjar
+                      </div>
+                    </th>
+                    <th className="text-center py-3 px-3 text-xs font-medium text-gray-400 uppercase tracking-wider">
+                      <div className="flex items-center justify-center gap-1.5">
+                        <Eye className="w-3.5 h-3.5 text-blue-500" />
+                        Clarity
+                      </div>
+                    </th>
+                    <th className="text-center py-3 px-3 text-xs font-medium text-emerald-600 uppercase tracking-wider bg-emerald-50/50">
+                      <div className="flex items-center justify-center gap-1.5 font-semibold">
+                        Grunt
+                      </div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
                   {[
-                    {
-                      name: "Google Analytics",
-                      logo: <SiGoogleanalytics className="w-4 h-4 text-amber-500" />,
-                      problem: "Counts visitors. Can not tell you why they left without buying.",
-                    },
-                    {
-                      name: "Shopify Analytics",
-                      logo: <SiShopify className="w-4 h-4 text-green-600" />,
-                      problem: "Shows your conversion rate. Does not tell you what is causing it.",
-                    },
-                    {
-                      name: "Hotjar / Lucky Orange",
-                      logo: <SiHotjar className="w-4 h-4 text-orange-500" />,
-                      problem: "Colored blobs and recordings. Watch 50+ to maybe find a pattern.",
-                    },
-                  ].map((tool, i) => (
-                    <div key={i} className="flex items-start gap-3 border-b border-gray-100 pb-3 last:border-0 last:pb-0">
-                      <div className="w-8 h-8 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-center shrink-0 mt-0.5">
-                        {tool.logo}
-                      </div>
-                      <div>
-                        <p className="text-sm font-semibold text-gray-900">{tool.name}</p>
-                        <p className="text-sm text-gray-500">{tool.problem}</p>
-                      </div>
-                    </div>
+                    { feature: "Tells you why visitors aren't buying", hotjar: false, clarity: false, grunt: true },
+                    { feature: "Shows you exactly what to fix on your page", hotjar: false, clarity: false, grunt: true },
+                    { feature: "Fixes problems on your site for you", hotjar: false, clarity: false, grunt: true },
+                    { feature: "No developer needed", hotjar: true, clarity: true, grunt: true },
+                    { feature: "Helps you increase conversions", hotjar: false, clarity: false, grunt: true },
+                    { feature: "Tells you which products to push", hotjar: false, clarity: false, grunt: true },
+                  ].map((row, i) => (
+                    <tr key={i} className={`border-b border-gray-100 last:border-0 ${i % 2 === 0 ? '' : 'bg-gray-50/30'}`}>
+                      <td className="py-3 px-4 text-sm text-gray-700 font-medium">{row.feature}</td>
+                      <td className="py-3 px-3 text-center">
+                        {row.hotjar
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" />
+                          : <span className="text-gray-300 text-lg">✕</span>}
+                      </td>
+                      <td className="py-3 px-3 text-center">
+                        {row.clarity
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" />
+                          : <span className="text-gray-300 text-lg">✕</span>}
+                      </td>
+                      <td className="py-3 px-3 text-center bg-emerald-50/30">
+                        {row.grunt
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" />
+                          : <span className="text-gray-300 text-lg">✕</span>}
+                      </td>
+                    </tr>
                   ))}
-                </div>
-                <div className="mt-4 bg-gray-50 rounded-xl border border-gray-200 p-3 text-center">
-                  <p className="text-sm text-gray-700 font-medium">
-                    These tools measure your store. They do not grow it.
-                  </p>
-                </div>
-              </div>
+                </tbody>
+              </table>
             </div>
+
+            <p className="text-sm text-gray-500 text-center mt-6">
+              Hotjar and Clarity show you what happened. Grunt tells you why — and fixes it.
+            </p>
           </FadeIn>
         </div>
       </section>

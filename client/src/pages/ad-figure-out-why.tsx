@@ -177,58 +177,76 @@ export default function AdFigureOutWhy() {
         </div>
       </section>
 
-      {/* The Problem With Your Current Tools */}
+      {/* Comparison Table */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-[680px] mx-auto">
+        <div className="max-w-3xl mx-auto">
           <FadeIn>
-            <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
-              Why your current tools are not enough
-            </div>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
-              You already have analytics.
+            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2 text-center">
+              Grunt vs. what you're using now
             </h2>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-6">
-              They are just not answering the right question.
-            </h2>
-            <p className="text-base text-gray-600 leading-relaxed mb-7">
-              The question is not "how many people visited my store." You already know that. The question is: <strong className="text-gray-900">why did they leave without buying?</strong> And none of these tools can answer it.
+            <p className="text-sm text-gray-500 text-center mb-8">
+              Same goal: more sales. Very different results.
             </p>
-          </FadeIn>
 
-          <FadeIn delay={40}>
-            <ToolCard
-              name="Google Analytics"
-              icon={<SiGoogleanalytics className="w-4 h-4 text-amber-500" />}
-              tells="How many people visited. Where they came from. How long they stayed. What percentage bounced."
-              cant="Why they bounced. What they were looking at. Whether they were interested or confused. What would have made them buy."
-            />
-          </FadeIn>
-          <FadeIn delay={80}>
-            <ToolCard
-              name="Shopify Analytics"
-              icon={<SiShopify className="w-4 h-4 text-emerald-600" />}
-              tells="Your conversion rate. Your top products. Which traffic sources bring the most sales. Your average order value."
-              cant="Why your conversion rate is low. What is wrong with your product pages. Why people add to cart but do not check out. What is actually turning visitors away."
-            />
-          </FadeIn>
-          <FadeIn delay={120}>
-            <ToolCard
-              name="Heatmaps and Session Recordings"
-              icon={<SiHotjar className="w-4 h-4 text-orange-500" />}
-              tells="Where people clicked. Colored blobs showing scroll depth. Video replays of individual sessions you can watch one by one."
-              cant="Why they clicked there. What the scroll pattern means. You would need to watch hundreds of sessions to spot a pattern. Nobody has time for that. And even then, you are guessing at the meaning."
-            />
-          </FadeIn>
-
-          <FadeIn delay={140}>
-            <div className="rounded-xl bg-gray-50 border border-gray-200 p-5 text-center mt-2">
-              <p className="text-sm font-medium text-gray-900 mb-1">
-                Every one of these tools tells you <em>what</em> happened. None of them tell you <em>why</em>.
-              </p>
-              <p className="text-sm text-gray-400">
-                So you end up guessing. Changing things. Hoping something sticks. That is not a strategy. That is a coin flip.
-              </p>
+            <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-gray-200 bg-gray-50">
+                    <th className="text-left py-3 px-4 text-xs font-medium text-gray-400 uppercase tracking-wider w-[40%]"></th>
+                    <th className="text-center py-3 px-3 text-xs font-medium text-gray-400 uppercase tracking-wider">
+                      <div className="flex items-center justify-center gap-1.5">
+                        <SiHotjar className="w-3.5 h-3.5 text-orange-500" />
+                        Hotjar
+                      </div>
+                    </th>
+                    <th className="text-center py-3 px-3 text-xs font-medium text-gray-400 uppercase tracking-wider">
+                      <div className="flex items-center justify-center gap-1.5">
+                        <Eye className="w-3.5 h-3.5 text-blue-500" />
+                        Clarity
+                      </div>
+                    </th>
+                    <th className="text-center py-3 px-3 text-xs font-medium text-emerald-600 uppercase tracking-wider bg-emerald-50/50">
+                      <div className="flex items-center justify-center gap-1.5 font-semibold">
+                        Grunt
+                      </div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { feature: "Tells you why visitors aren't buying", hotjar: false, clarity: false, grunt: true },
+                    { feature: "Shows you exactly what to fix on your page", hotjar: false, clarity: false, grunt: true },
+                    { feature: "Fixes problems on your site for you", hotjar: false, clarity: false, grunt: true },
+                    { feature: "No developer needed", hotjar: true, clarity: true, grunt: true },
+                    { feature: "Helps you increase conversions", hotjar: false, clarity: false, grunt: true },
+                    { feature: "Tells you which products to push", hotjar: false, clarity: false, grunt: true },
+                  ].map((row, i) => (
+                    <tr key={i} className={`border-b border-gray-100 last:border-0 ${i % 2 === 0 ? '' : 'bg-gray-50/30'}`}>
+                      <td className="py-3 px-4 text-sm text-gray-700 font-medium">{row.feature}</td>
+                      <td className="py-3 px-3 text-center">
+                        {row.hotjar
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" />
+                          : <span className="text-gray-300 text-lg">✕</span>}
+                      </td>
+                      <td className="py-3 px-3 text-center">
+                        {row.clarity
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" />
+                          : <span className="text-gray-300 text-lg">✕</span>}
+                      </td>
+                      <td className="py-3 px-3 text-center bg-emerald-50/30">
+                        {row.grunt
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" />
+                          : <span className="text-gray-300 text-lg">✕</span>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
+
+            <p className="text-sm text-gray-500 text-center mt-6">
+              Hotjar and Clarity show you what happened. Grunt tells you why — and fixes it.
+            </p>
           </FadeIn>
         </div>
       </section>

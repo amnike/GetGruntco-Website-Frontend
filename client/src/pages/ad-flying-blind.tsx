@@ -530,60 +530,75 @@ export default function AdFlyingBlind() {
         </div>
       </section>
 
-      {/* Now tear down the alternatives — from Grunt's world, looking back */}
+      {/* Comparison Table */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           <FadeIn>
-            <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
-              This is not better analytics
-            </div>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
-              Your other tools could never do that.
+            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2 text-center">
+              Grunt vs. what you're using now
             </h2>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-8">
-              Here is why.
-            </h2>
+            <p className="text-sm text-gray-500 text-center mb-8">
+              Same goal: more sales. Very different results.
+            </p>
 
-            <div className="space-y-3 mb-8">
-              {[
-                {
-                  tool: "Google Analytics",
-                  logo: <SiGoogleanalytics className="w-4 h-4 text-amber-500" />,
-                  says: "\"73% bounced.\"",
-                  missing: "But why did they bounce? You paid to get them there. GA cannot tell you what they wanted or why your page did not show it.",
-                },
-                {
-                  tool: "Heatmaps",
-                  logo: <SiHotjar className="w-4 h-4 text-orange-500" />,
-                  says: "\"People clicked here.\"",
-                  missing: "Heatmaps cannot see the visitor who hovered over Add to Cart and pulled away. Those are the buyers you are losing.",
-                },
-                {
-                  tool: "Session Replays",
-                  logo: <Film className="w-4 h-4 text-blue-500" />,
-                  says: "\"Watch this 4-minute recording.\"",
-                  missing: "You would need to watch hundreds of these to spot a pattern. Meanwhile your ads keep running and the same visitors keep leaving.",
-                },
-              ].map((item, i) => (
-                <div key={i} className="rounded-xl border border-gray-200 p-5">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-center">
-                        {item.logo}
+            <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-gray-200 bg-gray-50">
+                    <th className="text-left py-3 px-4 text-xs font-medium text-gray-400 uppercase tracking-wider w-[40%]"></th>
+                    <th className="text-center py-3 px-3 text-xs font-medium text-gray-400 uppercase tracking-wider">
+                      <div className="flex items-center justify-center gap-1.5">
+                        <SiHotjar className="w-3.5 h-3.5 text-orange-500" />
+                        Hotjar
                       </div>
-                      <span className="text-sm font-semibold text-gray-900">{item.tool}</span>
-                    </div>
-                    <span className="text-xs text-gray-400 italic">{item.says}</span>
-                  </div>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    <span className="font-semibold text-gray-900">Why it could not: </span>{item.missing}
-                  </p>
-                </div>
-              ))}
+                    </th>
+                    <th className="text-center py-3 px-3 text-xs font-medium text-gray-400 uppercase tracking-wider">
+                      <div className="flex items-center justify-center gap-1.5">
+                        <Eye className="w-3.5 h-3.5 text-blue-500" />
+                        Clarity
+                      </div>
+                    </th>
+                    <th className="text-center py-3 px-3 text-xs font-medium text-emerald-600 uppercase tracking-wider bg-emerald-50/50">
+                      <div className="flex items-center justify-center gap-1.5 font-semibold">
+                        Grunt
+                      </div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { feature: "Tells you why visitors aren't buying", hotjar: false, clarity: false, grunt: true },
+                    { feature: "Shows you exactly what to fix on your page", hotjar: false, clarity: false, grunt: true },
+                    { feature: "Fixes problems on your site for you", hotjar: false, clarity: false, grunt: true },
+                    { feature: "No developer needed", hotjar: true, clarity: true, grunt: true },
+                    { feature: "Helps you increase conversions", hotjar: false, clarity: false, grunt: true },
+                    { feature: "Tells you which products to push", hotjar: false, clarity: false, grunt: true },
+                  ].map((row, i) => (
+                    <tr key={i} className={`border-b border-gray-100 last:border-0 ${i % 2 === 0 ? '' : 'bg-gray-50/30'}`}>
+                      <td className="py-3 px-4 text-sm text-gray-700 font-medium">{row.feature}</td>
+                      <td className="py-3 px-3 text-center">
+                        {row.hotjar
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" />
+                          : <span className="text-gray-300 text-lg">✕</span>}
+                      </td>
+                      <td className="py-3 px-3 text-center">
+                        {row.clarity
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" />
+                          : <span className="text-gray-300 text-lg">✕</span>}
+                      </td>
+                      <td className="py-3 px-3 text-center bg-emerald-50/30">
+                        {row.grunt
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" />
+                          : <span className="text-gray-300 text-lg">✕</span>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
 
-            <p className="text-base text-gray-500 leading-relaxed text-center">
-              Google Analytics <span className="text-gray-700 font-medium">counts</span> them. Hotjar <span className="text-gray-700 font-medium">films</span> them. Grunt <span className="text-emerald-600 font-semibold">understands</span> them.
+            <p className="text-sm text-gray-500 text-center mt-6">
+              Hotjar and Clarity show you what happened. Grunt tells you why — and fixes it.
             </p>
           </FadeIn>
         </div>
