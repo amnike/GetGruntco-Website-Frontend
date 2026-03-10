@@ -235,6 +235,10 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             <Link href="/tools" className="text-gray-700 hover:text-gray-900 font-medium">
               Free Tools
             </Link>
+
+            <Link href="/blog" className="text-gray-700 hover:text-gray-900 font-medium">
+              Blog
+            </Link>
           </div>
           
           <div className="flex items-center space-x-2 sm:space-x-4">
@@ -392,6 +396,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
 
             <Link href="/tools" className="flex items-center justify-between py-4 border-b border-gray-100" onClick={() => setIsMobileMenuOpen(false)}>
               <span className="text-2xl font-semibold text-gray-900">Free Tools</span>
+              <ChevronRight className="w-5 h-5 text-gray-400" />
+            </Link>
+
+            <Link href="/blog" className="flex items-center justify-between py-4 border-b border-gray-100" onClick={() => setIsMobileMenuOpen(false)}>
+              <span className="text-2xl font-semibold text-gray-900">Blog</span>
               <ChevronRight className="w-5 h-5 text-gray-400" />
             </Link>
 

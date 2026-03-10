@@ -123,6 +123,8 @@ import ProductEducatorJob from "@/pages/careers/product-educator";
 import BusinessDeveloperJob from "@/pages/careers/business-developer";
 import VideoContentCreatorJob from "@/pages/careers/video-content-creator";
 import Contact from "@/pages/contact";
+import BlogIndex from "@/pages/blog/index";
+import BlogBrandStory from "@/pages/blog/what-is-a-brand-story";
 
 function Router() {
   return (
@@ -221,6 +223,8 @@ function Router() {
       <Route path="/careers/business-developer" component={BusinessDeveloperJob} />
       <Route path="/careers/video-content-creator" component={VideoContentCreatorJob} />
       <Route path="/contact" component={Contact} />
+      <Route path="/blog" component={BlogIndex} />
+      <Route path="/blog/what-is-a-brand-story" component={BlogBrandStory} />
       <Route component={NotFound} />
     </Switch>
   );
