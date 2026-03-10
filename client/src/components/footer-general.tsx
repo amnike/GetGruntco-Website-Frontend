@@ -81,6 +81,11 @@ export function FooterGeneral({
                 </Link>
               </li>
               <li>
+                <Link href="/blog" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  Blog
+                </Link>
+              </li>
+              <li>
                 <a
                   href="https://app.getgrunt.co/"
                   className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200"
