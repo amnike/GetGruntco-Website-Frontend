@@ -87,7 +87,7 @@ function FindCustomersMockup() {
       {/* Subtle top bar */}
       <div className="px-3 py-2 flex items-center gap-2 border-b border-gray-100">
         <div className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse flex-shrink-0" />
-        <span className="text-[10px] text-gray-400">800+ businesses near you might be interested in your services</span>
+        <span className="text-[10px] text-gray-400">800+ nearby leads ready for you</span>
       </div>
       {/* Column labels */}
       <div className="grid grid-cols-[1fr_1fr_44px] px-3 pt-2 pb-1">
