@@ -352,8 +352,8 @@ export default function Studio() {
           <div className="grid md:grid-cols-3 gap-4">
             <FadeIn>
               <div className="bg-[#f0eeea] rounded-[20px] p-5 h-full overflow-hidden relative min-h-[260px]">
-                <h3 className="font-semibold text-base text-gray-900 mb-1">Get A Professional Website</h3>
-                <p className="text-gray-500 text-sm mb-3">Built for your business, branded to convert, live in 30 seconds.</p>
+                <h3 className="font-semibold text-base text-gray-900 mb-1">Website + Logo</h3>
+                <p className="text-gray-500 text-sm mb-3">Grunt AI builds your branding, logo, and website — all within seconds.</p>
                 <div className="absolute bottom-0 right-0 w-[85%] translate-y-4 translate-x-4">
                   <img
                     src="/website-preview.png"
