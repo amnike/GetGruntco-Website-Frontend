@@ -244,50 +244,50 @@ function RevenuePlanMockup() {
   }, [loopKey]);
 
   return (
-    <div className="mt-1 rounded-xl bg-white shadow-sm overflow-hidden" style={{ height: 168 }}>
-      <div className="relative w-full h-full p-3 flex flex-col justify-between">
+    <div className="mt-1 rounded-2xl bg-white shadow-sm overflow-hidden" style={{ height: 210 }}>
+      <div className="relative w-full h-full px-4 py-4">
 
-        {/* Top: query bubble — always same position */}
-        <div className="flex justify-end">
-          <div className={`bg-gray-100 rounded-2xl rounded-tr-sm px-3 py-2 text-[11px] text-gray-700 max-w-[85%] transition-opacity duration-300 ${submitted ? "opacity-100" : "opacity-0"}`}>
+        {/* Query bubble — top right */}
+        <div className="flex justify-end mb-3">
+          <div className={`bg-gray-100 rounded-2xl rounded-tr-sm px-3 py-2 text-[12px] text-gray-700 max-w-[80%] transition-opacity duration-300 ${submitted ? "opacity-100" : "opacity-0"}`}>
             {fullQuery}
           </div>
         </div>
 
-        {/* Middle: building plan checklist */}
-        <div className={`transition-opacity duration-300 ${submitted && !showPlan ? "opacity-100" : "opacity-0"} absolute left-3 right-3 top-[42px]`}>
-          <p className="text-[11px] font-semibold text-gray-800 mb-1.5">Building a revenue plan...</p>
-          <div className="w-full h-1 bg-gray-100 rounded-full overflow-hidden">
+        {/* Checklist phase */}
+        <div className={`transition-opacity duration-300 absolute left-4 right-4 top-[60px] ${submitted && !showPlan ? "opacity-100" : "opacity-0"}`}>
+          <p className="text-[12px] font-semibold text-gray-800 mb-2">Building a revenue plan...</p>
+          <div className="w-full h-[3px] bg-gray-100 rounded-full overflow-hidden mb-3">
             <div className="h-full bg-gray-800 rounded-full transition-all duration-75" style={{ width: `${progress}%` }} />
           </div>
-          <div className="mt-2 space-y-1">
+          <div className="space-y-2">
             {checklistItems.map((item, i) => (
-              <div key={i} className={`flex items-center gap-1.5 transition-opacity duration-300 ${checkedItems.includes(i) ? "opacity-100" : "opacity-0"}`}>
-                <div className="w-3 h-3 rounded-full border border-gray-800 bg-gray-800 flex items-center justify-center flex-shrink-0">
-                  <svg width="6" height="4" viewBox="0 0 7 5" fill="none">
-                    <path d="M1 2.5L2.8 4L6 1" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+              <div key={i} className={`flex items-center gap-2 transition-opacity duration-300 ${checkedItems.includes(i) ? "opacity-100" : "opacity-0"}`}>
+                <div className="w-4 h-4 rounded-full bg-gray-800 flex items-center justify-center flex-shrink-0">
+                  <svg width="7" height="5" viewBox="0 0 7 5" fill="none">
+                    <path d="M1 2.5L2.8 4L6 1" stroke="white" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </div>
-                <span className="text-[10px] text-gray-600">{item}</span>
+                <span className="text-[11px] text-gray-600">{item}</span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Middle: plan result */}
-        <div className={`transition-opacity duration-500 ${showPlan ? "opacity-100" : "opacity-0"} absolute left-3 right-3 top-[42px]`}>
-          <p className="text-[11px] text-gray-800 leading-snug">
+        {/* Plan result phase */}
+        <div className={`transition-opacity duration-500 absolute left-4 right-4 top-[60px] ${showPlan ? "opacity-100" : "opacity-0"}`}>
+          <p className="text-[12px] text-gray-700 leading-relaxed">
             Your top competitor targets luxury German cars — your site shows American vehicles.{" "}
             <span className="font-semibold text-gray-900">Target 50 luxury customers @ $200 = $10K in 30 days.</span>
           </p>
         </div>
 
-        {/* Bottom: input box */}
-        <div className={`transition-opacity duration-300 ${!submitted ? "opacity-100" : "opacity-0"} absolute bottom-3 left-3 right-3`}>
-          <div className="flex items-center gap-1.5 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2">
-            <span className="text-[11px] text-gray-700 flex-1 min-h-[16px]">
+        {/* Input box — bottom, fades out on submit */}
+        <div className={`transition-opacity duration-300 absolute bottom-4 left-4 right-4 ${!submitted ? "opacity-100" : "opacity-0"}`}>
+          <div className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2">
+            <span className="text-[11px] text-gray-600 flex-1 min-h-[16px]">
               {typedText}
-              <span className="inline-block w-[1px] h-[11px] bg-gray-700 ml-[1px] align-middle animate-pulse" />
+              <span className="inline-block w-[1px] h-[12px] bg-gray-600 ml-[1px] align-middle animate-pulse" />
             </span>
             <div className="w-5 h-5 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0">
               <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
