@@ -490,7 +490,7 @@ export default function Studio() {
 
             <FadeIn>
               <div className="bg-[#f0eeea] rounded-[20px] p-5 h-full">
-                <h3 className="font-semibold text-base text-gray-900 mb-1">Build Revenue Plan</h3>
+                <h3 className="font-semibold text-base text-gray-900 mb-1">Start Making Money</h3>
                 <p className="text-gray-500 text-sm mb-3">Tell Grunt your goal. Get a step-by-step plan to hit it.</p>
                 <RevenuePlanMockup />
               </div>
