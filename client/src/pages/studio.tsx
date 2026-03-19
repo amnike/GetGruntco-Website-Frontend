@@ -303,6 +303,17 @@ function ResultsMockup() {
   );
 }
 
+const BUSINESS_THUMBS = [
+  { name: "NanaMacs", revenue: "$240,000 Revenue", bg: "linear-gradient(135deg, #c9a96e 0%, #8b6f47 100%)" },
+  { name: "BreakingT", revenue: "$993,686 Revenue", bg: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)" },
+  { name: "Daily Drills", revenue: "$2.2M Revenue", bg: "linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%)" },
+  { name: "Oak + Tonic", revenue: "$20,376 Revenue", bg: "linear-gradient(135deg, #6b4c3b 0%, #3d2b1f 100%)" },
+  { name: "Luxe Detail Co.", revenue: "$12,400 Revenue", bg: "linear-gradient(135deg, #374151 0%, #111827 100%)" },
+  { name: "Verde Bakery", revenue: "$58,200 Revenue", bg: "linear-gradient(135deg, #4a7c59 0%, #2d5a3d 100%)" },
+  { name: "Peak Fitness", revenue: "$34,900 Revenue", bg: "linear-gradient(135deg, #1e3a5f 0%, #0f1f3d 100%)" },
+  { name: "Bloom Floral", revenue: "$19,800 Revenue", bg: "linear-gradient(135deg, #9d6b8a 0%, #6b3f5e 100%)" },
+];
+
 const EXAMPLE_PROMPTS = [
   "I just launched a car detailing business. Build me a website that gets customers.",
   "I run a local bakery. I need a site that takes online orders.",
@@ -349,6 +360,29 @@ function HeroPromptBox() {
         </button>
       </div>
       <p className="text-xs text-gray-400 mt-3 text-center">Free to start · No credit card required</p>
+
+      <div className="mt-8">
+        <p className="text-xs text-gray-400 text-center mb-3">Over 10,000 businesses launched with Grunt</p>
+        <div className="relative overflow-hidden" style={{ maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)" }}>
+          <div className="flex gap-2 animate-marquee whitespace-nowrap">
+            {[...BUSINESS_THUMBS, ...BUSINESS_THUMBS].map((b, i) => (
+              <div key={i} className="inline-flex flex-col items-start bg-white border border-gray-100 rounded-lg overflow-hidden flex-shrink-0 w-28 shadow-sm">
+                <div className="w-full h-14 overflow-hidden">
+                  <div className="w-full h-full" style={{ background: b.bg }}>
+                    <div className="w-full h-full flex items-center justify-center">
+                      <span className="text-[9px] font-semibold text-white/80 px-1 text-center leading-tight">{b.name}</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="px-2 py-1.5">
+                  <p className="text-[10px] font-medium text-gray-800 truncate w-full">{b.name}</p>
+                  <p className="text-[9px] text-emerald-600">{b.revenue}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
