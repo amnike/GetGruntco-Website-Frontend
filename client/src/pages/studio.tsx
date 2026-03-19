@@ -312,8 +312,8 @@ export default function Studio() {
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">Grunt Studio</p>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
-            Launch and grow your business
-            <span className="block text-gray-400 italic">with one prompt</span>
+            The complete AI
+            <span className="block text-gray-400 italic">business builder</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
             Tell Grunt what you're building. It creates your website, optimizes for search, studies your competitors, and fixes everything — automatically.
