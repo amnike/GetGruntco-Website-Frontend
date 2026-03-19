@@ -316,7 +316,7 @@ export default function Studio() {
             <span className="block text-gray-400 italic">business builder</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
-            Tell Grunt what you're building. It creates your website, optimizes for search, studies your competitors, and fixes everything — automatically.
+            Launch a website, get customers, and grow your business faster with AI. Get online in 30 seconds.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
