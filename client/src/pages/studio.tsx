@@ -3,9 +3,9 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect, useRef } from "react";
 import {
-  ArrowRight, ArrowDown, Eye, Brain, Search, TrendingUp, CheckCircle2,
-  AlertTriangle, BarChart3, Code2, Zap, Image, ShoppingCart, Globe,
-  Target, MousePointerClick, Clock, Bot, Sparkles, RefreshCw, Wrench
+  ArrowRight, Search, TrendingUp, CheckCircle2,
+  AlertTriangle, BarChart3, Code2, Image, Globe,
+  Target, Clock, Bot, Sparkles, Wrench
 } from "lucide-react";
 
 function FadeIn({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -25,28 +25,6 @@ function FadeIn({ children, className = "" }: { children: React.ReactNode; class
   );
 }
 
-function StepConnector() {
-  return (
-    <div className="flex justify-center py-6">
-      <div className="flex flex-col items-center gap-1">
-        <div className="w-px h-8 bg-gray-300" />
-        <ArrowDown className="w-4 h-4 text-gray-400" />
-      </div>
-    </div>
-  );
-}
-
-function SceneLabel({ number, label }: { number: number; label: string }) {
-  return (
-    <div className="flex items-center gap-3 mb-4">
-      <div className="w-7 h-7 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold flex-shrink-0">
-        {number}
-      </div>
-      <span className="text-xs font-semibold text-gray-400 uppercase tracking-widest">{label}</span>
-      <div className="flex-1 h-px bg-gray-200" />
-    </div>
-  );
-}
 
 function PromptMockup() {
   const [typed, setTyped] = useState("");
@@ -409,6 +387,38 @@ function ResultsMockup() {
   );
 }
 
+function BentoFeatureList() {
+  const [active, setActive] = useState(0);
+  const features = [
+    { label: "One-prompt setup", desc: "Describe your business in one sentence. Grunt builds the rest." },
+    { label: "Custom branding", desc: "Logo, colors, and imagery matched to your industry — not a template." },
+    { label: "SEO optimized", desc: "Structured data, meta tags, and page speed — built in from day one." },
+    { label: "Competitor-aware", desc: "Grunt studies your top competitors and adjusts your site to win." },
+    { label: "Always improving", desc: "Grunt works while you sleep — fixing, optimizing, and ranking you higher." },
+  ];
+  return (
+    <div className="space-y-1">
+      {features.map((f, i) => (
+        <button
+          key={i}
+          onClick={() => setActive(active === i ? -1 : i)}
+          className="w-full text-left"
+        >
+          <div className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${active === i ? "bg-gray-50" : "hover:bg-gray-50/50"}`}>
+            <span className="text-gray-400 text-lg font-light flex-shrink-0">{active === i ? "×" : "+"}</span>
+            <div>
+              <span className="text-sm font-medium text-gray-900">{f.label}</span>
+              {active === i && (
+                <p className="text-xs text-gray-500 mt-1 animate-in fade-in duration-200">{f.desc}</p>
+              )}
+            </div>
+          </div>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export default function Studio() {
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
@@ -447,100 +457,84 @@ export default function Studio() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 px-4 sm:px-8 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-4">
-              <FadeIn>
-                <SceneLabel number={1} label="You Describe It" />
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-3">
-                  Tell Grunt what you want
-                </h2>
-                <p className="text-gray-600 leading-relaxed mb-6">
-                  One sentence is enough. Grunt understands your business type, creates your service pages, booking forms, imagery, and branding — optimized for the highest conversion rate.
-                </p>
-                <SceneLabel number={2} label="Grunt Builds It" />
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-3">
-                  30 seconds. Full website.
-                </h2>
-                <p className="text-gray-600 leading-relaxed">
-                  A beautifully designed, SEO-optimized website with full branding — ready to launch. Not a template. Built specifically for your business.
-                </p>
-              </FadeIn>
+      <section className="py-12 sm:py-20 px-4 sm:px-8">
+        <div className="max-w-6xl mx-auto space-y-5">
+
+          <FadeIn>
+            <div className="bg-white rounded-3xl overflow-hidden">
+              <div className="grid lg:grid-cols-12">
+                <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10">
+                  <PromptMockup />
+                </div>
+                <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-gray-100">
+                  <BentoFeatureList />
+                </div>
+              </div>
             </div>
-            <div className="lg:col-span-8">
-              <FadeIn>
-                <PromptMockup />
-              </FadeIn>
-              <div className="mt-6">
-                <FadeIn>
+          </FadeIn>
+
+          <FadeIn>
+            <div className="bg-white rounded-3xl overflow-hidden">
+              <div className="grid lg:grid-cols-12">
+                <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10">
                   <WebsiteBuildMockup />
-                </FadeIn>
+                </div>
+                <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-end border-t lg:border-t-0 lg:border-l border-gray-100">
+                  <h3 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
+                    30 seconds. Full website.
+                  </h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">
+                    A beautifully designed, SEO-optimized website with full branding — ready to launch. Not a template. Built specifically for your business.
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </FadeIn>
 
-      <StepConnector />
+          <div className="grid md:grid-cols-3 gap-5">
+            <FadeIn>
+              <div className="bg-white rounded-3xl p-5 sm:p-6 h-full flex flex-col">
+                <div className="flex-1 mb-5">
+                  <CompetitorAnalysisMockup />
+                </div>
+                <div>
+                  <h3 className="font-serif text-lg text-gray-900 font-semibold mb-1">Competitor intelligence</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">
+                    Analyzes your top competitors and fixes your site automatically.
+                  </p>
+                </div>
+              </div>
+            </FadeIn>
 
-      <section className="py-12 sm:py-16 px-4 sm:px-8">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-8 lg:order-1 order-2">
-              <FadeIn>
-                <CompetitorAnalysisMockup />
-              </FadeIn>
-              <div className="mt-6">
-                <FadeIn>
+            <FadeIn>
+              <div className="bg-white rounded-3xl p-5 sm:p-6 h-full flex flex-col">
+                <div className="flex-1 mb-5">
                   <SEOFixMockup />
-                </FadeIn>
+                </div>
+                <div>
+                  <h3 className="font-serif text-lg text-gray-900 font-semibold mb-1">Works while you sleep</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">
+                    2 AM — Grunt finds SEO problems and fixes them. You wake up ranked #1.
+                  </p>
+                </div>
               </div>
-            </div>
-            <div className="lg:col-span-4 lg:order-2 order-1">
-              <FadeIn>
-                <SceneLabel number={3} label="Competitor Intelligence" />
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-3">
-                  It studies your competition
-                </h2>
-                <p className="text-gray-600 leading-relaxed mb-6">
-                  Grunt analyzes your top competitors — their pricing, imagery, reviews, and positioning. When it finds a gap, it fixes your site automatically. No guesswork. Just data.
-                </p>
-                <SceneLabel number={4} label="Works While You Sleep" />
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-3">
-                  2 AM. Grunt finds a problem.
-                </h2>
-                <p className="text-gray-600 leading-relaxed">
-                  Your competitors are showing up in search results — and you're not. Grunt adds the right code, optimizes your pages, and one week later you're ranked #1. All while you were asleep.
-                </p>
-              </FadeIn>
-            </div>
-          </div>
-        </div>
-      </section>
+            </FadeIn>
 
-      <StepConnector />
-
-      <section className="py-12 sm:py-16 px-4 sm:px-8 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-4">
-              <FadeIn>
-                <SceneLabel number={5} label="The Result" />
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-3">
-                  From zero to revenue
-                </h2>
-                <p className="text-gray-600 leading-relaxed">
-                  A live website. Paying customers. Top search ranking. Competitor-aware imagery. All from a single prompt. This is what Grunt Studio does.
-                </p>
-              </FadeIn>
-            </div>
-            <div className="lg:col-span-8">
-              <FadeIn>
-                <ResultsMockup />
-              </FadeIn>
-            </div>
+            <FadeIn>
+              <div className="bg-white rounded-3xl p-5 sm:p-6 h-full flex flex-col">
+                <div className="flex-1 mb-5">
+                  <ResultsMockup />
+                </div>
+                <div>
+                  <h3 className="font-serif text-lg text-gray-900 font-semibold mb-1">From zero to revenue</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">
+                    A live website. Paying customers. Top search ranking. All from one prompt.
+                  </p>
+                </div>
+              </div>
+            </FadeIn>
           </div>
+
         </div>
       </section>
 
