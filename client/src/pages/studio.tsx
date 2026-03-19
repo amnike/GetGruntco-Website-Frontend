@@ -456,32 +456,9 @@ export default function Studio() {
                 <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-3">
                   Tell Grunt what you want
                 </h2>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-gray-600 leading-relaxed mb-6">
                   One sentence is enough. Grunt understands your business type, creates your service pages, booking forms, imagery, and branding — optimized for the highest conversion rate.
                 </p>
-              </FadeIn>
-            </div>
-            <div className="lg:col-span-8">
-              <FadeIn>
-                <PromptMockup />
-              </FadeIn>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <StepConnector />
-
-      <section className="py-12 sm:py-16 px-4 sm:px-8">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-8 lg:order-1 order-2">
-              <FadeIn>
-                <WebsiteBuildMockup />
-              </FadeIn>
-            </div>
-            <div className="lg:col-span-4 lg:order-2 order-1">
-              <FadeIn>
                 <SceneLabel number={2} label="Grunt Builds It" />
                 <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-3">
                   30 seconds. Full website.
@@ -491,30 +468,15 @@ export default function Studio() {
                 </p>
               </FadeIn>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <StepConnector />
-
-      <section className="py-12 sm:py-16 px-4 sm:px-8 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-4">
-              <FadeIn>
-                <SceneLabel number={3} label="Competitor Intelligence" />
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-3">
-                  It studies your competition
-                </h2>
-                <p className="text-gray-600 leading-relaxed">
-                  Grunt analyzes your top competitors — their pricing, imagery, reviews, and positioning. When it finds a gap, it fixes your site automatically. No guesswork. Just data.
-                </p>
-              </FadeIn>
-            </div>
             <div className="lg:col-span-8">
               <FadeIn>
-                <CompetitorAnalysisMockup />
+                <PromptMockup />
               </FadeIn>
+              <div className="mt-6">
+                <FadeIn>
+                  <WebsiteBuildMockup />
+                </FadeIn>
+              </div>
             </div>
           </div>
         </div>
@@ -527,11 +489,23 @@ export default function Studio() {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-8 lg:order-1 order-2">
               <FadeIn>
-                <SEOFixMockup />
+                <CompetitorAnalysisMockup />
               </FadeIn>
+              <div className="mt-6">
+                <FadeIn>
+                  <SEOFixMockup />
+                </FadeIn>
+              </div>
             </div>
             <div className="lg:col-span-4 lg:order-2 order-1">
               <FadeIn>
+                <SceneLabel number={3} label="Competitor Intelligence" />
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-3">
+                  It studies your competition
+                </h2>
+                <p className="text-gray-600 leading-relaxed mb-6">
+                  Grunt analyzes your top competitors — their pricing, imagery, reviews, and positioning. When it finds a gap, it fixes your site automatically. No guesswork. Just data.
+                </p>
                 <SceneLabel number={4} label="Works While You Sleep" />
                 <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-3">
                   2 AM. Grunt finds a problem.
