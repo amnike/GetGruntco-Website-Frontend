@@ -583,6 +583,10 @@ export default function Studio() {
                   q: "I need more than just a website for my business. Can Grunt help?",
                   a: "Absolutely. Grunt is designed as a complete business builder, not just a website tool. Beyond creating your site in seconds, you get integrated CRM, invoicing, marketing automation, AI assistance, and everything else you need to run your business from one platform.",
                 },
+                {
+                  q: "How does Grunt help me run my business day-to-day?",
+                  a: "Grunt goes far beyond building your website. It helps you write marketing content, respond to customer inquiries, automate repetitive tasks, optimize your SEO, generate invoices, and provides business insights - acting as your always-available business assistant.",
+                },
               ].map((item, i) => (
                 <AccordionItem key={i} value={`item-${i}`} className="border border-gray-100 rounded-2xl px-5 data-[state=open]:bg-gray-50 transition-colors">
                   <AccordionTrigger className="text-left text-base font-medium text-gray-900 py-4 hover:no-underline">
