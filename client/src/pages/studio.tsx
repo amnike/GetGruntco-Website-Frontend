@@ -387,42 +387,6 @@ function ResultsMockup() {
   );
 }
 
-function BentoFeatureList() {
-  const [active, setActive] = useState(0);
-  const features = [
-    { label: "One-prompt setup", desc: "Describe your business in one sentence. Grunt builds everything else." },
-    { label: "Custom branding", desc: "Logo, colors, and imagery matched to your industry — not a template." },
-    { label: "SEO optimized", desc: "Structured data, meta tags, and page speed — built in from day one." },
-    { label: "Competitor-aware", desc: "Grunt studies your top competitors and adjusts your site to win." },
-    { label: "Always improving", desc: "Grunt works while you sleep — fixing, optimizing, and ranking you higher." },
-  ];
-  return (
-    <div className="space-y-2">
-      {features.map((f, i) => {
-        const isActive = active === i;
-        return (
-          <button
-            key={i}
-            onClick={() => setActive(isActive ? -1 : i)}
-            className="w-full text-left group"
-          >
-            <div className="flex items-start gap-3">
-              <span className="w-6 h-6 rounded-md border border-gray-200 bg-white flex items-center justify-center text-gray-400 text-sm flex-shrink-0 mt-0.5 group-hover:border-gray-300 transition-colors">
-                {isActive ? "×" : "+"}
-              </span>
-              <div className="flex-1 min-w-0">
-                <span className="text-sm font-medium text-gray-900">{f.label}</span>
-                {isActive && (
-                  <p className="text-xs text-gray-500 mt-1.5 leading-relaxed animate-in fade-in duration-200">{f.desc}</p>
-                )}
-              </div>
-            </div>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
 
 export default function Studio() {
   return (
@@ -443,76 +407,65 @@ export default function Studio() {
       <section className="py-8 sm:py-12 px-4 sm:px-8">
         <div className="max-w-6xl mx-auto space-y-4">
 
-          <FadeIn>
-            <div className="bg-[#f0eeea] rounded-[20px] overflow-hidden">
-              <div className="grid lg:grid-cols-12">
-                <div className="lg:col-span-7 p-5 sm:p-7">
+          <div className="grid lg:grid-cols-2 gap-4">
+            <FadeIn>
+              <div className="bg-[#f0eeea] rounded-[20px] p-6 sm:p-8 h-full flex flex-col">
+                <div className="mb-5">
+                  <h3 className="font-semibold text-base text-gray-900 mb-1">Tell it what you're building</h3>
+                  <p className="text-gray-500 text-sm">One sentence. Grunt handles the rest.</p>
+                </div>
+                <div className="flex-1">
                   <PromptMockup />
                 </div>
-                <div className="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-center">
-                  <BentoFeatureList />
-                </div>
               </div>
-            </div>
-          </FadeIn>
+            </FadeIn>
 
-          <FadeIn>
-            <div className="bg-[#f0eeea] rounded-[20px] overflow-hidden">
-              <div className="grid lg:grid-cols-12">
-                <div className="lg:col-span-8 p-5 sm:p-7">
+            <FadeIn>
+              <div className="bg-[#f0eeea] rounded-[20px] p-6 sm:p-8 h-full flex flex-col">
+                <div className="mb-5">
+                  <h3 className="font-semibold text-base text-gray-900 mb-1">30 seconds. Full website.</h3>
+                  <p className="text-gray-500 text-sm">SEO-optimized, branded, ready to launch. Not a template.</p>
+                </div>
+                <div className="flex-1">
                   <WebsiteBuildMockup />
                 </div>
-                <div className="lg:col-span-4 p-5 sm:p-7 flex flex-col justify-end">
-                  <h3 className="font-semibold text-base text-gray-900 mb-1">
-                    30 seconds. Full website.
-                  </h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">
-                    A beautifully designed, SEO-optimized website — not a template. Built specifically for your business.
-                  </p>
-                </div>
               </div>
-            </div>
-          </FadeIn>
+            </FadeIn>
+          </div>
 
           <div className="grid md:grid-cols-3 gap-4">
             <FadeIn>
-              <div className="bg-[#f0eeea] rounded-[20px] h-full flex flex-col overflow-hidden">
-                <div className="flex-1 p-5 sm:p-6 pb-0">
+              <div className="bg-[#f0eeea] rounded-[20px] p-5 sm:p-6 h-full flex flex-col">
+                <div className="mb-4">
+                  <h3 className="font-semibold text-base text-gray-900 mb-1">Competitor intelligence</h3>
+                  <p className="text-gray-500 text-sm">Scans your rivals. Fixes your site to win.</p>
+                </div>
+                <div className="flex-1">
                   <CompetitorAnalysisMockup />
                 </div>
-                <div className="p-5 sm:p-6 pt-4">
-                  <h3 className="font-semibold text-base text-gray-900 mb-1">Competitor intelligence</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">
-                    Analyzes your top competitors and fixes your site automatically.
-                  </p>
-                </div>
               </div>
             </FadeIn>
 
             <FadeIn>
-              <div className="bg-[#f0eeea] rounded-[20px] h-full flex flex-col overflow-hidden">
-                <div className="flex-1 p-5 sm:p-6 pb-0">
+              <div className="bg-[#f0eeea] rounded-[20px] p-5 sm:p-6 h-full flex flex-col">
+                <div className="mb-4">
+                  <h3 className="font-semibold text-base text-gray-900 mb-1">Works while you sleep</h3>
+                  <p className="text-gray-500 text-sm">2 AM — finds SEO problems, fixes them. You wake up ranked #1.</p>
+                </div>
+                <div className="flex-1">
                   <SEOFixMockup />
                 </div>
-                <div className="p-5 sm:p-6 pt-4">
-                  <h3 className="font-semibold text-base text-gray-900 mb-1">Works while you sleep</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">
-                    2 AM — Grunt finds SEO problems and fixes them. You wake up ranked #1.
-                  </p>
-                </div>
               </div>
             </FadeIn>
 
             <FadeIn>
-              <div className="bg-[#f0eeea] rounded-[20px] h-full flex flex-col overflow-hidden">
-                <div className="flex-1 p-5 sm:p-6 pb-0">
-                  <ResultsMockup />
-                </div>
-                <div className="p-5 sm:p-6 pt-4">
+              <div className="bg-[#f0eeea] rounded-[20px] p-5 sm:p-6 h-full flex flex-col">
+                <div className="mb-4">
                   <h3 className="font-semibold text-base text-gray-900 mb-1">From zero to revenue</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">
-                    A live website. Paying customers. Top search ranking. All from one prompt.
-                  </p>
+                  <p className="text-gray-500 text-sm">Website, customers, #1 ranking. All from one prompt.</p>
+                </div>
+                <div className="flex-1">
+                  <ResultsMockup />
                 </div>
               </div>
             </FadeIn>
