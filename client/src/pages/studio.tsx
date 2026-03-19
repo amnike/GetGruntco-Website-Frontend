@@ -308,14 +308,34 @@ export default function Studio() {
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
       <Navbar />
 
-      <section className="pt-32 pb-6 px-4 sm:px-8">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn>
-            <p className="text-sm font-medium text-emerald-700 mb-4">All-in-one platform</p>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-[1.1] mb-0 max-w-lg">
-              Launch and grow your business
-            </h1>
-          </FadeIn>
+      <section className="pt-32 pb-16 px-8">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">Grunt Studio</p>
+          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+            Launch and grow your business
+            <span className="block text-gray-400 italic">with one prompt</span>
+          </h1>
+          <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+            Tell Grunt what you're building. It creates your website, optimizes for search, studies your competitors, and fixes everything — automatically.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button
+              size="lg"
+              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+            >
+              Start Building — Free
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              onClick={() => window.location.href = 'https://calendly.com/nick-getgrunt/schedule-demo'}
+              className="border-gray-300 text-gray-700 rounded-full px-8 bg-white"
+            >
+              Book a Demo
+            </Button>
+          </div>
         </div>
       </section>
 
