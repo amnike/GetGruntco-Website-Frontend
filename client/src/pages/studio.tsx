@@ -197,13 +197,6 @@ function RevenuePlanMockup() {
     "Drafting 30-day action plan",
   ];
 
-  const planLines = [
-    { color: "text-amber-600 bg-amber-50", label: "Gap found", text: "Your top competitor 'Prestige Auto Spa' targets luxury German cars — your site shows American vehicles." },
-    { color: "text-emerald-700 bg-emerald-50", label: "The math", text: "50 luxury details × $200 = $10,000. One campaign. 30 days." },
-    { color: "text-blue-700 bg-blue-50", label: "Action", text: "Launch Google Ads for 'luxury car detailing [city]' — avg. CPC $2.40, est. 180 clicks/week." },
-    { color: "text-purple-700 bg-purple-50", label: "Quick win", text: "Add a 'German & European specialist' banner. Conversions typically jump 34% within 7 days." },
-  ];
-
   useEffect(() => {
     setTypedText("");
     setSubmitted(false);
@@ -285,15 +278,10 @@ function RevenuePlanMockup() {
 
       {showPlan && (
         <div className="bg-white rounded-2xl rounded-tl-sm px-3 py-2.5 shadow-sm">
-          <p className="text-[11px] font-bold text-gray-900 mb-2">Here's how you make $10K in 30 days 👇</p>
-          <div className="space-y-1.5">
-            {planLines.map((line, i) => (
-              <div key={i} className={`rounded-lg px-2 py-1.5 ${line.color.split(" ")[1]}`}>
-                <span className={`text-[9px] font-bold uppercase tracking-wide ${line.color.split(" ")[0]} block mb-0.5`}>{line.label}</span>
-                <p className="text-[10px] text-gray-700 leading-snug">{line.text}</p>
-              </div>
-            ))}
-          </div>
+          <p className="text-[11px] text-gray-800 leading-snug">
+            Your top competitor targets luxury German cars — your site shows American vehicles.{" "}
+            <span className="font-semibold text-gray-900">Target 50 luxury customers @ $200 = $10K in 30 days.</span>
+          </p>
         </div>
       )}
 
