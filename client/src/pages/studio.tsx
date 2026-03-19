@@ -183,10 +183,12 @@ function ResultsMockup() {
 
 function RevenuePlanMockup() {
   const [loopKey, setLoopKey] = useState(0);
-  const [step, setStep] = useState(0);
+  const [typedText, setTypedText] = useState("");
+  const [submitted, setSubmitted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [checkedItems, setCheckedItems] = useState<number[]>([]);
 
+  const fullQuery = "How do I make $10K in 30 days?";
   const items = [
     "Researching your market",
     "Identifying customer channels",
@@ -195,46 +197,68 @@ function RevenuePlanMockup() {
   ];
 
   useEffect(() => {
-    setStep(0);
+    setTypedText("");
+    setSubmitted(false);
     setProgress(0);
     setCheckedItems([]);
 
     const timers: ReturnType<typeof setTimeout>[] = [];
+    let progInterval: ReturnType<typeof setInterval> | null = null;
 
-    timers.push(setTimeout(() => setStep(1), 600));
-    timers.push(setTimeout(() => setStep(2), 1200));
+    // Type each character with 55ms delay
+    for (let i = 0; i < fullQuery.length; i++) {
+      timers.push(setTimeout(() => {
+        setTypedText(fullQuery.slice(0, i + 1));
+      }, 400 + i * 55));
+    }
 
-    let prog = 0;
-    const progInterval = setInterval(() => {
-      prog += 4;
-      setProgress(Math.min(prog, 100));
-      if (prog >= 100) clearInterval(progInterval);
-    }, 80);
+    const submitAt = 400 + fullQuery.length * 55 + 400;
 
+    // Submit
+    timers.push(setTimeout(() => setSubmitted(true), submitAt));
+
+    // Start progress bar
+    timers.push(setTimeout(() => {
+      let prog = 0;
+      progInterval = setInterval(() => {
+        prog += 3;
+        setProgress(Math.min(prog, 100));
+        if (prog >= 100 && progInterval) clearInterval(progInterval);
+      }, 60);
+    }, submitAt + 300));
+
+    // Checklist items appear
     items.forEach((_, i) => {
       timers.push(setTimeout(() => {
         setCheckedItems((prev) => [...prev, i]);
-      }, 1800 + i * 700));
+      }, submitAt + 800 + i * 650));
     });
 
+    // Loop restart
+    const loopAt = submitAt + 800 + items.length * 650 + 2000;
     timers.push(setTimeout(() => {
       setLoopKey((k) => k + 1);
-    }, 9000));
+    }, loopAt));
 
     return () => {
       timers.forEach(clearTimeout);
-      clearInterval(progInterval);
+      if (progInterval) clearInterval(progInterval);
     };
   }, [loopKey]);
 
   return (
-    <div className="space-y-2 mt-1">
-      <div className="flex justify-end">
-        <div className="bg-white rounded-2xl rounded-tr-sm px-3 py-2 text-[11px] text-gray-700 shadow-sm max-w-[85%]">
-          How do I make $10K in 30 days?
+    <div className="flex flex-col gap-2 mt-1">
+      {/* Submitted bubble */}
+      {submitted && (
+        <div className="flex justify-end">
+          <div className="bg-white rounded-2xl rounded-tr-sm px-3 py-2 text-[11px] text-gray-700 shadow-sm max-w-[85%]">
+            {fullQuery}
+          </div>
         </div>
-      </div>
-      {step >= 1 && (
+      )}
+
+      {/* Plan building response */}
+      {submitted && (
         <div className="bg-white rounded-2xl rounded-tl-sm px-3 py-2.5 shadow-sm">
           <p className="text-[11px] font-semibold text-gray-800 mb-1.5">Building a revenue plan...</p>
           <div className="w-full h-1 bg-gray-100 rounded-full overflow-hidden">
@@ -243,26 +267,35 @@ function RevenuePlanMockup() {
               style={{ width: `${progress}%` }}
             />
           </div>
-          {step >= 2 && checkedItems.length > 0 && (
+          {checkedItems.length > 0 && (
             <div className="mt-2 space-y-1.5">
               {items.map((item, i) => (
-                <div key={i} className="flex items-center gap-1.5">
-                  <div className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
-                    checkedItems.includes(i)
-                      ? "border-gray-800 bg-gray-800"
-                      : "border-gray-300"
-                  }`}>
-                    {checkedItems.includes(i) && (
-                      <svg width="7" height="5" viewBox="0 0 7 5" fill="none">
-                        <path d="M1 2.5L2.8 4L6 1" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    )}
+                <div key={i} className={`flex items-center gap-1.5 transition-opacity duration-300 ${checkedItems.includes(i) ? "opacity-100" : "opacity-0"}`}>
+                  <div className="w-3.5 h-3.5 rounded-full border border-gray-800 bg-gray-800 flex items-center justify-center flex-shrink-0">
+                    <svg width="7" height="5" viewBox="0 0 7 5" fill="none">
+                      <path d="M1 2.5L2.8 4L6 1" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
                   </div>
                   <span className="text-[10px] text-gray-600">{item}</span>
                 </div>
               ))}
             </div>
           )}
+        </div>
+      )}
+
+      {/* Input box — hidden after submit */}
+      {!submitted && (
+        <div className="flex items-center gap-1.5 bg-white rounded-xl px-3 py-2 shadow-sm border border-gray-100 mt-1">
+          <span className="text-[11px] text-gray-700 flex-1 min-h-[16px]">
+            {typedText}
+            <span className="inline-block w-[1px] h-[11px] bg-gray-700 ml-[1px] align-middle animate-pulse" />
+          </span>
+          <div className="w-5 h-5 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+              <path d="M4 7V1M4 1L1.5 3.5M4 1L6.5 3.5" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
         </div>
       )}
     </div>
