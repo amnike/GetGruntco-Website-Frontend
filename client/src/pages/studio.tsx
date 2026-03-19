@@ -413,6 +413,12 @@ export default function Studio() {
 
       <section className="py-8 sm:py-12 px-4 sm:px-8 bg-white">
         <div className="max-w-6xl mx-auto space-y-4">
+          <div className="pb-4">
+            <p className="text-sm font-medium text-emerald-700 mb-2">All-in-one platform</p>
+            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-gray-900 leading-tight">
+              Launch and grow<br className="hidden sm:block" /> your business
+            </h2>
+          </div>
 
           <FadeIn>
             <div className="bg-[#f0eeea] rounded-[20px] p-5 sm:p-7">
