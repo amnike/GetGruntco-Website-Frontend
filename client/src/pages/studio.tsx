@@ -394,7 +394,11 @@ export default function Studio() {
 
       <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">Grunt Studio</p>
+          <div className="mb-6 flex justify-center">
+            <div className="border-2 border-red-500 text-red-600 px-4 py-2 rounded font-medium text-sm uppercase tracking-wide">
+              Grunt Studio
+            </div>
+          </div>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             The complete AI
             <span className="block text-gray-400 italic">business builder</span>
