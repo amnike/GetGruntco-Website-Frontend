@@ -181,6 +181,94 @@ function ResultsMockup() {
   );
 }
 
+function RevenuePlanMockup() {
+  const [loopKey, setLoopKey] = useState(0);
+  const [step, setStep] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [checkedItems, setCheckedItems] = useState<number[]>([]);
+
+  const items = [
+    "Researching your market",
+    "Identifying customer channels",
+    "Building competitor analysis",
+    "Drafting 30-day action plan",
+  ];
+
+  useEffect(() => {
+    setStep(0);
+    setProgress(0);
+    setCheckedItems([]);
+
+    const timers: ReturnType<typeof setTimeout>[] = [];
+
+    timers.push(setTimeout(() => setStep(1), 600));
+    timers.push(setTimeout(() => setStep(2), 1200));
+
+    let prog = 0;
+    const progInterval = setInterval(() => {
+      prog += 4;
+      setProgress(Math.min(prog, 100));
+      if (prog >= 100) clearInterval(progInterval);
+    }, 80);
+
+    items.forEach((_, i) => {
+      timers.push(setTimeout(() => {
+        setCheckedItems((prev) => [...prev, i]);
+      }, 1800 + i * 700));
+    });
+
+    timers.push(setTimeout(() => {
+      setLoopKey((k) => k + 1);
+    }, 9000));
+
+    return () => {
+      timers.forEach(clearTimeout);
+      clearInterval(progInterval);
+    };
+  }, [loopKey]);
+
+  return (
+    <div className="space-y-2 mt-1">
+      <div className="flex justify-end">
+        <div className="bg-white rounded-2xl rounded-tr-sm px-3 py-2 text-[11px] text-gray-700 shadow-sm max-w-[85%]">
+          How do I make $10K in 30 days?
+        </div>
+      </div>
+      {step >= 1 && (
+        <div className="bg-white rounded-2xl rounded-tl-sm px-3 py-2.5 shadow-sm">
+          <p className="text-[11px] font-semibold text-gray-800 mb-1.5">Building a revenue plan...</p>
+          <div className="w-full h-1 bg-gray-100 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-gray-800 rounded-full transition-all duration-75"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          {step >= 2 && checkedItems.length > 0 && (
+            <div className="mt-2 space-y-1.5">
+              {items.map((item, i) => (
+                <div key={i} className="flex items-center gap-1.5">
+                  <div className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
+                    checkedItems.includes(i)
+                      ? "border-gray-800 bg-gray-800"
+                      : "border-gray-300"
+                  }`}>
+                    {checkedItems.includes(i) && (
+                      <svg width="7" height="5" viewBox="0 0 7 5" fill="none">
+                        <path d="M1 2.5L2.8 4L6 1" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    )}
+                  </div>
+                  <span className="text-[10px] text-gray-600">{item}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function BentoPromptInput() {
   const [value, setValue] = useState("");
   const placeholders = [
@@ -375,9 +463,9 @@ export default function Studio() {
 
             <FadeIn>
               <div className="bg-[#f0eeea] rounded-[20px] p-5 h-full">
-                <h3 className="font-semibold text-base text-gray-900 mb-1">From zero to revenue</h3>
-                <p className="text-gray-500 text-sm mb-3">Website, customers, #1 ranking. One prompt.</p>
-                <ResultsMockup />
+                <h3 className="font-semibold text-base text-gray-900 mb-1">Build Revenue Plan</h3>
+                <p className="text-gray-500 text-sm mb-3">Tell Grunt your goal. Get a step-by-step plan to hit it.</p>
+                <RevenuePlanMockup />
               </div>
             </FadeIn>
           </div>
