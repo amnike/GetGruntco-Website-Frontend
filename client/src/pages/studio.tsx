@@ -275,11 +275,20 @@ function RevenuePlanMockup() {
         </div>
 
         {/* Plan result phase */}
-        <div className={`transition-opacity duration-500 absolute left-4 right-4 top-[60px] ${showPlan ? "opacity-100" : "opacity-0"}`}>
-          <p className="text-[12px] text-gray-700 leading-relaxed">
-            Your top competitor targets luxury German cars — your site shows American vehicles.{" "}
-            <span className="font-semibold text-gray-900">Target 50 luxury customers @ $200 = $10K in 30 days.</span>
-          </p>
+        <div className={`transition-opacity duration-500 absolute left-4 right-4 top-[58px] ${showPlan ? "opacity-100" : "opacity-0"}`}>
+          <div className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 mb-2">
+            <p className="text-[10px] font-bold text-amber-700 uppercase tracking-wide mb-0.5">Gap detected</p>
+            <p className="text-[11px] text-amber-900 leading-snug">Your competitor targets luxury German cars — your site shows American vehicles.</p>
+          </div>
+          <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 flex items-center justify-between">
+            <div>
+              <p className="text-[10px] font-bold text-emerald-700 uppercase tracking-wide mb-0.5">Your plan</p>
+              <p className="text-[11px] font-semibold text-emerald-900">50 customers × $200 = $10K</p>
+            </div>
+            <div className="bg-emerald-600 text-white text-[10px] font-semibold rounded-lg px-2.5 py-1.5 whitespace-nowrap">
+              Launch →
+            </div>
+          </div>
         </div>
 
         {/* Input box — bottom, fades out on submit */}
