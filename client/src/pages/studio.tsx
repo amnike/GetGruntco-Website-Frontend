@@ -67,11 +67,9 @@ function FindCustomersMockup() {
   const [loopKey, setLoopKey] = useState(0);
 
   const businesses = [
-    { name: "Apex Media Co.",    type: "Marketing Agency", city: "Austin, TX",   fit: "High" },
-    { name: "Bloom Retail",      type: "E-commerce",       city: "Miami, FL",    fit: "High" },
-    { name: "CoreStack IT",      type: "SaaS",             city: "Denver, CO",   fit: "Mid"  },
-    { name: "Dune Hospitality",  type: "Hotels & Events",  city: "Phoenix, AZ",  fit: "High" },
-    { name: "EverGreen Clinics", type: "Healthcare",       city: "Dallas, TX",   fit: "Mid"  },
+    { name: "Apex Media Co.",   type: "Marketing Agency", city: "Austin, TX",  fit: "High" },
+    { name: "Bloom Retail",     type: "E-commerce",       city: "Miami, FL",   fit: "High" },
+    { name: "CoreStack IT",     type: "SaaS",             city: "Denver, CO",  fit: "Mid"  },
   ];
 
   useEffect(() => {
@@ -88,12 +86,9 @@ function FindCustomersMockup() {
     <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
       <div className="px-3 py-2 border-b border-gray-100">
         <p className="text-[11px] font-semibold text-gray-800 mb-1">Here's a list of businesses near you that might be interested in your service.</p>
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5">
-            <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-            <span className="text-[9px] text-gray-500">10,000 matches found</span>
-          </div>
-          <span className="text-[9px] text-blue-600 font-semibold">{visibleRows} shown</span>
+        <div className="flex items-center gap-1.5">
+          <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+          <span className="text-[9px] text-gray-500">10,000 matches found</span>
         </div>
       </div>
       {/* Table header */}
@@ -501,45 +496,44 @@ export default function Studio() {
       </section>
 
       {/* Fewer tools section */}
-      <section className="py-20 sm:py-28 px-4 sm:px-8 bg-[#111111]">
-        <div className="max-w-2xl mx-auto text-center">
+      <section className="py-20 sm:py-28 px-6 bg-[#0f0f0f] overflow-hidden">
+        <div className="max-w-xl mx-auto text-center">
           <FadeIn>
-            <p className="text-sm font-semibold text-purple-400 mb-4 tracking-wide">Everything included</p>
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
+            <h2 className="font-serif text-4xl sm:text-5xl text-white leading-tight mb-3">
               Fewer tools to<br />juggle together
             </h2>
-            <p className="text-gray-400 text-lg mb-16">Replace 7 subscriptions with one simple plan.</p>
+            <p className="text-gray-500 text-base mb-14">Replace 6 subscriptions with one simple plan.</p>
 
-            {/* Scattered badges */}
-            <div className="relative h-52 sm:h-56 mb-16 select-none">
+            {/* Scattered badges — centered cluster */}
+            <div className="relative h-44 max-w-sm mx-auto mb-14 select-none">
               {[
-                { label: "Website Builder", price: "$20", bg: "bg-purple-600",  style: { left: "2%",  top: "55%", transform: "rotate(-8deg)" } },
-                { label: "SEO Tools",       price: "$249", bg: "bg-orange-500", style: { left: "22%", top: "10%", transform: "rotate(4deg)"  } },
-                { label: "Logo Design",     price: "$13", bg: "bg-orange-400",  style: { left: "38%", top: "38%", transform: "rotate(-5deg)" } },
-                { label: "AI Chat",         price: "$24", bg: "bg-emerald-600", style: { left: "30%", top: "62%", transform: "rotate(6deg)"  } },
-                { label: "Lead Gen",        price: "$49", bg: "bg-red-500",     style: { left: "60%", top: "20%", transform: "rotate(-6deg)" } },
-                { label: "Analytics",       price: "$19", bg: "bg-purple-500",  style: { left: "64%", top: "55%", transform: "rotate(8deg)"  } },
-                { label: "Email Marketing", price: "$20", bg: "bg-orange-500",  style: { left: "82%", top: "38%", transform: "rotate(-4deg)" } },
-              ].map(({ label, price, bg, style }) => (
+                { label: "Website Builder", price: "$20",  color: "#7C3AED", left: "0%",   top: "48%", rotate: "-10deg" },
+                { label: "SEO Tools",       price: "$249", color: "#EA580C", left: "23%",  top: "4%",  rotate:  "5deg"  },
+                { label: "Logo Design",     price: "$13",  color: "#B45309", left: "42%",  top: "34%", rotate: "-5deg"  },
+                { label: "AI Chat",         price: "$24",  color: "#065F46", left: "34%",  top: "62%", rotate:  "7deg"  },
+                { label: "Lead Gen",        price: "$49",  color: "#B91C1C", left: "60%",  top: "14%", rotate: "-7deg"  },
+                { label: "Email",           price: "$20",  color: "#6D28D9", left: "62%",  top: "54%", rotate:  "6deg"  },
+              ].map(({ label, price, color, left, top, rotate }) => (
                 <span
                   key={label}
-                  className={`absolute ${bg} text-white text-[13px] font-bold px-4 py-2 rounded-full whitespace-nowrap shadow-lg`}
-                  style={style}
+                  className="absolute text-white text-[12px] font-semibold px-4 py-2 rounded-full whitespace-nowrap"
+                  style={{ backgroundColor: color, left, top, transform: `rotate(${rotate})`, boxShadow: "0 4px 24px rgba(0,0,0,0.4)" }}
                 >
-                  {label} <span className="opacity-70 font-normal">{price}</span>
+                  {label}&nbsp;<span className="opacity-60 font-normal text-[11px]">{price}</span>
                 </span>
               ))}
             </div>
 
             {/* Price comparison */}
-            <div className="flex items-end justify-center gap-16 sm:gap-24">
+            <div className="flex items-center justify-center gap-12 sm:gap-20">
               <div className="text-center">
-                <p className="text-gray-500 text-sm mb-1">Typical spend</p>
-                <p className="text-3xl font-bold text-red-500 line-through opacity-80">$394/m</p>
+                <p className="text-gray-600 text-xs mb-1.5 uppercase tracking-widest">Typical spend</p>
+                <p className="text-4xl font-bold text-gray-600 line-through decoration-red-500 decoration-2">$394<span className="text-2xl">/m</span></p>
               </div>
+              <div className="w-px h-12 bg-gray-800" />
               <div className="text-center">
-                <p className="text-gray-400 text-sm mb-1">Grunt Studio</p>
-                <p className="text-3xl font-bold text-white">$49/mo</p>
+                <p className="text-gray-400 text-xs mb-1.5 uppercase tracking-widest">Grunt Studio</p>
+                <p className="text-4xl font-bold text-white">$49<span className="text-2xl font-normal text-gray-400">/mo</span></p>
               </div>
             </div>
           </FadeIn>
