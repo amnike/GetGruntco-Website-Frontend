@@ -395,7 +395,8 @@ export default function Studio() {
       <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
           <div className="mb-6 flex justify-center">
-            <div className="border-2 border-red-500 text-red-600 px-4 py-2 rounded font-medium text-sm uppercase tracking-wide">
+            <div className="inline-flex items-center gap-2 bg-gray-900 text-white px-4 py-1.5 rounded-full text-xs font-medium tracking-wide shadow-sm">
+              <Sparkles className="w-3 h-3 text-emerald-400" />
               Grunt Studio
             </div>
           </div>
