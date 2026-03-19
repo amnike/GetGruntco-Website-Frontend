@@ -63,52 +63,56 @@ function CompetitorAnalysisMockup() {
 }
 
 function FindCustomersMockup() {
-  const [visibleLeads, setVisibleLeads] = useState(0);
+  const [visibleRows, setVisibleRows] = useState(0);
   const [loopKey, setLoopKey] = useState(0);
 
-  const leads = [
-    { name: "Sarah M.", tag: "Luxury SUV", value: "$220", color: "bg-violet-50 border-violet-200 text-violet-700" },
-    { name: "James R.", tag: "BMW 7-Series", value: "$280", color: "bg-blue-50 border-blue-200 text-blue-700" },
-    { name: "Priya K.", tag: "Mercedes GLE", value: "$250", color: "bg-emerald-50 border-emerald-200 text-emerald-700" },
-    { name: "David L.", tag: "Porsche Cayenne", value: "$300", color: "bg-amber-50 border-amber-200 text-amber-700" },
+  const businesses = [
+    { name: "Apex Media Co.",    type: "Marketing Agency", city: "Austin, TX",   fit: "High" },
+    { name: "Bloom Retail",      type: "E-commerce",       city: "Miami, FL",    fit: "High" },
+    { name: "CoreStack IT",      type: "SaaS",             city: "Denver, CO",   fit: "Mid"  },
+    { name: "Dune Hospitality",  type: "Hotels & Events",  city: "Phoenix, AZ",  fit: "High" },
+    { name: "EverGreen Clinics", type: "Healthcare",       city: "Dallas, TX",   fit: "Mid"  },
   ];
 
   useEffect(() => {
-    setVisibleLeads(0);
+    setVisibleRows(0);
     const timers: ReturnType<typeof setTimeout>[] = [];
-    leads.forEach((_, i) => {
-      timers.push(setTimeout(() => setVisibleLeads(i + 1), 600 + i * 700));
+    businesses.forEach((_, i) => {
+      timers.push(setTimeout(() => setVisibleRows(i + 1), 400 + i * 450));
     });
-    timers.push(setTimeout(() => setLoopKey((k) => k + 1), 600 + leads.length * 700 + 2500));
+    timers.push(setTimeout(() => setLoopKey((k) => k + 1), 400 + businesses.length * 450 + 2500));
     return () => timers.forEach(clearTimeout);
   }, [loopKey]);
 
   return (
     <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
-      <div className="px-3 py-1.5 bg-gray-50 border-b border-gray-100 flex items-center justify-between">
+      <div className="px-3 py-2 bg-gray-50 border-b border-gray-100 flex items-center justify-between">
         <div className="flex items-center gap-1.5">
-          <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[9px] text-gray-500 font-medium">Finding customers near you</span>
+          <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+          <span className="text-[9px] font-semibold text-gray-600">10,000 businesses near you</span>
         </div>
-        <span className="text-[9px] text-emerald-600 font-semibold">{visibleLeads} found</span>
+        <span className="text-[9px] text-blue-600 font-semibold">{visibleRows} shown</span>
       </div>
-      <div className="p-2.5 space-y-1.5">
-        {leads.map((lead, i) => (
+      {/* Table header */}
+      <div className="grid grid-cols-[1fr_1fr_auto] gap-x-2 px-2.5 py-1 bg-gray-50 border-b border-gray-100">
+        <span className="text-[8px] font-bold text-gray-400 uppercase tracking-wide">Business</span>
+        <span className="text-[8px] font-bold text-gray-400 uppercase tracking-wide">Type</span>
+        <span className="text-[8px] font-bold text-gray-400 uppercase tracking-wide">Fit</span>
+      </div>
+      <div className="divide-y divide-gray-50">
+        {businesses.map((biz, i) => (
           <div
             key={i}
-            className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 border transition-all duration-300 ${lead.color} ${i < visibleLeads ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1"}`}
-            style={{ transitionDelay: `${i * 60}ms` }}
+            className={`grid grid-cols-[1fr_1fr_auto] gap-x-2 items-center px-2.5 py-1.5 transition-all duration-300 ${i < visibleRows ? "opacity-100" : "opacity-0"}`}
           >
-            <div className="flex items-center gap-2">
-              <div className="w-5 h-5 rounded-full bg-white/70 flex items-center justify-center text-[9px] font-bold text-gray-600">
-                {lead.name[0]}
-              </div>
-              <div>
-                <p className="text-[10px] font-semibold leading-none">{lead.name}</p>
-                <p className="text-[9px] opacity-70 mt-0.5">{lead.tag}</p>
-              </div>
+            <div>
+              <p className="text-[10px] font-semibold text-gray-800 leading-none truncate">{biz.name}</p>
+              <p className="text-[8px] text-gray-400 mt-0.5 truncate">{biz.city}</p>
             </div>
-            <span className="text-[10px] font-bold">{lead.value}</span>
+            <p className="text-[9px] text-gray-500 truncate">{biz.type}</p>
+            <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full ${biz.fit === "High" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
+              {biz.fit}
+            </span>
           </div>
         ))}
       </div>
@@ -476,7 +480,7 @@ export default function Studio() {
             <FadeIn>
               <div className="bg-[#f0eeea] rounded-[20px] p-5 h-full">
                 <h3 className="font-semibold text-base text-gray-900 mb-1">Find Customers</h3>
-                <p className="text-gray-500 text-sm mb-3">Grunt helps you find customers and start making money — on autopilot.</p>
+                <p className="text-gray-500 text-sm mb-3">Here's a list of businesses near you that are ready to buy what you sell.</p>
                 <FindCustomersMockup />
               </div>
             </FadeIn>
