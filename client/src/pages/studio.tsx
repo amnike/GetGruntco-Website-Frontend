@@ -67,53 +67,46 @@ function FindCustomersMockup() {
   const [loopKey, setLoopKey] = useState(0);
 
   const businesses = [
-    { name: "Apex Media Co.",    type: "Marketing Agency", city: "Austin, TX",   fit: "High" },
-    { name: "Bloom Retail",      type: "E-commerce",       city: "Miami, FL",    fit: "High" },
-    { name: "CoreStack IT",      type: "SaaS",             city: "Denver, CO",   fit: "Mid"  },
-    { name: "Dune Hospitality",  type: "Hotels & Events",  city: "Phoenix, AZ",  fit: "High" },
-    { name: "EverGreen Clinics", type: "Healthcare",       city: "Dallas, TX",   fit: "Mid"  },
+    { name: "Apex Media Co.",  type: "Marketing Agency", city: "Austin, TX",  fit: "High" },
+    { name: "Bloom Retail",    type: "E-commerce",       city: "Miami, FL",   fit: "High" },
+    { name: "CoreStack IT",    type: "SaaS",             city: "Denver, CO",  fit: "Mid"  },
   ];
 
   useEffect(() => {
     setVisibleRows(0);
     const timers: ReturnType<typeof setTimeout>[] = [];
     businesses.forEach((_, i) => {
-      timers.push(setTimeout(() => setVisibleRows(i + 1), 400 + i * 450));
+      timers.push(setTimeout(() => setVisibleRows(i + 1), 500 + i * 600));
     });
-    timers.push(setTimeout(() => setLoopKey((k) => k + 1), 400 + businesses.length * 450 + 2500));
+    timers.push(setTimeout(() => setLoopKey((k) => k + 1), 500 + businesses.length * 600 + 2500));
     return () => timers.forEach(clearTimeout);
   }, [loopKey]);
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
-      <div className="px-3 py-2 border-b border-gray-100">
-        <p className="text-[11px] font-semibold text-gray-800 mb-1">Here's a list of businesses near you that might be interested in your service.</p>
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5">
-            <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-            <span className="text-[9px] text-gray-500">10,000 matches found</span>
-          </div>
-          <span className="text-[9px] text-blue-600 font-semibold">{visibleRows} shown</span>
-        </div>
+    <div className="rounded-xl bg-white border border-gray-100 overflow-hidden shadow-sm">
+      {/* Subtle top bar */}
+      <div className="px-3 py-2 flex items-center gap-2 border-b border-gray-100">
+        <div className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse flex-shrink-0" />
+        <span className="text-[10px] text-gray-400">10,000 potential matches</span>
       </div>
-      {/* Table header */}
-      <div className="grid grid-cols-[1fr_1fr_auto] gap-x-2 px-2.5 py-1 bg-gray-50 border-b border-gray-100">
-        <span className="text-[8px] font-bold text-gray-400 uppercase tracking-wide">Business</span>
-        <span className="text-[8px] font-bold text-gray-400 uppercase tracking-wide">Type</span>
-        <span className="text-[8px] font-bold text-gray-400 uppercase tracking-wide">Fit</span>
+      {/* Column labels */}
+      <div className="grid grid-cols-[1fr_1fr_44px] px-3 pt-2 pb-1">
+        <span className="text-[9px] font-medium text-gray-300 uppercase tracking-wider">Business</span>
+        <span className="text-[9px] font-medium text-gray-300 uppercase tracking-wider">Industry</span>
+        <span className="text-[9px] font-medium text-gray-300 uppercase tracking-wider text-right">Fit</span>
       </div>
-      <div className="divide-y divide-gray-50">
+      <div className="px-1 pb-2 space-y-0.5">
         {businesses.map((biz, i) => (
           <div
             key={i}
-            className={`grid grid-cols-[1fr_1fr_auto] gap-x-2 items-center px-2.5 py-1.5 transition-all duration-300 ${i < visibleRows ? "opacity-100" : "opacity-0"}`}
+            className={`grid grid-cols-[1fr_1fr_44px] items-center px-2 py-2 rounded-lg transition-all duration-400 ${i < visibleRows ? "opacity-100 bg-gray-50/60" : "opacity-0"}`}
           >
             <div>
-              <p className="text-[10px] font-semibold text-gray-800 leading-none truncate">{biz.name}</p>
-              <p className="text-[8px] text-gray-400 mt-0.5 truncate">{biz.city}</p>
+              <p className="text-[11px] font-semibold text-gray-800 leading-none">{biz.name}</p>
+              <p className="text-[9px] text-gray-400 mt-0.5">{biz.city}</p>
             </div>
-            <p className="text-[9px] text-gray-500 truncate">{biz.type}</p>
-            <span className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full ${biz.fit === "High" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
+            <p className="text-[10px] text-gray-500">{biz.type}</p>
+            <span className={`text-[9px] font-semibold px-1.5 py-0.5 rounded-full text-right justify-self-end ${biz.fit === "High" ? "bg-emerald-100 text-emerald-600" : "bg-amber-100 text-amber-600"}`}>
               {biz.fit}
             </span>
           </div>
