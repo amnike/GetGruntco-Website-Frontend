@@ -500,6 +500,52 @@ export default function Studio() {
         </div>
       </section>
 
+      {/* Fewer tools section */}
+      <section className="py-20 sm:py-28 px-4 sm:px-8 bg-[#111111]">
+        <div className="max-w-2xl mx-auto text-center">
+          <FadeIn>
+            <p className="text-sm font-semibold text-purple-400 mb-4 tracking-wide">Everything included</p>
+            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
+              Fewer tools to<br />juggle together
+            </h2>
+            <p className="text-gray-400 text-lg mb-16">Replace 7 subscriptions with one simple plan.</p>
+
+            {/* Scattered badges */}
+            <div className="relative h-52 sm:h-56 mb-16 select-none">
+              {[
+                { label: "Website Builder", price: "$20", bg: "bg-purple-600",  style: { left: "2%",  top: "55%", transform: "rotate(-8deg)" } },
+                { label: "SEO Tools",       price: "$249", bg: "bg-orange-500", style: { left: "22%", top: "10%", transform: "rotate(4deg)"  } },
+                { label: "Logo Design",     price: "$13", bg: "bg-orange-400",  style: { left: "38%", top: "38%", transform: "rotate(-5deg)" } },
+                { label: "AI Chat",         price: "$24", bg: "bg-emerald-600", style: { left: "30%", top: "62%", transform: "rotate(6deg)"  } },
+                { label: "Lead Gen",        price: "$49", bg: "bg-red-500",     style: { left: "60%", top: "20%", transform: "rotate(-6deg)" } },
+                { label: "Analytics",       price: "$19", bg: "bg-purple-500",  style: { left: "64%", top: "55%", transform: "rotate(8deg)"  } },
+                { label: "Email Marketing", price: "$20", bg: "bg-orange-500",  style: { left: "82%", top: "38%", transform: "rotate(-4deg)" } },
+              ].map(({ label, price, bg, style }) => (
+                <span
+                  key={label}
+                  className={`absolute ${bg} text-white text-[13px] font-bold px-4 py-2 rounded-full whitespace-nowrap shadow-lg`}
+                  style={style}
+                >
+                  {label} <span className="opacity-70 font-normal">{price}</span>
+                </span>
+              ))}
+            </div>
+
+            {/* Price comparison */}
+            <div className="flex items-end justify-center gap-16 sm:gap-24">
+              <div className="text-center">
+                <p className="text-gray-500 text-sm mb-1">Typical spend</p>
+                <p className="text-3xl font-bold text-red-500 line-through opacity-80">$394/m</p>
+              </div>
+              <div className="text-center">
+                <p className="text-gray-400 text-sm mb-1">Grunt Studio</p>
+                <p className="text-3xl font-bold text-white">$49/mo</p>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
       <section className="py-16 sm:py-24 px-4 sm:px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
           <FadeIn>
