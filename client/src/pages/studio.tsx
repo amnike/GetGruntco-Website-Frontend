@@ -390,6 +390,15 @@ function HeroPromptBox() {
         </button>
       </div>
       <p className="text-xs text-gray-400 mt-3 text-center">Free to start · No credit card required</p>
+      <p className="text-xs text-gray-400 mt-1.5 text-center">
+        No idea yet?{" "}
+        <a
+          href="/market-research"
+          className="text-gray-600 font-medium underline underline-offset-2 hover:text-gray-900 transition-colors"
+        >
+          Use Grunt Market Research to find ideas that make money today →
+        </a>
+      </p>
 
       <div className="mt-8">
         <p className="text-xs text-gray-400 text-center mb-3">Over 10,000 businesses launched with Grunt</p>
