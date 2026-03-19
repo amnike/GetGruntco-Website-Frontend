@@ -25,128 +25,6 @@ function FadeIn({ children, className = "" }: { children: React.ReactNode; class
   );
 }
 
-function PromptMockup() {
-  const [typed, setTyped] = useState("");
-  const fullText = "Build me a car detailing website that gets customers.";
-  const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    if (typed.length < fullText.length) {
-      const t = setTimeout(() => setTyped(fullText.slice(0, typed.length + 1)), 35);
-      return () => clearTimeout(t);
-    } else {
-      const t = setTimeout(() => setDone(true), 600);
-      return () => clearTimeout(t);
-    }
-  }, [typed]);
-
-  return (
-    <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
-      <div className="px-3 py-1.5 bg-gray-50 border-b border-gray-100 flex items-center gap-1.5">
-        <div className="flex gap-1">
-          <div className="w-1.5 h-1.5 rounded-full bg-red-300" />
-          <div className="w-1.5 h-1.5 rounded-full bg-yellow-300" />
-          <div className="w-1.5 h-1.5 rounded-full bg-green-300" />
-        </div>
-        <span className="text-[9px] text-gray-400 ml-1">Grunt Studio</span>
-      </div>
-      <div className="p-3 space-y-2">
-        <div className="flex items-center gap-2">
-          <Bot className="w-4 h-4 text-gray-400 flex-shrink-0" />
-          <span className="text-xs text-gray-500">What are you building?</span>
-        </div>
-        <div className="flex justify-end">
-          <div className="bg-gray-900 rounded-lg px-3 py-1.5 max-w-[85%]">
-            <p className="text-xs text-white">
-              {typed}
-              {typed.length < fullText.length && <span className="inline-block w-0.5 h-3 bg-white ml-0.5 animate-pulse" />}
-            </p>
-          </div>
-        </div>
-        {done && (
-          <div className="flex items-center gap-2 animate-in fade-in duration-300">
-            <Bot className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-            <span className="text-xs text-emerald-700 font-medium">Building now...</span>
-            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function WebsiteBuildMockup() {
-  const [progress, setProgress] = useState(0);
-  const [built, setBuilt] = useState(false);
-
-  useEffect(() => {
-    if (progress < 100) {
-      const t = setTimeout(() => setProgress(p => Math.min(p + 3, 100)), 50);
-      return () => clearTimeout(t);
-    } else {
-      const t = setTimeout(() => setBuilt(true), 400);
-      return () => clearTimeout(t);
-    }
-  }, [progress]);
-
-  return (
-    <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
-      <div className="px-3 py-1.5 bg-gray-50 border-b border-gray-100 flex items-center justify-between">
-        <span className="text-[9px] text-gray-400">luxedetail.com</span>
-        <div className="flex items-center gap-1">
-          <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[9px] text-emerald-600">{built ? "Live" : "Building"}</span>
-        </div>
-      </div>
-      {!built ? (
-        <div className="p-3">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[10px] text-gray-400">Building your site</span>
-            <span className="text-[10px] font-mono text-gray-400">{progress}%</span>
-          </div>
-          <div className="w-full bg-gray-100 rounded-full h-1.5 mb-2">
-            <div className="bg-gray-900 h-1.5 rounded-full transition-all duration-150" style={{ width: `${progress}%` }} />
-          </div>
-          <div className="space-y-1">
-            {["Pages", "Branding", "SEO", "Launch"].map((t, i) => (
-              <div key={i} className="flex items-center gap-2">
-                {progress >= (i + 1) * 25
-                  ? <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                  : <div className="w-3 h-3 rounded-full border border-gray-300" />
-                }
-                <span className={`text-[11px] ${progress >= (i + 1) * 25 ? "text-emerald-700" : "text-gray-400"}`}>{t}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      ) : (
-        <div className="p-3 animate-in fade-in duration-500">
-          <div className="bg-gray-900 rounded-lg p-3">
-            <div className="flex items-center gap-1.5 mb-2">
-              <Sparkles className="w-3 h-3 text-white" />
-              <span className="text-white text-[11px] font-semibold">Luxe Detail Co.</span>
-            </div>
-            <div className="bg-white/10 rounded p-2 mb-2">
-              <p className="text-white/80 text-[10px] font-medium">Premium Car Detailing</p>
-              <p className="text-white/40 text-[9px]">We make your car look brand new.</p>
-            </div>
-            <div className="grid grid-cols-3 gap-1">
-              {["Exterior", "Interior", "Ceramic"].map((s) => (
-                <div key={s} className="bg-white/5 rounded px-1.5 py-1 text-center">
-                  <span className="text-white/60 text-[9px]">{s}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="flex items-center gap-1.5 justify-center mt-2">
-            <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-            <span className="text-[11px] font-medium text-emerald-700">Built in 30 seconds</span>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 function CompetitorAnalysisMockup() {
   const [step, setStep] = useState(0);
@@ -303,6 +181,49 @@ function ResultsMockup() {
   );
 }
 
+function BentoPromptInput() {
+  const [value, setValue] = useState("");
+  const placeholders = [
+    "Car detailing business — build me a site that gets customers.",
+    "Local bakery — I need a site that takes online orders.",
+    "Personal trainer — help me get clients online.",
+    "Pet grooming salon — build my online presence.",
+  ];
+  const [phIndex, setPhIndex] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setPhIndex(i => (i + 1) % placeholders.length), 3500);
+    return () => clearInterval(t);
+  }, []);
+
+  const handleSubmit = () => {
+    const q = value.trim() || placeholders[phIndex];
+    window.location.href = `https://app.getgrunt.co/sign-up?prompt=${encodeURIComponent(q)}`;
+  };
+
+  return (
+    <div>
+      <div className="flex flex-col sm:flex-row gap-3">
+        <input
+          type="text"
+          value={value}
+          onChange={e => setValue(e.target.value)}
+          onKeyDown={e => e.key === "Enter" && handleSubmit()}
+          placeholder={placeholders[phIndex]}
+          className="flex-1 bg-white border border-gray-200 rounded-full px-5 py-3 text-sm text-gray-700 placeholder:text-gray-400 outline-none focus:border-gray-400 transition-colors shadow-sm"
+        />
+        <button
+          onClick={handleSubmit}
+          className="bg-gray-900 hover:bg-gray-800 text-white text-sm font-medium rounded-full px-6 py-3 flex items-center justify-center gap-2 transition-colors whitespace-nowrap shadow-sm"
+        >
+          Build it <ArrowRight className="w-4 h-4" />
+        </button>
+      </div>
+      <p className="text-xs text-gray-400 mt-3">Free to start · No credit card required</p>
+    </div>
+  );
+}
+
 const BUSINESS_THUMBS = [
   { name: "NanaMacs", revenue: "$240,000 Revenue", bg: "linear-gradient(135deg, #c9a96e 0%, #8b6f47 100%)" },
   { name: "BreakingT", revenue: "$993,686 Revenue", bg: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)" },
@@ -421,19 +342,10 @@ export default function Studio() {
           </div>
 
           <FadeIn>
-            <div className="bg-[#f0eeea] rounded-[20px] p-5 sm:p-7">
-              <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-start">
-                <div>
-                  <h3 className="font-semibold text-base text-gray-900 mb-1">Tell it what you're building</h3>
-                  <p className="text-gray-500 text-sm mb-4">One sentence. Grunt handles the rest.</p>
-                  <PromptMockup />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-base text-gray-900 mb-1">30 seconds. Full website.</h3>
-                  <p className="text-gray-500 text-sm mb-4">SEO-optimized, branded, ready to launch.</p>
-                  <WebsiteBuildMockup />
-                </div>
-              </div>
+            <div className="bg-[#f0eeea] rounded-[20px] p-6 sm:p-10">
+              <h3 className="font-semibold text-lg text-gray-900 mb-1">Tell it what you're building</h3>
+              <p className="text-gray-500 text-sm mb-6">One sentence. Grunt builds your website, gets you customers, and ranks you #1.</p>
+              <BentoPromptInput />
             </div>
           </FadeIn>
 
