@@ -359,9 +359,7 @@ function HeroPromptBox() {
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>
-      <p className="text-xs text-gray-400 mt-3 text-center">Free to start · No credit card required</p>
-
-      <div className="mt-8">
+      <div className="mt-6">
         <p className="text-xs text-gray-400 text-center mb-3">Over 10,000 businesses launched with Grunt</p>
         <div className="relative overflow-hidden" style={{ maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)" }}>
           <div className="flex gap-2 animate-marquee whitespace-nowrap">
