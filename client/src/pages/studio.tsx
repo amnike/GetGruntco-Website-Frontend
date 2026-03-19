@@ -62,77 +62,55 @@ function CompetitorAnalysisMockup() {
   );
 }
 
-function SEOFixMockup() {
-  const [phase, setPhase] = useState(0);
+function FindCustomersMockup() {
+  const [visibleLeads, setVisibleLeads] = useState(0);
+  const [loopKey, setLoopKey] = useState(0);
+
+  const leads = [
+    { name: "Sarah M.", tag: "Luxury SUV", value: "$220", color: "bg-violet-50 border-violet-200 text-violet-700" },
+    { name: "James R.", tag: "BMW 7-Series", value: "$280", color: "bg-blue-50 border-blue-200 text-blue-700" },
+    { name: "Priya K.", tag: "Mercedes GLE", value: "$250", color: "bg-emerald-50 border-emerald-200 text-emerald-700" },
+    { name: "David L.", tag: "Porsche Cayenne", value: "$300", color: "bg-amber-50 border-amber-200 text-amber-700" },
+  ];
+
   useEffect(() => {
-    const t = setTimeout(() => setPhase((p) => (p + 1) % 3), 2500);
-    return () => clearTimeout(t);
-  }, [phase]);
+    setVisibleLeads(0);
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    leads.forEach((_, i) => {
+      timers.push(setTimeout(() => setVisibleLeads(i + 1), 600 + i * 700));
+    });
+    timers.push(setTimeout(() => setLoopKey((k) => k + 1), 600 + leads.length * 700 + 2500));
+    return () => timers.forEach(clearTimeout);
+  }, [loopKey]);
 
   return (
     <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
-      <div className="px-3 py-1.5 bg-gray-50 border-b border-gray-100 flex items-center gap-1.5">
-        <Clock className="w-3 h-3 text-gray-400" />
-        <span className="text-[9px] text-gray-400">2:00 AM — While you sleep</span>
+      <div className="px-3 py-1.5 bg-gray-50 border-b border-gray-100 flex items-center justify-between">
+        <div className="flex items-center gap-1.5">
+          <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-[9px] text-gray-500 font-medium">Finding customers near you</span>
+        </div>
+        <span className="text-[9px] text-emerald-600 font-semibold">{visibleLeads} found</span>
       </div>
-      <div className="p-2.5">
-        {phase === 0 && (
-          <div className="animate-in fade-in duration-200 space-y-1.5">
-            <div className="bg-red-50 border border-red-200 rounded-lg px-2.5 py-2">
-              <div className="flex items-center gap-2">
-                <AlertTriangle className="w-3.5 h-3.5 text-red-500 flex-shrink-0" />
-                <p className="text-[11px] font-medium text-red-800">Not showing in search results</p>
+      <div className="p-2.5 space-y-1.5">
+        {leads.map((lead, i) => (
+          <div
+            key={i}
+            className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 border transition-all duration-300 ${lead.color} ${i < visibleLeads ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1"}`}
+            style={{ transitionDelay: `${i * 60}ms` }}
+          >
+            <div className="flex items-center gap-2">
+              <div className="w-5 h-5 rounded-full bg-white/70 flex items-center justify-center text-[9px] font-bold text-gray-600">
+                {lead.name[0]}
+              </div>
+              <div>
+                <p className="text-[10px] font-semibold leading-none">{lead.name}</p>
+                <p className="text-[9px] opacity-70 mt-0.5">{lead.tag}</p>
               </div>
             </div>
-            <div className="bg-gray-50 rounded-lg px-2.5 py-1.5 border border-gray-100 space-y-0.5">
-              {["AutoShine Pro", "DetailKing", "SparkClean"].map((n, i) => (
-                <div key={i} className="flex items-center gap-1.5">
-                  <span className="text-[9px] font-mono text-gray-400">#{i + 1}</span>
-                  <span className="text-[10px] text-gray-600">{n}</span>
-                </div>
-              ))}
-              <p className="text-[9px] text-gray-400 italic">You're not listed</p>
-            </div>
+            <span className="text-[10px] font-bold">{lead.value}</span>
           </div>
-        )}
-        {phase === 1 && (
-          <div className="animate-in fade-in duration-200">
-            <div className="bg-[#1e1e2e] rounded-lg px-2.5 py-2 border border-gray-700">
-              <div className="flex items-center gap-1.5 mb-1.5">
-                <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                <span className="text-[9px] text-green-400 font-mono">Deploying fixes</span>
-              </div>
-              <div className="space-y-0.5 font-mono text-[9px] text-green-400">
-                <p>+ Structured data markup</p>
-                <p>+ Meta tags optimized</p>
-                <p>+ Sitemap submitted</p>
-                <p className="text-gray-500">✓ All fixes live</p>
-              </div>
-            </div>
-          </div>
-        )}
-        {phase === 2 && (
-          <div className="animate-in fade-in duration-200 space-y-1.5">
-            <div className="bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-2">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />
-                <p className="text-[11px] font-medium text-emerald-800">Ranked #1 in one week</p>
-              </div>
-            </div>
-            <div className="bg-gray-50 rounded-lg px-2.5 py-1.5 border border-gray-100">
-              <div className="flex items-center gap-1.5 bg-emerald-50 rounded px-1.5 py-1 border border-emerald-200 mb-0.5">
-                <span className="text-[9px] font-mono text-emerald-600 font-bold">#1</span>
-                <span className="text-[10px] text-emerald-800 font-semibold">Luxe Detail Co.</span>
-              </div>
-              {["AutoShine Pro", "DetailKing"].map((n, i) => (
-                <div key={i} className="flex items-center gap-1.5 opacity-50 py-0.5">
-                  <span className="text-[9px] font-mono text-gray-400">#{i + 2}</span>
-                  <span className="text-[10px] text-gray-500">{n}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        ))}
       </div>
     </div>
   );
@@ -499,7 +477,7 @@ export default function Studio() {
               <div className="bg-[#f0eeea] rounded-[20px] p-5 h-full">
                 <h3 className="font-semibold text-base text-gray-900 mb-1">Find Customers</h3>
                 <p className="text-gray-500 text-sm mb-3">Grunt helps you find customers and start making money — on autopilot.</p>
-                <SEOFixMockup />
+                <FindCustomersMockup />
               </div>
             </FadeIn>
 
