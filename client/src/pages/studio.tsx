@@ -367,8 +367,8 @@ export default function Studio() {
 
             <FadeIn>
               <div className="bg-[#f0eeea] rounded-[20px] p-5 h-full">
-                <h3 className="font-semibold text-base text-gray-900 mb-1">Works while you sleep</h3>
-                <p className="text-gray-500 text-sm mb-3">Finds SEO problems at 2 AM. Fixes them.</p>
+                <h3 className="font-semibold text-base text-gray-900 mb-1">Find Customers</h3>
+                <p className="text-gray-500 text-sm mb-3">Grunt helps you find customers and start making money — on autopilot.</p>
                 <SEOFixMockup />
               </div>
             </FadeIn>
