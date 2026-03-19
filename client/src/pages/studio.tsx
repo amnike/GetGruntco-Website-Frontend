@@ -358,8 +358,8 @@ export default function Studio() {
                   <img
                     src="/website-preview.png"
                     alt="Professional website example"
-                    className="w-full rounded-tl-xl shadow-2xl border border-gray-200/50"
-                    style={{ transform: "rotate(-2deg) perspective(800px) rotateY(-4deg)" }}
+                    className="w-full drop-shadow-2xl"
+                    style={{ transform: "rotate(-3deg) perspective(900px) rotateY(-6deg)" }}
                   />
                 </div>
               </div>
