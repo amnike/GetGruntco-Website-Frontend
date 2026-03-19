@@ -541,7 +541,7 @@ export default function Studio() {
               </div>
               <div className="text-center">
                 <p className="text-gray-400 text-sm mb-1">Grunt Studio</p>
-                <p className="text-3xl font-bold text-white">$49/mo</p>
+                <p className="text-3xl font-bold text-white">$19.99/mo</p>
               </div>
             </div>
           </FadeIn>
