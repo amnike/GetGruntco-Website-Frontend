@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { useState, useEffect, useRef } from "react";
 import {
   ArrowRight, Search, TrendingUp, CheckCircle2,
-  AlertTriangle, BarChart3, Code2, Image, Globe,
-  Target, Clock, Bot, Sparkles, Wrench
+  AlertTriangle, BarChart3, Globe,
+  Target, Clock, Bot, Sparkles
 } from "lucide-react";
 
 function FadeIn({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -25,10 +25,9 @@ function FadeIn({ children, className = "" }: { children: React.ReactNode; class
   );
 }
 
-
 function PromptMockup() {
   const [typed, setTyped] = useState("");
-  const fullText = "I just launched my car detailing business. Build me a website that gets customers.";
+  const fullText = "Build me a car detailing website that gets customers.";
   const [done, setDone] = useState(false);
 
   useEffect(() => {
@@ -42,44 +41,33 @@ function PromptMockup() {
   }, [typed]);
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-      <div className="bg-gray-100 px-4 py-2 flex items-center gap-2 border-b border-gray-200">
-        <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
-          <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-          <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
+    <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
+      <div className="px-3 py-1.5 bg-gray-50 border-b border-gray-100 flex items-center gap-1.5">
+        <div className="flex gap-1">
+          <div className="w-1.5 h-1.5 rounded-full bg-red-300" />
+          <div className="w-1.5 h-1.5 rounded-full bg-yellow-300" />
+          <div className="w-1.5 h-1.5 rounded-full bg-green-300" />
         </div>
-        <div className="flex-1 bg-white rounded text-[10px] text-gray-400 px-3 py-1 text-center">Grunt Studio</div>
+        <span className="text-[9px] text-gray-400 ml-1">Grunt Studio</span>
       </div>
-      <div className="p-6">
-        <div className="flex items-start gap-3 mb-5">
-          <div className="w-8 h-8 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0">
-            <Bot className="w-4 h-4 text-white" />
-          </div>
-          <div className="bg-gray-50 rounded-xl rounded-tl-sm px-4 py-3">
-            <p className="text-sm text-gray-600">What kind of business are you building?</p>
-          </div>
+      <div className="p-3 space-y-2">
+        <div className="flex items-center gap-2">
+          <Bot className="w-4 h-4 text-gray-400 flex-shrink-0" />
+          <span className="text-xs text-gray-500">What are you building?</span>
         </div>
-        <div className="flex items-start gap-3 justify-end mb-5">
-          <div className="bg-gray-900 rounded-xl rounded-tr-sm px-4 py-3 max-w-sm">
-            <p className="text-sm text-white">
+        <div className="flex justify-end">
+          <div className="bg-gray-900 rounded-lg px-3 py-1.5 max-w-[85%]">
+            <p className="text-xs text-white">
               {typed}
-              {typed.length < fullText.length && <span className="inline-block w-0.5 h-4 bg-white ml-0.5 animate-pulse" />}
+              {typed.length < fullText.length && <span className="inline-block w-0.5 h-3 bg-white ml-0.5 animate-pulse" />}
             </p>
           </div>
         </div>
         {done && (
-          <div className="flex items-start gap-3 animate-in fade-in slide-in-from-bottom-2 duration-500">
-            <div className="w-8 h-8 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0">
-              <Bot className="w-4 h-4 text-white" />
-            </div>
-            <div className="bg-emerald-50 border border-emerald-200 rounded-xl rounded-tl-sm px-4 py-3">
-              <p className="text-sm text-emerald-800 font-medium">On it. Building your website, branding, and service pages now...</p>
-              <div className="flex items-center gap-2 mt-2">
-                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-xs text-emerald-600">Grunt AI is working</span>
-              </div>
-            </div>
+          <div className="flex items-center gap-2 animate-in fade-in duration-300">
+            <Bot className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+            <span className="text-xs text-emerald-700 font-medium">Building now...</span>
+            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
           </div>
         )}
       </div>
@@ -93,7 +81,7 @@ function WebsiteBuildMockup() {
 
   useEffect(() => {
     if (progress < 100) {
-      const t = setTimeout(() => setProgress(p => Math.min(p + 2, 100)), 60);
+      const t = setTimeout(() => setProgress(p => Math.min(p + 3, 100)), 50);
       return () => clearTimeout(t);
     } else {
       const t = setTimeout(() => setBuilt(true), 400);
@@ -101,78 +89,58 @@ function WebsiteBuildMockup() {
     }
   }, [progress]);
 
-  const tasks = [
-    { label: "Services page", pct: 20 },
-    { label: "Booking form", pct: 40 },
-    { label: "SEO optimization", pct: 60 },
-    { label: "High-converting imagery", pct: 80 },
-    { label: "Launch-ready branding", pct: 100 },
-  ];
-
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-      <div className="bg-gray-100 px-4 py-2 flex items-center gap-2 border-b border-gray-200">
-        <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
-          <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-          <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
-        </div>
-        <div className="flex-1 bg-white rounded text-[10px] text-gray-400 px-3 py-1 text-center">luxedetail.com</div>
-        <div className="flex items-center gap-1.5">
-          <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[10px] text-emerald-600 font-medium">Building</span>
+    <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
+      <div className="px-3 py-1.5 bg-gray-50 border-b border-gray-100 flex items-center justify-between">
+        <span className="text-[9px] text-gray-400">luxedetail.com</span>
+        <div className="flex items-center gap-1">
+          <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-[9px] text-emerald-600">{built ? "Live" : "Building"}</span>
         </div>
       </div>
       {!built ? (
-        <div className="p-6">
-          <div className="mb-4">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Building your business</span>
-              <span className="text-xs font-mono text-gray-400">{progress}%</span>
-            </div>
-            <div className="w-full bg-gray-100 rounded-full h-2">
-              <div className="bg-gray-900 h-2 rounded-full transition-all duration-200" style={{ width: `${progress}%` }} />
-            </div>
+        <div className="p-3">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[10px] text-gray-400">Building your site</span>
+            <span className="text-[10px] font-mono text-gray-400">{progress}%</span>
           </div>
-          <div className="space-y-2">
-            {tasks.map((task, i) => (
-              <div key={i} className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-300 ${progress >= task.pct ? "bg-emerald-50" : "bg-gray-50"}`}>
-                {progress >= task.pct
-                  ? <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                  : <div className={`w-4 h-4 rounded-full border-2 border-gray-300 flex-shrink-0 ${progress >= task.pct - 15 ? "animate-pulse border-gray-400" : ""}`} />
+          <div className="w-full bg-gray-100 rounded-full h-1.5 mb-2">
+            <div className="bg-gray-900 h-1.5 rounded-full transition-all duration-150" style={{ width: `${progress}%` }} />
+          </div>
+          <div className="space-y-1">
+            {["Pages", "Branding", "SEO", "Launch"].map((t, i) => (
+              <div key={i} className="flex items-center gap-2">
+                {progress >= (i + 1) * 25
+                  ? <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                  : <div className="w-3 h-3 rounded-full border border-gray-300" />
                 }
-                <span className={`text-sm ${progress >= task.pct ? "text-emerald-800 font-medium" : "text-gray-500"}`}>{task.label}</span>
+                <span className={`text-[11px] ${progress >= (i + 1) * 25 ? "text-emerald-700" : "text-gray-400"}`}>{t}</span>
               </div>
             ))}
           </div>
         </div>
       ) : (
-        <div className="p-5 animate-in fade-in duration-500">
-          <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl p-5 mb-4">
-            <div className="flex items-center gap-2 mb-3">
-              <div className="w-6 h-6 rounded-md bg-white/10 flex items-center justify-center">
-                <Sparkles className="w-3.5 h-3.5 text-white" />
-              </div>
-              <span className="text-white font-semibold text-sm">Luxe Detail Co.</span>
+        <div className="p-3 animate-in fade-in duration-500">
+          <div className="bg-gray-900 rounded-lg p-3">
+            <div className="flex items-center gap-1.5 mb-2">
+              <Sparkles className="w-3 h-3 text-white" />
+              <span className="text-white text-[11px] font-semibold">Luxe Detail Co.</span>
             </div>
-            <div className="bg-white/5 rounded-lg p-3 mb-3">
-              <div className="bg-gray-700 rounded-lg h-20 flex items-center justify-center mb-2">
-                <span className="text-gray-400 text-xs">Hero: Premium car detailing</span>
-              </div>
-              <p className="text-white/90 text-xs font-medium">Premium Car Detailing</p>
-              <p className="text-white/50 text-[10px] mt-0.5">We make your car look better than the day you bought it.</p>
+            <div className="bg-white/10 rounded p-2 mb-2">
+              <p className="text-white/80 text-[10px] font-medium">Premium Car Detailing</p>
+              <p className="text-white/40 text-[9px]">We make your car look brand new.</p>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              {["Exterior Detail", "Interior Clean", "Ceramic Coating"].map((s) => (
-                <div key={s} className="bg-white/5 rounded-lg p-2 text-center">
-                  <p className="text-white/70 text-[10px]">{s}</p>
+            <div className="grid grid-cols-3 gap-1">
+              {["Exterior", "Interior", "Ceramic"].map((s) => (
+                <div key={s} className="bg-white/5 rounded px-1.5 py-1 text-center">
+                  <span className="text-white/60 text-[9px]">{s}</span>
                 </div>
               ))}
             </div>
           </div>
-          <div className="flex items-center gap-2 justify-center">
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-            <span className="text-sm font-medium text-emerald-700">Website built in 30 seconds</span>
+          <div className="flex items-center gap-1.5 justify-center mt-2">
+            <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+            <span className="text-[11px] font-medium text-emerald-700">Built in 30 seconds</span>
           </div>
         </div>
       )}
@@ -182,58 +150,35 @@ function WebsiteBuildMockup() {
 
 function CompetitorAnalysisMockup() {
   const [step, setStep] = useState(0);
-
   useEffect(() => {
-    const timers = [2500, 2500, 2500];
-    const t = setTimeout(() => setStep((s) => (s + 1) % 3), timers[step]);
+    const t = setTimeout(() => setStep((s) => (s + 1) % 3), 2500);
     return () => clearTimeout(t);
   }, [step]);
 
+  const items = [
+    { icon: Search, label: "Scanning competitors", detail: "Pricing, imagery, reviews", active: step === 0, activeBg: "bg-blue-50 border-blue-200", activeIcon: "text-blue-600" },
+    { icon: AlertTriangle, label: "Insight found", detail: "Imagery mismatch costing conversions", active: step === 1, activeBg: "bg-amber-50 border-amber-200", activeIcon: "text-amber-600" },
+    { icon: CheckCircle2, label: "Auto-fixed", detail: "Site updated to outperform rivals", active: step === 2, activeBg: "bg-emerald-50 border-emerald-200", activeIcon: "text-emerald-600" },
+  ];
+
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-      <div className="px-5 py-3 flex items-center justify-between border-b border-gray-100">
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-          <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Competitive Intelligence</span>
-        </div>
-        <span className="text-xs text-gray-400">Car Detailing · Austin, TX</span>
+    <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
+      <div className="px-3 py-1.5 bg-gray-50 border-b border-gray-100 flex items-center justify-between">
+        <span className="text-[9px] text-gray-400 uppercase tracking-wider">Competitive Intel</span>
+        <span className="text-[9px] text-gray-300">Austin, TX</span>
       </div>
-      <div className="p-5">
-        <div className={`rounded-xl p-4 mb-4 transition-all duration-500 ${step === 0 ? "bg-blue-50 border border-blue-200" : "bg-gray-50 border border-gray-100"}`}>
-          <div className="flex items-start gap-3">
-            <Search className={`w-5 h-5 flex-shrink-0 mt-0.5 ${step === 0 ? "text-blue-600" : "text-gray-400"}`} />
-            <div>
-              <p className="text-sm font-medium text-gray-900">Scanning top 10 competitors</p>
-              <p className="text-xs text-gray-500 mt-0.5">Analyzing pricing, services, imagery, and reviews</p>
+      <div className="p-2.5 space-y-1.5">
+        {items.map((item, i) => (
+          <div key={i} className={`rounded-lg px-2.5 py-2 border transition-all duration-500 ${item.active ? item.activeBg : "bg-gray-50 border-gray-100"}`}>
+            <div className="flex items-center gap-2">
+              <item.icon className={`w-3.5 h-3.5 flex-shrink-0 ${item.active ? item.activeIcon : "text-gray-300"}`} />
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium text-gray-900 leading-tight">{item.label}</p>
+                <p className="text-[10px] text-gray-500 leading-tight">{item.detail}</p>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div className={`rounded-xl p-4 mb-4 transition-all duration-500 ${step === 1 ? "bg-amber-50 border border-amber-200" : "bg-gray-50 border border-gray-100"}`}>
-          <div className="flex items-start gap-3">
-            <AlertTriangle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${step === 1 ? "text-amber-600" : "text-gray-400"}`} />
-            <div>
-              <p className="text-sm font-medium text-gray-900">Critical insight found</p>
-              <p className="text-xs text-gray-600 mt-1">Your top competitors specialize in luxury German cars. Your site shows American vehicles. This mismatch is costing you conversions.</p>
-            </div>
-          </div>
-        </div>
-
-        <div className={`rounded-xl p-4 transition-all duration-500 ${step === 2 ? "bg-emerald-50 border border-emerald-200" : "bg-gray-50 border border-gray-100"}`}>
-          <div className="flex items-start gap-3">
-            <Wrench className={`w-5 h-5 flex-shrink-0 mt-0.5 ${step === 2 ? "text-emerald-600" : "text-gray-400"}`} />
-            <div>
-              <p className="text-sm font-medium text-gray-900">Auto-fix triggered</p>
-              <p className="text-xs text-gray-600 mt-1">Grunt Studio is updating your site imagery to match what your highest-earning competitors show.</p>
-              {step === 2 && (
-                <div className="flex items-center gap-2 mt-2 animate-in fade-in duration-300">
-                  <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-xs text-emerald-700 font-medium">Imagery updated — site now converts 200% better</span>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );
@@ -241,97 +186,70 @@ function CompetitorAnalysisMockup() {
 
 function SEOFixMockup() {
   const [phase, setPhase] = useState(0);
-
   useEffect(() => {
-    const t = setTimeout(() => setPhase((p) => (p + 1) % 3), 3000);
+    const t = setTimeout(() => setPhase((p) => (p + 1) % 3), 2500);
     return () => clearTimeout(t);
   }, [phase]);
 
-  const searchResults = [
-    { name: "AutoShine Pro", url: "autoshinepro.com", rank: 1 },
-    { name: "DetailKing", url: "detailking.com", rank: 2 },
-    { name: "SparkClean", url: "sparkclean.co", rank: 3 },
-  ];
-
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-      <div className="px-5 py-3 flex items-center gap-2 border-b border-gray-100">
-        <Clock className="w-4 h-4 text-gray-400" />
-        <span className="text-xs font-medium text-gray-500">2:00 AM — While you sleep</span>
+    <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
+      <div className="px-3 py-1.5 bg-gray-50 border-b border-gray-100 flex items-center gap-1.5">
+        <Clock className="w-3 h-3 text-gray-400" />
+        <span className="text-[9px] text-gray-400">2:00 AM — While you sleep</span>
       </div>
-      <div className="p-5">
+      <div className="p-2.5">
         {phase === 0 && (
-          <div className="animate-in fade-in duration-300">
-            <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-4">
-              <div className="flex items-start gap-3">
-                <AlertTriangle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-sm font-medium text-red-900">Problem detected</p>
-                  <p className="text-xs text-red-700 mt-1">Your competitors show up when customers search "car detailing near me" — but you don't.</p>
-                </div>
+          <div className="animate-in fade-in duration-200 space-y-1.5">
+            <div className="bg-red-50 border border-red-200 rounded-lg px-2.5 py-2">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="w-3.5 h-3.5 text-red-500 flex-shrink-0" />
+                <p className="text-[11px] font-medium text-red-800">Not showing in search results</p>
               </div>
             </div>
-            <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
-              <p className="text-xs text-gray-400 mb-2">Search: "car detailing near me"</p>
-              {searchResults.map((r) => (
-                <div key={r.rank} className="flex items-center gap-2 py-1.5">
-                  <span className="text-xs font-mono text-gray-400 w-4">#{r.rank}</span>
-                  <span className="text-sm text-gray-700">{r.name}</span>
-                  <span className="text-xs text-gray-400 ml-auto">{r.url}</span>
+            <div className="bg-gray-50 rounded-lg px-2.5 py-1.5 border border-gray-100 space-y-0.5">
+              {["AutoShine Pro", "DetailKing", "SparkClean"].map((n, i) => (
+                <div key={i} className="flex items-center gap-1.5">
+                  <span className="text-[9px] font-mono text-gray-400">#{i + 1}</span>
+                  <span className="text-[10px] text-gray-600">{n}</span>
                 </div>
               ))}
-              <div className="flex items-center gap-2 py-1.5 opacity-40">
-                <span className="text-xs font-mono text-gray-400 w-4">...</span>
-                <span className="text-sm text-gray-400 italic">You're not listed</span>
-              </div>
+              <p className="text-[9px] text-gray-400 italic">You're not listed</p>
             </div>
           </div>
         )}
-
         {phase === 1 && (
-          <div className="animate-in fade-in duration-300">
-            <div className="bg-[#1e1e2e] rounded-xl p-4 border border-gray-700">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <Code2 className="w-4 h-4 text-green-400" />
-                  <span className="text-[10px] text-green-400 font-mono">Grunt Agent deploying fix</span>
-                </div>
-                <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+          <div className="animate-in fade-in duration-200">
+            <div className="bg-[#1e1e2e] rounded-lg px-2.5 py-2 border border-gray-700">
+              <div className="flex items-center gap-1.5 mb-1.5">
+                <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+                <span className="text-[9px] text-green-400 font-mono">Deploying fixes</span>
               </div>
-              <div className="space-y-1 font-mono text-[11px]">
-                <p className="text-green-400">+ Adding structured data markup...</p>
-                <p className="text-green-400">+ Adding crawler-friendly meta tags...</p>
-                <p className="text-green-400">+ Optimizing page load speed...</p>
-                <p className="text-green-400">+ Submitting sitemap to search engines...</p>
-                <p className="text-gray-500 mt-2">&#10003; All SEO fixes deployed</p>
+              <div className="space-y-0.5 font-mono text-[9px] text-green-400">
+                <p>+ Structured data markup</p>
+                <p>+ Meta tags optimized</p>
+                <p>+ Sitemap submitted</p>
+                <p className="text-gray-500">✓ All fixes live</p>
               </div>
             </div>
           </div>
         )}
-
         {phase === 2 && (
-          <div className="animate-in fade-in duration-300">
-            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-4">
-              <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-sm font-medium text-emerald-900">One week later — ranked #1</p>
-                  <p className="text-xs text-emerald-700 mt-1">Grunt rechecked and confirmed your ranking.</p>
-                </div>
+          <div className="animate-in fade-in duration-200 space-y-1.5">
+            <div className="bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-2">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />
+                <p className="text-[11px] font-medium text-emerald-800">Ranked #1 in one week</p>
               </div>
             </div>
-            <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
-              <p className="text-xs text-gray-400 mb-2">Search: "car detailing near me"</p>
-              <div className="flex items-center gap-2 py-1.5 bg-emerald-50 rounded-lg px-2 border border-emerald-200">
-                <span className="text-xs font-mono text-emerald-600 w-4 font-bold">#1</span>
-                <span className="text-sm text-emerald-900 font-semibold">Luxe Detail Co.</span>
-                <span className="text-xs text-emerald-600 ml-auto font-medium">luxedetail.com</span>
+            <div className="bg-gray-50 rounded-lg px-2.5 py-1.5 border border-gray-100">
+              <div className="flex items-center gap-1.5 bg-emerald-50 rounded px-1.5 py-1 border border-emerald-200 mb-0.5">
+                <span className="text-[9px] font-mono text-emerald-600 font-bold">#1</span>
+                <span className="text-[10px] text-emerald-800 font-semibold">Luxe Detail Co.</span>
               </div>
-              {searchResults.map((r) => (
-                <div key={r.rank} className="flex items-center gap-2 py-1.5 opacity-60">
-                  <span className="text-xs font-mono text-gray-400 w-4">#{r.rank + 1}</span>
-                  <span className="text-sm text-gray-500">{r.name}</span>
-                  <span className="text-xs text-gray-400 ml-auto">{r.url}</span>
+              {["AutoShine Pro", "DetailKing"].map((n, i) => (
+                <div key={i} className="flex items-center gap-1.5 opacity-50 py-0.5">
+                  <span className="text-[9px] font-mono text-gray-400">#{i + 2}</span>
+                  <span className="text-[10px] text-gray-500">{n}</span>
                 </div>
               ))}
             </div>
@@ -344,41 +262,39 @@ function SEOFixMockup() {
 
 function ResultsMockup() {
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-      <div className="px-5 py-3 flex items-center gap-2 border-b border-gray-100">
-        <BarChart3 className="w-4 h-4 text-emerald-600" />
-        <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">30-Day Results</span>
-        <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-medium ml-auto">Live</span>
+    <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
+      <div className="px-3 py-1.5 bg-gray-50 border-b border-gray-100 flex items-center justify-between">
+        <div className="flex items-center gap-1.5">
+          <BarChart3 className="w-3 h-3 text-emerald-600" />
+          <span className="text-[9px] text-gray-400 uppercase tracking-wider">30-Day Results</span>
+        </div>
+        <span className="text-[9px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full font-medium">Live</span>
       </div>
-      <div className="p-5">
-        <div className="grid grid-cols-3 gap-3 mb-5">
-          <div className="bg-emerald-50 rounded-xl p-3 text-center border border-emerald-100">
-            <p className="text-2xl font-bold text-emerald-700">$12.4k</p>
-            <p className="text-xs text-emerald-600">Revenue</p>
+      <div className="p-2.5">
+        <div className="grid grid-cols-3 gap-1.5 mb-2.5">
+          <div className="bg-emerald-50 rounded-lg p-2 text-center border border-emerald-100">
+            <p className="text-lg font-bold text-emerald-700 leading-none">$12.4k</p>
+            <p className="text-[9px] text-emerald-600 mt-0.5">Revenue</p>
           </div>
-          <div className="bg-blue-50 rounded-xl p-3 text-center border border-blue-100">
-            <p className="text-2xl font-bold text-blue-700">47</p>
-            <p className="text-xs text-blue-600">Customers</p>
+          <div className="bg-blue-50 rounded-lg p-2 text-center border border-blue-100">
+            <p className="text-lg font-bold text-blue-700 leading-none">47</p>
+            <p className="text-[9px] text-blue-600 mt-0.5">Customers</p>
           </div>
-          <div className="bg-purple-50 rounded-xl p-3 text-center border border-purple-100">
-            <p className="text-2xl font-bold text-purple-700">#1</p>
-            <p className="text-xs text-purple-600">Local Rank</p>
+          <div className="bg-purple-50 rounded-lg p-2 text-center border border-purple-100">
+            <p className="text-lg font-bold text-purple-700 leading-none">#1</p>
+            <p className="text-[9px] text-purple-600 mt-0.5">Local Rank</p>
           </div>
         </div>
-        <div className="space-y-2">
+        <div className="space-y-1">
           {[
             { label: "Website built from scratch", icon: Globe },
-            { label: "Competitor analysis completed", icon: Search },
-            { label: "Site imagery optimized", icon: Image },
-            { label: "SEO issues fixed automatically", icon: Target },
+            { label: "Competitor analysis done", icon: Search },
+            { label: "SEO fixed automatically", icon: Target },
             { label: "Ranked #1 on search", icon: TrendingUp },
           ].map((item, i) => (
-            <div key={i} className="flex items-center gap-3 bg-gray-50 rounded-lg px-3 py-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-              <div className="flex items-center gap-2 flex-1">
-                <item.icon className="w-3.5 h-3.5 text-gray-400" />
-                <span className="text-sm text-gray-700">{item.label}</span>
-              </div>
+            <div key={i} className="flex items-center gap-2 py-0.5">
+              <CheckCircle2 className="w-3 h-3 text-emerald-500 flex-shrink-0" />
+              <span className="text-[10px] text-gray-600">{item.label}</span>
             </div>
           ))}
         </div>
@@ -386,7 +302,6 @@ function ResultsMockup() {
     </div>
   );
 }
-
 
 export default function Studio() {
   return (
@@ -407,66 +322,45 @@ export default function Studio() {
       <section className="py-8 sm:py-12 px-4 sm:px-8">
         <div className="max-w-6xl mx-auto space-y-4">
 
-          <div className="grid lg:grid-cols-2 gap-4">
-            <FadeIn>
-              <div className="bg-[#f0eeea] rounded-[20px] p-6 sm:p-8 h-full flex flex-col">
-                <div className="mb-5">
+          <FadeIn>
+            <div className="bg-[#f0eeea] rounded-[20px] p-5 sm:p-7">
+              <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-start">
+                <div>
                   <h3 className="font-semibold text-base text-gray-900 mb-1">Tell it what you're building</h3>
-                  <p className="text-gray-500 text-sm">One sentence. Grunt handles the rest.</p>
-                </div>
-                <div className="flex-1">
+                  <p className="text-gray-500 text-sm mb-4">One sentence. Grunt handles the rest.</p>
                   <PromptMockup />
                 </div>
-              </div>
-            </FadeIn>
-
-            <FadeIn>
-              <div className="bg-[#f0eeea] rounded-[20px] p-6 sm:p-8 h-full flex flex-col">
-                <div className="mb-5">
+                <div>
                   <h3 className="font-semibold text-base text-gray-900 mb-1">30 seconds. Full website.</h3>
-                  <p className="text-gray-500 text-sm">SEO-optimized, branded, ready to launch. Not a template.</p>
-                </div>
-                <div className="flex-1">
+                  <p className="text-gray-500 text-sm mb-4">SEO-optimized, branded, ready to launch.</p>
                   <WebsiteBuildMockup />
                 </div>
               </div>
-            </FadeIn>
-          </div>
+            </div>
+          </FadeIn>
 
           <div className="grid md:grid-cols-3 gap-4">
             <FadeIn>
-              <div className="bg-[#f0eeea] rounded-[20px] p-5 sm:p-6 h-full flex flex-col">
-                <div className="mb-4">
-                  <h3 className="font-semibold text-base text-gray-900 mb-1">Competitor intelligence</h3>
-                  <p className="text-gray-500 text-sm">Scans your rivals. Fixes your site to win.</p>
-                </div>
-                <div className="flex-1">
-                  <CompetitorAnalysisMockup />
-                </div>
+              <div className="bg-[#f0eeea] rounded-[20px] p-5 h-full">
+                <h3 className="font-semibold text-base text-gray-900 mb-1">Competitor intelligence</h3>
+                <p className="text-gray-500 text-sm mb-3">Scans your rivals. Fixes your site to win.</p>
+                <CompetitorAnalysisMockup />
               </div>
             </FadeIn>
 
             <FadeIn>
-              <div className="bg-[#f0eeea] rounded-[20px] p-5 sm:p-6 h-full flex flex-col">
-                <div className="mb-4">
-                  <h3 className="font-semibold text-base text-gray-900 mb-1">Works while you sleep</h3>
-                  <p className="text-gray-500 text-sm">2 AM — finds SEO problems, fixes them. You wake up ranked #1.</p>
-                </div>
-                <div className="flex-1">
-                  <SEOFixMockup />
-                </div>
+              <div className="bg-[#f0eeea] rounded-[20px] p-5 h-full">
+                <h3 className="font-semibold text-base text-gray-900 mb-1">Works while you sleep</h3>
+                <p className="text-gray-500 text-sm mb-3">Finds SEO problems at 2 AM. Fixes them.</p>
+                <SEOFixMockup />
               </div>
             </FadeIn>
 
             <FadeIn>
-              <div className="bg-[#f0eeea] rounded-[20px] p-5 sm:p-6 h-full flex flex-col">
-                <div className="mb-4">
-                  <h3 className="font-semibold text-base text-gray-900 mb-1">From zero to revenue</h3>
-                  <p className="text-gray-500 text-sm">Website, customers, #1 ranking. All from one prompt.</p>
-                </div>
-                <div className="flex-1">
-                  <ResultsMockup />
-                </div>
+              <div className="bg-[#f0eeea] rounded-[20px] p-5 h-full">
+                <h3 className="font-semibold text-base text-gray-900 mb-1">From zero to revenue</h3>
+                <p className="text-gray-500 text-sm mb-3">Website, customers, #1 ranking. One prompt.</p>
+                <ResultsMockup />
               </div>
             </FadeIn>
           </div>
