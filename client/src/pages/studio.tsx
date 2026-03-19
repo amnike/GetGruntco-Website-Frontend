@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useState, useEffect, useRef } from "react";
 import {
   ArrowRight, Search, TrendingUp, CheckCircle2,
@@ -539,34 +540,48 @@ export default function Studio() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-24 px-4 sm:px-8" style={{ backgroundColor: "#f8f6f1" }}>
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="py-16 sm:py-24 px-4 sm:px-8 bg-white">
+        <div className="max-w-2xl mx-auto">
           <FadeIn>
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 leading-tight mb-4">
-              Other companies use AI to replace you.
-              <span className="block text-gray-400 italic mt-1">We use AI to make you the business owner.</span>
-            </h2>
-            <p className="text-lg text-gray-600 mb-10 max-w-xl mx-auto">
-              One prompt. One agent. Your entire business — built, optimized, and growing.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
-                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
-              >
-                Start Building — Free
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                onClick={() => window.location.href = 'https://calendly.com/nick-getgrunt/schedule-demo'}
-                className="border-gray-300 text-gray-700 rounded-full px-8 bg-white"
-              >
-                Book a Demo
-              </Button>
-            </div>
+            <p className="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-3">FAQ</p>
+            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-10">Common questions</h2>
+            <Accordion type="single" collapsible className="space-y-2">
+              {[
+                {
+                  q: "Do I need to know how to code?",
+                  a: "Not at all. You describe your business in plain English and Grunt Studio builds everything — website, logo, and customer strategy — automatically.",
+                },
+                {
+                  q: "How long does it take to launch?",
+                  a: "Most businesses are live in under 5 minutes. Type your prompt, review what Grunt builds, and hit publish. That's it.",
+                },
+                {
+                  q: "What's included in Grunt Studio?",
+                  a: "Website builder, logo generation, SEO setup, lead finder, revenue planning, and AI-powered marketing — all in one plan. No extra tools needed.",
+                },
+                {
+                  q: "Can I use my own domain?",
+                  a: "Yes. You can connect any custom domain you already own, or we can help you register one.",
+                },
+                {
+                  q: "What if I already have a website?",
+                  a: "Grunt Studio can rebuild it better or work alongside it. Many users keep their existing site and just use Grunt for lead gen and marketing.",
+                },
+                {
+                  q: "Is there a free trial?",
+                  a: "Yes — you can start building for free with no credit card required. Upgrade when you're ready to go live.",
+                },
+              ].map((item, i) => (
+                <AccordionItem key={i} value={`item-${i}`} className="border border-gray-100 rounded-2xl px-5 data-[state=open]:bg-gray-50 transition-colors">
+                  <AccordionTrigger className="text-left text-base font-medium text-gray-900 py-4 hover:no-underline">
+                    {item.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-gray-500 text-sm leading-relaxed pb-4">
+                    {item.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </FadeIn>
         </div>
       </section>
