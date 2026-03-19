@@ -86,12 +86,15 @@ function FindCustomersMockup() {
 
   return (
     <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
-      <div className="px-3 py-2 bg-gray-50 border-b border-gray-100 flex items-center justify-between">
-        <div className="flex items-center gap-1.5">
-          <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-          <span className="text-[9px] font-semibold text-gray-600">10,000 businesses near you</span>
+      <div className="px-3 py-2 border-b border-gray-100">
+        <p className="text-[11px] font-semibold text-gray-800 mb-1">Here's a list of businesses near you that might be interested in your service.</p>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+            <span className="text-[9px] text-gray-500">10,000 matches found</span>
+          </div>
+          <span className="text-[9px] text-blue-600 font-semibold">{visibleRows} shown</span>
         </div>
-        <span className="text-[9px] text-blue-600 font-semibold">{visibleRows} shown</span>
       </div>
       {/* Table header */}
       <div className="grid grid-cols-[1fr_1fr_auto] gap-x-2 px-2.5 py-1 bg-gray-50 border-b border-gray-100">
@@ -480,7 +483,7 @@ export default function Studio() {
             <FadeIn>
               <div className="bg-[#f0eeea] rounded-[20px] p-5 h-full">
                 <h3 className="font-semibold text-base text-gray-900 mb-1">Find Customers</h3>
-                <p className="text-gray-500 text-sm mb-3">Here's a list of businesses near you that are ready to buy what you sell.</p>
+                <p className="text-gray-500 text-sm mb-3">Grunt helps you find customers and start making money — on autopilot.</p>
                 <FindCustomersMockup />
               </div>
             </FadeIn>
