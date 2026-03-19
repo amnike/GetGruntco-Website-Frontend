@@ -389,10 +389,10 @@ function HeroPromptBox() {
 
 export default function Studio() {
   return (
-    <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
+    <div className="min-h-screen overflow-x-hidden" dir="ltr">
       <Navbar />
 
-      <section className="pt-32 pb-16 px-4 sm:px-8">
+      <section className="pt-32 pb-16 px-4 sm:px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-4xl mx-auto text-center">
           <div className="mb-6 flex justify-center">
             <div className="inline-flex items-center gap-2 bg-gray-900 text-white px-4 py-1.5 rounded-full text-xs font-medium tracking-wide shadow-sm">
@@ -460,7 +460,7 @@ export default function Studio() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-24 px-4 sm:px-8">
+      <section className="py-16 sm:py-24 px-4 sm:px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
           <FadeIn>
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 leading-tight mb-4">
