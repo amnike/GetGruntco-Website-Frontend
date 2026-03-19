@@ -390,31 +390,36 @@ function ResultsMockup() {
 function BentoFeatureList() {
   const [active, setActive] = useState(0);
   const features = [
-    { label: "One-prompt setup", desc: "Describe your business in one sentence. Grunt builds the rest." },
+    { label: "One-prompt setup", desc: "Describe your business in one sentence. Grunt builds everything else." },
     { label: "Custom branding", desc: "Logo, colors, and imagery matched to your industry — not a template." },
     { label: "SEO optimized", desc: "Structured data, meta tags, and page speed — built in from day one." },
     { label: "Competitor-aware", desc: "Grunt studies your top competitors and adjusts your site to win." },
     { label: "Always improving", desc: "Grunt works while you sleep — fixing, optimizing, and ranking you higher." },
   ];
   return (
-    <div className="space-y-1">
-      {features.map((f, i) => (
-        <button
-          key={i}
-          onClick={() => setActive(active === i ? -1 : i)}
-          className="w-full text-left"
-        >
-          <div className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${active === i ? "bg-gray-50" : "hover:bg-gray-50/50"}`}>
-            <span className="text-gray-400 text-lg font-light flex-shrink-0">{active === i ? "×" : "+"}</span>
-            <div>
-              <span className="text-sm font-medium text-gray-900">{f.label}</span>
-              {active === i && (
-                <p className="text-xs text-gray-500 mt-1 animate-in fade-in duration-200">{f.desc}</p>
-              )}
+    <div className="space-y-2">
+      {features.map((f, i) => {
+        const isActive = active === i;
+        return (
+          <button
+            key={i}
+            onClick={() => setActive(isActive ? -1 : i)}
+            className="w-full text-left group"
+          >
+            <div className="flex items-start gap-3">
+              <span className="w-6 h-6 rounded-md border border-gray-200 bg-white flex items-center justify-center text-gray-400 text-sm flex-shrink-0 mt-0.5 group-hover:border-gray-300 transition-colors">
+                {isActive ? "×" : "+"}
+              </span>
+              <div className="flex-1 min-w-0">
+                <span className="text-sm font-medium text-gray-900">{f.label}</span>
+                {isActive && (
+                  <p className="text-xs text-gray-500 mt-1.5 leading-relaxed animate-in fade-in duration-200">{f.desc}</p>
+                )}
+              </div>
             </div>
-          </div>
-        </button>
-      ))}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -424,49 +429,27 @@ export default function Studio() {
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
       <Navbar />
 
-      <section className="pt-32 pb-16 px-4 sm:px-8">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="pt-32 pb-6 px-4 sm:px-8">
+        <div className="max-w-6xl mx-auto">
           <FadeIn>
-            <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">Grunt Studio</p>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
-              One prompt.
-              <span className="block text-gray-400 italic">An entire business.</span>
+            <p className="text-sm font-medium text-emerald-700 mb-4">All-in-one platform</p>
+            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-[1.1] mb-0 max-w-lg">
+              Launch and grow your business
             </h1>
-            <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
-              Tell Grunt what you're building. It creates your website, analyzes your competitors, fixes your SEO, and brings you paying customers — all while you sleep.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
-                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
-              >
-                Build My Business
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                onClick={() => window.location.href = 'https://calendly.com/nick-getgrunt/schedule-demo'}
-                className="border-gray-300 text-gray-700 rounded-full px-8 bg-white"
-              >
-                Book a Demo
-              </Button>
-            </div>
           </FadeIn>
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 px-4 sm:px-8">
-        <div className="max-w-6xl mx-auto space-y-5">
+      <section className="py-8 sm:py-12 px-4 sm:px-8">
+        <div className="max-w-6xl mx-auto space-y-4">
 
           <FadeIn>
-            <div className="bg-white rounded-3xl overflow-hidden">
+            <div className="bg-[#f0eeea] rounded-[20px] overflow-hidden">
               <div className="grid lg:grid-cols-12">
-                <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10">
+                <div className="lg:col-span-7 p-5 sm:p-7">
                   <PromptMockup />
                 </div>
-                <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-gray-100">
+                <div className="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-center">
                   <BentoFeatureList />
                 </div>
               </div>
@@ -474,31 +457,31 @@ export default function Studio() {
           </FadeIn>
 
           <FadeIn>
-            <div className="bg-white rounded-3xl overflow-hidden">
+            <div className="bg-[#f0eeea] rounded-[20px] overflow-hidden">
               <div className="grid lg:grid-cols-12">
-                <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10">
+                <div className="lg:col-span-8 p-5 sm:p-7">
                   <WebsiteBuildMockup />
                 </div>
-                <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-end border-t lg:border-t-0 lg:border-l border-gray-100">
-                  <h3 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
+                <div className="lg:col-span-4 p-5 sm:p-7 flex flex-col justify-end">
+                  <h3 className="font-semibold text-base text-gray-900 mb-1">
                     30 seconds. Full website.
                   </h3>
                   <p className="text-gray-500 text-sm leading-relaxed">
-                    A beautifully designed, SEO-optimized website with full branding — ready to launch. Not a template. Built specifically for your business.
+                    A beautifully designed, SEO-optimized website — not a template. Built specifically for your business.
                   </p>
                 </div>
               </div>
             </div>
           </FadeIn>
 
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid md:grid-cols-3 gap-4">
             <FadeIn>
-              <div className="bg-white rounded-3xl p-5 sm:p-6 h-full flex flex-col">
-                <div className="flex-1 mb-5">
+              <div className="bg-[#f0eeea] rounded-[20px] h-full flex flex-col overflow-hidden">
+                <div className="flex-1 p-5 sm:p-6 pb-0">
                   <CompetitorAnalysisMockup />
                 </div>
-                <div>
-                  <h3 className="font-serif text-lg text-gray-900 font-semibold mb-1">Competitor intelligence</h3>
+                <div className="p-5 sm:p-6 pt-4">
+                  <h3 className="font-semibold text-base text-gray-900 mb-1">Competitor intelligence</h3>
                   <p className="text-gray-500 text-sm leading-relaxed">
                     Analyzes your top competitors and fixes your site automatically.
                   </p>
@@ -507,12 +490,12 @@ export default function Studio() {
             </FadeIn>
 
             <FadeIn>
-              <div className="bg-white rounded-3xl p-5 sm:p-6 h-full flex flex-col">
-                <div className="flex-1 mb-5">
+              <div className="bg-[#f0eeea] rounded-[20px] h-full flex flex-col overflow-hidden">
+                <div className="flex-1 p-5 sm:p-6 pb-0">
                   <SEOFixMockup />
                 </div>
-                <div>
-                  <h3 className="font-serif text-lg text-gray-900 font-semibold mb-1">Works while you sleep</h3>
+                <div className="p-5 sm:p-6 pt-4">
+                  <h3 className="font-semibold text-base text-gray-900 mb-1">Works while you sleep</h3>
                   <p className="text-gray-500 text-sm leading-relaxed">
                     2 AM — Grunt finds SEO problems and fixes them. You wake up ranked #1.
                   </p>
@@ -521,12 +504,12 @@ export default function Studio() {
             </FadeIn>
 
             <FadeIn>
-              <div className="bg-white rounded-3xl p-5 sm:p-6 h-full flex flex-col">
-                <div className="flex-1 mb-5">
+              <div className="bg-[#f0eeea] rounded-[20px] h-full flex flex-col overflow-hidden">
+                <div className="flex-1 p-5 sm:p-6 pb-0">
                   <ResultsMockup />
                 </div>
-                <div>
-                  <h3 className="font-serif text-lg text-gray-900 font-semibold mb-1">From zero to revenue</h3>
+                <div className="p-5 sm:p-6 pt-4">
+                  <h3 className="font-semibold text-base text-gray-900 mb-1">From zero to revenue</h3>
                   <p className="text-gray-500 text-sm leading-relaxed">
                     A live website. Paying customers. Top search ranking. All from one prompt.
                   </p>
