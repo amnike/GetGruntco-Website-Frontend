@@ -303,6 +303,56 @@ function ResultsMockup() {
   );
 }
 
+const EXAMPLE_PROMPTS = [
+  "I just launched a car detailing business. Build me a website that gets customers.",
+  "I run a local bakery. I need a site that takes online orders.",
+  "I'm a personal trainer. Help me get clients online.",
+  "I just opened a pet grooming salon. Build my online presence.",
+];
+
+function HeroPromptBox() {
+  const [value, setValue] = useState("");
+  const [placeholder, setPlaceholder] = useState(EXAMPLE_PROMPTS[0]);
+
+  useEffect(() => {
+    let i = 0;
+    const interval = setInterval(() => {
+      i = (i + 1) % EXAMPLE_PROMPTS.length;
+      setPlaceholder(EXAMPLE_PROMPTS[i]);
+    }, 3500);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleSubmit = () => {
+    const query = value.trim() || placeholder;
+    window.location.href = `https://app.getgrunt.co/sign-up?prompt=${encodeURIComponent(query)}`;
+  };
+
+  return (
+    <div className="max-w-2xl mx-auto">
+      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-full shadow-sm px-4 py-2 focus-within:border-gray-400 transition-colors">
+        <Bot className="w-4 h-4 text-gray-400 flex-shrink-0" />
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+          placeholder={placeholder}
+          className="flex-1 bg-transparent text-sm text-gray-700 placeholder:text-gray-400 outline-none py-1 min-w-0"
+        />
+        <button
+          onClick={handleSubmit}
+          className="bg-gray-900 hover:bg-gray-800 text-white text-sm font-medium rounded-full px-4 py-1.5 flex items-center gap-1.5 flex-shrink-0 transition-colors"
+        >
+          Build it
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
+      <p className="text-xs text-gray-400 mt-3 text-center">Free to start · No credit card required</p>
+    </div>
+  );
+}
+
 export default function Studio() {
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
@@ -315,27 +365,10 @@ export default function Studio() {
             The complete AI
             <span className="block text-gray-400 italic">business builder</span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
             Launch a website, get customers, and grow your business faster with AI. Get online in 30 seconds.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button
-              size="lg"
-              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
-              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
-            >
-              Start Building — Free
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={() => window.location.href = 'https://calendly.com/nick-getgrunt/schedule-demo'}
-              className="border-gray-300 text-gray-700 rounded-full px-8 bg-white"
-            >
-              Book a Demo
-            </Button>
-          </div>
+          <HeroPromptBox />
         </div>
       </section>
 
