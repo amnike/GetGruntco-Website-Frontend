@@ -12,6 +12,7 @@ interface NavbarProps {
 
 const productLeftItems = [
   { id: "how-it-works", label: "Optimize Conversions", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
+  { id: "studio", label: "Studio", href: "/studio", desc: "Build an entire business from one prompt" },
   { id: "sales-assistant", label: "Sales & Marketing Assistant", href: "/researcher", desc: "AI that talks to visitors to bring feedback and help sell your product 24/7" },
   { id: "market-research", label: "Market Research", href: "/market-research", desc: "Find trending products with real margins" },
   { id: "whatsapp-sales", label: "WhatsApp Sales", href: "/product/sales", desc: "Close deals and follow up with customers on WhatsApp — automatically" },
@@ -23,6 +24,10 @@ const rightPanels: Record<string, { href: string; label: string; desc: string; e
     { href: "/the-difference", label: "The Difference", desc: "See what changes when Grunt is on your site" },
     { href: "/compare/hotjar-clarity", label: "Grunt vs Hotjar vs Clarity", desc: "See how Grunt compares to heatmap tools" },
     { href: "https://app.getgrunt.co/sign-up", label: "Try Grunt AI", desc: "Get started for free — no credit card required", external: true },
+  ],
+  "studio": [
+    { href: "/studio", label: "How It Works", desc: "See how Grunt builds your entire business from a single prompt" },
+    { href: "https://app.getgrunt.co/sign-up", label: "Try Studio Free", desc: "Get started for free — no credit card required", external: true },
   ],
   "sales-assistant": [
     { href: "/researcher", label: "How It Works", desc: "See how the Sales & Marketing Assistant helps you sell more" },
@@ -308,7 +313,21 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                   </div>
 
                   <div className="mt-1">
-                    <button onClick={() => setMobileActiveSection(mobileActiveSection === "sales-assistant" ? "how-it-works" : "sales-assistant")} className="flex items-center justify-between w-full py-2">
+                    <button onClick={() => setMobileActiveSection(mobileActiveSection === "studio" ? "" : "studio")} className="flex items-center justify-between w-full py-2">
+                      <span className="text-lg font-medium text-gray-700">Studio</span>
+                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "studio" ? 'rotate-180' : ''}`} />
+                    </button>
+                    {mobileActiveSection === "studio" && (
+                      <div className="pl-4 mt-1 space-y-1">
+                        {rightPanels["studio"].map((item) => (
+                          <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="mt-1">
+                    <button onClick={() => setMobileActiveSection(mobileActiveSection === "sales-assistant" ? "" : "sales-assistant")} className="flex items-center justify-between w-full py-2">
                       <span className="text-lg font-medium text-gray-700">Sales & Marketing Assistant</span>
                       <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "sales-assistant" ? 'rotate-180' : ''}`} />
                     </button>
