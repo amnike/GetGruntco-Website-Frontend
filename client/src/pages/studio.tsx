@@ -187,13 +187,21 @@ function RevenuePlanMockup() {
   const [submitted, setSubmitted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [checkedItems, setCheckedItems] = useState<number[]>([]);
+  const [showPlan, setShowPlan] = useState(false);
 
   const fullQuery = "How do I make $10K in 30 days?";
-  const items = [
+  const checklistItems = [
     "Researching your market",
     "Identifying customer channels",
     "Building competitor analysis",
     "Drafting 30-day action plan",
+  ];
+
+  const planLines = [
+    { color: "text-amber-600 bg-amber-50", label: "Gap found", text: "Your top competitor 'Prestige Auto Spa' targets luxury German cars — your site shows American vehicles." },
+    { color: "text-emerald-700 bg-emerald-50", label: "The math", text: "50 luxury details × $200 = $10,000. One campaign. 30 days." },
+    { color: "text-blue-700 bg-blue-50", label: "Action", text: "Launch Google Ads for 'luxury car detailing [city]' — avg. CPC $2.40, est. 180 clicks/week." },
+    { color: "text-purple-700 bg-purple-50", label: "Quick win", text: "Add a 'German & European specialist' banner. Conversions typically jump 34% within 7 days." },
   ];
 
   useEffect(() => {
@@ -201,11 +209,11 @@ function RevenuePlanMockup() {
     setSubmitted(false);
     setProgress(0);
     setCheckedItems([]);
+    setShowPlan(false);
 
     const timers: ReturnType<typeof setTimeout>[] = [];
     let progInterval: ReturnType<typeof setInterval> | null = null;
 
-    // Type each character with 55ms delay
     for (let i = 0; i < fullQuery.length; i++) {
       timers.push(setTimeout(() => {
         setTypedText(fullQuery.slice(0, i + 1));
@@ -213,11 +221,8 @@ function RevenuePlanMockup() {
     }
 
     const submitAt = 400 + fullQuery.length * 55 + 400;
-
-    // Submit
     timers.push(setTimeout(() => setSubmitted(true), submitAt));
 
-    // Start progress bar
     timers.push(setTimeout(() => {
       let prog = 0;
       progInterval = setInterval(() => {
@@ -227,18 +232,17 @@ function RevenuePlanMockup() {
       }, 60);
     }, submitAt + 300));
 
-    // Checklist items appear
-    items.forEach((_, i) => {
+    checklistItems.forEach((_, i) => {
       timers.push(setTimeout(() => {
         setCheckedItems((prev) => [...prev, i]);
-      }, submitAt + 800 + i * 650));
+      }, submitAt + 800 + i * 600));
     });
 
-    // Loop restart
-    const loopAt = submitAt + 800 + items.length * 650 + 2000;
-    timers.push(setTimeout(() => {
-      setLoopKey((k) => k + 1);
-    }, loopAt));
+    const planAt = submitAt + 800 + checklistItems.length * 600 + 500;
+    timers.push(setTimeout(() => setShowPlan(true), planAt));
+
+    const loopAt = planAt + 6000;
+    timers.push(setTimeout(() => setLoopKey((k) => k + 1), loopAt));
 
     return () => {
       timers.forEach(clearTimeout);
@@ -247,8 +251,7 @@ function RevenuePlanMockup() {
   }, [loopKey]);
 
   return (
-    <div className="flex flex-col gap-2 mt-1">
-      {/* Submitted bubble */}
+    <div className="flex flex-col gap-2 mt-1 overflow-hidden">
       {submitted && (
         <div className="flex justify-end">
           <div className="bg-white rounded-2xl rounded-tr-sm px-3 py-2 text-[11px] text-gray-700 shadow-sm max-w-[85%]">
@@ -257,19 +260,15 @@ function RevenuePlanMockup() {
         </div>
       )}
 
-      {/* Plan building response */}
-      {submitted && (
+      {submitted && !showPlan && (
         <div className="bg-white rounded-2xl rounded-tl-sm px-3 py-2.5 shadow-sm">
           <p className="text-[11px] font-semibold text-gray-800 mb-1.5">Building a revenue plan...</p>
           <div className="w-full h-1 bg-gray-100 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-gray-800 rounded-full transition-all duration-75"
-              style={{ width: `${progress}%` }}
-            />
+            <div className="h-full bg-gray-800 rounded-full transition-all duration-75" style={{ width: `${progress}%` }} />
           </div>
           {checkedItems.length > 0 && (
             <div className="mt-2 space-y-1.5">
-              {items.map((item, i) => (
+              {checklistItems.map((item, i) => (
                 <div key={i} className={`flex items-center gap-1.5 transition-opacity duration-300 ${checkedItems.includes(i) ? "opacity-100" : "opacity-0"}`}>
                   <div className="w-3.5 h-3.5 rounded-full border border-gray-800 bg-gray-800 flex items-center justify-center flex-shrink-0">
                     <svg width="7" height="5" viewBox="0 0 7 5" fill="none">
@@ -284,7 +283,20 @@ function RevenuePlanMockup() {
         </div>
       )}
 
-      {/* Input box — hidden after submit */}
+      {showPlan && (
+        <div className="bg-white rounded-2xl rounded-tl-sm px-3 py-2.5 shadow-sm">
+          <p className="text-[11px] font-bold text-gray-900 mb-2">Here's how you make $10K in 30 days 👇</p>
+          <div className="space-y-1.5">
+            {planLines.map((line, i) => (
+              <div key={i} className={`rounded-lg px-2 py-1.5 ${line.color.split(" ")[1]}`}>
+                <span className={`text-[9px] font-bold uppercase tracking-wide ${line.color.split(" ")[0]} block mb-0.5`}>{line.label}</span>
+                <p className="text-[10px] text-gray-700 leading-snug">{line.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {!submitted && (
         <div className="flex items-center gap-1.5 bg-white rounded-xl px-3 py-2 shadow-sm border border-gray-100 mt-1">
           <span className="text-[11px] text-gray-700 flex-1 min-h-[16px]">
