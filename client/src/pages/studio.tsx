@@ -352,8 +352,8 @@ export default function Studio() {
           <div className="grid md:grid-cols-3 gap-4">
             <FadeIn>
               <div className="bg-[#f0eeea] rounded-[20px] p-5 h-full">
-                <h3 className="font-semibold text-base text-gray-900 mb-1">Competitor intelligence</h3>
-                <p className="text-gray-500 text-sm mb-3">Scans your rivals. Fixes your site to win.</p>
+                <h3 className="font-semibold text-base text-gray-900 mb-1">Get A Professional Website</h3>
+                <p className="text-gray-500 text-sm mb-3">Built for your business, branded to convert, live in 30 seconds.</p>
                 <CompetitorAnalysisMockup />
               </div>
             </FadeIn>
