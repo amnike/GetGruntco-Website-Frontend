@@ -328,13 +328,13 @@ function BentoPromptInput() {
           Build it <ArrowRight className="w-4 h-4" />
         </button>
       </div>
-      <p className="text-xs text-gray-400 mt-1.5">
+      <p className="text-xs text-gray-400 mt-2 leading-relaxed">
         No idea yet?{" "}
         <a
           href="/market-research"
-          className="text-gray-600 font-medium underline underline-offset-2 hover:text-gray-900 transition-colors"
+          className="text-gray-600 font-medium underline underline-offset-2 hover:text-gray-900 transition-colors whitespace-normal"
         >
-          Use Grunt Market Research to find ideas that make money today →
+          Use Grunt Market Research to find profitable ideas →
         </a>
       </p>
     </div>
