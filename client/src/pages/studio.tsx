@@ -67,9 +67,9 @@ function FindCustomersMockup() {
   const [loopKey, setLoopKey] = useState(0);
 
   const businesses = [
-    { name: "Apex Media Co.",  type: "Marketing Agency", city: "Austin, TX",  fit: "High" },
-    { name: "Bloom Retail",    type: "E-commerce",       city: "Miami, FL",   fit: "High" },
-    { name: "CoreStack IT",    type: "SaaS",             city: "Denver, CO",  fit: "Mid"  },
+    { name: "The Harlow Estate",  type: "Lawn Maintenance",    city: "Austin, TX",   fit: "High" },
+    { name: "Oakridge HOA",       type: "Garden Design",       city: "Dallas, TX",   fit: "High" },
+    { name: "Vantage Properties", type: "Seasonal Cleanup",    city: "Houston, TX",  fit: "Mid"  },
   ];
 
   useEffect(() => {
@@ -92,7 +92,7 @@ function FindCustomersMockup() {
       {/* Column labels */}
       <div className="grid grid-cols-[1fr_1fr_44px] px-3 pt-2 pb-1">
         <span className="text-[9px] font-medium text-gray-300 uppercase tracking-wider">Business</span>
-        <span className="text-[9px] font-medium text-gray-300 uppercase tracking-wider">Industry</span>
+        <span className="text-[9px] font-medium text-gray-300 uppercase tracking-wider">Requirements</span>
         <span className="text-[9px] font-medium text-gray-300 uppercase tracking-wider text-right">Fit</span>
       </div>
       <div className="px-1 pb-2 space-y-0.5">
