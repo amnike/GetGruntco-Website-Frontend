@@ -244,60 +244,60 @@ function RevenuePlanMockup() {
   }, [loopKey]);
 
   return (
-    <div className="flex flex-col gap-2 mt-1 overflow-hidden">
-      {submitted && (
+    <div className="mt-1 rounded-xl bg-white shadow-sm overflow-hidden" style={{ height: 168 }}>
+      <div className="relative w-full h-full p-3 flex flex-col justify-between">
+
+        {/* Top: query bubble — always same position */}
         <div className="flex justify-end">
-          <div className="bg-white rounded-2xl rounded-tr-sm px-3 py-2 text-[11px] text-gray-700 shadow-sm max-w-[85%]">
+          <div className={`bg-gray-100 rounded-2xl rounded-tr-sm px-3 py-2 text-[11px] text-gray-700 max-w-[85%] transition-opacity duration-300 ${submitted ? "opacity-100" : "opacity-0"}`}>
             {fullQuery}
           </div>
         </div>
-      )}
 
-      {submitted && !showPlan && (
-        <div className="bg-white rounded-2xl rounded-tl-sm px-3 py-2.5 shadow-sm">
+        {/* Middle: building plan checklist */}
+        <div className={`transition-opacity duration-300 ${submitted && !showPlan ? "opacity-100" : "opacity-0"} absolute left-3 right-3 top-[42px]`}>
           <p className="text-[11px] font-semibold text-gray-800 mb-1.5">Building a revenue plan...</p>
           <div className="w-full h-1 bg-gray-100 rounded-full overflow-hidden">
             <div className="h-full bg-gray-800 rounded-full transition-all duration-75" style={{ width: `${progress}%` }} />
           </div>
-          {checkedItems.length > 0 && (
-            <div className="mt-2 space-y-1.5">
-              {checklistItems.map((item, i) => (
-                <div key={i} className={`flex items-center gap-1.5 transition-opacity duration-300 ${checkedItems.includes(i) ? "opacity-100" : "opacity-0"}`}>
-                  <div className="w-3.5 h-3.5 rounded-full border border-gray-800 bg-gray-800 flex items-center justify-center flex-shrink-0">
-                    <svg width="7" height="5" viewBox="0 0 7 5" fill="none">
-                      <path d="M1 2.5L2.8 4L6 1" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </div>
-                  <span className="text-[10px] text-gray-600">{item}</span>
+          <div className="mt-2 space-y-1">
+            {checklistItems.map((item, i) => (
+              <div key={i} className={`flex items-center gap-1.5 transition-opacity duration-300 ${checkedItems.includes(i) ? "opacity-100" : "opacity-0"}`}>
+                <div className="w-3 h-3 rounded-full border border-gray-800 bg-gray-800 flex items-center justify-center flex-shrink-0">
+                  <svg width="6" height="4" viewBox="0 0 7 5" fill="none">
+                    <path d="M1 2.5L2.8 4L6 1" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
                 </div>
-              ))}
-            </div>
-          )}
+                <span className="text-[10px] text-gray-600">{item}</span>
+              </div>
+            ))}
+          </div>
         </div>
-      )}
 
-      {showPlan && (
-        <div className="bg-white rounded-2xl rounded-tl-sm px-3 py-2.5 shadow-sm">
+        {/* Middle: plan result */}
+        <div className={`transition-opacity duration-500 ${showPlan ? "opacity-100" : "opacity-0"} absolute left-3 right-3 top-[42px]`}>
           <p className="text-[11px] text-gray-800 leading-snug">
             Your top competitor targets luxury German cars — your site shows American vehicles.{" "}
             <span className="font-semibold text-gray-900">Target 50 luxury customers @ $200 = $10K in 30 days.</span>
           </p>
         </div>
-      )}
 
-      {!submitted && (
-        <div className="flex items-center gap-1.5 bg-white rounded-xl px-3 py-2 shadow-sm border border-gray-100 mt-1">
-          <span className="text-[11px] text-gray-700 flex-1 min-h-[16px]">
-            {typedText}
-            <span className="inline-block w-[1px] h-[11px] bg-gray-700 ml-[1px] align-middle animate-pulse" />
-          </span>
-          <div className="w-5 h-5 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0">
-            <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-              <path d="M4 7V1M4 1L1.5 3.5M4 1L6.5 3.5" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
+        {/* Bottom: input box */}
+        <div className={`transition-opacity duration-300 ${!submitted ? "opacity-100" : "opacity-0"} absolute bottom-3 left-3 right-3`}>
+          <div className="flex items-center gap-1.5 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2">
+            <span className="text-[11px] text-gray-700 flex-1 min-h-[16px]">
+              {typedText}
+              <span className="inline-block w-[1px] h-[11px] bg-gray-700 ml-[1px] align-middle animate-pulse" />
+            </span>
+            <div className="w-5 h-5 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0">
+              <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+                <path d="M4 7V1M4 1L1.5 3.5M4 1L6.5 3.5" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
           </div>
         </div>
-      )}
+
+      </div>
     </div>
   );
 }
