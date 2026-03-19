@@ -587,6 +587,10 @@ export default function Studio() {
                   q: "How does Grunt help me run my business day-to-day?",
                   a: "Grunt goes far beyond building your website. It helps you write marketing content, respond to customer inquiries, automate repetitive tasks, optimize your SEO, generate invoices, and provides business insights - acting as your always-available business assistant.",
                 },
+                {
+                  q: "Is Grunt only for established businesses, or can new businesses use it too?",
+                  a: "Grunt works for both. Whether you're just starting out and need to get online quickly, or you're an established business looking to consolidate your tools and streamline operations, Grunt provides the complete toolkit you need. Not sure what kind of business to start? Grunt's Market Research tool can surface profitable ideas based on real demand in your area — so you can launch with confidence from day one.",
+                },
               ].map((item, i) => (
                 <AccordionItem key={i} value={`item-${i}`} className="border border-gray-100 rounded-2xl px-5 data-[state=open]:bg-gray-50 transition-colors">
                   <AccordionTrigger className="text-left text-base font-medium text-gray-900 py-4 hover:no-underline">
