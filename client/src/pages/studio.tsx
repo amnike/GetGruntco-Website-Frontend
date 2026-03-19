@@ -293,10 +293,10 @@ function RevenuePlanMockup() {
 function BentoPromptInput() {
   const [value, setValue] = useState("");
   const placeholders = [
-    "Car detailing business — build me a site that gets customers.",
-    "Local bakery — I need a site that takes online orders.",
-    "Personal trainer — help me get clients online.",
-    "Pet grooming salon — build my online presence.",
+    "Car detailing business — get me customers.",
+    "Local bakery — build my online store.",
+    "Personal trainer — help me get clients.",
+    "Pet grooming salon — build my website.",
   ];
   const [phIndex, setPhIndex] = useState(0);
 
