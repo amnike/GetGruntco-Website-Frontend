@@ -411,7 +411,7 @@ export default function Studio() {
         </div>
       </section>
 
-      <section className="py-8 sm:py-12 px-4 sm:px-8">
+      <section className="py-8 sm:py-12 px-4 sm:px-8 bg-white">
         <div className="max-w-6xl mx-auto space-y-4">
 
           <FadeIn>
