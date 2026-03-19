@@ -328,7 +328,6 @@ function BentoPromptInput() {
           Build it <ArrowRight className="w-4 h-4" />
         </button>
       </div>
-      <p className="text-xs text-gray-400 mt-3">Free to start · No credit card required</p>
       <p className="text-xs text-gray-400 mt-1.5">
         No idea yet?{" "}
         <a
