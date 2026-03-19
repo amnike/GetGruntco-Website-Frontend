@@ -315,10 +315,10 @@ const BUSINESS_THUMBS = [
 ];
 
 const EXAMPLE_PROMPTS = [
-  "I just launched a car detailing business. Build me a website that gets customers.",
-  "I run a local bakery. I need a site that takes online orders.",
-  "I'm a personal trainer. Help me get clients online.",
-  "I just opened a pet grooming salon. Build my online presence.",
+  "Car detailing business — build me a site that gets customers.",
+  "Local bakery — I need a site that takes online orders.",
+  "Personal trainer — help me get clients online.",
+  "Pet grooming salon — build my online presence.",
 ];
 
 function HeroPromptBox() {
@@ -340,20 +340,20 @@ function HeroPromptBox() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto">
-      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-full shadow-sm px-4 py-2 focus-within:border-gray-400 transition-colors">
-        <Bot className="w-4 h-4 text-gray-400 flex-shrink-0" />
+    <div className="max-w-2xl mx-auto px-1">
+      <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-full shadow-sm px-3 sm:px-4 py-2 focus-within:border-gray-400 transition-colors">
+        <Bot className="w-4 h-4 text-gray-400 flex-shrink-0 hidden sm:block" />
         <input
           type="text"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
           placeholder={placeholder}
-          className="flex-1 bg-transparent text-sm text-gray-700 placeholder:text-gray-400 outline-none py-1 min-w-0"
+          className="flex-1 bg-transparent text-sm text-gray-700 placeholder:text-gray-400 outline-none py-1 min-w-0 w-0"
         />
         <button
           onClick={handleSubmit}
-          className="bg-gray-900 hover:bg-gray-800 text-white text-sm font-medium rounded-full px-4 py-1.5 flex items-center gap-1.5 flex-shrink-0 transition-colors"
+          className="bg-gray-900 hover:bg-gray-800 text-white text-sm font-medium rounded-full px-3 sm:px-4 py-1.5 flex items-center gap-1.5 flex-shrink-0 transition-colors whitespace-nowrap"
         >
           Build it
           <ArrowRight className="w-3.5 h-3.5" />
@@ -392,7 +392,7 @@ export default function Studio() {
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
       <Navbar />
 
-      <section className="pt-32 pb-16 px-8">
+      <section className="pt-32 pb-16 px-4 sm:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <div className="mb-6 flex justify-center">
             <div className="inline-flex items-center gap-2 bg-gray-900 text-white px-4 py-1.5 rounded-full text-xs font-medium tracking-wide shadow-sm">
