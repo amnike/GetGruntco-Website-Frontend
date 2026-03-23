@@ -839,53 +839,38 @@ export default function Ecommerce() {
       </section>
 
       {/* Who is Grunt for? */}
-      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-20 px-8 bg-gray-950">
         <div className="max-w-5xl mx-auto">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 text-center mb-12">Who is Grunt for?</h2>
-          <div className="grid md:grid-cols-3 gap-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-2 tracking-tight">Who is Grunt for?</h2>
+          <p className="text-gray-500 text-center mb-12">If you're trying to build something, this is for you.</p>
+          <div className="grid md:grid-cols-3 gap-5">
             {[
               {
-                icon: (
-                  <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="24" cy="16" r="8"/>
-                    <path d="M8 40c0-8.837 7.163-16 16-16s16 7.163 16 16"/>
-                    <path d="M30 26l3 4-3 4M18 26l-3 4 3 4"/>
-                  </svg>
-                ),
-                title: "Aspiring Entrepreneurs",
-                desc: "Have an idea but don't know where to start? Grunt helps you validate, build, and launch your business from zero.",
-                color: "text-violet-500",
+                emoji: "💡",
+                title: "Idea People",
+                desc: "Got an idea but no clue where to start? Grunt finds you the right business, builds it, and gets your first customers.",
+                accent: "bg-violet-500/10 border-violet-500/20",
+                pill: "text-violet-400",
               },
               {
-                icon: (
-                  <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="8" y="20" width="32" height="24" rx="3"/>
-                    <path d="M16 20v-4a8 8 0 0116 0v4"/>
-                    <circle cx="24" cy="32" r="3"/>
-                    <path d="M24 35v4"/>
-                  </svg>
-                ),
-                title: "Small Business Owners",
-                desc: "Already running a business? Use Grunt to get more customers, automate sales, and grow revenue without hiring a team.",
-                color: "text-blue-500",
+                emoji: "🏪",
+                title: "Business Owners",
+                desc: "Already running something? Use Grunt to bring in more customers, automate your sales, and grow without hiring.",
+                accent: "bg-blue-500/10 border-blue-500/20",
+                pill: "text-blue-400",
               },
               {
-                icon: (
-                  <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M24 6L6 18v24h36V18L24 6z"/>
-                    <rect x="16" y="30" width="7" height="12"/>
-                    <rect x="25" y="24" width="7" height="18"/>
-                  </svg>
-                ),
+                emoji: "🏢",
                 title: "Agencies & Resellers",
-                desc: "White-label Grunt and offer AI-powered business tools to your clients. Manage multiple accounts from one dashboard.",
-                color: "text-emerald-500",
+                desc: "White-label Grunt and sell AI-powered tools to your clients. Manage everything from one dashboard.",
+                accent: "bg-emerald-500/10 border-emerald-500/20",
+                pill: "text-emerald-400",
               },
             ].map((card) => (
-              <div key={card.title} className="bg-[#f0eeea] rounded-[20px] p-8">
-                <div className={`mb-5 ${card.color}`}>{card.icon}</div>
-                <h3 className="font-serif text-xl text-gray-900 mb-3">{card.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{card.desc}</p>
+              <div key={card.title} className={`rounded-2xl p-7 border ${card.accent}`}>
+                <span className="text-3xl mb-5 block">{card.emoji}</span>
+                <h3 className={`text-lg font-bold mb-2 ${card.pill}`}>{card.title}</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">{card.desc}</p>
               </div>
             ))}
           </div>
