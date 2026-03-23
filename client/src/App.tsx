@@ -114,6 +114,7 @@ import WhyGrunt from "@/pages/why-grunt";
 import HowItWorks from "@/pages/how-it-works";
 import WhatWeSee from "@/pages/what-we-see";
 import WhatWeSeeV2 from "@/pages/what-we-see-v2";
+import TheDifference from "@/pages/the-difference";
 import ShopifyPage from "@/pages/shopify";
 import PricingPage from "@/pages/pricing";
 import AdMakeMoreSales from "@/pages/ad-make-more-sales";
@@ -212,7 +213,7 @@ function Router() {
       <Route path="/agencies/whatsapp-sales" component={AgencyWhatsAppSales} />
       <Route path="/agencies/whatsapp-marketing" component={AgencyWhatsAppMarketing} />
       <Route path="/compare" component={CompareIndex} />
-      <Route path="/the-difference" component={WhatWeSeeV2} />
+      <Route path="/the-difference" component={TheDifference} />
       <Route path="/compare/zapier" component={CompareZapier} />
       <Route path="/compare/make" component={CompareMake} />
       <Route path="/compare/n8n" component={CompareN8N} />

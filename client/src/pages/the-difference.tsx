@@ -1,176 +1,225 @@
 import { useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
-import { Link } from "wouter";
-import { ArrowRight, TrendingUp, Users } from "lucide-react";
-import { SiZapier, SiMake, SiAirbnb, SiDropbox, SiNike } from "react-icons/si";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
 export default function TheDifference() {
   useEffect(() => {
-    document.title = "The Difference - Grunt AI";
+    document.title = "Why Not Just Use ChatGPT? - Grunt AI";
   }, []);
 
-  const competitors = [
-    { name: "Zapier", logo: "zapier", href: "/compare/zapier" },
-    { name: "Make.com", logo: "make", href: "/compare/make" },
-    { name: "N8N", logo: "n8n", href: "/compare/n8n" },
-    { name: "Respond.io", logo: "respondio", href: "/compare/respond-io" },
-    { name: "GoHighLevel", logo: "gohighlevel", href: "/compare/gohighlevel" },
-  ];
-
-  const successStories = [
-    {
-      company: "Airbnb",
-      logo: SiAirbnb,
-      logoColor: "text-[#FF5A5F]",
-      thought: "We need better photos of listings",
-      wanted: "Hosts needed trust signals and personal connection with guests",
-      howTheyLearned: "Founders stayed with hosts and experienced the anxiety firsthand",
-    },
-    {
-      company: "Nike",
-      logo: SiNike,
-      logoColor: "text-white",
-      thought: "Athletes need better running shoes",
-      wanted: "Runners wanted shoes that felt like an extension of their feet",
-      howTheyLearned: "Phil Knight ran track and talked to athletes daily at meets",
-    },
-    {
-      company: "Dropbox",
-      logo: SiDropbox,
-      logoColor: "text-[#0061FF]",
-      thought: "People need cloud file storage",
-      wanted: "Users just wanted files to work across all their devices seamlessly",
-      howTheyLearned: "Founder watched friends struggle with USB drives and email attachments",
-    },
-  ];
-
   return (
-    <div className="min-h-screen" dir="ltr">
+    <div className="min-h-screen" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
       <Navbar />
-      
-      <section className="bg-[#f8f6f1] pt-32 pb-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-4">
-            The Difference
+
+      {/* Hero */}
+      <section className="pt-32 pb-16 px-8">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-4">Why not just use ChatGPT?</p>
+          <h1 className="font-bold tracking-tight text-4xl md:text-6xl text-gray-900 leading-tight mb-6">
+            ChatGPT gives you advice.
+            <span className="block text-orange-500">Grunt gets it done.</span>
           </h1>
-          <p className="text-xl md:text-2xl text-gray-900 font-medium mb-4">
-            We're not another CRM, lead gen, or automation tool.
+          <p className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto mb-8">
+            ChatGPT is a great assistant. But it can't click buttons, send messages, publish your site, or launch your app. Grunt can.
           </p>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            We help you talk to your customers to figure out what to build and what to sell—so your business can actually grow.
-          </p>
+          <Button
+            size="lg"
+            onClick={() => window.location.href = "https://app.getgrunt.co/sign-up"}
+            className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+          >
+            Get Started Free
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
         </div>
       </section>
 
-      <section className="bg-white py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-3 text-center">
-            There are two ways to grow
-          </h2>
-          <p className="text-gray-600 text-center mb-10 max-w-2xl mx-auto">
-            Most teams and small business owners suck at both... because they don't know how to ask the right questions or what signals to listen for.
-          </p>
+      {/* Comparison Cards */}
+      <section className="py-16 px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-6">
 
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-gray-50 rounded-2xl p-8 border border-gray-100">
-              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
-                <TrendingUp className="w-6 h-6 text-blue-600" />
+            {/* Get Customers */}
+            <div className="rounded-2xl border border-gray-100 overflow-hidden">
+              <div className="px-5 pt-5 pb-3">
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Get Customers</p>
               </div>
-              <h3 className="font-bold tracking-tight text-2xl text-gray-900 mb-3">Internal Growth</h3>
-              <p className="text-gray-600">
-                Get more from what you already have. Raise prices, upsell existing customers, reduce churn, and improve conversion rates.
-              </p>
-            </div>
-            
-            <div className="bg-gray-50 rounded-2xl p-8 border border-gray-100">
-              <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
-                <Users className="w-6 h-6 text-amber-600" />
-              </div>
-              <h3 className="font-bold tracking-tight text-2xl text-gray-900 mb-3">External Growth</h3>
-              <p className="text-gray-600">
-                Add more inputs. Acquire new customers, enter new markets, launch new products. More volume, more revenue.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-gray-900 py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-white mb-3 text-center">
-            Great businesses are built on listening
-          </h2>
-          <p className="text-gray-400 text-center mb-10 max-w-2xl mx-auto">
-            The biggest companies won because they talked to customers obsessively.
-          </p>
-
-          <div className="grid md:grid-cols-3 gap-4">
-            {successStories.map((story) => (
-              <div key={story.company} className="bg-gray-800 rounded-xl p-6 border border-gray-700">
-                <div className="flex items-center gap-3 mb-4">
-                  <story.logo className={`w-8 h-8 ${story.logoColor}`} />
-                  <h3 className="font-semibold text-white">{story.company}</h3>
+              <div className="mx-5 mb-4 rounded-xl bg-gray-50 border border-gray-100 p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-5 h-5 rounded-full bg-gray-800 flex items-center justify-center">
+                    <span className="text-white text-[9px] font-bold">G</span>
+                  </div>
+                  <span className="text-xs font-medium text-gray-500">ChatGPT says...</span>
                 </div>
-                
-                <div className="space-y-3">
-                  <div>
-                    <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">They thought</p>
-                    <p className="text-sm text-gray-300">"{story.thought}"</p>
+                <p className="text-xs text-gray-500 leading-relaxed">"To get customers, try posting on Instagram, running Facebook ads, building an email list, and engaging in community forums..."</p>
+                <div className="mt-3 flex items-center gap-1.5">
+                  <div className="w-4 h-4 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+                    <span className="text-red-500 text-[10px]">✕</span>
                   </div>
-                  
-                  <div>
-                    <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Customers wanted</p>
-                    <p className="text-sm text-white">"{story.wanted}"</p>
-                  </div>
-                  
-                  <div className="pt-2 border-t border-gray-700">
-                    <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">How they learned</p>
-                    <p className="text-xs text-gray-400">{story.howTheyLearned}</p>
-                  </div>
+                  <span className="text-[10px] text-red-400 font-medium">Just text. No action taken.</span>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              <div className="mx-5 mb-5 rounded-xl bg-emerald-50 border border-emerald-100 p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-5 h-5 rounded-full bg-gray-900 flex items-center justify-center">
+                    <span className="text-orange-400 text-[9px] font-bold">g</span>
+                  </div>
+                  <span className="text-xs font-medium text-gray-700">Grunt does...</span>
+                </div>
+                <div className="space-y-2">
+                  <div className="bg-white rounded-lg px-3 py-2 flex items-center gap-2 border border-emerald-100">
+                    <div className="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" />
+                    <span className="text-[11px] text-gray-700">WhatsApp campaign sent to 340 leads</span>
+                  </div>
+                  <div className="bg-white rounded-lg px-3 py-2 flex items-center gap-2 border border-emerald-100">
+                    <div className="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" />
+                    <span className="text-[11px] text-gray-700">AI follows up automatically</span>
+                  </div>
+                </div>
+                <div className="mt-3 flex items-center gap-1.5">
+                  <div className="w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                    <span className="text-white text-[10px]">✓</span>
+                  </div>
+                  <span className="text-[10px] text-emerald-700 font-medium">Real customers. Real conversations.</span>
+                </div>
+              </div>
+            </div>
 
-      <section className="bg-[#f8f6f1] py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-bold tracking-tight text-3xl text-gray-900 mb-8 text-center">
-            See the difference
-          </h2>
-          
-          <div className="space-y-3 mb-12">
-            {competitors.map((competitor) => (
-              <Link key={competitor.name} href={competitor.href}>
-                <div className="bg-white rounded-xl p-5 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all cursor-pointer group flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
-                      {competitor.logo === "zapier" && <SiZapier className="w-5 h-5 text-orange-500" />}
-                      {competitor.logo === "make" && <SiMake className="w-5 h-5 text-purple-600" />}
-                      {competitor.logo === "n8n" && <span className="text-sm font-bold text-green-600">n8n</span>}
-                      {competitor.logo === "respondio" && <span className="text-xs font-bold text-blue-600">R.io</span>}
-                      {competitor.logo === "gohighlevel" && <span className="text-xs font-bold text-red-600">GHL</span>}
+            {/* Build Your Website */}
+            <div className="rounded-2xl border border-gray-100 overflow-hidden">
+              <div className="px-5 pt-5 pb-3">
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Build Your Website</p>
+              </div>
+              <div className="mx-5 mb-4 rounded-xl bg-gray-50 border border-gray-100 p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-5 h-5 rounded-full bg-gray-800 flex items-center justify-center">
+                    <span className="text-white text-[9px] font-bold">G</span>
+                  </div>
+                  <span className="text-xs font-medium text-gray-500">ChatGPT says...</span>
+                </div>
+                <div className="bg-gray-900 rounded-lg p-2.5 font-mono text-[10px] text-green-400 leading-relaxed">
+                  <span className="text-gray-500">{"<html>"}</span><br />
+                  <span className="text-blue-400 ml-2">{"<head>..."}</span><br />
+                  <span className="text-gray-500 ml-2">{"<body>..."}</span><br />
+                  <span className="text-gray-600 text-[9px] mt-1 block">Copy this and host it yourself...</span>
+                </div>
+                <div className="mt-3 flex items-center gap-1.5">
+                  <div className="w-4 h-4 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+                    <span className="text-red-500 text-[10px]">✕</span>
+                  </div>
+                  <span className="text-[10px] text-red-400 font-medium">You still need to host it yourself.</span>
+                </div>
+              </div>
+              <div className="mx-5 mb-5 rounded-xl bg-emerald-50 border border-emerald-100 p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-5 h-5 rounded-full bg-gray-900 flex items-center justify-center">
+                    <span className="text-orange-400 text-[9px] font-bold">g</span>
+                  </div>
+                  <span className="text-xs font-medium text-gray-700">Grunt does...</span>
+                </div>
+                <div className="bg-white rounded-lg border border-emerald-100 overflow-hidden">
+                  <div className="bg-gray-900 px-3 py-1.5 flex items-center gap-2">
+                    <div className="flex gap-1">
+                      <div className="w-2 h-2 rounded-full bg-red-400" />
+                      <div className="w-2 h-2 rounded-full bg-yellow-400" />
+                      <div className="w-2 h-2 rounded-full bg-green-400" />
                     </div>
-                    <span className="font-medium text-gray-900 text-lg">Grunt vs {competitor.name}</span>
+                    <span className="text-[10px] text-gray-400">yourstore.grunt.co</span>
+                    <div className="ml-auto flex items-center gap-1">
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      <span className="text-[9px] text-emerald-400">Live</span>
+                    </div>
                   </div>
-                  <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-primary group-hover:translate-x-1 transition-all" />
+                  <div className="p-3 text-center">
+                    <p className="text-[10px] font-bold text-gray-900">Your Store</p>
+                    <p className="text-[9px] text-gray-400">Published in 60 seconds</p>
+                  </div>
                 </div>
-              </Link>
-            ))}
-          </div>
+                <div className="mt-3 flex items-center gap-1.5">
+                  <div className="w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                    <span className="text-white text-[10px]">✓</span>
+                  </div>
+                  <span className="text-[10px] text-emerald-700 font-medium">Live on the internet. Done.</span>
+                </div>
+              </div>
+            </div>
 
-          <div className="text-center">
-            <Link href="/#demo-section">
-              <button className="bg-primary text-white font-semibold px-8 py-3 rounded-xl hover:bg-primary/90 transition-colors">
-                See It In Action
-              </button>
-            </Link>
+            {/* Launch Your App */}
+            <div className="rounded-2xl border border-gray-100 overflow-hidden">
+              <div className="px-5 pt-5 pb-3">
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Launch Your App</p>
+              </div>
+              <div className="mx-5 mb-4 rounded-xl bg-gray-50 border border-gray-100 p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-5 h-5 rounded-full bg-gray-800 flex items-center justify-center">
+                    <span className="text-white text-[9px] font-bold">G</span>
+                  </div>
+                  <span className="text-xs font-medium text-gray-500">ChatGPT says...</span>
+                </div>
+                <div className="space-y-1.5">
+                  {["1. Create an Apple developer account", "2. Build your app in Xcode", "3. Configure signing certs", "4. Submit via App Store Connect..."].map((s, i) => (
+                    <p key={i} className="text-[10px] text-gray-500">{s}</p>
+                  ))}
+                </div>
+                <div className="mt-3 flex items-center gap-1.5">
+                  <div className="w-4 h-4 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+                    <span className="text-red-500 text-[10px]">✕</span>
+                  </div>
+                  <span className="text-[10px] text-red-400 font-medium">Instructions only. No app built.</span>
+                </div>
+              </div>
+              <div className="mx-5 mb-5 rounded-xl bg-emerald-50 border border-emerald-100 p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-5 h-5 rounded-full bg-gray-900 flex items-center justify-center">
+                    <span className="text-orange-400 text-[9px] font-bold">g</span>
+                  </div>
+                  <span className="text-xs font-medium text-gray-700">Grunt does...</span>
+                </div>
+                <div className="bg-white rounded-xl border border-emerald-100 p-3 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center flex-shrink-0">
+                    <span className="text-white text-base font-bold">A</span>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-bold text-gray-900">YourApp</p>
+                    <div className="flex items-center gap-1 mt-0.5">
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      <span className="text-[10px] text-emerald-600 font-medium">Submitted to App Store</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-3 flex items-center gap-1.5">
+                  <div className="w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                    <span className="text-white text-[10px]">✓</span>
+                  </div>
+                  <span className="text-[10px] text-emerald-700 font-medium">Real app. In the App Store.</span>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
-      
+
+      {/* Bottom CTA */}
+      <section className="py-20 px-8 bg-[#111111]">
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="font-bold tracking-tight text-3xl md:text-5xl text-white mb-4">
+            Stop getting advice.<br />
+            <span className="text-orange-500">Start getting results.</span>
+          </h2>
+          <p className="text-gray-400 text-lg mb-8">One platform that actually does the work — for less than $20/month.</p>
+          <Button
+            size="lg"
+            onClick={() => window.location.href = "https://app.getgrunt.co/sign-up"}
+            className="bg-orange-500 hover:bg-orange-600 text-white rounded-full px-10 text-base font-semibold"
+          >
+            Get Started Free
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+        </div>
+      </section>
+
       <FooterGeneral />
     </div>
   );
