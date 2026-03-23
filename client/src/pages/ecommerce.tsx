@@ -964,7 +964,7 @@ export default function Ecommerce() {
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">2</div>
                   <div>
                     <p className="font-medium text-gray-900 text-sm">Build your website</p>
-                    <p className="text-gray-600 text-sm">Drag, drop, publish. Your store is live — no developer, no waiting.</p>
+                    <p className="text-gray-600 text-sm">Drag, drop, publish. Your store goes live without touching a line of code.</p>
                   </div>
                 </div>
                 
@@ -972,7 +972,7 @@ export default function Ecommerce() {
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">3</div>
                   <div>
                     <p className="font-medium text-gray-900 text-sm">Write copy that sells</p>
-                    <p className="text-gray-600 text-sm">Use our guided tools to craft headlines and product descriptions that convert.</p>
+                    <p className="text-gray-600 text-sm">Our guided tools help you craft headlines and product descriptions that convert.</p>
                   </div>
                 </div>
               </div>
