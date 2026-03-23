@@ -1168,59 +1168,6 @@ export default function Ecommerce() {
         </div>
       </section>
 
-      {/* Page Intelligence Mockup Section */}
-      <section className="py-12 px-8 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div className="space-y-5">
-              <div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
-                  Know exactly where your revenue is leaking
-                </h2>
-                <p className="text-gray-600">
-                  Every issue is ranked by how many visitors it affects and the dollar impact on your bottom line. No more guessing what to fix first.
-                </p>
-              </div>
-              
-              <div className="space-y-4">
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
-                    <DollarSign className="w-6 h-6 text-red-700" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Revenue impact scoring</h3>
-                    <p className="text-gray-600 text-sm">Every issue shows the estimated revenue you're losing. Fix the biggest leaks first.</p>
-                  </div>
-                </div>
-                
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
-                    <Target className="w-6 h-6 text-blue-700" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Visitor-level attribution</h3>
-                    <p className="text-gray-600 text-sm">See exactly how many visitors hit each problem. From "67% bounce" to "412 people left because of price placement."</p>
-                  </div>
-                </div>
-                
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center">
-                    <TrendingUp className="w-6 h-6 text-emerald-700" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Before/after tracking</h3>
-                    <p className="text-gray-600 text-sm">Implement the fixes. We track whether the behavior patterns change. Proof, not hope.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div>
-              <PageAnalysisMockup />
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* How It Works */}
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
