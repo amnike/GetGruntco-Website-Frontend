@@ -1094,45 +1094,58 @@ export default function Ecommerce() {
             </div>
 
             {/* Build An App UI mockup */}
-            <div className="lg:order-1 min-w-0 overflow-visible relative" style={{ paddingLeft: "60px" }}>
+            <div className="lg:order-1 min-w-0 relative">
 
-              {/* Phone mockup overlapping left */}
-              <div className="absolute left-0 top-1/2 -translate-y-1/2 z-10" style={{ width: 110 }}>
-                <div className="bg-gray-900 rounded-[22px] p-1.5 shadow-2xl" style={{ width: 110, height: 220 }}>
-                  {/* Notch */}
-                  <div className="flex justify-center mb-1">
-                    <div className="w-12 h-1.5 bg-gray-800 rounded-full"></div>
-                  </div>
-                  {/* Screen */}
-                  <div className="bg-white rounded-[16px] overflow-hidden h-full flex flex-col">
-                    {/* App header */}
-                    <div className="bg-violet-600 px-2 py-2">
-                      <p className="text-white text-[9px] font-bold">RepairApp</p>
-                      <p className="text-violet-200 text-[7px]">Submit a request</p>
+              <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-visible flex relative" style={{ minHeight: 360 }}>
+
+                {/* Phone mockup — overlapping the left edge of the card */}
+                <div className="absolute z-20" style={{ left: -50, top: "50%", transform: "translateY(-50%)" }}>
+                  {/* Phone frame */}
+                  <div className="bg-gray-900 shadow-2xl flex flex-col" style={{ width: 140, height: 290, borderRadius: 28, padding: "8px 6px" }}>
+                    {/* Dynamic island */}
+                    <div className="flex justify-center mb-2">
+                      <div className="bg-black rounded-full" style={{ width: 40, height: 10 }}></div>
                     </div>
-                    {/* App content */}
-                    <div className="flex-1 p-2 space-y-1.5 bg-gray-50">
-                      <div className="bg-white rounded p-1.5 border border-gray-100">
-                        <p className="text-[7px] text-gray-400 mb-0.5">Issue type</p>
-                        <p className="text-[8px] text-gray-800 font-medium">Plumbing leak</p>
+                    {/* Screen */}
+                    <div className="bg-white flex-1 overflow-hidden flex flex-col" style={{ borderRadius: 20 }}>
+                      {/* Status bar */}
+                      <div className="bg-violet-600 px-3 pt-2 pb-2.5">
+                        <div className="flex items-center justify-between mb-1.5">
+                          <span className="text-white text-[8px] font-semibold">9:41</span>
+                          <div className="flex gap-1 items-center">
+                            <div className="w-3 h-1.5 bg-white rounded-sm opacity-80"></div>
+                            <div className="w-1 h-1.5 bg-white rounded-sm opacity-60"></div>
+                          </div>
+                        </div>
+                        <p className="text-white text-[11px] font-bold">RepairApp</p>
+                        <p className="text-violet-200 text-[8px]">Submit a request</p>
                       </div>
-                      <div className="bg-white rounded p-1.5 border border-gray-100">
-                        <p className="text-[7px] text-gray-400 mb-0.5">Unit number</p>
-                        <p className="text-[8px] text-gray-800 font-medium">4B</p>
+                      {/* Form fields */}
+                      <div className="flex-1 bg-gray-50 p-2.5 space-y-2">
+                        <div className="bg-white rounded-lg p-2 border border-gray-100 shadow-sm">
+                          <p className="text-[7px] text-gray-400 mb-0.5 uppercase tracking-wide">Issue type</p>
+                          <p className="text-[9px] text-gray-800 font-semibold">Plumbing leak</p>
+                        </div>
+                        <div className="bg-white rounded-lg p-2 border border-gray-100 shadow-sm">
+                          <p className="text-[7px] text-gray-400 mb-0.5 uppercase tracking-wide">Unit number</p>
+                          <p className="text-[9px] text-gray-800 font-semibold">4B</p>
+                        </div>
+                        <div className="bg-white rounded-lg p-2 border border-gray-100 shadow-sm">
+                          <p className="text-[7px] text-gray-400 mb-0.5 uppercase tracking-wide">Description</p>
+                          <p className="text-[7px] text-gray-500 leading-relaxed">Sink dripping since Monday…</p>
+                        </div>
+                        <div className="bg-violet-600 rounded-lg py-2 text-center shadow-sm">
+                          <p className="text-white text-[9px] font-semibold">Submit Request</p>
+                        </div>
                       </div>
-                      <div className="bg-white rounded p-1.5 border border-gray-100">
-                        <p className="text-[7px] text-gray-400 mb-0.5">Description</p>
-                        <p className="text-[7px] text-gray-500">Sink has been dripping since Monday...</p>
-                      </div>
-                      <div className="bg-violet-600 rounded py-1.5 text-center">
-                        <p className="text-white text-[8px] font-semibold">Submit Request</p>
-                      </div>
+                    </div>
+                    {/* Home indicator */}
+                    <div className="flex justify-center mt-1.5">
+                      <div className="bg-gray-600 rounded-full" style={{ width: 36, height: 4 }}></div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden flex" style={{ minHeight: 360 }}>
                 {/* Sidebar */}
                 <div className="w-36 flex-shrink-0 border-r border-gray-100 bg-gray-50 py-4 px-3 flex flex-col gap-1">
                   <div className="flex items-center gap-1.5 mb-3">
