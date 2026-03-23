@@ -840,7 +840,7 @@ export default function Ecommerce() {
       </section>
 
       {/* Market Research Section */}
-      <section className="py-20 px-8 bg-[#f8f6f1]">
+      <section className="py-20 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-5">
@@ -881,7 +881,7 @@ export default function Ecommerce() {
       </section>
 
       {/* Live Behavior Analysis Mockup Section */}
-      <section className="py-12 px-8 bg-white">
+      <section className="py-12 px-8 bg-[#f8f6f1]">
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div className="h-auto">
