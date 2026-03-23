@@ -1167,9 +1167,9 @@ export default function Ecommerce() {
                     <p className="text-[9px] text-gray-400 mb-2">Click any to get started</p>
                     <div className="grid grid-cols-3 gap-2">
                       {[
-                        { icon: "☕", label: "Loyalty Rewards", desc: "Coffee shop stamp card — customers earn points & redeem rewards", bg: "bg-orange-50" },
-                        { icon: "✂️", label: "Salon Waitlist", desc: "Walk-in queue manager — customers join the line from their phone", bg: "bg-pink-50" },
-                        { icon: "📍", label: "Live Tracker", desc: "Food truck GPS — show customers your real-time location", bg: "bg-emerald-50" },
+                        { icon: "☕", label: "Loyalty Rewards", desc: "Stamp card & points", bg: "bg-orange-50" },
+                        { icon: "✂️", label: "Salon Waitlist", desc: "Join the queue by phone", bg: "bg-pink-50" },
+                        { icon: "📍", label: "Live Tracker", desc: "Real-time GPS location", bg: "bg-emerald-50" },
                       ].map((app) => (
                         <div key={app.label} className={`${app.bg} rounded-lg p-2`}>
                           <div className="text-base mb-1">{app.icon}</div>
