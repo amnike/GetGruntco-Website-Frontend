@@ -839,38 +839,32 @@ export default function Ecommerce() {
       </section>
 
       {/* Who is Grunt for? */}
-      <section className="py-20 px-8 bg-gray-800">
+      <section className="py-20 px-8" style={{ backgroundColor: "#e8e4db" }}>
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-2 tracking-tight">Who is Grunt for?</h2>
-          <p className="text-gray-400 text-center mb-12">If you're trying to build something, this is for you.</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-2 tracking-tight">Who is Grunt for?</h2>
+          <p className="text-gray-500 text-center mb-12">If you're trying to build something, this is for you.</p>
           <div className="grid md:grid-cols-3 gap-5">
             {[
               {
                 emoji: "💡",
                 title: "Idea People",
                 desc: "Got an idea but no clue where to start? Grunt finds you the right business, builds it, and gets your first customers.",
-                accent: "bg-violet-500/10 border-violet-500/20",
-                pill: "text-violet-400",
               },
               {
                 emoji: "🏪",
                 title: "Business Owners",
                 desc: "Already running something? Use Grunt to bring in more customers, automate your sales, and grow without hiring.",
-                accent: "bg-blue-500/10 border-blue-500/20",
-                pill: "text-blue-400",
               },
               {
                 emoji: "🏢",
                 title: "Agencies & Resellers",
                 desc: "White-label Grunt and sell AI-powered tools to your clients. Manage everything from one dashboard.",
-                accent: "bg-emerald-500/10 border-emerald-500/20",
-                pill: "text-emerald-400",
               },
             ].map((card) => (
-              <div key={card.title} className={`rounded-2xl p-7 border ${card.accent}`}>
+              <div key={card.title} className="rounded-2xl p-7 bg-[#f8f6f1]">
                 <span className="text-3xl mb-5 block">{card.emoji}</span>
-                <h3 className={`text-lg font-bold mb-2 ${card.pill}`}>{card.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{card.desc}</p>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">{card.title}</h3>
+                <p className="text-gray-500 text-sm leading-relaxed">{card.desc}</p>
               </div>
             ))}
           </div>
