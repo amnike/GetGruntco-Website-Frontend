@@ -1142,7 +1142,7 @@ export default function Ecommerce() {
                 <div className="flex-1 px-5 py-5 flex flex-col items-center text-center">
                   {/* Badge */}
                   <div className="inline-flex items-center gap-1.5 bg-violet-50 border border-violet-200 text-violet-700 text-[10px] font-medium px-3 py-1 rounded-full mb-3">
-                    <span>⚡</span> AI-generated in ~90 minutes
+                    <span>⚡</span> Launch your app in 90 mins
                   </div>
 
                   <h3 className="font-bold text-gray-900 text-lg leading-tight mb-1">Apps You Can Build</h3>
