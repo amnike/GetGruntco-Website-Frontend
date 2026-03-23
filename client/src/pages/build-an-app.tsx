@@ -191,7 +191,7 @@ export default function BuildAnApp() {
           </div>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             Design a website + app
-            <span className="block text-gray-400 italic">for less than $5</span>
+            <span className="block">for less than $5</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
             Describe what your business needs. Grunt builds the app in under 90 minutes — no code, no developers, no waiting.
@@ -212,7 +212,6 @@ export default function BuildAnApp() {
               Book a Demo
             </Button>
           </div>
-          <p className="text-sm text-gray-400 mt-4">No credit card required · Ready in 90 minutes</p>
         </div>
       </section>
 
@@ -224,10 +223,10 @@ export default function BuildAnApp() {
               <div>
                 <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">How It Works</p>
                 <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
-                  One sentence.<br />One app.
+                  Build with a single prompt.
                 </h2>
                 <p className="text-gray-500 text-lg">
-                  Tell Grunt what you need. It builds the logic, the design, the payments — everything. You just share the link.
+                  Type what your business needs. Grunt handles the screens, logic, payments, and branding — then gives you a link to share.
                 </p>
               </div>
 
@@ -269,9 +268,9 @@ export default function BuildAnApp() {
           <div className="text-center mb-12">
             <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Ideas to get started</p>
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
-              Apps your business<br />actually needs.
+              What you can build
             </h2>
-            <p className="text-gray-500 text-lg max-w-xl mx-auto">Pick one. Describe it. We'll have it ready before your next meeting.</p>
+            <p className="text-gray-500 text-lg max-w-xl mx-auto">These are examples of apps businesses build with Grunt — pick one to get started.</p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
@@ -308,17 +307,17 @@ export default function BuildAnApp() {
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
               Everything included.
             </h2>
-            <p className="text-gray-500 text-lg">No add-ons. No developer. No waiting.</p>
+            <p className="text-gray-500 text-lg">What's included in every app Grunt builds.</p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
-              { icon: Smartphone, title: "Mobile-ready by default", body: "Every app works perfectly on phones, tablets, and desktops — no extra work." },
-              { icon: Globe, title: "No app store needed", body: "Share a link. Customers open it in their browser. Done. No downloads required." },
-              { icon: ShoppingCart, title: "Built-in payments", body: "Collect payments, deposits, or subscriptions via Stripe — fully integrated." },
-              { icon: MessageSquare, title: "WhatsApp notifications", body: "Automatic confirmations, reminders, and follow-ups sent via WhatsApp." },
-              { icon: Clock, title: "Ready in 90 minutes", body: "Describe it once. Grunt builds the full app — screens, logic, branding — in under 90 mins." },
-              { icon: Star, title: "Fully branded", body: "Your logo, your colours, your domain. It looks like you built it from scratch." },
+              { icon: Smartphone, title: "Works on any device", body: "Apps run in the browser — no download needed. Works on phones, tablets, and desktops." },
+              { icon: Globe, title: "No app store needed", body: "Customers get a link. They open it and it works. Nothing to install." },
+              { icon: ShoppingCart, title: "Payments built in", body: "Connect Stripe to collect payments, deposits, or recurring fees directly in your app." },
+              { icon: MessageSquare, title: "WhatsApp notifications", body: "Send automatic booking confirmations, reminders, and follow-ups via WhatsApp." },
+              { icon: Clock, title: "Ready in 90 minutes", body: "Write a prompt. Grunt builds the screens, logic, and branding — usually in under 90 minutes." },
+              { icon: Star, title: "Branded to your business", body: "Your logo, your colours, your name. Grunt builds it to match your brand." },
             ].map(({ icon: Icon, title, body }) => (
               <FadeIn key={title}>
                 <div className="bg-[#f8f6f1] rounded-[20px] p-6">
@@ -339,10 +338,10 @@ export default function BuildAnApp() {
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-sm font-semibold text-violet-400 mb-4 tracking-wide">All-in-one plan</p>
           <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
-            Website + app.<br />Under $5 to start.
+            Website + app,<br />one plan.
           </h2>
           <p className="text-gray-400 text-lg mb-12">
-            One plan covers your website, custom app, AI sales chat, market research, and more.
+            $19.99/mo includes your website, custom app, AI sales chat, market research, and more.
           </p>
 
           <div className="bg-white/5 border border-white/10 rounded-[20px] p-8 mb-10">
@@ -419,9 +418,9 @@ export default function BuildAnApp() {
       <section className="py-20 px-4 sm:px-8 bg-white">
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
-            Your app could be<br />live by tonight.
+            Start building today.
           </h2>
-          <p className="text-gray-500 text-lg mb-8">No developers. No waiting. No excuses.</p>
+          <p className="text-gray-500 text-lg mb-8">Type your prompt. Grunt does the rest.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button
               onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
