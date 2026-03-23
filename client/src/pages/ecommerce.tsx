@@ -1191,18 +1191,47 @@ export default function Ecommerce() {
         </div>
       </section>
 
-      {/* Problem Section - CCTV vs Detective */}
-      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
-            You have CCTV footage.
-            <span className="block text-gray-400 italic mt-1">You need a detective.</span>
+      {/* Why Pay For Multiple Subscriptions */}
+      <section className="py-24 px-8 bg-gray-950">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-sm font-semibold text-violet-400 uppercase tracking-wider mb-4">Everything included</p>
+          <h2 className="font-serif text-4xl md:text-5xl text-white leading-tight mb-4">
+            Fewer tools to juggle together
           </h2>
-          <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
-            Session recordings show you what happened. You watch 50 recordings thinking "maybe it's the price? maybe the page is confusing?" That's CCTV. We're the detective who solves the case.
-          </p>
-          
-          <HeatmapVsDetectiveMockup />
+          <p className="text-gray-400 text-lg mb-16">Replace 7 subscriptions with one simple plan.</p>
+
+          {/* Scattered pills */}
+          <div className="relative h-56 mb-16 max-w-xl mx-auto">
+            {[
+              { label: "SEO Tools", price: "$249", color: "bg-orange-500", top: "0%", left: "18%" },
+              { label: "Lead Gen", price: "$49", color: "bg-rose-500", top: "2%", left: "62%" },
+              { label: "Logo Design", price: "$13", color: "bg-orange-400", top: "30%", left: "36%" },
+              { label: "Email Marketing", price: "$20", color: "bg-amber-500", top: "28%", left: "62%" },
+              { label: "Website Builder", price: "$20", color: "bg-violet-600", top: "56%", left: "4%" },
+              { label: "AI Chat", price: "$24", color: "bg-emerald-600", top: "58%", left: "34%" },
+              { label: "Analytics", price: "$19", color: "bg-purple-600", top: "56%", left: "62%" },
+            ].map((pill) => (
+              <div
+                key={pill.label}
+                className={`absolute ${pill.color} text-white text-sm font-medium px-4 py-2 rounded-full whitespace-nowrap`}
+                style={{ top: pill.top, left: pill.left }}
+              >
+                {pill.label} <span className="opacity-75">{pill.price}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Price comparison */}
+          <div className="flex justify-center gap-20 pt-10 border-t border-gray-800">
+            <div className="text-left">
+              <p className="text-gray-500 text-sm mb-1">Typical spend</p>
+              <p className="text-red-500 text-3xl font-bold line-through">$394/m</p>
+            </div>
+            <div className="text-left">
+              <p className="text-gray-400 text-sm mb-1">Grunt Studio</p>
+              <p className="text-white text-3xl font-bold">$19.99/mo</p>
+            </div>
+          </div>
         </div>
       </section>
 
