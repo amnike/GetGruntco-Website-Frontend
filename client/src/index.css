@@ -8,6 +8,34 @@
   }
 }
 
+@keyframes typewriter {
+  from { width: 0; }
+  to   { width: 25ch; }
+}
+
+@keyframes blink-caret {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.typewriter-text {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation: typewriter 2.4s steps(25, end) infinite alternate;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 1.5px;
+  height: 0.75rem;
+  background-color: #7c3aed;
+  vertical-align: middle;
+  margin-left: 1px;
+  animation: blink-caret 0.8s step-end infinite;
+}
+
 :root {
   --background: hsl(0, 0%, 100%);
   --foreground: hsl(20, 14.3%, 4.1%);
