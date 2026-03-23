@@ -813,9 +813,34 @@ export default function Ecommerce() {
             </div>
           </div>
 
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-10">
             Start & Grow
-            <span className="block text-gray-400 italic">Your Business</span>
+            <span className="block relative text-orange-500 italic pb-4">
+              Your Business
+              <svg
+                aria-hidden="true"
+                className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[220px] md:w-[340px] lg:w-[420px]"
+                viewBox="0 0 420 18"
+                fill="none"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M4 10 C28 5, 56 13, 84 8 C112 3, 140 12, 168 7 C196 2, 224 11, 252 7 C280 3, 308 12, 336 8 C364 4, 396 11, 416 8"
+                  stroke="#f97316"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M4 13 C32 10, 60 15, 88 11 C116 7, 144 14, 172 10 C200 6, 228 14, 256 10 C284 6, 312 14, 340 10 C368 6, 400 13, 416 11"
+                  stroke="#f97316"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  opacity="0.35"
+                />
+              </svg>
+            </span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
             Grunt is an AI-powered platform designed to help you find an idea, start, build, and grow your business all in one place.
