@@ -79,6 +79,7 @@ import ProductResearch from "@/pages/product-research";
 import ProductSales from "@/pages/product-sales";
 import ProductSDR from "@/pages/product-sdr";
 import Ecommerce from "@/pages/ecommerce";
+import HomeV2 from "@/pages/home-v2";
 import MarketResearch from "@/pages/market-research";
 import NotFound from "@/pages/not-found";
 
@@ -131,6 +132,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Ecommerce} />
+      <Route path="/version2" component={HomeV2} />
       <Route path="/old-home" component={General} />
       <Route path="/dental" component={Landing} />
       <Route path="/restaurants" component={LandingV2} />
