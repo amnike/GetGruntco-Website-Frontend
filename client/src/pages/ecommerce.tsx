@@ -86,13 +86,23 @@ function HeroDashboardMockup() {
         </div>
       </div>
 
-      {/* Tab content — live iframe */}
-      <div className="overflow-hidden" style={{ height: '600px' }}>
-        <iframe
-          src={tabUrls[activeTab]}
-          title="Grunt App Preview"
-          style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
-        />
+      {/* Tab content — live iframe, scaled down to show full app layout */}
+      <div style={{ position: 'relative', overflow: 'hidden', height: '440px' }}>
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '1280px',
+          height: '700px',
+          transform: 'scale(0.7)',
+          transformOrigin: 'top left',
+        }}>
+          <iframe
+            src={tabUrls[activeTab]}
+            title="Grunt App Preview"
+            style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
+          />
+        </div>
       </div>
     </div>
   );
@@ -704,7 +714,7 @@ export default function Ecommerce() {
         </div>
 
         {/* Product UI mockup — tabbed window rising from bottom */}
-        <div className="max-w-4xl mx-auto overflow-hidden" style={{ height: '320px' }}>
+        <div className="max-w-4xl mx-auto overflow-hidden rounded-t-2xl" style={{ height: '500px' }}>
           <HeroDashboardMockup />
         </div>
       </section>
