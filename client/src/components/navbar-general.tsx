@@ -21,7 +21,6 @@ const productLeftItems = [
 const rightPanels: Record<string, { href: string; label: string; desc: string; external?: boolean }[]> = {
   "how-it-works": [
     { href: "/why-grunt", label: "Why Grunt", desc: "Why businesses choose Grunt over everything else" },
-    { href: "/the-difference", label: "The Difference", desc: "See what changes when Grunt is on your site" },
     { href: "/compare/hotjar-clarity", label: "Grunt vs Hotjar vs Clarity", desc: "See how Grunt compares to heatmap tools" },
     { href: "https://app.getgrunt.co/sign-up", label: "Try Grunt AI", desc: "Get started for free — no credit card required", external: true },
   ],
