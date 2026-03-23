@@ -263,7 +263,7 @@ export default function ProductSalesEg() {
               <Sparkles className="w-4 h-4" />
               وكيل المبيعات الذكي
             </div>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+            <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
               حوّل العملاء المهتمين
               <span className="block text-gray-400 italic">لمشترين فعليين</span>
             </h1>
@@ -302,7 +302,7 @@ export default function ProductSalesEg() {
         <section className="py-20 px-4">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">إزاي بيشتغل</h2>
+              <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-4">إزاي بيشتغل</h2>
               <p className="text-gray-600 max-w-2xl mx-auto">أربع خطوات بسيطة لتحويل العملاء المهتمين لمشترين فعليين.</p>
             </div>
             <div className="space-y-16">
@@ -315,7 +315,7 @@ export default function ProductSalesEg() {
 
         <section className="py-20 px-4 bg-gradient-to-br from-emerald-600 to-teal-700 text-white">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="font-serif text-3xl md:text-4xl mb-6">جاهز تزود مبيعاتك؟</h2>
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl mb-6">جاهز تزود مبيعاتك؟</h2>
             <p className="text-emerald-100 mb-8 max-w-2xl mx-auto">
               ابدأ في تحويل العملاء المهتمين لمشترين فعليين النهارده.
             </p>

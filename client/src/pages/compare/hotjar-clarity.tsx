@@ -128,7 +128,7 @@ export default function CompareHotjarClarity() {
                 <Eye className="w-4 h-4" />
                 Comparison
               </div>
-              <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-4 leading-tight">
+              <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-4 leading-tight">
                 Grunt vs. Hotjar vs. Clarity
               </h1>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -234,7 +234,7 @@ export default function CompareHotjarClarity() {
 
           <section className="mb-20">
             <FadeIn>
-              <h2 className="font-serif text-2xl md:text-3xl text-gray-900 text-center mb-3">
+              <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 text-center mb-3">
                 Same visitor. Three different answers.
               </h2>
               <p className="text-sm text-gray-500 text-center mb-10">
@@ -305,7 +305,7 @@ export default function CompareHotjarClarity() {
           <section className="mb-8">
             <FadeIn>
               <div className="bg-gray-900 rounded-2xl p-8 sm:p-10 text-center">
-                <h2 className="font-serif text-2xl md:text-3xl text-white mb-3">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-white mb-3">
                   Stop measuring. Start selling.
                 </h2>
                 <p className="text-gray-400 mb-8 max-w-lg mx-auto">

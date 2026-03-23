@@ -73,7 +73,7 @@ export default function CompareIndex() {
 
       <main className="flex-1 flex flex-col items-center justify-center pt-32 pb-24 px-4">
         <div className="w-full max-w-xl">
-          <h1 className="font-serif text-4xl lg:text-5xl font-bold text-gray-900 text-center mb-12">
+          <h1 className="font-bold tracking-tight text-4xl lg:text-5xl font-bold text-gray-900 text-center mb-12">
             See the difference
           </h1>
 

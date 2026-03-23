@@ -185,7 +185,7 @@ Format with clear headings and bullet points. Be specific and actionable. Write 
               <Store className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-4xl font-serif text-gray-900">إصلاح متجر Shopify بتاعك</h1>
+              <h1 className="text-4xl font-bold tracking-tight text-gray-900">إصلاح متجر Shopify بتاعك</h1>
               <p className="text-gray-600 mt-1">احصل على توصيات بالذكاء الاصطناعي لتحسين تحويلات متجرك</p>
             </div>
           </div>
@@ -196,7 +196,7 @@ Format with clear headings and bullet points. Be specific and actionable. Write 
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8">
             <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-              <h2 className="text-xl font-serif text-gray-900 mb-6">تفاصيل المتجر</h2>
+              <h2 className="text-xl font-bold tracking-tight text-gray-900 mb-6">تفاصيل المتجر</h2>
               
               <div className="space-y-4">
                 <div>
@@ -278,7 +278,7 @@ Format with clear headings and bullet points. Be specific and actionable. Write 
 
             <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-serif text-gray-900">تقرير تحليل المتجر</h2>
+                <h2 className="text-xl font-bold tracking-tight text-gray-900">تقرير تحليل المتجر</h2>
                 {generatedAnalysis && (
                   <Button
                     variant="outline"

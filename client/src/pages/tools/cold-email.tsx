@@ -156,7 +156,7 @@ ${yourCompany || "[Your Company]"}`;
               <Mail className="w-6 h-6 text-blue-600" />
             </div>
             <div>
-              <h1 className="font-serif text-3xl md:text-4xl text-gray-900">Cold Email Generator</h1>
+              <h1 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900">Cold Email Generator</h1>
               <p className="text-gray-600">Generate personalized cold emails that get responses</p>
             </div>
           </div>

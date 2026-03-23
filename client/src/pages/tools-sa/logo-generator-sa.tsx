@@ -149,7 +149,7 @@ export default function LogoGeneratorSA() {
               <Palette className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-4xl font-serif text-gray-900">مولّد مفاهيم الشعار</h1>
+              <h1 className="text-4xl font-bold tracking-tight text-gray-900">مولّد مفاهيم الشعار</h1>
               <p className="text-gray-600 mt-1">احصل على مفاهيم شعار فورية وأفكار تصميم لعلامتك التجارية</p>
             </div>
           </div>
@@ -159,7 +159,7 @@ export default function LogoGeneratorSA() {
       <section className="pb-20 px-8">
         <div className="max-w-5xl mx-auto">
           <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 mb-8">
-            <h2 className="text-xl font-serif text-gray-900 mb-6">تفاصيل العلامة التجارية</h2>
+            <h2 className="text-xl font-bold tracking-tight text-gray-900 mb-6">تفاصيل العلامة التجارية</h2>
             
             <div className="grid md:grid-cols-3 gap-4">
               <div>
@@ -260,7 +260,7 @@ export default function LogoGeneratorSA() {
 
           {generatedLogos.length > 0 && (
             <div>
-              <h2 className="text-xl font-serif text-gray-900 mb-6">مفاهيم الشعار</h2>
+              <h2 className="text-xl font-bold tracking-tight text-gray-900 mb-6">مفاهيم الشعار</h2>
               <div className="grid md:grid-cols-3 gap-6">
                 {generatedLogos.map((logo, index) => (
                   <div key={index} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group relative">

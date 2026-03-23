@@ -39,7 +39,7 @@ function UseCaseCard({
             <Icon className="w-6 h-6" />
           </div>
           <div className="flex-1">
-            <h3 className="font-serif text-xl text-gray-900 mb-2">{title}</h3>
+            <h3 className="font-bold tracking-tight text-xl text-gray-900 mb-2">{title}</h3>
             <p className="text-gray-600 text-sm leading-relaxed">{frustration}</p>
           </div>
           <div className={`w-8 h-8 rounded-full flex items-center justify-center text-gray-400 transition-transform ${expanded ? 'rotate-180' : ''}`}>
@@ -131,7 +131,7 @@ function FounderStory() {
       <div className="grid lg:grid-cols-5 gap-8 items-center">
         <div className="lg:col-span-3">
           <p className="text-purple-300 text-sm mb-4">This probably sounds familiar...</p>
-          <blockquote className="font-serif text-2xl md:text-3xl leading-relaxed mb-6">
+          <blockquote className="font-bold tracking-tight text-2xl md:text-3xl leading-relaxed mb-6">
             "I started selling honey because I loved it. But I had no idea what customers actually wanted. I tried 'organic,' I tried 'raw,' I tried 'local.' Nothing stuck. I was about to give up when I finally just... asked them. Turns out they wanted to know the actual beekeeper's name. Who knew?"
           </blockquote>
           <div className="flex items-center gap-4">
@@ -187,7 +187,7 @@ export default function MarketingUseCases() {
               <Megaphone className="w-4 h-4" />
               For Marketing Teams & Founders
             </div>
-            <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
+            <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
               The pain of not knowing<br />what customers want
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -198,7 +198,7 @@ export default function MarketingUseCases() {
           <FounderStory />
 
           <section className="mb-16">
-            <h2 className="font-serif text-2xl text-gray-900 mb-2 text-center">Every founder and marketer faces this</h2>
+            <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-2 text-center">Every founder and marketer faces this</h2>
             <p className="text-gray-600 text-center mb-8">Click each scenario to see how it plays out</p>
             
             <div className="space-y-4">
@@ -256,7 +256,7 @@ export default function MarketingUseCases() {
 
           <section className="mb-16 grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="font-serif text-3xl text-gray-900 mb-6">The pattern is always the same</h2>
+              <h2 className="font-bold tracking-tight text-3xl text-gray-900 mb-6">The pattern is always the same</h2>
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
@@ -292,7 +292,7 @@ export default function MarketingUseCases() {
 
           <section className="mb-16">
             <div className="bg-gradient-to-br from-purple-600 to-purple-800 rounded-3xl p-8 md:p-12 text-white">
-              <h2 className="font-serif text-3xl mb-6">We get it because we lived it</h2>
+              <h2 className="font-bold tracking-tight text-3xl mb-6">We get it because we lived it</h2>
               <p className="text-purple-100 max-w-3xl mb-6 leading-relaxed">
                 We spent years building products people didn't want. Running campaigns that didn't convert. Trying positioning that didn't stick. We thought we were smart. Turns out we just weren't listening.
               </p>
@@ -306,7 +306,7 @@ export default function MarketingUseCases() {
           </section>
 
           <section className="text-center">
-            <h2 className="font-serif text-2xl text-gray-900 mb-4">Ready to know instead of guess?</h2>
+            <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">Ready to know instead of guess?</h2>
             <p className="text-gray-600 mb-8">See how Grunt can help you understand your customers.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/marketing">

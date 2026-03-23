@@ -109,7 +109,7 @@ export default function BusinessDeveloperJob() {
             <div className="inline-block px-4 py-1.5 rounded-full bg-white border border-gray-200 text-xs font-mono uppercase tracking-widest text-gray-500 mb-6">
               Early Career Opportunity
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-gray-900 leading-tight mb-4">
+            <h1 className="font-bold tracking-tight text-3xl sm:text-4xl md:text-5xl text-gray-900 leading-tight mb-4">
               Business Developer
             </h1>
             <div className="flex flex-wrap gap-4 mb-8">
@@ -144,7 +144,7 @@ export default function BusinessDeveloperJob() {
                 This role is ideal for someone breaking into a sales career who wants to learn by doing, not by sitting in a classroom. If you are hungry, resourceful, and want to build something real — this is for you.
               </p>
 
-              <h2 className="font-serif text-xl text-gray-900 mb-4">What you will be doing</h2>
+              <h2 className="font-bold tracking-tight text-xl text-gray-900 mb-4">What you will be doing</h2>
               <ul className="space-y-3 mb-10">
                 {[
                   "Identify and reach out to potential clients — e-commerce stores, agencies, and business owners across Egypt",
@@ -161,7 +161,7 @@ export default function BusinessDeveloperJob() {
                 ))}
               </ul>
 
-              <h2 className="font-serif text-xl text-gray-900 mb-4">Who this is for</h2>
+              <h2 className="font-bold tracking-tight text-xl text-gray-900 mb-4">Who this is for</h2>
               <ul className="space-y-3 mb-10">
                 {[
                   "Someone early in their career who wants to break into sales",
@@ -195,7 +195,7 @@ export default function BusinessDeveloperJob() {
                 </p>
               </div>
 
-              <h2 className="font-serif text-xl text-gray-900 mb-4">What you will gain</h2>
+              <h2 className="font-bold tracking-tight text-xl text-gray-900 mb-4">What you will gain</h2>
               <ul className="space-y-3 mb-10">
                 {[
                   "Real-world sales experience at an AI startup",
@@ -222,7 +222,7 @@ export default function BusinessDeveloperJob() {
       <section ref={formRef} className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-3xl mx-auto">
           <FadeIn>
-            <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 leading-tight mb-2">
+            <h2 className="font-bold tracking-tight text-2xl sm:text-3xl text-gray-900 leading-tight mb-2">
               Apply for this role
             </h2>
             <p className="text-sm text-gray-500 mb-10">
@@ -234,7 +234,7 @@ export default function BusinessDeveloperJob() {
             <FadeIn>
               <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-8 sm:p-12 text-center">
                 <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto mb-4" />
-                <h3 className="font-serif text-xl text-gray-900 mb-2">Application received!</h3>
+                <h3 className="font-bold tracking-tight text-xl text-gray-900 mb-2">Application received!</h3>
                 <p className="text-sm text-gray-600 leading-relaxed max-w-md mx-auto">
                   Thank you for your interest. We will review your application and get back to you soon.
                 </p>

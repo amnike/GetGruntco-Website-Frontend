@@ -67,7 +67,7 @@ export default function ResearcherEnterprise() {
             <Store className="w-3.5 h-3.5" />
             Enterprise · Physical Stores
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight mb-5">
+          <h1 className="font-bold tracking-tight text-4xl sm:text-5xl lg:text-6xl leading-tight mb-5">
             <span className="text-gray-900">Turn every shelf</span><br />
             <span className="text-gray-400 italic">into a profit driver</span>
           </h1>
@@ -145,7 +145,7 @@ export default function ResearcherEnterprise() {
             </div>
             <div>
               <span className="inline-block text-xs font-medium uppercase tracking-widest text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-3">Zone-Level Intelligence</span>
-              <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 mb-4">
+              <h2 className="font-bold tracking-tight text-2xl sm:text-3xl text-gray-900 mb-4">
                 Expose High-Traffic Zones That Underperform Revenue
               </h2>
               <p className="text-sm text-gray-500 leading-relaxed mb-4">
@@ -169,7 +169,7 @@ export default function ResearcherEnterprise() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="order-2 lg:order-1">
               <span className="inline-block text-xs font-medium uppercase tracking-widest text-purple-600 bg-purple-50 px-3 py-1 rounded-full mb-3">Shopper Journey Mapping</span>
-              <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 mb-4">
+              <h2 className="font-bold tracking-tight text-2xl sm:text-3xl text-gray-900 mb-4">
                 Monetize Every Step of the Shopper Journey
               </h2>
               <p className="text-sm text-gray-500 leading-relaxed mb-4">
@@ -314,7 +314,7 @@ export default function ResearcherEnterprise() {
             </div>
             <div>
               <span className="inline-block text-xs font-medium uppercase tracking-widest text-amber-600 bg-amber-50 px-3 py-1 rounded-full mb-3">Actionable Output</span>
-              <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 mb-4">
+              <h2 className="font-bold tracking-tight text-2xl sm:text-3xl text-gray-900 mb-4">
                 Evidence-backed planogram recommendations
               </h2>
               <p className="text-sm text-gray-500 leading-relaxed mb-4">
@@ -335,7 +335,7 @@ export default function ResearcherEnterprise() {
 
       <section className="py-16 lg:py-20 bg-gray-900 text-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-serif text-2xl sm:text-3xl tracking-tight mb-4">
+          <h2 className="font-bold tracking-tight text-2xl sm:text-3xl tracking-tight mb-4">
             Turn your camera infrastructure into a merchandising advantage.
           </h2>
           <p className="text-gray-400 mb-8">Schedule a walkthrough with our enterprise team.</p>

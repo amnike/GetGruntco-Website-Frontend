@@ -286,7 +286,7 @@ export default function ProductSDREg() {
               <Sparkles className="w-4 h-4" />
               وكيل SDR ذكي
             </div>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+            <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
               أهّل آلاف العملاء المحتملين
               <span className="block text-gray-400 italic">في ساعات مش أسابيع</span>
             </h1>
@@ -325,7 +325,7 @@ export default function ProductSDREg() {
         <section className="py-20 px-4">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">إزاي بيشتغل</h2>
+              <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-4">إزاي بيشتغل</h2>
               <p className="text-gray-600 max-w-2xl mx-auto">أربع خطوات بسيطة لتحويل قائمة العملاء المحتملين لعملاء مؤهلين جاهزين للمبيعات.</p>
             </div>
             <div className="space-y-16">
@@ -338,7 +338,7 @@ export default function ProductSDREg() {
 
         <section className="py-20 px-4 bg-gradient-to-br from-blue-600 to-indigo-700 text-white">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="font-serif text-3xl md:text-4xl mb-6">جاهز تبدأ تأهيل العملاء؟</h2>
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl mb-6">جاهز تبدأ تأهيل العملاء؟</h2>
             <p className="text-blue-100 mb-8 max-w-2xl mx-auto">
               ابدأ في تحويل قائمة العملاء المحتملين لعملاء مؤهلين النهارده.
             </p>

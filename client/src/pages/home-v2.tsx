@@ -553,7 +553,7 @@ export default function HomeV2() {
       <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For E-Commerce Stores</p>
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             Visitors still leaving
             <span className="block text-gray-400 italic">without buying?</span>
           </h1>
@@ -600,7 +600,7 @@ export default function HomeV2() {
             </div>
             <div className="space-y-5">
               <div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   Don't know why customers aren't buying?
                 </h2>
                 <p className="text-gray-600">
@@ -653,7 +653,7 @@ export default function HomeV2() {
           <div className="grid lg:grid-cols-2 gap-10 items-center overflow-hidden">
             <div className="space-y-5 lg:order-1">
               <div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   Not guesses. Diagnoses with evidence.
                 </h2>
                 <p className="text-gray-600">
@@ -715,7 +715,7 @@ export default function HomeV2() {
                   </div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600">AI Agent</span>
                 </div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   Grunt doesn't just diagnose.
                   <span className="block text-gray-400 italic mt-1">It fixes it for you.</span>
                 </h2>
@@ -785,7 +785,7 @@ export default function HomeV2() {
                   </div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-gray-600">Full Access Control</span>
                 </div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   You have full control.
                   <span className="block text-gray-400 italic mt-1">Always!</span>
                 </h2>
@@ -846,7 +846,7 @@ export default function HomeV2() {
       {/* Problem Section - CCTV vs Detective */}
       <section className="py-20 px-8 bg-white">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
             You have CCTV footage.
             <span className="block text-gray-400 italic mt-1">You need a detective.</span>
           </h2>
@@ -864,7 +864,7 @@ export default function HomeV2() {
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div className="space-y-5">
               <div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   Know exactly where your revenue is leaking
                 </h2>
                 <p className="text-gray-600">
@@ -916,7 +916,7 @@ export default function HomeV2() {
       <section className="py-20 px-8 bg-gray-50">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">
               It's easy to set up.
             </h2>
             <p className="text-gray-400 italic text-lg">Seriously, just 4 steps.</p>
@@ -973,7 +973,7 @@ export default function HomeV2() {
       <section className="py-20 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">
               Works where you already sell.
             </h2>
             <p className="text-gray-400 italic text-lg">Just connect your store. Grunt handles the rest.</p>
@@ -1027,7 +1027,7 @@ export default function HomeV2() {
       <section className="py-20 px-8 bg-white">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">Common Questions</h2>
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-4">Common Questions</h2>
             <p className="text-gray-600">Everything you need to know about Grunt AI.</p>
           </div>
           <Accordion type="single" collapsible className="w-full">
@@ -1071,15 +1071,15 @@ export default function HomeV2() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">48hrs</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">48hrs</p>
               <p className="text-gray-400">to your first diagnosis<br /><span className="text-sm">(vs weeks of watching recordings)</span></p>
             </div>
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">3.2x</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">3.2x</p>
               <p className="text-gray-400">avg conversion lift<br /><span className="text-sm">(after implementing fixes)</span></p>
             </div>
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">$0</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">$0</p>
               <p className="text-gray-400">wasted on wrong fixes<br /><span className="text-sm">(because you know what's actually broken)</span></p>
             </div>
           </div>
@@ -1089,7 +1089,7 @@ export default function HomeV2() {
       {/* CTA Section */}
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
             Stop guessing. Start diagnosing.
           </h2>
           <p className="text-lg text-gray-600 mb-8">

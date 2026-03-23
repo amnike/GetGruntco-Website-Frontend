@@ -189,7 +189,7 @@ export default function ToolsPageEg() {
             <Sparkles className="w-4 h-4 text-amber-500" />
             <span className="text-sm text-gray-600">أدوات مجانية ١٠٠٪</span>
           </div>
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             أدوات مجانية تساعد
             <span className="block text-gray-400 italic">بزنسك ينمو</span>
           </h1>
@@ -320,7 +320,7 @@ export default function ToolsPageEg() {
       {/* CTA Section */}
       <section className="py-20 px-8 bg-gray-900">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-white mb-6">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-white mb-6">
             محتاج قوة أكتر؟
           </h2>
           <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">

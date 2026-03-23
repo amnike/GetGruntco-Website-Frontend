@@ -116,7 +116,7 @@ export default function WebsiteDesign() {
                 <Globe className="w-7 h-7 text-sky-600" />
               </div>
               <div>
-                <h1 className="font-serif text-2xl text-gray-900">Free Website Design</h1>
+                <h1 className="font-bold tracking-tight text-2xl text-gray-900">Free Website Design</h1>
                 <p className="text-gray-600">Get a professional design concept for your business</p>
               </div>
             </div>
@@ -196,7 +196,7 @@ export default function WebsiteDesign() {
             <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 mb-8">
               <div className="flex items-center gap-2 mb-6">
                 <CheckCircle2 className="w-5 h-5 text-green-600" />
-                <h2 className="font-serif text-xl text-gray-900">Your Design Concept</h2>
+                <h2 className="font-bold tracking-tight text-xl text-gray-900">Your Design Concept</h2>
               </div>
 
               <div className="space-y-6">

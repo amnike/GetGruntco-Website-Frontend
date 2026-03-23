@@ -51,7 +51,7 @@ export default function TheDifferenceEg() {
       
       <section className="bg-[#f8f6f1] pt-32 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-4">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-4">
             الفرق
           </h1>
           <p className="text-xl md:text-2xl text-gray-900 font-medium mb-4">
@@ -65,7 +65,7 @@ export default function TheDifferenceEg() {
 
       <section className="bg-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3 text-center">
+          <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-3 text-center">
             في طريقتين للنمو
           </h2>
           <p className="text-gray-600 text-center mb-10 max-w-2xl mx-auto">
@@ -77,7 +77,7 @@ export default function TheDifferenceEg() {
               <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
                 <TrendingUp className="w-6 h-6 text-blue-600" />
               </div>
-              <h3 className="font-serif text-2xl text-gray-900 mb-3">النمو الداخلي</h3>
+              <h3 className="font-bold tracking-tight text-2xl text-gray-900 mb-3">النمو الداخلي</h3>
               <p className="text-gray-600">
                 خد أكتر من اللي عندك. ارفع الأسعار، بيع أكتر للعملاء الحاليين، قلل الخسارة، وحسّن معدل التحويل.
               </p>
@@ -87,7 +87,7 @@ export default function TheDifferenceEg() {
               <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
                 <Users className="w-6 h-6 text-amber-600" />
               </div>
-              <h3 className="font-serif text-2xl text-gray-900 mb-3">النمو الخارجي</h3>
+              <h3 className="font-bold tracking-tight text-2xl text-gray-900 mb-3">النمو الخارجي</h3>
               <p className="text-gray-600">
                 زوّد المدخلات. اجذب عملاء جدد، ادخل أسواق جديدة، أطلق منتجات جديدة. حجم أكبر، إيرادات أكتر.
               </p>
@@ -98,7 +98,7 @@ export default function TheDifferenceEg() {
 
       <section className="bg-gray-900 py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl md:text-3xl text-white mb-3 text-center">
+          <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-white mb-3 text-center">
             البيزنس الناجح مبني على الاستماع
           </h2>
           <p className="text-gray-400 text-center mb-10 max-w-2xl mx-auto">
@@ -137,7 +137,7 @@ export default function TheDifferenceEg() {
 
       <section className="bg-[#f8f6f1] py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-3xl text-gray-900 mb-8 text-center">
+          <h2 className="font-bold tracking-tight text-3xl text-gray-900 mb-8 text-center">
             شوف الفرق
           </h2>
           

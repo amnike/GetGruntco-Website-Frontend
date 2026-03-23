@@ -16,7 +16,7 @@ export default function Privacy() {
       <main className="pt-28 sm:pt-32 pb-16 px-4 sm:px-8">
         <div className="max-w-3xl mx-auto">
           <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 sm:p-12">
-            <h1 className="font-serif text-3xl sm:text-4xl text-gray-900 mb-2">Privacy Policy</h1>
+            <h1 className="font-bold tracking-tight text-3xl sm:text-4xl text-gray-900 mb-2">Privacy Policy</h1>
             <p className="text-gray-500 mb-10">Last updated: February 17, 2026</p>
 
             <div className="space-y-10 text-gray-600 leading-relaxed">

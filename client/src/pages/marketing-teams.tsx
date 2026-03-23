@@ -15,7 +15,7 @@ export default function MarketingTeams() {
       <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For Marketing Teams</p>
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             Stop guessing
             <span className="block text-gray-400 italic">what your customers want</span>
           </h1>
@@ -62,7 +62,7 @@ export default function MarketingTeams() {
             </div>
             <div className="space-y-5">
               <div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   Real conversations, real insights
                 </h2>
                 <p className="text-gray-600">
@@ -106,7 +106,7 @@ export default function MarketingTeams() {
           <div className="grid lg:grid-cols-[1fr,1.4fr] gap-10 items-center overflow-hidden">
             <div className="space-y-5 lg:order-1">
               <div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   Set up a campaign in minutes
                 </h2>
                 <p className="text-gray-600">
@@ -150,7 +150,7 @@ export default function MarketingTeams() {
       {/* Problem Section */}
       <section className="py-20 px-8 bg-white">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
             The old way doesn't work anymore
           </h2>
           <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
@@ -181,7 +181,7 @@ export default function MarketingTeams() {
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
               What if you could talk to every customer?
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -263,7 +263,7 @@ export default function MarketingTeams() {
       <section className="py-20 px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
               Two questions marketing teams need answered
             </h2>
           </div>
@@ -274,7 +274,7 @@ export default function MarketingTeams() {
               <div className="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center mb-6">
                 <Lightbulb className="w-7 h-7 text-blue-700" />
               </div>
-              <h3 className="font-serif text-2xl text-gray-900 mb-4">What should we build?</h3>
+              <h3 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">What should we build?</h3>
               <p className="text-gray-600 mb-6">
                 Stop building features based on hunches. Ask your customers what problems they need solved, what they'd pay for, and what's missing from your product.
               </p>
@@ -296,7 +296,7 @@ export default function MarketingTeams() {
               <div className="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center mb-6">
                 <Target className="w-7 h-7 text-emerald-700" />
               </div>
-              <h3 className="font-serif text-2xl text-gray-900 mb-4">How should we market it?</h3>
+              <h3 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">How should we market it?</h3>
               <p className="text-gray-600 mb-6">
                 Discover the exact language your customers use, the problems they're trying to solve, and the alternatives they considered. Write copy that converts.
               </p>
@@ -320,7 +320,7 @@ export default function MarketingTeams() {
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
               From questions to insights in days, not months
             </h2>
           </div>
@@ -366,15 +366,15 @@ export default function MarketingTeams() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">47%</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">47%</p>
               <p className="text-gray-400">average response rate<br /><span className="text-sm">(vs 2% for surveys)</span></p>
             </div>
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">3 days</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">3 days</p>
               <p className="text-gray-400">to actionable insights<br /><span className="text-sm">(vs months for focus groups)</span></p>
             </div>
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">10,000+</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">10,000+</p>
               <p className="text-gray-400">conversations at once<br /><span className="text-sm">(without hiring anyone)</span></p>
             </div>
           </div>
@@ -384,7 +384,7 @@ export default function MarketingTeams() {
       {/* CTA Section */}
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
             Stop guessing. Start knowing.
           </h2>
           <p className="text-lg text-gray-600 mb-8">

@@ -128,7 +128,7 @@ export default function CloseDeals() {
       <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For Agencies</p>
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             Close deals
             <span className="block text-gray-400 italic">while you sleep.</span>
           </h1>
@@ -152,7 +152,7 @@ export default function CloseDeals() {
             <PipelineMockup />
             <div className="space-y-5">
               <div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   Your pipeline, always moving.
                 </h2>
                 <p className="text-gray-600">
@@ -197,7 +197,7 @@ export default function CloseDeals() {
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div className="space-y-5 lg:order-1">
               <div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   Handles objections
                   <span className="block text-gray-400 italic mt-1">before you wake up.</span>
                 </h2>
@@ -244,7 +244,7 @@ export default function CloseDeals() {
       <section className="py-16 px-8 bg-white">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900">
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900">
               The numbers
               <span className="text-gray-400 italic"> speak for themselves.</span>
             </h2>
@@ -260,7 +260,7 @@ export default function CloseDeals() {
 
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-4">
             Stop losing deals to slow replies.
           </h2>
           <p className="text-gray-600 mb-8 max-w-xl mx-auto">

@@ -2268,7 +2268,7 @@ export default function HelpCenter() {
                   <Clock className="w-3 h-3" /> {activeArticle.readTime} read
                 </span>
               </div>
-              <h1 className="font-serif text-2xl sm:text-3xl text-gray-900 mb-2 leading-tight">
+              <h1 className="font-bold tracking-tight text-2xl sm:text-3xl text-gray-900 mb-2 leading-tight">
                 {activeArticle.title}
               </h1>
               <p className="text-gray-500">{activeArticle.subtitle}{activeArticle.postedAt && <span className="text-gray-400"> · {activeArticle.postedAt}</span>}</p>
@@ -2388,7 +2388,7 @@ export default function HelpCenter() {
             <BookOpen className="w-3 h-3" />
             HELP CENTER
           </div>
-          <h1 className="font-serif text-3xl sm:text-5xl text-gray-900 mb-4 leading-[1.1]">
+          <h1 className="font-bold tracking-tight text-3xl sm:text-5xl text-gray-900 mb-4 leading-[1.1]">
             Learn everything about Grunt
           </h1>
           <p className="text-gray-600 max-w-lg mx-auto mb-8">
@@ -2594,7 +2594,7 @@ export default function HelpCenter() {
       <section className="py-8 px-4 sm:px-8 pb-24">
         <div className="max-w-3xl mx-auto">
           <div className="bg-gray-900 rounded-2xl p-8 md:p-10 text-center">
-            <h2 className="font-serif text-xl md:text-2xl text-white mb-3">
+            <h2 className="font-bold tracking-tight text-xl md:text-2xl text-white mb-3">
               Can't find what you need?
             </h2>
             <p className="text-gray-400 max-w-md mx-auto mb-6 text-sm">

@@ -183,7 +183,7 @@ export default function SalesHowItWorksEg() {
               <Users className="w-4 h-4" />
               لفرق المبيعات
             </div>
-            <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
+            <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
               إزاي بيشتغل
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -198,7 +198,7 @@ export default function SalesHowItWorksEg() {
           <section className="mb-16">
             <div className="grid lg:grid-cols-2 gap-8 items-center">
               <div className="space-y-6">
-                <h2 className="font-serif text-3xl text-gray-900">
+                <h2 className="font-bold tracking-tight text-3xl text-gray-900">
                   اربط مصادر بياناتك
                 </h2>
                 <p className="text-gray-600 leading-relaxed">
@@ -239,7 +239,7 @@ export default function SalesHowItWorksEg() {
                 <ConversationExample />
               </div>
               <div className="order-1 lg:order-2 space-y-6">
-                <h2 className="font-serif text-3xl text-gray-900">
+                <h2 className="font-bold tracking-tight text-3xl text-gray-900">
                   بيعمل محادثات حقيقية
                 </h2>
                 <p className="text-gray-600 leading-relaxed">
@@ -255,18 +255,18 @@ export default function SalesHowItWorksEg() {
 
           <section className="mb-16">
             <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-8 md:p-12 text-white">
-              <h2 className="font-serif text-3xl mb-6">النتائج بتتكلم</h2>
+              <h2 className="font-bold tracking-tight text-3xl mb-6">النتائج بتتكلم</h2>
               <div className="grid md:grid-cols-3 gap-8 text-center">
                 <div>
-                  <p className="text-4xl font-serif mb-2">٦٧٪</p>
+                  <p className="text-4xl font-bold tracking-tight mb-2">٦٧٪</p>
                   <p className="text-blue-100">زيادة في التحويلات</p>
                 </div>
                 <div>
-                  <p className="text-4xl font-serif mb-2">٣٤٧</p>
+                  <p className="text-4xl font-bold tracking-tight mb-2">٣٤٧</p>
                   <p className="text-blue-100">محادثة في نفس الوقت</p>
                 </div>
                 <div>
-                  <p className="text-4xl font-serif mb-2">٢٤/٧</p>
+                  <p className="text-4xl font-bold tracking-tight mb-2">٢٤/٧</p>
                   <p className="text-blue-100">متاح على مدار الساعة</p>
                 </div>
               </div>
@@ -274,7 +274,7 @@ export default function SalesHowItWorksEg() {
           </section>
 
           <section className="text-center">
-            <h2 className="font-serif text-2xl text-gray-900 mb-4">جاهز تبدأ؟</h2>
+            <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">جاهز تبدأ؟</h2>
             <p className="text-gray-600 mb-8">شوف إزاي Grunt ممكن يحول فريق المبيعات بتاعك.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/eg/sales">

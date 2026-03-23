@@ -32,7 +32,7 @@ export default function BlogIndex() {
 
           <FadeIn>
             <section className="text-center mb-16">
-              <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-4 leading-tight">
+              <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-4 leading-tight">
                 The Grunt Blog
               </h1>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -58,7 +58,7 @@ export default function BlogIndex() {
                       <span className="text-gray-300">·</span>
                       <span>{post.date}</span>
                     </div>
-                    <h2 className="font-serif text-xl sm:text-2xl text-gray-900 mb-3 group-hover:text-gray-700 transition-colors leading-snug">
+                    <h2 className="font-bold tracking-tight text-xl sm:text-2xl text-gray-900 mb-3 group-hover:text-gray-700 transition-colors leading-snug">
                       {post.title}
                     </h2>
                     <p className="text-gray-600 leading-relaxed mb-4">{post.excerpt}</p>

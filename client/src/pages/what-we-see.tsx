@@ -11,7 +11,7 @@ function SignalHeader({ number, title, subtitle }: { number: string; title: stri
         <span className="text-xs font-mono text-gray-400 bg-gray-100 px-2.5 py-1 rounded-full">Signal {number}</span>
         <div className="flex-1 h-px bg-gray-200" />
       </div>
-      <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">{title}</h2>
+      <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">{title}</h2>
       <p className="text-gray-600 leading-relaxed">{subtitle}</p>
     </div>
   );
@@ -414,7 +414,7 @@ export default function WhatWeSee() {
       <section className="pt-32 pb-10 px-8">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">The Technology</p>
-          <h1 className="font-serif text-4xl md:text-5xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 leading-tight mb-6">
             What we see
             <span className="block text-gray-400 italic mt-1">that others can't.</span>
           </h1>
@@ -490,7 +490,7 @@ export default function WhatWeSee() {
           <div className="bg-gray-900 rounded-2xl p-8 md:p-10">
             <div className="text-center">
               <p className="text-xs uppercase tracking-widest text-gray-500 mb-4">The bottom line</p>
-              <h2 className="font-serif text-2xl md:text-3xl text-white mb-4">
+              <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-white mb-4">
                 Every lost sale leaves a trail.
                 <span className="block text-emerald-400 mt-1">We follow it.</span>
               </h2>

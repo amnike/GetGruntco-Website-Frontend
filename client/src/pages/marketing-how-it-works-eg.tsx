@@ -169,7 +169,7 @@ export default function MarketingHowItWorksEg() {
               <Megaphone className="w-4 h-4" />
               لفرق التسويق
             </div>
-            <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
+            <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
               إزاي بيشتغل
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -184,7 +184,7 @@ export default function MarketingHowItWorksEg() {
           <section className="mb-16">
             <div className="grid lg:grid-cols-2 gap-8 items-center">
               <div className="space-y-6">
-                <h2 className="font-serif text-3xl text-gray-900">
+                <h2 className="font-bold tracking-tight text-3xl text-gray-900">
                   اربط قاعدة العملاء بتاعتك
                 </h2>
                 <p className="text-gray-600 leading-relaxed">
@@ -225,7 +225,7 @@ export default function MarketingHowItWorksEg() {
                 <ConversationExample />
               </div>
               <div className="order-1 lg:order-2 space-y-6">
-                <h2 className="font-serif text-3xl text-gray-900">
+                <h2 className="font-bold tracking-tight text-3xl text-gray-900">
                   محادثات بتكشف الحقيقة
                 </h2>
                 <p className="text-gray-600 leading-relaxed">
@@ -251,18 +251,18 @@ export default function MarketingHowItWorksEg() {
 
           <section className="mb-16">
             <div className="bg-gradient-to-br from-purple-600 to-purple-800 rounded-3xl p-8 md:p-12 text-white">
-              <h2 className="font-serif text-3xl mb-6">النتائج بتتكلم</h2>
+              <h2 className="font-bold tracking-tight text-3xl mb-6">النتائج بتتكلم</h2>
               <div className="grid md:grid-cols-3 gap-8 text-center">
                 <div>
-                  <p className="text-4xl font-serif mb-2">٩٢٪</p>
+                  <p className="text-4xl font-bold tracking-tight mb-2">٩٢٪</p>
                   <p className="text-purple-100">معدل استجابة</p>
                 </div>
                 <div>
-                  <p className="text-4xl font-serif mb-2">٥٠٠+</p>
+                  <p className="text-4xl font-bold tracking-tight mb-2">٥٠٠+</p>
                   <p className="text-purple-100">محادثة في ساعات</p>
                 </div>
                 <div>
-                  <p className="text-4xl font-serif mb-2">١٠x</p>
+                  <p className="text-4xl font-bold tracking-tight mb-2">١٠x</p>
                   <p className="text-purple-100">أسرع من الاستبيانات</p>
                 </div>
               </div>
@@ -270,7 +270,7 @@ export default function MarketingHowItWorksEg() {
           </section>
 
           <section className="text-center">
-            <h2 className="font-serif text-2xl text-gray-900 mb-4">جاهز تفهم العملاء بتوعك؟</h2>
+            <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">جاهز تفهم العملاء بتوعك؟</h2>
             <p className="text-gray-600 mb-8">ابدأ تجمع رؤى حقيقية النهارده.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/eg/marketing">

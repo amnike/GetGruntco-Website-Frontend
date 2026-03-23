@@ -531,7 +531,7 @@ export default function SalesHowItWorks() {
               <Users className="w-4 h-4" />
               For Sales Teams
             </div>
-            <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
+            <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
               See the full agentic loop
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -551,7 +551,7 @@ export default function SalesHowItWorks() {
 
           <section className="mb-20 grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h2 className="font-serif text-2xl text-gray-900 mb-4">It goes beyond insights. It closes the sale.</h2>
+              <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">It goes beyond insights. It closes the sale.</h2>
               <p className="text-gray-600 mb-6">
                 Once Grunt understands what's blocking a customer, it doesn't just report back - it solves the problem right there in the conversation. Answers their question, sends a payment link, collects their shipping address, and closes the deal.
               </p>
@@ -578,7 +578,7 @@ export default function SalesHowItWorks() {
           </section>
 
           <section className="mb-20 bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-8 md:p-12 text-white">
-            <h2 className="font-serif text-3xl mb-6">We built this because we needed it</h2>
+            <h2 className="font-bold tracking-tight text-3xl mb-6">We built this because we needed it</h2>
             <p className="text-blue-100 max-w-3xl mb-6 leading-relaxed">
               We had customers going quiet. Carts abandoned. Demos scheduled but never shown up for. We tried email sequences, we tried more follow-up calls. Nothing worked at scale.
             </p>
@@ -591,7 +591,7 @@ export default function SalesHowItWorks() {
           </section>
 
           <section className="mb-20">
-            <h2 className="font-serif text-2xl text-gray-900 mb-8 text-center">What changes when you use Grunt</h2>
+            <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-8 text-center">What changes when you use Grunt</h2>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-gray-100 rounded-2xl p-6 border border-gray-200">
                 <div className="flex items-center gap-2 mb-4">
@@ -645,7 +645,7 @@ export default function SalesHowItWorks() {
           </section>
 
           <section className="text-center">
-            <h2 className="font-serif text-2xl text-gray-900 mb-4">See it in action</h2>
+            <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">See it in action</h2>
             <p className="text-gray-600 mb-8">Explore real scenarios where Grunt brings stalled customers back to life.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/sales/use-cases">

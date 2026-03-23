@@ -187,7 +187,7 @@ export default function Shopify() {
             <SiShopify className="w-3.5 h-3.5 text-[#96bf48]" />
             BUILT FOR SHOPIFY MERCHANTS
           </div>
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-gray-900 mb-5 leading-[1.1]">
+          <h1 className="font-bold tracking-tight text-3xl sm:text-5xl md:text-6xl text-gray-900 mb-5 leading-[1.1]">
             Losing sales?
             <span className="block text-emerald-700 mt-1">Grunt fixes it.</span>
           </h1>
@@ -239,7 +239,7 @@ export default function Shopify() {
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
             <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">One-click install</p>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3">From App Store to first diagnosis in minutes</h2>
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-3">From App Store to first diagnosis in minutes</h2>
             <p className="text-gray-600 max-w-xl mx-auto">
               No code snippets to paste. No theme files to edit. No developer needed. Click install, authorize via Shopify's standard OAuth flow, and Grunt connects securely to your store.
             </p>
@@ -269,7 +269,7 @@ export default function Shopify() {
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
             <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">How fixes are deployed</p>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3">Through the official Shopify Admin API. Not script injection.</h2>
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-3">Through the official Shopify Admin API. Not script injection.</h2>
             <p className="text-gray-600 max-w-xl mx-auto">
               Some tools inject JavaScript into your storefront and hope for the best. Grunt deploys fixes the right way — through Shopify's official Admin API, the same way Shopify's own tools work. Your theme stays clean. Your store stays fast.
             </p>
@@ -325,7 +325,7 @@ export default function Shopify() {
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
             <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">One-click rollback</p>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3">Don't like a fix? Undo it instantly.</h2>
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-3">Don't like a fix? Undo it instantly.</h2>
             <p className="text-gray-600 max-w-xl mx-auto">
               Every change Grunt makes is versioned. Your original theme is saved before any modification. If you don't like a fix — or just want to go back — one click restores your previous version in under 2 seconds.
             </p>
@@ -358,7 +358,7 @@ export default function Shopify() {
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
             <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">Built for Shopify merchants</p>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3">We understand what's at stake</h2>
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-3">We understand what's at stake</h2>
             <p className="text-gray-600 max-w-xl mx-auto">
               Your store is your livelihood. You've spent months perfecting your theme, your product pages, your checkout flow. We built Grunt with the same care you put into your store.
             </p>
@@ -428,7 +428,7 @@ export default function Shopify() {
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8">
             <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">Common questions</p>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900">Shopify merchants ask us</h2>
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900">Shopify merchants ask us</h2>
           </div>
 
           <Accordion type="single" collapsible className="space-y-2">
@@ -497,7 +497,7 @@ export default function Shopify() {
                 <SiShopify className="w-3 h-3" />
                 SHOPIFY APP STORE
               </div>
-              <h2 className="font-serif text-2xl md:text-4xl text-white mb-4 leading-tight">
+              <h2 className="font-bold tracking-tight text-2xl md:text-4xl text-white mb-4 leading-tight">
                 Your store deserves more than
                 <span className="block text-emerald-400">guesswork.</span>
               </h2>

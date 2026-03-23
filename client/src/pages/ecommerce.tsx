@@ -872,7 +872,7 @@ export default function Ecommerce() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-5">
               <p className="text-sm font-semibold text-primary uppercase tracking-wider">Market Research</p>
-              <h2 className="font-serif text-3xl md:text-4xl text-gray-900 leading-tight">
+              <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 leading-tight">
                 Don't know what to sell?
               </h2>
               <p className="text-gray-600 text-lg">
@@ -917,7 +917,7 @@ export default function Ecommerce() {
             <div className="space-y-5">
               <div>
                 <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">Get More Customers</p>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   Don't know why customers aren't buying?
                 </h2>
                 <p className="text-gray-600">
@@ -963,7 +963,7 @@ export default function Ecommerce() {
             <div className="space-y-5 lg:order-1">
               <div>
                 <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Don't have a website?</p>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   Need a logo or website?
                 </h2>
                 <p className="text-gray-600">
@@ -1030,7 +1030,7 @@ export default function Ecommerce() {
                       </div>
                       <span className="text-white text-sm font-semibold">GlowSkin</span>
                     </div>
-                    <h3 className="text-white font-serif text-lg leading-snug mb-2">Skincare that actually works.</h3>
+                    <h3 className="text-white font-bold tracking-tight text-lg leading-snug mb-2">Skincare that actually works.</h3>
                     <p className="text-gray-400 text-xs mb-4">Dermatologist-tested. 30-day results or your money back.</p>
                     <div className="flex gap-2">
                       <div className="bg-primary text-white text-xs px-3 py-1.5 rounded-full font-medium">Shop Now</div>
@@ -1080,7 +1080,7 @@ export default function Ecommerce() {
             <div className="space-y-5 lg:order-2">
               <div>
                 <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Build An App</p>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   Build a custom app in under 90 minutes.
                 </h2>
                 <p className="text-gray-600">
@@ -1208,7 +1208,7 @@ export default function Ecommerce() {
       <section className="py-20 sm:py-28 px-4 sm:px-8 bg-[#111111]">
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-sm font-semibold text-purple-400 mb-4 tracking-wide">Everything included</p>
-          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
+          <h2 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
             Why pay for<br />multiple tools?
           </h2>
           <p className="text-gray-400 text-lg mb-16">Replace 7 subscriptions with one simple plan.</p>
@@ -1254,7 +1254,7 @@ export default function Ecommerce() {
       <section className="py-20 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">
               Works where you already sell.
             </h2>
             <p className="text-gray-400 italic text-lg">Just connect your store. Grunt handles the rest.</p>
@@ -1308,7 +1308,7 @@ export default function Ecommerce() {
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">Common Questions</h2>
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-4">Common Questions</h2>
             <p className="text-gray-600">Everything you need to know about Grunt AI.</p>
           </div>
           <Accordion type="single" collapsible className="w-full">

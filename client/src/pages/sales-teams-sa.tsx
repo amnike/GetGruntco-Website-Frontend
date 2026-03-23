@@ -18,7 +18,7 @@ export default function SalesTeamsSa() {
       {/* Hero Section */}
       <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             البيع صعب
             <span className="block text-gray-400 italic">مرينا بهذا</span>
           </h1>
@@ -70,7 +70,7 @@ export default function SalesTeamsSa() {
       {/* What We Do */}
       <section className="py-20 px-8 bg-white">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
             ذكاء اصطناعي يلقى العملاء الجاهزين للشراء
           </h2>
           <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
@@ -109,7 +109,7 @@ export default function SalesTeamsSa() {
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
               يرجع بصفقات، مو جداول بيانات
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -125,7 +125,7 @@ export default function SalesTeamsSa() {
       <section className="py-20 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
               من فوضى العملاء المحتملين لصفقات مغلقة
             </h2>
           </div>
@@ -181,7 +181,7 @@ export default function SalesTeamsSa() {
       {/* Simple Flow */}
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-12">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-12">
             كيف يشتغل
           </h2>
 
@@ -214,15 +214,15 @@ export default function SalesTeamsSa() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">آلاف</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">آلاف</p>
               <p className="text-gray-400">المحادثات<br /><span className="text-sm">شغالة بنفس الوقت</span></p>
             </div>
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">٢٤/٧</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">٢٤/٧</p>
               <p className="text-gray-400">دايم شغال<br /><span className="text-sm">في كل المناطق الزمنية</span></p>
             </div>
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">أنت</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">أنت</p>
               <p className="text-gray-400">تظل متحكم<br /><span className="text-sm">توافق على كل صفقة</span></p>
             </div>
           </div>
@@ -232,7 +232,7 @@ export default function SalesTeamsSa() {
       {/* CTA Section */}
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
             وقف التخمين. ابدأ تغلق.
           </h2>
           <p className="text-lg text-gray-600 mb-8">

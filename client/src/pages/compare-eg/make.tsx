@@ -36,7 +36,7 @@ export default function CompareMakeEg() {
               <Puzzle className="w-4 h-4" />
               مقارنة المنصات
             </div>
-            <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
+            <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
               Grunt AI ضد Make.com
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -53,7 +53,7 @@ export default function CompareMakeEg() {
                   <Puzzle className="w-6 h-6 text-purple-600" />
                 </div>
                 <div>
-                  <h2 className="font-serif text-2xl text-gray-900">Make.com</h2>
+                  <h2 className="font-bold tracking-tight text-2xl text-gray-900">Make.com</h2>
                   <p className="text-gray-500 text-sm">بناء أتمتة مرئي</p>
                 </div>
               </div>
@@ -89,7 +89,7 @@ export default function CompareMakeEg() {
                   <MessageSquare className="w-6 h-6 text-blue-600" />
                 </div>
                 <div>
-                  <h2 className="font-serif text-2xl text-gray-900">Grunt AI</h2>
+                  <h2 className="font-bold tracking-tight text-2xl text-gray-900">Grunt AI</h2>
                   <p className="text-blue-600 text-sm font-medium">منصة محادثات ذكية</p>
                 </div>
               </div>
@@ -121,7 +121,7 @@ export default function CompareMakeEg() {
           </section>
 
           <section className="bg-white rounded-2xl p-8 md:p-12 shadow-sm border border-gray-100 mb-16">
-            <h2 className="font-serif text-3xl text-gray-900 mb-8 text-center">
+            <h2 className="font-bold tracking-tight text-3xl text-gray-900 mb-8 text-center">
               الفرق الجوهري
             </h2>
             
@@ -151,7 +151,7 @@ export default function CompareMakeEg() {
           </section>
 
           <section className="mb-16">
-            <h2 className="font-serif text-3xl text-gray-900 mb-8 text-center">
+            <h2 className="font-bold tracking-tight text-3xl text-gray-900 mb-8 text-center">
               مقارنة الأسعار
             </h2>
             
@@ -204,7 +204,7 @@ export default function CompareMakeEg() {
           </section>
 
           <section className="mb-16">
-            <h2 className="font-serif text-3xl text-gray-900 mb-8 text-center">
+            <h2 className="font-bold tracking-tight text-3xl text-gray-900 mb-8 text-center">
               قيود Make.com الأساسية للمبيعات والتسويق
             </h2>
             
@@ -260,7 +260,7 @@ export default function CompareMakeEg() {
           </section>
 
           <section className="mb-16">
-            <h2 className="font-serif text-3xl text-gray-900 mb-8 text-center">
+            <h2 className="font-bold tracking-tight text-3xl text-gray-900 mb-8 text-center">
               امتى تستخدم كل واحد
             </h2>
             
@@ -323,7 +323,7 @@ export default function CompareMakeEg() {
           </section>
 
           <section className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl p-8 md:p-12 text-center text-white">
-            <h2 className="font-serif text-3xl md:text-4xl mb-4">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl mb-4">
               مستعد تبدأ محادثات حقيقية؟
             </h2>
             <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">

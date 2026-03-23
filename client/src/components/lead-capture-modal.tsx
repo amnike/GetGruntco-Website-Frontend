@@ -103,7 +103,7 @@ export function LeadCaptureModal({ isOpen, onClose, onSubmit, isLoading = false,
             <div className="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center">
               <Sparkles className="w-5 h-5 text-amber-600" />
             </div>
-            <DialogTitle className="font-serif text-xl">{t.title}</DialogTitle>
+            <DialogTitle className="font-bold tracking-tight text-xl">{t.title}</DialogTitle>
           </div>
           <DialogDescription className={`pt-2 ${isRTL ? "text-right" : ""}`}>
             {t.description}

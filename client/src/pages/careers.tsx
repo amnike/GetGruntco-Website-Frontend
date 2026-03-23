@@ -103,7 +103,7 @@ function OpenApplicationSection() {
     <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-xl mx-auto">
         <FadeIn>
-          <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 leading-tight mb-4 text-center">
+          <h2 className="font-bold tracking-tight text-2xl sm:text-3xl text-gray-900 leading-tight mb-4 text-center">
             Do not see a role that fits?
           </h2>
           <p className="text-sm text-gray-500 leading-relaxed max-w-md mx-auto mb-8 text-center">
@@ -115,7 +115,7 @@ function OpenApplicationSection() {
           <FadeIn>
             <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-8 text-center">
               <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto mb-3" />
-              <h3 className="font-serif text-lg text-gray-900 mb-1">Message received!</h3>
+              <h3 className="font-bold tracking-tight text-lg text-gray-900 mb-1">Message received!</h3>
               <p className="text-sm text-gray-600">We will review it and get back to you soon.</p>
             </div>
           </FadeIn>
@@ -187,10 +187,10 @@ export default function Careers() {
             </div>
           </FadeIn>
           <FadeIn delay={100}>
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight mb-2">
+            <h1 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight mb-2">
               Help us build the future
             </h1>
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-400 italic leading-tight mb-6 sm:mb-8">
+            <h1 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-gray-400 italic leading-tight mb-6 sm:mb-8">
               of e-commerce AI.
             </h1>
           </FadeIn>
@@ -205,7 +205,7 @@ export default function Careers() {
       <section className="pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           <FadeIn>
-            <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 leading-tight mb-8">
+            <h2 className="font-bold tracking-tight text-2xl sm:text-3xl text-gray-900 leading-tight mb-8">
               Open Positions
             </h2>
           </FadeIn>

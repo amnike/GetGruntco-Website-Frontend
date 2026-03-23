@@ -82,7 +82,7 @@ export default function Contact() {
       <section className="pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-xl mx-auto">
           <FadeIn>
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-gray-900 leading-tight mb-4 text-center">
+            <h1 className="font-bold tracking-tight text-3xl sm:text-4xl md:text-5xl text-gray-900 leading-tight mb-4 text-center">
               Speak with us
             </h1>
             <p className="text-sm text-gray-500 leading-relaxed max-w-md mx-auto mb-10 text-center">
@@ -94,7 +94,7 @@ export default function Contact() {
             <FadeIn>
               <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-8 sm:p-12 text-center">
                 <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto mb-4" />
-                <h3 className="font-serif text-xl text-gray-900 mb-2">Message received!</h3>
+                <h3 className="font-bold tracking-tight text-xl text-gray-900 mb-2">Message received!</h3>
                 <p className="text-sm text-gray-600 leading-relaxed max-w-md mx-auto">
                   Thank you for reaching out. We will review your message and get back to you soon.
                 </p>

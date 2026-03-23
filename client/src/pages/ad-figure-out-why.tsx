@@ -128,10 +128,10 @@ export default function AdFigureOutWhy() {
             </div>
           </FadeIn>
           <FadeIn delay={100}>
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight mb-2">
+            <h1 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight mb-2">
               Finally understand why
             </h1>
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-400 italic leading-tight mb-6 sm:mb-8">
+            <h1 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-gray-400 italic leading-tight mb-6 sm:mb-8">
               visitors are not buying.
             </h1>
           </FadeIn>
@@ -181,7 +181,7 @@ export default function AdFigureOutWhy() {
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-3xl mx-auto">
           <FadeIn>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2 text-center">
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 leading-tight mb-2 text-center">
               Grunt vs. what you're using now
             </h2>
             <p className="text-sm text-gray-500 text-center mb-8">
@@ -269,7 +269,7 @@ export default function AdFigureOutWhy() {
             <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
               What Grunt sees that they can not
             </div>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
               This is what actually happens on your store.
             </h2>
             <p className="text-sm text-gray-500 leading-relaxed mb-6">
@@ -359,7 +359,7 @@ export default function AdFigureOutWhy() {
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-[680px] mx-auto">
           <FadeIn>
-            <h3 className="font-serif text-xl sm:text-2xl text-gray-900 mb-4">
+            <h3 className="font-bold tracking-tight text-xl sm:text-2xl text-gray-900 mb-4">
               The cost of not knowing.
             </h3>
             <p className="text-sm text-gray-600 leading-relaxed mb-4">
@@ -379,10 +379,10 @@ export default function AdFigureOutWhy() {
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-[680px] mx-auto text-center">
           <FadeIn>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-gray-900 leading-tight mb-2">
+            <h2 className="font-bold tracking-tight text-2xl sm:text-3xl md:text-4xl text-gray-900 leading-tight mb-2">
               Find out what is going wrong.
             </h2>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-gray-400 italic leading-tight mb-6">
+            <h2 className="font-bold tracking-tight text-2xl sm:text-3xl md:text-4xl text-gray-400 italic leading-tight mb-6">
               For free.
             </h2>
             <p className="text-base text-gray-500 leading-relaxed max-w-md mx-auto mb-8">

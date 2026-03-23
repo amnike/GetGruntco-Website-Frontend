@@ -237,7 +237,7 @@ export default function WhatsAppTemplates() {
               <MessageSquare className="w-6 h-6 text-green-600" />
             </div>
             <div>
-              <h1 className="font-serif text-3xl md:text-4xl text-gray-900">WhatsApp Message Templates</h1>
+              <h1 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900">WhatsApp Message Templates</h1>
               <p className="text-gray-600">Ready-to-use templates for sales and customer engagement</p>
             </div>
           </div>

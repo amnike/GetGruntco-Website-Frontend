@@ -324,7 +324,7 @@ export default function HowItWorks() {
       <section className="pt-32 pb-8 px-8">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">How It Works</p>
-          <h1 className="font-serif text-4xl md:text-5xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 leading-tight mb-6">
             Watch Grunt work.
             <span className="block text-gray-400 italic mt-1">One real scenario, start to finish.</span>
           </h1>
@@ -394,7 +394,7 @@ export default function HowItWorks() {
           </div>
 
           <div className="bg-gray-900 rounded-2xl p-8 text-center mt-8">
-            <p className="font-serif text-2xl md:text-3xl text-white mb-3">
+            <p className="font-bold tracking-tight text-2xl md:text-3xl text-white mb-3">
               That's it. From problem to fix
               <span className="text-emerald-400"> in under a minute.</span>
             </p>

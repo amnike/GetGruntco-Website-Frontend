@@ -438,7 +438,7 @@ export default function Studio() {
               Grunt Studio
             </div>
           </div>
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             The complete AI
             <span className="block text-gray-400 italic">business builder</span>
           </h1>
@@ -453,7 +453,7 @@ export default function Studio() {
         <div className="max-w-6xl mx-auto space-y-6">
           <div className="pb-8">
             <p className="text-sm font-medium text-emerald-700 mb-3">All-in-one platform</p>
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-gray-900 leading-tight">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl lg:text-5xl text-gray-900 leading-tight">
               Launch and grow<br className="hidden sm:block" /> your business
             </h2>
           </div>
@@ -507,7 +507,7 @@ export default function Studio() {
         <div className="max-w-2xl mx-auto text-center">
           <FadeIn>
             <p className="text-sm font-semibold text-purple-400 mb-4 tracking-wide">Everything included</p>
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
+            <h2 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
               Fewer tools to<br />juggle together
             </h2>
             <p className="text-gray-400 text-lg mb-16">Replace 7 subscriptions with one simple plan.</p>
@@ -552,7 +552,7 @@ export default function Studio() {
         <div className="max-w-2xl mx-auto">
           <FadeIn>
             <p className="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-3">FAQ</p>
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-10">Common questions</h2>
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-10">Common questions</h2>
             <Accordion type="single" collapsible className="space-y-2">
               {[
                 {

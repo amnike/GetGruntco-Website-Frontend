@@ -32,7 +32,7 @@ export default function SalesResearchEg() {
       {/* Hero Section - Clay inspired */}
       <section className="pt-32 pb-16 lg:pt-44 lg:pb-24 relative overflow-hidden">
         <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-8 text-center relative z-10">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-gray-900 tracking-tight leading-[1.15] mb-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight font-normal text-gray-900 tracking-tight leading-[1.15] mb-6">
             التكلم مع العملاء صعب
             <br />
             <span className="text-gray-400">— إحنا خلّيناه سهل</span>
@@ -143,7 +143,7 @@ export default function SalesResearchEg() {
               <ResearchConversationDemoEg />
             </div>
             <div className="order-1 lg:order-2 flex flex-col justify-center">
-              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight font-normal text-gray-900 tracking-tight leading-tight mb-6">
                 إيه أحسن من إنك تتكلم<br className="hidden sm:block" /> مع عملاء حقيقيين؟
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
@@ -173,7 +173,7 @@ export default function SalesResearchEg() {
         <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8 overflow-hidden">
           <div className="grid lg:grid-cols-[1fr,1.4fr] gap-10 items-center overflow-hidden">
             <div className="lg:order-1">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-gray-900 tracking-tight leading-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight font-normal text-gray-900 tracking-tight leading-tight mb-6">
                 احصل على بيانات مبيعات وتسويق حقيقية.
               </h2>
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
@@ -210,7 +210,7 @@ export default function SalesResearchEg() {
             </div>
             <div className="order-1 lg:order-2 space-y-5">
               <div>
-                <h2 className="font-serif text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-3xl text-gray-900 mb-2">
                   شغّل حملات مبيعات وتسويق على نطاق واسع.
                 </h2>
                 <p className="text-lg md:text-base text-gray-600">
@@ -241,7 +241,7 @@ export default function SalesResearchEg() {
       <section className="py-20 lg:py-28 bg-[#f8f6f1]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-serif font-normal text-gray-900 mb-4">
+            <h2 className="text-3xl lg:text-4xl font-bold tracking-tight font-normal text-gray-900 mb-4">
               Grunt بيعمل إيه
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -407,7 +407,7 @@ export default function SalesResearchEg() {
                 </div>
               </div>
               <p className="text-xs text-gray-500 uppercase tracking-widest mb-3">أبحاث المبيعات</p>
-              <h3 className="text-2xl lg:text-3xl font-serif font-normal text-gray-900 mb-4">
+              <h3 className="text-2xl lg:text-3xl font-bold tracking-tight font-normal text-gray-900 mb-4">
                 أهّل العملاء المحتملين<br />بالـ AI في ثواني
               </h3>
               <p className="text-gray-600 leading-relaxed">
@@ -434,7 +434,7 @@ export default function SalesResearchEg() {
                 </div>
               </div>
               <p className="text-xs text-gray-500 uppercase tracking-widest mb-3">أتمتة الـ AI</p>
-              <h3 className="text-2xl lg:text-3xl font-serif font-normal text-gray-900 mb-4">
+              <h3 className="text-2xl lg:text-3xl font-bold tracking-tight font-normal text-gray-900 mb-4">
                 شغّل خطوات شرطية —<br />من غير هندسة
               </h3>
               <p className="text-gray-600 leading-relaxed">
@@ -448,7 +448,7 @@ export default function SalesResearchEg() {
       {/* CTA Section */}
       <section className="py-24 lg:py-32 bg-gray-900">
         <div className="max-w-3xl mx-auto px-6 sm:px-8 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-white tracking-tight leading-tight mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight font-normal text-white tracking-tight leading-tight mb-6">
             بطّل تخمين.<br />ابدأ اعرف.
           </h2>
           <p className="text-lg text-gray-400 mb-10 max-w-xl mx-auto">

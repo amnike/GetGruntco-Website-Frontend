@@ -22,7 +22,7 @@ function SignalHeader({ number, title, subtitle, classification }: { number: str
         <span className="text-[10px] font-mono text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">{classification}</span>
         <div className="flex-1 h-px bg-gray-200" />
       </div>
-      <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">{title}</h2>
+      <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">{title}</h2>
       <p className="text-gray-600 leading-relaxed">{subtitle}</p>
     </div>
   );
@@ -1023,7 +1023,7 @@ export default function WhatWeSeeV2() {
             <Fingerprint className="w-3.5 h-3.5 text-emerald-400" />
             BEHAVIORAL INTELLIGENCE — PATENT PENDING
           </div>
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             Your visitors are telling you
             <span className="block text-gray-400 italic mt-1">exactly why they don't buy.</span>
           </h1>
@@ -1049,7 +1049,7 @@ export default function WhatWeSeeV2() {
       <section className="py-6 px-8">
         <div className="max-w-3xl mx-auto">
           <div className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8">
-            <h2 className="font-serif text-xl md:text-2xl text-gray-900 mb-3 text-center">The problem with every analytics tool you've ever used</h2>
+            <h2 className="font-bold tracking-tight text-xl md:text-2xl text-gray-900 mb-3 text-center">The problem with every analytics tool you've ever used</h2>
             <p className="text-gray-600 leading-relaxed text-center max-w-xl mx-auto mb-6">
               They measure what happened. Grunt measures what almost happened — and that's where the money is.
             </p>
@@ -1097,7 +1097,7 @@ export default function WhatWeSeeV2() {
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
             <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">Proprietary signals</p>
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900">The invisible language of intent</h2>
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900">The invisible language of intent</h2>
           </div>
 
           <div className="space-y-24">
@@ -1272,7 +1272,7 @@ export default function WhatWeSeeV2() {
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8">
             <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">Pattern recognition</p>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3">Behavioral patterns we've classified</h2>
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-3">Behavioral patterns we've classified</h2>
             <p className="text-gray-600 max-w-xl mx-auto">
               Individual signals are powerful. Combinations of signals are diagnostic. Grunt continuously identifies and classifies behavioral patterns that predict specific conversion outcomes.
             </p>
@@ -1285,7 +1285,7 @@ export default function WhatWeSeeV2() {
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8">
             <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">What happens next</p>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3">Grunt doesn't just diagnose. It fixes.</h2>
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-3">Grunt doesn't just diagnose. It fixes.</h2>
             <p className="text-gray-600 max-w-xl mx-auto">
               Every signal, every pattern, every diagnosis leads to the same place: an AI agent that writes and deploys the fix — automatically, in under 60 seconds, with zero developer involvement.
             </p>
@@ -1365,7 +1365,7 @@ export default function WhatWeSeeV2() {
                 <Fingerprint className="w-3 h-3" />
                 PATENT-PENDING BEHAVIORAL INTELLIGENCE
               </div>
-              <h2 className="font-serif text-2xl md:text-4xl text-white mb-4 leading-tight">
+              <h2 className="font-bold tracking-tight text-2xl md:text-4xl text-white mb-4 leading-tight">
                 Every lost sale leaves
                 <span className="block text-emerald-400">a behavioral fingerprint.</span>
               </h2>

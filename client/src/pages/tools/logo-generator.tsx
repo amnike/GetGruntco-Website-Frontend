@@ -133,7 +133,7 @@ export default function LogoGenerator() {
               <Palette className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-4xl font-serif text-gray-900">Logo Concept Generator</h1>
+              <h1 className="text-4xl font-bold tracking-tight text-gray-900">Logo Concept Generator</h1>
               <p className="text-gray-600 mt-1">Get instant logo concepts and design ideas for your brand</p>
             </div>
           </div>
@@ -143,7 +143,7 @@ export default function LogoGenerator() {
       <section className="pb-20 px-8">
         <div className="max-w-5xl mx-auto">
           <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 mb-8">
-            <h2 className="text-xl font-serif text-gray-900 mb-6">Brand Details</h2>
+            <h2 className="text-xl font-bold tracking-tight text-gray-900 mb-6">Brand Details</h2>
             
             <div className="grid md:grid-cols-3 gap-4">
               <div>
@@ -243,7 +243,7 @@ export default function LogoGenerator() {
 
           {generatedLogos.length > 0 && (
             <div>
-              <h2 className="text-xl font-serif text-gray-900 mb-6">Logo Concepts</h2>
+              <h2 className="text-xl font-bold tracking-tight text-gray-900 mb-6">Logo Concepts</h2>
               <div className="grid md:grid-cols-3 gap-6">
                 {generatedLogos.map((logo, index) => (
                   <div key={index} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group relative">

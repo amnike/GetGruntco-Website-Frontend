@@ -284,7 +284,7 @@ Low startup costs, immediate revenue, community-focused.
               <Lightbulb className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-4xl font-serif text-gray-900">Business Idea Generator</h1>
+              <h1 className="text-4xl font-bold tracking-tight text-gray-900">Business Idea Generator</h1>
               <p className="text-gray-600 mt-1">Get personalized business ideas based on your skills and interests</p>
             </div>
           </div>
@@ -295,7 +295,7 @@ Low startup costs, immediate revenue, community-focused.
         <div className="max-w-5xl mx-auto">
           <div className="grid md:grid-cols-5 gap-8">
             <div className="md:col-span-2 bg-white rounded-2xl p-8 shadow-sm border border-gray-100 h-fit">
-              <h2 className="text-xl font-serif text-gray-900 mb-6">Tell Us About You</h2>
+              <h2 className="text-xl font-bold tracking-tight text-gray-900 mb-6">Tell Us About You</h2>
               
               <div className="space-y-4">
                 <div>
@@ -406,7 +406,7 @@ Low startup costs, immediate revenue, community-focused.
 
             <div className="md:col-span-3 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-serif text-gray-900">Your Business Ideas</h2>
+                <h2 className="text-xl font-bold tracking-tight text-gray-900">Your Business Ideas</h2>
                 {generatedIdeas && (
                   <Button
                     variant="outline"

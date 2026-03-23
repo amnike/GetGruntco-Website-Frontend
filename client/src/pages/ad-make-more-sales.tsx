@@ -751,10 +751,10 @@ export default function AdMakeMoreSales() {
             </div>
           </FadeIn>
           <FadeIn delay={100}>
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight mb-2">
+            <h1 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight mb-2">
               Turn Visitors
             </h1>
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-400 italic leading-tight mb-6 sm:mb-8">
+            <h1 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-gray-400 italic leading-tight mb-6 sm:mb-8">
               Into Paying Customers
             </h1>
           </FadeIn>
@@ -812,7 +812,7 @@ export default function AdMakeMoreSales() {
               </div>
               <div className="space-y-5">
                 <div>
-                  <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                  <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                     Don't know why customers aren't buying?
                   </h2>
                   <p className="text-gray-600">
@@ -867,10 +867,10 @@ export default function AdMakeMoreSales() {
             <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div className="space-y-5">
                 <div>
-                  <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                  <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                     Grunt will fix it for you.
                   </h2>
-                  <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic mb-5">
+                  <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-400 italic mb-5">
                     No developer needed.
                   </h2>
                   <p className="text-gray-600 leading-relaxed">
@@ -918,7 +918,7 @@ export default function AdMakeMoreSales() {
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-3xl mx-auto">
           <FadeIn>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2 text-center">
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 leading-tight mb-2 text-center">
               Grunt vs. what you're using now
             </h2>
             <p className="text-sm text-gray-500 text-center mb-8">
@@ -1004,7 +1004,7 @@ export default function AdMakeMoreSales() {
         <div className="max-w-3xl mx-auto">
           <FadeIn>
             <div className="text-center mb-10 sm:mb-12">
-              <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3">
+              <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-3">
                 Install In Seconds
               </h2>
               <p className="text-gray-500 text-sm">No developers. No code. No waiting.</p>
@@ -1069,7 +1069,7 @@ export default function AdMakeMoreSales() {
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           <FadeIn>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 text-center mb-8 sm:mb-10">
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 text-center mb-8 sm:mb-10">
               This works at any size.
             </h2>
           </FadeIn>
@@ -1110,7 +1110,7 @@ export default function AdMakeMoreSales() {
         <div className="max-w-xl mx-auto">
           <FadeIn>
             <div className="bg-gray-50 rounded-2xl border border-gray-200 p-6 sm:p-10 text-center">
-              <h2 className="font-serif text-xl sm:text-2xl text-gray-900 mb-2">
+              <h2 className="font-bold tracking-tight text-xl sm:text-2xl text-gray-900 mb-2">
                 Not ready to install?
               </h2>
               <p className="text-sm text-gray-500 mb-6">

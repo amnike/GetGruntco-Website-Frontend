@@ -158,7 +158,7 @@ Generate exactly 10 options, ranging from safe/professional to creative/bold.`;
               <Building2 className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-4xl font-serif text-gray-900">مولّد أسماء البيزنس</h1>
+              <h1 className="text-4xl font-bold tracking-tight text-gray-900">مولّد أسماء البيزنس</h1>
               <p className="text-gray-600 mt-1">احصل على أفكار أسماء إبداعية لشركتك بالذكاء الاصطناعي</p>
             </div>
           </div>
@@ -169,7 +169,7 @@ Generate exactly 10 options, ranging from safe/professional to creative/bold.`;
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8">
             <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-              <h2 className="text-xl font-serif text-gray-900 mb-6">قولنا عن شركتك</h2>
+              <h2 className="text-xl font-bold tracking-tight text-gray-900 mb-6">قولنا عن شركتك</h2>
               
               <div className="space-y-4">
                 <div>
@@ -261,7 +261,7 @@ Generate exactly 10 options, ranging from safe/professional to creative/bold.`;
             </div>
 
             <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-              <h2 className="text-xl font-serif text-gray-900 mb-6">الأسماء المقترحة</h2>
+              <h2 className="text-xl font-bold tracking-tight text-gray-900 mb-6">الأسماء المقترحة</h2>
 
               {generatedNames.length > 0 ? (
                 <div className="space-y-4 max-h-[500px] overflow-y-auto">

@@ -195,7 +195,7 @@ export default function WhatsAppSalesPage() {
                 <SiWhatsapp className="w-3.5 h-3.5" />
                 WhatsApp Business API
               </div>
-              <h1 className="font-serif text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-5">
+              <h1 className="font-bold tracking-tight text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-5">
                 Your store,<br />
                 <em className="not-italic text-green-600">selling on WhatsApp.</em>
               </h1>
@@ -248,7 +248,7 @@ export default function WhatsAppSalesPage() {
         <section className="py-24 px-4">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="font-serif text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+              <h2 className="font-bold tracking-tight text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
                 Why WhatsApp Sales works
               </h2>
               <p className="text-lg text-gray-500 max-w-xl mx-auto">
@@ -273,7 +273,7 @@ export default function WhatsAppSalesPage() {
         <section className="py-24 px-4 bg-gray-50">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="font-serif text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+              <h2 className="font-bold tracking-tight text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
                 How it works
               </h2>
               <p className="text-lg text-gray-500">
@@ -300,7 +300,7 @@ export default function WhatsAppSalesPage() {
         <section className="py-24 px-4">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="font-serif text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+              <h2 className="font-bold tracking-tight text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
                 Before vs. After Grunt
               </h2>
             </div>
@@ -347,7 +347,7 @@ export default function WhatsAppSalesPage() {
         <section className="py-24 px-4 bg-gray-50">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="font-serif text-4xl font-bold text-gray-900 mb-3">Common questions</h2>
+              <h2 className="font-bold tracking-tight text-4xl font-bold text-gray-900 mb-3">Common questions</h2>
             </div>
             <Accordion type="single" collapsible className="space-y-3">
               {faqs.map((faq, i) => (
@@ -367,7 +367,7 @@ export default function WhatsAppSalesPage() {
         {/* CTA */}
         <section className="py-24 px-4 bg-green-600">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-serif text-4xl lg:text-5xl font-bold text-white mb-5">
+            <h2 className="font-bold tracking-tight text-4xl lg:text-5xl font-bold text-white mb-5">
               Start selling on WhatsApp today.
             </h2>
             <p className="text-green-100 text-lg mb-10 max-w-xl mx-auto">

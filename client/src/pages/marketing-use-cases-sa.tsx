@@ -41,7 +41,7 @@ function UseCaseCard({
             </svg>
           </div>
           <div className="flex-1">
-            <h3 className="font-serif text-xl text-gray-900 mb-2">{title}</h3>
+            <h3 className="font-bold tracking-tight text-xl text-gray-900 mb-2">{title}</h3>
             <p className="text-gray-600 text-sm leading-relaxed">{frustration}</p>
           </div>
           <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${iconColor}`}>
@@ -131,7 +131,7 @@ function FounderStory() {
       <div className="grid lg:grid-cols-5 gap-8 items-center">
         <div className="lg:col-span-3">
           <p className="text-purple-300 text-sm mb-4">الكلام هذا ممكن يكون مألوف...</p>
-          <blockquote className="font-serif text-2xl md:text-3xl leading-relaxed mb-6">
+          <blockquote className="font-bold tracking-tight text-2xl md:text-3xl leading-relaxed mb-6">
             "بديت أبيع العسل لأني أحبه. بس ما كان عندي فكرة العملاء فعلاً يبون وش. جربت 'عضوي'، جربت 'خام'، جربت 'محلي'. ما في شي نجح. كنت راح أستسلم لما أخيراً... سألتهم. طلع يبون يعرفون اسم النحّال الفعلي. مين كان يدري؟"
           </blockquote>
           <div className="flex items-center gap-4">
@@ -165,7 +165,7 @@ export default function MarketingUseCasesSa() {
               <Megaphone className="w-4 h-4" />
               لفرق التسويق والمؤسسين
             </div>
-            <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
+            <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
               ألم إنك ما تعرف<br />وش اللي العملاء يبونه
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -176,7 +176,7 @@ export default function MarketingUseCasesSa() {
           <FounderStory />
 
           <section className="mb-16">
-            <h2 className="font-serif text-2xl text-gray-900 mb-2 text-center">الكلام هذا مألوف؟</h2>
+            <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-2 text-center">الكلام هذا مألوف؟</h2>
             <p className="text-gray-600 text-center mb-8">اضغط على كل سيناريو عشان تشوف كيف يتطور</p>
             
             <div className="space-y-4">
@@ -234,7 +234,7 @@ export default function MarketingUseCasesSa() {
 
           <section className="mb-16">
             <div className="bg-gradient-to-br from-purple-600 to-purple-800 rounded-3xl p-8 md:p-12 text-white">
-              <h2 className="font-serif text-3xl mb-6">بنينا هذا لأننا كنا نحتاجه</h2>
+              <h2 className="font-bold tracking-tight text-3xl mb-6">بنينا هذا لأننا كنا نحتاجه</h2>
               <p className="text-purple-100 max-w-3xl mb-6 leading-relaxed">
                 كنا نسوي نفس الأخطاء. نطلق حملات بناءً على حدس. نبني ميزات أحد ما طلبها. نسعر منتجات بالتخمين. كنا نعرف إن الإجابات موجودة عند العملاء - بس ما في وقت نسأل كل واحد.
               </p>
@@ -248,7 +248,7 @@ export default function MarketingUseCasesSa() {
           </section>
 
           <section className="text-center">
-            <h2 className="font-serif text-2xl text-gray-900 mb-4">جاهز توقف التخمين؟</h2>
+            <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">جاهز توقف التخمين؟</h2>
             <p className="text-gray-600 mb-8">خلنا نتكلم كيف Grunt ممكن يساعد في وضعك المحدد.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/sa/marketing">

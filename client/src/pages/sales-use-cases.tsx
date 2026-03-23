@@ -39,7 +39,7 @@ function UseCaseCard({
             <Icon className="w-6 h-6" />
           </div>
           <div className="flex-1">
-            <h3 className="font-serif text-xl text-gray-900 mb-2">{title}</h3>
+            <h3 className="font-bold tracking-tight text-xl text-gray-900 mb-2">{title}</h3>
             <p className="text-gray-600 text-sm leading-relaxed">{frustration}</p>
           </div>
           <div className={`w-8 h-8 rounded-full flex items-center justify-center text-gray-400 transition-transform ${expanded ? 'rotate-180' : ''}`}>
@@ -131,7 +131,7 @@ function StoryBlock() {
       <div className="grid lg:grid-cols-5 gap-8 items-center">
         <div className="lg:col-span-3">
           <p className="text-gray-400 text-sm mb-4">A story you might recognize...</p>
-          <blockquote className="font-serif text-2xl md:text-3xl leading-relaxed mb-6">
+          <blockquote className="font-bold tracking-tight text-2xl md:text-3xl leading-relaxed mb-6">
             "We had 2,000 leads from a trade show. Our team spent 4 months working through them. We closed 6 deals. Six. Out of 2,000. We knew there had to be more buyers in there, but we couldn't find them fast enough."
           </blockquote>
           <div className="flex items-center gap-4">
@@ -165,7 +165,7 @@ export default function SalesUseCases() {
               <Users className="w-4 h-4" />
               For Sales Teams
             </div>
-            <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
+            <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
               You're not alone in this struggle
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -176,7 +176,7 @@ export default function SalesUseCases() {
           <StoryBlock />
 
           <section className="mb-16">
-            <h2 className="font-serif text-2xl text-gray-900 mb-2 text-center">Sound familiar?</h2>
+            <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-2 text-center">Sound familiar?</h2>
             <p className="text-gray-600 text-center mb-8">Click each scenario to see how it plays out</p>
             
             <div className="space-y-4">
@@ -234,7 +234,7 @@ export default function SalesUseCases() {
 
           <section className="mb-16">
             <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-8 md:p-12 text-white">
-              <h2 className="font-serif text-3xl mb-6">We built this because we needed it</h2>
+              <h2 className="font-bold tracking-tight text-3xl mb-6">We built this because we needed it</h2>
               <p className="text-blue-100 max-w-3xl mb-6 leading-relaxed">
                 We had the same problem. Lists of leads going stale. SDRs burning out. Deals lost to competitors who just happened to call at the right moment. We knew buyers were hiding in our pipeline - we just couldn't find them fast enough.
               </p>
@@ -248,7 +248,7 @@ export default function SalesUseCases() {
           </section>
 
           <section className="text-center">
-            <h2 className="font-serif text-2xl text-gray-900 mb-4">Which scenario sounds like you?</h2>
+            <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">Which scenario sounds like you?</h2>
             <p className="text-gray-600 mb-8">Let's talk about how Grunt can help with your specific situation.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/sales">

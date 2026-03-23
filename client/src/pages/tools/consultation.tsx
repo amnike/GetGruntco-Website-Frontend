@@ -88,7 +88,7 @@ export default function FreeConsultation() {
               <div className="w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center" style={{ backgroundColor: "#95c11f" }}>
                 <CheckCircle2 className="w-10 h-10 text-white" />
               </div>
-              <h1 className="text-3xl font-serif text-gray-900 mb-4">Consultation Request Received!</h1>
+              <h1 className="text-3xl font-bold tracking-tight text-gray-900 mb-4">Consultation Request Received!</h1>
               <p className="text-gray-600 mb-8">
                 Thank you for your interest in a free consultation. Our team will review your information and contact you within 24-48 business hours to schedule your session.
               </p>
@@ -151,7 +151,7 @@ export default function FreeConsultation() {
               <Users className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-4xl font-serif text-gray-900">Free Business Consultation</h1>
+              <h1 className="text-4xl font-bold tracking-tight text-gray-900">Free Business Consultation</h1>
               <p className="text-gray-600 mt-1">Schedule a complimentary 30-minute strategy session with our experts</p>
             </div>
           </div>
@@ -162,7 +162,7 @@ export default function FreeConsultation() {
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-3 gap-8">
             <div className="md:col-span-2 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-              <h2 className="text-xl font-serif text-gray-900 mb-6">Request Your Free Consultation</h2>
+              <h2 className="text-xl font-bold tracking-tight text-gray-900 mb-6">Request Your Free Consultation</h2>
               
               <div className="space-y-4">
                 <div className="grid md:grid-cols-2 gap-4">
@@ -315,7 +315,7 @@ export default function FreeConsultation() {
 
             <div className="space-y-6">
               <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-                <h3 className="font-serif text-lg text-gray-900 mb-4">What You'll Get</h3>
+                <h3 className="font-bold tracking-tight text-lg text-gray-900 mb-4">What You'll Get</h3>
                 <ul className="space-y-3">
                   <li className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
@@ -341,7 +341,7 @@ export default function FreeConsultation() {
               </div>
 
               <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-                <h3 className="font-serif text-lg text-gray-900 mb-4">Contact Us Directly</h3>
+                <h3 className="font-bold tracking-tight text-lg text-gray-900 mb-4">Contact Us Directly</h3>
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
                     <Mail className="w-5 h-5 text-gray-400" />

@@ -96,7 +96,7 @@ export default function MarketResearch() {
       <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">Market Research</p>
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-4">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-4">
             Stop guessing what to sell.
           </h1>
           <p className="text-gray-400 italic text-lg mb-6">Find products that are already selling — before you spend a dime.</p>
@@ -136,7 +136,7 @@ export default function MarketResearch() {
       <section className="py-20 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">
               Everything you need to pick winners.
             </h2>
             <p className="text-gray-400 italic text-lg">No spreadsheets. No guesswork. Just data.</p>
@@ -158,7 +158,7 @@ export default function MarketResearch() {
       <section id="how-it-works" className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">
               It's easy to use.
             </h2>
             <p className="text-gray-400 italic text-lg">Seriously, just 4 steps.</p>
@@ -179,7 +179,7 @@ export default function MarketResearch() {
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
+              <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-4">
                 Most store owners pick products based on gut feeling.
               </h2>
               <p className="text-gray-600 text-lg leading-relaxed mb-6">
@@ -225,15 +225,15 @@ export default function MarketResearch() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">6</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">6</p>
               <p className="text-gray-400">platforms scanned<br /><span className="text-sm">(in one search)</span></p>
             </div>
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">1M+</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">1M+</p>
               <p className="text-gray-400">data points analyzed<br /><span className="text-sm">(per search query)</span></p>
             </div>
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">30s</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">30s</p>
               <p className="text-gray-400">to your first report<br /><span className="text-sm">(vs days of manual research)</span></p>
             </div>
           </div>
@@ -243,7 +243,7 @@ export default function MarketResearch() {
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">
               Common questions.
             </h2>
             <p className="text-gray-400 italic text-lg">Quick answers.</p>
@@ -265,7 +265,7 @@ export default function MarketResearch() {
 
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
             Find your next bestseller.
           </h2>
           <p className="text-lg text-gray-600 mb-8">

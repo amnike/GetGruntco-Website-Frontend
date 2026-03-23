@@ -147,7 +147,7 @@ Let me show you how ${productName || "we"} can help ${targetAudience || "your te
               <TrendingUp className="w-6 h-6 text-purple-600" />
             </div>
             <div>
-              <h1 className="font-serif text-3xl md:text-4xl text-gray-900">Sales Pitch Generator</h1>
+              <h1 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900">Sales Pitch Generator</h1>
               <p className="text-gray-600">Create compelling sales pitches in seconds</p>
             </div>
           </div>

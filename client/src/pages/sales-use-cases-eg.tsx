@@ -41,7 +41,7 @@ function UseCaseCard({
             </svg>
           </div>
           <div className="flex-1">
-            <h3 className="font-serif text-xl text-gray-900 mb-2">{title}</h3>
+            <h3 className="font-bold tracking-tight text-xl text-gray-900 mb-2">{title}</h3>
             <p className="text-gray-600 text-sm leading-relaxed">{frustration}</p>
           </div>
           <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${iconColor}`}>
@@ -131,7 +131,7 @@ function StoryBlock() {
       <div className="grid lg:grid-cols-5 gap-8 items-center">
         <div className="lg:col-span-3">
           <p className="text-gray-400 text-sm mb-4">قصة ممكن تعرفها...</p>
-          <blockquote className="font-serif text-2xl md:text-3xl leading-relaxed mb-6">
+          <blockquote className="font-bold tracking-tight text-2xl md:text-3xl leading-relaxed mb-6">
             "كان عندنا ٢٠٠٠ عميل محتمل من معرض تجاري. فريقنا قضى ٤ شهور بيشتغل عليهم. أغلقنا ٦ صفقات. ست. من ٢٠٠٠. كنا عارفين إن فيه مشترين أكتر هناك، بس مش قادرين نلاقيهم بسرعة كافية."
           </blockquote>
           <div className="flex items-center gap-4">
@@ -165,7 +165,7 @@ export default function SalesUseCasesEg() {
               <Users className="w-4 h-4" />
               لفرق المبيعات
             </div>
-            <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
+            <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
               مش لوحدك في المعاناة دي
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -176,7 +176,7 @@ export default function SalesUseCasesEg() {
           <StoryBlock />
 
           <section className="mb-16">
-            <h2 className="font-serif text-2xl text-gray-900 mb-2 text-center">الكلام ده مألوف؟</h2>
+            <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-2 text-center">الكلام ده مألوف؟</h2>
             <p className="text-gray-600 text-center mb-8">اضغط على كل سيناريو عشان تشوف إزاي بيتطور</p>
             
             <div className="space-y-4">
@@ -234,7 +234,7 @@ export default function SalesUseCasesEg() {
 
           <section className="mb-16">
             <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-8 md:p-12 text-white">
-              <h2 className="font-serif text-3xl mb-6">بنينا ده لأننا كنا محتاجينه</h2>
+              <h2 className="font-bold tracking-tight text-3xl mb-6">بنينا ده لأننا كنا محتاجينه</h2>
               <p className="text-blue-100 max-w-3xl mb-6 leading-relaxed">
                 كان عندنا نفس المشكلة. قوائم عملاء بتقدم. SDRs بيحترقوا. صفقات بتروح للمنافسين اللي صادف اتصلوا في الوقت الصح. كنا عارفين إن المشترين مستخبيين في الـ pipeline بتاعنا - بس مش قادرين نلاقيهم بسرعة كافية.
               </p>
@@ -248,7 +248,7 @@ export default function SalesUseCasesEg() {
           </section>
 
           <section className="text-center">
-            <h2 className="font-serif text-2xl text-gray-900 mb-4">أنهي سيناريو شبهك؟</h2>
+            <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">أنهي سيناريو شبهك؟</h2>
             <p className="text-gray-600 mb-8">يلا نتكلم إزاي Grunt ممكن يساعد في وضعك المحدد.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/eg/sales">

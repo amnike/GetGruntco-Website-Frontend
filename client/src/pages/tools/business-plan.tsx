@@ -242,7 +242,7 @@ The ${industry || "target"} industry continues to show strong growth potential w
               <FileText className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-4xl font-serif text-gray-900">Business Plan Generator</h1>
+              <h1 className="text-4xl font-bold tracking-tight text-gray-900">Business Plan Generator</h1>
               <p className="text-gray-600 mt-1">Create a comprehensive business plan outline in minutes</p>
             </div>
           </div>
@@ -253,7 +253,7 @@ The ${industry || "target"} industry continues to show strong growth potential w
         <div className="max-w-5xl mx-auto">
           <div className="grid md:grid-cols-5 gap-8">
             <div className="md:col-span-2 bg-white rounded-2xl p-8 shadow-sm border border-gray-100 h-fit">
-              <h2 className="text-xl font-serif text-gray-900 mb-6">Business Details</h2>
+              <h2 className="text-xl font-bold tracking-tight text-gray-900 mb-6">Business Details</h2>
               
               <div className="space-y-4">
                 <div>
@@ -360,7 +360,7 @@ The ${industry || "target"} industry continues to show strong growth potential w
 
             <div className="md:col-span-3 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-serif text-gray-900">Your Business Plan</h2>
+                <h2 className="text-xl font-bold tracking-tight text-gray-900">Your Business Plan</h2>
                 {generatedPlan && (
                   <Button
                     variant="outline"

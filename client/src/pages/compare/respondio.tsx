@@ -36,7 +36,7 @@ export default function CompareRespondio() {
               <Inbox className="w-4 h-4" />
               Platform Comparison
             </div>
-            <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
+            <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
               Grunt AI vs Respond.io
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -53,7 +53,7 @@ export default function CompareRespondio() {
                   <Inbox className="w-6 h-6 text-teal-600" />
                 </div>
                 <div>
-                  <h2 className="font-serif text-2xl text-gray-900">Respond.io</h2>
+                  <h2 className="font-bold tracking-tight text-2xl text-gray-900">Respond.io</h2>
                   <p className="text-gray-500 text-sm">Omnichannel Inbox</p>
                 </div>
               </div>
@@ -89,7 +89,7 @@ export default function CompareRespondio() {
                   <MessageSquare className="w-6 h-6 text-blue-600" />
                 </div>
                 <div>
-                  <h2 className="font-serif text-2xl text-gray-900">Grunt AI</h2>
+                  <h2 className="font-bold tracking-tight text-2xl text-gray-900">Grunt AI</h2>
                   <p className="text-blue-600 text-sm font-medium">Agentic Conversation Platform</p>
                 </div>
               </div>
@@ -121,7 +121,7 @@ export default function CompareRespondio() {
           </section>
 
           <section className="bg-white rounded-2xl p-8 md:p-12 shadow-sm border border-gray-100 mb-16">
-            <h2 className="font-serif text-3xl text-gray-900 mb-8 text-center">
+            <h2 className="font-bold tracking-tight text-3xl text-gray-900 mb-8 text-center">
               The fundamental difference
             </h2>
             
@@ -151,7 +151,7 @@ export default function CompareRespondio() {
           </section>
 
           <section className="mb-16">
-            <h2 className="font-serif text-3xl text-gray-900 mb-8 text-center">
+            <h2 className="font-bold tracking-tight text-3xl text-gray-900 mb-8 text-center">
               Pricing comparison
             </h2>
             
@@ -210,7 +210,7 @@ export default function CompareRespondio() {
           </section>
 
           <section className="mb-16">
-            <h2 className="font-serif text-3xl text-gray-900 mb-8 text-center">
+            <h2 className="font-bold tracking-tight text-3xl text-gray-900 mb-8 text-center">
               Key limitations of Respond.io for sales
             </h2>
             
@@ -270,7 +270,7 @@ export default function CompareRespondio() {
           </section>
 
           <section className="mb-16">
-            <h2 className="font-serif text-3xl text-gray-900 mb-8 text-center">
+            <h2 className="font-bold tracking-tight text-3xl text-gray-900 mb-8 text-center">
               When to use each
             </h2>
             
@@ -333,7 +333,7 @@ export default function CompareRespondio() {
           </section>
 
           <section className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl p-8 md:p-12 text-center text-white">
-            <h2 className="font-serif text-3xl md:text-4xl mb-4">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl mb-4">
               Ready for conversations that drive revenue?
             </h2>
             <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">

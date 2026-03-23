@@ -18,7 +18,7 @@ export default function SalesTeams() {
       {/* Hero Section */}
       <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             Selling is hard
             <span className="block text-gray-400 italic">we've been there</span>
           </h1>
@@ -70,7 +70,7 @@ export default function SalesTeams() {
       {/* What We Do */}
       <section className="py-20 px-8 bg-white">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
             AI that finds your ready-to-buy customers
           </h2>
           <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
@@ -109,7 +109,7 @@ export default function SalesTeams() {
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
               It comes back with deals, not spreadsheets
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -125,7 +125,7 @@ export default function SalesTeams() {
       <section className="py-20 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
               From lead chaos to closed deals
             </h2>
           </div>
@@ -181,7 +181,7 @@ export default function SalesTeams() {
       {/* Simple Flow */}
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-12">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-12">
             How it works
           </h2>
 
@@ -214,15 +214,15 @@ export default function SalesTeams() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">1000s</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">1000s</p>
               <p className="text-gray-400">of conversations<br /><span className="text-sm">running simultaneously</span></p>
             </div>
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">24/7</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">24/7</p>
               <p className="text-gray-400">always on<br /><span className="text-sm">across time zones</span></p>
             </div>
             <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">You</p>
+              <p className="text-4xl md:text-5xl font-bold tracking-tight mb-2">You</p>
               <p className="text-gray-400">stay in control<br /><span className="text-sm">approve every deal</span></p>
             </div>
           </div>
@@ -232,7 +232,7 @@ export default function SalesTeams() {
       {/* CTA Section */}
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
             Stop guessing. Start closing.
           </h2>
           <p className="text-lg text-gray-600 mb-8">

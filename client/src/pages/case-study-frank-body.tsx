@@ -25,7 +25,7 @@ export default function CaseStudyFrankBody() {
             <span>Back to Customer Stories</span>
           </Link>
           <span className="text-xs text-gray-400 uppercase tracking-widest block mb-3">Customer Story</span>
-          <h1 className="font-serif text-4xl sm:text-5xl text-gray-900 tracking-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl sm:text-5xl text-gray-900 tracking-tight mb-6">
             Frank Body
           </h1>
           <p className="text-lg text-gray-500 max-w-2xl leading-relaxed">
@@ -48,7 +48,7 @@ export default function CaseStudyFrankBody() {
 
       <section className="py-16 bg-[#f8f6f1]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl text-gray-900 mb-6">Who is Frank Body?</h2>
+          <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-6">Who is Frank Body?</h2>
           <p className="text-gray-600 leading-relaxed mb-4">
             Frank Body is an Australian skincare brand that sells over 50 products — body scrubs, moisturizers, face masks, and more. They're known for their cheeky branding and clean ingredients. Their products are in stores like Ulta, Target, and Sephora.
           </p>
@@ -63,7 +63,7 @@ export default function CaseStudyFrankBody() {
           <div className="flex items-center gap-2 mb-2">
             <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Step 1</span>
           </div>
-          <h2 className="font-serif text-2xl text-gray-900 mb-4">Grunt noticed something was wrong</h2>
+          <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">Grunt noticed something was wrong</h2>
           <p className="text-gray-600 leading-relaxed mb-8">
             Before Grunt asks anyone anything, it watches. It looks at how people behave on your website — how they scroll, what pages they visit, how long they stay, whether they come back to the same page over and over.
           </p>
@@ -135,7 +135,7 @@ export default function CaseStudyFrankBody() {
           <div className="flex items-center gap-2 mb-2">
             <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Step 2</span>
           </div>
-          <h2 className="font-serif text-2xl text-gray-900 mb-4">Grunt asked one simple question</h2>
+          <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">Grunt asked one simple question</h2>
           <p className="text-gray-600 leading-relaxed mb-4">
             Instead of guessing why visitors were leaving, Grunt did something no analytics tool can do: <strong>it asked them.</strong>
           </p>
@@ -211,7 +211,7 @@ export default function CaseStudyFrankBody() {
           <div className="flex items-center gap-2 mb-2">
             <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Step 3</span>
           </div>
-          <h2 className="font-serif text-2xl text-gray-900 mb-4">Grunt diagnosed the problem</h2>
+          <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">Grunt diagnosed the problem</h2>
           <p className="text-gray-600 leading-relaxed mb-4">
             Now Grunt had two pieces of information:
           </p>
@@ -248,7 +248,7 @@ export default function CaseStudyFrankBody() {
           <div className="flex items-center gap-2 mb-2">
             <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Step 4</span>
           </div>
-          <h2 className="font-serif text-2xl text-gray-900 mb-4">Grunt built and deployed the fix</h2>
+          <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">Grunt built and deployed the fix</h2>
           <p className="text-gray-600 leading-relaxed mb-4">
             Here's where it gets interesting. Grunt didn't just tell Frank Body what was wrong — it actually fixed it.
           </p>
@@ -296,7 +296,7 @@ export default function CaseStudyFrankBody() {
 
       <section className="py-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl text-gray-900 mb-6">Let's break that down one more time</h2>
+          <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-6">Let's break that down one more time</h2>
           <p className="text-gray-600 leading-relaxed mb-8">
             Because this is the part people usually can't believe:
           </p>
@@ -355,7 +355,7 @@ export default function CaseStudyFrankBody() {
 
       <section className="py-16 bg-[#f8f6f1]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl text-gray-900 mb-6">Why does this matter for your business?</h2>
+          <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-6">Why does this matter for your business?</h2>
           <p className="text-gray-600 leading-relaxed mb-4">
             Every website has a version of this problem. Visitors are leaving and you don't know why. Maybe they can't find what they're looking for. Maybe the pricing page is confusing. Maybe they don't trust your checkout process. Maybe they just don't understand what you're selling.
           </p>
@@ -375,7 +375,7 @@ export default function CaseStudyFrankBody() {
 
       <section className="py-16 bg-gray-900 text-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-serif text-2xl mb-4">Want Grunt to find what's broken on your site?</h2>
+          <h2 className="font-bold tracking-tight text-2xl mb-4">Want Grunt to find what's broken on your site?</h2>
           <p className="text-gray-400 mb-8 max-w-xl mx-auto">
             See exactly why visitors are leaving your website — and let Grunt fix it for you.
           </p>

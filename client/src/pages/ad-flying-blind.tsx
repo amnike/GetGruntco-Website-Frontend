@@ -463,10 +463,10 @@ export default function AdFlyingBlind() {
             </div>
           </FadeIn>
           <FadeIn delay={100}>
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight mb-2">
+            <h1 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-gray-900 leading-tight mb-2">
               Stop Wasting $$
             </h1>
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-gray-400 italic leading-tight mb-6 sm:mb-8">
+            <h1 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-gray-400 italic leading-tight mb-6 sm:mb-8">
               On Ad Spend
             </h1>
           </FadeIn>
@@ -509,10 +509,10 @@ export default function AdFlyingBlind() {
             <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
               This is what Grunt sees
             </div>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
               A visitor clicked your ad. They landed on your page.
             </h2>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-4">
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-400 italic leading-tight mb-4">
               Grunt watched every second of what happened next.
             </h2>
           </FadeIn>
@@ -522,7 +522,7 @@ export default function AdFlyingBlind() {
           </FadeIn>
 
           <FadeIn delay={200}>
-            <p className="font-serif text-xl sm:text-2xl text-gray-900 text-center mt-12 leading-snug">
+            <p className="font-bold tracking-tight text-xl sm:text-2xl text-gray-900 text-center mt-12 leading-snug">
               No amount of heatmaps or traffic reports would have told you that.<br />
               <span className="text-emerald-600">Only Grunt.</span>
             </p>
@@ -534,7 +534,7 @@ export default function AdFlyingBlind() {
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           <FadeIn>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2 text-center">
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 leading-tight mb-2 text-center">
               Grunt vs. what you're using now
             </h2>
             <p className="text-sm text-gray-500 text-center mb-8">
@@ -622,10 +622,10 @@ export default function AdFlyingBlind() {
             <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
               What a real diagnosis looks like
             </div>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
               Not charts. Not dashboards.
             </h2>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-6">
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-400 italic leading-tight mb-6">
               Plain English answers.
             </h2>
           </FadeIn>
@@ -643,10 +643,10 @@ export default function AdFlyingBlind() {
             <div className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-5">
               You do not have to figure out the fix yourself
             </div>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 leading-tight mb-2">
               Grunt finds the problem.
             </h2>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-400 italic leading-tight mb-6">
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-400 italic leading-tight mb-6">
               Then it fixes it for you.
             </h2>
           </FadeIn>
@@ -678,7 +678,7 @@ export default function AdFlyingBlind() {
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-3xl mx-auto">
           <FadeIn>
-            <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 leading-tight text-center mb-3">
+            <h2 className="font-bold tracking-tight text-2xl sm:text-3xl text-gray-900 leading-tight text-center mb-3">
               What changes when you stop guessing.
             </h2>
             <p className="text-sm text-gray-500 text-center mb-12">
@@ -731,10 +731,10 @@ export default function AdFlyingBlind() {
             <div className="inline-block px-4 py-1.5 rounded-full bg-white border border-gray-200 text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-6">
               Early access
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-gray-900 leading-tight mb-2">
+            <h2 className="font-bold tracking-tight text-2xl sm:text-3xl md:text-4xl text-gray-900 leading-tight mb-2">
               Your ads bring them in.
             </h2>
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-gray-400 italic leading-tight mb-6">
+            <h2 className="font-bold tracking-tight text-2xl sm:text-3xl md:text-4xl text-gray-400 italic leading-tight mb-6">
               Grunt turns them into buyers.
             </h2>
             <p className="text-sm text-gray-500 leading-relaxed max-w-md mx-auto mb-8">
@@ -765,7 +765,7 @@ export default function AdFlyingBlind() {
         <div className="max-w-xl mx-auto">
           <FadeIn>
             <div className="bg-gray-50 rounded-2xl border border-gray-200 p-6 sm:p-10 text-center">
-              <h3 className="font-serif text-xl sm:text-2xl text-gray-900 mb-2">
+              <h3 className="font-bold tracking-tight text-xl sm:text-2xl text-gray-900 mb-2">
                 Want proof before you install?
               </h3>
               <p className="text-sm text-gray-500 mb-6">

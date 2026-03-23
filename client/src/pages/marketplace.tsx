@@ -120,7 +120,7 @@ export default function Marketplace() {
             Research Marketplace
           </div>
           
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal text-gray-900 tracking-tight leading-[1.15] mb-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight font-normal text-gray-900 tracking-tight leading-[1.15] mb-6">
             Talk to real people.
             <span className="block text-gray-400 italic">Get real insights.</span>
           </h1>
@@ -159,7 +159,7 @@ export default function Marketplace() {
       <section className="py-20 bg-white border-y border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">
               How it works
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -169,7 +169,7 @@ export default function Marketplace() {
 
           <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
             <div className="text-center">
-              <div className="w-16 h-16 bg-gray-900 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl font-serif">
+              <div className="w-16 h-16 bg-gray-900 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl font-bold tracking-tight">
                 1
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-3">Define your audience</h3>
@@ -179,7 +179,7 @@ export default function Marketplace() {
             </div>
 
             <div className="text-center">
-              <div className="w-16 h-16 bg-gray-900 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl font-serif">
+              <div className="w-16 h-16 bg-gray-900 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl font-bold tracking-tight">
                 2
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-3">Share your questions</h3>
@@ -189,7 +189,7 @@ export default function Marketplace() {
             </div>
 
             <div className="text-center">
-              <div className="w-16 h-16 bg-gray-900 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl font-serif">
+              <div className="w-16 h-16 bg-gray-900 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl font-bold tracking-tight">
                 3
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-3">Get actionable insights</h3>
@@ -205,7 +205,7 @@ export default function Marketplace() {
       <section className="py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">
               Access pre-verified audiences
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -248,7 +248,7 @@ export default function Marketplace() {
       <section className="py-20 bg-white border-y border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">
               Research that drives decisions
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -283,7 +283,7 @@ export default function Marketplace() {
       <section className="py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">
               Why teams choose Grunt Marketplace
             </h2>
           </div>
@@ -308,7 +308,7 @@ export default function Marketplace() {
       <section className="py-20 bg-gray-900 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-serif mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
               Beyond traditional surveys
             </h2>
             <p className="text-lg text-gray-400 max-w-2xl mx-auto">
@@ -367,7 +367,7 @@ export default function Marketplace() {
       {/* CTA Section */}
       <section className="py-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl font-serif text-gray-900 mb-6">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-6">
             Ready to talk to your market?
           </h2>
           <p className="text-lg text-gray-600 mb-10">

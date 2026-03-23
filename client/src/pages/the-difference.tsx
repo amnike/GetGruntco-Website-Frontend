@@ -51,7 +51,7 @@ export default function TheDifference() {
       
       <section className="bg-[#f8f6f1] pt-32 pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-4">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-4">
             The Difference
           </h1>
           <p className="text-xl md:text-2xl text-gray-900 font-medium mb-4">
@@ -65,7 +65,7 @@ export default function TheDifference() {
 
       <section className="bg-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-3 text-center">
+          <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-3 text-center">
             There are two ways to grow
           </h2>
           <p className="text-gray-600 text-center mb-10 max-w-2xl mx-auto">
@@ -77,7 +77,7 @@ export default function TheDifference() {
               <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
                 <TrendingUp className="w-6 h-6 text-blue-600" />
               </div>
-              <h3 className="font-serif text-2xl text-gray-900 mb-3">Internal Growth</h3>
+              <h3 className="font-bold tracking-tight text-2xl text-gray-900 mb-3">Internal Growth</h3>
               <p className="text-gray-600">
                 Get more from what you already have. Raise prices, upsell existing customers, reduce churn, and improve conversion rates.
               </p>
@@ -87,7 +87,7 @@ export default function TheDifference() {
               <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
                 <Users className="w-6 h-6 text-amber-600" />
               </div>
-              <h3 className="font-serif text-2xl text-gray-900 mb-3">External Growth</h3>
+              <h3 className="font-bold tracking-tight text-2xl text-gray-900 mb-3">External Growth</h3>
               <p className="text-gray-600">
                 Add more inputs. Acquire new customers, enter new markets, launch new products. More volume, more revenue.
               </p>
@@ -98,7 +98,7 @@ export default function TheDifference() {
 
       <section className="bg-gray-900 py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl md:text-3xl text-white mb-3 text-center">
+          <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-white mb-3 text-center">
             Great businesses are built on listening
           </h2>
           <p className="text-gray-400 text-center mb-10 max-w-2xl mx-auto">
@@ -137,7 +137,7 @@ export default function TheDifference() {
 
       <section className="bg-[#f8f6f1] py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-3xl text-gray-900 mb-8 text-center">
+          <h2 className="font-bold tracking-tight text-3xl text-gray-900 mb-8 text-center">
             See the difference
           </h2>
           

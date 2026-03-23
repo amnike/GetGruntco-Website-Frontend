@@ -73,7 +73,7 @@ export default function SignDocument() {
                 <PenTool className="w-7 h-7 text-violet-600" />
               </div>
               <div>
-                <h1 className="font-serif text-2xl text-gray-900">Sign Document</h1>
+                <h1 className="font-bold tracking-tight text-2xl text-gray-900">Sign Document</h1>
                 <p className="text-gray-600">Send documents for electronic signatures</p>
               </div>
             </div>
@@ -143,7 +143,7 @@ export default function SignDocument() {
                 <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <CheckCircle2 className="w-8 h-8 text-green-600" />
                 </div>
-                <h2 className="font-serif text-2xl text-gray-900 mb-2">Document Sent!</h2>
+                <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-2">Document Sent!</h2>
                 <p className="text-gray-600 mb-6">
                   We've sent the document to {formData.signerEmail} for signature.
                 </p>

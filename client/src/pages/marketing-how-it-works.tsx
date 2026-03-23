@@ -531,7 +531,7 @@ export default function MarketingHowItWorks() {
               <Megaphone className="w-4 h-4" />
               For Marketing Teams
             </div>
-            <h1 className="font-serif text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
+            <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 mb-6 leading-tight">
               Most teams suck at talking to customers.
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -551,7 +551,7 @@ export default function MarketingHowItWorks() {
 
           <section className="mb-20 grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h2 className="font-serif text-2xl text-gray-900 mb-4">Real conversations, not surveys</h2>
+              <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">Real conversations, not surveys</h2>
               <p className="text-gray-600 mb-6">
                 Surveys get 3% response rates and surface-level answers. Grunt has genuine back-and-forth dialogue that digs deeper - asking follow-up questions, exploring the "why" behind every answer.
               </p>
@@ -579,7 +579,7 @@ export default function MarketingHowItWorks() {
 
           {/* Hidden for now
           <section className="mb-20 bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-8 md:p-12 text-white">
-            <h2 className="font-serif text-3xl mb-6">We learned this building Grunt</h2>
+            <h2 className="font-bold tracking-tight text-3xl mb-6">We learned this building Grunt</h2>
             <p className="text-gray-300 max-w-3xl mb-6 leading-relaxed">
               We spent months building features nobody used. Writing copy that didn't resonate. We thought we understood our customers. We didn't.
             </p>
@@ -593,7 +593,7 @@ export default function MarketingHowItWorks() {
           */}
 
           <section className="mb-20">
-            <h2 className="font-serif text-2xl text-gray-900 mb-8 text-center">Before and after Grunt</h2>
+            <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-8 text-center">Before and after Grunt</h2>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-gray-100 rounded-2xl p-6 border border-gray-200">
                 <div className="flex items-center gap-2 mb-4">
@@ -647,7 +647,7 @@ export default function MarketingHowItWorks() {
           </section>
 
           <section className="text-center">
-            <h2 className="font-serif text-2xl text-gray-900 mb-4">See it in action</h2>
+            <h2 className="font-bold tracking-tight text-2xl text-gray-900 mb-4">See it in action</h2>
             <p className="text-gray-600 mb-8">Explore real scenarios where Grunt uncovers insights that change everything.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/marketing/use-cases">

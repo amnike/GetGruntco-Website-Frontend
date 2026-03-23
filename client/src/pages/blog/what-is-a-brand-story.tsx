@@ -130,7 +130,7 @@ export default function BlogBrandStory() {
               </span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-gray-900 leading-tight mb-6">
+            <h1 className="font-bold tracking-tight text-3xl sm:text-4xl md:text-5xl text-gray-900 leading-tight mb-6">
               What Is a Brand Story?<br />
               <span className="text-gray-400">The 7 Questions Every Great Brand Answers</span>
             </h1>
@@ -178,7 +178,7 @@ export default function BlogBrandStory() {
 
           <FadeIn>
             <section className="mt-16 mb-12">
-              <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 mb-6">The Formula Behind Every Famous Brand Story</h2>
+              <h2 className="font-bold tracking-tight text-2xl sm:text-3xl text-gray-900 mb-6">The Formula Behind Every Famous Brand Story</h2>
               <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
                 <ol className="space-y-3">
                   {PILLARS.map((p) => (
@@ -194,7 +194,7 @@ export default function BlogBrandStory() {
 
           <FadeIn>
             <section className="mb-16">
-              <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 mb-3">The Real Test of a Great Story</h2>
+              <h2 className="font-bold tracking-tight text-2xl sm:text-3xl text-gray-900 mb-3">The Real Test of a Great Story</h2>
               <p className="text-gray-600 leading-relaxed mb-6">
                 A strong brand story can be explained in one sentence. If it can't be said quickly, people won't repeat it.
               </p>
@@ -211,7 +211,7 @@ export default function BlogBrandStory() {
 
           <FadeIn>
             <section className="bg-gray-900 rounded-2xl p-8 text-center">
-              <h2 className="font-serif text-2xl text-white mb-3">What's Next?</h2>
+              <h2 className="font-bold tracking-tight text-2xl text-white mb-3">What's Next?</h2>
               <p className="text-gray-400 leading-relaxed max-w-xl mx-auto mb-6">
                 There are 5 specific types of brand stories that almost every billion-dollar company falls into — rebellion, secret discovery, movement, underdog, and more. Once you recognize them, you can design your brand story intentionally instead of discovering it accidentally.
               </p>

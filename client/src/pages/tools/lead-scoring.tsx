@@ -123,7 +123,7 @@ export default function LeadScoringCalculator() {
               <Target className="w-6 h-6 text-rose-600" />
             </div>
             <div>
-              <h1 className="font-serif text-3xl md:text-4xl text-gray-900">Lead Scoring Calculator</h1>
+              <h1 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900">Lead Scoring Calculator</h1>
               <p className="text-gray-600">Score and prioritize leads based on key criteria</p>
             </div>
           </div>

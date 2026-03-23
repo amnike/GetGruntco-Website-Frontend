@@ -14,7 +14,7 @@ export default function MarketingTeamsSa() {
       <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">لفرق التسويق</p>
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             وقف التخمين
             <span className="block text-gray-400 italic">وش اللي العملاء يبونه</span>
           </h1>
@@ -58,7 +58,7 @@ export default function MarketingTeamsSa() {
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div className="space-y-5 lg:order-2">
               <div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   محادثات حقيقية، رؤى حقيقية
                 </h2>
                 <p className="text-gray-600">
@@ -111,7 +111,7 @@ export default function MarketingTeamsSa() {
           <div className="grid lg:grid-cols-[1fr,1.4fr] gap-10 items-center overflow-hidden">
             <div className="space-y-5">
               <div>
-                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   جهّز حملة في دقايق
                 </h2>
                 <p className="text-gray-600">
@@ -155,7 +155,7 @@ export default function MarketingTeamsSa() {
       {/* Problem Section */}
       <section className="py-20 px-8 bg-white">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
             الطريقة القديمة ما تشتغل بعد
           </h2>
           <p className="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
@@ -186,7 +186,7 @@ export default function MarketingTeamsSa() {
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-6">
               وش لو تقدر تتكلم مع كل عميل؟
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -238,7 +238,7 @@ export default function MarketingTeamsSa() {
       {/* CTA Section */}
       <section className="py-20 px-8 bg-gray-900 text-white">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl mb-6">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl mb-6">
             جاهز تفهم العملاء حقك؟
           </h2>
           <p className="text-lg text-gray-300 mb-8">

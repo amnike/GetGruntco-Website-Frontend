@@ -540,7 +540,7 @@ export default function AgencyWhatsAppSales() {
       <section className="pt-28 md:pt-32 pb-12 md:pb-16 px-4 md:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-xs md:text-sm uppercase tracking-wider text-gray-500 mb-3 md:mb-4">For Agencies</p>
-          <h1 className="font-serif text-3xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-4 md:mb-6">
+          <h1 className="font-bold tracking-tight text-3xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-4 md:mb-6">
             Build WhatsApp sales agents
             <span className="block text-gray-400 italic">for your clients.</span>
           </h1>
@@ -560,7 +560,7 @@ export default function AgencyWhatsAppSales() {
 
       <section className="pt-10 md:pt-16 pb-0 px-4 md:px-8" style={{ backgroundColor: "#ffffff" }}>
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-serif text-2xl md:text-4xl text-gray-900">
+          <h2 className="font-bold tracking-tight text-2xl md:text-4xl text-gray-900">
             Deploy WhatsApp sales agents for your clients
             <span className="text-gray-400 italic"> in seconds.</span>
           </h2>
@@ -580,7 +580,7 @@ export default function AgencyWhatsAppSales() {
                 <div className={`lg:col-span-4 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
                   <div className={`${isEven ? 'lg:text-left' : 'lg:text-right'}`}>
                     <span className="inline-block font-mono text-[10px] md:text-xs bg-gray-900 text-white px-2.5 py-1 rounded-full mb-3 md:mb-4">{stage.num}</span>
-                    <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-gray-900 mb-2 md:mb-3">
+                    <h2 className="font-bold tracking-tight text-2xl md:text-3xl lg:text-4xl text-gray-900 mb-2 md:mb-3">
                       {stage.title}
                     </h2>
                     <p className="text-sm md:text-base text-gray-500">{stage.subtitle}</p>
@@ -601,7 +601,7 @@ export default function AgencyWhatsAppSales() {
             <div className="lg:col-span-4 lg:order-1">
               <div className="lg:text-left">
                 <span className="inline-block font-mono text-[10px] md:text-xs bg-emerald-600 text-white px-2.5 py-1 rounded-full mb-3 md:mb-4">Billing</span>
-                <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-gray-900 mb-2 md:mb-3">
+                <h2 className="font-bold tracking-tight text-2xl md:text-3xl lg:text-4xl text-gray-900 mb-2 md:mb-3">
                   You control the billing.
                 </h2>
                 <p className="text-sm md:text-base text-gray-500 mb-4">
@@ -673,7 +673,7 @@ export default function AgencyWhatsAppSales() {
       <section className="py-12 md:py-16 px-4 md:px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8 md:mb-10">
-            <h2 className="font-serif text-xl md:text-3xl text-gray-900">
+            <h2 className="font-bold tracking-tight text-xl md:text-3xl text-gray-900">
               You build. You deploy. You bill.
               <span className="text-gray-400 italic"> We're the infra.</span>
             </h2>
@@ -697,7 +697,7 @@ export default function AgencyWhatsAppSales() {
 
       <section className="py-16 md:py-20 px-4 md:px-8 bg-white">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-serif text-2xl md:text-4xl text-gray-900 mb-4">
+          <h2 className="font-bold tracking-tight text-2xl md:text-4xl text-gray-900 mb-4">
             Start deploying agents for your clients.
           </h2>
           <p className="text-gray-600 mb-6 md:mb-8 max-w-xl mx-auto text-sm md:text-base">

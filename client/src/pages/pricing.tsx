@@ -42,7 +42,7 @@ export default function Pricing() {
             <Sparkles className="w-3 h-3 text-amber-500" />
             EARLY ACCESS PRICING
           </div>
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-gray-900 mb-5 leading-[1.1]">
+          <h1 className="font-bold tracking-tight text-3xl sm:text-5xl md:text-6xl text-gray-900 mb-5 leading-[1.1]">
             Simple pricing.
             <span className="block text-emerald-700 mt-1">No surprises.</span>
           </h1>
@@ -60,11 +60,11 @@ export default function Pricing() {
                 <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center mb-3">
                   <Zap className="w-5 h-5 text-gray-500" />
                 </div>
-                <h3 className="font-serif text-xl text-gray-900 mb-1">Free</h3>
+                <h3 className="font-bold tracking-tight text-xl text-gray-900 mb-1">Free</h3>
                 <p className="text-sm text-gray-500">See what you've been missing.</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
-                <span className="font-serif text-4xl text-gray-900">{isEgypt ? "0" : "$0"}</span>
+                <span className="font-bold tracking-tight text-4xl text-gray-900">{isEgypt ? "0" : "$0"}</span>
                 {isEgypt && <span className="text-gray-400 text-sm ml-1">LE</span>}
                 <span className="text-gray-400 text-sm">/month</span>
               </div>
@@ -93,11 +93,11 @@ export default function Pricing() {
                 <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center mb-3">
                   <Rocket className="w-5 h-5 text-emerald-600" />
                 </div>
-                <h3 className="font-serif text-xl text-gray-900 mb-1">Pro</h3>
+                <h3 className="font-bold tracking-tight text-xl text-gray-900 mb-1">Pro</h3>
                 <p className="text-sm text-gray-500">Real results. Real fixes. Every month.</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
-                <span className="font-serif text-4xl text-gray-900">{isEgypt ? proPrice : `$${proPrice}`}</span>
+                <span className="font-bold tracking-tight text-4xl text-gray-900">{isEgypt ? proPrice : `$${proPrice}`}</span>
                 {isEgypt && <span className="text-gray-400 text-sm ml-1">LE</span>}
                 <span className="text-gray-400 text-sm">/month</span>
               </div>
@@ -126,11 +126,11 @@ export default function Pricing() {
                 <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center mb-3">
                   <Crown className="w-5 h-5 text-gray-600" />
                 </div>
-                <h3 className="font-serif text-xl text-gray-900 mb-1">Max</h3>
+                <h3 className="font-bold tracking-tight text-xl text-gray-900 mb-1">Max</h3>
                 <p className="text-sm text-gray-500">{isEgypt ? "Full power. Maximum optimization." : "Fully autonomous. Unhinged optimization."}</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
-                <span className="font-serif text-4xl text-gray-900">{isEgypt ? maxPrice : `$${maxPrice}`}</span>
+                <span className="font-bold tracking-tight text-4xl text-gray-900">{isEgypt ? maxPrice : `$${maxPrice}`}</span>
                 {isEgypt && <span className="text-gray-400 text-sm ml-1">LE</span>}
                 <span className="text-gray-400 text-sm">/month</span>
               </div>
@@ -162,7 +162,7 @@ export default function Pricing() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
             <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">Questions</p>
-            <h2 className="font-serif text-2xl md:text-3xl text-gray-900">Before you decide</h2>
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900">Before you decide</h2>
           </div>
 
           <Accordion type="single" collapsible className="space-y-2">
@@ -234,7 +234,7 @@ export default function Pricing() {
                 <Sparkles className="w-3 h-3" />
                 START FREE — UPGRADE WHEN YOU'RE READY
               </div>
-              <h2 className="font-serif text-2xl md:text-4xl text-white mb-4 leading-tight">
+              <h2 className="font-bold tracking-tight text-2xl md:text-4xl text-white mb-4 leading-tight">
                 Every plan starts with
                 <span className="block text-emerald-400">a free diagnosis.</span>
               </h2>

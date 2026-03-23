@@ -86,7 +86,7 @@ export default function ROICalculator() {
               <Calculator className="w-6 h-6 text-emerald-600" />
             </div>
             <div>
-              <h1 className="font-serif text-3xl md:text-4xl text-gray-900">Sales ROI Calculator</h1>
+              <h1 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900">Sales ROI Calculator</h1>
               <p className="text-gray-600">Calculate return on investment from your campaigns</p>
             </div>
           </div>

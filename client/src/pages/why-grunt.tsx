@@ -51,7 +51,7 @@ export default function WhyGrunt() {
       <section className="pt-32 pb-16 px-8">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">Why Grunt</p>
-          <h1 className="font-serif text-4xl md:text-5xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl text-gray-900 leading-tight mb-6">
             We're not another
             <span className="block text-gray-400 italic mt-1">Analytics tool.</span>
           </h1>
@@ -150,7 +150,7 @@ export default function WhyGrunt() {
 
           <div className="text-center mb-16">
             <div className="w-8 h-px mx-auto mb-6 bg-emerald-400 opacity-60" />
-            <p className="font-serif text-3xl md:text-[32px] text-gray-900 leading-tight tracking-tight">
+            <p className="font-bold tracking-tight text-3xl md:text-[32px] text-gray-900 leading-tight tracking-tight">
               Knowing why is half the battle.
               <br /><span className="text-emerald-600">Grunt fights the other half too.</span>
             </p>
@@ -196,7 +196,7 @@ export default function WhyGrunt() {
                 <div className="text-xs text-gray-400 uppercase tracking-widest mb-2">
                   The old way
                 </div>
-                <div className="text-2xl font-bold text-gray-300 font-serif">$5k-$20k</div>
+                <div className="text-2xl font-bold text-gray-300 font-bold tracking-tight">$5k-$20k</div>
                 <div className="text-xs text-gray-400 mt-1">per month, results in 4-8 weeks</div>
               </div>
               <div className="w-px h-14 bg-gray-200" />
@@ -204,7 +204,7 @@ export default function WhyGrunt() {
                 <div className="text-xs text-emerald-600 uppercase tracking-widest font-semibold mb-2">
                   With Grunt
                 </div>
-                <div className="text-2xl font-bold text-gray-900 font-serif">Seconds</div>
+                <div className="text-2xl font-bold text-gray-900 font-bold tracking-tight">Seconds</div>
                 <div className="text-xs text-gray-500 mt-1">from diagnosis to deployed fix</div>
               </div>
             </div>
