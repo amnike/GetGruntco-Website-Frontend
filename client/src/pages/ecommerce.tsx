@@ -7,14 +7,14 @@ import { SiShopify, SiWoo, SiMagento, SiBigcommerce, SiSquarespace, SiWordpress,
 import { useState, useEffect, useRef } from "react";
 
 function HeroDashboardMockup() {
-  const [activeTab, setActiveTab] = useState("market-research");
+  const [activeTab, setActiveTab] = useState("business-idea");
 
   const tabs = [
-    { id: "market-research", label: "Market Research" },
-    { id: "website-builder", label: "Website Builder" },
+    { id: "business-idea", label: "Business Idea" },
+    { id: "logo-website", label: "Logo & Website For My Store" },
     { id: "ai-chat", label: "AI Sales Chat" },
-    { id: "analytics", label: "Analytics" },
-    { id: "email", label: "Email Marketing" },
+    { id: "more-customers", label: "More Customers" },
+    { id: "top-products", label: "Find Top Selling Products" },
   ];
 
   return (
@@ -47,11 +47,11 @@ function HeroDashboardMockup() {
       {/* Tab content */}
       <div className="p-5 bg-gray-50" style={{ minHeight: '260px' }}>
 
-        {/* Market Research */}
-        {activeTab === "market-research" && (
+        {/* Business Idea */}
+        {activeTab === "business-idea" && (
           <div>
             <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold text-gray-800">Trending Business Ideas</p>
+              <p className="text-sm font-semibold text-gray-800">AI Business Ideas For You</p>
               <span className="text-xs bg-violet-100 text-violet-700 px-2 py-1 rounded-full">AI Generated</span>
             </div>
             <div className="space-y-2">
@@ -78,30 +78,35 @@ function HeroDashboardMockup() {
           </div>
         )}
 
-        {/* Website Builder */}
-        {activeTab === "website-builder" && (
+        {/* Logo & Website */}
+        {activeTab === "logo-website" && (
           <div>
             <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold text-gray-800">Your Website — Live Preview</p>
-              <div className="flex gap-2">
-                <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full">● Published</span>
-                <span className="text-xs bg-gray-100 text-gray-500 px-2 py-1 rounded-full">Edit</span>
-              </div>
+              <p className="text-sm font-semibold text-gray-800">Your Store — Ready to Launch</p>
+              <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full">● Published</span>
             </div>
-            <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
-              <div className="bg-gray-900 px-4 py-3 flex items-center gap-3">
-                <div className="text-white font-bold text-sm">MyBrand</div>
-                <div className="flex gap-3 ml-auto text-gray-400 text-xs">
-                  <span>Home</span><span>About</span><span>Pricing</span>
+            <div className="flex gap-3">
+              {/* Logo preview */}
+              <div className="bg-white rounded-xl border border-gray-100 p-4 flex flex-col items-center justify-center w-36 flex-shrink-0">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-blue-500 flex items-center justify-center mb-2">
+                  <span className="text-white font-bold text-lg">M</span>
                 </div>
+                <p className="text-xs font-bold text-gray-800">MyBrand</p>
+                <p className="text-[10px] text-gray-400">Logo generated</p>
               </div>
-              <div className="p-5 text-center bg-gradient-to-b from-gray-50 to-white">
-                <div className="w-12 h-12 rounded-full bg-blue-100 mx-auto mb-2 flex items-center justify-center">
-                  <span className="text-lg">🚀</span>
+              {/* Website preview */}
+              <div className="bg-white rounded-xl border border-gray-100 overflow-hidden flex-1">
+                <div className="bg-gray-900 px-3 py-2 flex items-center gap-2">
+                  <p className="text-white font-bold text-xs">MyBrand</p>
+                  <div className="flex gap-2 ml-auto text-gray-400 text-[10px]">
+                    <span>Home</span><span>Shop</span><span>Contact</span>
+                  </div>
                 </div>
-                <p className="text-sm font-bold text-gray-900 mb-1">Welcome to My Business</p>
-                <p className="text-xs text-gray-400 mb-3">Built with Grunt Studio in minutes</p>
-                <div className="inline-block bg-gray-900 text-white text-xs px-4 py-1.5 rounded-full">Get Started</div>
+                <div className="p-3 text-center">
+                  <p className="text-xs font-bold text-gray-900 mb-1">Premium Products, Delivered Fast</p>
+                  <p className="text-[10px] text-gray-400 mb-2">Built by Grunt Studio in 2 minutes</p>
+                  <div className="inline-block bg-gray-900 text-white text-[10px] px-3 py-1 rounded-full">Shop Now</div>
+                </div>
               </div>
             </div>
           </div>
@@ -136,18 +141,18 @@ function HeroDashboardMockup() {
           </div>
         )}
 
-        {/* Analytics */}
-        {activeTab === "analytics" && (
+        {/* More Customers */}
+        {activeTab === "more-customers" && (
           <div>
             <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold text-gray-800">Business Performance</p>
+              <p className="text-sm font-semibold text-gray-800">Customer Growth</p>
               <span className="text-xs text-gray-400">Last 30 days</span>
             </div>
             <div className="grid grid-cols-3 gap-3 mb-4">
               {[
-                { label: "Revenue", value: "$12,480", change: "+18%", up: true },
-                { label: "Active Leads", value: "342", change: "+24%", up: true },
-                { label: "Conversion", value: "6.4%", change: "+2.1%", up: true },
+                { label: "New Leads", value: "342", change: "+24%" },
+                { label: "Conversion", value: "6.4%", change: "+2.1%" },
+                { label: "Revenue", value: "$12,480", change: "+18%" },
               ].map((s) => (
                 <div key={s.label} className="bg-white rounded-xl p-3 border border-gray-100">
                   <p className="text-[10px] text-gray-400 mb-1">{s.label}</p>
@@ -157,51 +162,51 @@ function HeroDashboardMockup() {
               ))}
             </div>
             <div className="bg-white rounded-xl p-3 border border-gray-100">
-              <p className="text-[10px] text-gray-400 mb-2">Revenue trend</p>
-              <div className="flex items-end gap-1 h-12">
-                {[40, 55, 45, 70, 60, 85, 75, 90, 80, 100, 88, 95].map((h, i) => (
-                  <div key={i} className="flex-1 bg-violet-200 rounded-sm" style={{ height: `${h}%` }} />
+              <p className="text-[10px] text-gray-400 mb-2">Lead sources this month</p>
+              <div className="space-y-1.5">
+                {[
+                  { source: "WhatsApp AI Chat", pct: 42, color: "bg-emerald-400" },
+                  { source: "Email Campaign", pct: 31, color: "bg-blue-400" },
+                  { source: "SEO / Google", pct: 27, color: "bg-violet-400" },
+                ].map((s) => (
+                  <div key={s.source} className="flex items-center gap-2">
+                    <p className="text-[10px] text-gray-600 w-28 flex-shrink-0">{s.source}</p>
+                    <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                      <div className={`h-full ${s.color} rounded-full`} style={{ width: `${s.pct}%` }} />
+                    </div>
+                    <span className="text-[10px] text-gray-500 w-6 text-right">{s.pct}%</span>
+                  </div>
                 ))}
               </div>
             </div>
           </div>
         )}
 
-        {/* Email Marketing */}
-        {activeTab === "email" && (
+        {/* Top Selling Products */}
+        {activeTab === "top-products" && (
           <div>
             <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold text-gray-800">Email Campaign</p>
-              <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">Draft</span>
+              <p className="text-sm font-semibold text-gray-800">Top Selling Products Right Now</p>
+              <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded-full">🔥 Trending</span>
             </div>
-            <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
-              <div className="border-b border-gray-100 px-4 py-2">
-                <p className="text-[10px] text-gray-400">Subject</p>
-                <p className="text-xs font-medium text-gray-800">🔥 Exclusive offer just for you — 20% off this weekend</p>
-              </div>
-              <div className="p-4">
-                <div className="bg-gray-900 rounded-lg p-4 text-center mb-3">
-                  <p className="text-white font-bold text-sm mb-1">Hey Sarah 👋</p>
-                  <p className="text-gray-300 text-xs">We noticed you haven't booked with us in a while. Come back and get 20% off your next service.</p>
+            <div className="space-y-2">
+              {[
+                { name: "Stainless Steel Water Bottle", category: "Home & Kitchen", revenue: "$28.4k", rank: 1 },
+                { name: "Wireless Ear Buds Pro", category: "Electronics", revenue: "$21.1k", rank: 2 },
+                { name: "Posture Corrector Belt", category: "Health & Fitness", revenue: "$17.8k", rank: 3 },
+                { name: "LED Desk Lamp with USB", category: "Office", revenue: "$14.3k", rank: 4 },
+              ].map((p) => (
+                <div key={p.name} className="bg-white rounded-xl p-3 border border-gray-100 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm font-bold text-gray-300 w-4">#{p.rank}</span>
+                    <div>
+                      <p className="text-xs font-medium text-gray-800">{p.name}</p>
+                      <span className="text-[10px] text-orange-500 font-medium">{p.category}</span>
+                    </div>
+                  </div>
+                  <p className="text-xs font-bold text-gray-900 flex-shrink-0">{p.revenue}</p>
                 </div>
-                <div className="text-center">
-                  <div className="inline-block bg-violet-600 text-white text-xs px-5 py-2 rounded-full">Claim My 20% Off</div>
-                </div>
-              </div>
-            </div>
-            <div className="flex gap-3 mt-3">
-              <div className="bg-white rounded-xl p-3 border border-gray-100 flex-1 text-center">
-                <p className="text-base font-bold text-gray-900">42%</p>
-                <p className="text-[10px] text-gray-400">Open rate</p>
-              </div>
-              <div className="bg-white rounded-xl p-3 border border-gray-100 flex-1 text-center">
-                <p className="text-base font-bold text-gray-900">18%</p>
-                <p className="text-[10px] text-gray-400">Click rate</p>
-              </div>
-              <div className="bg-white rounded-xl p-3 border border-gray-100 flex-1 text-center">
-                <p className="text-base font-bold text-gray-900">$3.2k</p>
-                <p className="text-[10px] text-gray-400">Revenue</p>
-              </div>
+              ))}
             </div>
           </div>
         )}
