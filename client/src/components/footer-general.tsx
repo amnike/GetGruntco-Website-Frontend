@@ -2,7 +2,7 @@ import { useLanguage } from "@/hooks/use-language";
 import { Link } from "wouter";
 import { ConsultationModal } from "@/components/consultation-modal";
 import { RegionSwitcher } from "@/components/region-switcher";
-import footerLogo from "@assets/grunt-en-white-horizontal-tagline_1771306586227.png";
+import footerLogo from "@assets/grunt-en-white-minimal_1774278474227.png";
 
 interface FooterProps {
   onScrollToIntegrations?: () => void;
