@@ -84,44 +84,45 @@ function HeroDashboardMockup() {
 
         {/* Business Idea */}
         {activeTab === "business-idea" && (
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold text-gray-800">AI Business Ideas For You</p>
-              <span className="text-xs bg-violet-100 text-violet-700 px-2 py-1 rounded-full">AI Generated</span>
-            </div>
-            <div className="space-y-2">
-              {[
-                { idea: "AI-powered meal planning service", score: 94, tag: "High Demand" },
-                { idea: "Local home cleaning subscription", score: 88, tag: "Low Competition" },
-                { idea: "B2B invoice automation SaaS", score: 82, tag: "Growing Market" },
-                { idea: "Online Arabic tutoring platform", score: 79, tag: "Niche Opportunity" },
-              ].map((item) => (
-                <div key={item.idea} className="bg-white rounded-xl p-3 border border-gray-100 flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-medium text-gray-800">{item.idea}</p>
-                    <span className="text-[10px] text-violet-600 font-medium">{item.tag}</span>
-                  </div>
-                  <div className="flex items-center gap-2 flex-shrink-0">
-                    <div className="w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                      <div className="h-full bg-violet-500 rounded-full" style={{ width: `${item.score}%` }} />
-                    </div>
-                    <span className="text-xs font-bold text-gray-700">{item.score}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Logo & Website */}
-        {activeTab === "logo-website" && (
-          <div className="w-full overflow-hidden rounded-xl">
+          <div className="-m-5 overflow-hidden">
             <img
               src={studioScreenshot}
               alt="Grunt Studio dashboard"
               className="w-full object-cover object-top"
               style={{ maxHeight: '260px' }}
             />
+          </div>
+        )}
+
+        {/* Logo & Website */}
+        {activeTab === "logo-website" && (
+          <div>
+            <div className="flex items-center justify-between mb-4">
+              <p className="text-sm font-semibold text-gray-800">Your Store — Ready to Launch</p>
+              <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full">● Published</span>
+            </div>
+            <div className="flex gap-3">
+              <div className="bg-white rounded-xl border border-gray-100 p-4 flex flex-col items-center justify-center w-36 flex-shrink-0">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-blue-500 flex items-center justify-center mb-2">
+                  <span className="text-white font-bold text-lg">M</span>
+                </div>
+                <p className="text-xs font-bold text-gray-800">MyBrand</p>
+                <p className="text-[10px] text-gray-400">Logo generated</p>
+              </div>
+              <div className="bg-white rounded-xl border border-gray-100 overflow-hidden flex-1">
+                <div className="bg-gray-900 px-3 py-2 flex items-center gap-2">
+                  <p className="text-white font-bold text-xs">MyBrand</p>
+                  <div className="flex gap-2 ml-auto text-gray-400 text-[10px]">
+                    <span>Home</span><span>Shop</span><span>Contact</span>
+                  </div>
+                </div>
+                <div className="p-3 text-center">
+                  <p className="text-xs font-bold text-gray-900 mb-1">Premium Products, Delivered Fast</p>
+                  <p className="text-[10px] text-gray-400 mb-2">Built by Grunt Studio in 2 minutes</p>
+                  <div className="inline-block bg-gray-900 text-white text-[10px] px-3 py-1 rounded-full">Shop Now</div>
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
