@@ -936,17 +936,18 @@ export default function Ecommerce() {
         </div>
       </section>
 
-      {/* Diagnosis Report Section */}
+      {/* Studio Section */}
       <section className="py-12 px-8 overflow-hidden bg-white">
         <div className="max-w-5xl mx-auto overflow-hidden">
           <div className="grid lg:grid-cols-2 gap-10 items-center overflow-hidden">
             <div className="space-y-5 lg:order-1">
               <div>
+                <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Grunt Studio</p>
                 <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
                   Need a logo or website?
                 </h2>
                 <p className="text-gray-600">
-                  When your store spends $10k on ads and the landing page isn't converting, we don't just say "it's not working." We tell you exactly what's broken and how to fix it.
+                  Grunt Studio builds your brand from scratch — logo, website, and copy — in minutes. No agency. No back-and-forth. Just tell us what you sell.
                 </p>
               </div>
               
@@ -954,39 +955,97 @@ export default function Ecommerce() {
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">1</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">AI connects behavioral dots</p>
-                    <p className="text-gray-600 text-sm">Hover patterns + scroll sequences + exit behavior = a clear diagnosis.</p>
+                    <p className="font-medium text-gray-900 text-sm">AI-generated logo</p>
+                    <p className="text-gray-600 text-sm">Describe your business, get a logo that fits your brand instantly.</p>
                   </div>
                 </div>
                 
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">2</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Quantified problems</p>
-                    <p className="text-gray-600 text-sm">Know exactly how many visitors are affected by each issue and the revenue impact.</p>
+                    <p className="font-medium text-gray-900 text-sm">Full website, ready to launch</p>
+                    <p className="text-gray-600 text-sm">Homepage, product pages, and checkout — all built and hosted for you.</p>
                   </div>
                 </div>
                 
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">3</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Actionable fix recommendations</p>
-                    <p className="text-gray-600 text-sm">Not "improve your page." Instead: "Move price below benefits, add 15+ reviews."</p>
+                    <p className="font-medium text-gray-900 text-sm">Copy that converts</p>
+                    <p className="text-gray-600 text-sm">Headlines, product descriptions, and CTAs — written by AI, tuned to sell.</p>
                   </div>
                 </div>
               </div>
               <div className="pt-2">
                 <Button
-                  onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                  onClick={() => window.open('https://app.getgrunt.co/', '_blank')}
                   className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
                 >
-                  Try FREE
+                  Build My Store
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </div>
             </div>
             <div className="lg:order-2 min-w-0 overflow-hidden">
-              <DiagnosisReportMockup />
+              {/* Studio Mockup */}
+              <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+                {/* Browser chrome */}
+                <div className="bg-gray-50 border-b border-gray-200 px-4 py-2.5 flex items-center gap-2">
+                  <div className="flex gap-1.5">
+                    <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                    <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                  </div>
+                  <div className="flex-1 bg-white border border-gray-200 rounded-md px-3 py-1 text-xs text-gray-400 ml-2">
+                    mystore.getgrunt.co
+                  </div>
+                </div>
+                {/* Website preview */}
+                <div className="p-0">
+                  {/* Hero section preview */}
+                  <div className="bg-gray-900 px-6 py-8">
+                    <div className="flex items-center gap-2 mb-4">
+                      <div className="w-6 h-6 rounded bg-primary flex items-center justify-center">
+                        <span className="text-white text-xs font-bold">G</span>
+                      </div>
+                      <span className="text-white text-sm font-semibold">GlowSkin</span>
+                    </div>
+                    <h3 className="text-white font-serif text-lg leading-snug mb-2">Skincare that actually works.</h3>
+                    <p className="text-gray-400 text-xs mb-4">Dermatologist-tested. 30-day results or your money back.</p>
+                    <div className="flex gap-2">
+                      <div className="bg-primary text-white text-xs px-3 py-1.5 rounded-full font-medium">Shop Now</div>
+                      <div className="border border-gray-600 text-gray-300 text-xs px-3 py-1.5 rounded-full">Learn More</div>
+                    </div>
+                  </div>
+                  {/* Product strip */}
+                  <div className="px-6 py-4 border-t border-gray-100">
+                    <p className="text-xs text-gray-400 uppercase tracking-wider mb-3">Best Sellers</p>
+                    <div className="grid grid-cols-3 gap-3">
+                      {[
+                        { name: "Glow Serum", price: "$34" },
+                        { name: "Eye Cream", price: "$28" },
+                        { name: "SPF Mist", price: "$22" },
+                      ].map((p) => (
+                        <div key={p.name} className="bg-gray-50 rounded-lg p-2">
+                          <div className="bg-gray-200 rounded h-10 mb-1.5"></div>
+                          <p className="text-gray-800 text-xs font-medium leading-tight">{p.name}</p>
+                          <p className="text-primary text-xs font-semibold">{p.price}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  {/* Color palette strip */}
+                  <div className="px-6 py-3 bg-gray-50 border-t border-gray-100 flex items-center gap-3">
+                    <span className="text-xs text-gray-400">Brand palette</span>
+                    <div className="flex gap-1.5">
+                      {["#1a1a1a", "#4ade80", "#f8f6f1", "#6b7280", "#ffffff"].map((c) => (
+                        <div key={c} className="w-4 h-4 rounded-full border border-gray-200" style={{ backgroundColor: c }}></div>
+                      ))}
+                    </div>
+                    <span className="ml-auto text-xs text-primary font-medium">✓ Generated</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
