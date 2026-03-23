@@ -552,42 +552,42 @@ export default function Ecommerce() {
       {/* Hero Section */}
       <section className="pt-32 pb-16 px-8 relative overflow-hidden">
 
-        {/* Scattered doodle decorations */}
+        {/* Doodle decorations */}
         <div className="absolute inset-0 pointer-events-none select-none hidden lg:block">
-          {/* Top-left squiggle */}
-          <svg className="absolute top-16 left-12 w-16 h-16 opacity-20" viewBox="0 0 60 60" fill="none" stroke="#78716c" strokeWidth="2" strokeLinecap="round">
-            <path d="M5 30 C10 10, 25 50, 35 20 C45 0, 55 40, 55 30"/>
+          {/* Left — big loopy abstract lines */}
+          <svg className="absolute top-1/2 -translate-y-1/2 -left-6 w-52 h-64 opacity-40" viewBox="0 0 180 220" fill="none" stroke="#57534e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M140 30 C100 10, 40 40, 60 80 C80 120, 150 100, 130 140 C110 180, 30 160, 50 200"/>
+            <path d="M120 20 C80 0, 20 30, 40 70 C60 110, 130 95, 110 130 C90 165, 20 150, 40 185"/>
           </svg>
-          {/* Top-right 4-point star */}
-          <svg className="absolute top-12 right-24 w-10 h-10 opacity-25" viewBox="0 0 40 40" fill="none" stroke="#78716c" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M20 2 L22 18 L38 20 L22 22 L20 38 L18 22 L2 20 L18 18 Z"/>
+
+          {/* Right — large 4-pointed sparkle */}
+          <svg className="absolute top-10 right-10 w-36 h-36 opacity-40" viewBox="0 0 120 120" fill="none" stroke="#57534e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M60 5 L66 54 L115 60 L66 66 L60 115 L54 66 L5 60 L54 54 Z"/>
+            <path d="M60 30 L63.5 56.5 L90 60 L63.5 63.5 L60 90 L56.5 63.5 L30 60 L56.5 56.5 Z" stroke="#57534e" strokeWidth="1.5" opacity="0.5"/>
           </svg>
-          {/* Left mid small asterisk */}
-          <svg className="absolute top-1/3 left-20 w-8 h-8 opacity-20" viewBox="0 0 30 30" fill="none" stroke="#a8a29e" strokeWidth="2" strokeLinecap="round">
-            <line x1="15" y1="2" x2="15" y2="28"/>
-            <line x1="2" y1="15" x2="28" y2="15"/>
-            <line x1="5" y1="5" x2="25" y2="25"/>
-            <line x1="25" y1="5" x2="5" y2="25"/>
+
+          {/* Top center — small hand/flourish above badge */}
+          <svg className="absolute top-16 left-1/2 -translate-x-8 w-10 h-10 opacity-50" viewBox="0 0 40 40" fill="none" stroke="#57534e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20 35 C10 25, 5 15, 12 8 C16 4, 22 6, 22 12"/>
+            <path d="M22 12 C22 6, 30 5, 30 12 L30 20"/>
+            <path d="M30 14 C30 8, 38 8, 38 15 L38 22 C38 30, 30 38, 20 38 C12 38, 5 32, 5 24"/>
           </svg>
-          {/* Right mid dots cluster */}
-          <svg className="absolute top-1/3 right-16 w-12 h-12 opacity-20" viewBox="0 0 40 40" fill="#78716c">
-            <circle cx="8" cy="8" r="2.5"/>
-            <circle cx="20" cy="5" r="1.5"/>
-            <circle cx="32" cy="10" r="2"/>
-            <circle cx="12" cy="22" r="1.5"/>
-            <circle cx="28" cy="26" r="2.5"/>
+
+          {/* Bottom left — asterisk */}
+          <svg className="absolute bottom-16 left-24 w-12 h-12 opacity-35" viewBox="0 0 40 40" fill="none" stroke="#78716c" strokeWidth="2.5" strokeLinecap="round">
+            <line x1="20" y1="2" x2="20" y2="38"/>
+            <line x1="2" y1="20" x2="38" y2="20"/>
+            <line x1="6" y1="6" x2="34" y2="34"/>
+            <line x1="34" y1="6" x2="6" y2="34"/>
           </svg>
-          {/* Bottom-left small star */}
-          <svg className="absolute bottom-12 left-32 w-6 h-6 opacity-20" viewBox="0 0 24 24" fill="none" stroke="#78716c" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 2 L13 10 L21 11 L13 13 L12 21 L11 13 L3 11 L11 10 Z"/>
-          </svg>
-          {/* Bottom-right squiggle */}
-          <svg className="absolute bottom-16 right-20 w-14 h-10 opacity-15" viewBox="0 0 55 35" fill="none" stroke="#a8a29e" strokeWidth="2" strokeLinecap="round">
-            <path d="M2 20 Q12 5, 22 20 Q32 35, 42 20 Q50 8, 53 15"/>
-          </svg>
-          {/* Center-top tiny dot */}
-          <svg className="absolute top-20 left-1/2 -translate-x-1/2 ml-48 w-5 h-5 opacity-25" viewBox="0 0 20 20" fill="#78716c">
-            <circle cx="10" cy="10" r="3"/>
+
+          {/* Bottom right — small dots */}
+          <svg className="absolute bottom-10 right-32 w-16 h-12 opacity-35" viewBox="0 0 60 40" fill="#78716c">
+            <circle cx="10" cy="10" r="4"/>
+            <circle cx="30" cy="6" r="2.5"/>
+            <circle cx="50" cy="12" r="3.5"/>
+            <circle cx="18" cy="28" r="2.5"/>
+            <circle cx="42" cy="30" r="4"/>
           </svg>
         </div>
 
