@@ -10,7 +10,7 @@
 
 @keyframes typewriter {
   from { width: 0; }
-  to   { width: 25ch; }
+  to   { width: 35ch; }
 }
 
 @keyframes blink-caret {

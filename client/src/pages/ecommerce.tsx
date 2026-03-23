@@ -1152,7 +1152,7 @@ export default function Ecommerce() {
                   <div className="w-full mb-3">
                     <p className="text-gray-700 text-[11px] font-medium mb-1.5">I want to build an app that</p>
                     <div className="w-full border-b-2 border-violet-400 pb-1">
-                      <span className="typewriter-text text-gray-600 text-[11px]">lets my bakery take custo</span>
+                      <span className="typewriter-text text-gray-600 text-[11px]">lets tenants submit repair requests</span>
                       <span className="typewriter-cursor"></span>
                     </div>
                   </div>
