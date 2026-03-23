@@ -8,6 +8,7 @@ import { useState, useEffect, useRef } from "react";
 
 function HeroDashboardMockup() {
   const [activeTab, setActiveTab] = useState("business-idea");
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const tabs = [
     { id: "business-idea", label: "Business Idea" },
@@ -28,16 +29,36 @@ function HeroDashboardMockup() {
         </div>
         {/* I need... — always visible */}
         <span className="text-sm font-semibold text-gray-900 whitespace-nowrap flex-shrink-0">I need...</span>
-        {/* Mobile: dropdown */}
-        <select
-          className="sm:hidden text-xs font-medium bg-gray-900 text-white rounded-lg px-3 py-1.5 border-0 outline-none flex-1"
-          value={activeTab}
-          onChange={(e) => setActiveTab(e.target.value)}
-        >
-          {tabs.map((tab) => (
-            <option key={tab.id} value={tab.id}>{tab.label}</option>
-          ))}
-        </select>
+        {/* Mobile: custom dropdown */}
+        <div className="sm:hidden relative flex-1">
+          <button
+            onClick={() => setDropdownOpen(!dropdownOpen)}
+            className="flex items-center gap-2 bg-gray-900 text-white text-xs font-medium rounded-lg px-3 py-1.5 w-full"
+          >
+            <span className="flex-1 text-left">{tabs.find(t => t.id === activeTab)?.label}</span>
+            <svg className={`w-3 h-3 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M2 4l4 4 4-4"/></svg>
+          </button>
+          {dropdownOpen && (
+            <>
+              <div className="fixed inset-0 z-40" onClick={() => setDropdownOpen(false)} />
+              <div className="absolute top-full left-0 mt-1 w-48 bg-white rounded-xl shadow-xl border border-gray-100 py-1 z-50">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => { setActiveTab(tab.id); setDropdownOpen(false); }}
+                  className={`w-full text-left px-4 py-2.5 text-xs flex items-center gap-2 transition-colors ${
+                    activeTab === tab.id ? "text-gray-900 font-semibold" : "text-gray-500 hover:bg-gray-50"
+                  }`}
+                >
+                  {activeTab === tab.id && <svg className="w-3 h-3 text-gray-900 flex-shrink-0" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 6l3 3 5-5"/></svg>}
+                  {activeTab !== tab.id && <span className="w-3 flex-shrink-0" />}
+                  {tab.label}
+                </button>
+              ))}
+              </div>
+            </>
+          )}
+        </div>
         {/* Desktop: tab buttons */}
         <div className="hidden sm:flex items-center gap-1 overflow-x-auto scrollbar-hide">
           {tabs.map((tab) => (
