@@ -552,12 +552,13 @@ export default function HomeV2() {
       {/* Hero Section */}
       <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
+          <p className="text-sm uppercase tracking-wider text-gray-500 mb-4">For E-Commerce Stores</p>
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
-            Start & Grow
-            <span className="block text-gray-400 italic">Your Business</span>
+            Visitors still leaving
+            <span className="block text-gray-400 italic">without buying?</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
-            Grunt is an AI-powered platform designed to help you find an idea, start, build, and grow your business all in one place.
+            You have analytics, heatmaps, session recordings — all the data in the world. But you're still guessing WHY visitors leave without buying. We built an AI agent that studies your store's visitors, finds what's stopping them, and fixes it so they convert.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <Button 
