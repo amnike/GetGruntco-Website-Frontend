@@ -866,10 +866,10 @@ export default function Ecommerce() {
                 </div>
               </div>
               <Button
-                onClick={() => window.location.href = '/market-research'}
+                onClick={() => window.open('https://app.getgrunt.co/', '_blank')}
                 className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-6"
               >
-                See How It Works
+                Find What To Sell
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </div>
