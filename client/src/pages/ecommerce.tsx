@@ -1385,47 +1385,6 @@ export default function Ecommerce() {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 px-8 bg-gray-900 text-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-8 text-center">
-            <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">48hrs</p>
-              <p className="text-gray-400">to your first diagnosis<br /><span className="text-sm">(vs weeks of watching recordings)</span></p>
-            </div>
-            <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">3.2x</p>
-              <p className="text-gray-400">avg conversion lift<br /><span className="text-sm">(after implementing fixes)</span></p>
-            </div>
-            <div>
-              <p className="text-4xl md:text-5xl font-serif mb-2">$0</p>
-              <p className="text-gray-400">wasted on wrong fixes<br /><span className="text-sm">(because you know what's actually broken)</span></p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
-            Stop guessing. Start diagnosing.
-          </h2>
-          <p className="text-lg text-gray-600 mb-8">
-            Your visitors are telling you exactly why they're not buying. You just need someone who speaks their language — micro-behaviors.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              size="lg" 
-              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
-              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
-            >
-              Fix My Store
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-      </section>
 
       <FooterGeneral />
     </div>
