@@ -1195,7 +1195,7 @@ export default function Ecommerce() {
 
       {/* Why Pay For Multiple Subscriptions */}
       <section className="py-24 px-8 bg-gray-950">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-xl mx-auto">
           <p className="text-sm font-semibold text-violet-400 uppercase tracking-wider mb-4">Everything included</p>
           <h2 className="font-serif text-4xl md:text-5xl text-white leading-tight mb-4">
             Fewer tools to juggle together
@@ -1203,7 +1203,7 @@ export default function Ecommerce() {
           <p className="text-gray-400 text-lg mb-16">Replace 7 subscriptions with one simple plan.</p>
 
           {/* Scattered pills */}
-          <div className="relative h-56 mb-16 max-w-xl mx-auto">
+          <div className="relative h-56 mb-16">
             {[
               { label: "SEO Tools", price: "$249", color: "bg-orange-500", top: "0%", left: "18%" },
               { label: "Lead Gen", price: "$49", color: "bg-rose-500", top: "2%", left: "62%" },
@@ -1224,12 +1224,12 @@ export default function Ecommerce() {
           </div>
 
           {/* Price comparison */}
-          <div className="flex justify-center gap-20 pt-10 border-t border-gray-800">
-            <div className="text-left">
+          <div className="flex gap-20 pt-10 border-t border-gray-800">
+            <div>
               <p className="text-gray-500 text-sm mb-1">Typical spend</p>
               <p className="text-red-500 text-3xl font-bold line-through">$394/m</p>
             </div>
-            <div className="text-left">
+            <div>
               <p className="text-gray-400 text-sm mb-1">Grunt Studio</p>
               <p className="text-white text-3xl font-bold">$19.99/mo</p>
             </div>
