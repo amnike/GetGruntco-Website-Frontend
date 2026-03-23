@@ -1048,6 +1048,130 @@ export default function Ecommerce() {
 
 
 
+      {/* Build An App Section */}
+      <section className="py-12 px-8 bg-[#f8f6f1]">
+        <div className="max-w-5xl mx-auto overflow-hidden">
+          <div className="grid lg:grid-cols-2 gap-10 items-center overflow-hidden">
+            <div className="space-y-5 lg:order-2">
+              <div>
+                <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Build An App</p>
+                <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
+                  Your brand, ready in minutes.
+                </h2>
+                <p className="text-gray-600">
+                  Grunt builds your logo, brand palette, and app — all at once. One click and your business has a professional identity.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">1</div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Generate your brand identity</p>
+                    <p className="text-gray-600 text-sm">Logo, colors, and fonts — created in seconds and ready to use everywhere.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">2</div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Build your app instantly</p>
+                    <p className="text-gray-600 text-sm">Your branded app is live before your coffee goes cold. No code, no designers, no waiting.</p>
+                  </div>
+                </div>
+
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">3</div>
+                  <div>
+                    <p className="font-medium text-gray-900 text-sm">Launch and start selling</p>
+                    <p className="text-gray-600 text-sm">Share your app link and start taking orders the same day you sign up.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <Button
+                  onClick={() => window.open('https://app.getgrunt.co/', '_blank')}
+                  className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+                >
+                  Build My App
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Brand palette mockup */}
+            <div className="lg:order-1 min-w-0 overflow-hidden">
+              <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+                {/* Header */}
+                <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 rounded bg-violet-600 flex items-center justify-center">
+                      <span className="text-white text-xs font-bold">B</span>
+                    </div>
+                    <span className="text-gray-800 text-sm font-semibold">BrewBox</span>
+                  </div>
+                  <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-medium">✓ Brand ready</span>
+                </div>
+
+                {/* Brand palette */}
+                <div className="px-6 py-5 space-y-4">
+                  <div>
+                    <p className="text-xs text-gray-400 uppercase tracking-wider mb-3">Brand palette</p>
+                    <div className="flex gap-2">
+                      {[
+                        { hex: "#1e0a3c", name: "Midnight" },
+                        { hex: "#7c3aed", name: "Violet" },
+                        { hex: "#c4b5fd", name: "Lavender" },
+                        { hex: "#f5f3ff", name: "Soft" },
+                        { hex: "#ffffff", name: "White" },
+                      ].map((c) => (
+                        <div key={c.hex} className="flex-1 text-center">
+                          <div className="h-10 rounded-lg border border-gray-100 mb-1" style={{ backgroundColor: c.hex }}></div>
+                          <p className="text-[10px] text-gray-400">{c.name}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Typography */}
+                  <div>
+                    <p className="text-xs text-gray-400 uppercase tracking-wider mb-2">Typography</p>
+                    <div className="flex gap-3">
+                      <div className="flex-1 bg-gray-50 rounded-lg p-3">
+                        <p className="text-[10px] text-gray-400 mb-1">Heading</p>
+                        <p className="font-serif text-gray-900 text-sm font-semibold">Playfair Display</p>
+                      </div>
+                      <div className="flex-1 bg-gray-50 rounded-lg p-3">
+                        <p className="text-[10px] text-gray-400 mb-1">Body</p>
+                        <p className="text-gray-900 text-sm">Inter</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Logo preview */}
+                  <div>
+                    <p className="text-xs text-gray-400 uppercase tracking-wider mb-2">Logo</p>
+                    <div className="bg-gray-50 rounded-lg p-4 flex items-center justify-center">
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 rounded-lg bg-violet-600 flex items-center justify-center">
+                          <span className="text-white text-sm font-bold">B</span>
+                        </div>
+                        <span className="font-serif text-gray-900 text-lg font-semibold">BrewBox</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="px-6 py-3 bg-gray-50 border-t border-gray-100">
+                  <p className="text-xs text-gray-400">Generated by Grunt AI · <span className="text-primary font-medium">Ready to export</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Fewer tools section */}
       <section className="py-20 sm:py-28 px-4 sm:px-8 bg-[#111111]">
         <div className="max-w-2xl mx-auto text-center">
