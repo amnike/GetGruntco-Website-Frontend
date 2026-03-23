@@ -911,16 +911,8 @@ export default function Ecommerce() {
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">2</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">See exactly why visitors leave without buying</p>
-                    <p className="text-gray-600 text-sm">Grunt watches how real shoppers behave and tells you what's stopping them from clicking "buy."</p>
-                  </div>
-                </div>
-                
-                <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">3</div>
-                  <div>
-                    <p className="font-medium text-gray-900 text-sm">Fix it and watch sales grow</p>
-                    <p className="text-gray-600 text-sm">Get clear, plain-English recommendations. Make the changes and turn more visitors into paying customers.</p>
+                    <p className="font-medium text-gray-900 text-sm">Increase your sales</p>
+                    <p className="text-gray-600 text-sm">Grunt helps you turn more visitors into paying customers within a single click.</p>
                   </div>
                 </div>
               </div>
