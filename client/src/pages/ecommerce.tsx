@@ -550,15 +550,7 @@ export default function Ecommerce() {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-16 px-8 relative overflow-hidden">
-
-        {/* Background orbs */}
-        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-          <div className="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-amber-200 opacity-30 blur-3xl" />
-          <div className="absolute -bottom-10 -right-10 w-80 h-80 rounded-full bg-emerald-200 opacity-25 blur-3xl" />
-          <div className="absolute top-1/2 -translate-y-1/2 right-0 w-64 h-64 rounded-full bg-rose-200 opacity-20 blur-3xl" />
-        </div>
-
+      <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
           {/* Social proof badge */}
           <div className="flex items-center justify-center gap-3 mb-6">
