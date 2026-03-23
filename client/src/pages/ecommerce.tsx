@@ -28,8 +28,18 @@ function HeroDashboardMockup() {
         </div>
         {/* I need... — always visible */}
         <span className="text-sm font-semibold text-gray-900 whitespace-nowrap flex-shrink-0">I need...</span>
-        {/* Tabs — scrollable */}
-        <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
+        {/* Mobile: dropdown */}
+        <select
+          className="sm:hidden text-xs font-medium bg-gray-900 text-white rounded-lg px-3 py-1.5 border-0 outline-none flex-1"
+          value={activeTab}
+          onChange={(e) => setActiveTab(e.target.value)}
+        >
+          {tabs.map((tab) => (
+            <option key={tab.id} value={tab.id}>{tab.label}</option>
+          ))}
+        </select>
+        {/* Desktop: tab buttons */}
+        <div className="hidden sm:flex items-center gap-1 overflow-x-auto scrollbar-hide">
           {tabs.map((tab) => (
             <button
               key={tab.id}
