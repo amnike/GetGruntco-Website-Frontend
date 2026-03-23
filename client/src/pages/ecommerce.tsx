@@ -1080,13 +1080,6 @@ export default function Ecommerce() {
                   </div>
                 </div>
 
-                <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">3</div>
-                  <div>
-                    <p className="font-medium text-gray-900 text-sm">Share the link and start taking orders</p>
-                    <p className="text-gray-600 text-sm">Send customers your app link the same day you sign up. No App Store required.</p>
-                  </div>
-                </div>
               </div>
 
               <div className="pt-2">
