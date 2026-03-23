@@ -901,26 +901,26 @@ export default function Ecommerce() {
               
               <div className="space-y-4">
                 <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">1</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Hover duration on price elements</p>
-                    <p className="text-gray-600 text-sm">8 seconds on price = price concern. 2 seconds = just scanning.</p>
+                    <p className="font-medium text-gray-900 text-sm">Connect your store in seconds</p>
+                    <p className="text-gray-600 text-sm">Works with Shopify, WooCommerce, or any platform. No code, no setup headaches.</p>
                   </div>
                 </div>
                 
                 <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">2</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Scroll-to-review patterns</p>
-                    <p className="text-gray-600 text-sm">Jumping straight to reviews means they need social proof to justify the purchase.</p>
+                    <p className="font-medium text-gray-900 text-sm">See exactly why visitors leave without buying</p>
+                    <p className="text-gray-600 text-sm">Grunt watches how real shoppers behave and tells you what's stopping them from clicking "buy."</p>
                   </div>
                 </div>
                 
                 <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">3</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Exit velocity tracking</p>
-                    <p className="text-gray-600 text-sm">A slow scroll-up means losing interest. A mouse shot to the top means a decision was made.</p>
+                    <p className="font-medium text-gray-900 text-sm">Fix it and watch sales grow</p>
+                    <p className="text-gray-600 text-sm">Get clear, plain-English recommendations. Make the changes and turn more visitors into paying customers.</p>
                   </div>
                 </div>
               </div>
