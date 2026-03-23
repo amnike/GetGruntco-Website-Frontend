@@ -891,6 +891,7 @@ export default function Ecommerce() {
             </div>
             <div className="space-y-5">
               <div>
+                <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">Get More Customers</p>
                 <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
                   Don't know why customers aren't buying?
                 </h2>
