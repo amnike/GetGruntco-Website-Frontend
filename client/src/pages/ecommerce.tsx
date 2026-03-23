@@ -957,24 +957,24 @@ export default function Ecommerce() {
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">1</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Design your logo</p>
-                    <p className="text-gray-600 text-sm">Pick a style, tweak the details, and walk away with a logo that's yours.</p>
+                    <p className="font-medium text-gray-900 text-sm">Get a business logo</p>
+                    <p className="text-gray-600 text-sm">No need to wait weeks for a designer. Generate a professional business logo in seconds.</p>
                   </div>
                 </div>
                 
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">2</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Build your website</p>
-                    <p className="text-gray-600 text-sm">Drag, drop, publish. Your store goes live without touching a line of code.</p>
+                    <p className="font-medium text-gray-900 text-sm">Get a website for your store</p>
+                    <p className="text-gray-600 text-sm">No developer needed — get your store online within a few minutes and start selling.</p>
                   </div>
                 </div>
                 
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">3</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Write copy that sells</p>
-                    <p className="text-gray-600 text-sm">Our guided tools help you craft headlines and product descriptions that convert.</p>
+                    <p className="font-medium text-gray-900 text-sm">Get customers quickly</p>
+                    <p className="text-gray-600 text-sm">Grunt designs social media posts and campaigns that bring customers to your store fast.</p>
                   </div>
                 </div>
               </div>
