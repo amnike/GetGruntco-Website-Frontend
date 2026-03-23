@@ -1318,6 +1318,10 @@ export default function Ecommerce() {
               {
                 q: "Is my data safe?",
                 a: "Yes. Grunt uses read-only access where possible and never stores sensitive customer payment information. You control what Grunt can and can't access at all times."
+              },
+              {
+                q: "Do I need to pay for multiple tools to run my business?",
+                a: "No — that's exactly why Grunt exists. Most business owners pay $300–$400/month across separate tools for market research, a website builder, analytics, email marketing, and customer chat. Grunt replaces all of them for $19.99/mo. Everything you need to find a product, launch a store, get customers, and grow — in one place."
               }
             ].map((faq, i) => (
               <AccordionItem key={i} value={`faq-${i}`} className="border-b border-gray-200">
