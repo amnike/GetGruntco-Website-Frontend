@@ -11,8 +11,8 @@ interface NavbarProps {
 }
 
 const productLeftItems = [
-  { id: "how-it-works", label: "Optimize Conversions", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
-  { id: "studio", label: "Studio", href: "/studio", desc: "Build an entire business from one prompt" },
+  { id: "how-it-works", label: "Increase Your Sales", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
+  { id: "studio", label: "Start New Business", href: "/studio", desc: "Build an entire business from one prompt" },
   { id: "sales-assistant", label: "Sales & Marketing Assistant", href: "/researcher", desc: "AI that talks to visitors to bring feedback and help sell your product 24/7" },
   { id: "market-research", label: "Market Research", href: "/market-research", desc: "Find trending products with real margins" },
   { id: "whatsapp-sales", label: "WhatsApp Sales", href: "/product/sales", desc: "Close deals and follow up with customers on WhatsApp — automatically" },
@@ -272,7 +272,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 <div className="pb-4 pl-4">
                   <div>
                     <button onClick={() => setMobileActiveSection(mobileActiveSection === "how-it-works" ? "" : "how-it-works")} className="flex items-center justify-between w-full py-2">
-                      <span className="text-lg font-medium text-gray-700">Optimize Conversions</span>
+                      <span className="text-lg font-medium text-gray-700">Increase Your Sales</span>
                       <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "how-it-works" ? 'rotate-180' : ''}`} />
                     </button>
                     {mobileActiveSection === "how-it-works" && (
@@ -290,7 +290,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
 
                   <div className="mt-1">
                     <button onClick={() => setMobileActiveSection(mobileActiveSection === "studio" ? "" : "studio")} className="flex items-center justify-between w-full py-2">
-                      <span className="text-lg font-medium text-gray-700">Studio</span>
+                      <span className="text-lg font-medium text-gray-700">Start New Business</span>
                       <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "studio" ? 'rotate-180' : ''}`} />
                     </button>
                     {mobileActiveSection === "studio" && (
