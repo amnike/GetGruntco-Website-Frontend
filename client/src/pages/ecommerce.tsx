@@ -1296,24 +1296,28 @@ export default function Ecommerce() {
           <Accordion type="single" collapsible className="w-full">
             {[
               {
-                q: "How does the AI access my store?",
-                a: "Grunt connects via a simple script tag or native app integrations. It uses secure API credentials with specific, limited permissions that you control at all times."
+                q: "What does Grunt actually help me with?",
+                a: "Grunt is a super app for business owners. It helps you find what to sell (Market Research), build your online presence (Grunt Studio), get more customers, and even build a custom app for your business — all from one platform."
               },
               {
-                q: "Which platforms do you support?",
-                a: "We work with all major e-commerce platforms including Shopify, WooCommerce, Magento, and BigCommerce — plus any custom-built store."
+                q: "Do I need a website to get started?",
+                a: "No. If you don't have a website yet, Grunt Studio lets you create a professional logo, website, and brand in minutes. No designer, no developer, no coding required."
               },
               {
-                q: "Do I really have to approve every change?",
-                a: "For your comfort, you can approve every change before it goes live. But if you prefer, you can set your agent to fully autonomous mode and let it handle everything on its own."
+                q: "How does Market Research work?",
+                a: "Grunt scans Shopify, TikTok, Instagram, Facebook, Google, and ChatGPT to find trending products with real profit margins — before everyone else catches on. You get actionable opportunities, not just raw data."
               },
               {
-                q: "How soon will I see a conversion lift?",
-                a: "Most stores see measurable changes in visitor behavior within 48 hours of deploying fixes. Revenue lift typically follows as the improved patterns scale."
+                q: "How does Grunt help me get more customers?",
+                a: "Grunt connects to your store, watches how visitors behave, and tells you exactly why they're not buying. Then it helps you fix those issues so more visitors convert into paying customers."
               },
               {
-                q: "Is my customer data safe?",
-                a: "Completely. Grunt analyzes anonymized behavior patterns (hovers, scrolls, hesitations). We don't store PII or sensitive payment information."
+                q: "How long does it take to build a custom app?",
+                a: "Under 90 minutes. Describe what your business needs in one sentence — Grunt's AI builds, brands, and launches your app. No App Store required, no developers needed."
+              },
+              {
+                q: "Is my data safe?",
+                a: "Yes. Grunt uses read-only access where possible and never stores sensitive customer payment information. You control what Grunt can and can't access at all times."
               }
             ].map((faq, i) => (
               <AccordionItem key={i} value={`faq-${i}`} className="border-b border-gray-200">
