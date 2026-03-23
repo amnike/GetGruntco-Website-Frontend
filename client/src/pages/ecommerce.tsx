@@ -839,6 +839,8 @@ export default function Ecommerce() {
         </div>
       </section>
 
+      <div className="border-t border-gray-200" />
+
       {/* Market Research Section */}
       <section className="py-20 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
