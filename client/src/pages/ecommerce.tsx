@@ -937,7 +937,7 @@ export default function Ecommerce() {
           <div className="grid lg:grid-cols-2 gap-10 items-center overflow-hidden">
             <div className="space-y-5 lg:order-1">
               <div>
-                <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Grunt Studio</p>
+                <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Don't have a website?</p>
                 <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
                   Need a logo or website?
                 </h2>
