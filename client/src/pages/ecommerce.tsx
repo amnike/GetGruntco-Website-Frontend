@@ -819,7 +819,7 @@ export default function Ecommerce() {
           <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
             Grunt is an AI-powered platform designed to help you find an idea, start, build, and grow your business all in one place.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+          <div className="flex justify-center mb-10">
             <Button 
               size="lg" 
               onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
@@ -827,14 +827,6 @@ export default function Ecommerce() {
             >
               Get Started Free
               <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-            <Button 
-              size="lg" 
-              variant="outline"
-              onClick={() => window.location.href = 'https://calendly.com/nick-getgrunt/schedule-demo'}
-              className="border-gray-300 text-gray-700 rounded-full px-8 bg-white"
-            >
-              Book a Demo
             </Button>
           </div>
 
