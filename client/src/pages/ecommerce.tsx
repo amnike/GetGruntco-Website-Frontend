@@ -550,7 +550,7 @@ export default function Ecommerce() {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-16 px-8">
+      <section className="pt-32 pb-0 px-8">
         <div className="max-w-4xl mx-auto text-center">
           {/* Social proof badge */}
           <div className="flex items-center justify-center gap-3 mb-6">
@@ -593,7 +593,7 @@ export default function Ecommerce() {
           </div>
 
           {/* Product capability icons */}
-          <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-3 mb-16">
             {[
               { label: "Market Research", color: "bg-violet-100 text-violet-700 border-violet-200" },
               { label: "Website Builder", color: "bg-blue-100 text-blue-700 border-blue-200" },
@@ -612,6 +612,36 @@ export default function Ecommerce() {
                 {item.label}
               </span>
             ))}
+          </div>
+        </div>
+
+        {/* Product UI mockup — peeking up from below */}
+        <div className="max-w-5xl mx-auto relative">
+          {/* Browser chrome */}
+          <div className="rounded-t-2xl overflow-hidden shadow-[0_-8px_60px_rgba(0,0,0,0.12)] border border-gray-200 border-b-0">
+            {/* Top bar */}
+            <div className="bg-[#f0eeea] px-4 py-3 flex items-center gap-3 border-b border-gray-200">
+              <div className="flex gap-1.5">
+                <div className="w-3 h-3 rounded-full bg-red-400" />
+                <div className="w-3 h-3 rounded-full bg-yellow-400" />
+                <div className="w-3 h-3 rounded-full bg-green-400" />
+              </div>
+              <div className="flex-1 flex justify-center">
+                <div className="bg-white rounded-md px-4 py-1 text-xs text-gray-400 w-48 text-center">
+                  app.getgrunt.co
+                </div>
+              </div>
+            </div>
+            {/* Screenshot — cropped at bottom via overflow-hidden on parent */}
+            <div className="max-h-72 overflow-hidden relative">
+              <img
+                src="/website-preview.png"
+                alt="Grunt AI platform preview"
+                className="w-full object-top object-cover"
+              />
+              {/* Gradient fade at bottom */}
+              <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#f8f6f1] to-transparent" />
+            </div>
           </div>
         </div>
       </section>
