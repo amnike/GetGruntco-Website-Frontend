@@ -615,32 +615,87 @@ export default function Ecommerce() {
           </div>
         </div>
 
-        {/* Product UI mockup — peeking up from below */}
-        <div className="max-w-5xl mx-auto relative">
-          {/* Browser chrome */}
-          <div className="rounded-t-2xl overflow-hidden shadow-[0_-8px_60px_rgba(0,0,0,0.12)] border border-gray-200 border-b-0">
-            {/* Top bar */}
-            <div className="bg-[#f0eeea] px-4 py-3 flex items-center gap-3 border-b border-gray-200">
+        {/* Product UI mockup — floating window rising from bottom */}
+        <div className="max-w-4xl mx-auto overflow-hidden" style={{ height: '260px' }}>
+          <div className="rounded-2xl shadow-[0_8px_60px_rgba(0,0,0,0.15)] border border-gray-200 bg-white overflow-hidden">
+            {/* Window chrome */}
+            <div className="px-4 py-3 flex items-center gap-3 border-b border-gray-100 bg-white">
               <div className="flex gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-red-400" />
-                <div className="w-3 h-3 rounded-full bg-yellow-400" />
-                <div className="w-3 h-3 rounded-full bg-green-400" />
+                <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
+                <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
+                <div className="w-3 h-3 rounded-full bg-[#28c840]" />
               </div>
               <div className="flex-1 flex justify-center">
-                <div className="bg-white rounded-md px-4 py-1 text-xs text-gray-400 w-48 text-center">
-                  app.getgrunt.co
-                </div>
+                <span className="text-sm font-medium text-gray-600">Grunt AI — Dashboard</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-gray-400 bg-gray-100 rounded-full px-3 py-1">✦ AI</span>
+                <span className="text-xs text-gray-400 bg-gray-100 rounded-full px-3 py-1">Search</span>
               </div>
             </div>
-            {/* Screenshot — cropped at bottom via overflow-hidden on parent */}
-            <div className="max-h-72 overflow-hidden relative">
-              <img
-                src="/website-preview.png"
-                alt="Grunt AI platform preview"
-                className="w-full object-top object-cover"
-              />
-              {/* Gradient fade at bottom */}
-              <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#f8f6f1] to-transparent" />
+
+            {/* App content */}
+            <div className="flex" style={{ height: '400px' }}>
+              {/* Sidebar */}
+              <div className="w-48 border-r border-gray-100 p-4 bg-gray-50 flex-shrink-0">
+                <div className="space-y-1">
+                  {[
+                    { icon: "⚡", label: "Overview", active: true },
+                    { icon: "🔍", label: "Market Research" },
+                    { icon: "🌐", label: "Website Builder" },
+                    { icon: "💬", label: "AI Sales Chat" },
+                    { icon: "📈", label: "Analytics" },
+                    { icon: "✉️", label: "Email Marketing" },
+                    { icon: "🧾", label: "Invoicing" },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs cursor-default ${
+                        item.active
+                          ? "bg-gray-900 text-white"
+                          : "text-gray-500 hover:bg-gray-100"
+                      }`}
+                    >
+                      <span>{item.icon}</span>
+                      <span>{item.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Main area */}
+              <div className="flex-1 p-5 overflow-hidden">
+                <div className="grid grid-cols-3 gap-3 mb-4">
+                  {[
+                    { label: "Monthly Revenue", value: "$12,480", change: "+18%" },
+                    { label: "Active Leads", value: "342", change: "+24%" },
+                    { label: "Conversion Rate", value: "6.4%", change: "+2.1%" },
+                  ].map((stat) => (
+                    <div key={stat.label} className="bg-gray-50 rounded-xl p-3 border border-gray-100">
+                      <p className="text-xs text-gray-400 mb-1">{stat.label}</p>
+                      <p className="text-lg font-semibold text-gray-900">{stat.value}</p>
+                      <p className="text-xs text-emerald-600 font-medium">{stat.change}</p>
+                    </div>
+                  ))}
+                </div>
+
+                {/* AI Chat preview */}
+                <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                  <p className="text-xs text-gray-400 mb-3">AI Assistant</p>
+                  <div className="space-y-2">
+                    <div className="flex justify-start">
+                      <div className="bg-blue-500 text-white text-xs rounded-2xl rounded-tl-sm px-3 py-2 max-w-[60%]">
+                        How can I grow my revenue this month?
+                      </div>
+                    </div>
+                    <div className="flex justify-end">
+                      <div className="bg-white border border-gray-200 text-gray-700 text-xs rounded-2xl rounded-tr-sm px-3 py-2 max-w-[70%]">
+                        Based on your data, focusing on email re-engagement could add ~$2,400 this month.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
