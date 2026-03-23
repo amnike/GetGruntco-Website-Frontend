@@ -192,7 +192,7 @@ export default function BuildAnApp() {
           <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-10">
             Design a website + app
             <span className="block relative text-orange-500 pb-4">
-              for less than $5
+              for less than $20
               <svg
                 aria-hidden="true"
                 className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[260px] md:w-[360px] lg:w-[440px]"
@@ -363,7 +363,7 @@ export default function BuildAnApp() {
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-sm font-semibold text-violet-400 mb-4 tracking-wide">All-in-one plan</p>
           <h2 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
-            Website + app,<br />one plan.
+            Website + app,<br />under $20/mo.
           </h2>
           <p className="text-gray-400 text-lg mb-12">
             $19.99/mo includes your website, custom app, AI sales chat, market research, and more.
