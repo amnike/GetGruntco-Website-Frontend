@@ -14,7 +14,6 @@ const productLeftItems = [
   { id: "how-it-works", label: "Increase Your Sales", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
   { id: "studio", label: "Start New Business", href: "/studio", desc: "Build an entire business from one prompt" },
   { id: "sales-assistant", label: "Sales & Marketing Assistant", href: "/researcher", desc: "AI that talks to visitors to bring feedback and help sell your product 24/7" },
-  { id: "market-research", label: "Market Research", href: "/market-research", desc: "Find trending products with real margins" },
   { id: "whatsapp-sales", label: "WhatsApp Sales", href: "/product/sales", desc: "Close deals and follow up with customers on WhatsApp — automatically" },
   { id: "physical-stores", label: "For Physical Stores", href: "/researcher/enterprise", desc: "Deploy Grunt in your storefront to understand customers and increase sales" },
 ];
@@ -28,6 +27,7 @@ const rightPanels: Record<string, { href: string; label: string; desc: string; e
   ],
   "studio": [
     { href: "/studio", label: "How It Works", desc: "See how Grunt builds your entire business from a single prompt" },
+    { href: "/market-research", label: "Market Research", desc: "Find trending products with real margins before anyone else" },
     { href: "https://app.getgrunt.co/sign-up", label: "Try Studio Free", desc: "Get started for free — no credit card required", external: true },
   ],
   "sales-assistant": [
@@ -175,8 +175,8 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     <div className="pl-6">
                       <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">
                         {activePanel === "how-it-works" && "Learn More"}
+                        {activePanel === "studio" && "Start New Business"}
                         {activePanel === "sales-assistant" && "Sales & Marketing Assistant"}
-                        {activePanel === "market-research" && "Market Research"}
                         {activePanel === "physical-stores" && "For Physical Stores"}
                       </span>
                       <div className="mt-3 space-y-1">
@@ -310,20 +310,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                     {mobileActiveSection === "sales-assistant" && (
                       <div className="pl-4 mt-1 space-y-1">
                         {rightPanels["sales-assistant"].map((item) => (
-                          <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="mt-1">
-                    <button onClick={() => setMobileActiveSection(mobileActiveSection === "market-research" ? "how-it-works" : "market-research")} className="flex items-center justify-between w-full py-2">
-                      <span className="text-lg font-medium text-gray-700">Market Research</span>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "market-research" ? 'rotate-180' : ''}`} />
-                    </button>
-                    {mobileActiveSection === "market-research" && (
-                      <div className="pl-4 mt-1 space-y-1">
-                        {rightPanels["market-research"].map((item) => (
                           <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
                         ))}
                       </div>
