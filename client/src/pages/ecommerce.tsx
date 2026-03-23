@@ -1112,7 +1112,7 @@ export default function Ecommerce() {
                     <span className="text-gray-800 text-[11px] font-bold">grunt</span>
                   </div>
                   <p className="text-[9px] text-gray-400 uppercase tracking-wider mb-1">Navigation</p>
-                  {["Home", "View Reports", "Emission Coverage"].map((item) => (
+                  {["Home"].map((item) => (
                     <div key={item} className="text-[10px] text-gray-500 py-0.5 px-1.5 rounded flex items-center gap-1">
                       <div className="w-2 h-2 rounded-sm bg-gray-300"></div>
                       {item}
