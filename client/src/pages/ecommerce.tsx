@@ -552,43 +552,11 @@ export default function Ecommerce() {
       {/* Hero Section */}
       <section className="pt-32 pb-16 px-8 relative overflow-hidden">
 
-        {/* Doodle decorations */}
-        <div className="absolute inset-0 pointer-events-none select-none hidden lg:block">
-          {/* Left — big loopy abstract lines */}
-          <svg className="absolute top-1/2 -translate-y-1/2 -left-6 w-52 h-64 opacity-40" viewBox="0 0 180 220" fill="none" stroke="#57534e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M140 30 C100 10, 40 40, 60 80 C80 120, 150 100, 130 140 C110 180, 30 160, 50 200"/>
-            <path d="M120 20 C80 0, 20 30, 40 70 C60 110, 130 95, 110 130 C90 165, 20 150, 40 185"/>
-          </svg>
-
-          {/* Right — large 4-pointed sparkle */}
-          <svg className="absolute top-10 right-10 w-36 h-36 opacity-40" viewBox="0 0 120 120" fill="none" stroke="#57534e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M60 5 L66 54 L115 60 L66 66 L60 115 L54 66 L5 60 L54 54 Z"/>
-            <path d="M60 30 L63.5 56.5 L90 60 L63.5 63.5 L60 90 L56.5 63.5 L30 60 L56.5 56.5 Z" stroke="#57534e" strokeWidth="1.5" opacity="0.5"/>
-          </svg>
-
-          {/* Top center — small hand/flourish above badge */}
-          <svg className="absolute top-16 left-1/2 -translate-x-8 w-10 h-10 opacity-50" viewBox="0 0 40 40" fill="none" stroke="#57534e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M20 35 C10 25, 5 15, 12 8 C16 4, 22 6, 22 12"/>
-            <path d="M22 12 C22 6, 30 5, 30 12 L30 20"/>
-            <path d="M30 14 C30 8, 38 8, 38 15 L38 22 C38 30, 30 38, 20 38 C12 38, 5 32, 5 24"/>
-          </svg>
-
-          {/* Bottom left — asterisk */}
-          <svg className="absolute bottom-16 left-24 w-12 h-12 opacity-35" viewBox="0 0 40 40" fill="none" stroke="#78716c" strokeWidth="2.5" strokeLinecap="round">
-            <line x1="20" y1="2" x2="20" y2="38"/>
-            <line x1="2" y1="20" x2="38" y2="20"/>
-            <line x1="6" y1="6" x2="34" y2="34"/>
-            <line x1="34" y1="6" x2="6" y2="34"/>
-          </svg>
-
-          {/* Bottom right — small dots */}
-          <svg className="absolute bottom-10 right-32 w-16 h-12 opacity-35" viewBox="0 0 60 40" fill="#78716c">
-            <circle cx="10" cy="10" r="4"/>
-            <circle cx="30" cy="6" r="2.5"/>
-            <circle cx="50" cy="12" r="3.5"/>
-            <circle cx="18" cy="28" r="2.5"/>
-            <circle cx="42" cy="30" r="4"/>
-          </svg>
+        {/* Background orbs */}
+        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
+          <div className="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-amber-200 opacity-30 blur-3xl" />
+          <div className="absolute -bottom-10 -right-10 w-80 h-80 rounded-full bg-emerald-200 opacity-25 blur-3xl" />
+          <div className="absolute top-1/2 -translate-y-1/2 right-0 w-64 h-64 rounded-full bg-rose-200 opacity-20 blur-3xl" />
         </div>
 
         <div className="max-w-4xl mx-auto text-center">
