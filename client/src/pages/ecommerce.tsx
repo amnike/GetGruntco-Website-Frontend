@@ -922,7 +922,7 @@ export default function Ecommerce() {
                   onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
                   className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
                 >
-                  Try FREE
+                  Get More Sales
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </div>
