@@ -156,7 +156,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
           <div className="hidden md:flex items-center space-x-6">
             <div ref={dropdownRef} className="relative" onMouseEnter={openDropdown} onMouseLeave={closeDropdown}>
               <button className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium">
-                The Product
+                Products
                 <ChevronDown className={`w-4 h-4 transition-transform ${isProductOpen ? 'rotate-180' : ''}`} />
               </button>
               {isProductOpen && (
@@ -289,7 +289,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
           <div className="px-6 pt-6 pb-8">
             <div className="border-b border-gray-100">
               <button onClick={() => setIsMobileProductOpen(!isMobileProductOpen)} className="flex items-center justify-between w-full py-4">
-                <span className="text-2xl font-semibold text-gray-900">The Product</span>
+                <span className="text-2xl font-semibold text-gray-900">Products</span>
                 <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileProductOpen ? 'rotate-180' : ''}`} />
               </button>
               {isMobileProductOpen && (
