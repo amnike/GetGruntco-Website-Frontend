@@ -937,7 +937,7 @@ export default function Ecommerce() {
       </section>
 
       {/* Diagnosis Report Section */}
-      <section className="py-12 px-8 overflow-hidden" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-12 px-8 overflow-hidden bg-white">
         <div className="max-w-5xl mx-auto overflow-hidden">
           <div className="grid lg:grid-cols-2 gap-10 items-center overflow-hidden">
             <div className="space-y-5 lg:order-1">
@@ -993,7 +993,7 @@ export default function Ecommerce() {
       </section>
 
       {/* AI Agent Auto-Fix Section */}
-      <section className="py-20 px-8 bg-white">
+      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div className="lg:order-2 space-y-5">
@@ -1063,7 +1063,7 @@ export default function Ecommerce() {
       </section>
 
       {/* Access Control Section */}
-      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-20 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div className="space-y-5 lg:order-1">
@@ -1133,7 +1133,7 @@ export default function Ecommerce() {
       </section>
 
       {/* Problem Section - CCTV vs Detective */}
-      <section className="py-20 px-8 bg-white">
+      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-6">
             You have CCTV footage.
@@ -1148,7 +1148,7 @@ export default function Ecommerce() {
       </section>
 
       {/* Page Intelligence Mockup Section */}
-      <section className="py-12 px-8" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-12 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div className="space-y-5">
@@ -1202,7 +1202,7 @@ export default function Ecommerce() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 px-8 bg-gray-50">
+      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
@@ -1313,7 +1313,7 @@ export default function Ecommerce() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 px-8 bg-white">
+      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">Common Questions</h2>
