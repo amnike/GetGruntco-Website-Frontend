@@ -813,26 +813,26 @@ export default function Ecommerce() {
             </div>
           </div>
 
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-10">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-10">
             Start & Grow
-            <span className="block relative text-orange-500 italic pb-4">
+            <span className="block relative text-orange-500 pb-4">
               Your Business
               <svg
                 aria-hidden="true"
                 className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[220px] md:w-[340px] lg:w-[420px]"
-                viewBox="0 0 420 18"
+                viewBox="0 0 440 18"
                 fill="none"
                 preserveAspectRatio="none"
               >
                 <path
-                  d="M4 10 C28 5, 56 13, 84 8 C112 3, 140 12, 168 7 C196 2, 224 11, 252 7 C280 3, 308 12, 336 8 C364 4, 396 11, 416 8"
+                  d="M4 10 C30 5, 60 13, 90 8 C120 3, 150 12, 180 7 C210 2, 240 11, 270 7 C300 3, 330 12, 360 8 C390 4, 420 11, 436 8"
                   stroke="#f97316"
                   strokeWidth="4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
                 <path
-                  d="M4 13 C32 10, 60 15, 88 11 C116 7, 144 14, 172 10 C200 6, 228 14, 256 10 C284 6, 312 14, 340 10 C368 6, 400 13, 416 11"
+                  d="M4 13 C35 10, 65 15, 95 11 C125 7, 155 14, 185 10 C215 6, 245 14, 275 10 C305 6, 335 14, 365 10 C395 6, 425 13, 436 11"
                   stroke="#f97316"
                   strokeWidth="2"
                   strokeLinecap="round"
