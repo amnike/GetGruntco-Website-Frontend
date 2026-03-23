@@ -849,7 +849,7 @@ export default function Ecommerce() {
                 Don't know what to sell?
               </h2>
               <p className="text-gray-600 text-lg">
-                Grunt scans Shopify, Instagram, TikTok, Facebook, Google, and ChatGPT to surface trending products — with real margins — before everyone else catches on.
+                Grunt scans Shopify, Instagram, TikTok, Facebook, Google, and ChatGPT to find trending and products — with real margins — before everyone else catches on.
               </p>
               <div className="space-y-3">
                 <div className="flex gap-3">
