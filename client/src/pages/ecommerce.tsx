@@ -1231,62 +1231,6 @@ export default function Ecommerce() {
       </section>
 
 
-      {/* How It Works */}
-      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
-              It's easy to set up.
-            </h2>
-            <p className="text-gray-400 italic text-lg">Seriously, just 4 steps.</p>
-          </div>
-
-          <div className="grid md:grid-cols-4 gap-6">
-            {[
-              {
-                step: 1,
-                title: "Connect your store",
-                desc: "One script tag on your site. Works with any e-commerce platform. Takes 2 minutes.",
-                icon: Zap,
-              },
-              {
-                step: 2,
-                title: "AI observes every visitor",
-                desc: "Hover duration, scroll velocity, reading patterns, hesitation points, exit behavior — every micro-signal.",
-                icon: Eye,
-              },
-              {
-                step: 3,
-                title: "Get your diagnosis report",
-                desc: "Within 48 hours, a ranked list of problems with evidence and specific recommendations.",
-                icon: BarChart3,
-              },
-              {
-                step: 4,
-                title: "Fix, measure, repeat",
-                desc: "Implement the fixes. The AI continues monitoring and tracks your improvements with hard data.",
-                icon: TrendingUp,
-              },
-            ].map((item, i) => (
-              <div key={i} className="relative bg-white rounded-2xl p-6 border border-gray-200 hover:border-gray-300 hover:shadow-lg transition-all duration-300 group">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center text-sm font-semibold">
-                    {item.step}
-                  </div>
-                  <item.icon className="w-5 h-5 text-gray-400 group-hover:text-gray-600 transition-colors" />
-                </div>
-                <h3 className="font-semibold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
-                {i < 3 && (
-                  <div className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10">
-                    <ArrowRight className="w-5 h-5 text-gray-300" />
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Integrations Section */}
       <section className="py-20 px-8 bg-white">
