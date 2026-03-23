@@ -1191,7 +1191,7 @@ export default function Ecommerce() {
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-sm font-semibold text-purple-400 mb-4 tracking-wide">Everything included</p>
           <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
-            Fewer tools to<br />juggle together
+            Why pay for<br />multiple tools?
           </h2>
           <p className="text-gray-400 text-lg mb-16">Replace 7 subscriptions with one simple plan.</p>
 
