@@ -189,7 +189,7 @@ export default function BuildAnApp() {
               Build An App
             </div>
           </div>
-          <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             Design a website + app
             <span className="block">for less than $5</span>
           </h1>
@@ -222,7 +222,7 @@ export default function BuildAnApp() {
             <div className="space-y-6">
               <div>
                 <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">How It Works</p>
-                <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
+                <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">
                   Build with a single prompt.
                 </h2>
                 <p className="text-gray-500 text-lg">
@@ -267,7 +267,7 @@ export default function BuildAnApp() {
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Ideas to get started</p>
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">
               What you can build
             </h2>
             <p className="text-gray-500 text-lg max-w-xl mx-auto">These are examples of apps businesses build with Grunt — pick one to get started.</p>
@@ -304,7 +304,7 @@ export default function BuildAnApp() {
       <section className="py-16 sm:py-20 px-4 sm:px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">
               Everything included.
             </h2>
             <p className="text-gray-500 text-lg">What's included in every app Grunt builds.</p>
@@ -337,7 +337,7 @@ export default function BuildAnApp() {
       <section className="py-20 sm:py-28 px-4 sm:px-8 bg-[#111111]">
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-sm font-semibold text-violet-400 mb-4 tracking-wide">All-in-one plan</p>
-          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
+          <h2 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
             Website + app,<br />one plan.
           </h2>
           <p className="text-gray-400 text-lg mb-12">
@@ -393,7 +393,7 @@ export default function BuildAnApp() {
       <section className="py-16 sm:py-24 px-4 sm:px-8 bg-[#f8f6f1]">
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-3">Common questions</h2>
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">Common questions</h2>
           </div>
           <Accordion type="single" collapsible className="space-y-2">
             {FAQ_ITEMS.map((item, i) => (
@@ -417,7 +417,7 @@ export default function BuildAnApp() {
       {/* Final CTA */}
       <section className="py-20 px-4 sm:px-8 bg-white">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 mb-4">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-4">
             Start building today.
           </h2>
           <p className="text-gray-500 text-lg mb-8">Type your prompt. Grunt does the rest.</p>
