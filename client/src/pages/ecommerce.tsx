@@ -1056,10 +1056,10 @@ export default function Ecommerce() {
               <div>
                 <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Build An App</p>
                 <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
-                  Your brand, ready in minutes.
+                  Build a custom app in under 90 minutes.
                 </h2>
                 <p className="text-gray-600">
-                  Grunt builds your logo, brand palette, and app — all at once. One click and your business has a professional identity.
+                  Describe what your business needs. Grunt builds the app for you — no code, no developers, no waiting.
                 </p>
               </div>
 
@@ -1067,24 +1067,24 @@ export default function Ecommerce() {
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">1</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Generate your brand identity</p>
-                    <p className="text-gray-600 text-sm">Logo, colors, and fonts — created in seconds and ready to use everywhere.</p>
+                    <p className="font-medium text-gray-900 text-sm">Describe your app in one sentence</p>
+                    <p className="text-gray-600 text-sm">Tell Grunt what your business needs. No technical knowledge required.</p>
                   </div>
                 </div>
 
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">2</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Build your app instantly</p>
-                    <p className="text-gray-600 text-sm">Your branded app is live before your coffee goes cold. No code, no designers, no waiting.</p>
+                    <p className="font-medium text-gray-900 text-sm">AI builds it in under 90 minutes</p>
+                    <p className="text-gray-600 text-sm">Your app is built, branded, and ready — before your coffee goes cold.</p>
                   </div>
                 </div>
 
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">3</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Launch and start selling</p>
-                    <p className="text-gray-600 text-sm">Share your app link and start taking orders the same day you sign up.</p>
+                    <p className="font-medium text-gray-900 text-sm">Share the link and start taking orders</p>
+                    <p className="text-gray-600 text-sm">Send customers your app link the same day you sign up. No App Store required.</p>
                   </div>
                 </div>
               </div>
