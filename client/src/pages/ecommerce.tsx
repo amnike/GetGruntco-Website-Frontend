@@ -1101,7 +1101,44 @@ export default function Ecommerce() {
             </div>
 
             {/* Build An App UI mockup */}
-            <div className="lg:order-1 min-w-0 overflow-hidden">
+            <div className="lg:order-1 min-w-0 overflow-visible relative" style={{ paddingLeft: "60px" }}>
+
+              {/* Phone mockup overlapping left */}
+              <div className="absolute left-0 top-1/2 -translate-y-1/2 z-10" style={{ width: 110 }}>
+                <div className="bg-gray-900 rounded-[22px] p-1.5 shadow-2xl" style={{ width: 110, height: 220 }}>
+                  {/* Notch */}
+                  <div className="flex justify-center mb-1">
+                    <div className="w-12 h-1.5 bg-gray-800 rounded-full"></div>
+                  </div>
+                  {/* Screen */}
+                  <div className="bg-white rounded-[16px] overflow-hidden h-full flex flex-col">
+                    {/* App header */}
+                    <div className="bg-violet-600 px-2 py-2">
+                      <p className="text-white text-[9px] font-bold">RepairApp</p>
+                      <p className="text-violet-200 text-[7px]">Submit a request</p>
+                    </div>
+                    {/* App content */}
+                    <div className="flex-1 p-2 space-y-1.5 bg-gray-50">
+                      <div className="bg-white rounded p-1.5 border border-gray-100">
+                        <p className="text-[7px] text-gray-400 mb-0.5">Issue type</p>
+                        <p className="text-[8px] text-gray-800 font-medium">Plumbing leak</p>
+                      </div>
+                      <div className="bg-white rounded p-1.5 border border-gray-100">
+                        <p className="text-[7px] text-gray-400 mb-0.5">Unit number</p>
+                        <p className="text-[8px] text-gray-800 font-medium">4B</p>
+                      </div>
+                      <div className="bg-white rounded p-1.5 border border-gray-100">
+                        <p className="text-[7px] text-gray-400 mb-0.5">Description</p>
+                        <p className="text-[7px] text-gray-500">Sink has been dripping since Monday...</p>
+                      </div>
+                      <div className="bg-violet-600 rounded py-1.5 text-center">
+                        <p className="text-white text-[8px] font-semibold">Submit Request</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden flex" style={{ minHeight: 360 }}>
                 {/* Sidebar */}
                 <div className="w-36 flex-shrink-0 border-r border-gray-100 bg-gray-50 py-4 px-3 flex flex-col gap-1">
