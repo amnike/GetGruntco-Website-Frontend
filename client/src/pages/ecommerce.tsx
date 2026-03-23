@@ -843,6 +843,187 @@ export default function Ecommerce() {
 
       <div className="border-t border-gray-200" />
 
+      {/* ChatGPT vs Grunt Section */}
+      <section className="py-20 px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-14">
+            <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">Why not just use ChatGPT?</p>
+            <h2 className="font-bold tracking-tight text-3xl md:text-5xl text-gray-900 mb-4">
+              ChatGPT gives you advice.
+              <span className="block text-orange-500">Grunt gets it done.</span>
+            </h2>
+            <p className="text-gray-500 text-lg max-w-xl mx-auto">ChatGPT is a great assistant. But it can't click buttons, send messages, or launch your app. Grunt can.</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {/* Get customers */}
+            <div className="rounded-2xl border border-gray-100 overflow-hidden">
+              <div className="px-5 pt-5 pb-3">
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Get Customers</p>
+              </div>
+              {/* ChatGPT side */}
+              <div className="mx-5 mb-4 rounded-xl bg-gray-50 border border-gray-100 p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-5 h-5 rounded-full bg-gray-800 flex items-center justify-center">
+                    <span className="text-white text-[9px] font-bold">G</span>
+                  </div>
+                  <span className="text-xs font-medium text-gray-500">ChatGPT says...</span>
+                </div>
+                <p className="text-xs text-gray-500 leading-relaxed">"To get customers, try posting on Instagram, running Facebook ads, building an email list, and engaging in community forums..."</p>
+                <div className="mt-3 flex items-center gap-1.5">
+                  <div className="w-4 h-4 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+                    <span className="text-red-500 text-[10px]">✕</span>
+                  </div>
+                  <span className="text-[10px] text-red-400 font-medium">Just text. No action taken.</span>
+                </div>
+              </div>
+              {/* Grunt side */}
+              <div className="mx-5 mb-5 rounded-xl bg-emerald-50 border border-emerald-100 p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-5 h-5 rounded-full bg-gray-900 flex items-center justify-center">
+                    <span className="text-orange-400 text-[9px] font-bold">g</span>
+                  </div>
+                  <span className="text-xs font-medium text-gray-700">Grunt does...</span>
+                </div>
+                <div className="space-y-2">
+                  <div className="bg-white rounded-lg px-3 py-2 flex items-center gap-2 border border-emerald-100">
+                    <div className="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" />
+                    <span className="text-[11px] text-gray-700">WhatsApp campaign sent to 340 leads</span>
+                  </div>
+                  <div className="bg-white rounded-lg px-3 py-2 flex items-center gap-2 border border-emerald-100">
+                    <div className="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" />
+                    <span className="text-[11px] text-gray-700">AI follows up automatically</span>
+                  </div>
+                </div>
+                <div className="mt-3 flex items-center gap-1.5">
+                  <div className="w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                    <span className="text-white text-[10px]">✓</span>
+                  </div>
+                  <span className="text-[10px] text-emerald-700 font-medium">Real customers. Real conversations.</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Build your website */}
+            <div className="rounded-2xl border border-gray-100 overflow-hidden">
+              <div className="px-5 pt-5 pb-3">
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Build Your Website</p>
+              </div>
+              {/* ChatGPT side */}
+              <div className="mx-5 mb-4 rounded-xl bg-gray-50 border border-gray-100 p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-5 h-5 rounded-full bg-gray-800 flex items-center justify-center">
+                    <span className="text-white text-[9px] font-bold">G</span>
+                  </div>
+                  <span className="text-xs font-medium text-gray-500">ChatGPT says...</span>
+                </div>
+                <div className="bg-gray-900 rounded-lg p-2.5 font-mono text-[10px] text-green-400 leading-relaxed">
+                  <span className="text-gray-500">{"<html>"}</span><br />
+                  <span className="text-blue-400 ml-2">{"<head>..."}</span><br />
+                  <span className="text-gray-500 ml-2">{"<body>..."}</span><br />
+                  <span className="text-gray-600 text-[9px] mt-1 block">Copy this and host it yourself...</span>
+                </div>
+                <div className="mt-3 flex items-center gap-1.5">
+                  <div className="w-4 h-4 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+                    <span className="text-red-500 text-[10px]">✕</span>
+                  </div>
+                  <span className="text-[10px] text-red-400 font-medium">You still need to host it yourself.</span>
+                </div>
+              </div>
+              {/* Grunt side */}
+              <div className="mx-5 mb-5 rounded-xl bg-emerald-50 border border-emerald-100 p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-5 h-5 rounded-full bg-gray-900 flex items-center justify-center">
+                    <span className="text-orange-400 text-[9px] font-bold">g</span>
+                  </div>
+                  <span className="text-xs font-medium text-gray-700">Grunt does...</span>
+                </div>
+                <div className="bg-white rounded-lg border border-emerald-100 overflow-hidden">
+                  <div className="bg-gray-900 px-3 py-1.5 flex items-center gap-2">
+                    <div className="flex gap-1">
+                      <div className="w-2 h-2 rounded-full bg-red-400" />
+                      <div className="w-2 h-2 rounded-full bg-yellow-400" />
+                      <div className="w-2 h-2 rounded-full bg-green-400" />
+                    </div>
+                    <span className="text-[10px] text-gray-400">yourstore.grunt.co</span>
+                    <div className="ml-auto flex items-center gap-1">
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      <span className="text-[9px] text-emerald-400">Live</span>
+                    </div>
+                  </div>
+                  <div className="p-3 text-center">
+                    <p className="text-[10px] font-bold text-gray-900">Your Store</p>
+                    <p className="text-[9px] text-gray-400">Published in 60 seconds</p>
+                  </div>
+                </div>
+                <div className="mt-3 flex items-center gap-1.5">
+                  <div className="w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                    <span className="text-white text-[10px]">✓</span>
+                  </div>
+                  <span className="text-[10px] text-emerald-700 font-medium">Live on the internet. Done.</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Launch your app */}
+            <div className="rounded-2xl border border-gray-100 overflow-hidden">
+              <div className="px-5 pt-5 pb-3">
+                <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Launch Your App</p>
+              </div>
+              {/* ChatGPT side */}
+              <div className="mx-5 mb-4 rounded-xl bg-gray-50 border border-gray-100 p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-5 h-5 rounded-full bg-gray-800 flex items-center justify-center">
+                    <span className="text-white text-[9px] font-bold">G</span>
+                  </div>
+                  <span className="text-xs font-medium text-gray-500">ChatGPT says...</span>
+                </div>
+                <div className="space-y-1.5">
+                  {["1. Create an Apple developer account", "2. Build your app in Xcode", "3. Configure signing certs", "4. Submit via App Store Connect..."].map((s, i) => (
+                    <p key={i} className="text-[10px] text-gray-500">{s}</p>
+                  ))}
+                </div>
+                <div className="mt-3 flex items-center gap-1.5">
+                  <div className="w-4 h-4 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+                    <span className="text-red-500 text-[10px]">✕</span>
+                  </div>
+                  <span className="text-[10px] text-red-400 font-medium">Instructions only. No app built.</span>
+                </div>
+              </div>
+              {/* Grunt side */}
+              <div className="mx-5 mb-5 rounded-xl bg-emerald-50 border border-emerald-100 p-4">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-5 h-5 rounded-full bg-gray-900 flex items-center justify-center">
+                    <span className="text-orange-400 text-[9px] font-bold">g</span>
+                  </div>
+                  <span className="text-xs font-medium text-gray-700">Grunt does...</span>
+                </div>
+                <div className="bg-white rounded-xl border border-emerald-100 p-3 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center flex-shrink-0">
+                    <span className="text-white text-base font-bold">A</span>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-bold text-gray-900">YourApp</p>
+                    <div className="flex items-center gap-1 mt-0.5">
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      <span className="text-[10px] text-emerald-600 font-medium">Submitted to App Store</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-3 flex items-center gap-1.5">
+                  <div className="w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                    <span className="text-white text-[10px]">✓</span>
+                  </div>
+                  <span className="text-[10px] text-emerald-700 font-medium">Real app. In the App Store.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="border-t border-gray-200" />
+
       {/* Market Research Section */}
       <section className="py-20 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
