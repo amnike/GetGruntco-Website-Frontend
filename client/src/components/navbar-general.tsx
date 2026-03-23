@@ -26,9 +26,9 @@ const rightPanels: Record<string, { href: string; label: string; desc: string; e
     { href: "https://app.getgrunt.co/sign-up", label: "Try Grunt AI", desc: "Get started for free — no credit card required", external: true },
   ],
   "studio": [
-    { href: "/studio", label: "How It Works", desc: "See how Grunt builds your entire business from a single prompt" },
+    { href: "/studio", label: "Start New Business", desc: "See how Grunt builds your entire business from a single prompt" },
     { href: "/market-research", label: "Market Research", desc: "Find trending products with real margins before anyone else" },
-    { href: "/build-an-app", label: "Build An App", desc: "Design a website + app for less than $5" },
+    { href: "/build-an-app", label: "Build An App", desc: "Design a website + app for less than $20" },
     { href: "https://app.getgrunt.co/sign-up", label: "Try Studio Free", desc: "Get started for free — no credit card required", external: true },
   ],
   "sales-assistant": [
