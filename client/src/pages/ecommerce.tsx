@@ -2,7 +2,6 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { MarketResearchAnimation } from "@/components/market-research-animation";
-import studioScreenshot from "@assets/CleanShot_2026-03-23_at_16.36.03@2x_1774276597436.png";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, Shield, Lock, Mail, MessageSquare, FileText, ShieldCheck } from "lucide-react";
 import { SiShopify, SiWoo, SiMagento, SiBigcommerce, SiSquarespace, SiWordpress, SiWhatsapp, SiMeta, SiInstagram, SiFacebook, SiTiktok, SiGoogle } from "react-icons/si";
@@ -19,6 +18,14 @@ function HeroDashboardMockup() {
     { id: "more-customers", label: "More Customers" },
     { id: "top-products", label: "Top Selling Products" },
   ];
+
+  const tabUrls: Record<string, string> = {
+    "business-idea": "https://app.getgrunt.co/studio",
+    "logo-website": "https://app.getgrunt.co/studio",
+    "ai-chat": "https://app.getgrunt.co/build-app",
+    "more-customers": "https://app.getgrunt.co/grow",
+    "top-products": "https://app.getgrunt.co/research",
+  };
 
   return (
     <div className="rounded-t-2xl shadow-[0_8px_60px_rgba(0,0,0,0.15)] border border-gray-200 bg-white overflow-hidden">
@@ -79,152 +86,13 @@ function HeroDashboardMockup() {
         </div>
       </div>
 
-      {/* Tab content */}
-      <div className={`overflow-visible ${activeTab === "business-idea" ? "" : "p-5 bg-gray-50"}`} style={{ minHeight: '260px' }}>
-
-        {/* Business Idea */}
-        {activeTab === "business-idea" && (
-          <img
-            src={studioScreenshot}
-            alt="Grunt Studio dashboard"
-            className="w-full block"
-          />
-        )}
-
-        {/* Logo & Website */}
-        {activeTab === "logo-website" && (
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold text-gray-800">Your Store — Ready to Launch</p>
-              <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full">● Published</span>
-            </div>
-            <div className="flex gap-3">
-              <div className="bg-white rounded-xl border border-gray-100 p-4 flex flex-col items-center justify-center w-36 flex-shrink-0">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-blue-500 flex items-center justify-center mb-2">
-                  <span className="text-white font-bold text-lg">M</span>
-                </div>
-                <p className="text-xs font-bold text-gray-800">MyBrand</p>
-                <p className="text-[10px] text-gray-400">Logo generated</p>
-              </div>
-              <div className="bg-white rounded-xl border border-gray-100 overflow-hidden flex-1">
-                <div className="bg-gray-900 px-3 py-2 flex items-center gap-2">
-                  <p className="text-white font-bold text-xs">MyBrand</p>
-                  <div className="flex gap-2 ml-auto text-gray-400 text-[10px]">
-                    <span>Home</span><span>Shop</span><span>Contact</span>
-                  </div>
-                </div>
-                <div className="p-3 text-center">
-                  <p className="text-xs font-bold text-gray-900 mb-1">Premium Products, Delivered Fast</p>
-                  <p className="text-[10px] text-gray-400 mb-2">Built by Grunt Studio in 2 minutes</p>
-                  <div className="inline-block bg-gray-900 text-white text-[10px] px-3 py-1 rounded-full">Shop Now</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Build An App */}
-        {activeTab === "ai-chat" && (
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold text-gray-800">Build An App — AI Prompt</p>
-              <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">✦ Generating...</span>
-            </div>
-            <div className="space-y-3">
-              <div className="bg-white rounded-xl border border-gray-100 p-3">
-                <p className="text-[10px] text-gray-400 mb-1">Your prompt</p>
-                <p className="text-xs text-gray-800">"Build me a booking app for my cleaning business with payments and WhatsApp confirmations"</p>
-              </div>
-              <div className="space-y-2">
-                {[
-                  { step: "Booking calendar with time slots", done: true },
-                  { step: "Stripe payment integration", done: true },
-                  { step: "WhatsApp confirmation flow", done: true },
-                  { step: "Admin dashboard & reports", done: false },
-                ].map((item) => (
-                  <div key={item.step} className="bg-white rounded-xl border border-gray-100 p-3 flex items-center gap-3">
-                    <div className={`w-4 h-4 rounded-full flex-shrink-0 flex items-center justify-center ${item.done ? "bg-emerald-500" : "bg-gray-200"}`}>
-                      {item.done && <span className="text-white text-[8px]">✓</span>}
-                    </div>
-                    <p className={`text-xs ${item.done ? "text-gray-700" : "text-gray-400"}`}>{item.step}</p>
-                    {!item.done && <span className="text-[10px] text-blue-500 ml-auto">Building...</span>}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* More Customers */}
-        {activeTab === "more-customers" && (
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold text-gray-800">Customer Growth</p>
-              <span className="text-xs text-gray-400">Last 30 days</span>
-            </div>
-            <div className="grid grid-cols-3 gap-3 mb-4">
-              {[
-                { label: "New Leads", value: "342", change: "+24%" },
-                { label: "Conversion", value: "6.4%", change: "+2.1%" },
-                { label: "Revenue", value: "$12,480", change: "+18%" },
-              ].map((s) => (
-                <div key={s.label} className="bg-white rounded-xl p-3 border border-gray-100">
-                  <p className="text-[10px] text-gray-400 mb-1">{s.label}</p>
-                  <p className="text-base font-bold text-gray-900">{s.value}</p>
-                  <p className="text-[10px] text-emerald-600 font-medium">{s.change} ↑</p>
-                </div>
-              ))}
-            </div>
-            <div className="bg-white rounded-xl p-3 border border-gray-100">
-              <p className="text-[10px] text-gray-400 mb-2">Lead sources this month</p>
-              <div className="space-y-1.5">
-                {[
-                  { source: "WhatsApp AI Chat", pct: 42, color: "bg-emerald-400" },
-                  { source: "Email Campaign", pct: 31, color: "bg-blue-400" },
-                  { source: "SEO / Google", pct: 27, color: "bg-violet-400" },
-                ].map((s) => (
-                  <div key={s.source} className="flex items-center gap-2">
-                    <p className="text-[10px] text-gray-600 w-28 flex-shrink-0">{s.source}</p>
-                    <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                      <div className={`h-full ${s.color} rounded-full`} style={{ width: `${s.pct}%` }} />
-                    </div>
-                    <span className="text-[10px] text-gray-500 w-6 text-right">{s.pct}%</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Top Selling Products */}
-        {activeTab === "top-products" && (
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold text-gray-800">Top Selling Products Right Now</p>
-              <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded-full">🔥 Trending</span>
-            </div>
-            <div className="space-y-2">
-              {[
-                { name: "Stainless Steel Water Bottle", category: "Home & Kitchen", revenue: "$28.4k", rank: 1 },
-                { name: "Wireless Ear Buds Pro", category: "Electronics", revenue: "$21.1k", rank: 2 },
-                { name: "Posture Corrector Belt", category: "Health & Fitness", revenue: "$17.8k", rank: 3 },
-                { name: "LED Desk Lamp with USB", category: "Office", revenue: "$14.3k", rank: 4 },
-              ].map((p) => (
-                <div key={p.name} className="bg-white rounded-xl p-3 border border-gray-100 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm font-bold text-gray-300 w-4">#{p.rank}</span>
-                    <div>
-                      <p className="text-xs font-medium text-gray-800">{p.name}</p>
-                      <span className="text-[10px] text-orange-500 font-medium">{p.category}</span>
-                    </div>
-                  </div>
-                  <p className="text-xs font-bold text-gray-900 flex-shrink-0">{p.revenue}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
+      {/* Tab content — live iframe */}
+      <div className="overflow-hidden" style={{ height: '600px' }}>
+        <iframe
+          src={tabUrls[activeTab]}
+          title="Grunt App Preview"
+          style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
+        />
       </div>
     </div>
   );
