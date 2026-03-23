@@ -550,31 +550,7 @@ export default function Ecommerce() {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-16 px-8 relative overflow-hidden">
-
-        {/* Left decorative ornament */}
-        <div className="absolute left-0 top-1/2 -translate-y-1/2 hidden lg:block pointer-events-none select-none">
-          <div className="border-2 border-gray-900/10 w-48 h-48 flex items-center justify-center">
-            <svg viewBox="0 0 120 120" className="w-36 h-36" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <path className="text-gray-400" d="M20 90 C30 60, 10 50, 30 30 C50 10, 70 40, 60 60 C50 80, 80 70, 100 50" stroke="#9ca3af"/>
-              <path d="M40 100 C55 75, 35 55, 55 35 C75 15, 90 50, 80 70" stroke="#d1d5db"/>
-              <circle cx="25" cy="85" r="3" fill="#9ca3af"/>
-              <circle cx="95" cy="45" r="2" fill="#d1d5db"/>
-            </svg>
-          </div>
-        </div>
-
-        {/* Right decorative ornament */}
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 hidden lg:block pointer-events-none select-none">
-          <div className="border-2 border-gray-900/10 w-48 h-48 flex items-center justify-center">
-            <svg viewBox="0 0 120 120" className="w-28 h-28" fill="none" stroke="#9ca3af" strokeWidth="1.5" strokeLinecap="round">
-              {/* 4-pointed sparkle */}
-              <path d="M60 10 L65 55 L110 60 L65 65 L60 110 L55 65 L10 60 L55 55 Z" strokeLinejoin="round"/>
-              <path d="M60 30 L63 57 L90 60 L63 63 L60 90 L57 63 L30 60 L57 57 Z" strokeLinejoin="round" stroke="#d1d5db"/>
-            </svg>
-          </div>
-        </div>
-
+      <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
           {/* Social proof badge */}
           <div className="flex items-center justify-center gap-3 mb-6">
