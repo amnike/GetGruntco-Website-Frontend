@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
+import { MarketResearchAnimation } from "@/components/market-research-animation";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, Shield, Lock, Mail, MessageSquare, FileText, ShieldCheck } from "lucide-react";
 import { SiShopify, SiWoo, SiMagento, SiBigcommerce, SiSquarespace, SiWordpress, SiWhatsapp, SiMeta, SiInstagram, SiFacebook, SiTiktok, SiGoogle } from "react-icons/si";
@@ -835,6 +836,47 @@ export default function Ecommerce() {
         {/* Product UI mockup — tabbed window rising from bottom */}
         <div className="max-w-4xl mx-auto overflow-hidden" style={{ height: '320px' }}>
           <HeroDashboardMockup />
+        </div>
+      </section>
+
+      {/* Market Research Section */}
+      <section className="py-20 px-8 bg-[#f8f6f1]">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-5">
+              <p className="text-sm font-semibold text-primary uppercase tracking-wider">Market Research</p>
+              <h2 className="font-serif text-3xl md:text-4xl text-gray-900 leading-tight">
+                Don't know what to sell?
+              </h2>
+              <p className="text-gray-600 text-lg">
+                Grunt scans Shopify, Instagram, TikTok, Facebook, Google, and ChatGPT to surface trending products — with real margins — before everyone else catches on.
+              </p>
+              <div className="space-y-3">
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2"></div>
+                  <p className="text-gray-600 text-sm">Live data from 6 platforms scanned simultaneously</p>
+                </div>
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2"></div>
+                  <p className="text-gray-600 text-sm">See stores already selling it, their prices, and your margin</p>
+                </div>
+                <div className="flex gap-3">
+                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2"></div>
+                  <p className="text-gray-600 text-sm">Trend direction — rising, stable, or fading</p>
+                </div>
+              </div>
+              <Button
+                onClick={() => window.location.href = '/market-research'}
+                className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-6"
+              >
+                See How It Works
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+            <div>
+              <MarketResearchAnimation />
+            </div>
+          </div>
         </div>
       </section>
 
