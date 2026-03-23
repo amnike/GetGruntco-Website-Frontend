@@ -947,7 +947,7 @@ export default function Ecommerce() {
                   Need a logo or website?
                 </h2>
                 <p className="text-gray-600">
-                  Grunt Studio builds your brand from scratch — logo, website, and copy — in minutes. No agency. No back-and-forth. Just tell us what you sell.
+                  Grunt Studio gives you the tools to build your brand from scratch — logo, website, and copy — in minutes. No agency. No coding. No guessing.
                 </p>
               </div>
               
@@ -955,24 +955,24 @@ export default function Ecommerce() {
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">1</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">AI-generated logo</p>
-                    <p className="text-gray-600 text-sm">Describe your business, get a logo that fits your brand instantly.</p>
+                    <p className="font-medium text-gray-900 text-sm">Design your logo</p>
+                    <p className="text-gray-600 text-sm">Pick a style, tweak the details, and walk away with a logo that's yours.</p>
                   </div>
                 </div>
                 
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">2</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Full website, ready to launch</p>
-                    <p className="text-gray-600 text-sm">Homepage, product pages, and checkout — all built and hosted for you.</p>
+                    <p className="font-medium text-gray-900 text-sm">Build your website</p>
+                    <p className="text-gray-600 text-sm">Drag, drop, publish. Your store is live — no developer, no waiting.</p>
                   </div>
                 </div>
                 
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">3</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Copy that converts</p>
-                    <p className="text-gray-600 text-sm">Headlines, product descriptions, and CTAs — written by AI, tuned to sell.</p>
+                    <p className="font-medium text-gray-900 text-sm">Write copy that sells</p>
+                    <p className="text-gray-600 text-sm">Use our guided tools to craft headlines and product descriptions that convert.</p>
                   </div>
                 </div>
               </div>
