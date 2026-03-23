@@ -21,9 +21,9 @@ function HeroDashboardMockup() {
   ];
 
   return (
-    <div className="rounded-2xl shadow-[0_8px_60px_rgba(0,0,0,0.15)] border border-gray-200 bg-white overflow-hidden">
+    <div className="rounded-t-2xl shadow-[0_8px_60px_rgba(0,0,0,0.15)] border border-gray-200 bg-white overflow-visible">
       {/* Window chrome */}
-      <div className="px-4 py-3 flex items-center gap-4 border-b border-gray-100 bg-white">
+      <div className="px-4 py-3 flex items-center gap-4 border-b border-gray-100 bg-white rounded-t-2xl overflow-hidden">
         <div className="flex gap-1.5 flex-shrink-0">
           <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
           <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
@@ -80,16 +80,15 @@ function HeroDashboardMockup() {
       </div>
 
       {/* Tab content */}
-      <div className="p-5 bg-gray-50" style={{ minHeight: '260px' }}>
+      <div className="p-5 bg-gray-50 overflow-visible" style={{ minHeight: '260px' }}>
 
         {/* Business Idea */}
         {activeTab === "business-idea" && (
-          <div className="-m-5 overflow-hidden">
+          <div className="-m-5 -mb-0 overflow-visible">
             <img
               src={studioScreenshot}
               alt="Grunt Studio dashboard"
-              className="w-full object-cover object-top"
-              style={{ maxHeight: '260px' }}
+              className="w-full object-top block"
             />
           </div>
         )}
