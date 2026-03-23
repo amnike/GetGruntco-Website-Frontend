@@ -838,6 +838,60 @@ export default function Ecommerce() {
         </div>
       </section>
 
+      {/* Who is Grunt for? */}
+      <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-5xl mx-auto">
+          <h2 className="font-serif text-3xl md:text-4xl text-gray-900 text-center mb-12">Who is Grunt for?</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                icon: (
+                  <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="24" cy="16" r="8"/>
+                    <path d="M8 40c0-8.837 7.163-16 16-16s16 7.163 16 16"/>
+                    <path d="M30 26l3 4-3 4M18 26l-3 4 3 4"/>
+                  </svg>
+                ),
+                title: "Aspiring Entrepreneurs",
+                desc: "Have an idea but don't know where to start? Grunt helps you validate, build, and launch your business from zero.",
+                color: "text-violet-500",
+              },
+              {
+                icon: (
+                  <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="8" y="20" width="32" height="24" rx="3"/>
+                    <path d="M16 20v-4a8 8 0 0116 0v4"/>
+                    <circle cx="24" cy="32" r="3"/>
+                    <path d="M24 35v4"/>
+                  </svg>
+                ),
+                title: "Small Business Owners",
+                desc: "Already running a business? Use Grunt to get more customers, automate sales, and grow revenue without hiring a team.",
+                color: "text-blue-500",
+              },
+              {
+                icon: (
+                  <svg viewBox="0 0 48 48" className="w-10 h-10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M24 6L6 18v24h36V18L24 6z"/>
+                    <rect x="16" y="30" width="7" height="12"/>
+                    <rect x="25" y="24" width="7" height="18"/>
+                  </svg>
+                ),
+                title: "Agencies & Resellers",
+                desc: "White-label Grunt and offer AI-powered business tools to your clients. Manage multiple accounts from one dashboard.",
+                color: "text-emerald-500",
+              },
+            ].map((card) => (
+              <div key={card.title} className="bg-[#f0eeea] rounded-[20px] p-8">
+                <div className={`mb-5 ${card.color}`}>{card.icon}</div>
+                <h3 className="font-serif text-xl text-gray-900 mb-3">{card.title}</h3>
+                <p className="text-gray-500 text-sm leading-relaxed">{card.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Live Behavior Analysis Mockup Section */}
       <section className="py-12 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
