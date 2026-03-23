@@ -2,6 +2,7 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { MarketResearchAnimation } from "@/components/market-research-animation";
+import studioScreenshot from "@assets/CleanShot_2026-03-23_at_16.36.03@2x_1774276597436.png";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, Shield, Lock, Mail, MessageSquare, FileText, ShieldCheck } from "lucide-react";
 import { SiShopify, SiWoo, SiMagento, SiBigcommerce, SiSquarespace, SiWordpress, SiWhatsapp, SiMeta, SiInstagram, SiFacebook, SiTiktok, SiGoogle } from "react-icons/si";
@@ -114,35 +115,13 @@ function HeroDashboardMockup() {
 
         {/* Logo & Website */}
         {activeTab === "logo-website" && (
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold text-gray-800">Your Store — Ready to Launch</p>
-              <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full">● Published</span>
-            </div>
-            <div className="flex gap-3">
-              {/* Logo preview */}
-              <div className="bg-white rounded-xl border border-gray-100 p-4 flex flex-col items-center justify-center w-36 flex-shrink-0">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-blue-500 flex items-center justify-center mb-2">
-                  <span className="text-white font-bold text-lg">M</span>
-                </div>
-                <p className="text-xs font-bold text-gray-800">MyBrand</p>
-                <p className="text-[10px] text-gray-400">Logo generated</p>
-              </div>
-              {/* Website preview */}
-              <div className="bg-white rounded-xl border border-gray-100 overflow-hidden flex-1">
-                <div className="bg-gray-900 px-3 py-2 flex items-center gap-2">
-                  <p className="text-white font-bold text-xs">MyBrand</p>
-                  <div className="flex gap-2 ml-auto text-gray-400 text-[10px]">
-                    <span>Home</span><span>Shop</span><span>Contact</span>
-                  </div>
-                </div>
-                <div className="p-3 text-center">
-                  <p className="text-xs font-bold text-gray-900 mb-1">Premium Products, Delivered Fast</p>
-                  <p className="text-[10px] text-gray-400 mb-2">Built by Grunt Studio in 2 minutes</p>
-                  <div className="inline-block bg-gray-900 text-white text-[10px] px-3 py-1 rounded-full">Shop Now</div>
-                </div>
-              </div>
-            </div>
+          <div className="w-full overflow-hidden rounded-xl">
+            <img
+              src={studioScreenshot}
+              alt="Grunt Studio dashboard"
+              className="w-full object-cover object-top"
+              style={{ maxHeight: '260px' }}
+            />
           </div>
         )}
 
