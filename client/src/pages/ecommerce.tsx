@@ -943,7 +943,7 @@ export default function Ecommerce() {
             <div className="space-y-5 lg:order-1">
               <div>
                 <h2 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2">
-                  Not guesses. Diagnoses with evidence.
+                  Need a logo or website?
                 </h2>
                 <p className="text-gray-600">
                   When your store spends $10k on ads and the landing page isn't converting, we don't just say "it's not working." We tell you exactly what's broken and how to fix it.
