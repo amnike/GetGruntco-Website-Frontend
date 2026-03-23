@@ -12,7 +12,7 @@ function HeroDashboardMockup() {
   const tabs = [
     { id: "business-idea", label: "Business Idea" },
     { id: "logo-website", label: "Logo & Website" },
-    { id: "ai-chat", label: "AI Sales Chat" },
+    { id: "ai-chat", label: "Build An App" },
     { id: "more-customers", label: "More Customers" },
     { id: "top-products", label: "Top Selling Products" },
   ];
@@ -114,31 +114,34 @@ function HeroDashboardMockup() {
           </div>
         )}
 
-        {/* AI Chat */}
+        {/* Build An App */}
         {activeTab === "ai-chat" && (
           <div>
             <div className="flex items-center justify-between mb-4">
-              <p className="text-sm font-semibold text-gray-800">AI Sales Conversation</p>
-              <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">● Live on WhatsApp</span>
+              <p className="text-sm font-semibold text-gray-800">Build An App — AI Prompt</p>
+              <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">✦ Generating...</span>
             </div>
             <div className="space-y-3">
-              {[
-                { from: "customer", text: "Hi, how much does your cleaning service cost?" },
-                { from: "ai", text: "Hey! Our standard home clean starts at $89. Want me to get you a custom quote based on your home size?" },
-                { from: "customer", text: "Yes please! 3 bedrooms, 2 bathrooms" },
-                { from: "ai", text: "Perfect! For a 3bed/2bath home, we'd quote $129. We have availability this Saturday. Want to book?" },
-              ].map((msg, i) => (
-                <div key={i} className={`flex ${msg.from === "ai" ? "justify-end" : "justify-start"}`}>
-                  <div className={`text-xs px-3 py-2 rounded-2xl max-w-[75%] ${
-                    msg.from === "customer"
-                      ? "bg-white border border-gray-100 text-gray-700 rounded-tl-sm"
-                      : "bg-[#DCF8C6] text-gray-800 rounded-tr-sm"
-                  }`}>
-                    {msg.from === "ai" && <span className="text-[10px] text-gray-400 block mb-0.5">Grunt AI</span>}
-                    {msg.text}
+              <div className="bg-white rounded-xl border border-gray-100 p-3">
+                <p className="text-[10px] text-gray-400 mb-1">Your prompt</p>
+                <p className="text-xs text-gray-800">"Build me a booking app for my cleaning business with payments and WhatsApp confirmations"</p>
+              </div>
+              <div className="space-y-2">
+                {[
+                  { step: "Booking calendar with time slots", done: true },
+                  { step: "Stripe payment integration", done: true },
+                  { step: "WhatsApp confirmation flow", done: true },
+                  { step: "Admin dashboard & reports", done: false },
+                ].map((item) => (
+                  <div key={item.step} className="bg-white rounded-xl border border-gray-100 p-3 flex items-center gap-3">
+                    <div className={`w-4 h-4 rounded-full flex-shrink-0 flex items-center justify-center ${item.done ? "bg-emerald-500" : "bg-gray-200"}`}>
+                      {item.done && <span className="text-white text-[8px]">✓</span>}
+                    </div>
+                    <p className={`text-xs ${item.done ? "text-gray-700" : "text-gray-400"}`}>{item.step}</p>
+                    {!item.done && <span className="text-[10px] text-blue-500 ml-auto">Building...</span>}
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         )}
