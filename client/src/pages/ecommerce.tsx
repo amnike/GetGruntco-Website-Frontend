@@ -6,6 +6,211 @@ import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, S
 import { SiShopify, SiWoo, SiMagento, SiBigcommerce, SiSquarespace, SiWordpress, SiWhatsapp, SiMeta, SiInstagram, SiFacebook, SiTiktok, SiGoogle } from "react-icons/si";
 import { useState, useEffect, useRef } from "react";
 
+function HeroDashboardMockup() {
+  const [activeTab, setActiveTab] = useState("market-research");
+
+  const tabs = [
+    { id: "market-research", label: "Market Research" },
+    { id: "website-builder", label: "Website Builder" },
+    { id: "ai-chat", label: "AI Sales Chat" },
+    { id: "analytics", label: "Analytics" },
+    { id: "email", label: "Email Marketing" },
+  ];
+
+  return (
+    <div className="rounded-2xl shadow-[0_8px_60px_rgba(0,0,0,0.15)] border border-gray-200 bg-white overflow-hidden">
+      {/* Window chrome */}
+      <div className="px-4 py-3 flex items-center gap-4 border-b border-gray-100 bg-white">
+        <div className="flex gap-1.5 flex-shrink-0">
+          <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
+          <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
+          <div className="w-3 h-3 rounded-full bg-[#28c840]" />
+        </div>
+        {/* Tabs */}
+        <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
+                activeTab === tab.id
+                  ? "bg-gray-900 text-white"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Tab content */}
+      <div className="p-5 bg-gray-50" style={{ minHeight: '260px' }}>
+
+        {/* Market Research */}
+        {activeTab === "market-research" && (
+          <div>
+            <div className="flex items-center justify-between mb-4">
+              <p className="text-sm font-semibold text-gray-800">Trending Business Ideas</p>
+              <span className="text-xs bg-violet-100 text-violet-700 px-2 py-1 rounded-full">AI Generated</span>
+            </div>
+            <div className="space-y-2">
+              {[
+                { idea: "AI-powered meal planning service", score: 94, tag: "High Demand" },
+                { idea: "Local home cleaning subscription", score: 88, tag: "Low Competition" },
+                { idea: "B2B invoice automation SaaS", score: 82, tag: "Growing Market" },
+                { idea: "Online Arabic tutoring platform", score: 79, tag: "Niche Opportunity" },
+              ].map((item) => (
+                <div key={item.idea} className="bg-white rounded-xl p-3 border border-gray-100 flex items-center justify-between">
+                  <div>
+                    <p className="text-xs font-medium text-gray-800">{item.idea}</p>
+                    <span className="text-[10px] text-violet-600 font-medium">{item.tag}</span>
+                  </div>
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <div className="w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                      <div className="h-full bg-violet-500 rounded-full" style={{ width: `${item.score}%` }} />
+                    </div>
+                    <span className="text-xs font-bold text-gray-700">{item.score}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Website Builder */}
+        {activeTab === "website-builder" && (
+          <div>
+            <div className="flex items-center justify-between mb-4">
+              <p className="text-sm font-semibold text-gray-800">Your Website — Live Preview</p>
+              <div className="flex gap-2">
+                <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full">● Published</span>
+                <span className="text-xs bg-gray-100 text-gray-500 px-2 py-1 rounded-full">Edit</span>
+              </div>
+            </div>
+            <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+              <div className="bg-gray-900 px-4 py-3 flex items-center gap-3">
+                <div className="text-white font-bold text-sm">MyBrand</div>
+                <div className="flex gap-3 ml-auto text-gray-400 text-xs">
+                  <span>Home</span><span>About</span><span>Pricing</span>
+                </div>
+              </div>
+              <div className="p-5 text-center bg-gradient-to-b from-gray-50 to-white">
+                <div className="w-12 h-12 rounded-full bg-blue-100 mx-auto mb-2 flex items-center justify-center">
+                  <span className="text-lg">🚀</span>
+                </div>
+                <p className="text-sm font-bold text-gray-900 mb-1">Welcome to My Business</p>
+                <p className="text-xs text-gray-400 mb-3">Built with Grunt Studio in minutes</p>
+                <div className="inline-block bg-gray-900 text-white text-xs px-4 py-1.5 rounded-full">Get Started</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* AI Chat */}
+        {activeTab === "ai-chat" && (
+          <div>
+            <div className="flex items-center justify-between mb-4">
+              <p className="text-sm font-semibold text-gray-800">AI Sales Conversation</p>
+              <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">● Live on WhatsApp</span>
+            </div>
+            <div className="space-y-3">
+              {[
+                { from: "customer", text: "Hi, how much does your cleaning service cost?" },
+                { from: "ai", text: "Hey! Our standard home clean starts at $89. Want me to get you a custom quote based on your home size?" },
+                { from: "customer", text: "Yes please! 3 bedrooms, 2 bathrooms" },
+                { from: "ai", text: "Perfect! For a 3bed/2bath home, we'd quote $129. We have availability this Saturday. Want to book?" },
+              ].map((msg, i) => (
+                <div key={i} className={`flex ${msg.from === "ai" ? "justify-end" : "justify-start"}`}>
+                  <div className={`text-xs px-3 py-2 rounded-2xl max-w-[75%] ${
+                    msg.from === "customer"
+                      ? "bg-white border border-gray-100 text-gray-700 rounded-tl-sm"
+                      : "bg-[#DCF8C6] text-gray-800 rounded-tr-sm"
+                  }`}>
+                    {msg.from === "ai" && <span className="text-[10px] text-gray-400 block mb-0.5">Grunt AI</span>}
+                    {msg.text}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Analytics */}
+        {activeTab === "analytics" && (
+          <div>
+            <div className="flex items-center justify-between mb-4">
+              <p className="text-sm font-semibold text-gray-800">Business Performance</p>
+              <span className="text-xs text-gray-400">Last 30 days</span>
+            </div>
+            <div className="grid grid-cols-3 gap-3 mb-4">
+              {[
+                { label: "Revenue", value: "$12,480", change: "+18%", up: true },
+                { label: "Active Leads", value: "342", change: "+24%", up: true },
+                { label: "Conversion", value: "6.4%", change: "+2.1%", up: true },
+              ].map((s) => (
+                <div key={s.label} className="bg-white rounded-xl p-3 border border-gray-100">
+                  <p className="text-[10px] text-gray-400 mb-1">{s.label}</p>
+                  <p className="text-base font-bold text-gray-900">{s.value}</p>
+                  <p className="text-[10px] text-emerald-600 font-medium">{s.change} ↑</p>
+                </div>
+              ))}
+            </div>
+            <div className="bg-white rounded-xl p-3 border border-gray-100">
+              <p className="text-[10px] text-gray-400 mb-2">Revenue trend</p>
+              <div className="flex items-end gap-1 h-12">
+                {[40, 55, 45, 70, 60, 85, 75, 90, 80, 100, 88, 95].map((h, i) => (
+                  <div key={i} className="flex-1 bg-violet-200 rounded-sm" style={{ height: `${h}%` }} />
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Email Marketing */}
+        {activeTab === "email" && (
+          <div>
+            <div className="flex items-center justify-between mb-4">
+              <p className="text-sm font-semibold text-gray-800">Email Campaign</p>
+              <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">Draft</span>
+            </div>
+            <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+              <div className="border-b border-gray-100 px-4 py-2">
+                <p className="text-[10px] text-gray-400">Subject</p>
+                <p className="text-xs font-medium text-gray-800">🔥 Exclusive offer just for you — 20% off this weekend</p>
+              </div>
+              <div className="p-4">
+                <div className="bg-gray-900 rounded-lg p-4 text-center mb-3">
+                  <p className="text-white font-bold text-sm mb-1">Hey Sarah 👋</p>
+                  <p className="text-gray-300 text-xs">We noticed you haven't booked with us in a while. Come back and get 20% off your next service.</p>
+                </div>
+                <div className="text-center">
+                  <div className="inline-block bg-violet-600 text-white text-xs px-5 py-2 rounded-full">Claim My 20% Off</div>
+                </div>
+              </div>
+            </div>
+            <div className="flex gap-3 mt-3">
+              <div className="bg-white rounded-xl p-3 border border-gray-100 flex-1 text-center">
+                <p className="text-base font-bold text-gray-900">42%</p>
+                <p className="text-[10px] text-gray-400">Open rate</p>
+              </div>
+              <div className="bg-white rounded-xl p-3 border border-gray-100 flex-1 text-center">
+                <p className="text-base font-bold text-gray-900">18%</p>
+                <p className="text-[10px] text-gray-400">Click rate</p>
+              </div>
+              <div className="bg-white rounded-xl p-3 border border-gray-100 flex-1 text-center">
+                <p className="text-base font-bold text-gray-900">$3.2k</p>
+                <p className="text-[10px] text-gray-400">Revenue</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
+}
+
 function BehaviorAnalysisMockup() {
   const [activeStep, setActiveStep] = useState(0);
 
@@ -592,112 +797,11 @@ export default function Ecommerce() {
             </Button>
           </div>
 
-          {/* Product capability icons */}
-          <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-3 mb-16">
-            {[
-              { label: "Market Research", color: "bg-violet-100 text-violet-700 border-violet-200" },
-              { label: "Website Builder", color: "bg-blue-100 text-blue-700 border-blue-200" },
-              { label: "Logo Design", color: "bg-orange-100 text-orange-700 border-orange-200" },
-              { label: "Lead Generation", color: "bg-emerald-100 text-emerald-700 border-emerald-200" },
-              { label: "AI Chat", color: "bg-pink-100 text-pink-700 border-pink-200" },
-              { label: "SEO Tools", color: "bg-yellow-100 text-yellow-700 border-yellow-200" },
-              { label: "Email Marketing", color: "bg-red-100 text-red-700 border-red-200" },
-              { label: "Analytics", color: "bg-cyan-100 text-cyan-700 border-cyan-200" },
-              { label: "Invoicing", color: "bg-indigo-100 text-indigo-700 border-indigo-200" },
-            ].map((item) => (
-              <span
-                key={item.label}
-                className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border ${item.color}`}
-              >
-                {item.label}
-              </span>
-            ))}
-          </div>
         </div>
 
-        {/* Product UI mockup — floating window rising from bottom */}
-        <div className="max-w-4xl mx-auto overflow-hidden" style={{ height: '260px' }}>
-          <div className="rounded-2xl shadow-[0_8px_60px_rgba(0,0,0,0.15)] border border-gray-200 bg-white overflow-hidden">
-            {/* Window chrome */}
-            <div className="px-4 py-3 flex items-center gap-3 border-b border-gray-100 bg-white">
-              <div className="flex gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-                <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
-                <div className="w-3 h-3 rounded-full bg-[#28c840]" />
-              </div>
-              <div className="flex-1 flex justify-center">
-                <span className="text-sm font-medium text-gray-600">Grunt AI — Dashboard</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-gray-400 bg-gray-100 rounded-full px-3 py-1">✦ AI</span>
-                <span className="text-xs text-gray-400 bg-gray-100 rounded-full px-3 py-1">Search</span>
-              </div>
-            </div>
-
-            {/* App content */}
-            <div className="flex" style={{ height: '400px' }}>
-              {/* Sidebar */}
-              <div className="w-48 border-r border-gray-100 p-4 bg-gray-50 flex-shrink-0">
-                <div className="space-y-1">
-                  {[
-                    { icon: "⚡", label: "Overview", active: true },
-                    { icon: "🔍", label: "Market Research" },
-                    { icon: "🌐", label: "Website Builder" },
-                    { icon: "💬", label: "AI Sales Chat" },
-                    { icon: "📈", label: "Analytics" },
-                    { icon: "✉️", label: "Email Marketing" },
-                    { icon: "🧾", label: "Invoicing" },
-                  ].map((item) => (
-                    <div
-                      key={item.label}
-                      className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs cursor-default ${
-                        item.active
-                          ? "bg-gray-900 text-white"
-                          : "text-gray-500 hover:bg-gray-100"
-                      }`}
-                    >
-                      <span>{item.icon}</span>
-                      <span>{item.label}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Main area */}
-              <div className="flex-1 p-5 overflow-hidden">
-                <div className="grid grid-cols-3 gap-3 mb-4">
-                  {[
-                    { label: "Monthly Revenue", value: "$12,480", change: "+18%" },
-                    { label: "Active Leads", value: "342", change: "+24%" },
-                    { label: "Conversion Rate", value: "6.4%", change: "+2.1%" },
-                  ].map((stat) => (
-                    <div key={stat.label} className="bg-gray-50 rounded-xl p-3 border border-gray-100">
-                      <p className="text-xs text-gray-400 mb-1">{stat.label}</p>
-                      <p className="text-lg font-semibold text-gray-900">{stat.value}</p>
-                      <p className="text-xs text-emerald-600 font-medium">{stat.change}</p>
-                    </div>
-                  ))}
-                </div>
-
-                {/* AI Chat preview */}
-                <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
-                  <p className="text-xs text-gray-400 mb-3">AI Assistant</p>
-                  <div className="space-y-2">
-                    <div className="flex justify-start">
-                      <div className="bg-blue-500 text-white text-xs rounded-2xl rounded-tl-sm px-3 py-2 max-w-[60%]">
-                        How can I grow my revenue this month?
-                      </div>
-                    </div>
-                    <div className="flex justify-end">
-                      <div className="bg-white border border-gray-200 text-gray-700 text-xs rounded-2xl rounded-tr-sm px-3 py-2 max-w-[70%]">
-                        Based on your data, focusing on email re-engagement could add ~$2,400 this month.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        {/* Product UI mockup — tabbed window rising from bottom */}
+        <div className="max-w-4xl mx-auto overflow-hidden" style={{ height: '320px' }}>
+          <HeroDashboardMockup />
         </div>
       </section>
 
