@@ -10,11 +10,11 @@ function HeroDashboardMockup() {
   const [activeTab, setActiveTab] = useState("business-idea");
 
   const tabs = [
-    { id: "business-idea", label: "I need a Business Idea" },
-    { id: "logo-website", label: "I need a Logo & Website" },
-    { id: "ai-chat", label: "I need an AI Sales Chat" },
-    { id: "more-customers", label: "I need More Customers" },
-    { id: "top-products", label: "I need Top Selling Products" },
+    { id: "business-idea", label: "a Business Idea" },
+    { id: "logo-website", label: "a Logo & Website" },
+    { id: "ai-chat", label: "an AI Sales Chat" },
+    { id: "more-customers", label: "More Customers" },
+    { id: "top-products", label: "Top Selling Products" },
   ];
 
   return (
@@ -26,21 +26,24 @@ function HeroDashboardMockup() {
           <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
           <div className="w-3 h-3 rounded-full bg-[#28c840]" />
         </div>
-        {/* Tabs */}
-        <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
-                activeTab === tab.id
-                  ? "bg-gray-900 text-white"
-                  : "text-gray-500 hover:bg-gray-100"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        {/* I need... + Tabs */}
+        <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
+          <span className="text-sm font-semibold text-gray-900 whitespace-nowrap flex-shrink-0">I need...</span>
+          <div className="flex items-center gap-1">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
+                  activeTab === tab.id
+                    ? "bg-gray-900 text-white"
+                    : "text-gray-500 hover:bg-gray-100"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
