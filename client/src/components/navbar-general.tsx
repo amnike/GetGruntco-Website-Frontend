@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronRight, ChevronDown, Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState, useEffect, useRef } from "react";
-import brandMark from "@assets/grunt-en-badge-shadow-horizontal_1774278306562.png";
+import brandMark from "@assets/grunt-en-badge-horizontal_1774278389558.png";
 
 interface NavbarProps {
   onScrollToDemo?: () => void;
