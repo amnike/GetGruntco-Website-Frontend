@@ -10,11 +10,11 @@ function HeroDashboardMockup() {
   const [activeTab, setActiveTab] = useState("business-idea");
 
   const tabs = [
-    { id: "business-idea", label: "Business Idea" },
-    { id: "logo-website", label: "Logo & Website For My Store" },
-    { id: "ai-chat", label: "AI Sales Chat" },
-    { id: "more-customers", label: "More Customers" },
-    { id: "top-products", label: "Find Top Selling Products" },
+    { id: "business-idea", label: "I need a Business Idea" },
+    { id: "logo-website", label: "I need a Logo & Website" },
+    { id: "ai-chat", label: "I need an AI Sales Chat" },
+    { id: "more-customers", label: "I need More Customers" },
+    { id: "top-products", label: "I need Top Selling Products" },
   ];
 
   return (
