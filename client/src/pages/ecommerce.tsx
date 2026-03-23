@@ -1100,71 +1100,85 @@ export default function Ecommerce() {
               </div>
             </div>
 
-            {/* Brand palette mockup */}
+            {/* Build An App UI mockup */}
             <div className="lg:order-1 min-w-0 overflow-hidden">
-              <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
-                {/* Header */}
-                <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded bg-violet-600 flex items-center justify-center">
-                      <span className="text-white text-xs font-bold">B</span>
+              <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden flex" style={{ minHeight: 360 }}>
+                {/* Sidebar */}
+                <div className="w-36 flex-shrink-0 border-r border-gray-100 bg-gray-50 py-4 px-3 flex flex-col gap-1">
+                  <div className="flex items-center gap-1.5 mb-3">
+                    <div className="w-5 h-5 rounded-full bg-orange-400 flex items-center justify-center">
+                      <span className="text-white text-[8px] font-bold">G</span>
                     </div>
-                    <span className="text-gray-800 text-sm font-semibold">BrewBox</span>
+                    <span className="text-gray-800 text-[11px] font-bold">grunt</span>
                   </div>
-                  <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-medium">✓ Brand ready</span>
+                  <p className="text-[9px] text-gray-400 uppercase tracking-wider mb-1">Navigation</p>
+                  {["Home", "View Reports", "Emission Coverage"].map((item) => (
+                    <div key={item} className="text-[10px] text-gray-500 py-0.5 px-1.5 rounded flex items-center gap-1">
+                      <div className="w-2 h-2 rounded-sm bg-gray-300"></div>
+                      {item}
+                    </div>
+                  ))}
+                  <p className="text-[9px] text-gray-400 uppercase tracking-wider mt-2 mb-1">Services</p>
+                  {["Start Your Business", "Market Research"].map((item) => (
+                    <div key={item} className="text-[10px] text-gray-500 py-0.5 px-1.5 rounded flex items-center gap-1">
+                      <div className="w-2 h-2 rounded-sm bg-gray-300"></div>
+                      {item}
+                    </div>
+                  ))}
+                  <div className="text-[10px] text-violet-700 font-semibold bg-violet-50 py-0.5 px-1.5 rounded flex items-center gap-1">
+                    <div className="w-2 h-2 rounded-sm bg-violet-400"></div>
+                    Build An App
+                  </div>
+                  <p className="text-[9px] text-gray-400 uppercase tracking-wider mt-2 mb-1">My Website</p>
+                  {["Your Website Activity", "Website Diagnosis"].map((item) => (
+                    <div key={item} className="text-[10px] text-gray-500 py-0.5 px-1.5 rounded flex items-center gap-1">
+                      <div className="w-2 h-2 rounded-sm bg-gray-300"></div>
+                      {item}
+                    </div>
+                  ))}
                 </div>
 
-                {/* Brand palette */}
-                <div className="px-6 py-5 space-y-4">
-                  <div>
-                    <p className="text-xs text-gray-400 uppercase tracking-wider mb-3">Brand palette</p>
-                    <div className="flex gap-2">
+                {/* Main content */}
+                <div className="flex-1 px-5 py-5 flex flex-col items-center text-center">
+                  {/* Badge */}
+                  <div className="inline-flex items-center gap-1.5 bg-violet-50 border border-violet-200 text-violet-700 text-[10px] font-medium px-3 py-1 rounded-full mb-3">
+                    <span>⚡</span> AI-generated in ~90 minutes
+                  </div>
+
+                  <h3 className="font-bold text-gray-900 text-lg leading-tight mb-1">Apps You Can Build</h3>
+                  <p className="text-gray-500 text-[11px] mb-4">Describe what your business needs. AI builds it for you.</p>
+
+                  {/* Input */}
+                  <div className="w-full mb-3">
+                    <p className="text-gray-700 text-[11px] font-medium mb-1.5">I want to build an app that</p>
+                    <div className="w-full border-b-2 border-violet-400 pb-1">
+                      <span className="text-gray-400 text-[11px]">lets my bakery take custo</span>
+                      <span className="inline-block w-0.5 h-3 bg-violet-500 animate-pulse align-middle"></span>
+                    </div>
+                  </div>
+
+                  <div className="w-full bg-violet-600 text-white text-[11px] font-semibold py-2 px-4 rounded-lg flex items-center justify-center gap-1 mb-4">
+                    Next — Add Details →
+                  </div>
+
+                  {/* App cards */}
+                  <div className="w-full text-left">
+                    <p className="text-[10px] font-semibold text-gray-700 mb-0.5">Apps You Can Build</p>
+                    <p className="text-[9px] text-gray-400 mb-2">Click any to get started</p>
+                    <div className="grid grid-cols-3 gap-2">
                       {[
-                        { hex: "#1e0a3c", name: "Midnight" },
-                        { hex: "#7c3aed", name: "Violet" },
-                        { hex: "#c4b5fd", name: "Lavender" },
-                        { hex: "#f5f3ff", name: "Soft" },
-                        { hex: "#ffffff", name: "White" },
-                      ].map((c) => (
-                        <div key={c.hex} className="flex-1 text-center">
-                          <div className="h-10 rounded-lg border border-gray-100 mb-1" style={{ backgroundColor: c.hex }}></div>
-                          <p className="text-[10px] text-gray-400">{c.name}</p>
+                        { icon: "☕", label: "Loyalty Rewards", desc: "Coffee shop stamp card — customers earn points & redeem rewards", bg: "bg-orange-50" },
+                        { icon: "✂️", label: "Salon Waitlist", desc: "Walk-in queue manager — customers join the line from their phone", bg: "bg-pink-50" },
+                        { icon: "📍", label: "Live Tracker", desc: "Food truck GPS — show customers your real-time location", bg: "bg-emerald-50" },
+                      ].map((app) => (
+                        <div key={app.label} className={`${app.bg} rounded-lg p-2`}>
+                          <div className="text-base mb-1">{app.icon}</div>
+                          <p className="text-[10px] font-semibold text-gray-800 leading-tight mb-0.5">{app.label}</p>
+                          <p className="text-[9px] text-gray-500 leading-tight">{app.desc}</p>
                         </div>
                       ))}
                     </div>
                   </div>
-
-                  {/* Typography */}
-                  <div>
-                    <p className="text-xs text-gray-400 uppercase tracking-wider mb-2">Typography</p>
-                    <div className="flex gap-3">
-                      <div className="flex-1 bg-gray-50 rounded-lg p-3">
-                        <p className="text-[10px] text-gray-400 mb-1">Heading</p>
-                        <p className="font-serif text-gray-900 text-sm font-semibold">Playfair Display</p>
-                      </div>
-                      <div className="flex-1 bg-gray-50 rounded-lg p-3">
-                        <p className="text-[10px] text-gray-400 mb-1">Body</p>
-                        <p className="text-gray-900 text-sm">Inter</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Logo preview */}
-                  <div>
-                    <p className="text-xs text-gray-400 uppercase tracking-wider mb-2">Logo</p>
-                    <div className="bg-gray-50 rounded-lg p-4 flex items-center justify-center">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-violet-600 flex items-center justify-center">
-                          <span className="text-white text-sm font-bold">B</span>
-                        </div>
-                        <span className="font-serif text-gray-900 text-lg font-semibold">BrewBox</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="px-6 py-3 bg-gray-50 border-t border-gray-100">
-                  <p className="text-xs text-gray-400">Generated by Grunt AI · <span className="text-primary font-medium">Ready to export</span></p>
                 </div>
               </div>
             </div>
