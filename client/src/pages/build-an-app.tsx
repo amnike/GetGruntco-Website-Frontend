@@ -189,9 +189,34 @@ export default function BuildAnApp() {
               Build An App
             </div>
           </div>
-          <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+          <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-10">
             Design a website + app
-            <span className="block">for less than $5</span>
+            <span className="block relative text-orange-500 pb-4">
+              for less than $5
+              <svg
+                aria-hidden="true"
+                className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[260px] md:w-[360px] lg:w-[440px]"
+                viewBox="0 0 440 18"
+                fill="none"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M4 10 C30 5, 60 13, 90 8 C120 3, 150 12, 180 7 C210 2, 240 11, 270 7 C300 3, 330 12, 360 8 C390 4, 420 11, 436 8"
+                  stroke="#f97316"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M4 13 C35 10, 65 15, 95 11 C125 7, 155 14, 185 10 C215 6, 245 14, 275 10 C305 6, 335 14, 365 10 C395 6, 425 13, 436 11"
+                  stroke="#f97316"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  opacity="0.35"
+                />
+              </svg>
+            </span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
             Describe what your business needs. Grunt builds the app in under 90 minutes — no code, no developers, no waiting.
