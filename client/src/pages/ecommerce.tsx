@@ -80,17 +80,15 @@ function HeroDashboardMockup() {
       </div>
 
       {/* Tab content */}
-      <div className="p-5 bg-gray-50 overflow-visible" style={{ minHeight: '260px' }}>
+      <div className={`overflow-visible ${activeTab === "business-idea" ? "" : "p-5 bg-gray-50"}`} style={{ minHeight: '260px' }}>
 
         {/* Business Idea */}
         {activeTab === "business-idea" && (
-          <div className="-m-5 -mb-0 overflow-visible">
-            <img
-              src={studioScreenshot}
-              alt="Grunt Studio dashboard"
-              className="w-full object-top block"
-            />
-          </div>
+          <img
+            src={studioScreenshot}
+            alt="Grunt Studio dashboard"
+            className="w-full block"
+          />
         )}
 
         {/* Logo & Website */}
