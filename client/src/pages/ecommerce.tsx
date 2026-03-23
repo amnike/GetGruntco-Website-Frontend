@@ -854,15 +854,15 @@ export default function Ecommerce() {
               <div className="space-y-3">
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2"></div>
-                  <p className="text-gray-600 text-sm">Live data from 6 platforms scanned simultaneously</p>
+                  <p className="text-gray-600 text-sm">Find what's selling right now</p>
                 </div>
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2"></div>
-                  <p className="text-gray-600 text-sm">See stores already selling it, their prices, and your margin</p>
+                  <p className="text-gray-600 text-sm">Know your margins before you begin</p>
                 </div>
                 <div className="flex gap-3">
                   <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2"></div>
-                  <p className="text-gray-600 text-sm">Trend direction — rising, stable, or fading</p>
+                  <p className="text-gray-600 text-sm">Search any market, any niche</p>
                 </div>
               </div>
               <Button
