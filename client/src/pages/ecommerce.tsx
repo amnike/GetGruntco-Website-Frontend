@@ -552,40 +552,66 @@ export default function Ecommerce() {
       {/* Hero Section */}
       <section className="pt-32 pb-16 px-8">
         <div className="max-w-4xl mx-auto text-center">
+          {/* Social proof badge */}
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-1.5 shadow-sm">
+              <div className="flex">
+                {[...Array(5)].map((_, i) => (
+                  <svg key={i} className="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                ))}
+              </div>
+              <span className="text-xs font-semibold text-gray-700">4.9</span>
+              <span className="text-gray-300">·</span>
+              <span className="text-xs text-gray-500">10,000+ businesses launched</span>
+            </div>
+          </div>
+
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
             Start & Grow
             <span className="block text-gray-400 italic">Your Business</span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
             Grunt is an AI-powered platform designed to help you find an idea, start, build, and grow your business all in one place.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
             <Button 
               size="lg" 
               onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             >
-              Fix My Store
+              Get Started Free
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
             <Button 
               size="lg" 
               variant="outline"
-              onClick={() => window.location.href = '/how-it-works'}
+              onClick={() => window.location.href = 'https://calendly.com/nick-getgrunt/schedule-demo'}
               className="border-gray-300 text-gray-700 rounded-full px-8 bg-white"
             >
-              See it in action
+              Book a Demo
             </Button>
           </div>
-          
-          <div className="pt-6 border-t border-gray-200">
-            <p className="text-xs uppercase tracking-wider text-gray-400 mb-4">Works with your existing stack</p>
-            <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10 opacity-60">
-              <span className="text-gray-500 font-medium">Shopify</span>
-              <span className="text-gray-500 font-medium">WooCommerce</span>
-              <span className="text-gray-500 font-medium">BigCommerce</span>
-              <span className="text-gray-500 font-medium">Magento</span>
-            </div>
+
+          {/* Product capability icons */}
+          <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-3">
+            {[
+              { label: "Market Research", color: "bg-violet-100 text-violet-700 border-violet-200" },
+              { label: "Website Builder", color: "bg-blue-100 text-blue-700 border-blue-200" },
+              { label: "Logo Design", color: "bg-orange-100 text-orange-700 border-orange-200" },
+              { label: "Lead Generation", color: "bg-emerald-100 text-emerald-700 border-emerald-200" },
+              { label: "AI Chat", color: "bg-pink-100 text-pink-700 border-pink-200" },
+              { label: "SEO Tools", color: "bg-yellow-100 text-yellow-700 border-yellow-200" },
+              { label: "Email Marketing", color: "bg-red-100 text-red-700 border-red-200" },
+              { label: "Analytics", color: "bg-cyan-100 text-cyan-700 border-cyan-200" },
+              { label: "Invoicing", color: "bg-indigo-100 text-indigo-700 border-indigo-200" },
+            ].map((item) => (
+              <span
+                key={item.label}
+                className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border ${item.color}`}
+              >
+                {item.label}
+              </span>
+            ))}
           </div>
         </div>
       </section>
