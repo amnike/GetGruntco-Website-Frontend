@@ -749,6 +749,21 @@ const HOME_BRANDS = [
 
 export default function Ecommerce() {
   const [hoveredHomeBrand, setHoveredHomeBrand] = useState<typeof HOME_BRANDS[0] | null>(null);
+  const brandSectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent | TouchEvent) => {
+      if (brandSectionRef.current && !brandSectionRef.current.contains(e.target as Node)) {
+        setHoveredHomeBrand(null);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("touchstart", handleOutsideClick);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("touchstart", handleOutsideClick);
+    };
+  }, []);
 
   useSEO({
     title: "Grunt — AI Super App to Start & Grow Your Business",
@@ -846,6 +861,7 @@ export default function Ecommerce() {
 
       {/* Brand logo marquee strip */}
       <section
+        ref={brandSectionRef}
         className="bg-white"
         style={{ borderTop: "1px solid #e5e7eb", borderBottom: "1px solid #e5e7eb" }}
         onMouseLeave={() => setHoveredHomeBrand(null)}
@@ -876,6 +892,7 @@ export default function Ecommerce() {
                   className="flex-shrink-0 mx-10 flex items-center justify-center focus:outline-none"
                   style={{ height: 44 }}
                   onMouseEnter={() => setHoveredHomeBrand(brand)}
+                  onClick={() => setHoveredHomeBrand(hoveredHomeBrand?.name === brand.name ? null : brand)}
                 >
                   <img
                     src={brand.logo}
