@@ -142,11 +142,11 @@ export default function GetLogoWebsite() {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-28 pb-16 px-4 sm:px-8">
+      <section className="pt-28 pb-0 px-4 sm:px-8 overflow-hidden">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-1.5 rounded-full text-xs font-semibold mb-6">
-            <CheckCircle2 className="w-3.5 h-3.5" />
-            100% free — no credit card required
+          <div className="inline-flex items-center gap-2 bg-gray-900 text-white px-4 py-1.5 rounded-full text-xs font-semibold mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            +10,000 websites launched
           </div>
           <h1 className="font-bold tracking-tight text-5xl md:text-6xl lg:text-7xl text-gray-900 leading-tight mb-6">
             Get a logo &amp; website
@@ -171,6 +171,39 @@ export default function GetLogoWebsite() {
             </Button>
           </div>
           <p className="text-sm text-gray-400 mt-4">Ready in 30 seconds · No designer needed · No hosting costs</p>
+        </div>
+
+        {/* Fading logo wall */}
+        <div className="relative mt-14 max-w-3xl mx-auto" style={{ height: 200 }}>
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+            {[
+              { name: "Bloom Bakery", icon: "🌸", color: "#f97316" },
+              { name: "Nova Studio", icon: "⚡", color: "#6366f1" },
+              { name: "Peak Fitness", icon: "🏔️", color: "#10b981" },
+              { name: "Luna Spa", icon: "🌙", color: "#8b5cf6" },
+              { name: "Bolt Delivery", icon: "🚀", color: "#3b82f6" },
+              { name: "Sage Kitchen", icon: "🌿", color: "#22c55e" },
+              { name: "Flint Co.", icon: "🔥", color: "#ef4444" },
+              { name: "Drift Agency", icon: "🌊", color: "#0ea5e9" },
+              { name: "Oak & Stone", icon: "🪨", color: "#78716c" },
+              { name: "Zest Market", icon: "🍋", color: "#eab308" },
+              { name: "Neon Labs", icon: "💡", color: "#a855f7" },
+              { name: "Cedar Homes", icon: "🏡", color: "#f59e0b" },
+            ].map((brand, i) => (
+              <div
+                key={i}
+                className="bg-white border border-gray-100 rounded-xl px-3 py-2.5 flex items-center gap-2 shadow-sm"
+              >
+                <span className="text-lg">{brand.icon}</span>
+                <span className="font-bold text-xs truncate" style={{ color: brand.color }}>{brand.name}</span>
+              </div>
+            ))}
+          </div>
+          {/* Fade to background */}
+          <div
+            className="absolute inset-x-0 bottom-0 h-28 pointer-events-none"
+            style={{ background: "linear-gradient(to bottom, transparent, #f8f6f1)" }}
+          />
         </div>
       </section>
 
