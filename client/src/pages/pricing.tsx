@@ -29,21 +29,21 @@ type CellValue = string | boolean;
 function CompareGroup({ label }: { label: string }) {
   return (
     <tr className="bg-gray-50 border-t border-b border-gray-100">
-      <td colSpan={4} className="px-6 py-2.5 text-[10px] font-mono text-gray-400 uppercase tracking-widest font-semibold">{label}</td>
+      <td colSpan={4} className="px-3 sm:px-6 py-2 sm:py-2.5 text-[9px] sm:text-[10px] font-mono text-gray-400 uppercase tracking-widest font-semibold">{label}</td>
     </tr>
   );
 }
 
 function CompareCell({ value, highlight }: { value: CellValue; highlight?: boolean }) {
-  if (value === true) return <td className={`px-4 py-3.5 text-center ${highlight ? "bg-emerald-50" : ""}`}><CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" /></td>;
-  if (value === false) return <td className={`px-4 py-3.5 text-center text-gray-300 ${highlight ? "bg-emerald-50" : ""}`}>—</td>;
-  return <td className={`px-4 py-3.5 text-center text-sm text-gray-700 ${highlight ? "bg-emerald-50 font-medium text-emerald-800" : ""}`}>{value}</td>;
+  if (value === true) return <td className={`px-2 sm:px-4 py-3 sm:py-3.5 text-center ${highlight ? "bg-emerald-50" : ""}`}><CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-500 mx-auto" /></td>;
+  if (value === false) return <td className={`px-2 sm:px-4 py-3 sm:py-3.5 text-center text-gray-300 ${highlight ? "bg-emerald-50" : ""}`}>—</td>;
+  return <td className={`px-2 sm:px-4 py-3 sm:py-3.5 text-center text-xs sm:text-sm text-gray-700 ${highlight ? "bg-emerald-50 font-medium text-emerald-800" : ""}`}>{value}</td>;
 }
 
 function CompareRow({ feature, free, pro, max }: { feature: string; free: CellValue; pro: CellValue; max: CellValue; highlight?: boolean }) {
   return (
     <tr className="border-t border-gray-50 hover:bg-gray-50/50 transition-colors">
-      <td className="px-6 py-3.5 text-sm text-gray-600">{feature}</td>
+      <td className="px-3 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm text-gray-600">{feature}</td>
       <CompareCell value={free} />
       <CompareCell value={pro} highlight />
       <CompareCell value={max} />
@@ -206,14 +206,15 @@ export default function Pricing() {
             <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900">Everything, side by side</h2>
           </div>
 
-          <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-            <table className="w-full text-sm">
+          <div className="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
+            <div className="min-w-[520px] bg-white rounded-2xl border border-gray-200 overflow-hidden">
+            <table className="w-full text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-gray-100">
-                  <th className="text-left px-6 py-4 text-gray-400 font-normal text-xs uppercase tracking-widest w-2/5">Feature</th>
-                  <th className="px-4 py-4 text-center font-semibold text-gray-900 text-base">Free</th>
-                  <th className="px-4 py-4 text-center font-semibold text-emerald-700 text-base bg-emerald-50">Pro <span className="text-xs font-normal text-gray-400 ml-1">$20/mo</span></th>
-                  <th className="px-4 py-4 text-center font-semibold text-gray-900 text-base">Max <span className="text-xs font-normal text-gray-400 ml-1">$99/mo</span></th>
+                  <th className="text-left px-3 sm:px-6 py-3 sm:py-4 text-gray-400 font-normal text-[10px] sm:text-xs uppercase tracking-widest w-2/5">Feature</th>
+                  <th className="px-2 sm:px-4 py-3 sm:py-4 text-center font-semibold text-gray-900 text-sm sm:text-base">Free</th>
+                  <th className="px-2 sm:px-4 py-3 sm:py-4 text-center font-semibold text-emerald-700 text-sm sm:text-base bg-emerald-50">Pro <span className="text-[10px] sm:text-xs font-normal text-gray-400 ml-0.5 sm:ml-1">$20/mo</span></th>
+                  <th className="px-2 sm:px-4 py-3 sm:py-4 text-center font-semibold text-gray-900 text-sm sm:text-base">Max <span className="text-[10px] sm:text-xs font-normal text-gray-400 ml-0.5 sm:ml-1">$99/mo</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -255,6 +256,7 @@ export default function Pricing() {
                 <CompareRow feature="Support type" free="Community" pro="Email" max="Priority" highlight />
               </tbody>
             </table>
+          </div>
           </div>
         </div>
       </section>
