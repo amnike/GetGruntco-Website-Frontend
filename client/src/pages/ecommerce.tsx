@@ -11,7 +11,7 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { MarketResearchAnimation } from "@/components/market-research-animation";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
-import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, Shield, Lock, Mail, MessageSquare, FileText, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, Shield, Lock, Mail, MessageSquare, FileText, ShieldCheck, Star } from "lucide-react";
 import { SiShopify, SiWoo, SiMagento, SiBigcommerce, SiSquarespace, SiWordpress, SiWhatsapp, SiMeta, SiInstagram, SiFacebook, SiTiktok, SiGoogle } from "react-icons/si";
 import { useState, useEffect, useRef } from "react";
 
@@ -163,26 +163,6 @@ function SessionReplayWithReportMockup() {
           <div className="space-y-1.5 mb-3">
             <div className="h-1.5 bg-gray-100 rounded-full w-full"></div>
             <div className="h-1.5 bg-gray-100 rounded-full w-5/6"></div>
-          </div>
-          {/* Curious prompt */}
-          <div className="absolute bottom-3 left-3 right-3">
-            <div className="rounded-lg relative">
-              <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 3 }}>
-                <rect x="1" y="1" rx="8" ry="8" fill="none" stroke="#374151" strokeWidth="2" strokeDasharray="8 6" className="animate-dash-flow" style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)' }} />
-              </svg>
-              <div className="bg-white rounded-lg p-2.5 relative" style={{ zIndex: 2 }}>
-                <div className="flex items-start gap-2">
-                  <div className="w-4 h-4 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Sparkles className="w-2 h-2 text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-[10px] text-gray-700 mb-1.5">Curious — what would make this a yes?</p>
-                    <div className="text-[9px] px-2 py-1 rounded border bg-gray-900 text-white border-gray-900 mb-1 animate-scale-pulse origin-center">Not sure the price is worth it</div>
-                    <div className="text-[9px] px-2 py-1 rounded border bg-white border-gray-200 text-gray-500">Want more reviews first</div>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
