@@ -232,7 +232,8 @@ export default function GetLogoWebsite() {
         </div>
 
         {/* Logo marquee strip */}
-        <div className="relative mt-12 overflow-hidden">
+        <p className="text-xs text-gray-400 text-center mt-12 mb-4 uppercase tracking-widest font-medium">Over 10,000 brands launched</p>
+        <div className="relative overflow-hidden">
           {/* Left fade */}
           <div className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, #f8f6f1, transparent)" }} />
           {/* Right fade */}
