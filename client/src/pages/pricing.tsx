@@ -173,9 +173,9 @@ export default function Pricing() {
                   Go Max
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
-                <div className="flex items-center gap-2 bg-white/8 border border-white/15 rounded-lg px-3 py-2 mb-3">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
-                  <span className="text-xs font-semibold text-white/80">Everything in Pro — plus all of this:</span>
+                <div className="flex items-center gap-2 bg-amber-400 rounded-lg px-3 py-2 mb-3">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-gray-900 flex-shrink-0" />
+                  <span className="text-xs font-bold text-gray-900">Everything in Pro — plus all of this:</span>
                 </div>
                 <div>
                   <ProductRow dark product="Build An App" detail="A real mobile app for your business — iOS & Android" tooltip="We build it for you. Your brand, your store, on both app stores. No code needed, no agency required." />
