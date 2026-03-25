@@ -10,57 +10,74 @@ interface NavbarProps {
   onScrollToIntegrations?: () => void;
 }
 
-const productLeftItems = [
-  { id: "how-it-works", label: "Increase Your Sales", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
-  { id: "studio", label: "Start or Grow Business", href: "/studio", desc: "Build an entire business from one prompt" },
-  { id: "sales-assistant", label: "Sales & Marketing Assistant", href: "/researcher", desc: "AI that talks to visitors to bring feedback and help sell your product 24/7" },
-  { id: "whatsapp-sales", label: "WhatsApp Sales", href: "/product/sales", desc: "Close deals and follow up with customers on WhatsApp — automatically" },
-  { id: "physical-stores", label: "For Physical Stores", href: "/researcher/enterprise", desc: "Deploy Grunt in your storefront to understand customers and increase sales" },
+type PanelItem = { href: string; label: string; desc: string; external?: boolean };
+type LeftItem = { id: string; label: string; href: string; desc: string };
+
+const startBusinessItems: LeftItem[] = [
+  { id: "start-new", label: "Start New Business", href: "/studio", desc: "Get a logo, website, and growth plan — from one prompt" },
+  { id: "sb-market-research", label: "Market Research", href: "/market-research", desc: "Find trending products with real margins before anyone else" },
+  { id: "sb-build-app", label: "Build An App", href: "/build-an-app", desc: "Design a website + app for less than $20" },
+  { id: "sb-logo-website", label: "Get Logo Or Website", href: "/studio", desc: "Generate your brand, logo, and website in seconds" },
 ];
 
-const rightPanels: Record<string, { href: string; label: string; desc: string; external?: boolean }[]> = {
-  "how-it-works": [
-    { href: "/why-grunt", label: "Why Grunt", desc: "Why businesses choose Grunt over everything else" },
-    { href: "/compare/hotjar-clarity", label: "Grunt vs Hotjar vs Clarity", desc: "See how Grunt compares to heatmap tools" },
-    { href: "https://app.getgrunt.co/sign-up", label: "Try Grunt AI", desc: "Get started for free — no credit card required", external: true },
-  ],
-  "studio": [
-    { href: "/studio", label: "Start New Business", desc: "See how Grunt builds your entire business from a single prompt" },
-    { href: "/market-research", label: "Market Research", desc: "Find trending products with real margins before anyone else" },
-    { href: "/build-an-app", label: "Build An App", desc: "Design a website + app for less than $20" },
+const startBusinessPanels: Record<string, PanelItem[]> = {
+  "start-new": [
     { href: "/the-difference", label: "The Difference", desc: "ChatGPT gives advice. Grunt gets it done." },
     { href: "https://app.getgrunt.co/sign-up", label: "Try Studio Free", desc: "Get started for free — no credit card required", external: true },
   ],
-  "sales-assistant": [
-    { href: "/researcher", label: "How It Works", desc: "See how the Sales & Marketing Assistant helps you sell more" },
-    { href: "/sales/how-it-works", label: "Sell Products 24/7", desc: "Let Grunt sell for you around the clock" },
-    { href: "/case-study/frank-body", label: "See Example", desc: "Real results from Frank Body's online store" },
-    { href: "https://app.getgrunt.co/sign-up", label: "Try It Free", desc: "Get started for free — no credit card required", external: true },
-  ],
-  "market-research": [
+  "sb-market-research": [
     { href: "/market-research", label: "How It Works", desc: "See how Market Research finds winning products" },
     { href: "https://app.getgrunt.co/sign-up", label: "Try Market Research", desc: "Get started for free — no credit card required", external: true },
   ],
-  "whatsapp-sales": [
-    { href: "/product/sales", label: "How It Works", desc: "See how WhatsApp Sales closes deals automatically" },
-    { href: "/compare", label: "The Difference", desc: "See how Grunt compares to Zapier, Make.com, and others" },
-    { href: "https://app.getgrunt.co/sign-up", label: "Try WhatsApp Sales Today", desc: "Get started for free — no credit card required", external: true },
+  "sb-build-app": [
+    { href: "/build-an-app", label: "How It Works", desc: "Go from idea to app store in minutes" },
+    { href: "https://app.getgrunt.co/sign-up", label: "Build My App", desc: "Get started for free — no credit card required", external: true },
   ],
-  "physical-stores": [
-    { href: "/researcher/enterprise", label: "Enterprise Solution", desc: "Deploy Grunt in your storefront to understand customers and increase sales" },
+  "sb-logo-website": [
+    { href: "/studio", label: "How It Works", desc: "Generate your full brand with one prompt" },
+    { href: "https://app.getgrunt.co/sign-up", label: "Get Started Free", desc: "No credit card required", external: true },
+  ],
+};
+
+const growBusinessItems: LeftItem[] = [
+  { id: "gb-increase-sales", label: "Increase Your Sales", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
+  { id: "gb-build-app", label: "Build An App", href: "/build-an-app", desc: "A branded app keeps customers coming back" },
+  { id: "gb-sales-assistant", label: "24/7 Sales Assistant", href: "/researcher", desc: "AI that talks to visitors and helps sell your product 24/7" },
+  { id: "gb-whatsapp", label: "WhatsApp Sales", href: "/product/sales", desc: "Close deals and follow up on WhatsApp — automatically" },
+  { id: "gb-stores", label: "For Physical Stores", href: "/researcher/enterprise", desc: "Deploy Grunt in your storefront to understand customers" },
+];
+
+const growBusinessPanels: Record<string, PanelItem[]> = {
+  "gb-increase-sales": [
+    { href: "/why-grunt", label: "Why Grunt", desc: "Why businesses choose Grunt over everything else" },
+    { href: "https://app.getgrunt.co/sign-up", label: "Try It Free", desc: "Get started — no credit card required", external: true },
+  ],
+  "gb-build-app": [
+    { href: "/build-an-app", label: "How It Works", desc: "Custom app with your brand in minutes" },
+    { href: "https://app.getgrunt.co/sign-up", label: "Build My App", desc: "Get started for free — no credit card required", external: true },
+  ],
+  "gb-sales-assistant": [
+    { href: "/researcher", label: "How It Works", desc: "See how the Sales & Marketing Assistant helps you sell more" },
+    { href: "https://app.getgrunt.co/sign-up", label: "Try It Free", desc: "Get started for free — no credit card required", external: true },
+  ],
+  "gb-whatsapp": [
+    { href: "/product/sales", label: "How It Works", desc: "See how WhatsApp Sales closes deals automatically" },
+    { href: "https://app.getgrunt.co/sign-up", label: "Try WhatsApp Sales", desc: "Get started for free — no credit card required", external: true },
+  ],
+  "gb-stores": [
+    { href: "/researcher/enterprise", label: "Enterprise Solution", desc: "Deploy Grunt in your storefront" },
     { href: "https://calendly.com/nick-getgrunt/schedule-demo", label: "Book a Demo", desc: "Talk to our team about your retail needs", external: true },
   ],
 };
 
-
-const agencyLinks = [
+const agencyLinks: PanelItem[] = [
   { href: "/agencies/close-deals", label: "Close Deals", desc: "CRM for WhatsApp — sell your services and close more deals 24/7" },
   { href: "/agencies/whatsapp-sales", label: "WhatsApp Sales", desc: "Build and deploy WhatsApp sales agents for your clients in seconds" },
   { href: "/agencies/whatsapp-marketing", label: "WhatsApp Marketing", desc: "Deploy intelligent WhatsApp marketing for your clients and grow their revenue" },
   { href: "https://calendly.com/nick-getgrunt/schedule-demo", label: "Book a Demo", desc: "Talk to our team about agency partnerships", external: true },
 ];
 
-function DropdownLink({ item, onClose }: { item: { href: string; label: string; desc: string; external?: boolean }; onClose: () => void }) {
+function DropdownLink({ item, onClose }: { item: PanelItem; onClose: () => void }) {
   if (item.external) {
     return (
       <a href={item.href} onClick={onClose} className="block py-2 group" target={item.href.startsWith('https://calendly') ? '_blank' : undefined} rel={item.href.startsWith('https://calendly') ? 'noopener noreferrer' : undefined}>
@@ -77,7 +94,7 @@ function DropdownLink({ item, onClose }: { item: { href: string; label: string; 
   );
 }
 
-function MobileLink({ item, onClose }: { item: { href: string; label: string; desc: string; external?: boolean }; onClose: () => void }) {
+function MobileLink({ item, onClose }: { item: PanelItem; onClose: () => void }) {
   if (item.external) {
     return (
       <a href={item.href} className="block py-2" onClick={onClose} target={item.href.startsWith('https://calendly') ? '_blank' : undefined} rel={item.href.startsWith('https://calendly') ? 'noopener noreferrer' : undefined}>
@@ -94,39 +111,94 @@ function MobileLink({ item, onClose }: { item: { href: string; label: string; de
   );
 }
 
+function TwoColDropdown({
+  isOpen,
+  items,
+  panels,
+  activePanel,
+  setActivePanel,
+  onClose,
+  panelLabel,
+}: {
+  isOpen: boolean;
+  items: LeftItem[];
+  panels: Record<string, PanelItem[]>;
+  activePanel: string;
+  setActivePanel: (id: string) => void;
+  onClose: () => void;
+  panelLabel: string;
+}) {
+  if (!isOpen) return null;
+  return (
+    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[620px]">
+      <div className="grid grid-cols-2 gap-0 divide-x divide-gray-100 p-6">
+        <div className="pr-6">
+          <div className="space-y-0.5">
+            {items.map((item) => (
+              <div
+                key={item.id}
+                onMouseEnter={() => setActivePanel(item.id)}
+                className={`rounded-lg px-3 py-2.5 cursor-pointer transition-colors ${activePanel === item.id ? 'bg-gray-50' : 'hover:bg-gray-50/50'}`}
+              >
+                <Link href={item.href} onClick={onClose} className="block">
+                  <span className={`block text-sm font-semibold transition-colors ${activePanel === item.id ? 'text-primary' : 'text-gray-900'}`}>{item.label}</span>
+                  <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="pl-6">
+          <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">{panelLabel}</span>
+          <div className="mt-3 space-y-1">
+            {(panels[activePanel] ?? []).map((item) => (
+              <DropdownLink key={item.href + item.label} item={item} onClose={onClose} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegrations }: NavbarProps) {
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isMobileProductOpen, setIsMobileProductOpen] = useState(false);
+  const [isMobileStartOpen, setIsMobileStartOpen] = useState(false);
+  const [isMobileGrowOpen, setIsMobileGrowOpen] = useState(false);
   const [isMobileAgenciesOpen, setIsMobileAgenciesOpen] = useState(false);
-  const [mobileActiveSection, setMobileActiveSection] = useState<string>("how-it-works");
 
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const startRef = useRef<HTMLDivElement>(null);
+  const growRef = useRef<HTMLDivElement>(null);
   const agenciesRef = useRef<HTMLDivElement>(null);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const startTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const growTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const agenciesTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [isProductOpen, setIsProductOpen] = useState(false);
+  const [isStartOpen, setIsStartOpen] = useState(false);
+  const [isGrowOpen, setIsGrowOpen] = useState(false);
   const [isAgenciesOpen, setIsAgenciesOpen] = useState(false);
-  const [activePanel, setActivePanel] = useState("how-it-works");
 
-  const openDropdown = () => { if (closeTimer.current) clearTimeout(closeTimer.current); setIsProductOpen(true); };
-  const closeDropdown = () => { closeTimer.current = setTimeout(() => { setIsProductOpen(false); setActivePanel("how-it-works"); }, 150); };
+  const [startPanel, setStartPanel] = useState("start-new");
+  const [growPanel, setGrowPanel] = useState("gb-increase-sales");
+
+  const openStart = () => { if (startTimer.current) clearTimeout(startTimer.current); setIsStartOpen(true); };
+  const closeStart = () => { startTimer.current = setTimeout(() => { setIsStartOpen(false); setStartPanel("start-new"); }, 150); };
+  const openGrow = () => { if (growTimer.current) clearTimeout(growTimer.current); setIsGrowOpen(true); };
+  const closeGrow = () => { growTimer.current = setTimeout(() => { setIsGrowOpen(false); setGrowPanel("gb-increase-sales"); }, 150); };
   const openAgencies = () => { if (agenciesTimer.current) clearTimeout(agenciesTimer.current); setIsAgenciesOpen(true); };
   const closeAgencies = () => { agenciesTimer.current = setTimeout(() => setIsAgenciesOpen(false), 150); };
 
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [isMobileMenuOpen]);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) { setIsProductOpen(false); setActivePanel("how-it-works"); }
+      if (startRef.current && !startRef.current.contains(e.target as Node)) { setIsStartOpen(false); setStartPanel("start-new"); }
+      if (growRef.current && !growRef.current.contains(e.target as Node)) { setIsGrowOpen(false); setGrowPanel("gb-increase-sales"); }
       if (agenciesRef.current && !agenciesRef.current.contains(e.target as Node)) setIsAgenciesOpen(false);
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -146,50 +218,43 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               />
             </Link>
           </div>
-          
+
           <div className="hidden md:flex items-center space-x-6">
-            <div ref={dropdownRef} className="relative" onMouseEnter={openDropdown} onMouseLeave={closeDropdown}>
+            {/* Start Business */}
+            <div ref={startRef} className="relative" onMouseEnter={openStart} onMouseLeave={closeStart}>
               <button className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium">
-                Products
-                <ChevronDown className={`w-4 h-4 transition-transform ${isProductOpen ? 'rotate-180' : ''}`} />
+                Start Business
+                <ChevronDown className={`w-4 h-4 transition-transform ${isStartOpen ? 'rotate-180' : ''}`} />
               </button>
-              {isProductOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[620px]">
-                  <div className="grid grid-cols-2 gap-0 divide-x divide-gray-100 p-6">
-                    <div className="pr-6">
-                      <div className="space-y-0.5">
-                        {productLeftItems.map((item) => (
-                          <div
-                            key={item.id}
-                            onMouseEnter={() => setActivePanel(item.id)}
-                            className={`rounded-lg px-3 py-2.5 cursor-pointer transition-colors ${activePanel === item.id ? 'bg-gray-50' : 'hover:bg-gray-50/50'}`}
-                          >
-                            <Link href={item.href} onClick={() => setIsProductOpen(false)} className="block">
-                              <span className={`block text-sm font-semibold transition-colors ${activePanel === item.id ? 'text-primary' : 'text-gray-900'}`}>{item.label}</span>
-                              <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
-                            </Link>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="pl-6">
-                      <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">
-                        {activePanel === "how-it-works" && "Learn More"}
-                        {activePanel === "studio" && "Start or Grow Business"}
-                        {activePanel === "sales-assistant" && "Sales & Marketing Assistant"}
-                        {activePanel === "physical-stores" && "For Physical Stores"}
-                      </span>
-                      <div className="mt-3 space-y-1">
-                        {rightPanels[activePanel]?.map((item) => (
-                          <DropdownLink key={item.href + item.label} item={item} onClose={() => setIsProductOpen(false)} />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
+              <TwoColDropdown
+                isOpen={isStartOpen}
+                items={startBusinessItems}
+                panels={startBusinessPanels}
+                activePanel={startPanel}
+                setActivePanel={setStartPanel}
+                onClose={() => setIsStartOpen(false)}
+                panelLabel="Start Business"
+              />
             </div>
 
+            {/* Grow Business */}
+            <div ref={growRef} className="relative" onMouseEnter={openGrow} onMouseLeave={closeGrow}>
+              <button className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium">
+                Grow Business
+                <ChevronDown className={`w-4 h-4 transition-transform ${isGrowOpen ? 'rotate-180' : ''}`} />
+              </button>
+              <TwoColDropdown
+                isOpen={isGrowOpen}
+                items={growBusinessItems}
+                panels={growBusinessPanels}
+                activePanel={growPanel}
+                setActivePanel={setGrowPanel}
+                onClose={() => setIsGrowOpen(false)}
+                panelLabel="Grow Business"
+              />
+            </div>
+
+            {/* For Agencies */}
             <div ref={agenciesRef} className="relative" onMouseEnter={openAgencies} onMouseLeave={closeAgencies}>
               <button className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium">
                 For Agencies
@@ -212,17 +277,12 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
               Customer Stories
             </Link>
-
-            <Link href="/tools" className="text-gray-700 hover:text-gray-900 font-medium">
-              Free Tools
-            </Link>
-
           </div>
-          
+
           <div className="flex items-center space-x-2 sm:space-x-4">
-            <Button 
+            <Button
               onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
-              size="sm" 
+              size="sm"
               className="bg-primary hover:bg-primary/90 text-white font-semibold px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl"
             >
               Try FREE
@@ -233,7 +293,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             >
               Login
             </button>
-            
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="md:hidden p-2 text-gray-700 hover:text-gray-900"
@@ -244,132 +303,70 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
         </div>
       </div>
 
+      {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="md:hidden fixed inset-0 top-0 bg-white z-[100] overflow-y-auto">
           <div className="flex justify-between items-center px-4 sm:px-6 py-4 border-b border-gray-100">
-            <div className="flex items-center space-x-2 sm:space-x-3">
-              <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
-                <img
-                  src={brandMark}
-                  alt="Grunt AI"
-                  className="h-10 sm:h-12 w-[180px] sm:w-[220px] object-contain object-left"
-                />
-              </Link>
-            </div>
+            <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
+              <img
+                src={brandMark}
+                alt="Grunt AI"
+                className="h-10 sm:h-12 w-[180px] sm:w-[220px] object-contain object-left"
+              />
+            </Link>
             <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 text-gray-700 hover:text-gray-900">
               <X className="w-6 h-6" />
             </button>
           </div>
 
           <div className="px-6 pt-6 pb-8">
+            {/* Start Business */}
             <div className="border-b border-gray-100">
-              <button onClick={() => setIsMobileProductOpen(!isMobileProductOpen)} className="flex items-center justify-between w-full py-4">
-                <span className="text-2xl font-semibold text-gray-900">Products</span>
-                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileProductOpen ? 'rotate-180' : ''}`} />
+              <button onClick={() => setIsMobileStartOpen(!isMobileStartOpen)} className="flex items-center justify-between w-full py-4">
+                <span className="text-2xl font-semibold text-gray-900">Start Business</span>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileStartOpen ? 'rotate-180' : ''}`} />
               </button>
-              {isMobileProductOpen && (
-                <div className="pb-4 pl-4">
-                  <div>
-                    <button onClick={() => setMobileActiveSection(mobileActiveSection === "how-it-works" ? "" : "how-it-works")} className="flex items-center justify-between w-full py-2">
-                      <span className="text-lg font-medium text-gray-700">Increase Your Sales</span>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "how-it-works" ? 'rotate-180' : ''}`} />
-                    </button>
-                    {mobileActiveSection === "how-it-works" && (
-                      <div className="pl-4 mt-1 space-y-1">
-                        <Link href="/how-it-works" className="block py-2" onClick={() => setIsMobileMenuOpen(false)}>
-                          <span className="text-base font-medium text-gray-700">Overview</span>
-                          <span className="block text-sm text-gray-400 mt-0.5">See how Grunt turns visitors into paying customers</span>
-                        </Link>
-                        {rightPanels["how-it-works"].map((item) => (
-                          <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="mt-1">
-                    <button onClick={() => setMobileActiveSection(mobileActiveSection === "studio" ? "" : "studio")} className="flex items-center justify-between w-full py-2">
-                      <span className="text-lg font-medium text-gray-700">Start or Grow Business</span>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "studio" ? 'rotate-180' : ''}`} />
-                    </button>
-                    {mobileActiveSection === "studio" && (
-                      <div className="pl-4 mt-1 space-y-1">
-                        {rightPanels["studio"].map((item) => (
-                          <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="mt-1">
-                    <button onClick={() => setMobileActiveSection(mobileActiveSection === "sales-assistant" ? "" : "sales-assistant")} className="flex items-center justify-between w-full py-2">
-                      <span className="text-lg font-medium text-gray-700">Sales & Marketing Assistant</span>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "sales-assistant" ? 'rotate-180' : ''}`} />
-                    </button>
-                    {mobileActiveSection === "sales-assistant" && (
-                      <div className="pl-4 mt-1 space-y-1">
-                        {rightPanels["sales-assistant"].map((item) => (
-                          <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="mt-1">
-                    <button onClick={() => setMobileActiveSection(mobileActiveSection === "whatsapp-sales" ? "how-it-works" : "whatsapp-sales")} className="flex items-center justify-between w-full py-2">
-                      <span className="text-lg font-medium text-gray-700">WhatsApp Sales</span>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "whatsapp-sales" ? 'rotate-180' : ''}`} />
-                    </button>
-                    {mobileActiveSection === "whatsapp-sales" && (
-                      <div className="pl-4 mt-1 space-y-1">
-                        {rightPanels["whatsapp-sales"].map((item) => (
-                          <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="mt-1">
-                    <button onClick={() => setMobileActiveSection(mobileActiveSection === "physical-stores" ? "how-it-works" : "physical-stores")} className="flex items-center justify-between w-full py-2">
-                      <span className="text-lg font-medium text-gray-700">For Physical Stores</span>
-                      <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${mobileActiveSection === "physical-stores" ? 'rotate-180' : ''}`} />
-                    </button>
-                    {mobileActiveSection === "physical-stores" && (
-                      <div className="pl-4 mt-1 space-y-1">
-                        {rightPanels["physical-stores"].map((item) => (
-                          <MobileLink key={item.href + item.label} item={item} onClose={() => setIsMobileMenuOpen(false)} />
-                        ))}
-                      </div>
-                    )}
-                  </div>
+              {isMobileStartOpen && (
+                <div className="pb-4 pl-4 space-y-1">
+                  {startBusinessItems.map((item) => (
+                    <MobileLink key={item.id} item={item} onClose={() => setIsMobileMenuOpen(false)} />
+                  ))}
                 </div>
               )}
             </div>
 
+            {/* Grow Business */}
+            <div className="border-b border-gray-100">
+              <button onClick={() => setIsMobileGrowOpen(!isMobileGrowOpen)} className="flex items-center justify-between w-full py-4">
+                <span className="text-2xl font-semibold text-gray-900">Grow Business</span>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileGrowOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {isMobileGrowOpen && (
+                <div className="pb-4 pl-4 space-y-1">
+                  {growBusinessItems.map((item) => (
+                    <MobileLink key={item.id} item={item} onClose={() => setIsMobileMenuOpen(false)} />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* For Agencies */}
             <div className="border-b border-gray-100">
               <button onClick={() => setIsMobileAgenciesOpen(!isMobileAgenciesOpen)} className="flex items-center justify-between w-full py-4">
                 <span className="text-2xl font-semibold text-gray-900">For Agencies</span>
                 <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileAgenciesOpen ? 'rotate-180' : ''}`} />
               </button>
               {isMobileAgenciesOpen && (
-                <div className="pb-4 pl-4">
-                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Agency Tools</span>
-                  <div className="mt-2 space-y-1">
-                    {agencyLinks.map((item) => (
-                      <MobileLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
-                    ))}
-                  </div>
+                <div className="pb-4 pl-4 space-y-1">
+                  {agencyLinks.map((item) => (
+                    <MobileLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
+                  ))}
                 </div>
               )}
             </div>
 
             <Link href="/case-studies" className="flex items-center justify-between py-4 border-b border-gray-100" onClick={() => setIsMobileMenuOpen(false)}>
               <span className="text-2xl font-semibold text-gray-900">Customer Stories</span>
-              <ChevronRight className="w-5 h-5 text-gray-400" />
-            </Link>
-
-            <Link href="/tools" className="flex items-center justify-between py-4 border-b border-gray-100" onClick={() => setIsMobileMenuOpen(false)}>
-              <span className="text-2xl font-semibold text-gray-900">Free Tools</span>
               <ChevronRight className="w-5 h-5 text-gray-400" />
             </Link>
 
@@ -380,7 +377,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               >
                 Login
               </button>
-              <Button 
+              <Button
                 onClick={() => { window.location.href = 'https://app.getgrunt.co/sign-up'; setIsMobileMenuOpen(false); }}
                 className="w-full py-3.5 h-auto text-center font-semibold bg-primary hover:bg-primary/90 text-white rounded-xl"
               >
