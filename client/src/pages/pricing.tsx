@@ -394,7 +394,7 @@ export default function Pricing() {
                 <span className="text-gray-700">·</span>
                 <span>Cancel anytime</span>
                 <span className="text-gray-700">·</span>
-                <span>Your work stays yours</span>
+                <span>No contracts</span>
               </div>
             </div>
           </div>
