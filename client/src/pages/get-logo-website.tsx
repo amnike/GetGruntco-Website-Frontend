@@ -2,7 +2,7 @@ import { useSEO } from "@/hooks/use-seo";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Zap, Globe, Palette, Sparkles, Clock, X, Download, Send } from "lucide-react";
+import { ArrowRight, CheckCircle2, Zap, Globe, Palette, Sparkles, Clock, X, Download } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
 function FadeIn({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -48,8 +48,9 @@ function PromptBox() {
           {typed}
           <span className={`inline-block w-px h-3.5 bg-gray-600 ml-px align-middle ${done ? "opacity-0" : "animate-pulse"}`} />
         </p>
-        <div className={`transition-all duration-500 flex-shrink-0 ${done ? "opacity-100" : "opacity-0"}`}>
-          <div className="bg-gray-900 text-white rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap">
+        <div className="flex-shrink-0">
+          <div className="flex items-center gap-1.5 bg-gray-900 text-white rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap">
+            <Sparkles className="w-3 h-3" />
             Design It
           </div>
         </div>
