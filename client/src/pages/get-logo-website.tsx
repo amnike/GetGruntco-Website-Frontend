@@ -35,6 +35,7 @@ function FadeIn({ children, className = "" }: { children: React.ReactNode; class
 function PromptBox() {
   const [typed, setTyped] = useState("");
   const [done, setDone] = useState(false);
+  const [clicked, setClicked] = useState(false);
   const promptText = "I run a bakery in Toronto that sells bread and pastries";
 
   useEffect(() => {
@@ -44,7 +45,9 @@ function PromptBox() {
       setTyped(promptText.slice(0, i));
       if (i >= promptText.length) {
         clearInterval(interval);
-        setTimeout(() => setDone(true), 400);
+        setTimeout(() => setDone(true), 500);
+        setTimeout(() => setClicked(true), 1600);
+        setTimeout(() => setClicked(false), 1900);
       }
     }, 38);
     return () => clearInterval(interval);
@@ -52,18 +55,48 @@ function PromptBox() {
 
   return (
     <div className="flex justify-center mb-8">
-      <div className="flex items-center gap-2.5 bg-white border border-gray-200 rounded-full px-4 py-2.5 shadow-sm w-full max-w-md">
-        <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
-        <p className="flex-1 text-sm text-gray-700 min-h-[1.1rem] truncate">
-          {typed}
-          <span className={`inline-block w-px h-3.5 bg-gray-600 ml-px align-middle ${done ? "opacity-0" : "animate-pulse"}`} />
-        </p>
-        <div className="flex-shrink-0">
-          <div className="flex items-center gap-1.5 bg-gray-900 text-white rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap">
-            <Sparkles className="w-3 h-3" />
-            Design It
+      <div className="relative w-full max-w-md">
+        <style>{`
+          @keyframes cursor-move {
+            0%   { transform: translate(30px, 40px); opacity: 0; }
+            20%  { opacity: 1; }
+            70%  { transform: translate(0px, 0px); opacity: 1; }
+            100% { transform: translate(0px, 0px); opacity: 1; }
+          }
+          @keyframes cursor-click {
+            0%   { transform: translate(0px, 0px) scale(1); }
+            50%  { transform: translate(0px, 0px) scale(0.82); }
+            100% { transform: translate(0px, 0px) scale(1); }
+          }
+          .cursor-idle  { animation: cursor-move 1s ease-out forwards; }
+          .cursor-click { animation: cursor-click 0.22s ease-in-out forwards; }
+        `}</style>
+
+        <div className="flex items-center gap-2.5 bg-white border border-gray-200 rounded-full px-4 py-2.5 shadow-sm">
+          <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
+          <p className="flex-1 text-sm text-gray-700 min-h-[1.1rem] truncate">
+            {typed}
+            <span className={`inline-block w-px h-3.5 bg-gray-600 ml-px align-middle ${done ? "opacity-0" : "animate-pulse"}`} />
+          </p>
+          <div className="flex-shrink-0">
+            <div className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-150 ${clicked ? "bg-gray-700 scale-95" : "bg-gray-900"} text-white`}>
+              <Sparkles className="w-3 h-3" />
+              Design It
+            </div>
           </div>
         </div>
+
+        {/* Animated cursor */}
+        {done && (
+          <div
+            className={`absolute pointer-events-none ${clicked ? "cursor-click" : "cursor-idle"}`}
+            style={{ right: 10, bottom: -18 }}
+          >
+            <svg width="22" height="26" viewBox="0 0 22 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L1 20L5.5 15.5L8.5 23L11 22L8 14.5L14 14.5L1 1Z" fill="white" stroke="#222" strokeWidth="1.5" strokeLinejoin="round" />
+            </svg>
+          </div>
+        )}
       </div>
     </div>
   );
