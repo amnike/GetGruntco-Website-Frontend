@@ -104,7 +104,7 @@ export default function Pricing() {
               </Button>
               <div className="flex-1">
                 <ProductRow product="Launch & Growth" detail="Basic AI assistance launching and finding customers for your brand" tooltip="Get a simple starting point — Grunt helps you figure out what to focus on first and how to find your first customers, even if you're starting from scratch." />
-                <ProductRow product="See What To Sell" detail="1 validated product idea with real demand data" tooltip="We scan TikTok, Instagram, Facebook, and ChatGPT across every city to find the most searched products and services — so you know real demand exists before you invest anything." />
+                <ProductRow product="See What To Sell" detail="1 validated product or service idea with real demand data" tooltip="We scan TikTok, Instagram, Facebook, and ChatGPT across every city to find the most searched products and services — so you know real demand exists before you invest anything." />
                 <ProductRow product="Logo & Website" detail="Starter logo + Starter website" tooltip="A clean starter logo and a one-page sales site for your business — handles up to 100 visitors per month, enough to test the market." />
                 <ProductRow product="Social Media Content" detail="1 high-converting social post" tooltip="One AI-written post built to turn followers into buyers — not just rack up likes. Written for your product and audience." />
                 <ProductSubItem detail="1 social media audit" tooltip="We review your current social presence and tell you exactly what's working, what isn't, and what to fix first." />
