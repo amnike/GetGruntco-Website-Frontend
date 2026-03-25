@@ -108,14 +108,16 @@ export default function Pricing() {
                 Start Pro
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
-              <div className="space-y-2.5 flex-1">
-                <IncludedItem text="3 Full Market Research" tooltip="Full product deep-dive: profit margins, supplier sourcing, top-performing cities, demand data, and competition breakdown — for 3 products per month." />
-                <IncludedItem text="Launch 1 Business / Month" tooltip="You can launch one new business project every month. Each month resets your slot — so you can keep building and testing new ideas." />
-                <IncludedItem text="Starter Logo" />
-                <IncludedItem text="Starter Website" />
-                <IncludedItem text="Full Sales Roadmap" />
-                <IncludedItem text="Customer Acquisition Tools" />
-                <IncludedItem text="Conversion Boost Tools" />
+              <div className="flex-1">
+                <p className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-3">Everything in Free, plus</p>
+                <div className="space-y-2.5">
+                  <IncludedItem text="3 Full Market Research / Month" tooltip="Full product deep-dive: profit margins, supplier sourcing, top-performing cities, demand data, and competition breakdown — for 3 products per month." />
+                  <IncludedItem text="Launch 1 Business / Month" tooltip="You can launch one new business project every month. Each month resets your slot — so you can keep building and testing new ideas." />
+                  <IncludedItem text="Starter Logo" />
+                  <IncludedItem text="Starter Website" />
+                  <IncludedItem text="Customer Acquisition Tools" />
+                  <IncludedItem text="Conversion Boost Tools" />
+                </div>
               </div>
             </div>
 
@@ -141,19 +143,22 @@ export default function Pricing() {
                 Go Max
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
-              <div className="space-y-2.5 flex-1">
-                <IncludedItem text="Unlimited Full Market Research" tooltip="Run as many full research reports as you need — every product gets margins, supplier contacts, city-by-city demand, competition breakdown, and AI-scored opportunity rating." />
-                <IncludedItem text="Real-time Trend Alerts" tooltip="Get notified the moment a product starts gaining momentum in your market — before it peaks, before your competitors notice." />
-                <IncludedItem text="Supplier Contact Database" tooltip="Direct access to verified manufacturer and wholesale supplier contacts so you can skip the middleman and go straight to source." />
-                <IncludedItem text="AI Product Scoring" tooltip="Every research report includes a success likelihood score — Grunt's AI weighs demand, margins, competition, and timing to tell you whether to go or pass." />
-                <IncludedItem text="City-by-City Demand Heatmap" tooltip="See exactly which cities are buying what — so you know where to run ads and where to focus your inventory before you spend a dirham." />
-                <IncludedItem text="Unlimited Business Launches" tooltip="No cap. Launch as many businesses and projects as you want, whenever you want. Build your empire." />
-                <IncludedItem text="Multiple Logos & Websites" />
-                <IncludedItem text="Mobile App for Your Business" />
-                <IncludedItem text="AI Sales Agent (Chat, WhatsApp & Email)" tooltip="An AI that handles inbound leads, follows up on cold leads, and closes sales — across chat, WhatsApp, and email. Works 24/7." />
-                <IncludedItem text="Email Marketing Campaigns" />
-                <IncludedItem text="Advanced Analytics Dashboard" />
-                <IncludedItem text="Priority Support" />
+              <div className="flex-1">
+                <p className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-3">Everything in Pro, plus</p>
+                <div className="space-y-2.5">
+                  <IncludedItem text="Unlimited Full Market Research" tooltip="Run as many full research reports as you need — every product gets margins, supplier contacts, city-by-city demand, competition breakdown, and AI-scored opportunity rating." />
+                  <IncludedItem text="Unlimited Business Launches" tooltip="No cap. Launch as many businesses and projects as you want, whenever you want. Build your empire." />
+                  <IncludedItem text="Real-time Trend Alerts" tooltip="Get notified the moment a product starts gaining momentum in your market — before it peaks, before your competitors notice." />
+                  <IncludedItem text="Supplier Contact Database" tooltip="Direct access to verified manufacturer and wholesale supplier contacts so you can skip the middleman and go straight to source." />
+                  <IncludedItem text="AI Product Scoring" tooltip="Every research report includes a success likelihood score — Grunt's AI weighs demand, margins, competition, and timing to tell you whether to go or pass." />
+                  <IncludedItem text="City-by-City Demand Heatmap" tooltip="See exactly which cities are buying what — so you know where to run ads and where to focus your inventory before you spend a dirham." />
+                  <IncludedItem text="Multiple Logos & Websites" />
+                  <IncludedItem text="Mobile App for Your Business" />
+                  <IncludedItem text="AI Sales Agent (Chat, WhatsApp & Email)" tooltip="An AI that handles inbound leads, follows up on cold leads, and closes sales — across chat, WhatsApp, and email. Works 24/7." />
+                  <IncludedItem text="Email Marketing Campaigns" />
+                  <IncludedItem text="Advanced Analytics Dashboard" />
+                  <IncludedItem text="Priority Support" />
+                </div>
               </div>
             </div>
           </div>
