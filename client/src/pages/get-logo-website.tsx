@@ -251,11 +251,25 @@ export default function GetLogoWebsite() {
             .marquee-track:hover { animation-play-state: paused; }
           `}</style>
           <div className="marquee-track">
-            {[clientLogo1, clientLogo2, clientLogo3, clientLogo4, clientLogo5, clientLogo6, clientLogo7,
-              clientLogo1, clientLogo2, clientLogo3, clientLogo4, clientLogo5, clientLogo6, clientLogo7].map((logo, i) => (
-              <div key={i} className="flex-shrink-0 mx-6 sm:mx-12 flex items-center justify-center" style={{ height: 52 }}>
-                <img src={logo} alt="client logo" className="max-h-8 w-auto object-contain opacity-60 hover:opacity-90 transition-opacity grayscale hover:grayscale-0" style={{ maxWidth: 110 }} />
-              </div>
+            {[
+              { logo: clientLogo1, href: "https://www.carved.com", name: "Carved" },
+              { logo: clientLogo2, href: "https://geometricgoods.com", name: "Geometric Goods" },
+              { logo: clientLogo3, href: "https://ooni.com", name: "Ooni" },
+              { logo: clientLogo4, href: "https://beekman1802.com", name: "Beekman 1802" },
+              { logo: clientLogo5, href: "https://ridge.com", name: "Ridge" },
+              { logo: clientLogo6, href: "https://aroma360.com", name: "Aroma360" },
+              { logo: clientLogo7, href: "https://nanamacs.com", name: "Nanamacs" },
+              { logo: clientLogo1, href: "https://www.carved.com", name: "Carved" },
+              { logo: clientLogo2, href: "https://geometricgoods.com", name: "Geometric Goods" },
+              { logo: clientLogo3, href: "https://ooni.com", name: "Ooni" },
+              { logo: clientLogo4, href: "https://beekman1802.com", name: "Beekman 1802" },
+              { logo: clientLogo5, href: "https://ridge.com", name: "Ridge" },
+              { logo: clientLogo6, href: "https://aroma360.com", name: "Aroma360" },
+              { logo: clientLogo7, href: "https://nanamacs.com", name: "Nanamacs" },
+            ].map((item, i) => (
+              <a key={i} href={item.href} target="_blank" rel="noopener noreferrer" className="flex-shrink-0 mx-6 sm:mx-12 flex items-center justify-center" style={{ height: 52 }}>
+                <img src={item.logo} alt={item.name} className="max-h-8 w-auto object-contain opacity-60 hover:opacity-100 transition-opacity grayscale hover:grayscale-0" style={{ maxWidth: 110 }} />
+              </a>
             ))}
           </div>
         </div>
