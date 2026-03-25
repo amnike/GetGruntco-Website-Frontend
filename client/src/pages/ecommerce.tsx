@@ -1,4 +1,11 @@
 import { useSEO } from "@/hooks/use-seo";
+import appLogo1 from "@assets/Tazikis_Logo-Blue_1774436706234.png";
+import appLogo2 from "@assets/image_1774437601572.png";
+import appLogo3 from "@assets/45066honeygrow-wordmark_black_R_1774437134740.png";
+import appLogo4 from "@assets/TG-New-Logo_Transparent-Background_1200x300px_(1)_1774437210250.webp";
+import appLogo5 from "@assets/lLXakZdwSQ6uVE7qz82h_pbklogo1_1774437273972.png";
+import appLogo6 from "@assets/logo-w-pink_1774437390919.png";
+import appLogo7 from "@assets/mellow_mushroom-logo_brandlogos.net_bhbtr_1774436994701.png";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
@@ -731,6 +738,51 @@ export default function Ecommerce() {
               Get Started Free
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
+          </div>
+
+          {/* App brand marquee */}
+          <div className="max-w-3xl mx-auto relative overflow-hidden rounded-2xl">
+            <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, #f8f6f1, transparent)" }} />
+            <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, #f8f6f1, transparent)" }} />
+            <style>{`
+              @keyframes home-marquee {
+                0%   { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
+              }
+              .home-marquee-track {
+                display: flex;
+                width: max-content;
+                animation: home-marquee 40s linear infinite;
+              }
+              .home-marquee-track:hover { animation-play-state: paused; }
+            `}</style>
+            <div className="home-marquee-track">
+              {[
+                { src: appLogo1, alt: "Tazikis" },
+                { src: appLogo2, alt: "B.Good" },
+                { src: appLogo3, alt: "Honeygrow" },
+                { src: appLogo4, alt: "Tender Greens" },
+                { src: appLogo5, alt: "Protein Bar" },
+                { src: appLogo6, alt: "Velvet Taco" },
+                { src: appLogo7, alt: "Mellow Mushroom" },
+                { src: appLogo1, alt: "Tazikis" },
+                { src: appLogo2, alt: "B.Good" },
+                { src: appLogo3, alt: "Honeygrow" },
+                { src: appLogo4, alt: "Tender Greens" },
+                { src: appLogo5, alt: "Protein Bar" },
+                { src: appLogo6, alt: "Velvet Taco" },
+                { src: appLogo7, alt: "Mellow Mushroom" },
+              ].map((brand, i) => (
+                <div key={i} className="flex-shrink-0 mx-6 sm:mx-10 flex items-center justify-center" style={{ height: 52 }}>
+                  <img
+                    src={brand.src}
+                    alt={brand.alt}
+                    className="max-h-8 w-auto object-contain opacity-50 hover:opacity-80 transition-opacity grayscale hover:grayscale-0"
+                    style={{ maxWidth: 120 }}
+                  />
+                </div>
+              ))}
+            </div>
           </div>
 
         </div>
