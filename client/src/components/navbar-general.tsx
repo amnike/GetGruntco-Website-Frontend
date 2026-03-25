@@ -52,7 +52,7 @@ const startBusinessPanelLabels: Record<string, string> = {
 };
 
 const growBusinessItems: LeftItem[] = [
-  { id: "gb-increase-sales", label: "Increase Your Sales", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
+  { id: "gb-increase-sales", label: "Increase Your Sales", href: "/stop-losing-sales", desc: "See how Grunt turns visitors into paying customers" },
   { id: "gb-build-app", label: "Build An App", href: "/build-an-app", desc: "A branded app keeps customers coming back" },
   { id: "gb-sales-assistant", label: "24/7 Sales Assistant", href: "/researcher", desc: "AI that talks to visitors and helps sell your product 24/7" },
   { id: "gb-whatsapp", label: "WhatsApp Sales", href: "/product/sales", desc: "Close deals and follow up on WhatsApp — automatically" },
@@ -61,7 +61,7 @@ const growBusinessItems: LeftItem[] = [
 
 const growBusinessPanels: Record<string, PanelItem[]> = {
   "gb-increase-sales": [
-    { href: "/increase-your-sales", label: "How It Works", desc: "See how Grunt turns visitors into paying customers" },
+    { href: "/stop-losing-sales", label: "How It Works", desc: "See how Grunt turns visitors into paying customers" },
     { href: "/why-grunt", label: "Why Grunt", desc: "Why businesses choose Grunt over everything else" },
     { href: "https://app.getgrunt.co/", label: "Try It Free", desc: "Get started — no credit card required", external: true },
   ],

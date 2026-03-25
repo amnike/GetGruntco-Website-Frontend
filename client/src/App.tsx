@@ -140,6 +140,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Ecommerce} />
+      <Route path="/stop-losing-sales" component={Version2} />
       <Route path="/version2" component={Version2} />
       <Route path="/home-v2" component={HomeV2} />
       <Route path="/old-home" component={General} />

@@ -544,7 +544,11 @@ function AccessControlMockups() {
   );
 }
 
-export default function HomeV2() {
+export default function StopLosingSales() {
+  useEffect(() => {
+    document.title = "Stop Losing Sales | AI Visitor Behavior Analytics | Grunt";
+  }, []);
+
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
       <Navbar />
