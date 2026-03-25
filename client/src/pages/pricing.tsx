@@ -27,9 +27,9 @@ function useIsEgypt() {
 export default function Pricing() {
   const { isEgypt, loaded } = useIsEgypt();
 
-  const proPrice = isEgypt ? "250" : "19";
+  const proPrice = isEgypt ? "250" : "20";
   const proCurrency = isEgypt ? "LE" : "$";
-  const maxPrice = isEgypt ? "999" : "199";
+  const maxPrice = isEgypt ? "999" : "99";
   const maxCurrency = isEgypt ? "LE" : "$";
 
   return (
@@ -76,12 +76,11 @@ export default function Pricing() {
                 Get started
               </Button>
               <div className="space-y-2.5 flex-1">
-                <IncludedItem text="Basic behavior tracking" />
-                <IncludedItem text="2 AI-generated fixes" />
-                <IncludedItem text="1 page diagnosed" />
-                <IncludedItem text="One-click rollback" />
-                <IncludedItem text="Shopify Admin API deploys" />
-                <IncludedItem text="Email support" />
+                <IncludedItem text="Market Research Essentials" />
+                <IncludedItem text="Launch 1 Business" />
+                <IncludedItem text="1 Logo Design" />
+                <IncludedItem text="2 Social Posts / Month" />
+                <IncludedItem text="Sales Roadmap" />
               </div>
             </div>
 
@@ -94,7 +93,7 @@ export default function Pricing() {
                   <Rocket className="w-5 h-5 text-emerald-600" />
                 </div>
                 <h3 className="font-bold tracking-tight text-xl text-gray-900 mb-1">Pro</h3>
-                <p className="text-sm text-gray-500">Real results. Real fixes. Every month.</p>
+                <p className="text-sm text-gray-500">Everything you need to launch and grow.</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
                 <span className="font-bold tracking-tight text-4xl text-gray-900">{isEgypt ? proPrice : `$${proPrice}`}</span>
@@ -110,14 +109,13 @@ export default function Pricing() {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
               <div className="space-y-2.5 flex-1">
-                <IncludedItem text="Advanced behavior tracking" />
-                <IncludedItem text="10 AI fixes per month" />
-                <IncludedItem text="All pages diagnosed" />
-                <IncludedItem text="24/7 monitoring" />
-                <IncludedItem text="Revenue impact estimates" />
-                <IncludedItem text="Fix performance tracking" />
-                <IncludedItem text="Weekly performance digest" />
-                <IncludedItem text="Priority support" />
+                <IncludedItem text="Market Research Essentials" />
+                <IncludedItem text="Launch 1 Business" />
+                <IncludedItem text="Starter Logo" />
+                <IncludedItem text="Starter Website" />
+                <IncludedItem text="Full Sales Roadmap" />
+                <IncludedItem text="Customer Acquisition Tools" />
+                <IncludedItem text="Conversion Boost Tools" />
               </div>
             </div>
 
@@ -127,14 +125,14 @@ export default function Pricing() {
                   <Crown className="w-5 h-5 text-gray-600" />
                 </div>
                 <h3 className="font-bold tracking-tight text-xl text-gray-900 mb-1">Max</h3>
-                <p className="text-sm text-gray-500">{isEgypt ? "Full power. Maximum optimization." : "Fully autonomous. Unhinged optimization."}</p>
+                <p className="text-sm text-gray-500">For operators running multiple businesses.</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
                 <span className="font-bold tracking-tight text-4xl text-gray-900">{isEgypt ? maxPrice : `$${maxPrice}`}</span>
                 {isEgypt && <span className="text-gray-400 text-sm ml-1">LE</span>}
                 <span className="text-gray-400 text-sm">/month</span>
               </div>
-              <p className="text-xs text-gray-400 mb-6">For stores serious about growth</p>
+              <p className="text-xs text-gray-400 mb-6">Cancel anytime</p>
               <Button
                 onClick={() => window.location.href = 'https://app.getgrunt.co/'}
                 variant="outline"
@@ -144,14 +142,15 @@ export default function Pricing() {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
               <div className="space-y-2.5 flex-1">
-                <IncludedItem text="Full spectrum behavioral intelligence" />
-                <IncludedItem text={isEgypt ? "50 AI fixes per month" : "Unlimited AI fixes"} />
-                <IncludedItem text="Auto-deploy fixes 24/7" />
-                <IncludedItem text="A/B test before full deploy" />
-                <IncludedItem text="Exit trajectory prediction" />
-                <IncludedItem text="Micro-hesitation detection" />
-                <IncludedItem text="API access & custom integrations" />
-                <IncludedItem text="Priority support" />
+                <IncludedItem text="Advanced Market Research + AI Insights" />
+                <IncludedItem text="Launch Unlimited Projects" />
+                <IncludedItem text="Multiple Logos & Websites" />
+                <IncludedItem text="Mobile App for Your Business" />
+                <IncludedItem text="AI Sales Agent (Chat, WhatsApp & Email)" />
+                <IncludedItem text="Advanced Analytics Dashboard" />
+                <IncludedItem text="Email Marketing Campaigns" />
+                <IncludedItem text="Full Customer Acquisition Suite" />
+                <IncludedItem text="Priority Support" />
               </div>
             </div>
           </div>
