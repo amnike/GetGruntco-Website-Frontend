@@ -108,6 +108,7 @@ export default function Pricing() {
                 <ProductRow product="Logo & Website" detail="Starter logo + Starter website" tooltip="A clean starter logo and a one-page sales site for your business — handles up to 100 visitors per month, enough to test the market." />
                 <ProductRow product="Social Media Content" detail="1 high-converting social post" tooltip="One AI-written post built to turn followers into buyers — not just rack up likes. Written for your product and audience." />
                 <ProductSubItem detail="1 social media audit" tooltip="We review your current social presence and tell you exactly what's working, what isn't, and what to fix first." />
+                <ProductRow product="AI Sales Agent (Free Trial)" detail="7 day trial of basic AI Sales Assistant for website to sell your products or services" tooltip="Try the AI sales assistant free for 7 days — it answers questions and nudges visitors toward buying on your website, 24/7." />
                 <ProductRow product="Get More Customers" detail="See why some visitors don't buy. (limited report)" tooltip="A limited snapshot of why visitors leave without buying — enough to spot your biggest friction point before you upgrade for the full picture." />
               </div>
             </div>
@@ -256,7 +257,7 @@ export default function Pricing() {
                 <CompareRow feature="Manage store from WhatsApp" free={false} pro={false} max={true} highlight />
 
                 <CompareGroup label="AI Sales Agent" />
-                <CompareRow feature="Website AI Sales Assistant" free={false} pro="Basic" max="Full" highlight />
+                <CompareRow feature="Website AI Sales Assistant" free="7-day trial" pro="Basic" max="Full" highlight />
                 <CompareRow feature="WhatsApp messages/month" free={false} pro={false} max="200/month" />
                 <CompareRow feature="Sells 24/7 while you sleep" free={false} pro="Website only" max="Website + WhatsApp" />
                 <CompareRow feature="Win-Back Campaigns" free={false} pro={false} max={true} />
