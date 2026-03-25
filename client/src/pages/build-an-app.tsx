@@ -48,7 +48,7 @@ function AppStoreModal({ brand, onClose }: { brand: AppBrand; onClose: () => voi
         <div className="flex items-center justify-between mb-4">
           <div>
             <p className="font-bold text-gray-900 text-base">{brand.name}</p>
-            <p className="text-xs text-gray-400 mt-0.5">Choose where to download</p>
+            <p className="text-xs text-gray-400 mt-0.5">Select a store to view app</p>
           </div>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors">
             <X className="w-4 h-4" />
