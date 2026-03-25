@@ -102,7 +102,7 @@ export default function Pricing() {
               >
                 Get started
               </Button>
-              <div className="flex-1 divide-y divide-gray-100">
+              <div className="flex-1">
                 <ProductRow product="See What To Sell" detail="1 validated product idea with real demand data" tooltip="One product research report per month — shows demand trends so you know something is actually selling before you invest in it." />
                 <ProductRow product="Logo & Website" detail="Starter logo" tooltip="A clean, simple logo to represent your brand — usable on social, packaging, and your website." />
                 <ProductSubItem detail="Starter website" tooltip="A one-page sales site for your business. Handles up to 100 visitors per month — enough to test the market." />
@@ -142,7 +142,7 @@ export default function Pricing() {
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
                   <span className="text-xs font-semibold text-emerald-800">Everything in Free — plus all of this:</span>
                 </div>
-                <div className="divide-y divide-gray-100">
+                <div>
                   <ProductRow product="What to Sell" detail="3 in-demand product searches/month" tooltip="Each search surfaces a proven product or service with real buyers already in the market — so you're not guessing." />
                   <ProductSubItem detail="See where to sell" tooltip="Discover which cities and regions are already buying — so you launch where demand exists, not where you hope it does." />
                   <ProductSubItem detail="Understand profit margins" tooltip="See the exact margin breakdown for each product before you commit to selling it. No surprises after launch." />
@@ -374,7 +374,7 @@ export default function Pricing() {
 function ProductSubItem({ detail, tooltip, dark }: { detail: string; tooltip?: string; dark?: boolean }) {
   const [show, setShow] = useState(false);
   return (
-    <div className={`relative flex items-start gap-3 py-2 border-b last:border-0 ${dark ? "border-white/10" : "border-gray-100"}`}>
+    <div className="relative flex items-start gap-3 py-1.5 pl-7">
       <CheckCircle2 className={`w-4 h-4 mt-0.5 flex-shrink-0 ${dark ? "text-amber-400" : "text-emerald-500"}`} />
       <div className="flex-1 min-w-0">
         {tooltip ? (
@@ -405,7 +405,7 @@ function ProductRow({ product, detail, tooltip, dark }: { product: string; detai
   const [show, setShow] = useState(false);
 
   return (
-    <div className={`relative flex items-start gap-3 py-2.5 border-b last:border-0 ${dark ? "border-white/10" : "border-gray-100"}`}>
+    <div className={`relative flex items-start gap-3 py-2.5 border-t first:border-t-0 ${dark ? "border-white/10" : "border-gray-100"}`}>
       <CheckCircle2 className={`w-4 h-4 mt-0.5 flex-shrink-0 ${dark ? "text-amber-400" : "text-emerald-500"}`} />
       <div className="flex-1 min-w-0">
         <p className={`text-[10px] font-mono uppercase tracking-widest leading-none mb-0.5 ${dark ? "text-white/40" : "text-gray-400"}`}>{product}</p>
