@@ -1,5 +1,12 @@
 import websiteScreenshot from "@assets/CleanShot_2026-03-25_at_10.53.07@2x_1774428819341.png";
 import wonderLogo from "@assets/image_1774428986990.png";
+import clientLogo1 from "@assets/1_1774433452049.png";
+import clientLogo2 from "@assets/2_1774433452049.png";
+import clientLogo3 from "@assets/3_1774433452050.png";
+import clientLogo4 from "@assets/4_1774433452057.png";
+import clientLogo5 from "@assets/5_1774433452058.png";
+import clientLogo6 from "@assets/6_1774433452058.png";
+import clientLogo7 from "@assets/7_1774433452058.png";
 import { useSEO } from "@/hooks/use-seo";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
@@ -224,37 +231,32 @@ export default function GetLogoWebsite() {
           <p className="text-sm text-gray-400 mt-4">Ready in 30 seconds · No designer needed · No hosting costs</p>
         </div>
 
-        {/* Fading logo wall */}
-        <div className="relative mt-14 max-w-3xl mx-auto" style={{ height: 200 }}>
-          <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
-            {[
-              { name: "Bloom Bakery", icon: "🌸", color: "#f97316" },
-              { name: "Nova Studio", icon: "⚡", color: "#6366f1" },
-              { name: "Peak Fitness", icon: "🏔️", color: "#10b981" },
-              { name: "Luna Spa", icon: "🌙", color: "#8b5cf6" },
-              { name: "Bolt Delivery", icon: "🚀", color: "#3b82f6" },
-              { name: "Sage Kitchen", icon: "🌿", color: "#22c55e" },
-              { name: "Flint Co.", icon: "🔥", color: "#ef4444" },
-              { name: "Drift Agency", icon: "🌊", color: "#0ea5e9" },
-              { name: "Oak & Stone", icon: "🪨", color: "#78716c" },
-              { name: "Zest Market", icon: "🍋", color: "#eab308" },
-              { name: "Neon Labs", icon: "💡", color: "#a855f7" },
-              { name: "Cedar Homes", icon: "🏡", color: "#f59e0b" },
-            ].map((brand, i) => (
-              <div
-                key={i}
-                className="bg-white border border-gray-100 rounded-xl px-3 py-2.5 flex items-center gap-2 shadow-sm"
-              >
-                <span className="text-lg">{brand.icon}</span>
-                <span className="font-bold text-xs truncate" style={{ color: brand.color }}>{brand.name}</span>
+        {/* Logo marquee strip */}
+        <div className="relative mt-12 overflow-hidden">
+          {/* Left fade */}
+          <div className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, #f8f6f1, transparent)" }} />
+          {/* Right fade */}
+          <div className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, #f8f6f1, transparent)" }} />
+          <style>{`
+            @keyframes marquee {
+              0% { transform: translateX(0); }
+              100% { transform: translateX(-50%); }
+            }
+            .marquee-track {
+              display: flex;
+              width: max-content;
+              animation: marquee 28s linear infinite;
+            }
+            .marquee-track:hover { animation-play-state: paused; }
+          `}</style>
+          <div className="marquee-track">
+            {[clientLogo1, clientLogo2, clientLogo3, clientLogo4, clientLogo5, clientLogo6, clientLogo7,
+              clientLogo1, clientLogo2, clientLogo3, clientLogo4, clientLogo5, clientLogo6, clientLogo7].map((logo, i) => (
+              <div key={i} className="flex-shrink-0 mx-10 flex items-center justify-center" style={{ height: 56 }}>
+                <img src={logo} alt="client logo" className="max-h-10 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity grayscale hover:grayscale-0" style={{ maxWidth: 120 }} />
               </div>
             ))}
           </div>
-          {/* Fade to background */}
-          <div
-            className="absolute inset-x-0 bottom-0 h-28 pointer-events-none"
-            style={{ background: "linear-gradient(to bottom, transparent, #f8f6f1)" }}
-          />
         </div>
       </section>
 
