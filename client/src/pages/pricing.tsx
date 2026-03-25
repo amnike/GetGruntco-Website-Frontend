@@ -81,7 +81,7 @@ export default function Pricing() {
 
       <section className={`pb-12 px-4 sm:px-8 transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`}>
         <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 md:items-stretch">
             <div className="bg-white rounded-2xl border border-gray-200 p-6 flex flex-col">
               <div className="mb-5">
                 <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center mb-3">
@@ -172,14 +172,11 @@ export default function Pricing() {
                 </Button>
                 <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest mb-1">Everything in Pro, plus</p>
                 <div>
-                  <ProductRow dark product="Market Research" detail="Unlimited full reports — margins, sourcing & top cities" tooltip="Run as many reports as you need. Each one shows profit margin, where to source it, which cities are buying it, and the competitive landscape." />
-                  <ProductRow dark product="Logo & Website" detail="New logo + website for every business you launch" />
-                  <ProductRow dark product="Studio" detail="Unlimited social content + Meta ad creatives" tooltip="Unlimited posts written for your product and audience, plus full ad creative sets for paid campaigns — copy, hooks, visuals." />
-                  <ProductRow dark product="Build An App" detail="A mobile app built for your business" tooltip="We build it for you — your store, your brand, on iOS and Android. No code, no agency bills." />
-                  <ProductRow dark product="Sales Chat" detail="Sales agent on WhatsApp & chat — closes leads around the clock" tooltip="A chat agent that answers customer questions, qualifies leads, and follows up — so you're never leaving money on the table." />
-                  <ProductRow dark product="Email Marketing" detail="Send campaigns to your full customer list" />
-                  <ProductRow dark product="Analytics" detail="Full dashboard — revenue, drop-off & your best products" />
-                  <ProductRow dark product="Support" detail="Priority — you go to the front of the queue" />
+                  <ProductRow dark product="Build An App" detail="A real mobile app for your business — iOS & Android" tooltip="We build it for you. Your brand, your store, on both app stores. No code needed, no agency required." />
+                  <ProductRow dark product="Sales Agent" detail="Closes leads on WhatsApp while you sleep" tooltip="A sales agent that handles customer questions, qualifies leads, and follows up on WhatsApp — around the clock, on autopilot." />
+                  <ProductRow dark product="Market Research" detail="Unlimited reports — no monthly cap" tooltip="Run as many full research reports as you want. Every one includes margins, sourcing, top cities, and competition breakdown." />
+                  <ProductRow dark product="Studio" detail="Meta ad creatives ready to run" tooltip="Full ad sets built for paid campaigns — copy, hooks, and visuals. Ready to upload directly to Meta Ads Manager." />
+                  <ProductRow dark product="Support" detail="Priority — front of the queue, every time" />
                 </div>
               </div>
             </div>
