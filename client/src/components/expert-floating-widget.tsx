@@ -18,33 +18,33 @@ export function ExpertFloatingWidget() {
       <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2">
         <div
           className="bg-white rounded-2xl shadow-xl border border-gray-100 px-4 py-3 flex items-center gap-3 cursor-pointer hover:shadow-2xl transition-shadow"
-          style={{ maxWidth: 280 }}
+          style={{ minWidth: 260 }}
           onClick={() => setModalOpen(true)}
         >
           {/* Overlapping headshots */}
-          <div className="flex items-center flex-shrink-0" style={{ width: 72 }}>
+          <div className="flex items-center flex-shrink-0" style={{ width: 92 }}>
             <img
               src={rep1}
               alt="Expert"
-              className="w-10 h-10 rounded-full object-cover border-2 border-white"
+              className="w-10 h-10 rounded-full object-cover border-2 border-white flex-shrink-0"
               style={{ zIndex: 3, position: "relative" }}
             />
             <img
               src={fredo}
               alt="Expert"
-              className="w-10 h-10 rounded-full object-cover border-2 border-white"
+              className="w-10 h-10 rounded-full object-cover border-2 border-white flex-shrink-0"
               style={{ zIndex: 2, position: "relative", marginLeft: -14 }}
             />
             <img
               src={paulina}
               alt="Expert"
-              className="w-10 h-10 rounded-full object-cover border-2 border-white"
+              className="w-10 h-10 rounded-full object-cover border-2 border-white flex-shrink-0"
               style={{ zIndex: 1, position: "relative", marginLeft: -14 }}
             />
           </div>
 
           {/* Text */}
-          <div className="flex flex-col min-w-0">
+          <div className="flex flex-col flex-shrink-0">
             <span className="font-bold text-sm text-gray-900 leading-tight">Talk to an expert</span>
             <span className="flex items-center gap-1.5 text-sm text-gray-500 mt-0.5">
               <span className="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0 animate-pulse" />
