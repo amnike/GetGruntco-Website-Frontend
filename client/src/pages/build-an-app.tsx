@@ -510,26 +510,9 @@ export default function BuildAnApp() {
                 <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-4 leading-tight">
                   How Velvet Taco stopped turning away customers at the drive-thru
                 </h2>
-                <p className="text-gray-500 text-lg mb-6 leading-relaxed">
-                  At their Nashville location on Division Street, Velvet Taco had a problem money couldn't fix the old way — the line. Peak hours meant 25+ minute waits, cars blocking the street, and frustrated customers leaving before they even ordered.
+                <p className="text-gray-500 text-lg mb-8 leading-relaxed">
+                  Their Nashville location on Division Street was turning customers away at peak hours — 25+ minute waits, cars blocking the street. They launched a mobile pre-order app. Customers now order ahead, skip the queue, and pick up in under 3 minutes. Revenue went up. No extra staff needed.
                 </p>
-                <p className="text-gray-500 text-base mb-8 leading-relaxed">
-                  They launched a mobile pre-order app. Customers order ahead, skip the queue, and pick up in under 3 minutes. The result? Throughput increased, average ticket size went up (people browse more when they're not rushing), and the team stopped losing revenue to walk-aways.
-                </p>
-
-                {/* Stats */}
-                <div className="grid grid-cols-3 gap-4 mb-8">
-                  {[
-                    { stat: "34%", label: "more orders served per hour" },
-                    { stat: "3 min", label: "avg. pickup time" },
-                    { stat: "$0", label: "extra staff needed" },
-                  ].map(({ stat, label }) => (
-                    <div key={label} className="text-center bg-[#f8f6f1] rounded-2xl py-4 px-2">
-                      <p className="font-bold text-2xl text-gray-900">{stat}</p>
-                      <p className="text-xs text-gray-500 mt-1 leading-tight">{label}</p>
-                    </div>
-                  ))}
-                </div>
 
                 <Button
                   onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
