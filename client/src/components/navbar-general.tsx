@@ -345,8 +345,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             {/* Start Business */}
             <div className="border-b border-gray-100">
               <button onClick={() => setIsMobileStartOpen(!isMobileStartOpen)} className="flex items-center justify-between w-full py-4">
-                <span className="text-2xl font-semibold text-gray-900">Start Business</span>
-                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileStartOpen ? 'rotate-180' : ''}`} />
+                <div className="text-left">
+                  <span className="text-2xl font-semibold text-gray-900">Start Your Business</span>
+                  <p className="text-sm text-gray-500 mt-0.5">Ready to launch a new business?</p>
+                </div>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform flex-shrink-0 ml-3 ${isMobileStartOpen ? 'rotate-180' : ''}`} />
               </button>
               {isMobileStartOpen && (
                 <div className="pb-4 pl-4 space-y-1">
@@ -360,8 +363,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             {/* Grow Business */}
             <div className="border-b border-gray-100">
               <button onClick={() => setIsMobileGrowOpen(!isMobileGrowOpen)} className="flex items-center justify-between w-full py-4">
-                <span className="text-2xl font-semibold text-gray-900">Grow Business</span>
-                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileGrowOpen ? 'rotate-180' : ''}`} />
+                <div className="text-left">
+                  <span className="text-2xl font-semibold text-gray-900">Grow Your Business</span>
+                  <p className="text-sm text-gray-500 mt-0.5">Grow your existing business</p>
+                </div>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform flex-shrink-0 ml-3 ${isMobileGrowOpen ? 'rotate-180' : ''}`} />
               </button>
               {isMobileGrowOpen && (
                 <div className="pb-4 pl-4 space-y-1">
@@ -375,8 +381,11 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             {/* For Agencies */}
             <div className="border-b border-gray-100">
               <button onClick={() => setIsMobileAgenciesOpen(!isMobileAgenciesOpen)} className="flex items-center justify-between w-full py-4">
-                <span className="text-2xl font-semibold text-gray-900">For Agencies</span>
-                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isMobileAgenciesOpen ? 'rotate-180' : ''}`} />
+                <div className="text-left">
+                  <span className="text-2xl font-semibold text-gray-900">Agencies</span>
+                  <p className="text-sm text-gray-500 mt-0.5">Make money with Grunt</p>
+                </div>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform flex-shrink-0 ml-3 ${isMobileAgenciesOpen ? 'rotate-180' : ''}`} />
               </button>
               {isMobileAgenciesOpen && (
                 <div className="pb-4 pl-4 space-y-1">
