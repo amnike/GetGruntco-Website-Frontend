@@ -146,39 +146,40 @@ export default function Pricing() {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-gray-200 p-6 flex flex-col relative">
-              <div className="mb-5">
-                <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center mb-3">
-                  <Crown className="w-5 h-5 text-gray-600" />
+            <div className="bg-gray-900 rounded-2xl p-6 flex flex-col relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-gray-800 via-gray-900 to-black opacity-80 pointer-events-none" />
+              <div className="relative z-10">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center">
+                    <Crown className="w-5 h-5 text-amber-400" />
+                  </div>
+                  <span className="text-[10px] font-mono text-amber-400 bg-amber-400/10 border border-amber-400/20 px-3 py-1 rounded-full tracking-widest">BEST VALUE</span>
                 </div>
-                <h3 className="font-bold tracking-tight text-xl text-gray-900 mb-1">Max</h3>
-                <p className="text-sm text-gray-500">For operators running multiple businesses.</p>
-              </div>
-              <div className="flex items-baseline gap-1 mb-1">
-                <span className="font-bold tracking-tight text-4xl text-gray-900">{isEgypt ? maxPrice : `$${maxPrice}`}</span>
-                {isEgypt && <span className="text-gray-400 text-sm ml-1">LE</span>}
-                <span className="text-gray-400 text-sm">/month</span>
-              </div>
-              <p className="text-xs text-gray-400 mb-6">Cancel anytime</p>
-              <Button
-                onClick={() => window.location.href = 'https://app.getgrunt.co/'}
-                variant="outline"
-                className="w-full rounded-full font-semibold mb-6"
-              >
-                Go Max
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-              <div className="flex-1">
-                <p className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-1">Everything in Pro, plus</p>
-                <div className="divide-y divide-gray-100">
-                  <ProductRow product="Market Research" detail="Unlimited full reports + trend alerts before they peak" tooltip="Run as many reports as you want. Every report includes profit margin, supplier contacts, top-selling cities, demand trend, competition breakdown, and an AI score on whether to go for it." />
-                  <ProductRow product="Logo & Website" detail="Additional logos, social graphics & websites" tooltip="Get new logos and websites for each business you launch. Plus social media graphics designed to match your brand identity." />
-                  <ProductRow product="Studio" detail="Unlimited conversion posts + Meta Ads content & creatives" tooltip="Unlimited AI social posts that convert, plus full Meta ad creatives — images, copy, hooks — built for paid campaigns." />
-                  <ProductRow product="Build An App" detail="A real mobile app built for your business" tooltip="Grunt builds you a mobile app — for your store, your service, your brand. No code, no agency. Ships on iOS and Android." />
-                  <ProductRow product="AI Sales Agent" detail="Handles leads on Chat, WhatsApp & Email — 24/7" tooltip="Your AI agent answers inbound questions, follows up on cold leads, and closes sales across every channel. It never clocks out." />
-                  <ProductRow product="Email Marketing" detail="Send campaigns to your full customer list" />
-                  <ProductRow product="Analytics" detail="Advanced dashboard — revenue, drop-off, best products" />
-                  <ProductRow product="Support" detail="Priority — real humans, fast responses" />
+                <h3 className="font-bold tracking-tight text-xl text-white mb-1">Max</h3>
+                <p className="text-sm text-white/50 mb-5">Everything — for people who are serious.</p>
+                <div className="flex items-baseline gap-1 mb-1">
+                  <span className="font-bold tracking-tight text-4xl text-white">{isEgypt ? maxPrice : `$${maxPrice}`}</span>
+                  {isEgypt && <span className="text-white/40 text-sm ml-1">LE</span>}
+                  <span className="text-white/40 text-sm">/month</span>
+                </div>
+                <p className="text-xs text-white/30 mb-6">Cancel anytime</p>
+                <Button
+                  onClick={() => window.location.href = 'https://app.getgrunt.co/'}
+                  className="w-full bg-amber-400 hover:bg-amber-300 text-gray-900 rounded-full font-bold mb-6"
+                >
+                  Go Max
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+                <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest mb-1">Everything in Pro, plus</p>
+                <div>
+                  <ProductRow dark product="Market Research" detail="Unlimited full reports — margins, sourcing & top cities" tooltip="Run as many reports as you need. Each one shows profit margin, where to source it, which cities are buying it, and the competitive landscape." />
+                  <ProductRow dark product="Logo & Website" detail="New logo + website for every business you launch" />
+                  <ProductRow dark product="Studio" detail="Unlimited social content + Meta ad creatives" tooltip="Unlimited posts written for your product and audience, plus full ad creative sets for paid campaigns — copy, hooks, visuals." />
+                  <ProductRow dark product="Build An App" detail="A mobile app built for your business" tooltip="We build it for you — your store, your brand, on iOS and Android. No code, no agency bills." />
+                  <ProductRow dark product="Sales Chat" detail="Sales agent on WhatsApp & chat — closes leads around the clock" tooltip="A chat agent that answers customer questions, qualifies leads, and follows up — so you're never leaving money on the table." />
+                  <ProductRow dark product="Email Marketing" detail="Send campaigns to your full customer list" />
+                  <ProductRow dark product="Analytics" detail="Full dashboard — revenue, drop-off & your best products" />
+                  <ProductRow dark product="Support" detail="Priority — you go to the front of the queue" />
                 </div>
               </div>
             </div>
@@ -347,17 +348,17 @@ export default function Pricing() {
   );
 }
 
-function ProductRow({ product, detail, tooltip }: { product: string; detail: string; tooltip?: string }) {
+function ProductRow({ product, detail, tooltip, dark }: { product: string; detail: string; tooltip?: string; dark?: boolean }) {
   const [show, setShow] = useState(false);
 
   return (
-    <div className="relative flex items-start gap-3 py-2.5 border-b border-gray-100 last:border-0">
-      <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
+    <div className={`relative flex items-start gap-3 py-2.5 border-b last:border-0 ${dark ? "border-white/10" : "border-gray-100"}`}>
+      <CheckCircle2 className={`w-4 h-4 mt-0.5 flex-shrink-0 ${dark ? "text-amber-400" : "text-emerald-500"}`} />
       <div className="flex-1 min-w-0">
-        <p className="text-[10px] font-mono text-gray-400 uppercase tracking-widest leading-none mb-0.5">{product}</p>
+        <p className={`text-[10px] font-mono uppercase tracking-widest leading-none mb-0.5 ${dark ? "text-white/40" : "text-gray-400"}`}>{product}</p>
         {tooltip ? (
           <button
-            className="text-sm text-left text-gray-800 border-b border-dashed border-gray-300 cursor-default leading-snug"
+            className={`text-sm text-left border-b border-dashed cursor-default leading-snug ${dark ? "text-white border-white/30" : "text-gray-800 border-gray-300"}`}
             onMouseEnter={() => setShow(true)}
             onMouseLeave={() => setShow(false)}
             onFocus={() => setShow(true)}
@@ -366,11 +367,11 @@ function ProductRow({ product, detail, tooltip }: { product: string; detail: str
             {detail}
           </button>
         ) : (
-          <p className="text-sm text-gray-800 leading-snug">{detail}</p>
+          <p className={`text-sm leading-snug ${dark ? "text-white" : "text-gray-800"}`}>{detail}</p>
         )}
       </div>
       {show && tooltip && (
-        <div className="absolute bottom-full left-6 mb-2 z-50 w-64 bg-gray-900 text-white text-xs leading-relaxed rounded-xl px-3 py-2.5 shadow-xl pointer-events-none">
+        <div className="absolute bottom-full left-6 mb-2 z-50 w-64 bg-gray-900 text-white text-xs leading-relaxed rounded-xl px-3 py-2.5 shadow-xl pointer-events-none border border-white/10">
           {tooltip}
           <div className="absolute top-full left-4 w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-gray-900" />
         </div>
