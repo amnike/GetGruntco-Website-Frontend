@@ -654,7 +654,19 @@ function AccessControlMockups() {
   );
 }
 
+const HOME_BRANDS = [
+  { logo: appLogo1, name: "Tazikis",         problem: "No digital loyalty system — regulars weren't coming back.",       result: "Branded app launched in 90 min. Repeat visits up 40% in 60 days." },
+  { logo: appLogo2, name: "B.Good",           problem: "High drop-off at checkout — customers were leaving mid-order.",    result: "AI sales chat added. Checkout completion up 28%." },
+  { logo: appLogo3, name: "Honeygrow",        problem: "New menu items weren't reaching existing customers.",              result: "WhatsApp campaign sent to 4,200 customers. 3× in-store traffic that week." },
+  { logo: appLogo4, name: "Tender Greens",    problem: "Long wait times during peak hours were turning customers away.",  result: "App-based pre-ordering cut average wait time by 22 minutes." },
+  { logo: appLogo5, name: "Protein Bar",      problem: "New city launch — didn't know which neighborhoods to target.",    result: "Market research identified top 3 zip codes. First location profitable in month 2." },
+  { logo: appLogo6, name: "Velvet Taco",      problem: "Nashville drive-thru line was turning people away at the door.",  result: "Mobile ordering app reduced avg wait from 18 min to 4 min." },
+  { logo: appLogo7, name: "Mellow Mushroom",  problem: "Low review count in new markets was killing Google rankings.",    result: "Automated post-visit messages doubled Google reviews in 30 days." },
+];
+
 export default function Ecommerce() {
+  const [hoveredHomeBrand, setHoveredHomeBrand] = useState<typeof HOME_BRANDS[0] | null>(null);
+
   useSEO({
     title: "Grunt — AI Super App to Start & Grow Your Business",
     description: "Start, launch and grow your business with AI. Market research, website builder, AI sales assistant, WhatsApp automation, and mobile apps — all for $19.99/month.",
@@ -749,36 +761,81 @@ export default function Ecommerce() {
       </section>
 
       {/* Brand logo marquee strip */}
-      <section className="py-8 bg-white overflow-hidden" style={{ borderTop: "1px solid #e5e7eb", borderBottom: "1px solid #e5e7eb" }}>
-        <p className="text-[11px] text-gray-400 text-center mb-5 uppercase tracking-widest font-semibold">10,000+ brands launched &amp; grown</p>
-        <div className="relative overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, white, transparent)" }} />
-          <div className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, white, transparent)" }} />
-          <style>{`
-            @keyframes home-marquee {
-              0%   { transform: translateX(0); }
-              100% { transform: translateX(-50%); }
-            }
-            .home-marquee-track {
-              display: flex;
-              width: max-content;
-              animation: home-marquee 35s linear infinite;
-            }
-            .home-marquee-track:hover { animation-play-state: paused; }
-          `}</style>
-          <div className="home-marquee-track">
-            {[appLogo1, appLogo2, appLogo3, appLogo4, appLogo5, appLogo6, appLogo7,
-              appLogo1, appLogo2, appLogo3, appLogo4, appLogo5, appLogo6, appLogo7].map((src, i) => (
-              <div key={i} className="flex-shrink-0 mx-10 flex items-center justify-center" style={{ height: 44 }}>
-                <img
-                  src={src}
-                  alt=""
-                  className="max-h-7 w-auto object-contain opacity-50 hover:opacity-90 transition-opacity grayscale hover:grayscale-0"
-                  style={{ maxWidth: 100 }}
-                />
-              </div>
-            ))}
+      <section
+        className="bg-white"
+        style={{ borderTop: "1px solid #e5e7eb", borderBottom: "1px solid #e5e7eb" }}
+        onMouseLeave={() => setHoveredHomeBrand(null)}
+      >
+        <div className="py-8">
+          <p className="text-[11px] text-gray-400 text-center mb-5 uppercase tracking-widest font-semibold">10,000+ brands launched &amp; grown</p>
+          <div className="relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, white, transparent)" }} />
+            <div className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, white, transparent)" }} />
+            <style>{`
+              @keyframes home-marquee {
+                0%   { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
+              }
+              .home-marquee-track {
+                display: flex;
+                width: max-content;
+                animation: home-marquee 35s linear infinite;
+              }
+            `}</style>
+            <div
+              className="home-marquee-track"
+              style={{ animationPlayState: hoveredHomeBrand ? "paused" : "running" }}
+            >
+              {[...HOME_BRANDS, ...HOME_BRANDS].map((brand, i) => (
+                <button
+                  key={i}
+                  className="flex-shrink-0 mx-10 flex items-center justify-center focus:outline-none"
+                  style={{ height: 44 }}
+                  onMouseEnter={() => setHoveredHomeBrand(brand)}
+                >
+                  <img
+                    src={brand.logo}
+                    alt={brand.name}
+                    className="max-h-7 w-auto object-contain transition-all duration-200"
+                    style={{
+                      maxWidth: 100,
+                      opacity: hoveredHomeBrand ? (hoveredHomeBrand.name === brand.name ? 1 : 0.2) : 0.5,
+                      filter: hoveredHomeBrand?.name === brand.name ? "none" : "grayscale(100%)",
+                    }}
+                  />
+                </button>
+              ))}
+            </div>
           </div>
+        </div>
+
+        {/* Case study slide-down */}
+        <div
+          className="overflow-hidden transition-all duration-300 ease-in-out"
+          style={{ maxHeight: hoveredHomeBrand ? 110 : 0, opacity: hoveredHomeBrand ? 1 : 0 }}
+        >
+          {hoveredHomeBrand && (
+            <div className="px-6 pb-6">
+              <div className="max-w-2xl mx-auto bg-gray-50 border border-gray-100 rounded-2xl px-6 py-4 flex items-center gap-5">
+                <img
+                  src={hoveredHomeBrand.logo}
+                  alt={hoveredHomeBrand.name}
+                  className="max-h-6 w-auto object-contain flex-shrink-0 grayscale"
+                  style={{ maxWidth: 72 }}
+                />
+                <div className="flex-1 min-w-0 space-y-1">
+                  <p className="text-xs text-gray-500 leading-snug">
+                    <span className="font-semibold text-red-500">Problem · </span>
+                    {hoveredHomeBrand.problem}
+                  </p>
+                  <p className="text-xs text-gray-700 leading-snug">
+                    <span className="font-semibold text-emerald-600">Result · </span>
+                    {hoveredHomeBrand.result}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
