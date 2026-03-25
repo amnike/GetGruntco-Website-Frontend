@@ -27,10 +27,12 @@ const startBusinessPanels: Record<string, PanelItem[]> = {
   ],
   "sb-market-research": [
     { href: "/market-research", label: "How It Works", desc: "See how Market Research finds winning products" },
+    { href: "/the-difference", label: "The Difference", desc: "ChatGPT gives advice. Grunt gets it done." },
     { href: "https://app.getgrunt.co/sign-up", label: "Try Market Research", desc: "Get started for free — no credit card required", external: true },
   ],
   "sb-build-app": [
     { href: "/build-an-app", label: "How It Works", desc: "Go from idea to app store in minutes" },
+    { href: "/the-difference", label: "The Difference", desc: "ChatGPT gives advice. Grunt gets it done." },
     { href: "https://app.getgrunt.co/sign-up", label: "Build My App", desc: "Get started for free — no credit card required", external: true },
   ],
   "sb-logo-website": [
