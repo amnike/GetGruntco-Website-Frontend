@@ -66,8 +66,8 @@ function LogoMockup() {
       <div className="flex flex-col gap-4">
         {[
           { label: "Here's your logo:", name: "Bloom Bakery", color: "#f97316", icon: "🌸", sub: "PNG · SVG · Dark & light versions" },
-          { label: "Here's your app icon:", name: "Bloom Bakery", color: "#f97316", icon: "🌸", sub: "iOS · Android · 1024×1024" },
-          { label: "Here's your branding kit:", name: "Bloom Bakery", color: "#f97316", icon: "🌸", sub: "Logos · Colours · Fonts · Guidelines" },
+          { label: "Here's your app icon:", name: "Bloom Bakery", color: "#f97316", icon: "📱", sub: "iOS · Android · 1024×1024" },
+          { label: "Here's your branding kit:", name: "Bloom Bakery", color: "#f97316", icon: "🎨", sub: "Logos · Colours · Fonts · Guidelines" },
         ].map((brand, i) => (
           <div key={i} className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style={{ backgroundColor: brand.color + "20" }}>
