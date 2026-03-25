@@ -4,7 +4,7 @@ import { useSEO } from "@/hooks/use-seo";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Zap, Globe, Palette, Sparkles, Clock, X, Download } from "lucide-react";
+import { ArrowRight, CheckCircle2, Zap, Globe, Palette, Sparkles, Clock, X, Download, Phone, ChevronRight } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
 function FadeIn({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -20,6 +20,128 @@ function FadeIn({ children, className = "" }: { children: React.ReactNode; class
   return (
     <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"} ${className}`}>
       {children}
+    </div>
+  );
+}
+
+function TalkToHumanModal({ onClose }: { onClose: () => void }) {
+  const [step, setStep] = useState(1);
+  const [form, setForm] = useState({ name: "", email: "", business: "", hasWebsite: "", goal: "" });
+
+  const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
+  const ready = form.name && form.email && form.business && form.hasWebsite && form.goal;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
+      <div
+        className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden"
+        onClick={e => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-xs font-medium text-gray-500">Available now to help</span>
+          </div>
+          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {step === 1 && (
+          <div className="px-6 py-6">
+            <h2 className="font-bold text-xl text-gray-900 mb-1">Let's get you set up right.</h2>
+            <p className="text-sm text-gray-500 mb-6">A few quick questions so we can make the most of your time.</p>
+
+            <div className="flex flex-col gap-4">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="text-xs font-medium text-gray-600 block mb-1">Your name</label>
+                  <input
+                    value={form.name}
+                    onChange={e => set("name", e.target.value)}
+                    placeholder="Nick"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-medium text-gray-600 block mb-1">Email</label>
+                  <input
+                    value={form.email}
+                    onChange={e => set("email", e.target.value)}
+                    placeholder="nick@example.com"
+                    type="email"
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="text-xs font-medium text-gray-600 block mb-1">What kind of business do you run?</label>
+                <input
+                  value={form.business}
+                  onChange={e => set("business", e.target.value)}
+                  placeholder="e.g. dental clinic, clothing brand, real estate agency…"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-medium text-gray-600 block mb-2">Do you currently have a website?</label>
+                <div className="grid grid-cols-3 gap-2">
+                  {["No", "Yes, outdated", "Yes, it's fine"].map(opt => (
+                    <button
+                      key={opt}
+                      onClick={() => set("hasWebsite", opt)}
+                      className={`rounded-xl px-3 py-2 text-xs font-medium border transition-all ${form.hasWebsite === opt ? "bg-gray-900 text-white border-gray-900" : "border-gray-200 text-gray-600 hover:border-gray-400"}`}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="text-xs font-medium text-gray-600 block mb-2">What's your main goal right now?</label>
+                <div className="grid grid-cols-2 gap-2">
+                  {["Get online", "Grow my sales", "Rebrand", "Launch something new"].map(opt => (
+                    <button
+                      key={opt}
+                      onClick={() => set("goal", opt)}
+                      className={`rounded-xl px-3 py-2 text-xs font-medium border transition-all text-left ${form.goal === opt ? "bg-gray-900 text-white border-gray-900" : "border-gray-200 text-gray-600 hover:border-gray-400"}`}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <button
+              onClick={() => ready && setStep(2)}
+              className={`w-full mt-6 rounded-xl py-3 text-sm font-semibold flex items-center justify-center gap-2 transition-all ${ready ? "bg-gray-900 text-white hover:bg-gray-800" : "bg-gray-100 text-gray-400 cursor-not-allowed"}`}
+            >
+              Pick a time to talk <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div className="flex flex-col">
+            <div className="px-6 py-4">
+              <p className="text-sm font-medium text-gray-700">Pick a time that works for you, {form.name}.</p>
+              <p className="text-xs text-gray-400 mt-0.5">30 min · Zoom link sent with confirmation</p>
+            </div>
+            <iframe
+              src={`https://calendly.com/nick-getgrunt/schedule-demo?name=${encodeURIComponent(form.name)}&email=${encodeURIComponent(form.email)}&hide_gdpr_banner=1`}
+              className="w-full border-0"
+              style={{ height: 520 }}
+              title="Book a time"
+            />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -152,6 +274,8 @@ const notIncluded = [
 ];
 
 export default function GetLogoWebsite() {
+  const [showTalkModal, setShowTalkModal] = useState(false);
+
   useSEO({
     title: "Get a Logo & Website for FREE | Grunt",
     description: "Get a professional logo and full business website completely free. Describe your business in one sentence — Grunt builds everything in under 30 seconds. No designer, no developer, no credit card.",
@@ -212,9 +336,10 @@ export default function GetLogoWebsite() {
             <Button
               variant="outline"
               className="border-gray-300 text-gray-700 rounded-xl px-8 py-4 text-base font-semibold h-auto"
-              onClick={() => window.open("https://calendly.com/nick-getgrunt/schedule-demo", "_blank")}
+              onClick={() => setShowTalkModal(true)}
             >
-              See a demo first
+              <Phone className="w-4 h-4 mr-2" />
+              Talk to a human
             </Button>
           </div>
           <p className="text-sm text-gray-400 mt-4">Ready in 30 seconds · No designer needed · No hosting costs</p>
@@ -399,6 +524,8 @@ export default function GetLogoWebsite() {
       </section>
 
       <FooterGeneral />
+
+      {showTalkModal && <TalkToHumanModal onClose={() => setShowTalkModal(false)} />}
     </div>
   );
 }
