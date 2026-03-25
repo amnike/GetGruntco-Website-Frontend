@@ -247,7 +247,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How much does it cost?",
-    a: "Build An App is included in Grunt's $19.99/mo plan — along with your website, AI sales chat, market research, and more. No hidden fees.",
+    a: "The mobile app plan is $99/mo — that's your app built, hosted, and updated. Want the full Grunt suite (website, AI chat, market research, and more)? That's just $19.99/mo separately.",
   },
   {
     q: "Can I connect payments?",
@@ -561,12 +561,12 @@ export default function BuildAnApp() {
       {/* Dark pricing section */}
       <section className="py-20 sm:py-28 px-4 sm:px-8 bg-[#111111]">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-sm font-semibold text-violet-400 mb-4 tracking-wide">All-in-one plan</p>
+          <p className="text-sm font-semibold text-violet-400 mb-4 tracking-wide">Mobile App Plan</p>
           <h2 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
-            Website + app,<br />under $20/mo.
+            Your app, built and live.<br />For $99/mo.
           </h2>
           <p className="text-gray-400 text-lg mb-12">
-            $19.99/mo includes your website, custom app, AI sales chat, market research, and more.
+            No developer. No agency. No $50,000 bill. Just describe what you need and Grunt builds it.
           </p>
 
           {/* Comparison table */}
@@ -583,7 +583,7 @@ export default function BuildAnApp() {
             </div>
             {[
               { label: "Upfront cost",    dev: "$5,000 – $50k+",  grunt: "$0" },
-              { label: "Monthly cost",    dev: "$150/hr changes",  grunt: "$19.99/mo" },
+              { label: "Monthly cost",    dev: "$150/hr changes",  grunt: "$99/mo" },
               { label: "Time to launch",  dev: "3 – 6 months",    grunt: "90 minutes" },
               { label: "Code updates",    dev: "Back in the queue", grunt: "Unlimited, instant" },
               { label: "You own it",      dev: "Depends on contract", grunt: "Always" },
@@ -617,7 +617,7 @@ export default function BuildAnApp() {
             </div>
             <div className="text-center">
               <p className="text-gray-400 text-sm mb-1">With Grunt</p>
-              <p className="text-3xl font-bold text-white">$19.99/mo</p>
+              <p className="text-3xl font-bold text-white">$99/mo</p>
             </div>
           </div>
         </div>
