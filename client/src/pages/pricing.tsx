@@ -103,7 +103,7 @@ export default function Pricing() {
                 Get started
               </Button>
               <div className="flex-1">
-                <ProductRow product="See What To Sell" detail="1 validated product idea with real demand data" tooltip="We scan TikTok, Instagram, Facebook, and ChatGPT across every city to find the most searched products and services — so you know real demand exists before you invest a single dirham." />
+                <ProductRow product="See What To Sell" detail="1 validated product idea with real demand data" tooltip="We scan TikTok, Instagram, Facebook, and ChatGPT across every city to find the most searched products and services — so you know real demand exists before you invest anything." />
                 <ProductRow product="Logo & Website" detail="Starter logo" tooltip="A clean, simple logo to represent your brand — usable on social, packaging, and your website." />
                 <ProductSubItem detail="Starter website" tooltip="A one-page sales site for your business. Handles up to 100 visitors per month — enough to test the market." />
                 <ProductRow product="Social Media Content" detail="1 high-converting social post" tooltip="One AI-written post built to turn followers into buyers — not just rack up likes. Written for your product and audience." />
