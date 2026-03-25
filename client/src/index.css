@@ -259,13 +259,10 @@
 
 @keyframes cursorClick {
   0%   { left: 310px; top: 172px; }
-  12%  { left: 310px; top: 157px; }
-  24%  { left: 310px; top: 157px; }
-  46%  { left: 208px; top: 18px; }
-  56%  { left: 196px; top: 4px; }
-  68%  { left: 196px; top: 4px; }
-  84%  { left: 310px; top: 172px; }
-  94%  { left: 310px; top: 172px; }
+  18%  { left: 310px; top: 172px; }
+  52%  { left: 8px; top: 8px; }
+  68%  { left: 8px; top: 8px; }
+  88%  { left: 310px; top: 172px; }
   100% { left: 310px; top: 172px; }
 }
 
