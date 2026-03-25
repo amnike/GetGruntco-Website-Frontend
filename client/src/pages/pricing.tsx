@@ -77,7 +77,7 @@ export default function Pricing() {
               </Button>
               <div className="space-y-2.5 flex-1">
                 <IncludedItem text="1 Limited Market Research" tooltip="Basic product research only. Doesn't include profit margins, supplier sourcing, or which cities it's selling best in." />
-                <IncludedItem text="Launch 1 Business" />
+                <IncludedItem text="Launch 1 Business" tooltip="You get to launch one business, ever. This is your single project on the free plan — choose wisely." />
                 <IncludedItem text="1 Logo Design" />
                 <IncludedItem text="2 Social Posts / Month" />
                 <IncludedItem text="Sales Roadmap" />
@@ -110,7 +110,7 @@ export default function Pricing() {
               </Button>
               <div className="space-y-2.5 flex-1">
                 <IncludedItem text="3 Full Market Research" tooltip="Full product deep-dive: profit margins, supplier sourcing, top-performing cities, demand data, and competition breakdown — for 3 products per month." />
-                <IncludedItem text="Launch 1 Business" />
+                <IncludedItem text="Launch 1 Business / Month" tooltip="You can launch one new business project every month. Each month resets your slot — so you can keep building and testing new ideas." />
                 <IncludedItem text="Starter Logo" />
                 <IncludedItem text="Starter Website" />
                 <IncludedItem text="Full Sales Roadmap" />
@@ -147,7 +147,7 @@ export default function Pricing() {
                 <IncludedItem text="Supplier Contact Database" tooltip="Direct access to verified manufacturer and wholesale supplier contacts so you can skip the middleman and go straight to source." />
                 <IncludedItem text="AI Product Scoring" tooltip="Every research report includes a success likelihood score — Grunt's AI weighs demand, margins, competition, and timing to tell you whether to go or pass." />
                 <IncludedItem text="City-by-City Demand Heatmap" tooltip="See exactly which cities are buying what — so you know where to run ads and where to focus your inventory before you spend a dirham." />
-                <IncludedItem text="Unlimited Projects & Businesses" />
+                <IncludedItem text="Unlimited Business Launches" tooltip="No cap. Launch as many businesses and projects as you want, whenever you want. Build your empire." />
                 <IncludedItem text="Multiple Logos & Websites" />
                 <IncludedItem text="Mobile App for Your Business" />
                 <IncludedItem text="AI Sales Agent (Chat, WhatsApp & Email)" tooltip="An AI that handles inbound leads, follows up on cold leads, and closes sales — across chat, WhatsApp, and email. Works 24/7." />
