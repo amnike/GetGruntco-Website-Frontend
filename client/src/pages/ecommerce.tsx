@@ -740,56 +740,45 @@ export default function Ecommerce() {
             </Button>
           </div>
 
-          {/* App brand marquee */}
-          <div className="max-w-3xl mx-auto relative overflow-hidden rounded-2xl">
-            <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, #f8f6f1, transparent)" }} />
-            <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, #f8f6f1, transparent)" }} />
-            <style>{`
-              @keyframes home-marquee {
-                0%   { transform: translateX(0); }
-                100% { transform: translateX(-50%); }
-              }
-              .home-marquee-track {
-                display: flex;
-                width: max-content;
-                animation: home-marquee 40s linear infinite;
-              }
-              .home-marquee-track:hover { animation-play-state: paused; }
-            `}</style>
-            <div className="home-marquee-track">
-              {[
-                { src: appLogo1, alt: "Tazikis" },
-                { src: appLogo2, alt: "B.Good" },
-                { src: appLogo3, alt: "Honeygrow" },
-                { src: appLogo4, alt: "Tender Greens" },
-                { src: appLogo5, alt: "Protein Bar" },
-                { src: appLogo6, alt: "Velvet Taco" },
-                { src: appLogo7, alt: "Mellow Mushroom" },
-                { src: appLogo1, alt: "Tazikis" },
-                { src: appLogo2, alt: "B.Good" },
-                { src: appLogo3, alt: "Honeygrow" },
-                { src: appLogo4, alt: "Tender Greens" },
-                { src: appLogo5, alt: "Protein Bar" },
-                { src: appLogo6, alt: "Velvet Taco" },
-                { src: appLogo7, alt: "Mellow Mushroom" },
-              ].map((brand, i) => (
-                <div key={i} className="flex-shrink-0 mx-6 sm:mx-10 flex items-center justify-center" style={{ height: 52 }}>
-                  <img
-                    src={brand.src}
-                    alt={brand.alt}
-                    className="max-h-8 w-auto object-contain opacity-50 hover:opacity-80 transition-opacity grayscale hover:grayscale-0"
-                    style={{ maxWidth: 120 }}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
         </div>
 
         {/* Product UI mockup — tabbed window rising from bottom */}
         <div className="max-w-4xl mx-auto overflow-hidden rounded-t-2xl" style={{ height: '500px' }}>
           <HeroDashboardMockup />
+        </div>
+      </section>
+
+      {/* Brand logo marquee strip */}
+      <section className="py-6 border-t border-b border-gray-200 bg-white overflow-hidden">
+        <p className="text-[10px] text-gray-400 text-center mb-3 uppercase tracking-widest font-semibold">10,000+ brands launched &amp; grown</p>
+        <div className="max-w-3xl mx-auto relative overflow-hidden">
+          <div className="absolute left-0 top-0 bottom-0 w-12 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, white, transparent)" }} />
+          <div className="absolute right-0 top-0 bottom-0 w-12 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, white, transparent)" }} />
+          <style>{`
+            @keyframes home-marquee {
+              0%   { transform: translateX(0); }
+              100% { transform: translateX(-50%); }
+            }
+            .home-marquee-track {
+              display: flex;
+              width: max-content;
+              animation: home-marquee 40s linear infinite;
+            }
+            .home-marquee-track:hover { animation-play-state: paused; }
+          `}</style>
+          <div className="home-marquee-track">
+            {[appLogo1, appLogo2, appLogo3, appLogo4, appLogo5, appLogo6, appLogo7,
+              appLogo1, appLogo2, appLogo3, appLogo4, appLogo5, appLogo6, appLogo7].map((src, i) => (
+              <div key={i} className="flex-shrink-0 mx-6 flex items-center justify-center" style={{ height: 36 }}>
+                <img
+                  src={src}
+                  alt=""
+                  className="max-h-5 w-auto object-contain opacity-40 hover:opacity-70 transition-opacity grayscale hover:grayscale-0"
+                  style={{ maxWidth: 80 }}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
