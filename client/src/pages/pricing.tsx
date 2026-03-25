@@ -103,7 +103,7 @@ export default function Pricing() {
                 Get started
               </Button>
               <div className="flex-1">
-                <ProductRow product="What to Sell" detail="1 validated product idea with real demand data" tooltip="One product research report per month — shows demand trends so you know something is actually selling before you invest in it." />
+                <ProductRow product="See What To Sell" detail="1 validated product idea with real demand data" tooltip="One product research report per month — shows demand trends so you know something is actually selling before you invest in it." />
                 <ProductRow product="Logo & Website" detail="Starter logo" tooltip="A clean, simple logo to represent your brand — usable on social, packaging, and your website." />
                 <ProductSubItem detail="Starter website" tooltip="A one-page sales site for your business. Handles up to 100 visitors per month — enough to test the market." />
                 <ProductRow product="Social Media Content" detail="1 high-converting social post" tooltip="One AI-written post built to turn followers into buyers — not just rack up likes. Written for your product and audience." />
@@ -143,7 +143,7 @@ export default function Pricing() {
                   <span className="text-xs font-semibold text-emerald-800">Everything in Free — plus all of this:</span>
                 </div>
                 <div>
-                  <ProductRow product="What to Sell" detail="3 searches/month — margins, sourcing & top cities" tooltip="Each search surfaces a proven product or service with real buyers. You get profit margins, where to source it, which cities are already buying it, and who your competition is." />
+                  <ProductRow product="See What To Sell" detail="3 searches/month — margins, sourcing & top cities" tooltip="Each search surfaces a proven product or service with real buyers. You get profit margins, where to source it, which cities are already buying it, and who your competition is." />
                   <ProductRow product="Logo & Website" detail="Full logo, website & branding kit" tooltip="Primary logo, alternates, icon, brand colors, typography, and a full website — plus a branding kit so every post and ad looks consistent." />
                   <ProductRow product="Social Media Content" detail="7 posts/week, weekly audit & Meta ad guidance" tooltip="7 AI-written posts per week built to convert, a weekly review of what's working, and hands-on help getting your first Meta ad set up properly." />
                   <ProductRow product="AI Sales Agent" detail="Closes leads on WhatsApp — 50 messages/month" tooltip="A sales agent that answers questions, qualifies leads, and follows up on WhatsApp 24/7. Includes 50 outbound messages per month to push leads toward a decision." />
@@ -181,7 +181,7 @@ export default function Pricing() {
                   <span className="text-xs font-bold text-gray-900">Everything in Pro — plus all of this:</span>
                 </div>
                 <div>
-                  <ProductRow dark product="What to Sell" detail="30 in-demand product searches/month" tooltip="Same full depth as Pro — profit margins, sourcing, top cities, and competitor breakdown — but 10x the volume. Add-on packs available when you need to go further." />
+                  <ProductRow dark product="See What To Sell" detail="30 searches/month — margins, sourcing & top cities" tooltip="Same full depth as Pro — profit margins, sourcing, top cities, and competitor breakdown — but 10x the volume. Add-on packs available when you need to go further." />
                   <ProductRow dark product="Social Media Content" detail="6 high-converting ad creatives" tooltip="6 Meta ad creatives per month — copy, hooks, and visuals — built to run as paid ads. Ready to upload straight to Meta Ads Manager." />
                   <ProductSubItem dark detail="Full Meta campaign management" tooltip="We don't just help you set it up — we run and actively manage your Meta campaigns so your budget is always working as hard as possible." />
                   <ProductRow dark product="AI Sales Agent" detail="200 WhatsApp messages/month" tooltip="4x more outbound WhatsApp messages than Pro — so you can follow up with far more leads every single month without lifting a finger." />
@@ -229,7 +229,7 @@ export default function Pricing() {
                 </tr>
               </thead>
               <tbody>
-                <CompareGroup label="What to Sell" />
+                <CompareGroup label="See What To Sell" />
                 <CompareRow feature="Searches per month" free="1" pro="3" max="30" highlight />
                 <CompareRow feature="Profit margins" free={false} pro={true} max={true} />
                 <CompareRow feature="Where to source it" free={false} pro={true} max={true} />
