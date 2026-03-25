@@ -41,14 +41,17 @@ function PromptBox() {
   }, []);
 
   return (
-    <div className="flex items-center gap-3 bg-white border border-gray-200 rounded-2xl px-5 py-4 shadow-sm mb-6">
-      <p className="flex-1 text-sm text-gray-800 font-medium min-h-[1.25rem]">
-        {typed}
-        <span className={`inline-block w-0.5 h-4 bg-gray-800 ml-0.5 align-middle ${done ? "opacity-0" : "animate-pulse"}`} />
-      </p>
-      <div className={`transition-all duration-500 flex-shrink-0 ${done ? "opacity-100 scale-100" : "opacity-0 scale-75"}`}>
-        <div className="w-8 h-8 rounded-xl bg-gray-900 flex items-center justify-center">
-          <Send className="w-3.5 h-3.5 text-white" />
+    <div className="flex justify-center mb-8">
+      <div className="flex items-center gap-2.5 bg-white border border-gray-200 rounded-full px-4 py-2.5 shadow-sm w-full max-w-md">
+        <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
+        <p className="flex-1 text-sm text-gray-700 min-h-[1.1rem] truncate">
+          {typed}
+          <span className={`inline-block w-px h-3.5 bg-gray-600 ml-px align-middle ${done ? "opacity-0" : "animate-pulse"}`} />
+        </p>
+        <div className={`transition-all duration-500 flex-shrink-0 ${done ? "opacity-100" : "opacity-0"}`}>
+          <div className="w-6 h-6 rounded-full bg-gray-900 flex items-center justify-center">
+            <Send className="w-2.5 h-2.5 text-white" />
+          </div>
         </div>
       </div>
     </div>
