@@ -38,6 +38,7 @@ const startBusinessPanels: Record<string, PanelItem[]> = {
   ],
   "sb-logo-website": [
     { href: "/studio", label: "How It Works", desc: "Generate your full brand with one prompt" },
+    { href: "/website-difference", label: "The Difference", desc: "Why Grunt beats Shopify and WooCommerce." },
     { href: "https://app.getgrunt.co/sign-up", label: "Get Started Free", desc: "No credit card required", external: true },
   ],
 };

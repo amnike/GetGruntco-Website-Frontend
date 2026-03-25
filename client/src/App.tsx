@@ -132,6 +132,7 @@ import BuildAnApp from "@/pages/build-an-app";
 import StartBusiness from "@/pages/start-business";
 import GrowBusiness from "@/pages/grow-business";
 import ForAgencies from "@/pages/for-agencies";
+import WebsiteDifference from "@/pages/website-difference";
 
 function Router() {
   return (
@@ -236,6 +237,7 @@ function Router() {
       <Route path="/start-business" component={StartBusiness} />
       <Route path="/grow-business" component={GrowBusiness} />
       <Route path="/for-agencies" component={ForAgencies} />
+      <Route path="/website-difference" component={WebsiteDifference} />
       <Route path="/blog" component={BlogIndex} />
       <Route path="/blog/what-is-a-brand-story" component={BlogBrandStory} />
       <Route component={NotFound} />
