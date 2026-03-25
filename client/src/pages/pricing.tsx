@@ -103,7 +103,7 @@ export default function Pricing() {
                 Get started
               </Button>
               <div className="flex-1">
-                <ProductRow product="See What To Sell" detail="1 validated product idea with real demand data" tooltip="One product research report per month — shows demand trends so you know something is actually selling before you invest in it." />
+                <ProductRow product="What to Sell" detail="1 validated product idea with real demand data" tooltip="One product research report per month — shows demand trends so you know something is actually selling before you invest in it." />
                 <ProductRow product="Logo & Website" detail="Starter logo" tooltip="A clean, simple logo to represent your brand — usable on social, packaging, and your website." />
                 <ProductSubItem detail="Starter website" tooltip="A one-page sales site for your business. Handles up to 100 visitors per month — enough to test the market." />
                 <ProductRow product="Social Media Content" detail="1 high-converting social post" tooltip="One AI-written post built to turn followers into buyers — not just rack up likes. Written for your product and audience." />
@@ -229,7 +229,7 @@ export default function Pricing() {
                 </tr>
               </thead>
               <tbody>
-                <CompareGroup label="See What To Sell" />
+                <CompareGroup label="What to Sell" />
                 <CompareRow feature="Searches per month" free="1" pro="3" max="30" highlight />
                 <CompareRow feature="Profit margins" free={false} pro={true} max={true} />
                 <CompareRow feature="Where to source it" free={false} pro={true} max={true} />
