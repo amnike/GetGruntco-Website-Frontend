@@ -1095,7 +1095,7 @@ export default function Ecommerce() {
                   </div>
                 </div>
                 {/* Scrolling website preview */}
-                <div className="overflow-hidden" style={{ height: 260 }}>
+                <div className="overflow-hidden" style={{ height: 260, transform: "translateZ(0)", WebkitTransform: "translateZ(0)" }}>
                   <div className="animate-frank-scroll">
                     <img src={frankBodyHero} alt="Frank Body hero" className="w-full block" draggable={false} />
                     <img src={frankBodyProducts} alt="Frank Body products" className="w-full block" draggable={false} />
