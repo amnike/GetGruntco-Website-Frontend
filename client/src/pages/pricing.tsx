@@ -75,12 +75,11 @@ export default function Pricing() {
               >
                 Get started
               </Button>
-              <div className="space-y-2.5 flex-1">
-                <IncludedItem text="1 Limited Market Research" tooltip="Basic product research only. Doesn't include profit margins, supplier sourcing, or which cities it's selling best in." />
-                <IncludedItem text="Launch 1 Business" tooltip="You get to launch one business, ever. This is your single project on the free plan — choose wisely." />
-                <IncludedItem text="1 Logo Design" />
-                <IncludedItem text="2 Social Posts / Month" />
-                <IncludedItem text="Sales Roadmap" />
+              <div className="flex-1 divide-y divide-gray-100">
+                <ProductRow product="Market Research" detail="1 report/month — basic overview only" tooltip="You get one product research report per month. It shows demand trends but won't include profit margins, where to source it, or which specific cities it sells best in." />
+                <ProductRow product="Logo & Website" detail="1 starter logo" />
+                <ProductRow product="Studio" detail="2 AI social posts/month" />
+                <ProductRow product="Sales Roadmap" detail="Included" />
               </div>
             </div>
 
@@ -109,14 +108,13 @@ export default function Pricing() {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
               <div className="flex-1">
-                <p className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-3">Everything in Free, plus</p>
-                <div className="space-y-2.5">
-                  <IncludedItem text="3 Full Market Research / Month" tooltip="Full product deep-dive: profit margins, supplier sourcing, top-performing cities, demand data, and competition breakdown — for 3 products per month." />
-                  <IncludedItem text="Launch 1 Business / Month" tooltip="You can launch one new business project every month. Each month resets your slot — so you can keep building and testing new ideas." />
-                  <IncludedItem text="Starter Logo" />
-                  <IncludedItem text="Starter Website" />
-                  <IncludedItem text="Customer Acquisition Tools" />
-                  <IncludedItem text="Conversion Boost Tools" />
+                <p className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-1">Everything in Free, plus</p>
+                <div className="divide-y divide-gray-100">
+                  <ProductRow product="Market Research" detail="3 full reports/month — margins, sourcing & top cities included" tooltip="Each report shows you the profit margin, where to source the product, which cities it's selling best in, demand trend, and competition breakdown." />
+                  <ProductRow product="Logo & Website" detail="Full logo + a real website for your business" />
+                  <ProductRow product="Studio" detail="Unlimited AI social posts" />
+                  <ProductRow product="AI Sales Chat" detail="Chat widget on your store — answers questions & captures leads" />
+                  <ProductRow product="Analytics" detail="Basic sales & traffic dashboard" />
                 </div>
               </div>
             </div>
@@ -144,20 +142,15 @@ export default function Pricing() {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
               <div className="flex-1">
-                <p className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-3">Everything in Pro, plus</p>
-                <div className="space-y-2.5">
-                  <IncludedItem text="Unlimited Full Market Research" tooltip="Run as many full research reports as you need — every product gets margins, supplier contacts, city-by-city demand, competition breakdown, and AI-scored opportunity rating." />
-                  <IncludedItem text="Unlimited Business Launches" tooltip="No cap. Launch as many businesses and projects as you want, whenever you want. Build your empire." />
-                  <IncludedItem text="Real-time Trend Alerts" tooltip="Get notified the moment a product starts gaining momentum in your market — before it peaks, before your competitors notice." />
-                  <IncludedItem text="Supplier Contact Database" tooltip="Direct access to verified manufacturer and wholesale supplier contacts so you can skip the middleman and go straight to source." />
-                  <IncludedItem text="AI Product Scoring" tooltip="Every research report includes a success likelihood score — Grunt's AI weighs demand, margins, competition, and timing to tell you whether to go or pass." />
-                  <IncludedItem text="City-by-City Demand Heatmap" tooltip="See exactly which cities are buying what — so you know where to run ads and where to focus your inventory before you spend a dirham." />
-                  <IncludedItem text="Multiple Logos & Websites" />
-                  <IncludedItem text="Mobile App for Your Business" />
-                  <IncludedItem text="AI Sales Agent (Chat, WhatsApp & Email)" tooltip="An AI that handles inbound leads, follows up on cold leads, and closes sales — across chat, WhatsApp, and email. Works 24/7." />
-                  <IncludedItem text="Email Marketing Campaigns" />
-                  <IncludedItem text="Advanced Analytics Dashboard" />
-                  <IncludedItem text="Priority Support" />
+                <p className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-1">Everything in Pro, plus</p>
+                <div className="divide-y divide-gray-100">
+                  <ProductRow product="Market Research" detail="Unlimited full reports + trend alerts before they peak" tooltip="Run as many reports as you want. Every report includes profit margin, supplier contacts, top-selling cities, demand trend, competition breakdown, and an AI score on whether to go for it." />
+                  <ProductRow product="Logo & Website" detail="Multiple logos & websites — one per business" />
+                  <ProductRow product="Build An App" detail="A real mobile app built for your business" tooltip="Grunt builds you a mobile app — for your store, your service, your brand. No code, no agency. Ships on iOS and Android." />
+                  <ProductRow product="AI Sales Agent" detail="Handles leads on Chat, WhatsApp & Email — 24/7" tooltip="Your AI agent answers inbound questions, follows up on cold leads, and closes sales across every channel. It never clocks out." />
+                  <ProductRow product="Email Marketing" detail="Send campaigns to your full customer list" />
+                  <ProductRow product="Analytics" detail="Advanced dashboard — revenue, drop-off, best products" />
+                  <ProductRow product="Support" detail="Priority — real humans, fast responses" />
                 </div>
               </div>
             </div>
@@ -278,42 +271,52 @@ export default function Pricing() {
   );
 }
 
-function FeatureItem({ text, tooltip, dark }: { text: string; tooltip?: string; dark?: boolean }) {
+function ProductRow({ product, detail, tooltip }: { product: string; detail: string; tooltip?: string }) {
   const [show, setShow] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="flex items-start gap-2.5" ref={ref}>
-      <CheckCircle2 className={`w-4 h-4 mt-0.5 flex-shrink-0 ${dark ? "text-amber-400" : "text-emerald-500"}`} />
-      <div className="relative">
+    <div className="relative flex items-start gap-3 py-2.5 border-b border-gray-100 last:border-0">
+      <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
+      <div className="flex-1 min-w-0">
+        <p className="text-[10px] font-mono text-gray-400 uppercase tracking-widest leading-none mb-0.5">{product}</p>
         {tooltip ? (
           <button
-            className={`text-sm text-left border-b border-dashed ${dark ? "text-gray-300 border-gray-600" : "text-gray-700 border-gray-400"} cursor-default`}
+            className="text-sm text-left text-gray-800 border-b border-dashed border-gray-300 cursor-default leading-snug"
             onMouseEnter={() => setShow(true)}
             onMouseLeave={() => setShow(false)}
             onFocus={() => setShow(true)}
             onBlur={() => setShow(false)}
           >
-            {text}
+            {detail}
           </button>
         ) : (
-          <p className={`text-sm ${dark ? "text-gray-300" : "text-gray-700"}`}>{text}</p>
-        )}
-        {show && tooltip && (
-          <div className="absolute bottom-full left-0 mb-2 z-50 w-60 bg-gray-900 text-white text-xs leading-relaxed rounded-xl px-3 py-2.5 shadow-xl pointer-events-none">
-            {tooltip}
-            <div className="absolute top-full left-4 w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-gray-900" />
-          </div>
+          <p className="text-sm text-gray-800 leading-snug">{detail}</p>
         )}
       </div>
+      {show && tooltip && (
+        <div className="absolute bottom-full left-6 mb-2 z-50 w-64 bg-gray-900 text-white text-xs leading-relaxed rounded-xl px-3 py-2.5 shadow-xl pointer-events-none">
+          {tooltip}
+          <div className="absolute top-full left-4 w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-gray-900" />
+        </div>
+      )}
     </div>
   );
 }
 
 function IncludedItem({ text, tooltip }: { text: string; tooltip?: string }) {
-  return <FeatureItem text={text} tooltip={tooltip} />;
+  return (
+    <div className="flex items-start gap-2.5">
+      <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
+      <p className="text-sm text-gray-700">{text}</p>
+    </div>
+  );
 }
 
 function IncludedItemDark({ text, tooltip }: { text: string; tooltip?: string }) {
-  return <FeatureItem text={text} tooltip={tooltip} dark />;
+  return (
+    <div className="flex items-start gap-2.5">
+      <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+      <p className="text-sm text-gray-300">{text}</p>
+    </div>
+  );
 }
