@@ -303,7 +303,7 @@ export default function Pricing() {
                 Who owns the logos, website, and content Grunt creates?
               </AccordionTrigger>
               <AccordionContent className="text-sm text-gray-600 pb-4">
-                You do. Everything Grunt creates belongs to you. Your logo, your website, your posts — they're yours to use, export, and keep forever. If you ever cancel, nothing disappears.
+                Grunt owns all the assets created on the platform — logos, websites, content, and everything in between. That's how we're able to build and maintain everything for you at this price. Your subscription gives you full access to use them while you're a member.
               </AccordionContent>
             </AccordionItem>
 
@@ -357,7 +357,7 @@ export default function Pricing() {
                 What if I cancel?
               </AccordionTrigger>
               <AccordionContent className="text-sm text-gray-600 pb-4">
-                Cancel anytime with no penalties and no locked-in contracts. Your logos, website, content, and any other work Grunt created stay with you. You can come back whenever you're ready.
+                Cancel anytime with no penalties and no locked-in contracts. Access to your Grunt-built assets ends with your subscription. You can re-subscribe whenever you're ready and pick up right where you left off.
               </AccordionContent>
             </AccordionItem>
           </Accordion>
