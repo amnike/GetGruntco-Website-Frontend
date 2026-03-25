@@ -49,8 +49,8 @@ function PromptBox() {
           <span className={`inline-block w-px h-3.5 bg-gray-600 ml-px align-middle ${done ? "opacity-0" : "animate-pulse"}`} />
         </p>
         <div className={`transition-all duration-500 flex-shrink-0 ${done ? "opacity-100" : "opacity-0"}`}>
-          <div className="w-6 h-6 rounded-full bg-gray-900 flex items-center justify-center">
-            <Send className="w-2.5 h-2.5 text-white" />
+          <div className="bg-gray-900 text-white rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap">
+            Design It
           </div>
         </div>
       </div>
@@ -65,10 +65,10 @@ function LogoMockup() {
       <div className="flex flex-col gap-4">
         {[
           { label: "Here's your logo:", name: "Bloom Bakery", color: "#f97316", icon: "🌸", sub: "PNG · SVG · Dark & light versions" },
-          { label: "Here's your app icon:", name: "Nova Consulting", color: "#6366f1", icon: "⚡", sub: "iOS · Android · 1024×1024" },
-          { label: "Here's your branding kit:", name: "Peak Fitness", color: "#10b981", icon: "🏔️", sub: "Logos · Colours · Fonts · Guidelines" },
-        ].map((brand) => (
-          <div key={brand.name} className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+          { label: "Here's your app icon:", name: "Bloom Bakery", color: "#f97316", icon: "🌸", sub: "iOS · Android · 1024×1024" },
+          { label: "Here's your branding kit:", name: "Bloom Bakery", color: "#f97316", icon: "🌸", sub: "Logos · Colours · Fonts · Guidelines" },
+        ].map((brand, i) => (
+          <div key={i} className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style={{ backgroundColor: brand.color + "20" }}>
               {brand.icon}
             </div>
