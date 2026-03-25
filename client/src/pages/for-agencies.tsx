@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { SpeakToExpertModal } from "@/components/speak-to-expert-modal";
 import { Navbar } from "@/components/navbar-general";
 import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
@@ -40,6 +42,7 @@ const links = [
 ];
 
 export default function ForAgencies() {
+  const [showModal, setShowModal] = useState(false);
   useSEO({ title: "Grunt for Agencies — Sell More for Your Clients | Grunt", description: "Deliver better results with less manual work. Grunt helps agencies close deals, run WhatsApp campaigns, and scale client revenue automatically.", keywords: "AI for agencies, WhatsApp marketing agency, close deals AI, agency sales automation", path: "/for-agencies" });
   return (
     <div className="min-h-screen bg-[#f8f6f1]">
@@ -101,17 +104,16 @@ export default function ForAgencies() {
       <section className="bg-[#111111] py-20 px-4 text-center">
         <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Partner with Grunt</h2>
         <p className="text-gray-400 text-lg mb-8">White-label AI tools your clients will love — and pay for.</p>
-        <a
-          href="https://calendly.com/nick-getgrunt/schedule-demo"
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          onClick={() => setShowModal(true)}
           className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 rounded-full text-lg transition-colors"
         >
-          Book a demo <ArrowRight className="w-5 h-5" />
-        </a>
+          Speak to an expert <ArrowRight className="w-5 h-5" />
+        </button>
       </section>
 
       <FooterGeneral />
+      {showModal && <SpeakToExpertModal onClose={() => setShowModal(false)} />}
     </div>
   );
 }

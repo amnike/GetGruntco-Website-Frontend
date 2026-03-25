@@ -78,7 +78,7 @@ const growBusinessPanels: Record<string, PanelItem[]> = {
   ],
   "gb-stores": [
     { href: "/researcher/enterprise", label: "Enterprise Solution", desc: "Deploy Grunt in your storefront" },
-    { href: "https://calendly.com/nick-getgrunt/schedule-demo", label: "Book a Demo", desc: "Talk to our team about your retail needs", external: true },
+    { href: "https://calendly.com/nick-getgrunt/schedule-demo", label: "Speak to an expert", desc: "Talk to our team about your retail needs", external: true },
   ],
 };
 
@@ -94,7 +94,7 @@ const agencyLinks: PanelItem[] = [
   { href: "/agencies/close-deals", label: "Close Deals", desc: "CRM for WhatsApp — sell your services and close more deals 24/7" },
   { href: "/agencies/whatsapp-sales", label: "WhatsApp Sales", desc: "Build and deploy WhatsApp sales agents for your clients in seconds" },
   { href: "/agencies/whatsapp-marketing", label: "WhatsApp Marketing", desc: "Deploy intelligent WhatsApp marketing for your clients and grow their revenue" },
-  { href: "https://calendly.com/nick-getgrunt/schedule-demo", label: "Book a Demo", desc: "Talk to our team about agency partnerships", external: true },
+  { href: "https://calendly.com/nick-getgrunt/schedule-demo", label: "Speak to an expert", desc: "Talk to our team about agency partnerships", external: true },
 ];
 
 function DropdownLink({ item, onClose }: { item: PanelItem; onClose: () => void }) {

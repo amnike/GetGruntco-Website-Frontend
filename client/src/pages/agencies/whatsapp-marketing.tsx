@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { SpeakToExpertModal } from "@/components/speak-to-expert-modal";
 import { Navbar } from "@/components/navbar-general";
 import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
@@ -558,6 +559,7 @@ const STAGES = [
 ];
 
 export default function AgencyWhatsAppMarketing() {
+  const [showModal, setShowModal] = useState(false);
   useSEO({ title: "WhatsApp Marketing Automation for Agencies | Grunt", description: "Run WhatsApp campaigns that get 80%+ open rates. Grunt automates promotions, re-engagement, and follow-ups for your agency clients.", keywords: "WhatsApp marketing automation, WhatsApp campaigns, WhatsApp broadcast AI, agency marketing tool", path: "/agencies/whatsapp-marketing" });
 
   const stageComponents = [
@@ -586,8 +588,8 @@ export default function AgencyWhatsAppMarketing() {
             <Button size="lg" onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
               Start Building <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
-            <Button size="lg" variant="outline" onClick={() => window.open("https://calendly.com/nick-getgrunt/schedule-demo", "_blank")} className="border-gray-300 text-gray-700 rounded-full px-8 bg-white">
-              Book a Demo
+            <Button size="lg" variant="outline" onClick={() => setShowModal(true)} className="border-gray-300 text-gray-700 rounded-full px-8 bg-white">
+              Speak to an expert
             </Button>
           </div>
         </div>
@@ -745,14 +747,15 @@ export default function AgencyWhatsAppMarketing() {
             <Button size="lg" onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
               Start Building <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
-            <Button size="lg" variant="outline" onClick={() => window.open("https://calendly.com/nick-getgrunt/schedule-demo", "_blank")} className="border-gray-300 text-gray-700 rounded-full px-8 bg-white">
-              Book a Demo
+            <Button size="lg" variant="outline" onClick={() => setShowModal(true)} className="border-gray-300 text-gray-700 rounded-full px-8 bg-white">
+              Speak to an expert
             </Button>
           </div>
         </div>
       </section>
 
       <FooterGeneral />
+      {showModal && <SpeakToExpertModal onClose={() => setShowModal(false)} />}
     </div>
   );
 }

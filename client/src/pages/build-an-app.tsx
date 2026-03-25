@@ -1,3 +1,4 @@
+import { SpeakToExpertModal } from "@/components/speak-to-expert-modal";
 import { Navbar } from "@/components/navbar-general";
 import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
@@ -177,6 +178,7 @@ const FAQ_ITEMS = [
 ];
 
 export default function BuildAnApp() {
+  const [showModal, setShowModal] = useState(false);
   useSEO({ title: "Build a Mobile App Without a Developer | Grunt", description: "Launch a fully branded mobile app for your business in minutes. Grunt builds, hosts, and maintains it — no coding required.", keywords: "build mobile app AI, no code app builder, branded app, business app no developer", path: "/build-an-app" });
   return (
     <div className="min-h-screen overflow-x-hidden" dir="ltr">
@@ -233,10 +235,10 @@ export default function BuildAnApp() {
             </Button>
             <Button
               variant="outline"
-              onClick={() => window.open("https://calendly.com/nick-getgrunt/schedule-demo", "_blank")}
+              onClick={() => setShowModal(true)}
               className="rounded-full px-8 py-3 text-base border-gray-300"
             >
-              Book a Demo
+              Speak to an expert
             </Button>
           </div>
         </div>
@@ -458,16 +460,17 @@ export default function BuildAnApp() {
             </Button>
             <Button
               variant="outline"
-              onClick={() => window.open("https://calendly.com/nick-getgrunt/schedule-demo", "_blank")}
+              onClick={() => setShowModal(true)}
               className="rounded-full px-8 py-3 text-base border-gray-300"
             >
-              Book a Demo
+              Speak to an expert
             </Button>
           </div>
         </div>
       </section>
 
       <FooterGeneral />
+      {showModal && <SpeakToExpertModal onClose={() => setShowModal(false)} />}
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { SpeakToExpertModal } from "@/components/speak-to-expert-modal";
 import { Navbar } from "@/components/navbar-general";
 import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
@@ -183,6 +184,7 @@ const faqs = [
 ];
 
 export default function WhatsAppSalesPage() {
+  const [showModal, setShowModal] = useState(false);
   useSEO({ title: "WhatsApp AI Sales Assistant | Grunt", description: "Turn WhatsApp into your highest-converting sales channel. Grunt follows up with leads, answers questions, and closes sales automatically.", keywords: "WhatsApp sales automation, WhatsApp AI bot, WhatsApp sales assistant, sell on WhatsApp", path: "/product/sales" });
   return (
     <div className="min-h-screen bg-white flex flex-col">
@@ -217,9 +219,9 @@ export default function WhatsAppSalesPage() {
                   size="lg"
                   variant="outline"
                   className="border-gray-200 text-gray-700 hover:bg-gray-50 text-base px-8 py-6 rounded-xl"
-                  onClick={() => window.open("https://calendly.com/nick-getgrunt/schedule-demo", "_blank")}
+                  onClick={() => setShowModal(true)}
                 >
-                  Book a Demo
+                  Speak to an expert
                 </Button>
               </div>
               <p className="text-sm text-gray-400 mt-4">No credit card required · Live in 30 minutes</p>
@@ -388,9 +390,9 @@ export default function WhatsAppSalesPage() {
                 size="lg"
                 variant="outline"
                 className="border-white text-white hover:bg-green-700 text-base px-10 py-6 rounded-xl"
-                onClick={() => window.open("https://calendly.com/nick-getgrunt/schedule-demo", "_blank")}
+                onClick={() => setShowModal(true)}
               >
-                Book a Demo
+                Speak to an expert
               </Button>
             </div>
           </div>
@@ -398,6 +400,7 @@ export default function WhatsAppSalesPage() {
       </main>
 
       <FooterGeneral />
+      {showModal && <SpeakToExpertModal onClose={() => setShowModal(false)} />}
     </div>
   );
 }

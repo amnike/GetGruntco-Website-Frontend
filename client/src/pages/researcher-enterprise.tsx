@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { SpeakToExpertModal } from "@/components/speak-to-expert-modal";
 import { Navbar } from "@/components/navbar-general";
 import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
@@ -53,6 +54,7 @@ function CameraViewMockup() {
 }
 
 export default function ResearcherEnterprise() {
+  const [showModal, setShowModal] = useState(false);
   useSEO({ title: "AI for Physical Retail Stores | Grunt", description: "Bring AI intelligence into your brick-and-mortar store. Grunt tracks foot traffic, reads customer behaviour, and helps your team sell more in-store.", keywords: "AI for physical stores, retail AI, in-store AI, foot traffic analysis, brick and mortar AI", path: "/researcher/enterprise" });
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
@@ -75,11 +77,11 @@ export default function ResearcherEnterprise() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button
-              onClick={() => window.open('https://calendly.com/nick-getgrunt/schedule-demo', '_blank')}
+              onClick={() => setShowModal(true)}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
               size="lg"
             >
-              Book a Demo
+              Speak to an expert
             </Button>
             <Button
               onClick={() => window.location.href = '/researcher'}
@@ -339,11 +341,11 @@ export default function ResearcherEnterprise() {
           </h2>
           <p className="text-gray-400 mb-8">Schedule a walkthrough with our enterprise team.</p>
           <Button
-            onClick={() => window.open('https://calendly.com/nick-getgrunt/schedule-demo', '_blank')}
+            onClick={() => setShowModal(true)}
             className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8"
             size="lg"
           >
-            Book a Demo
+            Speak to an expert
           </Button>
         </div>
       </section>
@@ -355,6 +357,7 @@ export default function ResearcherEnterprise() {
         onScrollToTestimonials={() => {}}
         onScrollToFAQ={() => {}}
       />
+      {showModal && <SpeakToExpertModal onClose={() => setShowModal(false)} />}
     </div>
   );
 }
