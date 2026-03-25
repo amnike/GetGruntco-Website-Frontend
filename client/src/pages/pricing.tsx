@@ -2,8 +2,8 @@ import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
-import { ArrowRight, Shield, CheckCircle2, Zap, Rocket, Sparkles, Crown } from "lucide-react";
-import { useState, useEffect } from "react";
+import { ArrowRight, Shield, CheckCircle2, Zap, Rocket, Sparkles, Crown, Info } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
 
 function useIsEgypt() {
   const [isEgypt, setIsEgypt] = useState(false);
@@ -76,7 +76,7 @@ export default function Pricing() {
                 Get started
               </Button>
               <div className="space-y-2.5 flex-1">
-                <IncludedItem text="Market Research Essentials" />
+                <IncludedItem text="1 Limited Market Research" tooltip="Basic product research only. Doesn't include profit margins, supplier sourcing, or which cities it's selling best in." />
                 <IncludedItem text="Launch 1 Business" />
                 <IncludedItem text="1 Logo Design" />
                 <IncludedItem text="2 Social Posts / Month" />
@@ -109,7 +109,7 @@ export default function Pricing() {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
               <div className="space-y-2.5 flex-1">
-                <IncludedItem text="Market Research Essentials" />
+                <IncludedItem text="3 Full Market Research" tooltip="Full product deep-dive: profit margins, supplier sourcing, top-performing cities, demand data, and competition breakdown — for 3 products per month." />
                 <IncludedItem text="Launch 1 Business" />
                 <IncludedItem text="Starter Logo" />
                 <IncludedItem text="Starter Website" />
@@ -142,14 +142,17 @@ export default function Pricing() {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
               <div className="space-y-2.5 flex-1">
-                <IncludedItem text="Advanced Market Research + AI Insights" />
-                <IncludedItem text="Launch Unlimited Projects" />
+                <IncludedItem text="Unlimited Full Market Research" tooltip="Run as many full research reports as you need — every product gets margins, supplier contacts, city-by-city demand, competition breakdown, and AI-scored opportunity rating." />
+                <IncludedItem text="Real-time Trend Alerts" tooltip="Get notified the moment a product starts gaining momentum in your market — before it peaks, before your competitors notice." />
+                <IncludedItem text="Supplier Contact Database" tooltip="Direct access to verified manufacturer and wholesale supplier contacts so you can skip the middleman and go straight to source." />
+                <IncludedItem text="AI Product Scoring" tooltip="Every research report includes a success likelihood score — Grunt's AI weighs demand, margins, competition, and timing to tell you whether to go or pass." />
+                <IncludedItem text="City-by-City Demand Heatmap" tooltip="See exactly which cities are buying what — so you know where to run ads and where to focus your inventory before you spend a dirham." />
+                <IncludedItem text="Unlimited Projects & Businesses" />
                 <IncludedItem text="Multiple Logos & Websites" />
                 <IncludedItem text="Mobile App for Your Business" />
-                <IncludedItem text="AI Sales Agent (Chat, WhatsApp & Email)" />
-                <IncludedItem text="Advanced Analytics Dashboard" />
+                <IncludedItem text="AI Sales Agent (Chat, WhatsApp & Email)" tooltip="An AI that handles inbound leads, follows up on cold leads, and closes sales — across chat, WhatsApp, and email. Works 24/7." />
                 <IncludedItem text="Email Marketing Campaigns" />
-                <IncludedItem text="Full Customer Acquisition Suite" />
+                <IncludedItem text="Advanced Analytics Dashboard" />
                 <IncludedItem text="Priority Support" />
               </div>
             </div>
@@ -270,20 +273,42 @@ export default function Pricing() {
   );
 }
 
-function IncludedItem({ text }: { text: string }) {
+function FeatureItem({ text, tooltip, dark }: { text: string; tooltip?: string; dark?: boolean }) {
+  const [show, setShow] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
   return (
-    <div className="flex items-start gap-2.5">
-      <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
-      <p className="text-sm text-gray-700">{text}</p>
+    <div className="flex items-start gap-2.5" ref={ref}>
+      <CheckCircle2 className={`w-4 h-4 mt-0.5 flex-shrink-0 ${dark ? "text-amber-400" : "text-emerald-500"}`} />
+      <div className="relative">
+        {tooltip ? (
+          <button
+            className={`text-sm text-left border-b border-dashed ${dark ? "text-gray-300 border-gray-600" : "text-gray-700 border-gray-400"} cursor-default`}
+            onMouseEnter={() => setShow(true)}
+            onMouseLeave={() => setShow(false)}
+            onFocus={() => setShow(true)}
+            onBlur={() => setShow(false)}
+          >
+            {text}
+          </button>
+        ) : (
+          <p className={`text-sm ${dark ? "text-gray-300" : "text-gray-700"}`}>{text}</p>
+        )}
+        {show && tooltip && (
+          <div className="absolute bottom-full left-0 mb-2 z-50 w-60 bg-gray-900 text-white text-xs leading-relaxed rounded-xl px-3 py-2.5 shadow-xl pointer-events-none">
+            {tooltip}
+            <div className="absolute top-full left-4 w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-gray-900" />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
 
-function IncludedItemDark({ text }: { text: string }) {
-  return (
-    <div className="flex items-start gap-2.5">
-      <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
-      <p className="text-sm text-gray-300">{text}</p>
-    </div>
-  );
+function IncludedItem({ text, tooltip }: { text: string; tooltip?: string }) {
+  return <FeatureItem text={text} tooltip={tooltip} />;
+}
+
+function IncludedItemDark({ text, tooltip }: { text: string; tooltip?: string }) {
+  return <FeatureItem text={text} tooltip={tooltip} dark />;
 }
