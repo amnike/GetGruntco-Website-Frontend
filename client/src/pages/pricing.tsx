@@ -224,16 +224,22 @@ export default function Pricing() {
                 </tr>
               </thead>
               <tbody>
+                <CompareGroup label="Launch & Growth" />
+                <CompareRow feature="Launch action plan" free={false} pro={true} max={true} highlight />
+                <CompareRow feature="Customer acquisition strategy" free={false} pro={true} max={true} />
+
                 <CompareGroup label="See What To Sell" />
                 <CompareRow feature="Searches per month" free="1" pro="3" max="30" highlight />
                 <CompareRow feature="Profit margins & sourcing" free={false} pro={true} max={true} />
                 <CompareRow feature="Top-selling cities" free={false} pro={true} max={true} />
+                <CompareRow feature="Trending Product Alert" free={false} pro={true} max={true} />
                 <CompareRow feature="What competitors did to win customers" free={false} pro={false} max={true} />
 
                 <CompareGroup label="Logo & Website" />
                 <CompareRow feature="Logo" free="Starter" pro="Full package" max="Full package" highlight />
-                <CompareRow feature="Branding kit" free={false} pro={true} max={true} />
                 <CompareRow feature="Website" free="Basic (100 visitors/mo)" pro="Full website" max="Full website" />
+                <CompareRow feature="SEO + GEO optimisation" free={false} pro={true} max={true} />
+                <CompareRow feature="Branding kit" free={false} pro={true} max={true} />
 
                 <CompareGroup label="Build an App" />
                 <CompareRow feature="Custom business app" free={false} pro={false} max={true} highlight />
@@ -244,15 +250,19 @@ export default function Pricing() {
                 <CompareRow feature="Ad creatives (Meta)" free={false} pro={false} max="6/month" />
                 <CompareRow feature="Meta campaign audits & fix recommendations" free={false} pro={false} max={true} />
 
+                <CompareGroup label="WhatsApp Store Manager" />
+                <CompareRow feature="Manage store from WhatsApp" free={false} pro={false} max={true} highlight />
+
                 <CompareGroup label="AI Sales Agent" />
                 <CompareRow feature="WhatsApp messages/month" free={false} pro={false} max="200/month" highlight />
-                <CompareRow feature="Closes leads 24/7" free={false} pro={false} max={true} />
+                <CompareRow feature="Sells 24/7 while you sleep" free={false} pro={false} max={true} />
+                <CompareRow feature="Win-Back Campaigns" free={false} pro={false} max={true} />
+                <CompareRow feature="Upsell Engine" free={false} pro={false} max={true} />
 
                 <CompareGroup label="Get More Customers" />
                 <CompareRow feature="See why visitors don't buy" free="Limited report" pro={true} max={true} highlight />
                 <CompareRow feature="Visitor tracking" free={false} pro="100 visitors" max="All visitors" />
                 <CompareRow feature="Auto-fix store issues/month" free={false} pro="2" max="10" />
-                <CompareRow feature="Competitor close analysis" free={false} pro={false} max={true} />
 
                 <CompareGroup label="Support" />
                 <CompareRow feature="Support type" free="Community" pro="Email" max="Priority" highlight />
