@@ -563,7 +563,7 @@ export default function BuildAnApp() {
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-sm font-semibold text-violet-400 mb-4 tracking-wide">Mobile App Plan</p>
           <h2 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
-            Your app, built and live.<br />For $20/mo.
+            Skip the developer.<br />Under $20/mo.
           </h2>
           <p className="text-gray-400 text-lg mb-12">
             No developer. No agency. No $50,000 bill. Just describe what you need and Grunt builds it.
