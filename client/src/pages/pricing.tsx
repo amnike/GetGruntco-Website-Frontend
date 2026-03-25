@@ -374,8 +374,7 @@ export default function Pricing() {
 function ProductSubItem({ detail, tooltip, dark }: { detail: string; tooltip?: string; dark?: boolean }) {
   const [show, setShow] = useState(false);
   return (
-    <div className="relative flex items-start gap-3 py-1.5 pl-7">
-      <CheckCircle2 className={`w-4 h-4 mt-0.5 flex-shrink-0 ${dark ? "text-amber-400" : "text-emerald-500"}`} />
+    <div className="relative flex items-start py-1 pl-7">
       <div className="flex-1 min-w-0">
         {tooltip ? (
           <button
