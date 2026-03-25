@@ -258,16 +258,15 @@
 }
 
 @keyframes cursorClick {
-  0% { left: 100px; top: 310px; }
-  15% { left: 60px; top: 200px; }
-  30% { left: 18px; top: 14px; }
-  40% { left: 18px; top: 14px; transform: scale(0.85); }
-  45% { left: 18px; top: 14px; transform: scale(1); }
-  60% { left: 60px; top: 200px; }
-  75% { left: 100px; top: 310px; }
-  80% { left: 100px; top: 310px; transform: scale(0.85); }
-  85% { left: 100px; top: 310px; transform: scale(1); }
-  100% { left: 100px; top: 310px; }
+  0%   { left: 310px; top: 172px; }
+  12%  { left: 310px; top: 157px; }
+  24%  { left: 310px; top: 157px; }
+  46%  { left: 208px; top: 18px; }
+  56%  { left: 196px; top: 4px; }
+  68%  { left: 196px; top: 4px; }
+  84%  { left: 310px; top: 172px; }
+  94%  { left: 310px; top: 172px; }
+  100% { left: 310px; top: 172px; }
 }
 
 .animate-cursor-click {
