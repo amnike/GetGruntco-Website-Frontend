@@ -288,9 +288,9 @@ export default function BuildAnApp() {
             </div>
           </div>
           <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-10">
-            Design a mobile app
+            Get a mobile app
             <span className="block relative text-orange-500 pb-4">
-              for less than $20/mo
+              for under $20
               <svg
                 aria-hidden="true"
                 className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[260px] md:w-[360px] lg:w-[440px]"
