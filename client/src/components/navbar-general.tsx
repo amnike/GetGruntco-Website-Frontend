@@ -60,7 +60,7 @@ const growBusinessItems: LeftItem[] = [
 
 const growBusinessPanels: Record<string, PanelItem[]> = {
   "gb-increase-sales": [
-    { href: "/version2", label: "How It Works", desc: "See how Grunt turns visitors into paying customers" },
+    { href: "/increase-your-sales", label: "How It Works", desc: "See how Grunt turns visitors into paying customers" },
     { href: "/why-grunt", label: "Why Grunt", desc: "Why businesses choose Grunt over everything else" },
     { href: "https://app.getgrunt.co/sign-up", label: "Try It Free", desc: "Get started — no credit card required", external: true },
   ],

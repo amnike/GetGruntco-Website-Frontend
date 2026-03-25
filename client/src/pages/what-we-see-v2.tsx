@@ -1014,7 +1014,7 @@ function MicroExpressionDemo() {
 }
 
 export default function WhatWeSeeV2() {
-  useSEO({ title: "How Grunt Increases Your Sales | Grunt", description: "See how Grunt reads buyer behaviour signals and converts more of your visitors into paying customers — automatically, around the clock.", keywords: "increase sales AI, convert visitors to customers, sales conversion AI, ecommerce sales assistant", path: "/version2" });
+  useSEO({ title: "How Grunt Increases Your Sales | Grunt", description: "See how Grunt reads buyer behaviour signals and converts more of your visitors into paying customers — automatically, around the clock.", keywords: "increase sales AI, convert visitors to customers, sales conversion AI, ecommerce sales assistant", path: "/increase-your-sales" });
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
       <Navbar />
