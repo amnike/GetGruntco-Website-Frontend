@@ -138,7 +138,7 @@ export default function Pricing() {
               </Button>
               <div className="flex-1">
                 <div>
-                  <ProductRow product="See What To Sell" detail="3 in-demand product & service searches/month with advanced insights" tooltip="Each search surfaces a proven product or service with real buyers. You get profit margins, where to source it, which cities are already buying it, and who your competition is." />
+                  <ProductRow product="See What To Sell" detail="Find in demand products and services with advanced insights" tooltip="Each search surfaces a proven product or service with real buyers. You get profit margins, where to source it, which cities are already buying it, and who your competition is." />
                   <ProductRow product="Logo & Website" detail="Full logo, website & branding kit" tooltip="Primary logo, alternates, icon, brand colors, typography, and a full website — plus a branding kit so every post and ad looks consistent." />
                   <ProductRow product="Social Media Content" detail="7 posts/week, weekly audit & Meta ad guidance" tooltip="7 AI-written posts per week built to convert, a weekly review of what's working, and hands-on help getting your first Meta ad set up properly." />
                   <ProductRow product="Get More Customers" detail="See why 100 visitors don't buy & auto-fix 1 leak/month" tooltip="Track 100 visitors with heatmaps and session recordings, see exactly where they drop off, and automatically fix your single biggest conversion leak every month." />
@@ -176,7 +176,7 @@ export default function Pricing() {
                 </div>
                 <div>
                   <ProductRow dark product="Build an App" detail="We build your custom business app" tooltip="Tell us what you need and we build it — booking systems, inventory tools, customer portals, anything your business runs on." />
-                  <ProductRow dark product="See What To Sell" detail="30 searches/month with exclusive insights" tooltip="Same full depth as Pro — profit margins, sourcing, top cities, and competitor breakdown — but 10x the volume. Add-on packs available when you need to go further." />
+                  <ProductRow dark product="See What To Sell" detail="Find in demand products and services with exclusive insights" tooltip="Same full depth as Pro — profit margins, sourcing, top cities, and competitor breakdown — but 10x the volume. Add-on packs available when you need to go further." />
                   <ProductRow dark product="Social Media Content" detail="6 ad creatives & Meta campaign audits" tooltip="6 Meta ad creatives per month ready to upload, plus we audit your campaigns, identify what's wasting budget, and give you a fix-by-fix action plan." />
                   <ProductRow dark product="AI Sales Agent" detail="200 WhatsApp messages/month" tooltip="4x more outbound WhatsApp messages than Pro — so you can follow up with far more leads every single month without lifting a finger." />
                   <ProductRow dark product="Get More Customers" detail="See why ALL visitors don't buy & auto-fix 10 store issues/month" tooltip="See exactly what tactics closed your competitors' sales, track every single visitor on your site with no cap, and automatically fix your biggest conversion leak each month." />
