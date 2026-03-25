@@ -1171,6 +1171,33 @@ Only output the pitch content, no explanations.`;
     }
   });
 
+  app.post("/api/talk-to-expert", async (req, res) => {
+    const { name, email, business, hasWebsite, goal } = req.body;
+    try {
+      await sgMail.send({
+        to: "nick@getgrunt.co",
+        from: "hello@getgrunt.co",
+        subject: `🔥 New Expert Request — ${name}`,
+        html: `
+          <div style="font-family:sans-serif;max-width:500px;margin:0 auto;padding:24px">
+            <h2 style="margin:0 0 16px">New Talk To Expert submission</h2>
+            <table style="width:100%;border-collapse:collapse">
+              <tr><td style="padding:8px 0;color:#6b7280;font-size:13px">Name</td><td style="padding:8px 0;font-weight:600">${name}</td></tr>
+              <tr><td style="padding:8px 0;color:#6b7280;font-size:13px">Email</td><td style="padding:8px 0;font-weight:600"><a href="mailto:${email}">${email}</a></td></tr>
+              <tr><td style="padding:8px 0;color:#6b7280;font-size:13px">Business</td><td style="padding:8px 0;font-weight:600">${business}</td></tr>
+              <tr><td style="padding:8px 0;color:#6b7280;font-size:13px">Has website?</td><td style="padding:8px 0;font-weight:600">${hasWebsite}</td></tr>
+              <tr><td style="padding:8px 0;color:#6b7280;font-size:13px">Main goal</td><td style="padding:8px 0;font-weight:600">${goal}</td></tr>
+            </table>
+            <p style="margin-top:20px;font-size:13px;color:#6b7280">Sent from the Get Logo & Website page — /get-logo-website</p>
+          </div>
+        `,
+      });
+    } catch (err) {
+      console.error("Failed to send talk-to-expert email:", err);
+    }
+    res.json({ ok: true });
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

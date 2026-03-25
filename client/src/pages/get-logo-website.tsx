@@ -27,9 +27,47 @@ function FadeIn({ children, className = "" }: { children: React.ReactNode; class
 function TalkToHumanModal({ onClose }: { onClose: () => void }) {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({ name: "", email: "", business: "", hasWebsite: "", goal: "" });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [expertCount, setExpertCount] = useState(() => Math.floor(Math.random() * 3) + 2);
 
-  const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
-  const ready = form.name && form.email && form.business && form.hasWebsite && form.goal;
+  useEffect(() => {
+    if (expertCount >= 7) return;
+    const delay = Math.random() * 6000 + 4000;
+    const t = setTimeout(() => setExpertCount(n => Math.min(n + 1, 7)), delay);
+    return () => clearTimeout(t);
+  }, [expertCount]);
+
+  const set = (k: string, v: string) => {
+    setForm(f => ({ ...f, [k]: v }));
+    setErrors(e => ({ ...e, [k]: "" }));
+  };
+
+  const validate = () => {
+    const errs: Record<string, string> = {};
+    if (!form.name.trim()) errs.name = "Name is required";
+    if (!form.email.trim()) errs.email = "Email is required";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = "Enter a valid email";
+    if (!form.business.trim()) errs.business = "Tell us about your business";
+    if (!form.hasWebsite) errs.hasWebsite = "Please select an option";
+    if (!form.goal) errs.goal = "Please select a goal";
+    setErrors(errs);
+    return Object.keys(errs).length === 0;
+  };
+
+  const handleSubmit = async () => {
+    if (!validate()) return;
+    setSubmitting(true);
+    try {
+      await fetch("/api/talk-to-expert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+    } catch (_) {}
+    setSubmitting(false);
+    setStep(2);
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
@@ -42,7 +80,9 @@ function TalkToHumanModal({ onClose }: { onClose: () => void }) {
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-medium text-gray-500">Available now to help</span>
+            <span className="text-xs font-medium text-gray-500">
+              {expertCount} expert{expertCount !== 1 ? "s" : ""} available to assist you
+            </span>
           </div>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors">
             <X className="w-4 h-4" />
@@ -62,8 +102,9 @@ function TalkToHumanModal({ onClose }: { onClose: () => void }) {
                     value={form.name}
                     onChange={e => set("name", e.target.value)}
                     placeholder="Nick"
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+                    className={`w-full border rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent ${errors.name ? "border-red-400 bg-red-50" : "border-gray-200"}`}
                   />
+                  {errors.name && <p className="text-[10px] text-red-500 mt-1">{errors.name}</p>}
                 </div>
                 <div>
                   <label className="text-xs font-medium text-gray-600 block mb-1">Email</label>
@@ -72,8 +113,9 @@ function TalkToHumanModal({ onClose }: { onClose: () => void }) {
                     onChange={e => set("email", e.target.value)}
                     placeholder="nick@example.com"
                     type="email"
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+                    className={`w-full border rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent ${errors.email ? "border-red-400 bg-red-50" : "border-gray-200"}`}
                   />
+                  {errors.email && <p className="text-[10px] text-red-500 mt-1">{errors.email}</p>}
                 </div>
               </div>
 
@@ -83,8 +125,9 @@ function TalkToHumanModal({ onClose }: { onClose: () => void }) {
                   value={form.business}
                   onChange={e => set("business", e.target.value)}
                   placeholder="e.g. dental clinic, clothing brand, real estate agency…"
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+                  className={`w-full border rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent ${errors.business ? "border-red-400 bg-red-50" : "border-gray-200"}`}
                 />
+                {errors.business && <p className="text-[10px] text-red-500 mt-1">{errors.business}</p>}
               </div>
 
               <div>
@@ -94,12 +137,13 @@ function TalkToHumanModal({ onClose }: { onClose: () => void }) {
                     <button
                       key={opt}
                       onClick={() => set("hasWebsite", opt)}
-                      className={`rounded-xl px-3 py-2 text-xs font-medium border transition-all ${form.hasWebsite === opt ? "bg-gray-900 text-white border-gray-900" : "border-gray-200 text-gray-600 hover:border-gray-400"}`}
+                      className={`rounded-xl px-3 py-2 text-xs font-medium border transition-all ${form.hasWebsite === opt ? "bg-gray-900 text-white border-gray-900" : errors.hasWebsite ? "border-red-300 text-gray-600" : "border-gray-200 text-gray-600 hover:border-gray-400"}`}
                     >
                       {opt}
                     </button>
                   ))}
                 </div>
+                {errors.hasWebsite && <p className="text-[10px] text-red-500 mt-1">{errors.hasWebsite}</p>}
               </div>
 
               <div>
@@ -109,20 +153,22 @@ function TalkToHumanModal({ onClose }: { onClose: () => void }) {
                     <button
                       key={opt}
                       onClick={() => set("goal", opt)}
-                      className={`rounded-xl px-3 py-2 text-xs font-medium border transition-all text-left ${form.goal === opt ? "bg-gray-900 text-white border-gray-900" : "border-gray-200 text-gray-600 hover:border-gray-400"}`}
+                      className={`rounded-xl px-3 py-2 text-xs font-medium border transition-all text-left ${form.goal === opt ? "bg-gray-900 text-white border-gray-900" : errors.goal ? "border-red-300 text-gray-600" : "border-gray-200 text-gray-600 hover:border-gray-400"}`}
                     >
                       {opt}
                     </button>
                   ))}
                 </div>
+                {errors.goal && <p className="text-[10px] text-red-500 mt-1">{errors.goal}</p>}
               </div>
             </div>
 
             <button
-              onClick={() => ready && setStep(2)}
-              className={`w-full mt-6 rounded-xl py-3 text-sm font-semibold flex items-center justify-center gap-2 transition-all ${ready ? "bg-gray-900 text-white hover:bg-gray-800" : "bg-gray-100 text-gray-400 cursor-not-allowed"}`}
+              onClick={handleSubmit}
+              disabled={submitting}
+              className="w-full mt-6 rounded-xl py-3 text-sm font-semibold flex items-center justify-center gap-2 transition-all bg-gray-900 text-white hover:bg-gray-800 disabled:opacity-60"
             >
-              Pick a time to talk <ChevronRight className="w-4 h-4" />
+              {submitting ? "Sending…" : <>Talk To Expert <ChevronRight className="w-4 h-4" /></>}
             </button>
           </div>
         )}
