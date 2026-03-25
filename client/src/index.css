@@ -258,16 +258,23 @@
 }
 
 @keyframes cursorClick {
-  0%   { left: 310px; top: 172px; }
-  18%  { left: 310px; top: 172px; }
-  52%  { left: 8px; top: 8px; }
-  68%  { left: 8px; top: 8px; }
-  88%  { left: 310px; top: 172px; }
-  100% { left: 310px; top: 172px; }
+  0%   { left: 310px; top: 68px; }    /* at price */
+  6%   { left: 310px; top: 68px; }    /* pause at price */
+  16%  { left: 310px; top: 172px; }   /* scroll down to reviews */
+  23%  { left: 310px; top: 172px; }   /* pause at reviews */
+  33%  { left: 310px; top: 68px; }    /* scroll back up to price */
+  40%  { left: 310px; top: 68px; }    /* pause at price */
+  50%  { left: 310px; top: 172px; }   /* scroll down to reviews again */
+  57%  { left: 310px; top: 172px; }   /* pause at reviews */
+  65%  { left: 310px; top: 228px; }   /* scroll past reviews */
+  68%  { left: 310px; top: 228px; }   /* brief pause below reviews */
+  82%  { left: 8px; top: 8px; }       /* drift to exit button */
+  92%  { left: 8px; top: 8px; }       /* hover at exit */
+  100% { left: 310px; top: 68px; }    /* return to price */
 }
 
 .animate-cursor-click {
-  animation: cursorClick 4s ease-in-out infinite;
+  animation: cursorClick 9s ease-in-out infinite;
 }
 
 @keyframes scrollLogos {
