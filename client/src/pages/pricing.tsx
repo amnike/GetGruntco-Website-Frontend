@@ -176,7 +176,7 @@ export default function Pricing() {
                 </div>
                 <div>
                   <ProductRow dark product="Build an App" detail="We build your custom business app" tooltip="Tell us what you need and we build it — booking systems, inventory tools, customer portals, anything your business runs on." />
-                  <ProductRow dark product="See What To Sell" detail="Find in demand products and services with exclusive insights" tooltip="Same full depth as Pro — profit margins, sourcing, top cities, and competitor breakdown — but 10x the volume. Add-on packs available when you need to go further." />
+                  <ProductRow dark product="See What To Sell" detail="See what competitors are doing to win customers" tooltip="Same full depth as Pro — profit margins, sourcing, top cities, and competitor breakdown — but 10x the volume. Add-on packs available when you need to go further." />
                   <ProductRow dark product="Get Help Selling" detail="6 ad creatives & Meta campaign audits" tooltip="6 Meta ad creatives per month ready to upload, plus we audit your campaigns, identify what's wasting budget, and give you a fix-by-fix action plan." />
                   <ProductRow dark product="AI Sales Agent" detail="200 WhatsApp messages/month" tooltip="4x more outbound WhatsApp messages than Pro — so you can follow up with far more leads every single month without lifting a finger." />
                   <ProductRow dark product="Get More Customers" detail="See why ALL visitors don't buy & auto-fix 10 store issues/month" tooltip="See exactly what tactics closed your competitors' sales, track every single visitor on your site with no cap, and automatically fix your biggest conversion leak each month." />
