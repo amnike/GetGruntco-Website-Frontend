@@ -258,7 +258,7 @@ export default function Pricing() {
                 <CompareGroup label="AI Sales Agent" />
                 <CompareRow feature="Website AI Sales Assistant" free="7-day trial" pro="Basic" max="Full" highlight />
                 <CompareRow feature="WhatsApp messages/month" free={false} pro={false} max="200/month" />
-                <CompareRow feature="Sells 24/7 while you sleep" free={false} pro="Website only" max="Website + WhatsApp" />
+                <CompareRow feature="Sells 24/7 while you sleep" free="7-day trial" pro="Website only" max="Website + WhatsApp" />
                 <CompareRow feature="Win-Back Campaigns" free={false} pro={false} max={true} />
                 <CompareRow feature="Upsell Engine" free={false} pro={false} max={true} />
 
