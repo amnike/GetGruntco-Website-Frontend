@@ -141,7 +141,7 @@ export default function Pricing() {
                   <ProductRow product="Logo & Website" detail="Full logo, website & branding kit" tooltip="Primary logo, alternates, icon, brand colors, typography, and a full website — plus a branding kit so every post and ad looks consistent." />
                   <ProductRow product="Social Media Content" detail="7 high-converting posts/week + step by step plan to get customers" tooltip="7 AI-written posts per week built to convert, a weekly review of what's working, and hands-on help getting your first Meta ad set up properly." />
                   <ProductRow product="Get More Customers" detail="See why 100 visitors don't buy & auto-fix 2 store issues/month" tooltip="Track 100 visitors with session recordings, see exactly where they drop off, and automatically identify and fix 2 store issues every month." />
-                  <ProductRow product="Launch & Growth" detail="Help launching or growing your business to get customers" tooltip="Whether you're starting from scratch or already running, we give you a clear action plan — what to do first, what to fix, and exactly how to get your first or next customers." />
+                  <ProductRow product="Launch & Growth" detail="Help launching and finding customers for your brand" tooltip="Whether you're starting from scratch or already running, we give you a clear action plan — what to do first, what to fix, and exactly how to get your first or next customers." />
                 </div>
               </div>
             </div>
