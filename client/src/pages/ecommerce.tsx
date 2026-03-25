@@ -755,8 +755,9 @@ export default function Ecommerce() {
         </div>
 
         {/* Product UI mockup — tabbed window rising from bottom */}
-        <div className="max-w-4xl mx-auto overflow-hidden rounded-t-2xl" style={{ height: '500px' }}>
+        <div className="max-w-4xl mx-auto overflow-hidden rounded-t-2xl relative" style={{ height: '500px' }}>
           <HeroDashboardMockup />
+          <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none" style={{ background: "linear-gradient(to top, #f8f6f1 10%, transparent)" }} />
         </div>
       </section>
 
