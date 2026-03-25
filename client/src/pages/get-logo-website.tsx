@@ -4,7 +4,7 @@ import { useSEO } from "@/hooks/use-seo";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Zap, Globe, Palette, Sparkles, Clock, X, Download, Phone, ChevronRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, Zap, Globe, Palette, Sparkles, Clock, X, Download, Users, ChevronRight } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
 function FadeIn({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -221,7 +221,7 @@ function TalkToHumanModal({ onClose }: { onClose: () => void }) {
                 disabled={submitting}
                 className="w-full mt-6 rounded-xl py-3 text-sm font-semibold flex items-center justify-center gap-2 transition-all bg-gray-900 text-white hover:bg-gray-800 disabled:opacity-60"
               >
-                {submitting ? "Sending…" : <>Talk To Expert <ChevronRight className="w-4 h-4" /></>}
+                {submitting ? "Sending…" : <>Speak To Expert <ChevronRight className="w-4 h-4" /></>}
               </button>
             )}
           </div>
@@ -438,8 +438,8 @@ export default function GetLogoWebsite() {
               className="border-gray-300 text-gray-700 rounded-xl px-8 py-4 text-base font-semibold h-auto"
               onClick={() => setShowTalkModal(true)}
             >
-              <Phone className="w-4 h-4 mr-2" />
-              Talk to a human
+              <Users className="w-4 h-4 mr-2" />
+              Speak to an expert
             </Button>
           </div>
           <p className="text-sm text-gray-400 mt-4">Ready in 30 seconds · No designer needed · No hosting costs</p>
