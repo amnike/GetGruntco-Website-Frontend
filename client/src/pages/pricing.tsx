@@ -103,6 +103,7 @@ export default function Pricing() {
                 Get started
               </Button>
               <div className="flex-1">
+                <ProductRow product="Launch & Growth" detail="Basic AI assistance launching and finding customers for your brand" tooltip="Get a simple starting point — Grunt helps you figure out what to focus on first and how to find your first customers, even if you're starting from scratch." />
                 <ProductRow product="See What To Sell" detail="1 validated product idea with real demand data" tooltip="We scan TikTok, Instagram, Facebook, and ChatGPT across every city to find the most searched products and services — so you know real demand exists before you invest anything." />
                 <ProductRow product="Logo & Website" detail="Starter logo + Starter website" tooltip="A clean starter logo and a one-page sales site for your business — handles up to 100 visitors per month, enough to test the market." />
                 <ProductRow product="Social Media Content" detail="1 high-converting social post" tooltip="One AI-written post built to turn followers into buyers — not just rack up likes. Written for your product and audience." />
@@ -225,7 +226,7 @@ export default function Pricing() {
               </thead>
               <tbody>
                 <CompareGroup label="Launch & Growth" />
-                <CompareRow feature="Launch action plan" free={false} pro={true} max={true} highlight />
+                <CompareRow feature="Launch action plan" free="Basic" pro="Full" max="Full" highlight />
                 <CompareRow feature="Customer acquisition strategy" free={false} pro={true} max={true} />
 
                 <CompareGroup label="See What To Sell" />
