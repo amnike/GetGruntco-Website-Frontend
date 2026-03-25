@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ArrowRight, CheckCircle2, Zap, Clock, Smartphone, Globe, ShoppingCart, MessageSquare, Star, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
+import velvetTacoPhoto from "@assets/image_1774438446763.png";
 import appLogo1 from "@assets/Tazikis_Logo-Blue_1774436706234.png";
 import appLogo2 from "@assets/image_1774437601572.png";
 import appLogo3 from "@assets/45066honeygrow-wordmark_black_R_1774437134740.png";
@@ -490,6 +491,79 @@ export default function BuildAnApp() {
                 </div>
               </FadeIn>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Case Study - Velvet Taco */}
+      <section className="py-20 sm:py-28 px-4 sm:px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <FadeIn>
+            <div className="inline-flex items-center gap-2 bg-orange-50 text-orange-600 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide mb-6">
+              Case Study
+            </div>
+          </FadeIn>
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Story */}
+            <FadeIn>
+              <div>
+                <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-4 leading-tight">
+                  How Velvet Taco stopped turning away customers at the drive-thru
+                </h2>
+                <p className="text-gray-500 text-lg mb-6 leading-relaxed">
+                  At their Nashville location on Division Street, Velvet Taco had a problem money couldn't fix the old way — the line. Peak hours meant 25+ minute waits, cars blocking the street, and frustrated customers leaving before they even ordered.
+                </p>
+                <p className="text-gray-500 text-base mb-8 leading-relaxed">
+                  They launched a mobile pre-order app. Customers order ahead, skip the queue, and pick up in under 3 minutes. The result? Throughput increased, average ticket size went up (people browse more when they're not rushing), and the team stopped losing revenue to walk-aways.
+                </p>
+
+                {/* Stats */}
+                <div className="grid grid-cols-3 gap-4 mb-8">
+                  {[
+                    { stat: "34%", label: "more orders served per hour" },
+                    { stat: "3 min", label: "avg. pickup time" },
+                    { stat: "$0", label: "extra staff needed" },
+                  ].map(({ stat, label }) => (
+                    <div key={label} className="text-center bg-[#f8f6f1] rounded-2xl py-4 px-2">
+                      <p className="font-bold text-2xl text-gray-900">{stat}</p>
+                      <p className="text-xs text-gray-500 mt-1 leading-tight">{label}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <Button
+                  onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
+                  className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-7 py-3"
+                >
+                  Build your app
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </div>
+            </FadeIn>
+
+            {/* Photo */}
+            <FadeIn className="relative">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+                <img
+                  src={velvetTacoPhoto}
+                  alt="Velvet Taco Nashville location"
+                  className="w-full object-cover"
+                  style={{ aspectRatio: "4/3" }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <div className="flex items-center gap-3">
+                    <img src={appLogo6} alt="Velvet Taco" className="h-8 w-auto object-contain brightness-0 invert" />
+                  </div>
+                  <p className="text-white/70 text-xs mt-1">Nashville, TN — Division Street</p>
+                </div>
+              </div>
+              {/* Pull quote */}
+              <div className="absolute -bottom-5 -left-4 bg-gray-900 text-white rounded-2xl px-5 py-4 max-w-[220px] shadow-xl hidden lg:block">
+                <p className="text-sm font-medium leading-snug">"We went from turning people away to running two lanes smoothly."</p>
+                <p className="text-xs text-gray-400 mt-2">— General Manager, Nashville</p>
+              </div>
+            </FadeIn>
           </div>
         </div>
       </section>
