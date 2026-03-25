@@ -1054,7 +1054,7 @@ export default function HomeV2() {
               }
             ].map((faq, i) => (
               <AccordionItem key={i} value={`faq-${i}`} className="border-b border-gray-200">
-                <AccordionTrigger className="text-lg font-medium text-gray-900 hover:no-underline py-5">
+                <AccordionTrigger className="text-lg font-medium text-gray-900 hover:no-underline py-5 text-left">
                   {faq.q}
                 </AccordionTrigger>
                 <AccordionContent className="text-gray-600 leading-relaxed text-base">
