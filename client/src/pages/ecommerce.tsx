@@ -11,7 +11,7 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { MarketResearchAnimation } from "@/components/market-research-animation";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
-import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, Shield, Lock, Mail, MessageSquare, FileText, ShieldCheck } from "lucide-react";
+import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, Shield, Lock, Mail, MessageSquare, FileText, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { SiShopify, SiWoo, SiMagento, SiBigcommerce, SiSquarespace, SiWordpress, SiWhatsapp, SiMeta, SiInstagram, SiFacebook, SiTiktok, SiGoogle } from "react-icons/si";
 import { useState, useEffect, useRef } from "react";
 
@@ -116,57 +116,131 @@ function HeroDashboardMockup() {
   );
 }
 
-function BehaviorAnalysisMockup() {
-  const [activeStep, setActiveStep] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveStep((prev) => (prev + 1) % 4);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const steps = [
-    { time: "0:00 – 0:03", action: "Landed on product page", detail: "Scrolled past hero image quickly", color: "bg-gray-100", icon: Eye },
-    { time: "0:03 – 0:11", action: "Hovered on price for 8 seconds", detail: "Mouse lingered on $299 — price concern signal", color: "bg-amber-50", icon: DollarSign },
-    { time: "0:11 – 0:22", action: "Scrolled to reviews, re-read twice", detail: "Looking for social proof to justify purchase", color: "bg-blue-50", icon: Search },
-    { time: "0:22 – 0:25", action: "Mouse shot to top — bounced", detail: "Didn't find enough conviction to buy", color: "bg-red-50", icon: AlertTriangle },
-  ];
-
+function SessionReplayWithReportMockup() {
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
-      <div className="flex items-center justify-between mb-5">
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
-          <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Live Session Analysis</span>
+    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+      {/* Top 75% — Session replay browser */}
+      <div className="relative" style={{ height: 300 }}>
+        <svg className="absolute animate-cursor-click pointer-events-none" width="16" height="20" viewBox="0 0 16 20" fill="none" style={{ zIndex: 20 }}>
+          <path d="M1 1L1 12.5L4 9.5L7 15L9 14L6 8L10 8L1 1Z" fill="white" stroke="#1f2937" strokeWidth="1.5" strokeLinejoin="round" />
+        </svg>
+        {/* Browser chrome */}
+        <div className="bg-gray-50 border-b border-gray-200 px-3 py-2 flex items-center gap-1.5">
+          <div className="flex gap-1">
+            <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+            <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+          </div>
+          <span className="text-[10px] text-gray-400 mx-auto">yourstore.com</span>
+          <div className="flex items-center gap-1">
+            <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></div>
+            <span className="text-[9px] text-red-500 font-medium">REC</span>
+          </div>
         </div>
-        <span className="text-xs text-gray-400">Visitor #4,291</span>
-      </div>
-
-      <div className="space-y-3">
-        {steps.map((step, i) => (
-          <div
-            key={i}
-            className={`rounded-xl p-3.5 transition-all duration-500 border ${
-              i === activeStep ? `${step.color} border-gray-300 shadow-sm` : 'bg-gray-50/50 border-transparent opacity-60'
-            }`}
-          >
-            <div className="flex items-start gap-3">
-              <div className={`flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center ${
-                i === activeStep ? 'bg-gray-900 text-white' : 'bg-gray-200 text-gray-500'
-              }`}>
-                <step.icon className="w-4 h-4" />
+        {/* Page content */}
+        <div className="p-4 h-[calc(100%-34px)] relative overflow-hidden">
+          <div className="flex gap-3 mb-3">
+            <div className="w-14 h-16 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
+              <ShoppingCart className="w-4 h-4 text-gray-300" />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-gray-900 mb-0.5">Travel Backpack</p>
+              <div className="flex gap-0.5 mb-0.5">
+                {[1,2,3,4,5].map(i => <Star key={i} className="w-2 h-2 fill-amber-400 text-amber-400" />)}
               </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 mb-0.5">
-                  <span className="text-xs text-gray-400 font-mono">{step.time}</span>
+              <p className="text-xs font-bold text-gray-900">$189</p>
+            </div>
+          </div>
+          <div className="space-y-1.5 mb-3">
+            <div className="h-2 bg-gray-100 rounded-full w-full"></div>
+            <div className="h-2 bg-gray-100 rounded-full w-4/5"></div>
+            <div className="h-2 bg-gray-100 rounded-full w-3/5"></div>
+          </div>
+          <div className="flex gap-2 mb-3">
+            <div className="flex-1 bg-gray-900 text-white text-[10px] font-medium py-2 rounded-lg text-center">Add to Cart</div>
+            <div className="px-3 border border-gray-200 text-[10px] text-gray-400 py-2 rounded-lg text-center">Wishlist</div>
+          </div>
+          <div className="space-y-1.5 mb-3">
+            <div className="h-1.5 bg-gray-100 rounded-full w-full"></div>
+            <div className="h-1.5 bg-gray-100 rounded-full w-5/6"></div>
+          </div>
+          {/* Curious prompt */}
+          <div className="absolute bottom-3 left-3 right-3">
+            <div className="rounded-lg relative">
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 3 }}>
+                <rect x="1" y="1" rx="8" ry="8" fill="none" stroke="#374151" strokeWidth="2" strokeDasharray="8 6" className="animate-dash-flow" style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)' }} />
+              </svg>
+              <div className="bg-white rounded-lg p-2.5 relative" style={{ zIndex: 2 }}>
+                <div className="flex items-start gap-2">
+                  <div className="w-4 h-4 rounded-full bg-gray-900 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Sparkles className="w-2 h-2 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-[10px] text-gray-700 mb-1.5">Curious — what would make this a yes?</p>
+                    <div className="text-[9px] px-2 py-1 rounded border bg-gray-900 text-white border-gray-900 mb-1 animate-scale-pulse origin-center">Not sure the price is worth it</div>
+                    <div className="text-[9px] px-2 py-1 rounded border bg-white border-gray-200 text-gray-500">Want more reviews first</div>
+                  </div>
                 </div>
-                <p className="font-medium text-sm text-gray-900">{step.action}</p>
-                <p className="text-xs text-gray-500 mt-0.5">{step.detail}</p>
               </div>
             </div>
           </div>
-        ))}
+        </div>
+      </div>
+
+      {/* Bottom 25% — Report */}
+      <div className="border-t border-gray-100 bg-white">
+        <div className="border-b border-gray-100 px-4 py-2.5 flex items-center gap-2">
+          <div className="w-4 h-4 rounded bg-gray-900 flex items-center justify-center">
+            <Brain className="w-2.5 h-2.5 text-white" />
+          </div>
+          <span className="text-[11px] font-semibold text-gray-900">Your Report</span>
+        </div>
+        <div className="px-4 py-3 grid grid-cols-3 gap-3">
+          <div>
+            <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-1.5">What visitors said</p>
+            <div className="space-y-1">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] text-gray-600 truncate pr-1">"Price not worth it"</span>
+                <span className="text-[10px] font-bold text-gray-900 flex-shrink-0">73%</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] text-gray-600 truncate pr-1">"Need more reviews"</span>
+                <span className="text-[10px] font-bold text-gray-900 flex-shrink-0">21%</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] text-gray-600 truncate pr-1">Other</span>
+                <span className="text-[10px] font-bold text-gray-900 flex-shrink-0">6%</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-1.5">What Grunt observed</p>
+            <div className="space-y-1">
+              <div className="flex items-start gap-1 text-[10px] text-gray-600">
+                <Eye className="w-2.5 h-2.5 text-amber-500 flex-shrink-0 mt-0.5" />
+                <span>4.2x scroll reversals near pricing</span>
+              </div>
+              <div className="flex items-start gap-1 text-[10px] text-gray-600">
+                <Eye className="w-2.5 h-2.5 text-amber-500 flex-shrink-0 mt-0.5" />
+                <span>62% hovered on $189 for 6+ sec</span>
+              </div>
+              <div className="flex items-start gap-1 text-[10px] text-gray-600">
+                <Eye className="w-2.5 h-2.5 text-amber-500 flex-shrink-0 mt-0.5" />
+                <span>2,847 sessions this week</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-1.5">Recommended change</p>
+            <div className="bg-emerald-50 rounded-lg p-2 border border-emerald-100">
+              <p className="text-[10px] text-gray-800 font-medium leading-snug">Move testimonials above the price</p>
+              <div className="flex items-center gap-1 mt-1.5">
+                <CheckCircle2 className="w-2.5 h-2.5 text-emerald-600 flex-shrink-0" />
+                <span className="text-[9px] text-emerald-700">Auto-deploying fix</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -886,7 +960,7 @@ export default function Ecommerce() {
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div className="h-auto">
-              <BehaviorAnalysisMockup />
+              <SessionReplayWithReportMockup />
             </div>
             <div className="space-y-5">
               <div>
