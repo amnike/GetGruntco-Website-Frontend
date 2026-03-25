@@ -569,37 +569,46 @@ export default function BuildAnApp() {
             $19.99/mo includes your website, custom app, AI sales chat, market research, and more.
           </p>
 
-          <div className="bg-white/5 border border-white/10 rounded-[20px] p-8 mb-10">
-            <div className="flex items-end justify-center gap-3 mb-2">
-              <span className="text-5xl font-bold text-white">$19.99</span>
-              <span className="text-gray-400 text-lg pb-1">/mo</span>
+          {/* Comparison table */}
+          <div className="bg-white/5 border border-white/10 rounded-[20px] overflow-hidden mb-8">
+            {/* Header row */}
+            <div className="grid grid-cols-3 border-b border-white/10">
+              <div className="py-4 px-5 text-left" />
+              <div className="py-4 px-5 text-center border-l border-white/10">
+                <p className="text-gray-500 text-xs font-semibold uppercase tracking-widest">Hiring a Developer</p>
+              </div>
+              <div className="py-4 px-5 text-center border-l border-white/10 bg-white/5">
+                <p className="text-orange-400 text-xs font-semibold uppercase tracking-widest">Grunt</p>
+              </div>
             </div>
-            <p className="text-gray-500 text-sm mb-6">Everything included. Cancel any time.</p>
-            <div className="grid sm:grid-cols-2 gap-2 text-left mb-6">
-              {[
-                "Website + logo builder",
-                "Custom app builder",
-                "AI sales chat",
-                "Market research",
-                "WhatsApp marketing",
-                "Analytics dashboard",
-                "Built-in payments",
-                "Unlimited updates",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                  <span className="text-gray-300 text-sm">{item}</span>
+            {[
+              { label: "Upfront cost",    dev: "$5,000 – $50k+",  grunt: "$0" },
+              { label: "Monthly cost",    dev: "$150/hr changes",  grunt: "$19.99/mo" },
+              { label: "Time to launch",  dev: "3 – 6 months",    grunt: "90 minutes" },
+              { label: "Code updates",    dev: "Back in the queue", grunt: "Unlimited, instant" },
+              { label: "You own it",      dev: "Depends on contract", grunt: "Always" },
+            ].map(({ label, dev, grunt }, i) => (
+              <div key={label} className={`grid grid-cols-3 ${i < 4 ? "border-b border-white/10" : ""}`}>
+                <div className="py-4 px-5 text-left">
+                  <p className="text-gray-400 text-sm">{label}</p>
                 </div>
-              ))}
-            </div>
-            <Button
-              onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
-              className="w-full bg-white text-gray-900 hover:bg-gray-100 rounded-full py-3 text-base font-semibold"
-            >
-              Get Started Free
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+                <div className="py-4 px-5 text-center border-l border-white/10">
+                  <p className="text-red-400 text-sm font-medium">{dev}</p>
+                </div>
+                <div className="py-4 px-5 text-center border-l border-white/10 bg-white/5">
+                  <p className="text-emerald-400 text-sm font-semibold">{grunt}</p>
+                </div>
+              </div>
+            ))}
           </div>
+
+          <Button
+            onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
+            className="bg-white text-gray-900 hover:bg-gray-100 rounded-full px-10 py-3 text-base font-semibold mb-10"
+          >
+            Get Started Free
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
 
           <div className="flex items-end justify-center gap-16 sm:gap-24">
             <div className="text-center">
