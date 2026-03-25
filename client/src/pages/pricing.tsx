@@ -138,7 +138,7 @@ export default function Pricing() {
               </Button>
               <div className="flex-1">
                 <div>
-                  <ProductRow product="Launch & Growth" detail="Help launching and finding customers for your brand" tooltip="Whether you're starting from scratch or already running, we give you a clear action plan — what to do first, what to fix, and exactly how to get your first or next customers." />
+                  <ProductRow product="Launch & Growth" detail="Advanced AI Assistance launching and finding customers for your brand" tooltip="Whether you're starting from scratch or already running, we give you a clear action plan — what to do first, what to fix, and exactly how to get your first or next customers." />
                   <ProductRow product="See What To Sell" detail="Find in demand products and services with advanced insights" tooltip="We scan TikTok, Instagram, Facebook, and ChatGPT across every city to find the most searched products and services — then give you profit margins, sourcing options, and the top cities already buying." />
                   <ProductRow product="Logo & Website" detail="Full logo, website, SEO + GEO & branding kit" tooltip="Primary logo, alternates, icon, brand colors, typography, and a full website — plus a branding kit so every post and ad looks consistent." />
                   <ProductRow product="Social Media Content" detail="7 high-converting posts/week + step by step plan to get customers" tooltip="7 AI-written posts per week built to convert, a weekly review of what's working, and hands-on help getting your first Meta ad set up properly." />
