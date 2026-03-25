@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/navbar-general";
+import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -176,6 +177,7 @@ const FAQ_ITEMS = [
 ];
 
 export default function BuildAnApp() {
+  useSEO({ title: "Build a Mobile App Without a Developer | Grunt", description: "Launch a fully branded mobile app for your business in minutes. Grunt builds, hosts, and maintains it — no coding required." });
   return (
     <div className="min-h-screen overflow-x-hidden" dir="ltr">
       <Navbar />

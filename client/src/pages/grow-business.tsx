@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/navbar-general";
+import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Link } from "wouter";
 import { ArrowRight, TrendingUp, Smartphone, Bot, MessageCircle, Store } from "lucide-react";
@@ -42,6 +43,7 @@ const links = [
 ];
 
 export default function GrowBusiness() {
+  useSEO({ title: "Grow Your Business with AI | Grunt", description: "Get more customers, close more sales, and scale faster. Grunt's AI tools work 24/7 across your website, WhatsApp, and physical store." });
   return (
     <div className="min-h-screen bg-[#f8f6f1]">
       <Navbar />

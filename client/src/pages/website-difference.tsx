@@ -1,13 +1,12 @@
 import { useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
+import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
 export default function WebsiteDifference() {
-  useEffect(() => {
-    document.title = "Why Not Just Use Shopify or WooCommerce? - Grunt AI";
-  }, []);
+  useSEO({ title: "Why Not Just Use Shopify or WooCommerce? | Grunt", description: "Shopify and WooCommerce give you a store. Grunt gives you a business — with AI that sells for you, 24/7, without the tech headaches." });
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
+import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
@@ -182,6 +183,7 @@ const faqs = [
 ];
 
 export default function WhatsAppSalesPage() {
+  useSEO({ title: "WhatsApp AI Sales Assistant | Grunt", description: "Turn WhatsApp into your highest-converting sales channel. Grunt follows up with leads, answers questions, and closes sales automatically." });
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <Navbar />

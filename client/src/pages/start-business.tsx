@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/navbar-general";
+import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Link } from "wouter";
 import { ArrowRight, Lightbulb, BarChart2, Smartphone, Palette } from "lucide-react";
@@ -35,6 +36,7 @@ const links = [
 ];
 
 export default function StartBusiness() {
+  useSEO({ title: "Start a Business with AI | Grunt", description: "From idea to launch in days. Grunt handles your market research, logo, website, and first sales — all from one platform." });
   return (
     <div className="min-h-screen bg-[#f8f6f1]">
       <Navbar />

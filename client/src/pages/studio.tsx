@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/navbar-general";
+import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -426,6 +427,7 @@ function HeroPromptBox() {
 }
 
 export default function Studio() {
+  useSEO({ title: "AI Website Builder for Businesses | Grunt", description: "Build your business website in minutes. Grunt creates your logo, pages, and content from a single prompt — no designer or developer needed." });
   return (
     <div className="min-h-screen overflow-x-hidden" dir="ltr">
       <Navbar />

@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/navbar-general";
+import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
@@ -89,6 +90,7 @@ const faqs = [
 ];
 
 export default function MarketResearch() {
+  useSEO({ title: "AI Market Research — Find What's Selling | Grunt", description: "Spot trending products before your competitors. Grunt gives you real-time market signals from TikTok, Shopify, and more." });
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
       <Navbar />

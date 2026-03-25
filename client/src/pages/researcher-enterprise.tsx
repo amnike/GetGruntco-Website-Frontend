@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
+import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { BarChart3, Users, ArrowDown, Brain, CheckCircle2, Store } from "lucide-react";
@@ -52,10 +53,8 @@ function CameraViewMockup() {
 }
 
 export default function ResearcherEnterprise() {
-  useEffect(() => {
-    document.title = "Grunt Researcher — Enterprise · Physical Stores";
-    window.scrollTo(0, 0);
-  }, []);
+  useSEO({ title: "AI for Physical Retail Stores | Grunt", description: "Bring AI intelligence into your brick-and-mortar store. Grunt tracks foot traffic, reads customer behaviour, and helps your team sell more in-store." });
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#f8f6f1]">

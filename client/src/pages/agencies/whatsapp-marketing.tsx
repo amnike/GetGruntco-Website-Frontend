@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
+import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, Plus, Brain, FileText, Link2, ShoppingBag, Gauge, Zap, Phone, Wifi, Send, TrendingUp, Clock, Users, DollarSign, SmilePlus, MessageSquare, Eye, Megaphone, Image, Gift, Calendar } from "lucide-react";
@@ -557,7 +558,7 @@ const STAGES = [
 ];
 
 export default function AgencyWhatsAppMarketing() {
-  useEffect(() => { document.title = "WhatsApp Marketing for Agencies | Grunt AI"; }, []);
+  useSEO({ title: "WhatsApp Marketing Automation for Agencies | Grunt", description: "Run WhatsApp campaigns that get 80%+ open rates. Grunt automates promotions, re-engagement, and follow-ups for your agency clients." });
 
   const stageComponents = [
     <Step1ClientProfile key="s1" />,

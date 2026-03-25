@@ -1,13 +1,12 @@
 import { useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
+import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
 export default function TheDifference() {
-  useEffect(() => {
-    document.title = "Why Not Just Use ChatGPT? - Grunt AI";
-  }, []);
+  useSEO({ title: "Why Grunt Beats ChatGPT for Business | Grunt", description: "ChatGPT tells you what to do. Grunt does it — and shows you the results. See why business owners choose Grunt over DIY AI tools." });
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">

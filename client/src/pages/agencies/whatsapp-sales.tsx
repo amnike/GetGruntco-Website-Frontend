@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
+import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, Plus, Brain, FileText, Link2, ShoppingBag, Gauge, MessageSquare, Zap, Phone, Wifi, Send, Clock, DollarSign, SmilePlus } from "lucide-react";
@@ -523,7 +524,7 @@ const STAGES = [
 ];
 
 export default function AgencyWhatsAppSales() {
-  useEffect(() => { document.title = "WhatsApp Sales for Agencies | Grunt AI"; }, []);
+  useSEO({ title: "WhatsApp Sales AI for Agencies | Grunt", description: "Help your clients sell more on WhatsApp. Grunt sets up AI-powered conversations that answer questions, build trust, and drive sales." });
 
   const stageComponents = [
     <Step1ClientProfile key="s1" />,

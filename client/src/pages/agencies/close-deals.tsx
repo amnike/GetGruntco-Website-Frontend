@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Navbar } from "@/components/navbar-general";
+import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MessageSquare, Clock, CheckCircle2, Send, User, DollarSign, TrendingUp } from "lucide-react";
@@ -119,7 +120,7 @@ function StatCard({ value, label, icon: Icon }: { value: string; label: string; 
 }
 
 export default function CloseDeals() {
-  useEffect(() => { document.title = "Close Deals — WhatsApp CRM for Agencies | Grunt AI"; }, []);
+  useSEO({ title: "AI Deal Closer for Agencies | Grunt", description: "Stop chasing leads manually. Grunt follows up, handles objections, and closes deals on WhatsApp — so your agency can grow without burning out." });
 
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">

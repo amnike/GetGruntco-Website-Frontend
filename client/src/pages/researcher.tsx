@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navbar } from "@/components/navbar-general";
+import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Eye, Brain, MessageCircle, Sparkles, Star, ShoppingCart, ArrowDown, ArrowRight, TrendingUp, CheckCircle2, MousePointer2, AlertCircle } from "lucide-react";
@@ -414,10 +415,8 @@ function FaqAccordion() {
 }
 
 export default function ResearcherPage() {
-  useEffect(() => {
-    document.title = "Grunt Researcher — Ask Your Visitors Why They Left";
-    window.scrollTo(0, 0);
-  }, []);
+  useSEO({ title: "24/7 AI Sales Assistant for Your Website | Grunt", description: "Grunt works around the clock to answer questions, recommend products, and convert visitors into customers — across Shopify, WordPress, Wix, and more." });
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#f8f6f1]">

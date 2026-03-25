@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/navbar-general";
+import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Link } from "wouter";
 import { ArrowRight, Handshake, MessageCircle, Megaphone, Calendar } from "lucide-react";
@@ -39,6 +40,7 @@ const links = [
 ];
 
 export default function ForAgencies() {
+  useSEO({ title: "Grunt for Agencies — Sell More for Your Clients | Grunt", description: "Deliver better results with less manual work. Grunt helps agencies close deals, run WhatsApp campaigns, and scale client revenue automatically." });
   return (
     <div className="min-h-screen bg-[#f8f6f1]">
       <Navbar />
