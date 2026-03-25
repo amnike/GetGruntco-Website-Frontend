@@ -135,7 +135,10 @@ export default function Pricing() {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
               <div className="flex-1">
-                <p className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-1">Everything in Free, plus</p>
+                <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 mb-3">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+                  <span className="text-xs font-semibold text-emerald-800">Everything in Free — plus all of this:</span>
+                </div>
                 <div className="divide-y divide-gray-100">
                   <ProductRow product="Market Research" detail="3 full reports/month — margins, sourcing & top cities included" tooltip="Each report shows you the profit margin, where to source the product, which cities it's selling best in, demand trend, and competition breakdown." />
                   <ProductRow product="Logo & Website" detail="Full Logo Package, Branding Kit & 1-Page Website" tooltip="A complete brand identity: primary logo, alternate versions, brand colors & typography — plus a live 1-page website for your business." />
@@ -170,7 +173,10 @@ export default function Pricing() {
                   Go Max
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
-                <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest mb-1">Everything in Pro, plus</p>
+                <div className="flex items-center gap-2 bg-white/8 border border-white/15 rounded-lg px-3 py-2 mb-3">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
+                  <span className="text-xs font-semibold text-white/80">Everything in Pro — plus all of this:</span>
+                </div>
                 <div>
                   <ProductRow dark product="Build An App" detail="A real mobile app for your business — iOS & Android" tooltip="We build it for you. Your brand, your store, on both app stores. No code needed, no agency required." />
                   <ProductRow dark product="Sales Agent" detail="Closes leads on WhatsApp while you sleep" tooltip="A sales agent that handles customer questions, qualifies leads, and follows up on WhatsApp — around the clock, on autopilot." />
