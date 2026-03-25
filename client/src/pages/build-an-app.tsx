@@ -496,7 +496,7 @@ export default function BuildAnApp() {
       </section>
 
       {/* Case Study - Velvet Taco */}
-      <section className="py-20 sm:py-28 px-4 sm:px-8 bg-white">
+      <section className="py-20 sm:py-28 px-4 sm:px-8 bg-[#f8f6f1]">
         <div className="max-w-5xl mx-auto">
           <FadeIn>
             <div className="inline-flex items-center gap-2 bg-orange-50 text-orange-600 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide mb-6">
