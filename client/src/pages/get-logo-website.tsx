@@ -27,7 +27,7 @@ function FadeIn({ children, className = "" }: { children: React.ReactNode; class
 function PromptBox() {
   const [typed, setTyped] = useState("");
   const [done, setDone] = useState(false);
-  const promptText = "I run a bakery in Austin that sells artisan bread and pastries";
+  const promptText = "I run a bakery in Toronto that sells bread and pastries";
 
   useEffect(() => {
     let i = 0;
