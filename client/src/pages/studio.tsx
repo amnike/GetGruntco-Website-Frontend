@@ -427,7 +427,7 @@ function HeroPromptBox() {
 }
 
 export default function Studio() {
-  useSEO({ title: "AI Website Builder for Businesses | Grunt", description: "Build your business website in minutes. Grunt creates your logo, pages, and content from a single prompt — no designer or developer needed." });
+  useSEO({ title: "AI Website Builder for Businesses | Grunt", description: "Build your business website in minutes. Grunt creates your logo, pages, and content from a single prompt — no designer or developer needed.", keywords: "AI website builder, build business website, logo creator AI, Grunt Studio, website from prompt", path: "/studio" });
   return (
     <div className="min-h-screen overflow-x-hidden" dir="ltr">
       <Navbar />

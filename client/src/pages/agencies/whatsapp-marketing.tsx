@@ -558,7 +558,7 @@ const STAGES = [
 ];
 
 export default function AgencyWhatsAppMarketing() {
-  useSEO({ title: "WhatsApp Marketing Automation for Agencies | Grunt", description: "Run WhatsApp campaigns that get 80%+ open rates. Grunt automates promotions, re-engagement, and follow-ups for your agency clients." });
+  useSEO({ title: "WhatsApp Marketing Automation for Agencies | Grunt", description: "Run WhatsApp campaigns that get 80%+ open rates. Grunt automates promotions, re-engagement, and follow-ups for your agency clients.", keywords: "WhatsApp marketing automation, WhatsApp campaigns, WhatsApp broadcast AI, agency marketing tool", path: "/agencies/whatsapp-marketing" });
 
   const stageComponents = [
     <Step1ClientProfile key="s1" />,

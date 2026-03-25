@@ -183,7 +183,7 @@ const faqs = [
 ];
 
 export default function WhatsAppSalesPage() {
-  useSEO({ title: "WhatsApp AI Sales Assistant | Grunt", description: "Turn WhatsApp into your highest-converting sales channel. Grunt follows up with leads, answers questions, and closes sales automatically." });
+  useSEO({ title: "WhatsApp AI Sales Assistant | Grunt", description: "Turn WhatsApp into your highest-converting sales channel. Grunt follows up with leads, answers questions, and closes sales automatically.", keywords: "WhatsApp sales automation, WhatsApp AI bot, WhatsApp sales assistant, sell on WhatsApp", path: "/product/sales" });
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <Navbar />

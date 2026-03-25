@@ -415,7 +415,7 @@ function FaqAccordion() {
 }
 
 export default function ResearcherPage() {
-  useSEO({ title: "24/7 AI Sales Assistant for Your Website | Grunt", description: "Grunt works around the clock to answer questions, recommend products, and convert visitors into customers — across Shopify, WordPress, Wix, and more." });
+  useSEO({ title: "24/7 AI Sales Assistant for Your Website | Grunt", description: "Grunt works around the clock to answer questions, recommend products, and convert visitors into customers — across Shopify, WordPress, Wix, and more.", keywords: "24/7 AI sales assistant, website sales bot, Shopify AI assistant, convert website visitors", path: "/researcher" });
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (

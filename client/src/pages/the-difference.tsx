@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
 export default function TheDifference() {
-  useSEO({ title: "Why Grunt Beats ChatGPT for Business | Grunt", description: "ChatGPT tells you what to do. Grunt does it — and shows you the results. See why business owners choose Grunt over DIY AI tools." });
+  useSEO({ title: "Why Grunt Beats ChatGPT for Business | Grunt", description: "ChatGPT tells you what to do. Grunt does it — and shows you the results. See why business owners choose Grunt over DIY AI tools.", keywords: "Grunt vs ChatGPT, why not use ChatGPT, AI business tool vs ChatGPT, better than ChatGPT for business", path: "/the-difference" });
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">

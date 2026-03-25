@@ -524,7 +524,7 @@ const STAGES = [
 ];
 
 export default function AgencyWhatsAppSales() {
-  useSEO({ title: "WhatsApp Sales AI for Agencies | Grunt", description: "Help your clients sell more on WhatsApp. Grunt sets up AI-powered conversations that answer questions, build trust, and drive sales." });
+  useSEO({ title: "WhatsApp Sales AI for Agencies | Grunt", description: "Help your clients sell more on WhatsApp. Grunt sets up AI-powered conversations that answer questions, build trust, and drive sales.", keywords: "WhatsApp sales agency, sell on WhatsApp, WhatsApp sales AI, agency WhatsApp tool", path: "/agencies/whatsapp-sales" });
 
   const stageComponents = [
     <Step1ClientProfile key="s1" />,

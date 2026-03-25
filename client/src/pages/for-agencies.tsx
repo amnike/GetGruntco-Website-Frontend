@@ -40,7 +40,7 @@ const links = [
 ];
 
 export default function ForAgencies() {
-  useSEO({ title: "Grunt for Agencies — Sell More for Your Clients | Grunt", description: "Deliver better results with less manual work. Grunt helps agencies close deals, run WhatsApp campaigns, and scale client revenue automatically." });
+  useSEO({ title: "Grunt for Agencies — Sell More for Your Clients | Grunt", description: "Deliver better results with less manual work. Grunt helps agencies close deals, run WhatsApp campaigns, and scale client revenue automatically.", keywords: "AI for agencies, WhatsApp marketing agency, close deals AI, agency sales automation", path: "/for-agencies" });
   return (
     <div className="min-h-screen bg-[#f8f6f1]">
       <Navbar />

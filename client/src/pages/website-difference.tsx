@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
 export default function WebsiteDifference() {
-  useSEO({ title: "Why Not Just Use Shopify or WooCommerce? | Grunt", description: "Shopify and WooCommerce give you a store. Grunt gives you a business — with AI that sells for you, 24/7, without the tech headaches." });
+  useSEO({ title: "Why Not Just Use Shopify or WooCommerce? | Grunt", description: "Shopify and WooCommerce give you a store. Grunt gives you a business — with AI that sells for you, 24/7, without the tech headaches.", keywords: "Grunt vs Shopify, Grunt vs WooCommerce, better than Shopify, AI website vs Shopify", path: "/website-difference" });
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">

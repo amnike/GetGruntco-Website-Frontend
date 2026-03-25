@@ -177,7 +177,7 @@ const FAQ_ITEMS = [
 ];
 
 export default function BuildAnApp() {
-  useSEO({ title: "Build a Mobile App Without a Developer | Grunt", description: "Launch a fully branded mobile app for your business in minutes. Grunt builds, hosts, and maintains it — no coding required." });
+  useSEO({ title: "Build a Mobile App Without a Developer | Grunt", description: "Launch a fully branded mobile app for your business in minutes. Grunt builds, hosts, and maintains it — no coding required.", keywords: "build mobile app AI, no code app builder, branded app, business app no developer", path: "/build-an-app" });
   return (
     <div className="min-h-screen overflow-x-hidden" dir="ltr">
       <Navbar />

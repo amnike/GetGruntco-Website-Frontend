@@ -120,7 +120,7 @@ function StatCard({ value, label, icon: Icon }: { value: string; label: string; 
 }
 
 export default function CloseDeals() {
-  useSEO({ title: "AI Deal Closer for Agencies | Grunt", description: "Stop chasing leads manually. Grunt follows up, handles objections, and closes deals on WhatsApp — so your agency can grow without burning out." });
+  useSEO({ title: "AI Deal Closer for Agencies | Grunt", description: "Stop chasing leads manually. Grunt follows up, handles objections, and closes deals on WhatsApp — so your agency can grow without burning out.", keywords: "AI deal closer, agency WhatsApp CRM, close deals automatically, sales follow up AI", path: "/agencies/close-deals" });
 
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">

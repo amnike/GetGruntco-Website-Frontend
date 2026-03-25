@@ -53,7 +53,7 @@ function CameraViewMockup() {
 }
 
 export default function ResearcherEnterprise() {
-  useSEO({ title: "AI for Physical Retail Stores | Grunt", description: "Bring AI intelligence into your brick-and-mortar store. Grunt tracks foot traffic, reads customer behaviour, and helps your team sell more in-store." });
+  useSEO({ title: "AI for Physical Retail Stores | Grunt", description: "Bring AI intelligence into your brick-and-mortar store. Grunt tracks foot traffic, reads customer behaviour, and helps your team sell more in-store.", keywords: "AI for physical stores, retail AI, in-store AI, foot traffic analysis, brick and mortar AI", path: "/researcher/enterprise" });
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (

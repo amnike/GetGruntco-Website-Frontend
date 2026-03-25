@@ -648,6 +648,27 @@ function AccessControlMockups() {
 }
 
 export default function Ecommerce() {
+  useSEO({
+    title: "Grunt — AI Super App to Start & Grow Your Business",
+    description: "Start, launch and grow your business with AI. Market research, website builder, AI sales assistant, WhatsApp automation, and mobile apps — all for $19.99/month.",
+    keywords: "AI business tools, start a business with AI, AI sales assistant, WhatsApp automation, AI website builder, market research tool, build mobile app, grow business",
+    path: "/",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What does Grunt actually help me with?", "acceptedAnswer": { "@type": "Answer", "text": "Grunt is a super app for business owners. It helps you find what to sell (Market Research), build your online presence (Grunt Studio), get more customers, and even build a custom app for your business — all from one platform." } },
+          { "@type": "Question", "name": "Do I need a website to get started?", "acceptedAnswer": { "@type": "Answer", "text": "No. If you don't have a website yet, Grunt Studio lets you create a professional logo, website, and brand in minutes. No designer, no developer, no coding required." } },
+          { "@type": "Question", "name": "How does Market Research work?", "acceptedAnswer": { "@type": "Answer", "text": "Grunt scans Shopify, TikTok, Instagram, Facebook, Google, and ChatGPT to find trending products with real profit margins — before everyone else catches on. You get actionable opportunities, not just raw data." } },
+          { "@type": "Question", "name": "How does Grunt help me get more customers?", "acceptedAnswer": { "@type": "Answer", "text": "Grunt connects to your store, watches how visitors behave, and tells you exactly why they're not buying. Then it helps you fix those issues so more visitors convert into paying customers." } },
+          { "@type": "Question", "name": "How long does it take to build a custom app?", "acceptedAnswer": { "@type": "Answer", "text": "Under 90 minutes. Describe what your business needs in one sentence — Grunt's AI builds, brands, and launches your app. No App Store required, no developers needed." } },
+          { "@type": "Question", "name": "Is my data safe?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Grunt uses read-only access where possible and never stores sensitive customer payment information. You control what Grunt can and can't access at all times." } },
+          { "@type": "Question", "name": "Do I need to pay for multiple tools to run my business?", "acceptedAnswer": { "@type": "Answer", "text": "No — that's exactly why Grunt exists. Most business owners pay $300–$400/month across separate tools. Grunt replaces all of them for $19.99/mo." } }
+        ]
+      }
+    ]
+  });
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
       <Navbar />
@@ -1372,7 +1393,7 @@ export default function Ecommerce() {
               }
             ].map((faq, i) => (
               <AccordionItem key={i} value={`faq-${i}`} className="border-b border-gray-200">
-                <AccordionTrigger className="text-lg font-medium text-gray-900 hover:no-underline py-5">
+                <AccordionTrigger className="text-lg font-medium text-gray-900 hover:no-underline py-5 text-left">
                   {faq.q}
                 </AccordionTrigger>
                 <AccordionContent className="text-gray-600 leading-relaxed text-base">

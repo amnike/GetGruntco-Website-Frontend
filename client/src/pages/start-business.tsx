@@ -36,7 +36,7 @@ const links = [
 ];
 
 export default function StartBusiness() {
-  useSEO({ title: "Start a Business with AI | Grunt", description: "From idea to launch in days. Grunt handles your market research, logo, website, and first sales — all from one platform." });
+  useSEO({ title: "Start a Business with AI | Grunt", description: "From idea to launch in days. Grunt handles your market research, logo, website, and first sales — all from one platform.", keywords: "start a business AI, launch business online, business idea to launch, AI business starter", path: "/start-business" });
   return (
     <div className="min-h-screen bg-[#f8f6f1]">
       <Navbar />

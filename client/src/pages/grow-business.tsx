@@ -43,7 +43,7 @@ const links = [
 ];
 
 export default function GrowBusiness() {
-  useSEO({ title: "Grow Your Business with AI | Grunt", description: "Get more customers, close more sales, and scale faster. Grunt's AI tools work 24/7 across your website, WhatsApp, and physical store." });
+  useSEO({ title: "Grow Your Business with AI | Grunt", description: "Get more customers, close more sales, and scale faster. Grunt's AI tools work 24/7 across your website, WhatsApp, and physical store.", keywords: "grow business with AI, get more customers AI, scale business automatically, business growth tools", path: "/grow-business" });
   return (
     <div className="min-h-screen bg-[#f8f6f1]">
       <Navbar />

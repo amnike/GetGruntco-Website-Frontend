@@ -90,7 +90,7 @@ const faqs = [
 ];
 
 export default function MarketResearch() {
-  useSEO({ title: "AI Market Research — Find What's Selling | Grunt", description: "Spot trending products before your competitors. Grunt gives you real-time market signals from TikTok, Shopify, and more." });
+  useSEO({ title: "AI Market Research — Find What's Selling | Grunt", description: "Spot trending products before your competitors. Grunt gives you real-time market signals from TikTok, Shopify, and more.", keywords: "AI market research, trending products, find what to sell, TikTok product research, Shopify trending", path: "/market-research" });
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
       <Navbar />
