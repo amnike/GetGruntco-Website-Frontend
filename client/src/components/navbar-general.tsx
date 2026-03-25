@@ -278,25 +278,9 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               />
             </div>
 
-            {/* For Agencies */}
-            <div ref={agenciesRef} className="relative" onMouseEnter={openAgencies} onMouseLeave={closeAgencies}>
-              <button className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium">
-                For Agencies
-                <ChevronDown className={`w-4 h-4 transition-transform ${isAgenciesOpen ? 'rotate-180' : ''}`} />
-              </button>
-              {isAgenciesOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[340px]">
-                  <div className="p-6">
-                    <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">Agency Tools</span>
-                    <div className="mt-3 space-y-1">
-                      {agencyLinks.map((item) => (
-                        <DropdownLink key={item.href} item={item} onClose={() => setIsAgenciesOpen(false)} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
+            <Link href="/pricing" className="text-gray-700 hover:text-gray-900 font-medium">
+              Pricing
+            </Link>
 
             <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
               Customer Stories
@@ -380,23 +364,10 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               )}
             </div>
 
-            {/* For Agencies */}
-            <div className="border-b border-gray-100">
-              <button onClick={() => setIsMobileAgenciesOpen(!isMobileAgenciesOpen)} className="flex items-center justify-between w-full py-4">
-                <div className="text-left">
-                  <span className="text-2xl font-semibold text-gray-900">Agencies</span>
-                  <p className="text-sm text-gray-500 mt-0.5">Make money with Grunt</p>
-                </div>
-                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform flex-shrink-0 ml-3 ${isMobileAgenciesOpen ? 'rotate-180' : ''}`} />
-              </button>
-              {isMobileAgenciesOpen && (
-                <div className="pb-4 pl-4 space-y-1">
-                  {agencyLinks.map((item) => (
-                    <MobileLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
-                  ))}
-                </div>
-              )}
-            </div>
+            <Link href="/pricing" className="flex items-center justify-between py-4 border-b border-gray-100" onClick={() => setIsMobileMenuOpen(false)}>
+              <span className="text-2xl font-semibold text-gray-900">Pricing</span>
+              <ChevronRight className="w-5 h-5 text-gray-400" />
+            </Link>
 
             <Link href="/case-studies" className="flex items-center justify-between py-4 border-b border-gray-100" onClick={() => setIsMobileMenuOpen(false)}>
               <span className="text-2xl font-semibold text-gray-900">Customer Stories</span>
