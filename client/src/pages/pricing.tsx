@@ -24,6 +24,33 @@ function useIsEgypt() {
   return { isEgypt, loaded };
 }
 
+type CellValue = string | boolean;
+
+function CompareGroup({ label }: { label: string }) {
+  return (
+    <tr className="bg-gray-50 border-t border-b border-gray-100">
+      <td colSpan={4} className="px-6 py-2.5 text-[10px] font-mono text-gray-400 uppercase tracking-widest font-semibold">{label}</td>
+    </tr>
+  );
+}
+
+function CompareCell({ value, highlight }: { value: CellValue; highlight?: boolean }) {
+  if (value === true) return <td className={`px-4 py-3.5 text-center ${highlight ? "bg-emerald-50" : ""}`}><CheckCircle2 className="w-4 h-4 text-emerald-500 mx-auto" /></td>;
+  if (value === false) return <td className={`px-4 py-3.5 text-center text-gray-300 ${highlight ? "bg-emerald-50" : ""}`}>—</td>;
+  return <td className={`px-4 py-3.5 text-center text-sm text-gray-700 ${highlight ? "bg-emerald-50 font-medium text-emerald-800" : ""}`}>{value}</td>;
+}
+
+function CompareRow({ feature, free, pro, max }: { feature: string; free: CellValue; pro: CellValue; max: CellValue; highlight?: boolean }) {
+  return (
+    <tr className="border-t border-gray-50 hover:bg-gray-50/50 transition-colors">
+      <td className="px-6 py-3.5 text-sm text-gray-600">{feature}</td>
+      <CompareCell value={free} />
+      <CompareCell value={pro} highlight />
+      <CompareCell value={max} />
+    </tr>
+  );
+}
+
 export default function Pricing() {
   const { isEgypt, loaded } = useIsEgypt();
 
@@ -155,6 +182,71 @@ export default function Pricing() {
               </div>
             </div>
           </div>
+          <div className="text-center mt-8">
+            <button
+              onClick={() => document.getElementById('compare-table')?.scrollIntoView({ behavior: 'smooth' })}
+              className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-800 transition-colors border border-gray-200 rounded-full px-5 py-2.5 hover:border-gray-400"
+            >
+              Compare plans and features
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="compare-table" className="py-14 px-4 sm:px-8 bg-gray-50">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-2">Full breakdown</p>
+            <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900">Everything, side by side</h2>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-gray-100">
+                  <th className="text-left px-6 py-4 text-gray-400 font-normal text-xs uppercase tracking-widest w-2/5">Feature</th>
+                  <th className="px-4 py-4 text-center font-semibold text-gray-900 text-base">Free</th>
+                  <th className="px-4 py-4 text-center font-semibold text-emerald-700 text-base bg-emerald-50">Pro <span className="text-xs font-normal text-gray-400 ml-1">$20/mo</span></th>
+                  <th className="px-4 py-4 text-center font-semibold text-gray-900 text-base">Max <span className="text-xs font-normal text-gray-400 ml-1">$99/mo</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <CompareGroup label="Market Research" />
+                <CompareRow feature="Reports per month" free="1" pro="3" max="Unlimited" highlight />
+                <CompareRow feature="Profit margins included" free={false} pro={true} max={true} />
+                <CompareRow feature="Supplier sourcing" free={false} pro={true} max={true} />
+                <CompareRow feature="Top-selling cities" free={false} pro={true} max={true} />
+                <CompareRow feature="Competition breakdown" free={false} pro={true} max={true} />
+                <CompareRow feature="Trend alerts" free={false} pro={false} max={true} />
+                <CompareRow feature="AI product scoring" free={false} pro={false} max={true} />
+
+                <CompareGroup label="Logo & Website" />
+                <CompareRow feature="Logo designs" free="1 starter" pro="Full logo" max="Multiple" highlight />
+                <CompareRow feature="Website" free={false} pro="1 website" max="Multiple" />
+
+                <CompareGroup label="Studio" />
+                <CompareRow feature="AI social posts/month" free="2" pro="Unlimited" max="Unlimited" highlight />
+
+                <CompareGroup label="AI Sales" />
+                <CompareRow feature="Chat widget" free={false} pro={true} max={true} highlight />
+                <CompareRow feature="WhatsApp agent" free={false} pro={false} max={true} />
+                <CompareRow feature="Email sales agent" free={false} pro={false} max={true} />
+
+                <CompareGroup label="Email Marketing" />
+                <CompareRow feature="Send campaigns" free={false} pro={false} max={true} highlight />
+
+                <CompareGroup label="Analytics" />
+                <CompareRow feature="Dashboard" free={false} pro="Basic" max="Advanced" highlight />
+
+                <CompareGroup label="Build An App" />
+                <CompareRow feature="Mobile app" free={false} pro={false} max={true} highlight />
+
+                <CompareGroup label="Support" />
+                <CompareRow feature="Support type" free="Community" pro="Email" max="Priority" highlight />
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -168,10 +260,10 @@ export default function Pricing() {
           <Accordion type="single" collapsible className="space-y-2">
             <AccordionItem value="free-limit" className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden">
               <AccordionTrigger className="text-sm font-medium text-gray-900 hover:no-underline py-4">
-                What happens after my 2 free fixes?
+                What's the difference between a basic and full market research report?
               </AccordionTrigger>
               <AccordionContent className="text-sm text-gray-600 pb-4">
-                Your fixes stay deployed — they're permanent theme changes, not temporary overlays. You keep the results. To get more fixes, upgrade to Pro or Max. The free plan still gives you behavioral tracking and diagnosis so you can see what's happening, even without additional fixes.
+                A basic report gives you an overview of demand and interest in a product. A full report goes deeper — it includes profit margin estimates, where to source the product, which cities are buying it the most, a competition breakdown, and a trend timeline so you know if it's rising or peaking.
               </AccordionContent>
             </AccordionItem>
 
@@ -180,7 +272,7 @@ export default function Pricing() {
                 Can I upgrade or downgrade anytime?
               </AccordionTrigger>
               <AccordionContent className="text-sm text-gray-600 pb-4">
-                Yes. Switch between plans instantly. If you downgrade, you keep all the fixes that were already deployed. Your theme changes are permanent and don't depend on your plan level. Upgrades take effect immediately. Downgrades take effect at the end of your billing cycle.
+                Yes. Switch between plans anytime. Upgrades kick in immediately. Downgrades take effect at the end of your current billing cycle. No penalties.
               </AccordionContent>
             </AccordionItem>
 
@@ -189,28 +281,7 @@ export default function Pricing() {
                 Is Max worth it?
               </AccordionTrigger>
               <AccordionContent className="text-sm text-gray-600 pb-4">
-                {isEgypt
-                  ? "Max gives you the full behavioral intelligence engine — A/B testing, auto-deploy, exit trajectory prediction, micro-hesitation detection, and 50 AI fixes per month. For stores doing serious volume, it pays for itself quickly."
-                  : "If your store does more than $10k/month in revenue, Max pays for itself with a single successful fix. Unlimited fixes, fully autonomous deployment, A/B testing, exit trajectory prediction, micro-hesitation detection — it's the full behavioral intelligence engine running 24/7. For serious stores, the ROI isn't even close."
-                }
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="slow" className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden">
-              <AccordionTrigger className="text-sm font-medium text-gray-900 hover:no-underline py-4">
-                Will Grunt slow down my store?
-              </AccordionTrigger>
-              <AccordionContent className="text-sm text-gray-600 pb-4">
-                No. Grunt's tracking pixel is lightweight and loads asynchronously — zero impact on your page speed score. Fixes are deployed through the official Shopify Admin API as native theme changes, not injected scripts.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="break" className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden">
-              <AccordionTrigger className="text-sm font-medium text-gray-900 hover:no-underline py-4">
-                Can Grunt break my store?
-              </AccordionTrigger>
-              <AccordionContent className="text-sm text-gray-600 pb-4">
-                Every change is versioned. Your original theme is saved before any modification. One click rolls back any fix in under 2 seconds. We also validate every fix structurally before deploying — if it doesn't pass, it doesn't ship. All plans include one-click rollback.
+                Max is for people running multiple businesses or scaling fast. You get unlimited research, your own mobile app, a full AI sales agent on WhatsApp and email, email marketing, and advanced analytics. If you're serious about building, the ROI is obvious.
               </AccordionContent>
             </AccordionItem>
 
@@ -219,7 +290,7 @@ export default function Pricing() {
                 What if I cancel?
               </AccordionTrigger>
               <AccordionContent className="text-sm text-gray-600 pb-4">
-                You keep every fix. They're native Liquid template changes in your theme, not dependent on Grunt running. Cancel anytime — no penalties, no guilt, no broken layouts. Your store continues working exactly as it was, with all improvements intact.
+                Cancel anytime. No penalties, no locked-in contracts. Your logos, websites, and any content you've created stay with you. You can re-subscribe whenever you're ready.
               </AccordionContent>
             </AccordionItem>
           </Accordion>
@@ -235,11 +306,11 @@ export default function Pricing() {
                 START FREE — UPGRADE WHEN YOU'RE READY
               </div>
               <h2 className="font-bold tracking-tight text-2xl md:text-4xl text-white mb-4 leading-tight">
-                Every plan starts with
-                <span className="block text-emerald-400">a free diagnosis.</span>
+                Your next business is
+                <span className="block text-emerald-400">one research report away.</span>
               </h2>
               <p className="text-gray-400 max-w-lg mx-auto mb-8 leading-relaxed">
-                See exactly what's costing you sales before you spend a dime. Then decide how aggressively you want Grunt to fix it.
+                Start free. See what Grunt can find. Upgrade when you're ready to go all in.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Button
@@ -254,12 +325,12 @@ export default function Pricing() {
               <div className="mt-8 flex items-center justify-center gap-6 text-sm text-gray-500 flex-wrap">
                 <div className="flex items-center gap-1.5">
                   <Shield className="w-3.5 h-3.5" />
-                  <span>Patent-pending</span>
+                  <span>No credit card</span>
                 </div>
                 <span className="text-gray-700">·</span>
-                <span>No credit card</span>
-                <span className="text-gray-700">·</span>
                 <span>Cancel anytime</span>
+                <span className="text-gray-700">·</span>
+                <span>Keep everything you build</span>
               </div>
             </div>
           </div>
