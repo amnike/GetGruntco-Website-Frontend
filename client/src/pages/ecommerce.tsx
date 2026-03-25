@@ -120,7 +120,7 @@ function SessionReplayWithReportMockup() {
   return (
     <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
       {/* Top 75% — Session replay browser */}
-      <div className="relative" style={{ height: 300 }}>
+      <div className="relative" style={{ height: 360 }}>
         <svg className="absolute animate-cursor-click pointer-events-none" width="16" height="20" viewBox="0 0 16 20" fill="none" style={{ zIndex: 20 }}>
           <path d="M1 1L1 12.5L4 9.5L7 15L9 14L6 8L10 8L1 1Z" fill="white" stroke="#1f2937" strokeWidth="1.5" strokeLinejoin="round" />
         </svg>
@@ -137,32 +137,59 @@ function SessionReplayWithReportMockup() {
             <span className="text-[9px] text-red-500 font-medium">REC</span>
           </div>
         </div>
-        {/* Page content */}
-        <div className="p-4 h-[calc(100%-34px)] relative overflow-hidden">
-          <div className="flex gap-3 mb-3">
-            <div className="w-14 h-16 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
-              <ShoppingCart className="w-4 h-4 text-gray-300" />
+        {/* Page content — full skeleton */}
+        <div className="grid grid-cols-2 h-[calc(100%-34px)] overflow-hidden">
+          {/* Left — product image */}
+          <div className="bg-gray-100 flex items-center justify-center border-r border-gray-100">
+            <div className="text-center">
+              <ShoppingCart className="w-8 h-8 text-gray-300 mx-auto mb-2" />
+              <div className="h-1.5 bg-gray-200 rounded w-16 mx-auto mb-1" />
+              <div className="h-1.5 bg-gray-200 rounded w-10 mx-auto" />
             </div>
+          </div>
+          {/* Right — product details */}
+          <div className="p-3 overflow-hidden flex flex-col gap-2.5">
+            {/* Title */}
             <div>
-              <p className="text-[11px] font-semibold text-gray-900 mb-0.5">Travel Backpack</p>
-              <div className="flex gap-0.5 mb-0.5">
-                {[1,2,3,4,5].map(i => <Star key={i} className="w-2 h-2 fill-amber-400 text-amber-400" />)}
-              </div>
-              <p className="text-xs font-bold text-gray-900">$189</p>
+              <div className="h-2.5 bg-gray-800 rounded w-3/4 mb-1.5" />
+              <div className="h-2 bg-gray-200 rounded w-1/2" />
             </div>
-          </div>
-          <div className="space-y-1.5 mb-3">
-            <div className="h-2 bg-gray-100 rounded-full w-full"></div>
-            <div className="h-2 bg-gray-100 rounded-full w-4/5"></div>
-            <div className="h-2 bg-gray-100 rounded-full w-3/5"></div>
-          </div>
-          <div className="flex gap-2 mb-3">
-            <div className="flex-1 bg-gray-900 text-white text-[10px] font-medium py-2 rounded-lg text-center">Add to Cart</div>
-            <div className="px-3 border border-gray-200 text-[10px] text-gray-400 py-2 rounded-lg text-center">Wishlist</div>
-          </div>
-          <div className="space-y-1.5 mb-3">
-            <div className="h-1.5 bg-gray-100 rounded-full w-full"></div>
-            <div className="h-1.5 bg-gray-100 rounded-full w-5/6"></div>
+            {/* Price — highlighted as the problem */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-sm font-bold text-gray-900">$189</span>
+              <div className="h-2 bg-gray-200 rounded w-10" />
+            </div>
+            {/* Description lines */}
+            <div className="space-y-1">
+              <div className="h-1.5 bg-gray-100 rounded w-full" />
+              <div className="h-1.5 bg-gray-100 rounded w-5/6" />
+              <div className="h-1.5 bg-gray-100 rounded w-4/6" />
+            </div>
+            {/* Add to Cart */}
+            <div className="flex gap-1.5">
+              <div className="flex-1 bg-gray-900 rounded-lg py-2 flex items-center justify-center">
+                <span className="text-[9px] text-white font-medium">Add to Cart</span>
+              </div>
+              <div className="px-2.5 border border-gray-200 rounded-lg py-2 flex items-center">
+                <span className="text-[9px] text-gray-400">♡</span>
+              </div>
+            </div>
+            {/* Divider */}
+            <div className="border-t border-dashed border-gray-200 pt-2">
+              {/* Testimonials — labeled as being here (the "wrong" place) */}
+              <div className="flex items-center gap-1 mb-1.5">
+                <span className="text-[8px] font-semibold text-gray-400 uppercase tracking-widest">Customer Reviews</span>
+              </div>
+              {[1,2].map(i => (
+                <div key={i} className="mb-1.5">
+                  <div className="flex gap-0.5 mb-1">
+                    {[1,2,3,4,5].map(j => <Star key={j} className="w-1.5 h-1.5 fill-amber-400 text-amber-400" />)}
+                  </div>
+                  <div className="h-1.5 bg-gray-100 rounded w-full mb-0.5" />
+                  <div className="h-1.5 bg-gray-100 rounded w-4/5" />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
