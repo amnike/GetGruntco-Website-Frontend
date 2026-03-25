@@ -764,7 +764,7 @@ export default function Ecommerce() {
       {/* Brand logo marquee strip */}
       <section
         className="bg-white"
-        style={{ borderBottom: "1px solid #e5e7eb" }}
+        style={{ borderTop: "1px solid #e5e7eb", borderBottom: "1px solid #e5e7eb" }}
         onMouseLeave={() => setHoveredHomeBrand(null)}
       >
         <div className="py-8">
