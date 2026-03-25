@@ -174,6 +174,7 @@ export default function Pricing() {
                 </Button>
                 <div>
                   <ProductRow dark product="See What To Sell" detail="30 in-demand product & service searches/month with exclusive insights" tooltip="Same full depth as Pro — profit margins, sourcing, top cities, and competitor breakdown — but 10x the volume. Add-on packs available when you need to go further." />
+                  <ProductRow dark product="Logo & Website" detail="Full logo, website & branding kit" tooltip="Primary logo, alternates, icon, brand colors, typography, and a full website — plus a branding kit so every post and ad looks consistent." />
                   <ProductRow dark product="Social Media Content" detail="6 high-converting ad creatives" tooltip="6 Meta ad creatives per month — copy, hooks, and visuals — built to run as paid ads. Ready to upload straight to Meta Ads Manager." />
                   <ProductSubItem dark detail="Full Meta campaign management" tooltip="We don't just help you set it up — we run and actively manage your Meta campaigns so your budget is always working as hard as possible." />
                   <ProductRow dark product="AI Sales Agent" detail="200 WhatsApp messages/month" tooltip="4x more outbound WhatsApp messages than Pro — so you can follow up with far more leads every single month without lifting a finger." />
