@@ -180,7 +180,7 @@ export default function Pricing() {
                 <div>
                   <ProductRow dark product="Build An App" detail="A real mobile app for your business — iOS & Android" tooltip="We build it for you. Your brand, your store, on both app stores. No code needed, no agency required." />
                   <ProductRow dark product="Sales Agent" detail="Closes leads on WhatsApp while you sleep" tooltip="A sales agent that handles customer questions, qualifies leads, and follows up on WhatsApp — around the clock, on autopilot." />
-                  <ProductRow dark product="Market Research" detail="Unlimited reports — no monthly cap" tooltip="Run as many full research reports as you want. Every one includes margins, sourcing, top cities, and competition breakdown." />
+                  <ProductRow dark product="Market Research" detail="30 full reports/month" tooltip="30 full research reports per month — each one with profit margins, supplier sourcing, top cities, demand trends, and competition breakdown. Need more? Add-on packs available." />
                   <ProductRow dark product="Studio" detail="Meta ad creatives ready to run" tooltip="Full ad sets built for paid campaigns — copy, hooks, and visuals. Ready to upload directly to Meta Ads Manager." />
                   <ProductRow dark product="Support" detail="Priority — front of the queue, every time" />
                 </div>
@@ -218,7 +218,7 @@ export default function Pricing() {
               </thead>
               <tbody>
                 <CompareGroup label="Market Research" />
-                <CompareRow feature="Reports per month" free="1" pro="3" max="Unlimited" highlight />
+                <CompareRow feature="Reports per month" free="1" pro="3" max="30" highlight />
                 <CompareRow feature="Profit margins included" free={false} pro={true} max={true} />
                 <CompareRow feature="Supplier sourcing" free={false} pro={true} max={true} />
                 <CompareRow feature="Top-selling cities" free={false} pro={true} max={true} />
@@ -234,7 +234,7 @@ export default function Pricing() {
                 <CompareRow feature="Social media UGC" free={false} pro={false} max={true} />
 
                 <CompareGroup label="Studio" />
-                <CompareRow feature="Conversion posts" free="2 (one time)" pro="10/month" max="Unlimited" highlight />
+                <CompareRow feature="Conversion posts" free="2 (one time)" pro="10/month" max="30/month" highlight />
                 <CompareRow feature="Meta Ads content & creatives" free={false} pro={false} max={true} />
 
                 <CompareGroup label="AI Sales" />
@@ -290,7 +290,7 @@ export default function Pricing() {
                 Is Max worth it?
               </AccordionTrigger>
               <AccordionContent className="text-sm text-gray-600 pb-4">
-                Max is for people running multiple businesses or scaling fast. You get unlimited research, your own mobile app, a full AI sales agent on WhatsApp and email, email marketing, and advanced analytics. If you're serious about building, the ROI is obvious.
+                Max is for people running multiple businesses or scaling fast. You get 30 full research reports a month, your own mobile app, a full AI sales agent on WhatsApp, email marketing, and advanced analytics — plus add-on packs when you need to go further. If you're serious about building, the ROI is obvious.
               </AccordionContent>
             </AccordionItem>
 
