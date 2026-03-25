@@ -142,7 +142,6 @@ export default function Pricing() {
                   <ProductRow product="See What To Sell" detail="3 in-demand product & service searches/month with advanced insights" tooltip="Each search surfaces a proven product or service with real buyers. You get profit margins, where to source it, which cities are already buying it, and who your competition is." />
                   <ProductRow product="Logo & Website" detail="Full logo, website & branding kit" tooltip="Primary logo, alternates, icon, brand colors, typography, and a full website — plus a branding kit so every post and ad looks consistent." />
                   <ProductRow product="Social Media Content" detail="7 posts/week, weekly audit & Meta ad guidance" tooltip="7 AI-written posts per week built to convert, a weekly review of what's working, and hands-on help getting your first Meta ad set up properly." />
-                  <ProductRow product="AI Sales Agent" detail="Closes leads on WhatsApp — 50 messages/month" tooltip="A sales agent that answers questions, qualifies leads, and follows up on WhatsApp 24/7. Includes 50 outbound messages per month to push leads toward a decision." />
                   <ProductRow product="Get More Customers" detail="See why 100 visitors don't buy & auto-fix 1 leak/month" tooltip="Track 100 visitors with heatmaps and session recordings, see exactly where they drop off, and automatically fix your single biggest conversion leak every month." />
                 </div>
               </div>
