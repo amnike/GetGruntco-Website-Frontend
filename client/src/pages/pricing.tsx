@@ -172,10 +172,13 @@ export default function Pricing() {
                   Go Max
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
+                <div className="flex items-center gap-2 bg-amber-400 rounded-lg px-3 py-2 mb-3">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-gray-900 flex-shrink-0" />
+                  <span className="text-xs font-bold text-gray-900">Everything in Pro — plus all of this:</span>
+                </div>
                 <div>
-                  <ProductRow dark product="See What To Sell" detail="30 in-demand product & service searches/month with exclusive insights" tooltip="Same full depth as Pro — profit margins, sourcing, top cities, and competitor breakdown — but 10x the volume. Add-on packs available when you need to go further." />
-                  <ProductRow dark product="Logo & Website" detail="Full logo, website & branding kit" tooltip="Primary logo, alternates, icon, brand colors, typography, and a full website — plus a branding kit so every post and ad looks consistent." />
                   <ProductRow dark product="Build an App" detail="We build your custom business app" tooltip="Tell us what you need and we build it — booking systems, inventory tools, customer portals, anything your business runs on." />
+                  <ProductRow dark product="See What To Sell" detail="30 searches/month with exclusive insights" tooltip="Same full depth as Pro — profit margins, sourcing, top cities, and competitor breakdown — but 10x the volume. Add-on packs available when you need to go further." />
                   <ProductRow dark product="Social Media Content" detail="6 high-converting ad creatives" tooltip="6 Meta ad creatives per month — copy, hooks, and visuals — built to run as paid ads. Ready to upload straight to Meta Ads Manager." />
                   <ProductSubItem dark detail="Meta campaign audits & fix recommendations" tooltip="We audit your Meta campaigns, identify what's wasting budget, and give you a clear fix-by-fix action plan. You stay in control — we tell you exactly what to do." />
                   <ProductRow dark product="AI Sales Agent" detail="200 WhatsApp messages/month" tooltip="4x more outbound WhatsApp messages than Pro — so you can follow up with far more leads every single month without lifting a finger." />
