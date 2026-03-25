@@ -232,12 +232,12 @@ export default function GetLogoWebsite() {
         </div>
 
         {/* Logo marquee strip */}
-        <p className="text-xs text-gray-400 text-center mt-12 mb-4 uppercase tracking-widest font-medium">Over 10,000 brands launched</p>
-        <div className="relative overflow-hidden">
+        <p className="text-xs text-gray-400 text-center mt-12 mb-5 uppercase tracking-widest font-medium">Over 10,000 brands launched</p>
+        <div className="max-w-3xl mx-auto relative overflow-hidden rounded-2xl">
           {/* Left fade */}
-          <div className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, #f8f6f1, transparent)" }} />
+          <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, #f8f6f1, transparent)" }} />
           {/* Right fade */}
-          <div className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, #f8f6f1, transparent)" }} />
+          <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, #f8f6f1, transparent)" }} />
           <style>{`
             @keyframes marquee {
               0% { transform: translateX(0); }
@@ -246,15 +246,15 @@ export default function GetLogoWebsite() {
             .marquee-track {
               display: flex;
               width: max-content;
-              animation: marquee 28s linear infinite;
+              animation: marquee 40s linear infinite;
             }
             .marquee-track:hover { animation-play-state: paused; }
           `}</style>
           <div className="marquee-track">
             {[clientLogo1, clientLogo2, clientLogo3, clientLogo4, clientLogo5, clientLogo6, clientLogo7,
               clientLogo1, clientLogo2, clientLogo3, clientLogo4, clientLogo5, clientLogo6, clientLogo7].map((logo, i) => (
-              <div key={i} className="flex-shrink-0 mx-10 flex items-center justify-center" style={{ height: 56 }}>
-                <img src={logo} alt="client logo" className="max-h-10 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity grayscale hover:grayscale-0" style={{ maxWidth: 120 }} />
+              <div key={i} className="flex-shrink-0 mx-14 flex items-center justify-center" style={{ height: 52 }}>
+                <img src={logo} alt="client logo" className="max-h-8 w-auto object-contain opacity-60 hover:opacity-90 transition-opacity grayscale hover:grayscale-0" style={{ maxWidth: 110 }} />
               </div>
             ))}
           </div>
