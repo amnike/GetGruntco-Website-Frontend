@@ -1,3 +1,4 @@
+import websiteScreenshot from "@assets/CleanShot_2026-03-25_at_10.53.07@2x_1774428819341.png";
 import { useSEO } from "@/hooks/use-seo";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
@@ -102,28 +103,7 @@ function WebsiteMockup() {
           <div className="w-2 h-2 rounded-full bg-green-500" />
           <div className="flex-1 bg-gray-800 rounded text-[9px] text-gray-400 text-center py-0.5 mx-2">bloombakery.getgrunt.co</div>
         </div>
-        <div className="p-4">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-orange-400 font-bold text-sm">🌸 Bloom</span>
-            <div className="flex gap-2">
-              <span className="text-[9px] text-gray-500">Menu</span>
-              <span className="text-[9px] text-gray-500">About</span>
-              <div className="bg-orange-500 text-white text-[9px] px-2 py-0.5 rounded-full">Order Now</div>
-            </div>
-          </div>
-          <div className="mb-3">
-            <p className="text-white font-bold text-base leading-tight">Fresh-baked pastries, delivered daily.</p>
-            <p className="text-gray-400 text-[10px] mt-1">Made with love in Austin, TX</p>
-          </div>
-          <div className="grid grid-cols-2 gap-1.5">
-            {["Croissants", "Sourdough", "Cakes", "Coffee"].map(item => (
-              <div key={item} className="bg-gray-900 rounded-lg p-1.5">
-                <div className="w-full h-8 bg-gray-800 rounded mb-1" />
-                <p className="text-[9px] text-gray-300">{item}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <img src={websiteScreenshot} alt="Generated website preview" className="w-full object-cover object-top" />
       </div>
     </div>
   );
