@@ -139,7 +139,7 @@ export default function Pricing() {
                 <div>
                   <ProductRow product="See What To Sell" detail="Find in demand products and services with advanced insights" tooltip="We scan TikTok, Instagram, Facebook, and ChatGPT across every city to find the most searched products and services — then give you profit margins, sourcing options, and the top cities already buying." />
                   <ProductRow product="Logo & Website" detail="Full logo, website & branding kit" tooltip="Primary logo, alternates, icon, brand colors, typography, and a full website — plus a branding kit so every post and ad looks consistent." />
-                  <ProductRow product="Social Media Content" detail="7 posts/week, weekly audit & Meta ad guidance" tooltip="7 AI-written posts per week built to convert, a weekly review of what's working, and hands-on help getting your first Meta ad set up properly." />
+                  <ProductRow product="Social Media Content" detail="7 high-converting posts/week + step by step plan to get customers" tooltip="7 AI-written posts per week built to convert, a weekly review of what's working, and hands-on help getting your first Meta ad set up properly." />
                   <ProductRow product="Get More Customers" detail="See why 100 visitors don't buy & auto-fix 2 store issues/month" tooltip="Track 100 visitors with session recordings, see exactly where they drop off, and automatically identify and fix 2 store issues every month." />
                 </div>
               </div>
