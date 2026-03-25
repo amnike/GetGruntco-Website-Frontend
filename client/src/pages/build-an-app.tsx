@@ -4,8 +4,85 @@ import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ArrowRight, CheckCircle2, Zap, Clock, Smartphone, Globe, ShoppingCart, MessageSquare, Star } from "lucide-react";
+import { ArrowRight, CheckCircle2, Zap, Clock, Smartphone, Globe, ShoppingCart, MessageSquare, Star, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
+import appLogo1 from "@assets/Tazikis_Logo-Blue_1774436706234.png";
+import appLogo2 from "@assets/image_1774437601572.png";
+import appLogo3 from "@assets/45066honeygrow-wordmark_black_R_1774437134740.png";
+import appLogo4 from "@assets/TG-New-Logo_Transparent-Background_1200x300px_(1)_1774437210250.webp";
+import appLogo5 from "@assets/lLXakZdwSQ6uVE7qz82h_pbklogo1_1774437273972.png";
+import appLogo6 from "@assets/logo-w-pink_1774437390919.png";
+import appLogo7 from "@assets/mellow_mushroom-logo_brandlogos.net_bhbtr_1774436994701.png";
+
+type AppBrand = {
+  logo: string;
+  name: string;
+  ios?: string;
+  android?: string;
+  href?: string;
+  darkBg?: boolean;
+};
+
+const APP_BRANDS: AppBrand[] = [
+  { logo: appLogo1, name: "Tazikis",           ios: "https://apps.apple.com/us/app/tazikis-cafe/id767108890",          android: "https://play.google.com/store/apps/details?id=com.togoorder.tazikis" },
+  { logo: appLogo2, name: "B.Good",            ios: "https://apps.apple.com/us/app/bgood/id1017305984",                android: "https://play.google.com/store/apps/details?id=com.beengo.bgood&hl=en_US", darkBg: true },
+  { logo: appLogo3, name: "Honeygrow",         ios: "https://apps.apple.com/us/app/honeygrow/id1391932075",            android: "https://play.google.com/store/apps/details?id=com.honeygrow.hgmg.android.app" },
+  { logo: appLogo4, name: "Tender Greens",     ios: "https://apps.apple.com/us/app/tender-greens",                    android: "https://play.google.com/store/apps/details?id=com.punchh.tendergreens&pcampaignid=web_share", darkBg: true },
+  { logo: appLogo5, name: "Protein Bar",       ios: "https://itunes.apple.com/us/app/protein-bar/id781540729?mt=8",   android: "https://play.google.com/store/apps/details?id=com.ce.android.brand.proteinbar" },
+  { logo: appLogo6, name: "Velvet Taco",       ios: "https://apps.apple.com/us/app/velvet-taco/id1245219744",         android: "https://play.google.com/store/apps/details?id=com.olo.velvettaco", darkBg: true },
+  { logo: appLogo7, name: "Mellow Mushroom",   href: "https://www.mellowmushroom.com/", darkBg: true },
+];
+
+function detectPlatform(): "ios" | "android" | "desktop" {
+  if (typeof navigator === "undefined") return "desktop";
+  const ua = navigator.userAgent;
+  if (/iPad|iPhone|iPod/.test(ua) && !(window as any).MSStream) return "ios";
+  if (/android/i.test(ua)) return "android";
+  return "desktop";
+}
+
+function AppStoreModal({ brand, onClose }: { brand: AppBrand; onClose: () => void }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm px-4" onClick={onClose}>
+      <div className="bg-white rounded-2xl p-6 w-full max-w-xs shadow-2xl mb-6 sm:mb-0" onClick={e => e.stopPropagation()}>
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <p className="font-bold text-gray-900 text-base">{brand.name}</p>
+            <p className="text-xs text-gray-400 mt-0.5">Choose where to download</p>
+          </div>
+          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+        <div className="flex flex-col gap-2.5">
+          {brand.ios && (
+            <a href={brand.ios} target="_blank" rel="noopener noreferrer"
+              className="flex items-center gap-3 bg-gray-900 text-white rounded-xl px-4 py-3 text-sm font-medium hover:bg-gray-700 transition-colors"
+              onClick={onClose}>
+              <svg className="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </a>
+          )}
+          {brand.android && (
+            <a href={brand.android} target="_blank" rel="noopener noreferrer"
+              className="flex items-center gap-3 bg-white border border-gray-200 text-gray-900 rounded-xl px-4 py-3 text-sm font-medium hover:bg-gray-50 transition-colors"
+              onClick={onClose}>
+              <svg className="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.28.15.59.19.9.12l11.35-11.35L12 9.09zM.4 2.45C.15 2.71 0 3.11 0 3.65v16.7c0 .54.15.94.41 1.2l.07.06 9.35-9.35v-.22zM19.34 10.26l-2.66-1.52-3.14 3.14 3.14 3.14 2.67-1.53c.76-.44.76-1.14 0-1.58zM4.08.25L15.43 11.6l-3.43-3.43L4.08.25z"/></svg>
+              Google Play
+            </a>
+          )}
+          {brand.href && !brand.ios && !brand.android && (
+            <a href={brand.href} target="_blank" rel="noopener noreferrer"
+              className="flex items-center gap-3 bg-gray-900 text-white rounded-xl px-4 py-3 text-sm font-medium hover:bg-gray-700 transition-colors"
+              onClick={onClose}>
+              Visit Website
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function FadeIn({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -179,10 +256,26 @@ const FAQ_ITEMS = [
 
 export default function BuildAnApp() {
   const [showModal, setShowModal] = useState(false);
+  const [pickerBrand, setPickerBrand] = useState<AppBrand | null>(null);
   useSEO({ title: "Build a Mobile App Without a Developer | Grunt", description: "Launch a fully branded mobile app for your business in minutes. Grunt builds, hosts, and maintains it — no coding required.", keywords: "build mobile app AI, no code app builder, branded app, business app no developer", path: "/build-an-app" });
+
+  function handleBrandClick(brand: AppBrand) {
+    const platform = detectPlatform();
+    if (brand.href && !brand.ios && !brand.android) {
+      window.open(brand.href, "_blank");
+    } else if (platform === "ios" && brand.ios) {
+      window.open(brand.ios, "_blank");
+    } else if (platform === "android" && brand.android) {
+      window.open(brand.android, "_blank");
+    } else {
+      setPickerBrand(brand);
+    }
+  }
+
   return (
     <div className="min-h-screen overflow-x-hidden" dir="ltr">
       <Navbar />
+      {pickerBrand && <AppStoreModal brand={pickerBrand} onClose={() => setPickerBrand(null)} />}
 
       {/* Hero */}
       <section className="pt-32 pb-16 px-4 sm:px-8" style={{ backgroundColor: "#f8f6f1" }}>
@@ -243,6 +336,45 @@ export default function BuildAnApp() {
           </div>
         </div>
       </section>
+
+      {/* App brand marquee */}
+      <div style={{ backgroundColor: "#f8f6f1" }} className="pb-12">
+        <p className="text-xs text-gray-400 text-center mb-5 uppercase tracking-widest font-medium">Apps already built with Grunt</p>
+        <div className="max-w-3xl mx-auto relative overflow-hidden rounded-2xl">
+          <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, #f8f6f1, transparent)" }} />
+          <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, #f8f6f1, transparent)" }} />
+          <style>{`
+            @keyframes app-marquee {
+              0%   { transform: translateX(0); }
+              100% { transform: translateX(-50%); }
+            }
+            .app-marquee-track {
+              display: flex;
+              width: max-content;
+              animation: app-marquee 40s linear infinite;
+            }
+            .app-marquee-track:hover { animation-play-state: paused; }
+          `}</style>
+          <div className="app-marquee-track">
+            {[...APP_BRANDS, ...APP_BRANDS].map((brand, i) => (
+              <button
+                key={i}
+                onClick={() => handleBrandClick(brand)}
+                className="flex-shrink-0 mx-6 sm:mx-10 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-100 px-4 py-2 hover:shadow-md transition-shadow cursor-pointer"
+                style={{ height: 56, minWidth: 100 }}
+                title={brand.name}
+              >
+                <img
+                  src={brand.logo}
+                  alt={brand.name}
+                  className="max-h-8 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity"
+                  style={{ maxWidth: 110 }}
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
 
       {/* App Builder Mockup */}
       <section className="py-16 px-4 sm:px-8 bg-white">
