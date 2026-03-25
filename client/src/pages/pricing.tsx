@@ -74,7 +74,7 @@ export default function Pricing() {
             <span className="block text-emerald-700 mt-1">No surprises.</span>
           </h1>
           <p className="text-lg text-gray-600 max-w-xl mx-auto mb-2 leading-relaxed">
-            Start free, upgrade when you see results. Every plan includes behavioral intelligence and one-click rollback.
+            Start free, upgrade when you're ready. Only pay for what your business actually needs.
           </p>
         </div>
       </section>
@@ -222,34 +222,34 @@ export default function Pricing() {
               <tbody>
                 <CompareGroup label="See What To Sell" />
                 <CompareRow feature="Searches per month" free="1" pro="3" max="30" highlight />
-                <CompareRow feature="Profit margins" free={false} pro={true} max={true} />
-                <CompareRow feature="Where to source it" free={false} pro={true} max={true} />
+                <CompareRow feature="Profit margins & sourcing" free={false} pro={true} max={true} />
                 <CompareRow feature="Top-selling cities" free={false} pro={true} max={true} />
-                <CompareRow feature="Competitor analysis" free={false} pro={true} max={true} />
-                <CompareRow feature="What competitors did to close sales" free={false} pro={false} max={true} />
+                <CompareRow feature="What competitors did to win customers" free={false} pro={false} max={true} />
 
                 <CompareGroup label="Logo & Website" />
                 <CompareRow feature="Logo" free="Starter" pro="Full package" max="Full package" highlight />
                 <CompareRow feature="Branding kit" free={false} pro={true} max={true} />
                 <CompareRow feature="Website" free="Basic (100 visitors/mo)" pro="Full website" max="Full website" />
 
+                <CompareGroup label="Build an App" />
+                <CompareRow feature="Custom business app" free={false} pro={false} max={true} highlight />
+
                 <CompareGroup label="Social Media Content" />
-                <CompareRow feature="High-converting posts" free="1 (one time)" pro="7/week" max="7/week" highlight />
+                <CompareRow feature="High-converting posts" free="1/month" pro="7/week" max="7/week" highlight />
                 <CompareRow feature="Social media audit" free="1 (one time)" pro="Weekly" max="Weekly" />
-                <CompareRow feature="Meta advertising help" free={false} pro={true} max={true} />
                 <CompareRow feature="Ad creatives (Meta)" free={false} pro={false} max="6/month" />
-                <CompareRow feature="Full Meta campaign management" free={false} pro={false} max={true} />
+                <CompareRow feature="Meta campaign audits & fix recommendations" free={false} pro={false} max={true} />
 
                 <CompareGroup label="AI Sales Agent" />
-                <CompareRow feature="WhatsApp sales messages" free="5" pro="50/month" max="200/month" highlight />
-                <CompareRow feature="Closes leads while you sleep" free={false} pro={true} max={true} />
+                <CompareRow feature="WhatsApp messages/month" free={false} pro={false} max="200/month" highlight />
+                <CompareRow feature="Closes leads 24/7" free={false} pro={false} max={true} />
 
                 <CompareGroup label="Get More Customers" />
-                <CompareRow feature="Conversion optimization" free="Basic tips" pro="Advanced" max="Advanced" highlight />
+                <CompareRow feature="Conversion tips" free="Basic" pro={false} max={false} highlight />
                 <CompareRow feature="Visitor tracking" free={false} pro="100 visitors" max="All visitors" />
                 <CompareRow feature="See why visitors don't buy" free={false} pro={true} max={true} />
-                <CompareRow feature="Auto-fix 1 drop-off per month" free={false} pro={true} max={true} />
-                <CompareRow feature="See what closed competitor sales" free={false} pro={false} max={true} />
+                <CompareRow feature="Auto-fix store issues/month" free={false} pro="2" max="10" />
+                <CompareRow feature="Competitor close analysis" free={false} pro={false} max={true} />
 
                 <CompareGroup label="Support" />
                 <CompareRow feature="Support type" free="Community" pro="Email" max="Priority" highlight />
@@ -332,14 +332,11 @@ export default function Pricing() {
                 </Button>
               </div>
               <div className="mt-8 flex items-center justify-center gap-6 text-sm text-gray-500 flex-wrap">
-                <div className="flex items-center gap-1.5">
-                  <Shield className="w-3.5 h-3.5" />
-                  <span>No credit card</span>
-                </div>
+                <span>Start today</span>
                 <span className="text-gray-700">·</span>
                 <span>Cancel anytime</span>
                 <span className="text-gray-700">·</span>
-                <span>Keep everything you build</span>
+                <span>Your work stays yours</span>
               </div>
             </div>
           </div>
