@@ -544,9 +544,9 @@ function AccessControlMockups() {
   );
 }
 
-export default function StopLosingSales() {
+export default function OptimizeConversions() {
   useEffect(() => {
-    document.title = "Stop Losing Sales | AI Visitor Behavior Analytics | Grunt";
+    document.title = "Conversion Optimization — Stop Visitors Leaving Without Buying | Grunt";
   }, []);
 
   return (
