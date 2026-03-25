@@ -103,7 +103,7 @@ export default function Pricing() {
                 Get started
               </Button>
               <div className="flex-1">
-                <ProductRow product="See What To Sell" detail="1 validated product idea with real demand data" tooltip="One product research report per month — shows demand trends so you know something is actually selling before you invest in it." />
+                <ProductRow product="See What To Sell" detail="1 validated product idea with real demand data" tooltip="We scan TikTok, Instagram, Facebook, and ChatGPT across every city to find the most searched products and services — so you know real demand exists before you invest a single dirham." />
                 <ProductRow product="Logo & Website" detail="Starter logo" tooltip="A clean, simple logo to represent your brand — usable on social, packaging, and your website." />
                 <ProductSubItem detail="Starter website" tooltip="A one-page sales site for your business. Handles up to 100 visitors per month — enough to test the market." />
                 <ProductRow product="Social Media Content" detail="1 high-converting social post" tooltip="One AI-written post built to turn followers into buyers — not just rack up likes. Written for your product and audience." />
@@ -138,7 +138,7 @@ export default function Pricing() {
               </Button>
               <div className="flex-1">
                 <div>
-                  <ProductRow product="See What To Sell" detail="Find in demand products and services with advanced insights" tooltip="We surface proven products and services with real buyer demand — showing you profit margins, where to source, top cities, and who's already buying." />
+                  <ProductRow product="See What To Sell" detail="Find in demand products and services with advanced insights" tooltip="We scan TikTok, Instagram, Facebook, and ChatGPT across every city to find the most searched products and services — then give you profit margins, sourcing options, and the top cities already buying." />
                   <ProductRow product="Logo & Website" detail="Full logo, website & branding kit" tooltip="Primary logo, alternates, icon, brand colors, typography, and a full website — plus a branding kit so every post and ad looks consistent." />
                   <ProductRow product="Social Media Content" detail="7 posts/week, weekly audit & Meta ad guidance" tooltip="7 AI-written posts per week built to convert, a weekly review of what's working, and hands-on help getting your first Meta ad set up properly." />
                   <ProductRow product="Get More Customers" detail="See why 100 visitors don't buy & auto-fix 2 store issues/month" tooltip="Track 100 visitors with session recordings, see exactly where they drop off, and automatically identify and fix 2 store issues every month." />
