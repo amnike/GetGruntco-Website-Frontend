@@ -103,11 +103,13 @@ export default function Pricing() {
                 Get started
               </Button>
               <div className="flex-1 divide-y divide-gray-100">
-                <ProductRow product="See What To Sell" detail="1 validated product idea with real demand data" tooltip="You get one product research report per month. It shows demand trends but won't include profit margins, where to source it, or which specific cities it sells best in." />
-                <ProductRow product="Logo & Website" detail="Starter logo" />
-                <ProductSubItem detail="Starter website" tooltip="A simple one-page sales website for your business — supports up to 100 visitors per month." />
-                <ProductRow product="Social Media Content" detail="1 high-converting post + social media audit" tooltip="One AI-written post built to convert customers, not just rack up likes — plus an audit of your current social presence." />
-                <ProductRow product="Get More Customers" detail="Basic conversion tips + 5 WhatsApp sales messages" tooltip="Foundational advice on turning visitors into buyers, plus 5 ready-to-send WhatsApp messages to follow up with leads." />
+                <ProductRow product="See What To Sell" detail="1 validated product idea with real demand data" tooltip="One product research report per month — shows demand trends so you know something is actually selling before you invest in it." />
+                <ProductRow product="Logo & Website" detail="Starter logo" tooltip="A clean, simple logo to represent your brand — usable on social, packaging, and your website." />
+                <ProductSubItem detail="Starter website" tooltip="A one-page sales site for your business. Handles up to 100 visitors per month — enough to test the market." />
+                <ProductRow product="Social Media Content" detail="1 high-converting social post" tooltip="One AI-written post built to turn followers into buyers — not just rack up likes. Written for your product and audience." />
+                <ProductSubItem detail="1 social media audit" tooltip="We review your current social presence and tell you exactly what's working, what isn't, and what to fix first." />
+                <ProductRow product="Get More Customers" detail="Basic conversion tips" tooltip="Foundational, actionable advice on turning your existing visitors into paying customers — no fluff." />
+                <ProductSubItem detail="5 WhatsApp sales messages" tooltip="5 ready-to-send messages written to follow up with leads and close sales on WhatsApp. Just copy, personalise, and send." />
               </div>
             </div>
 
@@ -141,11 +143,22 @@ export default function Pricing() {
                   <span className="text-xs font-semibold text-emerald-800">Everything in Free — plus all of this:</span>
                 </div>
                 <div className="divide-y divide-gray-100">
-                  <ProductRow product="What to Sell" detail="3 in-demand searches/month — margins, sourcing & top cities" tooltip="Each search shows you a proven product or service with profit margins, where to source or deliver it, which cities are already buying it, and who your competition is." />
-                  <ProductRow product="Logo & Website" detail="Full logo package, website & branding kit" tooltip="A complete brand identity — primary logo, alternate versions, brand colors, typography — plus a full website for your business." />
-                  <ProductRow product="Social Media Content" detail="7 high-converting posts/week + weekly audit + Meta ad guidance" tooltip="7 AI-written posts per week built to convert, a weekly review of what's working, and hands-on help setting up Meta advertising for your product." />
-                  <ProductRow product="AI Sales Agent" detail="Closes leads on WhatsApp while you sleep — 50 messages/month" tooltip="A sales agent that answers questions, qualifies leads, and follows up with customers on WhatsApp — around the clock. Includes 50 outbound messages per month." />
-                  <ProductRow product="Get More Customers" detail="See why visitors don't buy — track 100 & auto-fix 1 leak/month" tooltip="Advanced conversion optimization: visualize where 100 visitors drop off, understand exactly why they're not buying, and automatically fix the biggest leak." />
+                  <ProductRow product="What to Sell" detail="3 in-demand product searches/month" tooltip="Each search surfaces a proven product or service with real buyers already in the market — so you're not guessing." />
+                  <ProductSubItem detail="See where to sell" tooltip="Discover which cities and regions are already buying — so you launch where demand exists, not where you hope it does." />
+                  <ProductSubItem detail="Understand profit margins" tooltip="See the exact margin breakdown for each product before you commit to selling it. No surprises after launch." />
+                  <ProductSubItem detail="See which cities it's selling" tooltip="City-level demand data tells you exactly where to focus your energy and marketing budget first." />
+                  <ProductRow product="Logo & Website" detail="Full logo package" tooltip="Primary logo, alternate versions, icon mark, brand colors, and typography — everything you need to look legit from day one." />
+                  <ProductSubItem detail="Full website" tooltip="A complete website for your business — not a one-pager. Built to convert visitors into customers." />
+                  <ProductSubItem detail="Full branding kit" tooltip="Colors, fonts, tone of voice, and usage guidelines — so every post, ad, and message you put out looks consistent and professional." />
+                  <ProductRow product="Social Media Content" detail="7 high-converting posts per week" tooltip="7 AI-written posts per week, each one crafted to turn followers into buyers — not just rack up likes." />
+                  <ProductSubItem detail="Weekly social media audit" tooltip="Every week we review what's working and what isn't, and tell you exactly what to adjust to get more traction." />
+                  <ProductSubItem detail="Meta advertising guidance" tooltip="Hands-on help setting up your Meta ad so your money goes exactly where it should — and actually converts." />
+                  <ProductRow product="AI Sales Agent" detail="Closes leads on WhatsApp while you sleep" tooltip="A sales agent that answers customer questions, qualifies leads, and follows up on WhatsApp — 24/7, on autopilot. Never lose a lead to slow response time again." />
+                  <ProductSubItem detail="50 WhatsApp messages/month" tooltip="50 outbound messages per month to follow up with leads and nudge them toward a decision — while you focus on everything else." />
+                  <ProductRow product="Get More Customers" detail="Advanced conversion optimization" tooltip="A systematic, data-driven approach to finding and fixing the exact reasons your visitors aren't converting." />
+                  <ProductSubItem detail="See why 100 visitors don't buy" tooltip="See exactly where 100 of your visitors drop off — which pages, which buttons, which moments make them leave." />
+                  <ProductSubItem detail="Track 100 visitor behaviour" tooltip="Heatmaps, scroll maps, and session recordings for 100 visitors — so you see what they actually do on your site, not just what you think they do." />
+                  <ProductSubItem detail="Auto-fix 1 drop-off point/month" tooltip="Every month we automatically identify and fix your single biggest conversion leak — so your site improves without you lifting a finger." />
                 </div>
               </div>
             </div>
@@ -179,10 +192,13 @@ export default function Pricing() {
                   <span className="text-xs font-bold text-gray-900">Everything in Pro — plus all of this:</span>
                 </div>
                 <div>
-                  <ProductRow dark product="What to Sell" detail="30 in-demand searches/month — same full depth" tooltip="30 full product and service searches per month, each with profit margins, sourcing, top cities, competition breakdown, and demand trends. Need more? Add-on packs available." />
-                  <ProductRow dark product="Social Media Content" detail="7 posts/week + 6 ad creatives + full Meta campaigns" tooltip="Everything in Pro's content plan — plus 6 high-converting ad creatives built for Meta, and full campaign management so your ads actually run and convert." />
-                  <ProductRow dark product="AI Sales Agent" detail="200 WhatsApp messages/month" tooltip="All the same WhatsApp sales automation as Pro — but scaled up to 200 outbound messages per month so you can follow up with far more leads." />
-                  <ProductRow dark product="Get More Customers" detail="See what closed your competitors' sales + track every visitor" tooltip="Competitor close analysis shows you exactly what strategies your competitors used to convert customers. Plus, track all your visitors — not just 100 — and auto-fix the biggest drop-off point every month." />
+                  <ProductRow dark product="What to Sell" detail="30 in-demand product searches/month" tooltip="Same full depth as Pro — profit margins, sourcing, top cities, and competitor breakdown — but 10x the volume. Add-on packs available when you need to go further." />
+                  <ProductRow dark product="Social Media Content" detail="6 high-converting ad creatives" tooltip="6 Meta ad creatives per month — copy, hooks, and visuals — built to run as paid ads. Ready to upload straight to Meta Ads Manager." />
+                  <ProductSubItem dark detail="Full Meta campaign management" tooltip="We don't just help you set it up — we run and actively manage your Meta campaigns so your budget is always working as hard as possible." />
+                  <ProductRow dark product="AI Sales Agent" detail="200 WhatsApp messages/month" tooltip="4x more outbound WhatsApp messages than Pro — so you can follow up with far more leads every single month without lifting a finger." />
+                  <ProductRow dark product="Get More Customers" detail="See what closed your competitors' sales" tooltip="Competitor close analysis breaks down exactly what tactics, offers, and messaging your competitors used to convert customers — so you can use the same playbook." />
+                  <ProductSubItem dark detail="Track ALL visitor behaviour" tooltip="Unlike Pro which tracks 100 visitors, Max gives you full visibility — every visitor, every session, no cap. See exactly what every person does on your site." />
+                  <ProductSubItem dark detail="Auto-fix 1 drop-off point/month" tooltip="Every month we automatically identify and fix your single biggest conversion leak — so your site keeps getting better on autopilot." />
                   <ProductRow dark product="Support" detail="Priority — front of the queue, every time" />
                 </div>
               </div>
