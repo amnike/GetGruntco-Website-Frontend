@@ -1,4 +1,5 @@
 import websiteScreenshot from "@assets/CleanShot_2026-03-25_at_10.53.07@2x_1774428819341.png";
+import wonderLogo from "@assets/image_1774428986990.png";
 import { useSEO } from "@/hooks/use-seo";
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
@@ -66,13 +67,13 @@ function LogoMockup() {
       <p className="text-xs font-medium text-gray-400 uppercase tracking-widest mb-4">Your Branding — generated instantly</p>
       <div className="flex flex-col gap-4">
         {[
-          { label: "Here's your logo:", name: "Bloom Bakery", color: "#f97316", icon: "🌸", sub: "PNG · SVG · Dark & light versions" },
-          { label: "Here's your app icon:", name: "Bloom Bakery", color: "#f97316", icon: "📱", sub: "iOS · Android · 1024×1024" },
-          { label: "Here's your branding kit:", name: "Bloom Bakery", color: "#f97316", icon: "🎨", sub: "Logos · Colours · Fonts · Guidelines" },
-        ].map((brand, i) => (
+          { label: "Here's your logo:", name: "Wonder Bakery", color: "#e11d48", img: wonderLogo, sub: "PNG · SVG · Dark & light versions" },
+          { label: "Here's your app icon:", name: "Wonder Bakery", color: "#e11d48", icon: "📱", sub: "iOS · Android · 1024×1024" },
+          { label: "Here's your branding kit:", name: "Wonder Bakery", color: "#e11d48", icon: "🎨", sub: "Logos · Colours · Fonts · Guidelines" },
+        ].map((brand: any, i) => (
           <div key={i} className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style={{ backgroundColor: brand.color + "20" }}>
-              {brand.icon}
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0 overflow-hidden" style={{ backgroundColor: brand.color + "18" }}>
+              {brand.img ? <img src={brand.img} alt={brand.name} className="w-full h-full object-contain p-1" /> : brand.icon}
             </div>
             <div className="min-w-0">
               <p className="text-[10px] text-gray-400 mb-0.5">{brand.label}</p>
@@ -101,7 +102,7 @@ function WebsiteMockup() {
           <div className="w-2 h-2 rounded-full bg-red-500" />
           <div className="w-2 h-2 rounded-full bg-yellow-500" />
           <div className="w-2 h-2 rounded-full bg-green-500" />
-          <div className="flex-1 bg-gray-800 rounded text-[9px] text-gray-400 text-center py-0.5 mx-2">bloombakery.getgrunt.co</div>
+          <div className="flex-1 bg-gray-800 rounded text-[9px] text-gray-400 text-center py-0.5 mx-2">wonderbakery.getgrunt.co</div>
         </div>
         <img src={websiteScreenshot} alt="Generated website preview" className="w-full object-cover object-top" />
       </div>
