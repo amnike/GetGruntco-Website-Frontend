@@ -140,7 +140,7 @@ export default function CaseStudies() {
             Case Studies
           </h1>
           <p className="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
-            Real results from real brands. No paid ads. No agencies. Just Grunt.
+            What actually happened when these brands stopped guessing and let the data decide.
           </p>
         </div>
       </section>
