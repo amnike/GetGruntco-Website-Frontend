@@ -105,7 +105,7 @@ export default function Pricing() {
               <div className="flex-1 divide-y divide-gray-100">
                 <ProductRow product="Market Research" detail="1 report/month — basic overview only" tooltip="You get one product research report per month. It shows demand trends but won't include profit margins, where to source it, or which specific cities it sells best in." />
                 <ProductRow product="Logo & Website" detail="1 starter logo" />
-                <ProductRow product="Studio" detail="2 AI social posts/month" />
+                <ProductRow product="Studio" detail="2 conversion posts — one time" tooltip="Two AI-written social posts designed to convert customers, not just get likes. These are yours to keep and use — no expiry." />
                 <ProductRow product="Sales Roadmap" detail="Included" />
               </div>
             </div>
@@ -138,8 +138,8 @@ export default function Pricing() {
                 <p className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-1">Everything in Free, plus</p>
                 <div className="divide-y divide-gray-100">
                   <ProductRow product="Market Research" detail="3 full reports/month — margins, sourcing & top cities included" tooltip="Each report shows you the profit margin, where to source the product, which cities it's selling best in, demand trend, and competition breakdown." />
-                  <ProductRow product="Logo & Website" detail="Full logo + a real website for your business" />
-                  <ProductRow product="Studio" detail="Unlimited AI social posts" />
+                  <ProductRow product="Logo & Website" detail="Full Logo Package, Branding Kit & 1-Page Website" tooltip="A complete brand identity: primary logo, alternate versions, brand colors & typography — plus a live 1-page website for your business." />
+                  <ProductRow product="Studio" detail="10 conversion posts/month" tooltip="10 AI-written social posts per month built to convert — not just rack up likes. Written for your product, your audience, your tone." />
                   <ProductRow product="AI Sales Chat" detail="Chat widget on your store — answers questions & captures leads" />
                   <ProductRow product="Analytics" detail="Basic sales & traffic dashboard" />
                 </div>
@@ -172,7 +172,8 @@ export default function Pricing() {
                 <p className="text-[10px] font-mono text-gray-400 uppercase tracking-widest mb-1">Everything in Pro, plus</p>
                 <div className="divide-y divide-gray-100">
                   <ProductRow product="Market Research" detail="Unlimited full reports + trend alerts before they peak" tooltip="Run as many reports as you want. Every report includes profit margin, supplier contacts, top-selling cities, demand trend, competition breakdown, and an AI score on whether to go for it." />
-                  <ProductRow product="Logo & Website" detail="Multiple logos & websites — one per business" />
+                  <ProductRow product="Logo & Website" detail="Additional logos, social graphics & websites" tooltip="Get new logos and websites for each business you launch. Plus social media graphics designed to match your brand identity." />
+                  <ProductRow product="Studio" detail="Unlimited conversion posts + Meta Ads content & creatives" tooltip="Unlimited AI social posts that convert, plus full Meta ad creatives — images, copy, hooks — built for paid campaigns." />
                   <ProductRow product="Build An App" detail="A real mobile app built for your business" tooltip="Grunt builds you a mobile app — for your store, your service, your brand. No code, no agency. Ships on iOS and Android." />
                   <ProductRow product="AI Sales Agent" detail="Handles leads on Chat, WhatsApp & Email — 24/7" tooltip="Your AI agent answers inbound questions, follows up on cold leads, and closes sales across every channel. It never clocks out." />
                   <ProductRow product="Email Marketing" detail="Send campaigns to your full customer list" />
@@ -222,11 +223,15 @@ export default function Pricing() {
                 <CompareRow feature="AI product scoring" free={false} pro={false} max={true} />
 
                 <CompareGroup label="Logo & Website" />
-                <CompareRow feature="Logo designs" free="1 starter" pro="Full logo" max="Multiple" highlight />
-                <CompareRow feature="Website" free={false} pro="1 website" max="Multiple" />
+                <CompareRow feature="Logo" free="1 starter" pro="Full logo package" max="Multiple" highlight />
+                <CompareRow feature="Branding kit" free={false} pro={true} max={true} />
+                <CompareRow feature="Website" free={false} pro="1-page website" max="Multiple" />
+                <CompareRow feature="Social graphics" free={false} pro={false} max={true} />
+                <CompareRow feature="Social media UGC" free={false} pro={false} max={true} />
 
                 <CompareGroup label="Studio" />
-                <CompareRow feature="AI social posts/month" free="2" pro="Unlimited" max="Unlimited" highlight />
+                <CompareRow feature="Conversion posts" free="2 (one time)" pro="10/month" max="Unlimited" highlight />
+                <CompareRow feature="Meta Ads content & creatives" free={false} pro={false} max={true} />
 
                 <CompareGroup label="AI Sales" />
                 <CompareRow feature="Chat widget" free={false} pro={true} max={true} highlight />
