@@ -133,6 +133,7 @@ import StartBusiness from "@/pages/start-business";
 import GrowBusiness from "@/pages/grow-business";
 import ForAgencies from "@/pages/for-agencies";
 import WebsiteDifference from "@/pages/website-difference";
+import GetLogoWebsite from "@/pages/get-logo-website";
 
 function Router() {
   return (
@@ -195,6 +196,7 @@ function Router() {
       <Route path="/what-we-see" component={WhatWeSee} />
       <Route path="/what-we-see-v2" component={WhatWeSeeV2} />
       <Route path="/increase-your-sales" component={WhatWeSeeV2} />
+      <Route path="/get-logo-website" component={GetLogoWebsite} />
       <Route path="/shopify" component={ShopifyPage} />
       <Route path="/pricing" component={PricingPage} />
       <Route path="/tools" component={ToolsPage} />

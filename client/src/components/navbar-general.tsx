@@ -17,7 +17,7 @@ const startBusinessItems: LeftItem[] = [
   { id: "start-new", label: "Start New Business", href: "/studio", desc: "Get a logo, website, and growth plan — from one prompt" },
   { id: "sb-market-research", label: "Market Research", href: "/market-research", desc: "Find trending products with real margins before anyone else" },
   { id: "sb-build-app", label: "Build An App", href: "/build-an-app", desc: "Design a website + app for less than $20" },
-  { id: "sb-logo-website", label: "Get Logo Or Website", href: "/studio", desc: "Generate your brand, logo, and website in seconds" },
+  { id: "sb-logo-website", label: "Get Logo Or Website", href: "/get-logo-website", desc: "Generate your brand, logo, and website in seconds" },
 ];
 
 const startBusinessPanels: Record<string, PanelItem[]> = {

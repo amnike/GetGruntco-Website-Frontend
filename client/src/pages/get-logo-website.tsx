@@ -1,0 +1,321 @@
+import { useSEO } from "@/hooks/use-seo";
+import { Navbar } from "@/components/navbar-general";
+import { FooterGeneral } from "@/components/footer-general";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, CheckCircle2, Zap, Globe, Palette, Sparkles, Clock, X } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+
+function FadeIn({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect(); } }, { threshold: 0.1 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"} ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+function LogoMockup() {
+  return (
+    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+      <p className="text-xs font-medium text-gray-400 uppercase tracking-widest mb-4">Your logo — generated instantly</p>
+      <div className="flex flex-col gap-4">
+        {[
+          { name: "Bloom Bakery", color: "#f97316", icon: "🌸" },
+          { name: "Nova Consulting", color: "#6366f1", icon: "⚡" },
+          { name: "Peak Fitness", color: "#10b981", icon: "🏔️" },
+        ].map((brand) => (
+          <div key={brand.name} className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style={{ backgroundColor: brand.color + "20" }}>
+              {brand.icon}
+            </div>
+            <div>
+              <p className="font-bold text-gray-900 text-sm" style={{ color: brand.color }}>{brand.name}</p>
+              <p className="text-[10px] text-gray-400">Logo · Brand colours · Typography</p>
+            </div>
+            <div className="ml-auto">
+              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function WebsiteMockup() {
+  return (
+    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4">
+      <p className="text-xs font-medium text-gray-400 uppercase tracking-widest mb-3">Your website — live in seconds</p>
+      <div className="bg-gray-950 rounded-xl overflow-hidden">
+        <div className="flex items-center gap-1.5 px-3 py-2 border-b border-gray-800">
+          <div className="w-2 h-2 rounded-full bg-red-500" />
+          <div className="w-2 h-2 rounded-full bg-yellow-500" />
+          <div className="w-2 h-2 rounded-full bg-green-500" />
+          <div className="flex-1 bg-gray-800 rounded text-[9px] text-gray-400 text-center py-0.5 mx-2">bloombakery.getgrunt.co</div>
+        </div>
+        <div className="p-4">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-orange-400 font-bold text-sm">🌸 Bloom</span>
+            <div className="flex gap-2">
+              <span className="text-[9px] text-gray-500">Menu</span>
+              <span className="text-[9px] text-gray-500">About</span>
+              <div className="bg-orange-500 text-white text-[9px] px-2 py-0.5 rounded-full">Order Now</div>
+            </div>
+          </div>
+          <div className="mb-3">
+            <p className="text-white font-bold text-base leading-tight">Fresh-baked pastries, delivered daily.</p>
+            <p className="text-gray-400 text-[10px] mt-1">Made with love in Austin, TX</p>
+          </div>
+          <div className="grid grid-cols-2 gap-1.5">
+            {["Croissants", "Sourdough", "Cakes", "Coffee"].map(item => (
+              <div key={item} className="bg-gray-900 rounded-lg p-1.5">
+                <div className="w-full h-8 bg-gray-800 rounded mb-1" />
+                <p className="text-[9px] text-gray-300">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const steps = [
+  {
+    number: "01",
+    title: "Describe your business",
+    desc: "One sentence is all it takes. \"I sell handmade candles online\" or \"I'm a freelance photographer in Dubai.\"",
+    icon: Sparkles,
+  },
+  {
+    number: "02",
+    title: "Grunt builds everything",
+    desc: "Your logo, colour palette, typography, and a full multi-page website — generated in under 30 seconds.",
+    icon: Zap,
+  },
+  {
+    number: "03",
+    title: "You're live",
+    desc: "Share your link immediately. No hosting fees, no domain costs, no annual renewal. It's yours, free.",
+    icon: Globe,
+  },
+];
+
+const included = [
+  "Custom logo",
+  "Brand colour palette",
+  "Typography kit",
+  "Multi-page website",
+  "Mobile-optimised design",
+  "Free hosting included",
+  "Your own link (yourname.getgrunt.co)",
+  "AI-written page content",
+  "Contact form",
+  "SEO-ready structure",
+];
+
+const notIncluded = [
+  { label: "Hiring a designer", cost: "$500–$5,000" },
+  { label: "Wix or Squarespace", cost: "$16–$49/month" },
+  { label: "Shopify", cost: "$39–$105/month" },
+  { label: "WordPress + hosting", cost: "$200+/year" },
+];
+
+export default function GetLogoWebsite() {
+  useSEO({
+    title: "Get a Logo & Website for FREE | Grunt",
+    description: "Get a professional logo and full business website completely free. Describe your business in one sentence — Grunt builds everything in under 30 seconds. No designer, no developer, no credit card.",
+    keywords: "free logo maker, free website builder, get logo free, free business website, AI logo generator, free website for business, free brand kit",
+    path: "/get-logo-website",
+  });
+
+  return (
+    <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }} dir="ltr">
+      <Navbar />
+
+      {/* Hero */}
+      <section className="pt-28 pb-16 px-4 sm:px-8">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-1.5 rounded-full text-xs font-semibold mb-6">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            100% free — no credit card required
+          </div>
+          <h1 className="font-bold tracking-tight text-5xl md:text-6xl lg:text-7xl text-gray-900 leading-tight mb-6">
+            Get a logo &amp; website
+            <span className="block text-orange-500">for free.</span>
+          </h1>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+            Describe your business in one sentence. Grunt builds your logo, brand, and full website in under 30 seconds.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Button
+              className="bg-gray-900 text-white hover:bg-gray-800 rounded-xl px-8 py-4 text-base font-semibold h-auto"
+              onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")}
+            >
+              Build mine free <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+            <Button
+              variant="outline"
+              className="border-gray-300 text-gray-700 rounded-xl px-8 py-4 text-base font-semibold h-auto"
+              onClick={() => window.open("https://calendly.com/nick-getgrunt/schedule-demo", "_blank")}
+            >
+              See a demo first
+            </Button>
+          </div>
+          <p className="text-sm text-gray-400 mt-4">Ready in 30 seconds · No designer needed · No hosting costs</p>
+        </div>
+      </section>
+
+      {/* What you get */}
+      <section className="py-16 px-4 sm:px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">Everything you need to look professional</h2>
+            <p className="text-gray-500 text-lg">One prompt. Grunt handles the rest.</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            <FadeIn>
+              <LogoMockup />
+            </FadeIn>
+            <FadeIn>
+              <WebsiteMockup />
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="py-16 px-4 sm:px-8" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">How it works</h2>
+            <p className="text-gray-500">Three steps. Under a minute.</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {steps.map((step, i) => (
+              <FadeIn key={i}>
+                <div className="bg-white rounded-2xl p-6 border border-gray-100">
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="text-xs font-mono text-gray-400">{step.number}</span>
+                    <div className="w-8 h-8 bg-gray-900 rounded-xl flex items-center justify-center">
+                      <step.icon className="w-4 h-4 text-white" />
+                    </div>
+                  </div>
+                  <h3 className="font-bold text-gray-900 text-lg mb-2">{step.title}</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">{step.desc}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What's included vs competitors */}
+      <section className="py-16 px-4 sm:px-8 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">What's included — for free</h2>
+            <p className="text-gray-500">Everything other tools charge you for.</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Included */}
+            <FadeIn>
+              <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6">
+                <div className="flex items-center gap-2 mb-5">
+                  <div className="w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                  </div>
+                  <p className="font-bold text-emerald-800">With Grunt — Free</p>
+                </div>
+                <div className="space-y-3">
+                  {included.map((item, i) => (
+                    <div key={i} className="flex items-center gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+                      <span className="text-gray-800 text-sm">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </FadeIn>
+
+            {/* Competitors */}
+            <FadeIn>
+              <div className="bg-gray-50 border border-gray-200 rounded-2xl p-6">
+                <div className="flex items-center gap-2 mb-5">
+                  <div className="w-6 h-6 bg-gray-400 rounded-full flex items-center justify-center">
+                    <X className="w-3.5 h-3.5 text-white" />
+                  </div>
+                  <p className="font-bold text-gray-700">What others charge</p>
+                </div>
+                <div className="space-y-3">
+                  {notIncluded.map((item, i) => (
+                    <div key={i} className="flex items-center justify-between py-3 border-b border-gray-200 last:border-0">
+                      <div className="flex items-center gap-2.5">
+                        <X className="w-4 h-4 text-red-400 flex-shrink-0" />
+                        <span className="text-gray-600 text-sm">{item.label}</span>
+                      </div>
+                      <span className="font-semibold text-red-500 text-sm">{item.cost}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-5 pt-4 border-t border-gray-200">
+                  <p className="text-xs text-gray-400 text-center">vs $0 with Grunt</p>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
+      {/* Speed callout */}
+      <section className="py-16 px-4 sm:px-8" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-4 text-center">
+            {[
+              { stat: "30 sec", label: "Average time to build", icon: Clock },
+              { stat: "Free", label: "Logo + website + hosting", icon: CheckCircle2 },
+              { stat: "0", label: "Lines of code needed", icon: Palette },
+            ].map(({ stat, label, icon: Icon }, i) => (
+              <FadeIn key={i}>
+                <div className="bg-white rounded-2xl p-6 border border-gray-100">
+                  <Icon className="w-5 h-5 text-orange-500 mx-auto mb-3" />
+                  <p className="font-bold text-3xl text-gray-900 mb-1">{stat}</p>
+                  <p className="text-gray-500 text-sm">{label}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 px-4 sm:px-8" style={{ backgroundColor: "#111111" }}>
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="font-bold tracking-tight text-4xl md:text-5xl text-white mb-4">
+            Your logo &amp; website.<br />Ready in 30 seconds.
+          </h2>
+          <p className="text-gray-400 text-lg mb-8">
+            No designer. No developer. No monthly fee. Just describe your business and Grunt does the rest.
+          </p>
+          <Button
+            className="bg-orange-500 hover:bg-orange-400 text-white rounded-xl px-10 py-4 text-lg font-semibold h-auto"
+            onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")}
+          >
+            Get mine free <ArrowRight className="w-5 h-5 ml-2" />
+          </Button>
+          <p className="text-gray-600 text-sm mt-4">No credit card · Takes 30 seconds · Yours to keep</p>
+        </div>
+      </section>
+
+      <FooterGeneral />
+    </div>
+  );
+}
