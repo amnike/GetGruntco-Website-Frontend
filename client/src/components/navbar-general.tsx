@@ -53,7 +53,7 @@ const startBusinessPanelLabels: Record<string, string> = {
 
 const growBusinessItems: LeftItem[] = [
   { id: "gb-increase-sales", label: "Increase Your Sales", href: "/optimize-conversions", desc: "See how Grunt turns visitors into paying customers" },
-  { id: "gb-build-app", label: "Build An App", href: "/build-an-app", desc: "Build a mobile app to get more customers" },
+  { id: "gb-build-app", label: "Build An App", href: "/build-an-app", desc: "Build a mobile app for less than $20" },
   { id: "gb-sales-assistant", label: "24/7 Sales Assistant", href: "/researcher", desc: "AI that talks to visitors and helps sell your product 24/7" },
   { id: "gb-whatsapp", label: "WhatsApp Sales", href: "/product/sales", desc: "Close deals and follow up on WhatsApp — automatically" },
   { id: "gb-stores", label: "For Physical Stores", href: "/researcher/enterprise", desc: "Deploy Grunt in your storefront to understand customers" },
