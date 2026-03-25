@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { ExpertFloatingWidget } from "@/components/expert-floating-widget";
 import { ChevronRight, ChevronDown, Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState, useEffect, useRef } from "react";
@@ -228,6 +229,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
   }, []);
 
   return (
+    <>
     <header className="bg-white shadow-sm fixed top-0 left-0 right-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4" dir="ltr">
@@ -419,5 +421,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
         </div>
       )}
     </header>
+    <ExpertFloatingWidget />
+    </>
   );
 }
