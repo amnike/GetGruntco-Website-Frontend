@@ -108,7 +108,7 @@ export default function Pricing() {
                 <ProductSubItem detail="Starter website" tooltip="A one-page sales site for your business. Handles up to 100 visitors per month — enough to test the market." />
                 <ProductRow product="Social Media Content" detail="1 high-converting social post" tooltip="One AI-written post built to turn followers into buyers — not just rack up likes. Written for your product and audience." />
                 <ProductSubItem detail="1 social media audit" tooltip="We review your current social presence and tell you exactly what's working, what isn't, and what to fix first." />
-                <ProductRow product="Get More Customers" detail="Basic conversion tips" tooltip="Foundational, actionable advice on turning your existing visitors into paying customers — no fluff." />
+                <ProductRow product="Get More Customers" detail="See why some visitors don't buy. (limited report)" tooltip="A limited snapshot of why visitors leave without buying — enough to spot your biggest friction point before you upgrade for the full picture." />
               </div>
             </div>
 
@@ -245,9 +245,8 @@ export default function Pricing() {
                 <CompareRow feature="Closes leads 24/7" free={false} pro={false} max={true} />
 
                 <CompareGroup label="Get More Customers" />
-                <CompareRow feature="Conversion tips" free="Basic" pro={false} max={false} highlight />
+                <CompareRow feature="See why visitors don't buy" free="Limited report" pro={true} max={true} highlight />
                 <CompareRow feature="Visitor tracking" free={false} pro="100 visitors" max="All visitors" />
-                <CompareRow feature="See why visitors don't buy" free={false} pro={true} max={true} />
                 <CompareRow feature="Auto-fix store issues/month" free={false} pro="2" max="10" />
                 <CompareRow feature="Competitor close analysis" free={false} pro={false} max={true} />
 
