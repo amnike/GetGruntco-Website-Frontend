@@ -725,7 +725,7 @@ export default function Ecommerce() {
           <div className="flex justify-center mb-10">
             <Button 
               size="lg" 
-              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             >
               Get Started Free
@@ -770,7 +770,7 @@ export default function Ecommerce() {
                 </div>
               </div>
               <Button
-                onClick={() => window.open('https://app.getgrunt.co/', '_blank')}
+                onClick={() => window.location.href = '/market-research'}
                 className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-6"
               >
                 Find What To Sell
@@ -821,7 +821,7 @@ export default function Ecommerce() {
               </div>
               <div className="pt-2">
                 <Button
-                  onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                  onClick={() => window.location.href = '/increase-your-sales'}
                   className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
                 >
                   Get More Sales
@@ -875,7 +875,7 @@ export default function Ecommerce() {
               </div>
               <div className="pt-2">
                 <Button
-                  onClick={() => window.open('https://app.getgrunt.co/', '_blank')}
+                  onClick={() => window.location.href = '/studio'}
                   className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
                 >
                   Build My Store
@@ -986,7 +986,7 @@ export default function Ecommerce() {
 
               <div className="pt-2">
                 <Button
-                  onClick={() => window.open('https://app.getgrunt.co/', '_blank')}
+                  onClick={() => window.location.href = '/build-an-app'}
                   className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
                 >
                   Build My App

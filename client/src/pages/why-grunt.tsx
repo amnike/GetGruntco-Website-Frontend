@@ -94,7 +94,7 @@ export default function WhyGrunt() {
           <div className="text-center mb-12">
             <Button
               size="lg"
-              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-10"
             >
               See what Grunt finds
@@ -157,7 +157,7 @@ export default function WhyGrunt() {
             <div className="mt-8">
               <Button
                 size="lg"
-                onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                onClick={() => window.location.href = 'https://app.getgrunt.co/'}
                 className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-10"
               >
                 Try FREE
@@ -213,7 +213,7 @@ export default function WhyGrunt() {
           <div className="text-center mt-14">
             <Button
               size="lg"
-              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-10"
             >
               Stop guessing. Start fixing.

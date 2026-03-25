@@ -62,7 +62,7 @@ export default function LandingV2() {
             <div className="hidden md:flex items-center space-x-8">
               <button onClick={scrollToDemo} className="text-gray-600 hover:text-gray-900">Demo</button>
               <button onClick={scrollToPricing} className="text-gray-600 hover:text-gray-900">Pricing</button>
-              <Button onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'} className="bg-orange-500 hover:bg-orange-600">
+              <Button onClick={() => window.location.href = 'https://app.getgrunt.co/'} className="bg-orange-500 hover:bg-orange-600">
                 Get Started
               </Button>
             </div>
@@ -701,7 +701,7 @@ export default function LandingV2() {
                       <span>Menu Q&A</span>
                     </li>
                   </ul>
-                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}>
+                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.location.href = 'https://app.getgrunt.co/'}>
                     Start Free Trial
                   </Button>
                 </div>
@@ -738,7 +738,7 @@ export default function LandingV2() {
                       <span>Analytics dashboard</span>
                     </li>
                   </ul>
-                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}>
+                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.location.href = 'https://app.getgrunt.co/'}>
                     Start Free Trial
                   </Button>
                 </div>
@@ -772,7 +772,7 @@ export default function LandingV2() {
                       <span>White-label option</span>
                     </li>
                   </ul>
-                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}>
+                  <Button className="w-full bg-orange-500 hover:bg-orange-600" onClick={() => window.location.href = 'https://app.getgrunt.co/'}>
                     Contact Sales
                   </Button>
                 </div>
@@ -870,7 +870,7 @@ export default function LandingV2() {
             </div>
             <div>
               <h3 className="font-semibold mb-4">Get Started</h3>
-              <Button onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'} className="bg-orange-500 hover:bg-orange-600 text-white">
+              <Button onClick={() => window.location.href = 'https://app.getgrunt.co/'} className="bg-orange-500 hover:bg-orange-600 text-white">
                 Start Free Trial
               </Button>
             </div>

@@ -13,7 +13,7 @@ import _g from "@assets/Luseta-logo_1771390523863.png";
 
 const _logos = [_a, _b, _c, _e, _f, _g];
 
-const SIGNUP_URL = "https://app.getgrunt.co/sign-up";
+const SIGNUP_URL = "https://app.getgrunt.co/";
 
 function useVisible(ref: React.RefObject<HTMLElement | null>) {
   const [visible, setVisible] = useState(false);

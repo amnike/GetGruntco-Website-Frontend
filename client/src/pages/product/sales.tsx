@@ -210,7 +210,7 @@ export default function WhatsAppSalesPage() {
                 <Button
                   size="lg"
                   className="bg-green-600 hover:bg-green-700 text-white text-base px-8 py-6 rounded-xl"
-                  onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")}
+                  onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
                 >
                   Try WhatsApp Sales Free
                   <ArrowRight className="ml-2 w-4 h-4" />
@@ -381,7 +381,7 @@ export default function WhatsAppSalesPage() {
               <Button
                 size="lg"
                 className="bg-white text-green-700 hover:bg-green-50 text-base px-10 py-6 rounded-xl font-semibold"
-                onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")}
+                onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
               >
                 Try WhatsApp Sales Free
                 <ArrowRight className="ml-2 w-4 h-4" />

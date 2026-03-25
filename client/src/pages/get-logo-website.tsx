@@ -208,7 +208,7 @@ export default function GetLogoWebsite() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button
               className="bg-gray-900 text-white hover:bg-gray-800 rounded-xl px-8 py-4 text-base font-semibold h-auto"
-              onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")}
+              onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
             >
               Build mine free <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
@@ -394,7 +394,7 @@ export default function GetLogoWebsite() {
           </p>
           <Button
             className="bg-orange-500 hover:bg-orange-400 text-white rounded-xl px-10 py-4 text-lg font-semibold h-auto"
-            onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")}
+            onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
           >
             Get mine free <ArrowRight className="w-5 h-5 ml-2" />
           </Button>

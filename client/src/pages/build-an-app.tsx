@@ -397,7 +397,7 @@ export default function BuildAnApp() {
               ))}
             </div>
             <Button
-              onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")}
+              onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
               className="w-full bg-white text-gray-900 hover:bg-gray-100 rounded-full py-3 text-base font-semibold"
             >
               Get Started Free

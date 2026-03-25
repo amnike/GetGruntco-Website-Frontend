@@ -108,7 +108,7 @@ export default function MarketResearch() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               size="lg"
-              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             >
               Try Market Research
@@ -192,7 +192,7 @@ export default function MarketResearch() {
               </p>
               <Button
                 size="lg"
-                onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                onClick={() => window.location.href = 'https://app.getgrunt.co/'}
                 className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
               >
                 Find Winning Products
@@ -276,7 +276,7 @@ export default function MarketResearch() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               size="lg"
-              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             >
               Try Market Research Free

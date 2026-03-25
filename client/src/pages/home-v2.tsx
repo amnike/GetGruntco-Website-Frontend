@@ -563,7 +563,7 @@ export default function HomeV2() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <Button 
               size="lg" 
-              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             >
               Fix My Store
@@ -635,7 +635,7 @@ export default function HomeV2() {
               </div>
               <div className="pt-2">
                 <Button
-                  onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                  onClick={() => window.location.href = 'https://app.getgrunt.co/'}
                   className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
                 >
                   Try FREE
@@ -688,7 +688,7 @@ export default function HomeV2() {
               </div>
               <div className="pt-2">
                 <Button
-                  onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                  onClick={() => window.location.href = 'https://app.getgrunt.co/'}
                   className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
                 >
                   Try FREE
@@ -757,7 +757,7 @@ export default function HomeV2() {
               </div>
               <div className="pt-2">
                 <Button
-                  onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                  onClick={() => window.location.href = 'https://app.getgrunt.co/'}
                   className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
                 >
                   Try FREE
@@ -827,7 +827,7 @@ export default function HomeV2() {
               </div>
               <div className="pt-2">
                 <Button
-                  onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                  onClick={() => window.location.href = 'https://app.getgrunt.co/'}
                   className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
                 >
                   Try FREE
@@ -1098,7 +1098,7 @@ export default function HomeV2() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               size="lg" 
-              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/'}
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             >
               Fix My Store

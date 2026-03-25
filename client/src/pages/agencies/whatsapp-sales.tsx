@@ -551,7 +551,7 @@ export default function AgencyWhatsAppSales() {
             We're the infrastructure. You build, deploy, and charge your clients monthly.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
-            <Button size="lg" onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
+            <Button size="lg" onClick={() => window.open("https://app.getgrunt.co/", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
               Start Building <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
             <Button size="lg" variant="outline" onClick={() => setShowModal(true)} className="border-gray-300 text-gray-700 rounded-full px-8 bg-white">
@@ -707,7 +707,7 @@ export default function AgencyWhatsAppSales() {
             Build your first WhatsApp sales agent in 5 minutes. Charge your clients monthly. We handle the infrastructure.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
-            <Button size="lg" onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
+            <Button size="lg" onClick={() => window.open("https://app.getgrunt.co/", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
               Start Building <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
             <Button size="lg" variant="outline" onClick={() => setShowModal(true)} className="border-gray-300 text-gray-700 rounded-full px-8 bg-white">

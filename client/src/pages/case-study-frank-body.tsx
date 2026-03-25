@@ -381,7 +381,7 @@ export default function CaseStudyFrankBody() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button
-              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/'}
               size="lg"
               className="bg-white text-gray-900 hover:bg-gray-100"
             >

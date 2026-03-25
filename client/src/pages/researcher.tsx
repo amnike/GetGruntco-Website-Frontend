@@ -433,7 +433,7 @@ export default function ResearcherPage() {
             Grunt Researcher talks to your customers to understand their concerns without interrupting user experience.
           </p>
           <Button
-            onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+            onClick={() => window.location.href = 'https://app.getgrunt.co/'}
             className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             size="lg"
           >
@@ -591,7 +591,7 @@ export default function ResearcherPage() {
           </h2>
           <p className="text-gray-400 mb-8">Let Grunt ask them.</p>
           <Button
-            onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+            onClick={() => window.location.href = 'https://app.getgrunt.co/'}
             className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-8"
             size="lg"
           >

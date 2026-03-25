@@ -25,7 +25,7 @@ export default function WebsiteDifference() {
           </p>
           <Button
             size="lg"
-            onClick={() => window.location.href = "https://app.getgrunt.co/sign-up"}
+            onClick={() => window.location.href = "https://app.getgrunt.co/"}
             className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
           >
             Get Started Free
@@ -284,7 +284,7 @@ export default function WebsiteDifference() {
           <p className="text-gray-400 text-lg mb-8">Your website, your logo, and an AI sales team — for less than $20/month.</p>
           <Button
             size="lg"
-            onClick={() => window.location.href = "https://app.getgrunt.co/sign-up"}
+            onClick={() => window.location.href = "https://app.getgrunt.co/"}
             className="bg-orange-500 hover:bg-orange-600 text-white rounded-full px-10 text-base font-semibold"
           >
             Get Started Free

@@ -200,7 +200,7 @@ export default function Shopify() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
             <Button
               size="lg"
-              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/'}
               className="bg-[#96bf48] hover:bg-[#7ea53e] text-white rounded-full px-10 font-semibold text-base"
             >
               <SiShopify className="mr-2 h-4 w-4" />
@@ -510,7 +510,7 @@ export default function Shopify() {
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Button
                   size="lg"
-                  onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                  onClick={() => window.location.href = 'https://app.getgrunt.co/'}
                   className="bg-[#96bf48] hover:bg-[#7ea53e] text-white rounded-full px-10 font-semibold"
                 >
                   <SiShopify className="mr-2 h-4 w-4" />

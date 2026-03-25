@@ -139,6 +139,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Ecommerce} />
+      <Route path="/version2" component={Ecommerce} />
       <Route path="/home-v2" component={HomeV2} />
       <Route path="/old-home" component={General} />
       <Route path="/dental" component={Landing} />

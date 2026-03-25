@@ -25,22 +25,22 @@ const startBusinessPanels: Record<string, PanelItem[]> = {
   "start-new": [
     { href: "/studio", label: "How It Works", desc: "See how Grunt builds your entire business from a single prompt" },
     { href: "/the-difference", label: "The Difference", desc: "ChatGPT gives advice. Grunt gets it done." },
-    { href: "https://app.getgrunt.co/sign-up", label: "Try Studio Free", desc: "Get started for free — no credit card required", external: true },
+    { href: "https://app.getgrunt.co/", label: "Try Studio Free", desc: "Get started for free — no credit card required", external: true },
   ],
   "sb-market-research": [
     { href: "/market-research", label: "How It Works", desc: "See how Market Research finds winning products" },
     { href: "/the-difference", label: "The Difference", desc: "ChatGPT gives advice. Grunt gets it done." },
-    { href: "https://app.getgrunt.co/sign-up", label: "Try Market Research", desc: "Get started for free — no credit card required", external: true },
+    { href: "https://app.getgrunt.co/", label: "Try Market Research", desc: "Get started for free — no credit card required", external: true },
   ],
   "sb-build-app": [
     { href: "/build-an-app", label: "How It Works", desc: "Go from idea to app store in minutes" },
     { href: "/the-difference", label: "The Difference", desc: "ChatGPT gives advice. Grunt gets it done." },
-    { href: "https://app.getgrunt.co/sign-up", label: "Build My App", desc: "Get started for free — no credit card required", external: true },
+    { href: "https://app.getgrunt.co/", label: "Build My App", desc: "Get started for free — no credit card required", external: true },
   ],
   "sb-logo-website": [
     { href: "/studio", label: "How It Works", desc: "Generate your full brand with one prompt" },
     { href: "/website-difference", label: "The Difference", desc: "Why Grunt beats Shopify and WooCommerce." },
-    { href: "https://app.getgrunt.co/sign-up", label: "Get Started Free", desc: "No credit card required", external: true },
+    { href: "https://app.getgrunt.co/", label: "Get Started Free", desc: "No credit card required", external: true },
   ],
 };
 
@@ -63,19 +63,19 @@ const growBusinessPanels: Record<string, PanelItem[]> = {
   "gb-increase-sales": [
     { href: "/increase-your-sales", label: "How It Works", desc: "See how Grunt turns visitors into paying customers" },
     { href: "/why-grunt", label: "Why Grunt", desc: "Why businesses choose Grunt over everything else" },
-    { href: "https://app.getgrunt.co/sign-up", label: "Try It Free", desc: "Get started — no credit card required", external: true },
+    { href: "https://app.getgrunt.co/", label: "Try It Free", desc: "Get started — no credit card required", external: true },
   ],
   "gb-build-app": [
     { href: "/build-an-app", label: "How It Works", desc: "Custom app with your brand in minutes" },
-    { href: "https://app.getgrunt.co/sign-up", label: "Build My App", desc: "Get started for free — no credit card required", external: true },
+    { href: "https://app.getgrunt.co/", label: "Build My App", desc: "Get started for free — no credit card required", external: true },
   ],
   "gb-sales-assistant": [
     { href: "/researcher", label: "How It Works", desc: "See how the Sales & Marketing Assistant helps you sell more" },
-    { href: "https://app.getgrunt.co/sign-up", label: "Try It Free", desc: "Get started for free — no credit card required", external: true },
+    { href: "https://app.getgrunt.co/", label: "Try It Free", desc: "Get started for free — no credit card required", external: true },
   ],
   "gb-whatsapp": [
     { href: "/product/sales", label: "How It Works", desc: "See how WhatsApp Sales closes deals automatically" },
-    { href: "https://app.getgrunt.co/sign-up", label: "Try WhatsApp Sales", desc: "Get started for free — no credit card required", external: true },
+    { href: "https://app.getgrunt.co/", label: "Try WhatsApp Sales", desc: "Get started for free — no credit card required", external: true },
   ],
   "gb-stores": [
     { href: "/researcher/enterprise", label: "Enterprise Solution", desc: "Deploy Grunt in your storefront" },
@@ -305,7 +305,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
 
           <div className="flex items-center space-x-2 sm:space-x-4">
             <Button
-              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/'}
               size="sm"
               className="bg-primary hover:bg-primary/90 text-white font-semibold px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl"
             >
@@ -411,7 +411,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 Login
               </button>
               <Button
-                onClick={() => { window.location.href = 'https://app.getgrunt.co/sign-up'; setIsMobileMenuOpen(false); }}
+                onClick={() => { window.location.href = 'https://app.getgrunt.co/'; setIsMobileMenuOpen(false); }}
                 className="w-full py-3.5 h-auto text-center font-semibold bg-primary hover:bg-primary/90 text-white rounded-xl"
               >
                 Try FREE

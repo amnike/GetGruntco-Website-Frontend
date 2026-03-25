@@ -70,7 +70,7 @@ export default function Pricing() {
               </div>
               <p className="text-xs text-gray-400 mb-6">No credit card required</p>
               <Button
-                onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                onClick={() => window.location.href = 'https://app.getgrunt.co/'}
                 className="w-full bg-gray-100 hover:bg-gray-200 text-gray-900 rounded-full font-semibold mb-6"
               >
                 Get started
@@ -103,7 +103,7 @@ export default function Pricing() {
               </div>
               <p className="text-xs text-gray-400 mb-6">Cancel anytime</p>
               <Button
-                onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                onClick={() => window.location.href = 'https://app.getgrunt.co/'}
                 className="w-full bg-gray-900 hover:bg-gray-800 text-white rounded-full font-semibold mb-6"
               >
                 Start Pro
@@ -136,7 +136,7 @@ export default function Pricing() {
               </div>
               <p className="text-xs text-gray-400 mb-6">For stores serious about growth</p>
               <Button
-                onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                onClick={() => window.location.href = 'https://app.getgrunt.co/'}
                 variant="outline"
                 className="w-full rounded-full font-semibold mb-6"
               >
@@ -244,7 +244,7 @@ export default function Pricing() {
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Button
                   size="lg"
-                  onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                  onClick={() => window.location.href = 'https://app.getgrunt.co/'}
                   className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-10 font-semibold"
                 >
                   Try FREE

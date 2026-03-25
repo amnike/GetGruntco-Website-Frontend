@@ -22,7 +22,7 @@ export function PricingSectionGeneral() {
         "Dashboard analytics"
       ],
       cta: "Start Free Trial",
-      checkout: "https://app.getgrunt.co/sign-up"
+      checkout: "https://app.getgrunt.co/"
     },
     {
       name: "Professional", 
@@ -40,7 +40,7 @@ export function PricingSectionGeneral() {
         "Analytics dashboard"
       ],
       cta: "Start Free Trial",
-      checkout: "https://app.getgrunt.co/sign-up"
+      checkout: "https://app.getgrunt.co/"
     },
     {
       name: "Enterprise",
@@ -59,7 +59,7 @@ export function PricingSectionGeneral() {
         "Multiple team seats"
       ],
       cta: "Contact Sales",
-      checkout: "https://app.getgrunt.co/sign-up"
+      checkout: "https://app.getgrunt.co/"
     }
   ];
 

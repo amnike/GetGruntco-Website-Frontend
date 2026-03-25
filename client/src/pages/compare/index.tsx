@@ -93,7 +93,7 @@ export default function CompareIndex() {
             <Button
               size="lg"
               className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 rounded-xl text-base font-medium"
-              onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")}
+              onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
             >
               See It In Action
             </Button>

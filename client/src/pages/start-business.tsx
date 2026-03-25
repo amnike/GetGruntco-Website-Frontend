@@ -79,7 +79,7 @@ export default function StartBusiness() {
         <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Ready to start?</h2>
         <p className="text-gray-400 text-lg mb-8">Your logo, website, and business plan — built in minutes.</p>
         <a
-          href="https://app.getgrunt.co/sign-up"
+          href="https://app.getgrunt.co/"
           className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 rounded-full text-lg transition-colors"
         >
           Try it free <ArrowRight className="w-5 h-5" />

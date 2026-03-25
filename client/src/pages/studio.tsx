@@ -308,7 +308,7 @@ function BentoPromptInput() {
 
   const handleSubmit = () => {
     const q = value.trim() || placeholders[phIndex];
-    window.location.href = `https://app.getgrunt.co/sign-up?prompt=${encodeURIComponent(q)}`;
+    window.location.href = `https://app.getgrunt.co/?prompt=${encodeURIComponent(q)}`;
   };
 
   return (
@@ -375,7 +375,7 @@ function HeroPromptBox() {
 
   const handleSubmit = () => {
     const query = value.trim() || placeholder;
-    window.location.href = `https://app.getgrunt.co/sign-up?prompt=${encodeURIComponent(query)}`;
+    window.location.href = `https://app.getgrunt.co/?prompt=${encodeURIComponent(query)}`;
   };
 
   return (

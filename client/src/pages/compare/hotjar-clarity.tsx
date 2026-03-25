@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, X, Eye, Search, ShoppingCart, Wrench, TrendingUp, Package } from "lucide-react";
 import { SiHotjar } from "react-icons/si";
 
-const SIGNUP_URL = "https://app.getgrunt.co/sign-up";
+const SIGNUP_URL = "https://app.getgrunt.co/";
 
 function useVisible(ref: React.RefObject<HTMLElement | null>) {
   const [visible, setVisible] = useState(false);

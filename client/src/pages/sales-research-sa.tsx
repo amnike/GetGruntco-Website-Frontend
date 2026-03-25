@@ -45,7 +45,7 @@ export default function SalesResearchSa() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button 
               size="lg"
-              onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+              onClick={() => window.location.href = 'https://app.getgrunt.co/'}
               className="bg-gray-900 hover:bg-gray-800 text-white font-medium px-8 py-6 text-base rounded-full inline-flex items-center gap-2"
             >
               ابدأ مجاناً
@@ -456,7 +456,7 @@ export default function SalesResearchSa() {
           </p>
           <Button 
             size="lg"
-            onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+            onClick={() => window.location.href = 'https://app.getgrunt.co/'}
             className="bg-white hover:bg-gray-100 text-gray-900 font-medium px-10 py-6 text-lg rounded-full"
           >
             ابدأ مجاناً

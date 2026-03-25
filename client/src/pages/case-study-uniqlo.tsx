@@ -144,7 +144,7 @@ export default function CaseStudyUniqlo() {
           </h2>
           <p className="text-gray-500 mb-8">Grunt finds the problems your visitors won't tell you about — and fixes them automatically.</p>
           <Button
-            onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+            onClick={() => window.location.href = 'https://app.getgrunt.co/'}
             className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
             size="lg"
           >

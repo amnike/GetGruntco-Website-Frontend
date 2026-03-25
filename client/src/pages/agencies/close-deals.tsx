@@ -139,7 +139,7 @@ export default function CloseDeals() {
             A WhatsApp CRM that follows up with every lead, handles objections, and books meetings — automatically.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
+            <Button size="lg" onClick={() => window.open("https://app.getgrunt.co/", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
               Start Closing Deals <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
             <Button size="lg" variant="outline" onClick={() => setShowModal(true)} className="border-gray-300 text-gray-700 rounded-full px-8 bg-white">
@@ -186,7 +186,7 @@ export default function CloseDeals() {
                 </div>
               </div>
               <div className="pt-2">
-                <Button onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
+                <Button onClick={() => window.open("https://app.getgrunt.co/", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
                   Try FREE <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </div>
@@ -232,7 +232,7 @@ export default function CloseDeals() {
                 </div>
               </div>
               <div className="pt-2">
-                <Button onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
+                <Button onClick={() => window.open("https://app.getgrunt.co/", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
                   Try FREE <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </div>
@@ -270,7 +270,7 @@ export default function CloseDeals() {
             Your leads are waiting. Grunt makes sure they don't wait too long.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" onClick={() => window.open("https://app.getgrunt.co/sign-up", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
+            <Button size="lg" onClick={() => window.open("https://app.getgrunt.co/", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8">
               Start Closing Deals <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
             <Button size="lg" variant="outline" onClick={() => setShowModal(true)} className="border-gray-300 text-gray-700 rounded-full px-8 bg-white">

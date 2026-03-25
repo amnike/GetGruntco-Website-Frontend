@@ -14,7 +14,7 @@ import _g from "@assets/Luseta-logo_1771390523863.png";
 
 const _logos = [_a, _b, _c, _e, _f, _g];
 
-const SIGNUP_URL = "https://app.getgrunt.co/sign-up";
+const SIGNUP_URL = "https://app.getgrunt.co/";
 
 function BehaviorAnalysisMockup() {
   const [activeStep, setActiveStep] = useState(0);
@@ -514,7 +514,7 @@ function GruntDiagnosisMockup() {
           ))}
         </div>
         <a
-          href="https://app.getgrunt.co/sign-up"
+          href="https://app.getgrunt.co/"
           target="_blank"
           rel="noopener noreferrer"
           className="mt-4 w-full block bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-2.5 rounded-xl text-center transition-colors"
@@ -1052,7 +1052,7 @@ export default function AdMakeMoreSales() {
             </div>
             <div className="mt-8 text-center">
               <a
-                href="https://app.getgrunt.co/sign-up"
+                href="https://app.getgrunt.co/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3 px-8 rounded-full transition-colors text-sm"

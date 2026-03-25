@@ -1380,7 +1380,7 @@ export default function WhatWeSeeV2() {
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Button
                   size="lg"
-                  onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
+                  onClick={() => window.location.href = 'https://app.getgrunt.co/'}
                   className="bg-white hover:bg-gray-100 text-gray-900 rounded-full px-10 font-semibold"
                 >
                   Try FREE
