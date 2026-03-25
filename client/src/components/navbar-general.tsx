@@ -22,6 +22,7 @@ const startBusinessItems: LeftItem[] = [
 
 const startBusinessPanels: Record<string, PanelItem[]> = {
   "start-new": [
+    { href: "/studio", label: "How It Works", desc: "See how Grunt builds your entire business from a single prompt" },
     { href: "/the-difference", label: "The Difference", desc: "ChatGPT gives advice. Grunt gets it done." },
     { href: "https://app.getgrunt.co/sign-up", label: "Try Studio Free", desc: "Get started for free — no credit card required", external: true },
   ],
