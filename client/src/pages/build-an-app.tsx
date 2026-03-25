@@ -510,9 +510,16 @@ export default function BuildAnApp() {
                 <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-4 leading-tight">
                   How Velvet Taco stopped turning away customers at the drive-thru
                 </h2>
-                <p className="text-gray-500 text-lg mb-8 leading-relaxed">
-                  Their Nashville location on Division Street was turning customers away at peak hours — 25+ minute waits, cars blocking the street. They launched a mobile pre-order app. Customers now order ahead, skip the queue, and pick up in under 3 minutes. Revenue went up. No extra staff needed.
-                </p>
+                <div className="space-y-4 mb-8">
+                  <div className="flex gap-3">
+                    <span className="flex-shrink-0 mt-0.5 inline-flex items-center bg-red-100 text-red-600 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full h-fit">Problem</span>
+                    <p className="text-gray-500 text-base leading-relaxed">Their Nashville location on Division Street was turning customers away at peak hours — 25+ minute waits, cars blocking the street, revenue walking out the door.</p>
+                  </div>
+                  <div className="flex gap-3">
+                    <span className="flex-shrink-0 mt-0.5 inline-flex items-center bg-green-100 text-green-700 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full h-fit">Solution</span>
+                    <p className="text-gray-500 text-base leading-relaxed">A mobile pre-order app. Customers order ahead, skip the queue, pick up in under 3 minutes. Revenue went up. No extra staff needed.</p>
+                  </div>
+                </div>
 
                 <Button
                   onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
