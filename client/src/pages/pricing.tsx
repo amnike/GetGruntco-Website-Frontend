@@ -180,7 +180,6 @@ export default function Pricing() {
                   <ProductRow dark product="Social Media Content" detail="6 ad creatives & Meta campaign audits" tooltip="6 Meta ad creatives per month ready to upload, plus we audit your campaigns, identify what's wasting budget, and give you a fix-by-fix action plan." />
                   <ProductRow dark product="AI Sales Agent" detail="200 WhatsApp messages/month" tooltip="4x more outbound WhatsApp messages than Pro — so you can follow up with far more leads every single month without lifting a finger." />
                   <ProductRow dark product="Get More Customers" detail="Competitor analysis, ALL visitors & auto-fix" tooltip="See exactly what tactics closed your competitors' sales, track every single visitor on your site with no cap, and automatically fix your biggest conversion leak each month." />
-                  <ProductRow dark product="Support" detail="Priority — front of the queue, every time" />
                 </div>
               </div>
             </div>
