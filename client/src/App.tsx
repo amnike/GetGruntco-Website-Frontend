@@ -194,6 +194,7 @@ function Router() {
       <Route path="/how-it-works" component={HowItWorks} />
       <Route path="/what-we-see" component={WhatWeSee} />
       <Route path="/what-we-see-v2" component={WhatWeSeeV2} />
+      <Route path="/version2" component={WhatWeSeeV2} />
       <Route path="/shopify" component={ShopifyPage} />
       <Route path="/pricing" component={PricingPage} />
       <Route path="/tools" component={ToolsPage} />
