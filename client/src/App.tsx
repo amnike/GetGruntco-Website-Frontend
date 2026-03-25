@@ -129,6 +129,9 @@ import BlogIndex from "@/pages/blog/index";
 import BlogBrandStory from "@/pages/blog/what-is-a-brand-story";
 import Studio from "@/pages/studio";
 import BuildAnApp from "@/pages/build-an-app";
+import StartBusiness from "@/pages/start-business";
+import GrowBusiness from "@/pages/grow-business";
+import ForAgencies from "@/pages/for-agencies";
 
 function Router() {
   return (
@@ -230,6 +233,9 @@ function Router() {
       <Route path="/contact" component={Contact} />
       <Route path="/studio" component={Studio} />
       <Route path="/build-an-app" component={BuildAnApp} />
+      <Route path="/start-business" component={StartBusiness} />
+      <Route path="/grow-business" component={GrowBusiness} />
+      <Route path="/for-agencies" component={ForAgencies} />
       <Route path="/blog" component={BlogIndex} />
       <Route path="/blog/what-is-a-brand-story" component={BlogBrandStory} />
       <Route component={NotFound} />

@@ -44,23 +44,28 @@ export function FooterGeneral({
             <h3 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">Solutions</h3>
             <ul className="space-y-2 sm:space-y-3">
               <li>
-                <Link href="/the-difference" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
-                  The Difference
+                <Link href="/start-business" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  Start Business
                 </Link>
               </li>
               <li>
-                <Link href="/why-grunt" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
-                  Why Grunt
+                <Link href="/grow-business" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  Grow Business
                 </Link>
               </li>
               <li>
-                <Link href="/how-it-works" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
-                  How It Works
+                <Link href="/for-agencies" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  For Agencies
                 </Link>
               </li>
               <li>
-                <Link href="/pricing" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
-                  Pricing
+                <Link href="/researcher/enterprise" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  For Physical Stores
+                </Link>
+              </li>
+              <li>
+                <Link href="/build-an-app" className="text-gray-400 hover:text-white text-sm sm:text-base transition-colors duration-200">
+                  Build An App
                 </Link>
               </li>
             </ul>
