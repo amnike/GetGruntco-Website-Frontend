@@ -247,7 +247,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How much does it cost?",
-    a: "The mobile app plan is $99/mo — that's your app built, hosted, and updated. Want the full Grunt suite (website, AI chat, market research, and more)? That's just $19.99/mo separately.",
+    a: "The mobile app plan is $20/mo — your app built, hosted, and live. Cancel anytime.",
   },
   {
     q: "Can I connect payments?",
@@ -290,7 +290,7 @@ export default function BuildAnApp() {
           <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-10">
             Design a mobile app
             <span className="block relative text-orange-500 pb-4">
-              for less than $99
+              for $20/mo
               <svg
                 aria-hidden="true"
                 className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[260px] md:w-[360px] lg:w-[440px]"
@@ -563,7 +563,7 @@ export default function BuildAnApp() {
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-sm font-semibold text-violet-400 mb-4 tracking-wide">Mobile App Plan</p>
           <h2 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
-            Your app, built and live.<br />For $99/mo.
+            Your app, built and live.<br />For $20/mo.
           </h2>
           <p className="text-gray-400 text-lg mb-12">
             No developer. No agency. No $50,000 bill. Just describe what you need and Grunt builds it.
@@ -582,13 +582,12 @@ export default function BuildAnApp() {
               </div>
             </div>
             {[
-              { label: "Upfront cost",    dev: "$5,000 – $50k+",  grunt: "$0" },
-              { label: "Monthly cost",    dev: "$150/hr changes",  grunt: "$99/mo" },
-              { label: "Time to launch",  dev: "3 – 6 months",    grunt: "90 minutes" },
-              { label: "Code updates",    dev: "Back in the queue", grunt: "Unlimited, instant" },
-              { label: "You own it",      dev: "Depends on contract", grunt: "Always" },
+              { label: "Cost",            dev: "$5,000 – $50k+",     grunt: "$20/mo" },
+              { label: "Time to launch",  dev: "3 – 6 months",       grunt: "90 minutes" },
+              { label: "Making changes",  dev: "Pay & wait",         grunt: "Request anytime" },
+              { label: "Commitment",      dev: "Locked in contract",  grunt: "Cancel anytime" },
             ].map(({ label, dev, grunt }, i) => (
-              <div key={label} className={`grid grid-cols-3 ${i < 4 ? "border-b border-white/10" : ""}`}>
+              <div key={label} className={`grid grid-cols-3 ${i < 3 ? "border-b border-white/10" : ""}`}>
                 <div className="py-4 px-5 text-left">
                   <p className="text-gray-400 text-sm">{label}</p>
                 </div>
@@ -617,7 +616,7 @@ export default function BuildAnApp() {
             </div>
             <div className="text-center">
               <p className="text-gray-400 text-sm mb-1">With Grunt</p>
-              <p className="text-3xl font-bold text-white">$99/mo</p>
+              <p className="text-3xl font-bold text-white">$20/mo</p>
             </div>
           </div>
         </div>
