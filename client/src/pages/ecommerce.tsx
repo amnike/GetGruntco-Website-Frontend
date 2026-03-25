@@ -120,7 +120,7 @@ function SessionReplayWithReportMockup() {
   return (
     <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
       {/* Top 75% — Session replay browser */}
-      <div className="relative" style={{ height: 360 }}>
+      <div className="relative" style={{ height: 280 }}>
         <svg className="absolute animate-cursor-click pointer-events-none" width="16" height="20" viewBox="0 0 16 20" fill="none" style={{ zIndex: 20 }}>
           <path d="M1 1L1 12.5L4 9.5L7 15L9 14L6 8L10 8L1 1Z" fill="white" stroke="#1f2937" strokeWidth="1.5" strokeLinejoin="round" />
         </svg>
@@ -148,7 +148,7 @@ function SessionReplayWithReportMockup() {
             </div>
           </div>
           {/* Right — product details */}
-          <div className="p-3 overflow-hidden flex flex-col gap-2.5">
+          <div className="p-3 overflow-hidden flex flex-col gap-1.5">
             {/* Title */}
             <div>
               <div className="h-2.5 bg-gray-800 rounded w-3/4 mb-1.5" />
