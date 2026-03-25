@@ -146,7 +146,7 @@ export default function GetLogoWebsite() {
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-gray-900 text-white px-4 py-1.5 rounded-full text-xs font-semibold mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            +10,000 websites launched
+            +10,000 brands launched
           </div>
           <h1 className="font-bold tracking-tight text-5xl md:text-6xl lg:text-7xl text-gray-900 leading-tight mb-6">
             Get a logo &amp; website
