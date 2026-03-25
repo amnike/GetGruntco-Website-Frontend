@@ -104,7 +104,8 @@ export default function Pricing() {
               </Button>
               <div className="flex-1 divide-y divide-gray-100">
                 <ProductRow product="See What To Sell" detail="1 validated product idea with real demand data" tooltip="You get one product research report per month. It shows demand trends but won't include profit margins, where to source it, or which specific cities it sells best in." />
-                <ProductRow product="Logo & Website" detail="Starter logo + basic 1-page website" tooltip="Includes a starter logo and a simple one-page sales website — supports up to 100 visitors per month." />
+                <ProductRow product="Logo & Website" detail="Starter logo" />
+                <ProductSubItem detail="Starter website" tooltip="A simple one-page sales website for your business — supports up to 100 visitors per month." />
                 <ProductRow product="Social Media Content" detail="1 high-converting post + social media audit" tooltip="One AI-written post built to convert customers, not just rack up likes — plus an audit of your current social presence." />
                 <ProductRow product="Get More Customers" detail="Basic conversion tips + 5 WhatsApp sales messages" tooltip="Foundational advice on turning visitors into buyers, plus 5 ready-to-send WhatsApp messages to follow up with leads." />
               </div>
@@ -350,6 +351,36 @@ export default function Pricing() {
       </section>
 
       <FooterGeneral />
+    </div>
+  );
+}
+
+function ProductSubItem({ detail, tooltip, dark }: { detail: string; tooltip?: string; dark?: boolean }) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className={`relative flex items-start gap-3 py-2 border-b last:border-0 ${dark ? "border-white/10" : "border-gray-100"}`}>
+      <CheckCircle2 className={`w-4 h-4 mt-0.5 flex-shrink-0 ${dark ? "text-amber-400" : "text-emerald-500"}`} />
+      <div className="flex-1 min-w-0">
+        {tooltip ? (
+          <button
+            className={`text-sm text-left border-b border-dashed cursor-default leading-snug ${dark ? "text-white border-white/30" : "text-gray-800 border-gray-300"}`}
+            onMouseEnter={() => setShow(true)}
+            onMouseLeave={() => setShow(false)}
+            onFocus={() => setShow(true)}
+            onBlur={() => setShow(false)}
+          >
+            {detail}
+          </button>
+        ) : (
+          <p className={`text-sm leading-snug ${dark ? "text-white" : "text-gray-800"}`}>{detail}</p>
+        )}
+      </div>
+      {show && tooltip && (
+        <div className="absolute bottom-full left-6 mb-2 z-50 w-64 bg-gray-900 text-white text-xs leading-relaxed rounded-xl px-3 py-2.5 shadow-xl pointer-events-none border border-white/10">
+          {tooltip}
+          <div className="absolute top-full left-4 w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-gray-900" />
+        </div>
+      )}
     </div>
   );
 }
