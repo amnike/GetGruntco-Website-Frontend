@@ -109,7 +109,6 @@ export default function Pricing() {
                 <ProductRow product="Social Media Content" detail="1 high-converting social post" tooltip="One AI-written post built to turn followers into buyers — not just rack up likes. Written for your product and audience." />
                 <ProductSubItem detail="1 social media audit" tooltip="We review your current social presence and tell you exactly what's working, what isn't, and what to fix first." />
                 <ProductRow product="Get More Customers" detail="Basic conversion tips" tooltip="Foundational, actionable advice on turning your existing visitors into paying customers — no fluff." />
-                <ProductSubItem detail="5 WhatsApp sales messages" tooltip="5 ready-to-send messages written to follow up with leads and close sales on WhatsApp. Just copy, personalise, and send." />
               </div>
             </div>
 
