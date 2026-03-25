@@ -763,7 +763,7 @@ export default function Ecommerce() {
       {/* Brand logo marquee strip */}
       <section
         className="bg-white"
-        style={{ borderTop: "1px solid #e5e7eb", borderBottom: "1px solid #e5e7eb" }}
+        style={{ borderBottom: "1px solid #e5e7eb" }}
         onMouseLeave={() => setHoveredHomeBrand(null)}
       >
         <div className="py-8">
@@ -838,8 +838,6 @@ export default function Ecommerce() {
           )}
         </div>
       </section>
-
-      <div className="border-t border-gray-200" />
 
       {/* Market Research Section */}
       <section className="py-20 px-8 bg-white">
