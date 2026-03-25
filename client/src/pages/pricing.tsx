@@ -88,7 +88,7 @@ export default function Pricing() {
                   <Zap className="w-5 h-5 text-gray-500" />
                 </div>
                 <h3 className="font-bold tracking-tight text-xl text-gray-900 mb-1">Free</h3>
-                <p className="text-sm text-gray-500">See what you've been missing.</p>
+                <p className="text-sm text-gray-500">Perfect to test things out.</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
                 <span className="font-bold tracking-tight text-4xl text-gray-900">{isEgypt ? "0" : "$0"}</span>
@@ -103,10 +103,10 @@ export default function Pricing() {
                 Get started
               </Button>
               <div className="flex-1 divide-y divide-gray-100">
-                <ProductRow product="Market Research" detail="1 report/month — basic overview only" tooltip="You get one product research report per month. It shows demand trends but won't include profit margins, where to source it, or which specific cities it sells best in." />
-                <ProductRow product="Logo & Website" detail="1 starter logo" />
-                <ProductRow product="Studio" detail="2 conversion posts — one time" tooltip="Two AI-written social posts designed to convert customers, not just get likes. These are yours to keep and use — no expiry." />
-                <ProductRow product="Sales Roadmap" detail="Included" />
+                <ProductRow product="See What To Sell" detail="1 validated product idea with real demand data" tooltip="You get one product research report per month. It shows demand trends but won't include profit margins, where to source it, or which specific cities it sells best in." />
+                <ProductRow product="Logo & Website" detail="Starter logo + basic 1-page website" tooltip="Includes a starter logo and a simple one-page sales website — supports up to 100 visitors per month." />
+                <ProductRow product="Social Media Content" detail="1 high-converting post + social media audit" tooltip="One AI-written post built to convert customers, not just rack up likes — plus an audit of your current social presence." />
+                <ProductRow product="Get More Customers" detail="Basic conversion tips + 5 WhatsApp sales messages" tooltip="Foundational advice on turning visitors into buyers, plus 5 ready-to-send WhatsApp messages to follow up with leads." />
               </div>
             </div>
 
@@ -119,7 +119,7 @@ export default function Pricing() {
                   <Rocket className="w-5 h-5 text-emerald-600" />
                 </div>
                 <h3 className="font-bold tracking-tight text-xl text-gray-900 mb-1">Pro</h3>
-                <p className="text-sm text-gray-500">Everything you need to launch and grow.</p>
+                <p className="text-sm text-gray-500">Start making money.</p>
               </div>
               <div className="flex items-baseline gap-1 mb-1">
                 <span className="font-bold tracking-tight text-4xl text-gray-900">{isEgypt ? proPrice : `$${proPrice}`}</span>
@@ -140,11 +140,11 @@ export default function Pricing() {
                   <span className="text-xs font-semibold text-emerald-800">Everything in Free — plus all of this:</span>
                 </div>
                 <div className="divide-y divide-gray-100">
-                  <ProductRow product="Market Research" detail="3 full reports/month — margins, sourcing & top cities included" tooltip="Each report shows you the profit margin, where to source the product, which cities it's selling best in, demand trend, and competition breakdown." />
-                  <ProductRow product="Logo & Website" detail="Full Logo Package, Branding Kit & 1-Page Website" tooltip="A complete brand identity: primary logo, alternate versions, brand colors & typography — plus a live 1-page website for your business." />
-                  <ProductRow product="Studio" detail="10 conversion posts/month" tooltip="10 AI-written social posts per month built to convert — not just rack up likes. Written for your product, your audience, your tone." />
-                  <ProductRow product="AI Sales Chat" detail="Chat widget on your store — answers questions & captures leads" />
-                  <ProductRow product="Analytics" detail="Basic sales & traffic dashboard" />
+                  <ProductRow product="What to Sell" detail="3 in-demand searches/month — margins, sourcing & top cities" tooltip="Each search shows you a proven product or service with profit margins, where to source or deliver it, which cities are already buying it, and who your competition is." />
+                  <ProductRow product="Logo & Website" detail="Full logo package, website & branding kit" tooltip="A complete brand identity — primary logo, alternate versions, brand colors, typography — plus a full website for your business." />
+                  <ProductRow product="Social Media Content" detail="7 high-converting posts/week + weekly audit + Meta ad guidance" tooltip="7 AI-written posts per week built to convert, a weekly review of what's working, and hands-on help setting up Meta advertising for your product." />
+                  <ProductRow product="AI Sales Agent" detail="Closes leads on WhatsApp while you sleep — 50 messages/month" tooltip="A sales agent that answers questions, qualifies leads, and follows up with customers on WhatsApp — around the clock. Includes 50 outbound messages per month." />
+                  <ProductRow product="Get More Customers" detail="See why visitors don't buy — track 100 & auto-fix 1 leak/month" tooltip="Advanced conversion optimization: visualize where 100 visitors drop off, understand exactly why they're not buying, and automatically fix the biggest leak." />
                 </div>
               </div>
             </div>
@@ -178,10 +178,10 @@ export default function Pricing() {
                   <span className="text-xs font-bold text-gray-900">Everything in Pro — plus all of this:</span>
                 </div>
                 <div>
-                  <ProductRow dark product="Build An App" detail="A real mobile app for your business — iOS & Android" tooltip="We build it for you. Your brand, your store, on both app stores. No code needed, no agency required." />
-                  <ProductRow dark product="Sales Agent" detail="Closes leads on WhatsApp while you sleep" tooltip="A sales agent that handles customer questions, qualifies leads, and follows up on WhatsApp — around the clock, on autopilot." />
-                  <ProductRow dark product="Market Research" detail="30 full reports/month" tooltip="30 full research reports per month — each one with profit margins, supplier sourcing, top cities, demand trends, and competition breakdown. Need more? Add-on packs available." />
-                  <ProductRow dark product="Studio" detail="Meta ad creatives ready to run" tooltip="Full ad sets built for paid campaigns — copy, hooks, and visuals. Ready to upload directly to Meta Ads Manager." />
+                  <ProductRow dark product="What to Sell" detail="30 in-demand searches/month — same full depth" tooltip="30 full product and service searches per month, each with profit margins, sourcing, top cities, competition breakdown, and demand trends. Need more? Add-on packs available." />
+                  <ProductRow dark product="Social Media Content" detail="7 posts/week + 6 ad creatives + full Meta campaigns" tooltip="Everything in Pro's content plan — plus 6 high-converting ad creatives built for Meta, and full campaign management so your ads actually run and convert." />
+                  <ProductRow dark product="AI Sales Agent" detail="200 WhatsApp messages/month" tooltip="All the same WhatsApp sales automation as Pro — but scaled up to 200 outbound messages per month so you can follow up with far more leads." />
+                  <ProductRow dark product="Get More Customers" detail="See what closed your competitors' sales + track every visitor" tooltip="Competitor close analysis shows you exactly what strategies your competitors used to convert customers. Plus, track all your visitors — not just 100 — and auto-fix the biggest drop-off point every month." />
                   <ProductRow dark product="Support" detail="Priority — front of the queue, every time" />
                 </div>
               </div>
@@ -223,39 +223,36 @@ export default function Pricing() {
                 </tr>
               </thead>
               <tbody>
-                <CompareGroup label="Market Research" />
-                <CompareRow feature="Reports per month" free="1" pro="3" max="30" highlight />
-                <CompareRow feature="Profit margins included" free={false} pro={true} max={true} />
-                <CompareRow feature="Supplier sourcing" free={false} pro={true} max={true} />
+                <CompareGroup label="See What To Sell" />
+                <CompareRow feature="Searches per month" free="1" pro="3" max="30" highlight />
+                <CompareRow feature="Profit margins" free={false} pro={true} max={true} />
+                <CompareRow feature="Where to source it" free={false} pro={true} max={true} />
                 <CompareRow feature="Top-selling cities" free={false} pro={true} max={true} />
-                <CompareRow feature="Competition breakdown" free={false} pro={true} max={true} />
-                <CompareRow feature="Trend alerts" free={false} pro={false} max={true} />
-                <CompareRow feature="AI product scoring" free={false} pro={false} max={true} />
+                <CompareRow feature="Competitor analysis" free={false} pro={true} max={true} />
+                <CompareRow feature="What competitors did to close sales" free={false} pro={false} max={true} />
 
                 <CompareGroup label="Logo & Website" />
-                <CompareRow feature="Logo" free="1 starter" pro="Full logo package" max="Multiple" highlight />
+                <CompareRow feature="Logo" free="Starter" pro="Full package" max="Full package" highlight />
                 <CompareRow feature="Branding kit" free={false} pro={true} max={true} />
-                <CompareRow feature="Website" free={false} pro="1-page website" max="Multiple" />
-                <CompareRow feature="Social graphics" free={false} pro={false} max={true} />
-                <CompareRow feature="Social media UGC" free={false} pro={false} max={true} />
+                <CompareRow feature="Website" free="Basic (100 visitors/mo)" pro="Full website" max="Full website" />
 
-                <CompareGroup label="Studio" />
-                <CompareRow feature="Conversion posts" free="2 (one time)" pro="10/month" max="30/month" highlight />
-                <CompareRow feature="Meta Ads content & creatives" free={false} pro={false} max={true} />
+                <CompareGroup label="Social Media Content" />
+                <CompareRow feature="High-converting posts" free="1 (one time)" pro="7/week" max="7/week" highlight />
+                <CompareRow feature="Social media audit" free="1 (one time)" pro="Weekly" max="Weekly" />
+                <CompareRow feature="Meta advertising help" free={false} pro={true} max={true} />
+                <CompareRow feature="Ad creatives (Meta)" free={false} pro={false} max="6/month" />
+                <CompareRow feature="Full Meta campaign management" free={false} pro={false} max={true} />
 
-                <CompareGroup label="AI Sales" />
-                <CompareRow feature="Chat widget" free={false} pro={true} max={true} highlight />
-                <CompareRow feature="WhatsApp agent" free={false} pro={false} max={true} />
-                <CompareRow feature="Email sales agent" free={false} pro={false} max={true} />
+                <CompareGroup label="AI Sales Agent" />
+                <CompareRow feature="WhatsApp sales messages" free="5" pro="50/month" max="200/month" highlight />
+                <CompareRow feature="Closes leads while you sleep" free={false} pro={true} max={true} />
 
-                <CompareGroup label="Email Marketing" />
-                <CompareRow feature="Send campaigns" free={false} pro={false} max={true} highlight />
-
-                <CompareGroup label="Analytics" />
-                <CompareRow feature="Dashboard" free={false} pro="Basic" max="Advanced" highlight />
-
-                <CompareGroup label="Build An App" />
-                <CompareRow feature="Mobile app" free={false} pro={false} max={true} highlight />
+                <CompareGroup label="Get More Customers" />
+                <CompareRow feature="Conversion optimization" free="Basic tips" pro="Advanced" max="Advanced" highlight />
+                <CompareRow feature="Visitor tracking" free={false} pro="100 visitors" max="All visitors" />
+                <CompareRow feature="See why visitors don't buy" free={false} pro={true} max={true} />
+                <CompareRow feature="Auto-fix 1 drop-off per month" free={false} pro={true} max={true} />
+                <CompareRow feature="See what closed competitor sales" free={false} pro={false} max={true} />
 
                 <CompareGroup label="Support" />
                 <CompareRow feature="Support type" free="Community" pro="Email" max="Priority" highlight />
