@@ -142,6 +142,7 @@ export default function Pricing() {
                   <ProductRow product="See What To Sell" detail="Find in demand products and services with advanced insights" tooltip="We scan TikTok, Instagram, Facebook, and ChatGPT across every city to find the most searched products and services — then give you profit margins, sourcing options, and the top cities already buying." />
                   <ProductRow product="Logo & Website" detail="Full logo, website, SEO + GEO & branding kit" tooltip="Primary logo, alternates, icon, brand colors, typography, and a full website — plus a branding kit so every post and ad looks consistent." />
                   <ProductRow product="Social Media Content" detail="7 high-converting posts/week + step by step plan to get customers" tooltip="7 AI-written posts per week built to convert, a weekly review of what's working, and hands-on help getting your first Meta ad set up properly." />
+                  <ProductRow product="AI Sales Agent" detail="Basic AI Sales Assistant for website to sell your products or services 24/7" tooltip="A basic AI assistant embedded on your website that answers questions, handles enquiries, and nudges visitors toward buying — around the clock, no staff needed." />
                   <ProductRow product="Get More Customers" detail="See why 100 visitors don't buy & auto-fix 2 store issues/month" tooltip="Track 100 visitors with session recordings, see exactly where they drop off, and automatically identify and fix 2 store issues every month." />
                   <ProductRow product="Trending Product Alert" detail="Get notified when demand spikes in your niche — before competitors" tooltip="We monitor TikTok, Instagram, Facebook, and ChatGPT for demand surges in your category. When something starts trending, you get alerted first so you can stock or sell it before your competitors even notice." />
                 </div>
@@ -255,8 +256,9 @@ export default function Pricing() {
                 <CompareRow feature="Manage store from WhatsApp" free={false} pro={false} max={true} highlight />
 
                 <CompareGroup label="AI Sales Agent" />
-                <CompareRow feature="WhatsApp messages/month" free={false} pro={false} max="200/month" highlight />
-                <CompareRow feature="Sells 24/7 while you sleep" free={false} pro={false} max={true} />
+                <CompareRow feature="Website AI Sales Assistant" free={false} pro="Basic" max="Full" highlight />
+                <CompareRow feature="WhatsApp messages/month" free={false} pro={false} max="200/month" />
+                <CompareRow feature="Sells 24/7 while you sleep" free={false} pro="Website only" max="Website + WhatsApp" />
                 <CompareRow feature="Win-Back Campaigns" free={false} pro={false} max={true} />
                 <CompareRow feature="Upsell Engine" free={false} pro={false} max={true} />
 
