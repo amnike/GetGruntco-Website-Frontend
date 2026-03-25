@@ -328,11 +328,11 @@ export default function Pricing() {
                 START FREE — UPGRADE WHEN YOU'RE READY
               </div>
               <h2 className="font-bold tracking-tight text-2xl md:text-4xl text-white mb-4 leading-tight">
-                Your next business is
-                <span className="block text-emerald-400">one research report away.</span>
+                Your whole business,
+                <span className="block text-emerald-400">powered by AI.</span>
               </h2>
               <p className="text-gray-400 max-w-lg mx-auto mb-8 leading-relaxed">
-                Start free. See what Grunt can find. Upgrade when you're ready to go all in.
+                Start free. Add tools as you grow. Upgrade when you're ready to go all in.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Button
