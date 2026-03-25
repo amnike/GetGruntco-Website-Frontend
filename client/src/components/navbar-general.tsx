@@ -43,6 +43,13 @@ const startBusinessPanels: Record<string, PanelItem[]> = {
   ],
 };
 
+const startBusinessPanelLabels: Record<string, string> = {
+  "start-new":          "Ready to launch?",
+  "sb-market-research": "Not sure what to sell?",
+  "sb-build-app":       "Need a mobile app?",
+  "sb-logo-website":    "Need a brand?",
+};
+
 const growBusinessItems: LeftItem[] = [
   { id: "gb-increase-sales", label: "Increase Your Sales", href: "/how-it-works", desc: "See how Grunt turns visitors into paying customers" },
   { id: "gb-build-app", label: "Build An App", href: "/build-an-app", desc: "A branded app keeps customers coming back" },
@@ -72,6 +79,14 @@ const growBusinessPanels: Record<string, PanelItem[]> = {
     { href: "/researcher/enterprise", label: "Enterprise Solution", desc: "Deploy Grunt in your storefront" },
     { href: "https://calendly.com/nick-getgrunt/schedule-demo", label: "Book a Demo", desc: "Talk to our team about your retail needs", external: true },
   ],
+};
+
+const growBusinessPanelLabels: Record<string, string> = {
+  "gb-increase-sales":  "Get more customers",
+  "gb-build-app":       "Need a mobile app?",
+  "gb-sales-assistant": "Never miss a lead",
+  "gb-whatsapp":        "Close more deals",
+  "gb-stores":          "Have a physical store?",
 };
 
 const agencyLinks: PanelItem[] = [
@@ -119,18 +134,18 @@ function TwoColDropdown({
   isOpen,
   items,
   panels,
+  panelLabels,
   activePanel,
   setActivePanel,
   onClose,
-  panelLabel,
 }: {
   isOpen: boolean;
   items: LeftItem[];
   panels: Record<string, PanelItem[]>;
+  panelLabels: Record<string, string>;
   activePanel: string;
   setActivePanel: (id: string) => void;
   onClose: () => void;
-  panelLabel: string;
 }) {
   if (!isOpen) return null;
   return (
@@ -153,7 +168,9 @@ function TwoColDropdown({
           </div>
         </div>
         <div className="pl-6">
-          <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">{panelLabel}</span>
+          <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">
+            {panelLabels[activePanel] ?? ""}
+          </span>
           <div className="mt-3 space-y-1">
             {(panels[activePanel] ?? []).map((item) => (
               <DropdownLink key={item.href + item.label} item={item} onClose={onClose} />
@@ -234,10 +251,10 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 isOpen={isStartOpen}
                 items={startBusinessItems}
                 panels={startBusinessPanels}
+                panelLabels={startBusinessPanelLabels}
                 activePanel={startPanel}
                 setActivePanel={setStartPanel}
                 onClose={() => setIsStartOpen(false)}
-                panelLabel="Start Business"
               />
             </div>
 
@@ -251,10 +268,10 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 isOpen={isGrowOpen}
                 items={growBusinessItems}
                 panels={growBusinessPanels}
+                panelLabels={growBusinessPanelLabels}
                 activePanel={growPanel}
                 setActivePanel={setGrowPanel}
                 onClose={() => setIsGrowOpen(false)}
-                panelLabel="Grow Business"
               />
             </div>
 
