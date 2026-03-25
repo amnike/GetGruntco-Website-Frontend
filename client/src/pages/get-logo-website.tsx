@@ -253,7 +253,7 @@ export default function GetLogoWebsite() {
           <div className="marquee-track">
             {[clientLogo1, clientLogo2, clientLogo3, clientLogo4, clientLogo5, clientLogo6, clientLogo7,
               clientLogo1, clientLogo2, clientLogo3, clientLogo4, clientLogo5, clientLogo6, clientLogo7].map((logo, i) => (
-              <div key={i} className="flex-shrink-0 mx-14 flex items-center justify-center" style={{ height: 52 }}>
+              <div key={i} className="flex-shrink-0 mx-6 sm:mx-12 flex items-center justify-center" style={{ height: 52 }}>
                 <img src={logo} alt="client logo" className="max-h-8 w-auto object-contain opacity-60 hover:opacity-90 transition-opacity grayscale hover:grayscale-0" style={{ maxWidth: 110 }} />
               </div>
             ))}
