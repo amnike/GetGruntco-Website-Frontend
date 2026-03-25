@@ -142,6 +142,7 @@ export default function Pricing() {
                   <ProductRow product="Logo & Website" detail="Full logo, website, SEO + GEO & branding kit" tooltip="Primary logo, alternates, icon, brand colors, typography, and a full website — plus a branding kit so every post and ad looks consistent." />
                   <ProductRow product="Social Media Content" detail="7 high-converting posts/week + step by step plan to get customers" tooltip="7 AI-written posts per week built to convert, a weekly review of what's working, and hands-on help getting your first Meta ad set up properly." />
                   <ProductRow product="Get More Customers" detail="See why 100 visitors don't buy & auto-fix 2 store issues/month" tooltip="Track 100 visitors with session recordings, see exactly where they drop off, and automatically identify and fix 2 store issues every month." />
+                  <ProductRow product="Trending Product Alert" detail="Get notified when demand spikes in your niche — before competitors" tooltip="We monitor TikTok, Instagram, Facebook, and ChatGPT for demand surges in your category. When something starts trending, you get alerted first so you can stock or sell it before your competitors even notice." />
                 </div>
               </div>
             </div>
@@ -180,6 +181,8 @@ export default function Pricing() {
                   <ProductRow dark product="Get Help Selling" detail="6 ad creatives & Meta campaign audits" tooltip="6 Meta ad creatives per month ready to upload, plus we audit your campaigns, identify what's wasting budget, and give you a fix-by-fix action plan." />
                   <ProductRow dark product="WhatsApp Store Manager" detail="Manage your store from WhatsApp" tooltip="Update inventory, check orders, send invoices, and manage customers — all without opening a laptop. Just message your AI and it handles it." />
                   <ProductRow dark product="AI Sales Agent" detail="Sells your products or services 24/7 while you sleep" tooltip="Your AI agent answers questions, qualifies leads, and closes sales on WhatsApp around the clock — 200 outbound messages per month so your business never stops selling." />
+                  <ProductRow dark product="Win-Back Campaigns" detail="Automatically re-engage customers who stopped buying" tooltip="AI identifies customers who haven't bought in 30 or 60 days and automatically sends them a WhatsApp message with a reason to come back — an offer, a reminder, or a new product. Runs on autopilot." />
+                  <ProductRow dark product="Upsell Engine" detail="Sell more to every customer automatically after they buy" tooltip="After every purchase, the AI automatically suggests the next product or service that customer should get — increasing your average order value without any extra work from you." />
                   <ProductRow dark product="Get More Customers" detail="See why ALL visitors don't buy & auto-fix 10 store issues/month" tooltip="Full visibility on every visitor — no cap. We identify what's stopping them from buying and automatically fix 10 store issues every month so your site keeps converting better." />
                 </div>
               </div>
