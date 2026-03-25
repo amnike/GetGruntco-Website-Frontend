@@ -360,15 +360,15 @@ export default function BuildAnApp() {
               <button
                 key={i}
                 onClick={() => handleBrandClick(brand)}
-                className="flex-shrink-0 mx-6 sm:mx-10 flex items-center justify-center bg-white rounded-xl shadow-sm border border-gray-100 px-4 py-2 hover:shadow-md transition-shadow cursor-pointer"
-                style={{ height: 56, minWidth: 100 }}
+                className="flex-shrink-0 mx-6 sm:mx-10 flex items-center justify-center cursor-pointer"
+                style={{ height: 52 }}
                 title={brand.name}
               >
                 <img
                   src={brand.logo}
                   alt={brand.name}
-                  className="max-h-8 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity"
-                  style={{ maxWidth: 110 }}
+                  className="max-h-8 w-auto object-contain opacity-60 hover:opacity-100 transition-opacity grayscale hover:grayscale-0"
+                  style={{ maxWidth: 120 }}
                 />
               </button>
             ))}
