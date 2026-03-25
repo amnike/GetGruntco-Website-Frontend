@@ -280,12 +280,66 @@ export default function Pricing() {
           </div>
 
           <Accordion type="single" collapsible className="space-y-2">
-            <AccordionItem value="free-limit" className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden">
+            <AccordionItem value="catch" className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden">
               <AccordionTrigger className="text-sm font-medium text-gray-900 hover:no-underline py-4">
-                What's the difference between a basic and full market research report?
+                What's the catch with the free plan?
               </AccordionTrigger>
               <AccordionContent className="text-sm text-gray-600 pb-4">
-                A basic report gives you an overview of demand and interest in a product. A full report goes deeper — it includes profit margin estimates, where to source the product, which cities are buying it the most, a competition breakdown, and a trend timeline so you know if it's rising or peaking.
+                No catch. No credit card needed. You get a real taste of what Grunt can do — limited searches, a starter logo and basic website, and one post a month. It's enough to see if it works for your business before you put any money in.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="tech-skills" className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden">
+              <AccordionTrigger className="text-sm font-medium text-gray-900 hover:no-underline py-4">
+                Do I need any technical skills or a team?
+              </AccordionTrigger>
+              <AccordionContent className="text-sm text-gray-600 pb-4">
+                None. Grunt is built for business owners, not developers. You tell it what you need in plain language and it handles the rest. No setup headaches, no hiring, no agency calls.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="ownership" className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden">
+              <AccordionTrigger className="text-sm font-medium text-gray-900 hover:no-underline py-4">
+                Who owns the logos, website, and content Grunt creates?
+              </AccordionTrigger>
+              <AccordionContent className="text-sm text-gray-600 pb-4">
+                You do. Everything Grunt creates belongs to you. Your logo, your website, your posts — they're yours to use, export, and keep forever. If you ever cancel, nothing disappears.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="no-business" className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden">
+              <AccordionTrigger className="text-sm font-medium text-gray-900 hover:no-underline py-4">
+                Can I use Grunt if I don't have a business yet?
+              </AccordionTrigger>
+              <AccordionContent className="text-sm text-gray-600 pb-4">
+                Yes — Launch & Growth is built exactly for this. Grunt helps you figure out what to sell, builds your brand from scratch, and gives you a step-by-step plan to get your first customers. You don't need to have anything figured out before you start.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="results" className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden">
+              <AccordionTrigger className="text-sm font-medium text-gray-900 hover:no-underline py-4">
+                How long until I see results?
+              </AccordionTrigger>
+              <AccordionContent className="text-sm text-gray-600 pb-4">
+                Market research runs in minutes. Your logo and website are ready within days. Social content starts publishing immediately. Your AI sales agent starts selling the day it goes live. Win-back campaigns and the upsell engine typically show revenue impact within the first 30 days.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="ai-mistakes" className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden">
+              <AccordionTrigger className="text-sm font-medium text-gray-900 hover:no-underline py-4">
+                What if the AI says or does something wrong?
+              </AccordionTrigger>
+              <AccordionContent className="text-sm text-gray-600 pb-4">
+                Grunt handles the repetitive, predictable work — research, content, sales messages, customer follow-ups. You stay in control and can review anything before it goes out. When something needs a human decision, it flags it rather than guessing.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="max-worth" className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden">
+              <AccordionTrigger className="text-sm font-medium text-gray-900 hover:no-underline py-4">
+                Is Max actually worth the price?
+              </AccordionTrigger>
+              <AccordionContent className="text-sm text-gray-600 pb-4">
+                Max replaces what used to cost a full team. A custom app, an AI closing sales 24/7 on WhatsApp, win-back campaigns reactivating customers who stopped buying, an upsell engine increasing every order, a full logo and website, competitor tracking, and content that goes out every week — all running without you touching it. If your business makes money, Max pays for itself fast.
               </AccordionContent>
             </AccordionItem>
 
@@ -294,16 +348,7 @@ export default function Pricing() {
                 Can I upgrade or downgrade anytime?
               </AccordionTrigger>
               <AccordionContent className="text-sm text-gray-600 pb-4">
-                Yes. Switch between plans anytime. Upgrades kick in immediately. Downgrades take effect at the end of your current billing cycle. No penalties.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="max-worth" className="bg-white rounded-xl border border-gray-200 px-5 overflow-hidden">
-              <AccordionTrigger className="text-sm font-medium text-gray-900 hover:no-underline py-4">
-                Is Max worth it?
-              </AccordionTrigger>
-              <AccordionContent className="text-sm text-gray-600 pb-4">
-                Max is for people running multiple businesses or scaling fast. You get 30 full research reports a month, your own mobile app, a full AI sales agent on WhatsApp, email marketing, and advanced analytics — plus add-on packs when you need to go further. If you're serious about building, the ROI is obvious.
+                Yes. Switch plans at any time. Upgrades kick in immediately. Downgrades take effect at the end of your billing cycle. No fees, no penalties, no drama.
               </AccordionContent>
             </AccordionItem>
 
@@ -312,7 +357,7 @@ export default function Pricing() {
                 What if I cancel?
               </AccordionTrigger>
               <AccordionContent className="text-sm text-gray-600 pb-4">
-                Cancel anytime. No penalties, no locked-in contracts. Your logos, websites, and any content you've created stay with you. You can re-subscribe whenever you're ready.
+                Cancel anytime with no penalties and no locked-in contracts. Your logos, website, content, and any other work Grunt created stay with you. You can come back whenever you're ready.
               </AccordionContent>
             </AccordionItem>
           </Accordion>
