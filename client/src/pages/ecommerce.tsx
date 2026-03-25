@@ -1,4 +1,6 @@
 import { useSEO } from "@/hooks/use-seo";
+import frankBodyHero from "@assets/Google_Chrome_2026-03-25_14.23.45_1774441536549.png";
+import frankBodyProducts from "@assets/image_1774441685921.png";
 import appLogo1 from "@assets/Tazikis_Logo-Blue_1774436706234.png";
 import appLogo2 from "@assets/image_1774437601572.png";
 import appLogo3 from "@assets/45066honeygrow-wordmark_black_R_1774437134740.png";
@@ -1062,7 +1064,7 @@ export default function Ecommerce() {
               </div>
             </div>
             <div className="lg:order-2 min-w-0 overflow-hidden">
-              {/* Studio Mockup */}
+              {/* Studio Mockup — Frank Body */}
               <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
                 {/* Browser chrome */}
                 <div className="bg-gray-50 border-b border-gray-200 px-4 py-2.5 flex items-center gap-2">
@@ -1072,53 +1074,25 @@ export default function Ecommerce() {
                     <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
                   </div>
                   <div className="flex-1 bg-white border border-gray-200 rounded-md px-3 py-1 text-xs text-gray-400 ml-2">
-                    mystore.getgrunt.co
+                    frankbody.com
                   </div>
                 </div>
-                {/* Website preview */}
-                <div className="p-0">
-                  {/* Hero section preview */}
-                  <div className="bg-gray-900 px-6 py-8">
-                    <div className="flex items-center gap-2 mb-4">
-                      <div className="w-6 h-6 rounded bg-primary flex items-center justify-center">
-                        <span className="text-white text-xs font-bold">G</span>
-                      </div>
-                      <span className="text-white text-sm font-semibold">GlowSkin</span>
-                    </div>
-                    <h3 className="text-white font-bold tracking-tight text-lg leading-snug mb-2">Skincare that actually works.</h3>
-                    <p className="text-gray-400 text-xs mb-4">Dermatologist-tested. 30-day results or your money back.</p>
-                    <div className="flex gap-2">
-                      <div className="bg-primary text-white text-xs px-3 py-1.5 rounded-full font-medium">Shop Now</div>
-                      <div className="border border-gray-600 text-gray-300 text-xs px-3 py-1.5 rounded-full">Learn More</div>
-                    </div>
+                {/* Scrolling website preview */}
+                <div className="overflow-hidden" style={{ height: 260 }}>
+                  <div className="animate-frank-scroll">
+                    <img src={frankBodyHero} alt="Frank Body hero" className="w-full block" draggable={false} />
+                    <img src={frankBodyProducts} alt="Frank Body products" className="w-full block" draggable={false} />
                   </div>
-                  {/* Product strip */}
-                  <div className="px-6 py-4 border-t border-gray-100">
-                    <p className="text-xs text-gray-400 uppercase tracking-wider mb-3">Best Sellers</p>
-                    <div className="grid grid-cols-3 gap-3">
-                      {[
-                        { name: "Glow Serum", price: "$34" },
-                        { name: "Eye Cream", price: "$28" },
-                        { name: "SPF Mist", price: "$22" },
-                      ].map((p) => (
-                        <div key={p.name} className="bg-gray-50 rounded-lg p-2">
-                          <div className="bg-gray-200 rounded h-10 mb-1.5"></div>
-                          <p className="text-gray-800 text-xs font-medium leading-tight">{p.name}</p>
-                          <p className="text-primary text-xs font-semibold">{p.price}</p>
-                        </div>
-                      ))}
-                    </div>
+                </div>
+                {/* Color palette strip — Frank Body brand */}
+                <div className="px-4 py-3 bg-gray-50 border-t border-gray-100 flex items-center gap-3">
+                  <span className="text-xs text-gray-400">Brand palette</span>
+                  <div className="flex gap-1.5">
+                    {["#F9C8BE", "#2D2926", "#FFFFFF", "#5BC9B8", "#F5F0E8"].map((c) => (
+                      <div key={c} className="w-4 h-4 rounded-full border border-gray-200" style={{ backgroundColor: c }}></div>
+                    ))}
                   </div>
-                  {/* Color palette strip */}
-                  <div className="px-6 py-3 bg-gray-50 border-t border-gray-100 flex items-center gap-3">
-                    <span className="text-xs text-gray-400">Brand palette</span>
-                    <div className="flex gap-1.5">
-                      {["#1a1a1a", "#4ade80", "#f8f6f1", "#6b7280", "#ffffff"].map((c) => (
-                        <div key={c} className="w-4 h-4 rounded-full border border-gray-200" style={{ backgroundColor: c }}></div>
-                      ))}
-                    </div>
-                    <span className="ml-auto text-xs text-primary font-medium">✓ Generated</span>
-                  </div>
+                  <span className="ml-auto text-xs text-primary font-medium">✓ Generated</span>
                 </div>
               </div>
             </div>
