@@ -110,7 +110,10 @@ function WebsiteMockup() {
           <div className="w-2 h-2 rounded-full bg-red-500" />
           <div className="w-2 h-2 rounded-full bg-yellow-500" />
           <div className="w-2 h-2 rounded-full bg-green-500" />
-          <div className="flex-1 bg-gray-800 rounded text-[9px] text-gray-400 text-center py-0.5 mx-2">wonderbread.ca</div>
+          <div className="flex-1 bg-gray-800 rounded text-[9px] text-gray-400 py-0.5 mx-2 flex items-center justify-center gap-1">
+            <img src="https://www.google.com/s2/favicons?domain=wonderbread.ca&sz=16" alt="" className="w-2.5 h-2.5 rounded-sm flex-shrink-0" />
+            <span>wonderbread.ca</span>
+          </div>
         </div>
         <img src={websiteScreenshot} alt="Generated website preview" className="w-full object-cover object-top" />
       </div>
