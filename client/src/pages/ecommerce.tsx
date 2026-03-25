@@ -749,11 +749,11 @@ export default function Ecommerce() {
       </section>
 
       {/* Brand logo marquee strip */}
-      <section className="py-8 bg-white overflow-hidden" style={{ borderTop: "1px solid #e5e7eb", borderBottom: "1px solid #e5e7eb" }}>
+      <section className="py-8 overflow-hidden" style={{ backgroundColor: "#f0ede8", borderTop: "1px solid #e5e7eb", borderBottom: "1px solid #e5e7eb" }}>
         <p className="text-[11px] text-gray-400 text-center mb-5 uppercase tracking-widest font-semibold">10,000+ brands launched &amp; grown</p>
         <div className="relative overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, white, transparent)" }} />
-          <div className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, white, transparent)" }} />
+          <div className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to right, #f0ede8, transparent)" }} />
+          <div className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(to left, #f0ede8, transparent)" }} />
           <style>{`
             @keyframes home-marquee {
               0%   { transform: translateX(0); }
