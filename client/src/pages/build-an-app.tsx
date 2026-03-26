@@ -253,7 +253,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How much does it cost?",
-    a: "The mobile app plan is $20/mo — your app built, hosted, and live. Cancel anytime.",
+    a: "The mobile app plan is $99/mo — your app built, hosted, and live. Cancel anytime.",
   },
   {
     q: "Can I connect payments?",
@@ -293,7 +293,7 @@ export default function BuildAnApp() {
           <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-10">
             Get a mobile app
             <span className="block relative text-orange-500 pb-4">
-              for under $20
+              for under $99
               <svg
                 aria-hidden="true"
                 className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[260px] md:w-[360px] lg:w-[440px]"
@@ -611,7 +611,7 @@ export default function BuildAnApp() {
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-sm font-semibold text-violet-400 mb-4 tracking-wide">Mobile App Plan</p>
           <h2 className="font-bold tracking-tight text-4xl sm:text-5xl md:text-6xl text-white leading-tight mb-4">
-            Skip the developer.<br />Under $20/mo.
+            Skip the developer.<br />Under $99/mo.
           </h2>
           <p className="text-gray-400 text-lg mb-12">
             No developer. No agency. No $50,000 bill. Just describe what you need and Grunt builds it.
@@ -630,7 +630,7 @@ export default function BuildAnApp() {
               </div>
             </div>
             {[
-              { label: "Cost",            dev: "$5,000 – $50k+",     grunt: "$20/mo" },
+              { label: "Cost",            dev: "$5,000 – $50k+",     grunt: "$99/mo" },
               { label: "Time to launch",  dev: "3 – 6 months",       grunt: "90 minutes" },
               { label: "Making changes",  dev: "Pay & wait",         grunt: "Request anytime" },
               { label: "Commitment",      dev: "Locked in contract",  grunt: "Cancel anytime" },
@@ -664,7 +664,7 @@ export default function BuildAnApp() {
             </div>
             <div className="text-center">
               <p className="text-gray-400 text-sm mb-1">With Grunt</p>
-              <p className="text-3xl font-bold text-white">$20/mo</p>
+              <p className="text-3xl font-bold text-white">$99/mo</p>
             </div>
           </div>
         </div>
