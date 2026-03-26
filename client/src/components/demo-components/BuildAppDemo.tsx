@@ -1,14 +1,6 @@
-import { Coffee, Scissors, Store, Globe, Heart, Settings, Zap, ArrowRight } from "lucide-react";
+import { Zap, ArrowRight } from "lucide-react";
 import { useTypingPlaceholder } from "./use-typing-placeholder";
 
-const EXAMPLE_APPS = [
-  { icon: Coffee, title: "Loyalty Rewards", desc: "Coffee shop stamp card — customers earn points & redeem rewards", color: "from-amber-500 to-orange-600", bg: "bg-amber-50" },
-  { icon: Scissors, title: "Salon Waitlist", desc: "Walk-in queue manager — customers join the line from their phone", color: "from-pink-500 to-rose-600", bg: "bg-pink-50" },
-  { icon: Store, title: "Live Tracker", desc: "Food truck GPS — show customers your real-time location", color: "from-green-500 to-emerald-600", bg: "bg-green-50" },
-  { icon: Globe, title: "Class Booking", desc: "Gym class scheduler — members browse & book available sessions", color: "from-blue-500 to-cyan-600", bg: "bg-blue-50" },
-  { icon: Heart, title: "Tutoring Portal", desc: "Parents browse tutors, pick time slots & book sessions", color: "from-violet-500 to-purple-600", bg: "bg-violet-50" },
-  { icon: Settings, title: "Repair Requests", desc: "Tenants submit maintenance tickets with photos & priority", color: "from-slate-500 to-gray-700", bg: "bg-slate-50" },
-];
 
 export default function BuildAppDemo() {
   const typingPlaceholder = useTypingPlaceholder([
@@ -26,9 +18,9 @@ export default function BuildAppDemo() {
             <Zap className="w-3.5 h-3.5" />
             Built in ~90 minutes
           </div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">Apps You Can Build</h1>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">Build Your App</h1>
           <p className="text-muted-foreground text-sm sm:text-lg max-w-lg mx-auto">
-            Describe what your business needs. AI builds it for you.
+            Describe what your business needs. Grunt will build it in 90 mins.
           </p>
         </div>
 
@@ -52,29 +44,6 @@ export default function BuildAppDemo() {
           </div>
         </div>
 
-        <div className="space-y-4 sm:space-y-6">
-          <div className="text-center">
-            <h2 className="text-lg sm:text-xl font-semibold">Apps You Can Build</h2>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-1">Click any to get started</p>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-            {EXAMPLE_APPS.map((app) => {
-              const Icon = app.icon;
-              return (
-                <button key={app.title} className={`${app.bg} rounded-xl p-3 sm:p-5 text-left transition-all hover:scale-[1.02] hover:shadow-md border border-transparent hover:border-violet-200 group`}>
-                  <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br ${app.color} flex items-center justify-center mb-2 sm:mb-3`}>
-                    <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-                  </div>
-                  <h3 className="font-semibold text-xs sm:text-sm mb-0.5 sm:mb-1">{app.title}</h3>
-                  <p className="text-[10px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-2 sm:line-clamp-none">{app.desc}</p>
-                  <p className="text-xs text-violet-500 font-medium mt-1 sm:mt-2 opacity-0 group-hover:opacity-100 transition-opacity hidden sm:block">
-                    Use this idea →
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-        </div>
       </div>
     </div>
   );
