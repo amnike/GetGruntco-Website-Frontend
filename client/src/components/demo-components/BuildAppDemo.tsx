@@ -461,9 +461,9 @@ function LaunchedView({ prompt }: { prompt: typeof PROMPTS[0] }) {
       </div>
 
       {/* Store badges — official images */}
-      <div className="flex flex-col gap-3 w-full max-w-[210px]">
-        <img src={appStoreBadge} alt="Download on the App Store" className="w-full h-auto rounded-xl" />
-        <img src={googlePlayBadge} alt="Get it on Google Play" className="w-full h-auto rounded-xl" />
+      <div className="flex gap-2.5">
+        <img src={appStoreBadge} alt="Download on the App Store" className="h-10 w-auto rounded-lg" />
+        <img src={googlePlayBadge} alt="Get it on Google Play" className="h-10 w-auto rounded-lg" />
       </div>
 
       <p className="text-[10px] text-muted-foreground/60">Grunt submitted both in one click</p>
