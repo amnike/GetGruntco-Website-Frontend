@@ -327,7 +327,7 @@ function GymAppScreen() {
 /* ─── phone frame ─────────────────────────────────────────── */
 function PhoneFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="relative mx-auto bg-white rounded-[2.5rem] border-2 border-gray-200 shadow-xl overflow-hidden" style={{ width: 180, height: 350 }}>
+    <div className="relative mx-auto bg-white rounded-[22px] border-[2.5px] border-gray-300 shadow-xl overflow-hidden" style={{ width: 180, height: 350 }}>
       {/* Status bar */}
       <div className="flex items-center justify-between px-4 pt-2.5 pb-0.5">
         <span className="text-[8px] font-semibold text-gray-900">9:41</span>
@@ -401,7 +401,7 @@ function BuildingView({ prompt, cycleKey }: { prompt: typeof PROMPTS[0]; cycleKe
           )}
         </PhoneFrame>
         {/* Glow */}
-        <div className={`absolute inset-0 rounded-[3rem] bg-gradient-to-br ${prompt.gradient} opacity-20 blur-2xl -z-10 scale-110`} />
+        <div className={`absolute inset-0 rounded-[22px] bg-gradient-to-br ${prompt.gradient} opacity-20 blur-2xl -z-10 scale-110`} />
       </div>
       {/* Progress */}
       <div className="w-full max-w-[180px] space-y-1.5">
@@ -428,7 +428,7 @@ function ReadyView({ prompt }: { prompt: typeof PROMPTS[0] }) {
         <PhoneFrame>
           <AppScreen />
         </PhoneFrame>
-        <div className={`absolute inset-0 rounded-[3rem] bg-gradient-to-br ${prompt.gradient} opacity-25 blur-2xl -z-10 scale-110`} />
+        <div className={`absolute inset-0 rounded-[22px] bg-gradient-to-br ${prompt.gradient} opacity-25 blur-2xl -z-10 scale-110`} />
         {/* Ready badge */}
         <div className="absolute -top-2 -right-2 bg-emerald-500 rounded-full w-7 h-7 flex items-center justify-center shadow-lg">
           <CheckCircle2 className="w-3.5 h-3.5 text-white" />
