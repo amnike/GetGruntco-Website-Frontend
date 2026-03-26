@@ -360,15 +360,12 @@ export default function StudioDemo() {
         </div>
 
         {/* Input — always visible */}
-        <div className="rounded-xl border border-border bg-muted/40 px-4 py-3">
-          <div className="flex items-center gap-2 rounded-lg border bg-background px-3 py-2 shadow-sm border-border">
+        <div className="space-y-1.5">
+          <p className="text-xs font-medium text-muted-foreground px-1">What are you good at?</p>
+          <div className="flex items-center gap-2 rounded-xl border bg-background px-3 py-2.5 shadow-sm border-border">
             <Sparkles className="w-4 h-4 text-muted-foreground flex-shrink-0" />
             <div className="flex-1 text-sm truncate">
-              {phase === "typing" && !typingText ? (
-                <span className="text-muted-foreground/40">What are you good at?</span>
-              ) : (
-                <span className="text-foreground">{typingText}</span>
-              )}
+              <span className="text-foreground">{typingText}</span>
               {phase === "typing" && (
                 <span className="inline-block w-[2px] h-[1.1em] bg-muted-foreground/40 ml-0.5 align-text-bottom animate-pulse" />
               )}
