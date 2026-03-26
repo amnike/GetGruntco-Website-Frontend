@@ -1,7 +1,7 @@
 import StudioDemo from "@/components/demo-components/StudioDemo";
 import LogoWebsiteDemo from "@/components/demo-components/LogoWebsiteDemo";
 import BuildAppDemo from "@/components/demo-components/BuildAppDemo";
-import GrowDemo from "@/components/demo-components/GrowDemo";
+import MoreCustomersDemo from "@/components/demo-components/MoreCustomersDemo";
 import MarketResearchDemo from "@/components/demo-components/MarketResearchDemo";
 import { useSEO } from "@/hooks/use-seo";
 import frankBodyHero from "@assets/Google_Chrome_2026-03-25_14.23.45_1774441536549.png";
@@ -98,7 +98,7 @@ function HeroDashboardMockup() {
         {activeTab === "business-idea" && <StudioDemo />}
         {activeTab === "logo-website" && <LogoWebsiteDemo />}
         {activeTab === "ai-chat" && <BuildAppDemo />}
-        {activeTab === "more-customers" && <GrowDemo />}
+        {activeTab === "more-customers" && <MoreCustomersDemo />}
         {activeTab === "top-products" && <MarketResearchDemo />}
       </div>
     </div>
