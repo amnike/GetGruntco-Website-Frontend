@@ -172,19 +172,38 @@ function RearrangingBrowser({ store, progress }: { store: typeof STORES[0]; prog
             <div className="w-12 h-1.5 bg-gray-200 rounded" />
           </div>
         </div>
-        {/* right: animated layout */}
+        {/* right: animated layout — groups swap via translateY */}
         <div className="flex-1 px-3 py-2.5 relative overflow-hidden">
           <div className="w-3/4 h-3 bg-gray-800 rounded mb-1.5" />
           <div className="w-1/2 h-2 bg-gray-200 rounded mb-2" />
 
-          {/* reviews block — highlighted, moves up */}
+          {/* Price + desc + cart — shifts DOWN by ~52px when reviews swap above */}
           <div
-            className="relative transition-all duration-1000 ease-in-out mb-1.5"
-            style={{ transform: reviewsLifted ? "translateY(-64px)" : "translateY(0)" }}
+            className="transition-transform duration-1000 ease-in-out mb-1.5"
+            style={{ transform: reviewsLifted ? "translateY(52px)" : "translateY(0)" }}
           >
-            {/* red selection box */}
-            <div className="absolute -inset-1 rounded border-2 border-red-500 pointer-events-none" />
-            <p className="text-[8px] font-semibold text-gray-400 tracking-widest uppercase mb-1">Customer Reviews</p>
+            <div className="flex items-center gap-2 mb-1">
+              <span className="text-sm font-bold text-gray-900">{store.price}</span>
+              <div className="w-10 h-2 bg-gray-200 rounded" />
+            </div>
+            <div className="space-y-1 mb-1">
+              <div className="w-full h-1.5 bg-gray-100 rounded" />
+              <div className="w-5/6 h-1.5 bg-gray-100 rounded" />
+            </div>
+            <div className="flex gap-1.5">
+              <div className="flex-1 h-6 bg-gray-900 rounded-lg flex items-center justify-center">
+                <span className="text-white text-[9px] font-semibold">Add to Cart</span>
+              </div>
+              <div className="w-6 h-6 border border-gray-200 rounded-lg flex items-center justify-center text-gray-400 text-[9px]">♡</div>
+            </div>
+          </div>
+
+          {/* Customer Reviews — slides UP by ~52px to land above price */}
+          <div
+            className="transition-transform duration-1000 ease-in-out"
+            style={{ transform: reviewsLifted ? "translateY(-52px)" : "translateY(0)" }}
+          >
+            <p className="text-[8px] font-semibold text-gray-400 tracking-widest uppercase mb-0.5">Customer Reviews</p>
             <div className="flex gap-0.5 mb-0.5">
               {[...Array(5)].map((_, i) => <span key={i} className="text-[10px] text-amber-400">★</span>)}
             </div>
@@ -193,38 +212,10 @@ function RearrangingBrowser({ store, progress }: { store: typeof STORES[0]; prog
               {[...Array(5)].map((_, i) => <span key={i} className="text-[10px] text-amber-400">★</span>)}
             </div>
             <div className="w-4/5 h-1.5 bg-gray-100 rounded" />
-
-            {/* big red upward arrow — visible before lift */}
-            {!reviewsLifted && (
-              <div className="absolute -top-6 left-1/2 -translate-x-1/2 flex flex-col items-center animate-bounce">
-                <svg width="18" height="24" viewBox="0 0 18 24" fill="none">
-                  <path d="M9 22V4M9 4L2 11M9 4L16 11" stroke="#ef4444" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </div>
-            )}
           </div>
 
-          {/* price + cart (appear below after reviews lifted) */}
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-sm font-bold text-gray-900">{store.price}</span>
-            <div className="w-10 h-2 bg-gray-200 rounded" />
-          </div>
-          <div className="space-y-1 mb-1.5">
-            <div className="w-full h-1.5 bg-gray-100 rounded" />
-            <div className="w-5/6 h-1.5 bg-gray-100 rounded" />
-          </div>
-          <div className="flex gap-1.5">
-            <div className="flex-1 h-6 bg-gray-900 rounded-lg flex items-center justify-center">
-              <span className="text-white text-[9px] font-semibold">Add to Cart</span>
-            </div>
-            <div className="w-6 h-6 border border-gray-200 rounded-lg flex items-center justify-center text-gray-400 text-[9px]">♡</div>
-          </div>
-
-          {/* cursor near reviews */}
-          <Cursor
-            className="absolute pointer-events-none drop-shadow"
-            style={{ left: "48%", top: reviewsLifted ? "12%" : "52%" }}
-          />
+          {/* cursor */}
+          <Cursor className="absolute pointer-events-none drop-shadow" style={{ left: "48%", top: "42%" }} />
         </div>
       </div>
     </div>
