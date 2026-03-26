@@ -156,7 +156,7 @@ const PHASE_ORDER: Phase[] = ["typing", "gen-plan", "tasks", "gen-results", "res
 
 export default function StudioDemo() {
   const typingPlaceholder = useTypingPlaceholder([
-    "A pizza restaurant with a funky, bold vibe",
+    "a pizza shop in NY",
   ], 45);
 
   const [phase, setPhase] = useState<Phase>("typing");
