@@ -460,14 +460,14 @@ export default function MoreCustomersDemo() {
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Grow your business</h1>
             <p className="text-muted-foreground mt-0.5 text-sm">What is your business struggling with?</p>
           </div>
-          <div className="grid grid-cols-3 gap-2 flex-1">
+          <div className="grid grid-cols-3 gap-2 flex-1 relative">
             {GROW_TILES.map((tile, i) => {
               const Icon = tile.icon;
               const isActive  = hoveredTile === i;
               const isClicked = phase === "clicking_tile" && i === 0;
               return (
                 <div key={tile.title}
-                  className={`relative flex flex-col justify-between p-3 rounded-xl border bg-gradient-to-br ${tile.accent} transition-all duration-300 cursor-pointer ${tile.span} ${isActive ? `shadow-md -translate-y-0.5 ${tile.border}` : "border-border"} ${isClicked ? "scale-95 opacity-75" : ""}`}
+                  className={`relative flex flex-col justify-between p-3 rounded-xl border bg-gradient-to-br ${tile.accent} transition-all duration-300 cursor-pointer ${tile.span} ${isActive ? `shadow-md -translate-y-0.5 ${tile.border}` : "border-border"} ${isClicked ? "scale-[0.97] brightness-95" : ""}`}
                 >
                   <div className="w-7 h-7 rounded-lg bg-background flex items-center justify-center shadow-sm border">
                     <Icon className={`w-3.5 h-3.5 ${tile.iconColor}`} />
@@ -479,12 +479,33 @@ export default function MoreCustomersDemo() {
                     </div>
                     <ArrowRight className="w-3 h-3 shrink-0 text-muted-foreground" />
                   </div>
-                  {i === 0 && (phase === "clicking_tile" || (phase === "bento" && hoveredTile === 0)) && (
-                    <Cursor className="absolute bottom-2 right-2 drop-shadow-sm" />
-                  )}
                 </div>
               );
             })}
+
+            {/* Animated cursor — travels to "I need more sales" tile then clicks */}
+            <Cursor
+              className="absolute pointer-events-none drop-shadow-md z-20 transition-all"
+              style={{
+                /* tile-0 is col-span-2 at top of grid — target its centre-ish */
+                left: (phase === "clicking_tile" || (phase === "bento" && hoveredTile === 0)) ? "32%" : "80%",
+                top:  (phase === "clicking_tile" || (phase === "bento" && hoveredTile === 0)) ? "38%" : "85%",
+                transform: phase === "clicking_tile" ? "scale(0.85)" : "scale(1)",
+                transitionProperty: "left, top, transform",
+                transitionDuration: "500ms, 500ms, 80ms",
+                transitionTimingFunction: "cubic-bezier(0.4,0,0.2,1)",
+              }}
+            />
+
+            {/* Click ripple — pulses when clicking_tile */}
+            {phase === "clicking_tile" && (
+              <span
+                className="absolute z-10 pointer-events-none"
+                style={{ left: "calc(32% + 6px)", top: "calc(38% + 8px)", transform: "translate(-50%,-50%)" }}
+              >
+                <span className="block w-6 h-6 rounded-full bg-pink-400/40 animate-ping" />
+              </span>
+            )}
           </div>
         </div>
       </div>
