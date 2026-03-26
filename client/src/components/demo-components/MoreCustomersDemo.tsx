@@ -303,7 +303,7 @@ export default function MoreCustomersDemo() {
           <h2 className="text-xl font-bold tracking-tight leading-tight">
             See exactly why visitors<br />aren't buying
           </h2>
-          <p className="text-sm text-muted-foreground">Connect your store and Grunt watches every session</p>
+          <p className="text-sm text-muted-foreground">Connect your store to turn visitors into buyers!</p>
         </div>
 
         {/* URL input */}
