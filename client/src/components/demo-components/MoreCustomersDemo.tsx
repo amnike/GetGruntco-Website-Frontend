@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { TrendingUp, Search, Share2, Zap, Code2, ArrowRight, Eye, CheckCircle2, TrendingUp as TrendUp } from "lucide-react";
+import { TrendingUp, Search, Share2, Zap, Code2, ArrowRight, Eye, CheckCircle2 } from "lucide-react";
 
 /* ─── bento tiles ────────────────────────────────────── */
 const GROW_TILES = [
@@ -13,30 +13,24 @@ const GROW_TILES = [
 /* ─── store data ─────────────────────────────────────── */
 const STORES = [
   {
-    url: "boutique-bags.com", price: "$189",
-    issues: [
-      { label: '"Price not worth it"', pct: 73 },
-      { label: '"Need more reviews"',  pct: 21 },
-    ],
-    fix:    "Move testimonials above the price",
+    url: "yourstore.com", price: "$189",
+    said:     [{ quote: '"Price not worth it"', pct: 73 }, { quote: '"Need more reviews"', pct: 21 }, { quote: "Other", pct: 6 }],
+    observed: ["4.2x scroll reversals near pricing", "62% hovered on $189 for 6+ sec", "2,847 sessions this week"],
+    fix: "Move testimonials above the price",
     metric: "+31%", metricLabel: "add-to-carts in 24 hrs",
   },
   {
     url: "freshbrew.store", price: "$34",
-    issues: [
-      { label: '"Shipping too slow"', pct: 58 },
-      { label: '"Too many options"',  pct: 29 },
-    ],
-    fix:    "Show delivery estimate above fold",
+    said:     [{ quote: '"Shipping too slow"', pct: 58 }, { quote: '"Too many options"', pct: 29 }, { quote: "Other", pct: 13 }],
+    observed: ["3.1x rage-clicks on checkout button", "47% left at shipping step", "1,204 sessions this week"],
+    fix: "Show delivery estimate above fold",
     metric: "+27%", metricLabel: "checkout completions",
   },
   {
     url: "snackhaus.co", price: "$22",
-    issues: [
-      { label: '"Not sure what\'s in it"', pct: 64 },
-      { label: '"No reviews yet"',         pct: 24 },
-    ],
-    fix:    "Added ingredients list above fold",
+    said:     [{ quote: '"Not sure what\'s in it"', pct: 64 }, { quote: '"No reviews yet"', pct: 24 }, { quote: "Other", pct: 12 }],
+    observed: ["5.7x pauses on ingredients section", "71% bounced before scrolling past hero", "3,512 sessions this week"],
+    fix: "Add ingredients list above fold",
     metric: "+44%", metricLabel: "scroll-to-cart rate",
   },
 ];
@@ -51,9 +45,9 @@ const PHASE_MS: Record<Phase, number> = {
   clicking:       800,
   scanning:      2000,
   results:       2800,
-  fixing:         600,
-  rearranging:   2400,
-  converted:     3200,
+  fixing:         700,
+  rearranging:   2800,
+  converted:     3000,
 };
 
 const PHASE_ORDER: Phase[] = [
@@ -64,7 +58,7 @@ const PHASE_ORDER: Phase[] = [
 /* ─── Cursor SVG ─────────────────────────────────────── */
 function Cursor({ className = "", style = {} }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <svg className={className} style={style} width="18" height="22" viewBox="0 0 18 22" fill="none">
+    <svg className={className} style={style} width="16" height="20" viewBox="0 0 18 22" fill="none">
       <path d="M0 0L0 17L4.5 13L7.5 20L9.5 19L6.5 12L12 12Z"
         fill="white" stroke="#111" strokeWidth="1.5" strokeLinejoin="round" />
     </svg>
@@ -72,230 +66,279 @@ function Cursor({ className = "", style = {} }: { className?: string; style?: Re
 }
 
 /* ─── Session Replay browser ─────────────────────────── */
-function SessionBrowser({
-  store, rearranging = false,
-}: {
-  store: typeof STORES[0]; rearranging?: boolean;
-}) {
-  const [cursorY, setCursorY] = useState(62);
-  useEffect(() => {
-    if (rearranging) return;
-    let y = 62; let dir = -1; let cancelled = false;
-    function tick() {
-      if (cancelled) return;
-      y = Math.max(30, Math.min(72, y + dir * 16));
-      if (y <= 30 || y >= 72) dir *= -1;
-      setCursorY(y);
-      setTimeout(tick, 700);
-    }
-    const t = setTimeout(tick, 300);
-    return () => { cancelled = true; clearTimeout(t); };
-  }, [rearranging]);
-
+function SessionBrowser({ store, cursorY = 50 }: { store: typeof STORES[0]; cursorY?: number }) {
   return (
     <div className="w-full bg-white rounded-t-xl overflow-hidden border border-b-0 border-gray-200 flex-shrink-0" style={{ height: "52%" }}>
-      {/* chrome */}
-      <div className="flex items-center justify-between px-3 py-2 border-b border-gray-200 bg-[#f5f5f5]">
+      {/* chrome bar */}
+      <div className="flex items-center justify-between px-3 py-1.5 border-b border-gray-200 bg-[#f5f5f5]">
         <div className="flex gap-1.5">
           <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
         </div>
-        <div className="flex-1 mx-3 bg-white border border-gray-200 rounded-md px-2.5 py-0.5 text-[10px] text-gray-500 text-center truncate">
+        <div className="flex-1 mx-3 bg-white border border-gray-200 rounded-md px-2 py-0.5 text-[10px] text-gray-500 text-center truncate">
           {store.url}
         </div>
-        {!rearranging ? (
-          <div className="flex items-center gap-1 text-[10px] font-semibold text-red-500">
-            <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-            REC
-          </div>
-        ) : (
-          <div className="flex items-center gap-1 text-[10px] font-semibold text-blue-500">
-            <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-            FIXING
-          </div>
-        )}
+        <div className="flex items-center gap-1 text-[10px] font-semibold text-red-500">
+          <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+          REC
+        </div>
       </div>
 
       {/* product wireframe */}
       <div className="flex h-full">
-        {/* left: product image */}
+        {/* left: product image placeholder */}
         <div className="w-[38%] h-full bg-[#f0f0f0] flex items-center justify-center border-r border-gray-200">
-          <div className="flex flex-col items-center gap-1 text-gray-300">
+          <div className="flex flex-col items-center gap-1.5 text-gray-300">
             <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
                 d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
-            <div className="w-10 h-1.5 bg-gray-200 rounded" />
+            <div className="w-12 h-1.5 bg-gray-200 rounded" />
           </div>
         </div>
-
-        {/* right: product details — layout rearranges when fixing */}
-        <div className="flex-1 px-3 py-2 flex flex-col gap-1.5 relative overflow-hidden">
-          {/* Title */}
-          <div className="w-3/4 h-2.5 bg-gray-800 rounded" />
+        {/* right: product details */}
+        <div className="flex-1 px-3 py-2.5 flex flex-col gap-1.5 relative overflow-hidden">
+          <div className="w-3/4 h-3 bg-gray-800 rounded" />
           <div className="w-1/2 h-2 bg-gray-200 rounded" />
-
-          {/* Reviews block — floats UP when rearranging */}
-          <div
-            className="flex flex-col gap-1 transition-all duration-1000 ease-in-out"
-            style={{ order: rearranging ? -1 : 1, opacity: rearranging ? 1 : 0.6,
-                     transform: rearranging ? "translateY(0)" : "translateY(0)",
-                     borderLeft: rearranging ? "2px solid #22c55e" : "none",
-                     paddingLeft: rearranging ? "4px" : "0" }}
-          >
-            <div className="flex gap-0.5">
-              {[...Array(5)].map((_, i) => (
-                <span key={i} className="text-[10px] text-amber-400">★</span>
-              ))}
-            </div>
+          <div className="flex items-center gap-2">
+            <span className="text-base font-bold text-gray-900">{store.price}</span>
+            <div className="w-10 h-2 bg-gray-200 rounded" />
+          </div>
+          <div className="space-y-1">
             <div className="w-full h-1.5 bg-gray-100 rounded" />
+            <div className="w-5/6 h-1.5 bg-gray-100 rounded" />
+            <div className="w-3/4 h-1.5 bg-gray-100 rounded" />
+          </div>
+          <div className="flex gap-1.5">
+            <div className="flex-1 h-6 bg-gray-900 rounded-lg flex items-center justify-center">
+              <span className="text-white text-[9px] font-semibold">Add to Cart</span>
+            </div>
+            <div className="w-6 h-6 border border-gray-200 rounded-lg flex items-center justify-center text-gray-400 text-[9px]">♡</div>
+          </div>
+          {/* reviews */}
+          <div className="mt-0.5">
+            <p className="text-[8px] font-semibold text-gray-400 tracking-widest uppercase mb-1">Customer Reviews</p>
+            <div className="flex gap-0.5 mb-0.5">
+              {[...Array(5)].map((_, i) => <span key={i} className={`text-[10px] ${i < 4 ? "text-amber-400" : "text-gray-300"}`}>★</span>)}
+            </div>
+            <div className="w-full h-1.5 bg-gray-100 rounded mb-0.5" />
+            <div className="flex gap-0.5 mb-0.5">
+              {[...Array(5)].map((_, i) => <span key={i} className="text-[10px] text-amber-400">★</span>)}
+            </div>
             <div className="w-4/5 h-1.5 bg-gray-100 rounded" />
           </div>
+          {/* cursor */}
+          <Cursor
+            className="absolute pointer-events-none drop-shadow transition-all duration-700 ease-in-out"
+            style={{ left: "55%", top: `${cursorY}%` }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
 
-          {/* Price */}
-          <div className="flex items-center gap-2" style={{ order: rearranging ? 0 : -1 }}>
-            <span className="text-sm font-bold text-gray-900">{store.price}</span>
-            <div className="w-8 h-2 bg-gray-200 rounded" />
+/* ─── Session Replay with rearranging animation ──────── */
+function RearrangingBrowser({ store, progress }: { store: typeof STORES[0]; progress: number }) {
+  const reviewsLifted = progress > 40;
+  return (
+    <div className="w-full bg-white rounded-xl overflow-hidden border border-gray-200 flex-1">
+      {/* chrome bar */}
+      <div className="flex items-center justify-between px-3 py-1.5 border-b border-gray-200 bg-[#f5f5f5]">
+        <div className="flex gap-1.5">
+          <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
+        </div>
+        <div className="flex-1 mx-3 bg-white border border-gray-200 rounded-md px-2 py-0.5 text-[10px] text-gray-500 text-center truncate">
+          {store.url}
+        </div>
+        <div className="flex items-center gap-1 text-[10px] font-semibold text-red-500">
+          <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+          REC
+        </div>
+      </div>
+
+      {/* product wireframe — reviews travel up */}
+      <div className="flex h-full overflow-hidden">
+        {/* left */}
+        <div className="w-[38%] h-full bg-[#f0f0f0] flex items-center justify-center border-r border-gray-200">
+          <div className="flex flex-col items-center gap-1.5 text-gray-300">
+            <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <div className="w-12 h-1.5 bg-gray-200 rounded" />
+          </div>
+        </div>
+        {/* right: animated layout */}
+        <div className="flex-1 px-3 py-2.5 relative overflow-hidden">
+          <div className="w-3/4 h-3 bg-gray-800 rounded mb-1.5" />
+          <div className="w-1/2 h-2 bg-gray-200 rounded mb-2" />
+
+          {/* reviews block — highlighted, moves up */}
+          <div
+            className="relative transition-all duration-1000 ease-in-out mb-1.5"
+            style={{ transform: reviewsLifted ? "translateY(-64px)" : "translateY(0)" }}
+          >
+            {/* red selection box */}
+            <div className="absolute -inset-1 rounded border-2 border-red-500 pointer-events-none" />
+            <p className="text-[8px] font-semibold text-gray-400 tracking-widest uppercase mb-1">Customer Reviews</p>
+            <div className="flex gap-0.5 mb-0.5">
+              {[...Array(5)].map((_, i) => <span key={i} className="text-[10px] text-amber-400">★</span>)}
+            </div>
+            <div className="w-full h-1.5 bg-gray-100 rounded mb-0.5" />
+            <div className="flex gap-0.5 mb-0.5">
+              {[...Array(5)].map((_, i) => <span key={i} className="text-[10px] text-amber-400">★</span>)}
+            </div>
+            <div className="w-4/5 h-1.5 bg-gray-100 rounded" />
+
+            {/* big red upward arrow — visible before lift */}
+            {!reviewsLifted && (
+              <div className="absolute -top-6 left-1/2 -translate-x-1/2 flex flex-col items-center animate-bounce">
+                <svg width="18" height="24" viewBox="0 0 18 24" fill="none">
+                  <path d="M9 22V4M9 4L2 11M9 4L16 11" stroke="#ef4444" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+            )}
           </div>
 
-          {/* Add to cart */}
+          {/* price + cart (appear below after reviews lifted) */}
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="text-sm font-bold text-gray-900">{store.price}</span>
+            <div className="w-10 h-2 bg-gray-200 rounded" />
+          </div>
+          <div className="space-y-1 mb-1.5">
+            <div className="w-full h-1.5 bg-gray-100 rounded" />
+            <div className="w-5/6 h-1.5 bg-gray-100 rounded" />
+          </div>
           <div className="flex gap-1.5">
-            <div className={`flex-1 h-6 rounded-lg flex items-center justify-center transition-colors duration-700 ${rearranging ? "bg-green-600" : "bg-gray-900"}`}>
+            <div className="flex-1 h-6 bg-gray-900 rounded-lg flex items-center justify-center">
               <span className="text-white text-[9px] font-semibold">Add to Cart</span>
             </div>
             <div className="w-6 h-6 border border-gray-200 rounded-lg flex items-center justify-center text-gray-400 text-[9px]">♡</div>
           </div>
 
-          {/* Cursor (hidden when rearranging) */}
-          {!rearranging && (
-            <Cursor
-              className="absolute pointer-events-none drop-shadow-sm transition-all duration-700 ease-in-out"
-              style={{ left: "68%", top: `${cursorY}%` }}
-            />
-          )}
-
-          {/* Rearranging indicator arrow */}
-          {rearranging && (
-            <div className="absolute top-1 right-1 bg-green-100 border border-green-300 rounded px-1.5 py-0.5">
-              <span className="text-[8px] text-green-700 font-semibold">↑ Moved</span>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ─── Why panel (results + fixing) ──────────────────── */
-function WhyPanel({
-  store, phase, cursorOnButton,
-}: {
-  store: typeof STORES[0]; phase: Phase; cursorOnButton: boolean;
-}) {
-  const isFixing = phase === "fixing";
-  return (
-    <div className="w-full bg-white rounded-b-xl border border-gray-200 flex-1 overflow-hidden relative">
-      {/* header */}
-      <div className="flex items-center gap-2 px-3 py-2 border-b border-gray-100">
-        <Eye className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />
-        <span className="text-xs font-bold text-gray-900">Here's Why Visitors Aren't Buying</span>
-      </div>
-
-      {/* issue rows */}
-      <div className="px-3 py-2 space-y-2">
-        {store.issues.map((issue, i) => {
-          const isTarget = i === 0;
-          const btnPressed = isFixing && isTarget;
-          return (
-            <div key={issue.label} className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2 flex-1 min-w-0">
-                <div className="flex-shrink-0 w-8 h-5 rounded-full bg-red-50 border border-red-200 flex items-center justify-center">
-                  <span className="text-[9px] font-bold text-red-600">{issue.pct}%</span>
-                </div>
-                <span className="text-[11px] text-gray-700 truncate">{issue.label}</span>
-              </div>
-              {/* Fix It button */}
-              <button
-                className={`flex-shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-semibold transition-all duration-150 border
-                  ${isTarget
-                    ? btnPressed
-                      ? "bg-green-600 text-white border-green-600 scale-90"
-                      : "bg-gray-900 text-white border-gray-900"
-                    : "bg-gray-50 text-gray-400 border-gray-200"}
-                `}
-              >
-                Fix It →
-              </button>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* bottom hint */}
-      <p className="px-3 pb-2 text-[9px] text-gray-400">{store.issues.length} issues found · Grunt can fix all of them automatically</p>
-
-      {/* Cursor approaching / clicking Fix It */}
-      <Cursor
-        className="absolute pointer-events-none drop-shadow-sm transition-all duration-700 ease-in-out"
-        style={{
-          right: cursorOnButton ? "52px" : "80px",
-          top:   cursorOnButton ? "46px" : "74px",
-          opacity: cursorOnButton ? 1 : 0.7,
-          transform: cursorOnButton ? "scale(1)" : "scale(0.85)",
-        }}
-      />
-    </div>
-  );
-}
-
-/* ─── Rearranging progress panel ────────────────────── */
-function RearrangingPanel({ store, progress }: { store: typeof STORES[0]; progress: number }) {
-  return (
-    <div className="w-full bg-white rounded-b-xl border border-gray-200 flex-1 overflow-hidden">
-      <div className="flex items-center gap-2 px-3 py-2 border-b border-gray-100">
-        <div className="w-4 h-4 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
-          <div className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
-        </div>
-        <span className="text-xs font-bold text-gray-900">Applying Fix…</span>
-      </div>
-      <div className="px-3 py-3 space-y-2">
-        <p className="text-[11px] text-gray-600">{store.fix}</p>
-        <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-green-500 rounded-full transition-all ease-linear"
-            style={{ width: `${progress}%`, transitionDuration: "200ms" }}
+          {/* cursor near reviews */}
+          <Cursor
+            className="absolute pointer-events-none drop-shadow"
+            style={{ left: "48%", top: reviewsLifted ? "12%" : "52%" }}
           />
         </div>
-        <p className="text-[9px] text-gray-400">{progress < 100 ? "Reordering page elements…" : "Done. Monitoring results."}</p>
       </div>
     </div>
   );
 }
 
-/* ─── Converted panel ────────────────────────────────── */
+/* ─── Report panel (original 3-col) ─────────────────── */
+function ReportPanel({
+  store, showFixIt, fixItPressed, cursorApproaching,
+}: {
+  store: typeof STORES[0];
+  showFixIt: boolean;
+  fixItPressed: boolean;
+  cursorApproaching: boolean;
+}) {
+  return (
+    <div className="w-full bg-white rounded-b-xl border border-t-0 border-gray-200 relative overflow-hidden">
+      {/* header row */}
+      <div className="flex items-center justify-between px-3 py-2 border-b border-gray-100">
+        <div className="flex items-center gap-2">
+          <div className="w-6 h-6 rounded-md bg-gray-900 flex items-center justify-center flex-shrink-0">
+            <Zap className="w-3.5 h-3.5 text-white" />
+          </div>
+          <span className="text-sm font-bold text-gray-900">Your Report</span>
+        </div>
+        {/* Fix It button */}
+        <button
+          className={`px-3 py-1 rounded-lg text-[11px] font-semibold border transition-all duration-200
+            ${showFixIt
+              ? fixItPressed
+                ? "bg-green-500 text-white border-green-500 scale-90"
+                : "bg-gray-900 text-white border-gray-900"
+              : "opacity-0 pointer-events-none bg-gray-100 text-gray-400 border-gray-200"}
+          `}
+        >
+          Fix It →
+        </button>
+
+        {/* cursor drifting to Fix It button */}
+        {showFixIt && !fixItPressed && (
+          <Cursor
+            className="absolute pointer-events-none drop-shadow transition-all duration-1000 ease-in-out"
+            style={{
+              right: cursorApproaching ? "60px" : "120px",
+              top: cursorApproaching ? "8px" : "20px",
+            }}
+          />
+        )}
+      </div>
+
+      {/* 3-column body */}
+      <div className="grid grid-cols-3 gap-0 px-3 py-2.5">
+        {/* Col 1: What visitors said */}
+        <div className="pr-3 border-r border-gray-100">
+          <p className="text-[8px] font-semibold text-gray-400 tracking-widest uppercase mb-2">What Visitors Said</p>
+          <div className="space-y-1.5">
+            {store.said.map((s) => (
+              <div key={s.quote} className="flex items-baseline justify-between gap-1">
+                <span className="text-[10px] text-gray-700 leading-tight">{s.quote}</span>
+                <span className="text-[10px] font-bold text-gray-900 flex-shrink-0">{s.pct}%</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Col 2: What Grunt observed */}
+        <div className="px-3 border-r border-gray-100">
+          <p className="text-[8px] font-semibold text-gray-400 tracking-widest uppercase mb-2">What Grunt Observed</p>
+          <div className="space-y-1.5">
+            {store.observed.map((o) => (
+              <div key={o} className="flex items-start gap-1">
+                <Eye className="w-2.5 h-2.5 text-amber-500 mt-0.5 flex-shrink-0" />
+                <span className="text-[10px] text-gray-700 leading-snug">{o}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Col 3: Recommended change */}
+        <div className="pl-3">
+          <p className="text-[8px] font-semibold text-gray-400 tracking-widest uppercase mb-2">Recommended Change</p>
+          <div className="bg-green-50 border border-green-200 rounded-lg p-2">
+            <p className="text-[10px] font-semibold text-gray-900 leading-snug mb-1.5">{store.fix}</p>
+            <div className="flex items-center gap-1">
+              <div className="w-3 h-3 rounded-full border-2 border-green-500 flex items-center justify-center flex-shrink-0">
+                <div className="w-1 h-1 rounded-full bg-green-500" />
+              </div>
+              <span className="text-[9px] text-green-700 font-medium">Auto-deploying fix</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Converted view ─────────────────────────────────── */
 function ConvertedView({ store }: { store: typeof STORES[0] }) {
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6">
-      {/* Check badge */}
       <div className="w-12 h-12 rounded-2xl bg-green-500 flex items-center justify-center shadow-lg">
         <CheckCircle2 className="w-6 h-6 text-white" />
       </div>
-
       <div className="text-center space-y-1">
         <p className="text-xs font-semibold text-green-600 uppercase tracking-widest">Fix Applied · {store.url}</p>
         <h2 className="text-lg font-bold text-gray-900">{store.fix}</h2>
       </div>
-
-      {/* Metric card */}
       <div className="w-full max-w-[260px] bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200 rounded-2xl p-4 flex items-center gap-4">
-        <TrendUp className="w-8 h-8 text-green-500 flex-shrink-0" />
+        <TrendingUp className="w-8 h-8 text-green-500 flex-shrink-0" />
         <div>
           <p className="text-3xl font-black text-green-600 leading-none">{store.metric}</p>
           <p className="text-[11px] text-gray-500 mt-0.5">{store.metricLabel}</p>
         </div>
       </div>
-
       <p className="text-[10px] text-gray-400">Grunt monitors and adjusts automatically</p>
     </div>
   );
@@ -308,7 +351,9 @@ export default function MoreCustomersDemo() {
   const [cycleKey, setCycleKey] = useState(0);
   const [typed, setTyped]       = useState("");
   const [hoveredTile, setHoveredTile] = useState(-1);
+  const [cursorY, setCursorY]   = useState(50);
   const [rearrangeProgress, setRearrangeProgress] = useState(0);
+  const [cursorApproaching, setCursorApproaching] = useState(false);
   const typingRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const store = STORES[storeIdx];
@@ -328,6 +373,28 @@ export default function MoreCustomersDemo() {
 
   useEffect(() => { if (phase === "clicking_tile") setHoveredTile(0); }, [phase]);
 
+  /* Session replay cursor bounce */
+  useEffect(() => {
+    if (phase !== "results" && phase !== "fixing") { setCursorY(50); return; }
+    let y = 50; let dir = -1; let cancelled = false;
+    function tick() {
+      if (cancelled) return;
+      y = Math.max(30, Math.min(70, y + dir * 18));
+      if (y <= 30 || y >= 70) dir *= -1;
+      setCursorY(y);
+      setTimeout(tick, 750);
+    }
+    const t = setTimeout(tick, 400);
+    return () => { cancelled = true; clearTimeout(t); };
+  }, [phase, cycleKey]);
+
+  /* Cursor approach Fix It button */
+  useEffect(() => {
+    if (phase !== "results") { setCursorApproaching(false); return; }
+    const t = setTimeout(() => setCursorApproaching(true), 1600);
+    return () => clearTimeout(t);
+  }, [phase, cycleKey]);
+
   /* URL typing */
   useEffect(() => {
     if (phase !== "input") { setTyped(""); return; }
@@ -341,12 +408,12 @@ export default function MoreCustomersDemo() {
     return () => { cancelled = true; if (typingRef.current) clearTimeout(typingRef.current); };
   }, [phase, storeIdx, cycleKey]);
 
-  /* Rearrange progress bar */
+  /* Rearrange progress */
   useEffect(() => {
     if (phase !== "rearranging") { setRearrangeProgress(0); return; }
     setRearrangeProgress(0);
-    const steps = [20, 50, 75, 90, 100];
-    const delays = [300, 600, 900, 1300, 1800];
+    const steps = [20, 50, 80, 100];
+    const delays = [300, 700, 1200, 1800];
     const timers = steps.map((p, i) => setTimeout(() => setRearrangeProgress(p), delays[i]));
     return () => timers.forEach(clearTimeout);
   }, [phase, cycleKey]);
@@ -364,13 +431,12 @@ export default function MoreCustomersDemo() {
     return () => clearTimeout(t);
   }, [phase, cycleKey]);
 
-  const showBento      = phase === "bento" || phase === "clicking_tile";
-  const showInput      = phase === "input" || phase === "clicking";
-  const showScan       = phase === "scanning";
-  const showResults    = phase === "results" || phase === "fixing";
-  const showRearrange  = phase === "rearranging";
-  const showConverted  = phase === "converted";
-  const cursorOnButton = phase === "fixing" || (phase === "results");
+  const showBento     = phase === "bento" || phase === "clicking_tile";
+  const showInput     = phase === "input" || phase === "clicking";
+  const showScan      = phase === "scanning";
+  const showReport    = phase === "results" || phase === "fixing";
+  const showRearrange = phase === "rearranging";
+  const showConverted = phase === "converted";
 
   return (
     <div className="h-full overflow-hidden relative bg-background">
@@ -448,16 +514,34 @@ export default function MoreCustomersDemo() {
         </div>
       </div>
 
-      {/* ── RESULTS + FIXING VIEW (session replay top, why panel bottom) ── */}
-      <div className={`absolute inset-0 flex flex-col px-3 pt-3 pb-3 transition-all duration-500 ${showResults ? "opacity-100" : "opacity-0 pointer-events-none translate-y-3"}`}>
-        <SessionBrowser key={`sb-${storeIdx}-${cycleKey}`} store={store} rearranging={false} />
-        <WhyPanel store={store} phase={phase} cursorOnButton={cursorOnButton} />
+      {/* ── REPORT VIEW (session replay top + 3-col report bottom) ── */}
+      <div className={`absolute inset-0 flex flex-col px-3 pt-3 pb-2 transition-all duration-500 ${showReport ? "opacity-100" : "opacity-0 pointer-events-none translate-y-3"}`}>
+        <SessionBrowser key={`sb-${storeIdx}-${cycleKey}`} store={store} cursorY={cursorY} />
+        <ReportPanel
+          store={store}
+          showFixIt={true}
+          fixItPressed={phase === "fixing"}
+          cursorApproaching={cursorApproaching}
+        />
       </div>
 
-      {/* ── REARRANGING VIEW (browser animating top, progress bottom) ── */}
-      <div className={`absolute inset-0 flex flex-col px-3 pt-3 pb-3 transition-all duration-500 ${showRearrange ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-        <SessionBrowser key={`rb-${storeIdx}-${cycleKey}`} store={store} rearranging={true} />
-        <RearrangingPanel store={store} progress={rearrangeProgress} />
+      {/* ── REARRANGING VIEW ── */}
+      <div className={`absolute inset-0 flex flex-col px-3 pt-3 pb-2 transition-all duration-500 ${showRearrange ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+        <RearrangingBrowser
+          key={`rb-${storeIdx}-${cycleKey}`}
+          store={store}
+          progress={rearrangeProgress}
+        />
+        {/* small status strip */}
+        <div className="flex items-center gap-2 px-3 py-2 bg-white border border-t-0 border-gray-200 rounded-b-xl">
+          <div className="flex-1 h-1 bg-gray-100 rounded-full overflow-hidden">
+            <div className="h-full bg-green-500 rounded-full transition-all ease-linear"
+              style={{ width: `${rearrangeProgress}%`, transitionDuration: "300ms" }} />
+          </div>
+          <span className="text-[10px] text-gray-500 font-medium flex-shrink-0">
+            {rearrangeProgress < 100 ? "Applying fix…" : "Done ✓"}
+          </span>
+        </div>
       </div>
 
       {/* ── CONVERTED VIEW ── */}
