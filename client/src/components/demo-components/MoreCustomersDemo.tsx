@@ -413,7 +413,7 @@ export default function MoreCustomersDemo() {
     setBentoCursorX(85); setBentoCursorY(10);
     setBentoCursorVisible(false); setBentoClicking(false);
     const t1 = setTimeout(() => setBentoCursorVisible(true), 1800);
-    const t2 = setTimeout(() => { setBentoCursorX(30); setBentoCursorY(52); }, 2000);
+    const t2 = setTimeout(() => { setBentoCursorX(30); setBentoCursorY(30); }, 2000);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [phase, cycleKey]);
 
@@ -421,7 +421,7 @@ export default function MoreCustomersDemo() {
   useEffect(() => {
     if (phase !== "clicking_tile") { setBentoClicking(false); return; }
     setBentoCursorVisible(true);
-    setBentoCursorX(30); setBentoCursorY(52);
+    setBentoCursorX(30); setBentoCursorY(30);
     const t = setTimeout(() => setBentoClicking(true), 100);
     return () => clearTimeout(t);
   }, [phase, cycleKey]);
