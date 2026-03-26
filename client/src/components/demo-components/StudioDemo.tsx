@@ -360,9 +360,9 @@ export default function StudioDemo() {
         </div>
 
         {/* Input — always visible */}
-        <div className="space-y-1.5">
-          <p className="text-xs font-medium text-muted-foreground px-1">What are you good at?</p>
-          <div className="flex items-center gap-2 rounded-xl border bg-background px-3 py-2.5 shadow-sm border-border">
+        <div className="rounded-xl border border-border bg-muted/30 p-3 space-y-2">
+          <p className="text-xs font-semibold text-foreground">What are you good at?</p>
+          <div className="flex items-center gap-2 rounded-lg border bg-background px-3 py-2.5 shadow-sm border-border">
             <Sparkles className="w-4 h-4 text-muted-foreground flex-shrink-0" />
             <div className="flex-1 text-sm truncate">
               <span className="text-foreground">{typingText}</span>
