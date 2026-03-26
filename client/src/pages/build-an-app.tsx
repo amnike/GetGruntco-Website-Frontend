@@ -434,7 +434,7 @@ export default function BuildAnApp() {
             What you can build
           </h2>
           <p className="text-gray-500 text-lg max-w-xl mx-auto">
-            These are examples of apps businesses build with Grunt — pick one to get started.
+            These are examples of apps businesses you can build.
           </p>
         </div>
 
@@ -480,7 +480,7 @@ export default function BuildAnApp() {
             <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">
               What you can build
             </h2>
-            <p className="text-gray-500 text-lg max-w-xl mx-auto">These are examples of apps businesses build with Grunt — pick one to get started.</p>
+            <p className="text-gray-500 text-lg max-w-xl mx-auto">These are examples of apps businesses you can build.</p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
