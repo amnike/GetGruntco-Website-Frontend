@@ -18,7 +18,14 @@ const STEP_LABELS = [
   "Choose your website design",
 ];
 
-const TIMINGS = [3500, 3000, 3000, 4000];
+const GENERATING_LABELS: Record<number, string> = {
+  0: "Generating Branding Kit...",
+  1: "Generating Logo Options...",
+  2: "Generating Website Designs...",
+};
+
+const CONTENT_TIMINGS = [3500, 3000, 3000, 4000];
+const GENERATING_DURATION = 1400;
 
 function CursorSVG() {
   return (
@@ -36,6 +43,24 @@ function ClickRipple() {
   );
 }
 
+function GeneratingScreen({ label }: { label: string }) {
+  return (
+    <div className="flex flex-col items-center justify-center gap-3 py-8 animate-in fade-in duration-200">
+      <div className="flex items-center gap-1.5">
+        {[0, 1, 2].map((i) => (
+          <div
+            key={i}
+            className="w-2 h-2 rounded-full bg-primary animate-bounce"
+            style={{ animationDelay: `${i * 0.15}s`, animationDuration: "0.8s" }}
+          />
+        ))}
+      </div>
+      <p className="text-sm font-medium text-foreground">{label}</p>
+      <p className="text-xs text-muted-foreground">This usually takes a few seconds</p>
+    </div>
+  );
+}
+
 export default function LogoWebsiteDemo() {
   const typingPlaceholder = useTypingPlaceholder([
     "A pizza restaurant with a funky, bold vibe",
@@ -43,67 +68,71 @@ export default function LogoWebsiteDemo() {
 
   const [step, setStep] = useState(0);
   const [cycle, setCycle] = useState(0);
+  const [phase, setPhase] = useState<"content" | "generating">("content");
+  const [generatingLabel, setGeneratingLabel] = useState("");
 
-  // cursor & selection state — reset each time step/cycle changes
   const [cursorX, setCursorX] = useState(85);
   const [cursorY, setCursorY] = useState(10);
   const [cursorVisible, setCursorVisible] = useState(false);
   const [selected, setSelected] = useState(false);
   const [clicking, setClicking] = useState(false);
 
-  // Step advance timer
+  // Content phase timer → switch to generating
   useEffect(() => {
+    if (phase !== "content") return;
     const t = setTimeout(() => {
-      if (step < 3) setStep((s) => s + 1);
-      else { setStep(0); setCycle((c) => c + 1); }
-    }, TIMINGS[step]);
+      if (step < 3) {
+        setGeneratingLabel(GENERATING_LABELS[step]);
+        setPhase("generating");
+      } else {
+        setStep(0);
+        setCycle((c) => c + 1);
+        setPhase("content");
+      }
+    }, CONTENT_TIMINGS[step]);
     return () => clearTimeout(t);
-  }, [step, cycle]);
+  }, [step, cycle, phase]);
 
-  // Cursor sequence for steps 1, 2, 3
+  // Generating phase timer → advance to next step
   useEffect(() => {
-    if (step === 0) {
+    if (phase !== "generating") return;
+    const t = setTimeout(() => {
+      setStep((s) => s + 1);
+      setPhase("content");
+    }, GENERATING_DURATION);
+    return () => clearTimeout(t);
+  }, [phase, step]);
+
+  // Cursor sequence for steps 1, 2, 3 (content phase only)
+  useEffect(() => {
+    if (phase !== "content" || step === 0) {
       setCursorVisible(false);
       setSelected(false);
       setClicking(false);
       return;
     }
 
-    // Define target positions (% of card width/height) per step
-    const targets: Record<number, { startX: number; startY: number; endX: number; endY: number }> = {
-      1: { startX: 85, startY: 8,  endX: 30, endY: 42 },  // color palette row 1
-      2: { startX: 85, startY: 8,  endX: 22, endY: 55 },  // left logo
-      3: { startX: 85, startY: 8,  endX: 22, endY: 52 },  // left website
+    const targets: Record<number, { endX: number; endY: number }> = {
+      1: { endX: 30, endY: 42 },
+      2: { endX: 22, endY: 55 },
+      3: { endX: 22, endY: 52 },
     };
 
-    const { startX, startY, endX, endY } = targets[step] ?? targets[1];
+    const { endX, endY } = targets[step] ?? targets[1];
 
-    setCursorX(startX);
-    setCursorY(startY);
+    setCursorX(85);
+    setCursorY(10);
     setCursorVisible(false);
     setSelected(false);
     setClicking(false);
 
-    const t1 = setTimeout(() => {
-      setCursorVisible(true);
-    }, 200);
-
-    const t2 = setTimeout(() => {
-      setCursorX(endX);
-      setCursorY(endY);
-    }, 400);
-
-    const t3 = setTimeout(() => {
-      setClicking(true);
-    }, 1100);
-
-    const t4 = setTimeout(() => {
-      setSelected(true);
-      setClicking(false);
-    }, 1300);
+    const t1 = setTimeout(() => setCursorVisible(true), 200);
+    const t2 = setTimeout(() => { setCursorX(endX); setCursorY(endY); }, 400);
+    const t3 = setTimeout(() => setClicking(true), 1100);
+    const t4 = setTimeout(() => { setSelected(true); setClicking(false); }, 1300);
 
     return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4); };
-  }, [step, cycle]);
+  }, [step, cycle, phase]);
 
   return (
     <div className="flex flex-col h-full overflow-hidden p-4 sm:p-5">
@@ -115,13 +144,20 @@ export default function LogoWebsiteDemo() {
           ))}
         </div>
 
-        <p className="text-xs font-medium text-muted-foreground">{STEP_LABELS[step]}</p>
+        <p className="text-xs font-medium text-muted-foreground">
+          {phase === "generating" ? generatingLabel : STEP_LABELS[step]}
+        </p>
 
-        {/* Card with cursor overlay */}
-        <div className="relative rounded-xl border border-border bg-background p-4 animate-in fade-in duration-300" key={`${step}-${cycle}`}>
+        {/* Card */}
+        <div
+          className="relative rounded-xl border border-border bg-background p-4 animate-in fade-in duration-300"
+          key={`${step}-${phase}-${cycle}`}
+        >
+          {/* Generating overlay */}
+          {phase === "generating" && <GeneratingScreen label={generatingLabel} />}
 
-          {/* Floating cursor */}
-          {step > 0 && cursorVisible && (
+          {/* Floating cursor — content phase only */}
+          {phase === "content" && step > 0 && cursorVisible && (
             <div
               className="absolute pointer-events-none z-10"
               style={{
@@ -138,7 +174,7 @@ export default function LogoWebsiteDemo() {
           )}
 
           {/* Step 0: typing prompt */}
-          {step === 0 && (
+          {phase === "content" && step === 0 && (
             <div className="space-y-3">
               <p className="text-sm text-muted-foreground">Describe what you need in one sentence</p>
               <div className="flex items-center gap-2 rounded-lg border bg-muted/30 px-3 py-2.5 border-border">
@@ -156,7 +192,7 @@ export default function LogoWebsiteDemo() {
           )}
 
           {/* Step 1: brand colors */}
-          {step === 1 && (
+          {phase === "content" && step === 1 && (
             <div className="space-y-2">
               <p className="text-sm text-muted-foreground mb-3">Pick a color palette for your brand</p>
               {COLOR_PALETTES.map((palette) => {
@@ -165,9 +201,7 @@ export default function LogoWebsiteDemo() {
                   <div
                     key={palette.id}
                     className={`relative flex items-center gap-3 rounded-lg p-3 border transition-all duration-300 ${
-                      isSelected
-                        ? "border-primary bg-primary/5 ring-2 ring-primary/20"
-                        : "border-border"
+                      isSelected ? "border-primary bg-primary/5 ring-2 ring-primary/20" : "border-border"
                     }`}
                   >
                     {clicking && palette.id === 1 && <ClickRipple />}
@@ -176,9 +210,7 @@ export default function LogoWebsiteDemo() {
                         <div key={c} className="w-7 h-7 rounded-md border border-black/10 flex-shrink-0" style={{ backgroundColor: c }} />
                       ))}
                     </div>
-                    {isSelected && (
-                      <span className="ml-auto text-xs font-medium text-primary">Selected</span>
-                    )}
+                    {isSelected && <span className="ml-auto text-xs font-medium text-primary">Selected</span>}
                   </div>
                 );
               })}
@@ -186,14 +218,11 @@ export default function LogoWebsiteDemo() {
           )}
 
           {/* Step 2: logo selection */}
-          {step === 2 && (
+          {phase === "content" && step === 2 && (
             <div className="space-y-3">
               <p className="text-sm text-muted-foreground">Choose your logo</p>
               <div className="grid grid-cols-2 gap-3">
-                {[
-                  { src: logo1, idx: 0 },
-                  { src: logo2, idx: 1 },
-                ].map((opt) => {
+                {[{ src: logo1, idx: 0 }, { src: logo2, idx: 1 }].map((opt) => {
                   const isSelected = selected && opt.idx === 0;
                   return (
                     <div
@@ -204,11 +233,9 @@ export default function LogoWebsiteDemo() {
                     >
                       {clicking && opt.idx === 0 && <ClickRipple />}
                       <div className="bg-white flex items-center justify-center p-3" style={{ aspectRatio: "4/3" }}>
-                        <img src={opt.src} alt={`Logo option ${opt.idx + 1}`} className="max-h-full max-w-full object-contain" />
+                        <img src={opt.src} alt={`Logo ${opt.idx + 1}`} className="max-h-full max-w-full object-contain" />
                       </div>
-                      {isSelected && (
-                        <div className="bg-primary/10 text-primary text-center text-xs font-medium py-1">Selected</div>
-                      )}
+                      {isSelected && <div className="bg-primary/10 text-primary text-center text-xs font-medium py-1">Selected</div>}
                     </div>
                   );
                 })}
@@ -217,14 +244,11 @@ export default function LogoWebsiteDemo() {
           )}
 
           {/* Step 3: website selection */}
-          {step === 3 && (
+          {phase === "content" && step === 3 && (
             <div className="space-y-3">
               <p className="text-sm text-muted-foreground">Choose your website design</p>
               <div className="grid grid-cols-2 gap-3">
-                {[
-                  { src: site1, idx: 0 },
-                  { src: site2, idx: 1 },
-                ].map((opt) => {
+                {[{ src: site1, idx: 0 }, { src: site2, idx: 1 }].map((opt) => {
                   const isSelected = selected && opt.idx === 0;
                   return (
                     <div
@@ -235,11 +259,9 @@ export default function LogoWebsiteDemo() {
                     >
                       {clicking && opt.idx === 0 && <ClickRipple />}
                       <div className="overflow-hidden" style={{ aspectRatio: "16/9" }}>
-                        <img src={opt.src} alt={`Website option ${opt.idx + 1}`} className="w-full h-full object-cover object-top" />
+                        <img src={opt.src} alt={`Website ${opt.idx + 1}`} className="w-full h-full object-cover object-top" />
                       </div>
-                      {isSelected && (
-                        <div className="bg-primary/10 text-primary text-center text-xs font-medium py-1">Selected</div>
-                      )}
+                      {isSelected && <div className="bg-primary/10 text-primary text-center text-xs font-medium py-1">Selected</div>}
                     </div>
                   );
                 })}
