@@ -368,7 +368,7 @@ export default function BuildAnApp() {
                 style={{ height: 52 }}
                 title={brand.name}
               >
-                <img loading="lazy" decoding="async"
+                <img loading="eager" decoding="async"
                   src={brand.logo}
                   alt={brand.name}
                   className="max-h-8 w-auto object-contain opacity-60 hover:opacity-100 transition-opacity grayscale hover:grayscale-0"
@@ -460,7 +460,7 @@ export default function BuildAnApp() {
                   className="flex-shrink-0 rounded-t-[28px] overflow-hidden shadow-xl"
                   style={{ width: 220 }}
                 >
-                  <img loading="lazy" decoding="async"
+                  <img loading="eager" decoding="async"
                     src={src}
                     alt={`App screenshot ${i + 1}`}
                     className="w-full block h-auto"
