@@ -102,7 +102,7 @@ function FadeIn({ children, className = "" }: { children: React.ReactNode; class
     return () => obs.disconnect();
   }, []);
   return (
-    <div ref={ref} className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"} ${className}`}>
+    <div ref={ref} className={`outline-none transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"} ${className}`}>
       {children}
     </div>
   );
@@ -582,7 +582,7 @@ export default function BuildAnApp() {
             {/* Photo */}
             <FadeIn className="relative">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-                <img loading="lazy" decoding="async"
+                <img loading="eager" decoding="async"
                   src={velvetTacoPhoto}
                   alt="Velvet Taco Nashville location"
                   className="w-full object-cover"
