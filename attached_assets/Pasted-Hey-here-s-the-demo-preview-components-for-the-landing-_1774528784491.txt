@@ -1,0 +1,86 @@
+Hey — here's the demo preview components for the landing page. Each tab is its own standalone file so you can place them individually wherever needed.
+
+Download: I've attached grunt-demo-components.tar.gz. Extract it and you'll get:
+
+demo-components/
+  ├── types.ts                    ← Tab types (shared)
+  ├── use-typing-placeholder.ts   ← Typing animation hook (shared)
+  ├── StudioDemo.tsx              ← "Business Idea" tab
+  ├── LogoWebsiteDemo.tsx         ← "Logo & Website" tab
+  ├── BuildAppDemo.tsx            ← "Build An App" tab
+  ├── GrowDemo.tsx                ← "More Customers" tab
+  ├── MarketResearchDemo.tsx      ← "Top Selling Products" tab
+  ├── DemoSidebar.tsx             ← Sidebar (if needed)
+  ├── DemoHeader.tsx              ← Header (if needed)
+  └── index.ts                    ← Barrel export
+GruntDemoPreview.tsx              ← Full combined version (optional)
+Each tab is independent. Import and use them individually like this:
+
+import StudioDemo from "./demo-components/StudioDemo";
+import LogoWebsiteDemo from "./demo-components/LogoWebsiteDemo";
+import BuildAppDemo from "./demo-components/BuildAppDemo";
+import GrowDemo from "./demo-components/GrowDemo";
+import MarketResearchDemo from "./demo-components/MarketResearchDemo";
+Then place them wherever on the page:
+
+<div className="h-[500px] w-full overflow-hidden rounded-xl border">
+  <StudioDemo />
+</div>
+Each one is self-contained with its own animations and demo data. No API calls, no auth, no backend. They're all fully responsive — grids stack on mobile, text scales down, everything adapts.
+
+Shared dependencies between tabs: StudioDemo, BuildAppDemo, and MarketResearchDemo all import from use-typing-placeholder.ts for their typing animations. Keep that file in the same demo-components/ folder.
+
+Setup:
+
+Extract the demo-components/ folder into your project
+Run npm install lucide-react if not already installed
+Paste these CSS variables into your global CSS inside :root:
+:root {
+  --background: 210 20% 98%;
+  --foreground: 215 25% 15%;
+  --border: 210 15% 91%;
+  --card: 210 18% 96%;
+  --card-foreground: 215 22% 18%;
+  --card-border: 210 16% 93%;
+  --sidebar: 210 16% 94%;
+  --sidebar-foreground: 215 24% 16%;
+  --sidebar-border: 210 14% 90%;
+  --sidebar-primary: 217 91% 42%;
+  --sidebar-primary-foreground: 210 40% 98%;
+  --sidebar-accent: 210 18% 88%;
+  --sidebar-accent-foreground: 215 30% 20%;
+  --sidebar-ring: 217 91% 42%;
+  --primary: 217 91% 42%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 20% 89%;
+  --secondary-foreground: 215 30% 18%;
+  --muted: 210 18% 90%;
+  --muted-foreground: 215 15% 35%;
+  --accent: 210 16% 91%;
+  --accent-foreground: 215 28% 16%;
+  --input: 210 20% 75%;
+  --ring: 217 91% 42%;
+  --radius: .5rem;
+  --font-sans: Inter, sans-serif;
+}
+Add these Tailwind color mappings to tailwind.config.ts under theme.extend.colors:
+background: "hsl(var(--background) / <alpha-value>)",
+foreground: "hsl(var(--foreground) / <alpha-value>)",
+border: "hsl(var(--border) / <alpha-value>)",
+card: { DEFAULT: "hsl(var(--card) / <alpha-value>)", foreground: "hsl(var(--card-foreground) / <alpha-value>)" },
+primary: { DEFAULT: "hsl(var(--primary) / <alpha-value>)", foreground: "hsl(var(--primary-foreground) / <alpha-value>)" },
+muted: { DEFAULT: "hsl(var(--muted) / <alpha-value>)", foreground: "hsl(var(--muted-foreground) / <alpha-value>)" },
+accent: { DEFAULT: "hsl(var(--accent) / <alpha-value>)", foreground: "hsl(var(--accent-foreground) / <alpha-value>)" },
+ring: "hsl(var(--ring) / <alpha-value>)",
+sidebar: { DEFAULT: "hsl(var(--sidebar) / <alpha-value>)", foreground: "hsl(var(--sidebar-foreground) / <alpha-value>)", border: "hsl(var(--sidebar-border) / <alpha-value>)" },
+"sidebar-accent": { DEFAULT: "hsl(var(--sidebar-accent) / <alpha-value>)", foreground: "hsl(var(--sidebar-accent-foreground) / <alpha-value>)" },
+Quick reference — which component goes where:
+
+Landing page section	Component to use
+"Start a business"	<StudioDemo />
+"Brand & website"	<LogoWebsiteDemo />
+"Build an app"	<BuildAppDemo />
+"Get more customers"	<GrowDemo />
+"Find products to sell"	<MarketResearchDemo />
+Each one just needs a container with a fixed height. They fill 100% width and height of their parent.
+

@@ -1,3 +1,8 @@
+import StudioDemo from "@/components/demo-components/StudioDemo";
+import LogoWebsiteDemo from "@/components/demo-components/LogoWebsiteDemo";
+import BuildAppDemo from "@/components/demo-components/BuildAppDemo";
+import GrowDemo from "@/components/demo-components/GrowDemo";
+import MarketResearchDemo from "@/components/demo-components/MarketResearchDemo";
 import { useSEO } from "@/hooks/use-seo";
 import frankBodyHero from "@assets/Google_Chrome_2026-03-25_14.23.45_1774441536549.png";
 import frankBodyProducts from "@assets/image_1774441685921.png";
@@ -17,6 +22,14 @@ import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, S
 import { SiShopify, SiWoo, SiMagento, SiBigcommerce, SiSquarespace, SiWordpress, SiWhatsapp, SiMeta, SiInstagram, SiFacebook, SiTiktok, SiGoogle } from "react-icons/si";
 import { useState, useEffect, useRef } from "react";
 
+const DEMO_COMPONENTS: Record<string, () => JSX.Element> = {
+  "business-idea": StudioDemo,
+  "logo-website": LogoWebsiteDemo,
+  "ai-chat": BuildAppDemo,
+  "more-customers": GrowDemo,
+  "top-products": MarketResearchDemo,
+};
+
 function HeroDashboardMockup() {
   const [activeTab, setActiveTab] = useState("business-idea");
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -29,13 +42,7 @@ function HeroDashboardMockup() {
     { id: "top-products", label: "Top Selling Products" },
   ];
 
-  const tabUrls: Record<string, string> = {
-    "business-idea": "https://app.getgrunt.co/studio",
-    "logo-website": "https://app.getgrunt.co/studio",
-    "ai-chat": "https://app.getgrunt.co/build-app",
-    "more-customers": "https://app.getgrunt.co/grow",
-    "top-products": "https://app.getgrunt.co/research",
-  };
+  const ActiveDemo = DEMO_COMPONENTS[activeTab];
 
   return (
     <div className="rounded-t-2xl shadow-[0_8px_60px_rgba(0,0,0,0.15)] border border-gray-200 bg-white overflow-hidden">
@@ -96,22 +103,10 @@ function HeroDashboardMockup() {
         </div>
       </div>
 
-      {/* Tab content — live iframe, scaled down to show full app layout */}
-      <div style={{ position: 'relative', overflow: 'hidden', height: '440px' }}>
-        <div style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '1280px',
-          height: '700px',
-          transform: 'scale(0.7)',
-          transformOrigin: 'top left',
-        }}>
-          <iframe
-            src={tabUrls[activeTab]}
-            title="Grunt App Preview"
-            style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
-          />
+      {/* Tab content — real demo components */}
+      <div style={{ height: '440px', overflow: 'hidden' }} key={activeTab}>
+        <div style={{ height: '100%', overflowY: 'auto' }}>
+          <ActiveDemo />
         </div>
       </div>
     </div>
