@@ -177,41 +177,50 @@ function RearrangingBrowser({ store, progress }: { store: typeof STORES[0]; prog
           <div className="w-3/4 h-3 bg-gray-800 rounded mb-1.5" />
           <div className="w-1/2 h-2 bg-gray-200 rounded mb-2" />
 
-          {/* Price + desc + cart — shifts DOWN by ~52px when reviews swap above */}
-          <div
-            className="transition-transform duration-1000 ease-in-out mb-1.5"
-            style={{ transform: reviewsLifted ? "translateY(52px)" : "translateY(0)" }}
-          >
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-sm font-bold text-gray-900">{store.price}</span>
-              <div className="w-10 h-2 bg-gray-200 rounded" />
-            </div>
-            <div className="space-y-1 mb-1">
-              <div className="w-full h-1.5 bg-gray-100 rounded" />
-              <div className="w-5/6 h-1.5 bg-gray-100 rounded" />
-            </div>
-            <div className="flex gap-1.5">
-              <div className="flex-1 h-6 bg-gray-900 rounded-lg flex items-center justify-center">
-                <span className="text-white text-[9px] font-semibold">Add to Cart</span>
+          {/* Swap container — absolute positioning for a full, clean swap */}
+          <div className="relative" style={{ height: "110px" }}>
+            {/* Customer Reviews — starts below, flies UP to top (top: 0) */}
+            <div
+              className="absolute inset-x-0"
+              style={{
+                top: reviewsLifted ? 0 : 62,
+                transition: "top 550ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+              }}
+            >
+              <p className="text-[8px] font-semibold text-gray-400 tracking-widest uppercase mb-0.5">Customer Reviews</p>
+              <div className="flex gap-0.5 mb-0.5">
+                {[...Array(5)].map((_, i) => <span key={i} className="text-[10px] text-amber-400">★</span>)}
               </div>
-              <div className="w-6 h-6 border border-gray-200 rounded-lg flex items-center justify-center text-gray-400 text-[9px]">♡</div>
+              <div className="w-full h-1.5 bg-gray-100 rounded mb-0.5" />
+              <div className="flex gap-0.5 mb-0.5">
+                {[...Array(5)].map((_, i) => <span key={i} className="text-[10px] text-amber-400">★</span>)}
+              </div>
+              <div className="w-4/5 h-1.5 bg-gray-100 rounded" />
             </div>
-          </div>
 
-          {/* Customer Reviews — slides UP by ~52px to land above price */}
-          <div
-            className="transition-transform duration-1000 ease-in-out"
-            style={{ transform: reviewsLifted ? "translateY(-52px)" : "translateY(0)" }}
-          >
-            <p className="text-[8px] font-semibold text-gray-400 tracking-widest uppercase mb-0.5">Customer Reviews</p>
-            <div className="flex gap-0.5 mb-0.5">
-              {[...Array(5)].map((_, i) => <span key={i} className="text-[10px] text-amber-400">★</span>)}
+            {/* Price + desc + cart — starts at top, drops DOWN to bottom (top: 48) */}
+            <div
+              className="absolute inset-x-0"
+              style={{
+                top: reviewsLifted ? 48 : 0,
+                transition: "top 550ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+              }}
+            >
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-sm font-bold text-gray-900">{store.price}</span>
+                <div className="w-10 h-2 bg-gray-200 rounded" />
+              </div>
+              <div className="space-y-1 mb-1">
+                <div className="w-full h-1.5 bg-gray-100 rounded" />
+                <div className="w-5/6 h-1.5 bg-gray-100 rounded" />
+              </div>
+              <div className="flex gap-1.5">
+                <div className="flex-1 h-6 bg-gray-900 rounded-lg flex items-center justify-center">
+                  <span className="text-white text-[9px] font-semibold">Add to Cart</span>
+                </div>
+                <div className="w-6 h-6 border border-gray-200 rounded-lg flex items-center justify-center text-gray-400 text-[9px]">♡</div>
+              </div>
             </div>
-            <div className="w-full h-1.5 bg-gray-100 rounded mb-0.5" />
-            <div className="flex gap-0.5 mb-0.5">
-              {[...Array(5)].map((_, i) => <span key={i} className="text-[10px] text-amber-400">★</span>)}
-            </div>
-            <div className="w-4/5 h-1.5 bg-gray-100 rounded" />
           </div>
 
           {/* cursor */}
