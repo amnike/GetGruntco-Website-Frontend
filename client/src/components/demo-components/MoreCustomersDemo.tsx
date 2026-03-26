@@ -97,10 +97,6 @@ function SessionBrowser({ store, scrollOffset = 0 }: { store: typeof STORES[0]; 
         <div className="flex-1 mx-3 bg-white border border-gray-200 rounded-md px-2 py-0.5 text-[10px] text-gray-500 text-center truncate">
           {store.url}
         </div>
-        <div className="flex items-center gap-1 text-[10px] font-semibold text-red-500">
-          <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-          REC
-        </div>
       </div>
 
       {/* product wireframe — content scrolls slowly via translateY */}
@@ -174,10 +170,6 @@ function RearrangingBrowser({ store, progress }: { store: typeof STORES[0]; prog
         </div>
         <div className="flex-1 mx-3 bg-white border border-gray-200 rounded-md px-2 py-0.5 text-[10px] text-gray-500 text-center truncate">
           {store.url}
-        </div>
-        <div className="flex items-center gap-1 text-[10px] font-semibold text-red-500">
-          <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-          REC
         </div>
       </div>
 
