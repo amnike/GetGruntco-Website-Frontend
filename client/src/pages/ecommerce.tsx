@@ -6,6 +6,7 @@ import MarketResearchDemo from "@/components/demo-components/MarketResearchDemo"
 import { useSEO } from "@/hooks/use-seo";
 import frankBodyHero from "@assets/Google_Chrome_2026-03-25_14.23.45_1774441536549.png";
 import frankBodyProducts from "@assets/image_1774441685921.png";
+import frankBodyLogo from "@assets/frank-body-logo-black-cmyk_1771389838353.png";
 import appLogo1 from "@assets/Tazikis_Logo-Blue_1774436706234.png";
 import appLogo2 from "@assets/image_1774437601572.png";
 import appLogo3 from "@assets/45066honeygrow-wordmark_black_R_1774437134740.png";
@@ -725,13 +726,14 @@ function AccessControlMockups() {
 }
 
 const HOME_BRANDS = [
-  { logo: appLogo1, name: "Tazikis",         problem: "No digital loyalty system — regulars weren't coming back.",       result: "Branded app launched in 90 min. Repeat visits up 40% in 60 days." },
-  { logo: appLogo2, name: "B.Good",           problem: "High drop-off at checkout — customers were leaving mid-order.",    result: "AI sales chat added. Checkout completion up 28%." },
-  { logo: appLogo3, name: "Honeygrow",        problem: "New menu items weren't reaching existing customers.",              result: "WhatsApp campaign sent to 4,200 customers. 3× in-store traffic that week." },
-  { logo: appLogo4, name: "Tender Greens",    problem: "Long wait times during peak hours were turning customers away.",  result: "App-based pre-ordering cut average wait time by 22 minutes." },
-  { logo: appLogo5, name: "Protein Bar",      problem: "New city launch — didn't know which neighborhoods to target.",    result: "Market research identified top 3 zip codes. First location profitable in month 2." },
-  { logo: appLogo6, name: "Velvet Taco",      problem: "Nashville drive-thru line was turning people away at the door.",  result: "Mobile ordering app reduced avg wait from 18 min to 4 min." },
-  { logo: appLogo7, name: "Mellow Mushroom",  problem: "Low review count in new markets was killing Google rankings.",    result: "Automated post-visit messages doubled Google reviews in 30 days." },
+  { logo: frankBodyLogo, name: "Frank Body",     problem: "145 visitors browsing every week — zero adding to cart. 73% said they couldn't find the right product.",  result: "Grunt added 'Shop By Concern' nav. +23% revenue per visit. +18% add-to-cart rate. No developer needed." },
+  { logo: appLogo1,      name: "Tazikis",         problem: "No digital loyalty system — regulars weren't coming back.",       result: "Branded app launched in 90 min. Repeat visits up 40% in 60 days." },
+  { logo: appLogo2,      name: "B.Good",           problem: "High drop-off at checkout — customers were leaving mid-order.",    result: "AI sales chat added. Checkout completion up 28%." },
+  { logo: appLogo3,      name: "Honeygrow",        problem: "New menu items weren't reaching existing customers.",              result: "WhatsApp campaign sent to 4,200 customers. 3× in-store traffic that week." },
+  { logo: appLogo4,      name: "Tender Greens",    problem: "Long wait times during peak hours were turning customers away.",  result: "App-based pre-ordering cut average wait time by 22 minutes." },
+  { logo: appLogo5,      name: "Protein Bar",      problem: "New city launch — didn't know which neighborhoods to target.",    result: "Market research identified top 3 zip codes. First location profitable in month 2." },
+  { logo: appLogo6,      name: "Velvet Taco",      problem: "Nashville drive-thru line was turning people away at the door.",  result: "Mobile ordering app reduced avg wait from 18 min to 4 min." },
+  { logo: appLogo7,      name: "Mellow Mushroom",  problem: "Low review count in new markets was killing Google rankings.",    result: "Automated post-visit messages doubled Google reviews in 30 days." },
 ];
 
 export default function Ecommerce() {
