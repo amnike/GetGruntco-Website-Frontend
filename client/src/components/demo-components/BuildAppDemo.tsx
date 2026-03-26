@@ -1,5 +1,5 @@
 import { useState, useEffect, type ReactNode } from "react";
-import { Zap, ArrowRight, Star, Coffee, CheckCircle2, Clock, Users, MapPin, Dumbbell, Plus, Minus } from "lucide-react";
+import { Zap, ArrowRight, Star } from "lucide-react";
 import { SiAppstore, SiGoogleplay } from "react-icons/si";
 
 /* ─── prompts ─────────────────────────────────────────────── */
@@ -11,195 +11,210 @@ const PROMPTS = [
 ];
 
 /* ─── app screens ─────────────────────────────────────────── */
+
+function BottomNav({ tabs, active, dark }: { tabs: { icon: string; label: string }[]; active: number; dark?: boolean }) {
+  return (
+    <div className={`flex border-t ${dark ? "border-white/10 bg-[#111]" : "border-gray-100 bg-white"}`}>
+      {tabs.map((t, i) => (
+        <div key={t.label} className="flex-1 flex flex-col items-center py-1.5 gap-0.5">
+          <span className={`text-base leading-none ${i === active ? (dark ? "opacity-100" : "opacity-100") : "opacity-30"}`}>{t.icon}</span>
+          <span className={`text-[7px] font-medium ${i === active ? (dark ? "text-amber-400" : "text-gray-900") : (dark ? "text-white/30" : "text-gray-400")}`}>{t.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function CoffeeAppScreen() {
   return (
-    <div className="flex flex-col h-full bg-[#1a0a00] text-white">
-      <div className="bg-gradient-to-b from-amber-500 to-orange-600 px-4 pt-4 pb-6">
-        <div className="flex justify-between items-center mb-4">
-          <div>
-            <p className="text-[10px] text-amber-200">Good morning ☀️</p>
-            <p className="text-sm font-bold">Sarah</p>
-          </div>
-          <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">
-            <Coffee className="w-4 h-4" />
-          </div>
-        </div>
-        <div className="bg-white/15 rounded-2xl p-3">
-          <div className="flex justify-between items-center mb-2">
-            <p className="text-[10px] font-semibold text-amber-100">Your Stamps</p>
-            <p className="text-[10px] text-amber-200">8/10 ☕</p>
-          </div>
-          <div className="grid grid-cols-5 gap-1.5">
-            {Array.from({ length: 10 }).map((_, i) => (
-              <div key={i} className={`aspect-square rounded-full border-2 flex items-center justify-center text-[9px] ${i < 8 ? "bg-white border-white text-amber-600" : "border-white/40 text-white/30"}`}>
-                {i < 8 ? "☕" : "○"}
-              </div>
-            ))}
-          </div>
-          <p className="text-[9px] text-amber-200 mt-2 text-center">2 more for a free drink!</p>
+    <div className="flex flex-col h-full bg-[#111] text-white">
+      {/* Header */}
+      <div className="px-4 pt-3 pb-4">
+        <p className="text-[9px] text-white/50 mb-0.5">Good morning ☀️</p>
+        <p className="text-base font-bold leading-tight">Sarah</p>
+        <div className="flex gap-3 mt-1.5">
+          <span className="text-[9px] text-white/50 border-b border-white/20 pb-0.5">Profile</span>
+          <span className="text-[9px] text-white/50 border-b border-white/20 pb-0.5">Inbox</span>
         </div>
       </div>
-      <div className="flex-1 px-3 pt-3 space-y-2">
-        <p className="text-[10px] font-semibold text-amber-400">Your Rewards</p>
-        {[{ name: "Free Latte", pts: 100, icon: "☕" }, { name: "Pastry", pts: 60, icon: "🥐" }].map((r) => (
-          <div key={r.name} className="flex items-center gap-2 bg-white/5 rounded-xl px-3 py-2">
-            <span className="text-lg">{r.icon}</span>
-            <div className="flex-1">
-              <p className="text-[10px] font-medium">{r.name}</p>
-              <p className="text-[9px] text-white/50">{r.pts} pts</p>
-            </div>
-            <div className="flex items-center gap-0.5 text-amber-400">
-              <Star className="w-2.5 h-2.5 fill-amber-400" />
-              <p className="text-[9px] font-bold">{r.pts}</p>
-            </div>
+      {/* Rewards section */}
+      <div className="mx-3 rounded-2xl bg-[#1c1c1e] border border-white/10 p-3 space-y-2">
+        <p className="text-[8px] font-bold tracking-widest text-white/40 uppercase">MelloRoast Rewards™</p>
+        <p className="text-[11px] font-bold text-amber-400">Gold Member</p>
+        <div>
+          <div className="flex items-baseline gap-1">
+            <p className="text-2xl font-black">342</p>
+            <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+            <p className="text-[10px] text-white/60 ml-1">→ 2 free drinks</p>
           </div>
-        ))}
-        <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl px-3 py-2 flex items-center justify-between">
-          <p className="text-[10px] text-amber-400 font-semibold">Total Points</p>
-          <p className="text-sm font-bold text-amber-400">340 ⭐</p>
+          <div className="mt-2 h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div className="h-full w-[57%] rounded-full bg-gradient-to-r from-amber-400 to-orange-500" />
+          </div>
+          <div className="flex justify-between mt-1">
+            <p className="text-[8px] text-white/40">342 / 600 ★</p>
+            <p className="text-[8px] text-amber-400">258 more to Platinum</p>
+          </div>
+        </div>
+        <div className="flex gap-2">
+          <button className="border border-white/20 rounded-full px-3 py-1 text-[9px] font-medium">Reward ★</button>
+          <button className="border border-white/20 rounded-full px-3 py-1 text-[9px] font-medium">Member benefits</button>
         </div>
       </div>
+      {/* Pay card */}
+      <div className="mx-3 mt-2 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 p-3 flex items-center justify-between">
+        <div>
+          <p className="text-[8px] text-amber-100 font-medium">App balance</p>
+          <p className="text-base font-black">$24.50</p>
+        </div>
+        <button className="bg-white/20 text-white border border-white/30 rounded-xl px-3 py-1.5 text-[9px] font-bold">Pay in store</button>
+      </div>
+      <div className="flex-1" />
+      <BottomNav dark tabs={[{ icon: "🏠", label: "Home" }, { icon: "💳", label: "Pay" }, { icon: "☕", label: "Order" }, { icon: "🎁", label: "Gift" }, { icon: "🏪", label: "Stores" }]} active={0} />
     </div>
   );
 }
 
 function BakeryAppScreen() {
-  const [qty, setQty] = useState(1);
   return (
-    <div className="flex flex-col h-full bg-[#fff8f8]">
-      <div className="bg-gradient-to-b from-pink-500 to-rose-600 px-4 pt-4 pb-6 text-white">
-        <p className="text-[9px] text-pink-200 mb-0.5">🎂 Custom Orders</p>
-        <p className="text-sm font-bold">Design Your Cake</p>
-      </div>
-      <div className="flex-1 px-3 pt-3 -mt-2 space-y-2">
-        <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-3 space-y-2">
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-pink-50 flex items-center justify-center text-xl">🎂</div>
-            <div>
-              <p className="text-[10px] font-bold text-foreground">Birthday Cake</p>
-              <p className="text-[9px] text-muted-foreground">Custom design · 8" round</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-3 gap-1">
-            {["Chocolate", "Vanilla", "Red Velvet"].map((f, i) => (
-              <div key={f} className={`rounded-lg py-1.5 text-center text-[8px] font-medium border ${i === 0 ? "bg-pink-500 text-white border-pink-500" : "bg-white text-muted-foreground border-border"}`}>{f}</div>
-            ))}
-          </div>
-          <div className="flex items-center justify-between">
-            <p className="text-[9px] text-muted-foreground">Qty</p>
-            <div className="flex items-center gap-2">
-              <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-5 h-5 rounded-full bg-pink-100 flex items-center justify-center">
-                <Minus className="w-2.5 h-2.5 text-pink-600" />
-              </button>
-              <span className="text-[10px] font-bold w-3 text-center">{qty}</span>
-              <button onClick={() => setQty(qty + 1)} className="w-5 h-5 rounded-full bg-pink-100 flex items-center justify-center">
-                <Plus className="w-2.5 h-2.5 text-pink-600" />
-              </button>
-            </div>
-          </div>
+    <div className="flex flex-col h-full bg-white">
+      {/* Header */}
+      <div className="px-4 pt-3 pb-2 border-b border-gray-100">
+        <div className="flex items-center gap-2 mb-0.5">
+          <span className="text-gray-400 text-sm">←</span>
+          <p className="text-base font-bold text-gray-900">Menu</p>
         </div>
-        <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-3">
-          <p className="text-[9px] font-semibold text-muted-foreground mb-1.5">Pickup Date</p>
-          <div className="grid grid-cols-4 gap-1">
-            {["Mon", "Tue", "Wed", "Thu"].map((d, i) => (
-              <div key={d} className={`rounded-lg py-1.5 text-center text-[8px] font-medium ${i === 1 ? "bg-pink-500 text-white" : "bg-pink-50 text-muted-foreground"}`}>{d}</div>
-            ))}
-          </div>
+        <div className="flex gap-3 overflow-x-hidden">
+          {["Featured", "Cakes", "Pastries", "Cookies"].map((c, i) => (
+            <span key={c} className={`text-[9px] font-semibold pb-1 whitespace-nowrap ${i === 0 ? "text-gray-900 border-b-2 border-gray-900" : "text-gray-400"}`}>{c}</span>
+          ))}
         </div>
-        <button className="w-full bg-gradient-to-r from-pink-500 to-rose-600 text-white rounded-xl py-2.5 text-[11px] font-bold shadow-sm">
-          Place Order — $45
-        </button>
       </div>
+      {/* Product grid */}
+      <div className="flex-1 px-3 pt-2 overflow-hidden">
+        <div className="grid grid-cols-2 gap-2">
+          {[
+            { name: "Custom Cake",       price: "$45", emoji: "🎂", tag: "Popular" },
+            { name: "Butter Croissant",  price: "$4.50", emoji: "🥐", tag: "" },
+            { name: "Blueberry Muffin",  price: "$3.50", emoji: "🫐", tag: "New" },
+            { name: "Cinnamon Roll",     price: "$5.00", emoji: "🍥", tag: "" },
+          ].map((item) => (
+            <div key={item.name} className="rounded-2xl border border-gray-100 overflow-hidden bg-white shadow-sm">
+              <div className="bg-gray-50 h-16 flex items-center justify-center relative">
+                <span className="text-4xl">{item.emoji}</span>
+                {item.tag && <span className="absolute top-1.5 right-1.5 bg-gray-900 text-white text-[7px] font-bold px-1.5 py-0.5 rounded-full">{item.tag}</span>}
+              </div>
+              <div className="px-2 py-1.5">
+                <p className="text-[9px] font-semibold text-gray-900 leading-tight">{item.name}</p>
+                <p className="text-[9px] font-bold text-gray-600">{item.price}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <BottomNav tabs={[{ icon: "🏠", label: "Home" }, { icon: "🍽️", label: "Menu" }, { icon: "🛒", label: "Cart" }, { icon: "👤", label: "Account" }]} active={1} />
     </div>
   );
 }
 
 function CleaningAppScreen() {
   return (
-    <div className="flex flex-col h-full bg-[#f0fafa]">
-      <div className="bg-gradient-to-b from-teal-500 to-cyan-600 px-4 pt-4 pb-6 text-white">
-        <p className="text-[9px] text-teal-200 mb-0.5">✨ Instant Quote</p>
-        <p className="text-sm font-bold">Book a Clean</p>
+    <div className="flex flex-col h-full bg-white">
+      {/* Header */}
+      <div className="px-4 pt-3 pb-3">
+        <p className="text-[9px] text-gray-400 mb-0.5">New booking</p>
+        <p className="text-base font-bold text-gray-900">Book a Clean</p>
       </div>
-      <div className="flex-1 px-3 pt-3 -mt-2 space-y-2">
-        <div className="bg-white rounded-2xl shadow-sm border border-teal-100 p-3 space-y-2">
-          <p className="text-[9px] font-semibold text-muted-foreground">Service Type</p>
-          <div className="grid grid-cols-2 gap-1.5">
-            {[
-              { label: "Regular Clean", icon: "🧹", price: "$60", active: true },
-              { label: "Deep Clean",    icon: "✨", price: "$120", active: false },
-            ].map((s) => (
-              <div key={s.label} className={`rounded-xl p-2.5 border ${s.active ? "bg-teal-500 border-teal-500 text-white" : "bg-white border-border"}`}>
-                <p className="text-base mb-0.5">{s.icon}</p>
-                <p className={`text-[9px] font-semibold ${s.active ? "text-white" : "text-foreground"}`}>{s.label}</p>
-                <p className={`text-[9px] font-bold ${s.active ? "text-teal-100" : "text-teal-600"}`}>{s.price}</p>
+      <div className="flex-1 px-3 space-y-2 overflow-hidden">
+        {/* Services */}
+        <div className="grid grid-cols-2 gap-2">
+          {[
+            { label: "Regular Clean", icon: "🧹", price: "$60", sub: "2–3 hrs", active: true },
+            { label: "Deep Clean",    icon: "✨", price: "$120", sub: "4–5 hrs", active: false },
+          ].map((s) => (
+            <div key={s.label} className={`rounded-2xl p-3 border-2 ${s.active ? "border-gray-900 bg-gray-900 text-white" : "border-gray-100 bg-white"}`}>
+              <span className="text-2xl">{s.icon}</span>
+              <p className={`text-[9px] font-bold mt-1 ${s.active ? "text-white" : "text-gray-900"}`}>{s.label}</p>
+              <p className={`text-[10px] font-black ${s.active ? "text-white" : "text-gray-900"}`}>{s.price}</p>
+              <p className={`text-[8px] ${s.active ? "text-gray-300" : "text-gray-400"}`}>{s.sub}</p>
+            </div>
+          ))}
+        </div>
+        {/* Details */}
+        <div className="space-y-1.5">
+          {[
+            { icon: "📍", label: "Address", val: "123 Main St, Brooklyn" },
+            { icon: "📅", label: "Date & Time", val: "Tomorrow · 10:00 AM" },
+          ].map((row) => (
+            <div key={row.label} className="flex items-center gap-2.5 bg-gray-50 rounded-xl px-3 py-2.5">
+              <span className="text-sm">{row.icon}</span>
+              <div>
+                <p className="text-[8px] text-gray-400">{row.label}</p>
+                <p className="text-[10px] font-semibold text-gray-900">{row.val}</p>
               </div>
-            ))}
-          </div>
-          <div className="flex items-center gap-2 bg-teal-50 rounded-xl px-3 py-2">
-            <MapPin className="w-3 h-3 text-teal-600 flex-shrink-0" />
-            <p className="text-[9px] text-teal-800 font-medium">123 Main St, Brooklyn NY</p>
-          </div>
-          <div className="flex items-center gap-2 bg-teal-50 rounded-xl px-3 py-2">
-            <Clock className="w-3 h-3 text-teal-600 flex-shrink-0" />
-            <p className="text-[9px] text-teal-800 font-medium">Tomorrow · 10:00 AM</p>
-          </div>
+            </div>
+          ))}
         </div>
-        <div className="bg-gradient-to-r from-teal-500 to-cyan-600 rounded-2xl p-3 flex items-center justify-between">
+        {/* Quote */}
+        <div className="bg-gray-900 rounded-2xl px-4 py-3 flex items-center justify-between">
           <div>
-            <p className="text-[9px] text-teal-100">Your instant quote</p>
-            <p className="text-lg font-bold text-white">$60.00</p>
+            <p className="text-[8px] text-gray-400">Your instant quote</p>
+            <p className="text-xl font-black text-white">$60.00</p>
           </div>
-          <button className="bg-white text-teal-600 text-[10px] font-bold px-3 py-1.5 rounded-xl">Book Now</button>
+          <button className="bg-white text-gray-900 text-[10px] font-black px-4 py-2 rounded-xl">Book Now</button>
         </div>
       </div>
+      <BottomNav tabs={[{ icon: "🏠", label: "Home" }, { icon: "📋", label: "Book" }, { icon: "🕐", label: "History" }, { icon: "👤", label: "Account" }]} active={1} />
     </div>
   );
 }
 
 function GymAppScreen() {
   return (
-    <div className="flex flex-col h-full bg-[#0d0b1e] text-white">
-      <div className="bg-gradient-to-b from-violet-600 to-indigo-700 px-4 pt-4 pb-6">
-        <div className="flex justify-between items-center mb-3">
+    <div className="flex flex-col h-full bg-[#0f0f13] text-white">
+      {/* Header */}
+      <div className="px-4 pt-3 pb-3 bg-gradient-to-b from-violet-600/30 to-transparent">
+        <div className="flex justify-between items-start mb-2">
           <div>
-            <p className="text-[9px] text-violet-300">Wednesday 🔥</p>
-            <p className="text-sm font-bold">Today's Classes</p>
+            <p className="text-[9px] text-violet-300">Wednesday · 3 classes booked</p>
+            <p className="text-base font-bold">Today's Classes</p>
           </div>
-          <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">
-            <Dumbbell className="w-4 h-4" />
+          <div className="bg-violet-500/20 border border-violet-500/30 rounded-full px-2 py-0.5">
+            <p className="text-[8px] text-violet-300 font-bold">PRO</p>
           </div>
         </div>
-        <div className="bg-white/15 rounded-xl px-3 py-2 flex items-center justify-between">
-          <div className="flex items-center gap-1.5">
-            <Users className="w-3 h-3 text-violet-200" />
-            <p className="text-[9px] text-violet-200">3 classes booked this week</p>
-          </div>
-          <div className="bg-violet-400/30 rounded-full px-2 py-0.5">
-            <p className="text-[8px] text-violet-200 font-semibold">Pro Member</p>
-          </div>
+        {/* Date strip */}
+        <div className="flex gap-1">
+          {[{ d: "M", n: "12" }, { d: "T", n: "13" }, { d: "W", n: "14", active: true }, { d: "T", n: "15" }, { d: "F", n: "16" }].map((day) => (
+            <div key={day.n} className={`flex-1 rounded-xl py-1.5 flex flex-col items-center ${day.active ? "bg-violet-500" : "bg-white/5"}`}>
+              <p className={`text-[7px] ${day.active ? "text-violet-100" : "text-white/30"}`}>{day.d}</p>
+              <p className={`text-[10px] font-bold ${day.active ? "text-white" : "text-white/50"}`}>{day.n}</p>
+            </div>
+          ))}
         </div>
       </div>
-      <div className="flex-1 px-3 pt-3 space-y-2 overflow-hidden">
+      {/* Classes */}
+      <div className="flex-1 px-3 space-y-2 overflow-hidden">
         {[
-          { name: "HIIT Cardio",     time: "9:00 AM",  coach: "Mike",  spots: 3,  active: true },
-          { name: "Yoga Flow",       time: "11:30 AM", coach: "Sarah", spots: 8,  active: false },
-          { name: "Strength & Lift", time: "6:00 PM",  coach: "James", spots: 12, active: false },
+          { name: "HIIT Cardio",     time: "9:00 AM",  coach: "Mike R.",  spots: 3,  emoji: "🔥", booked: true },
+          { name: "Yoga Flow",       time: "11:30 AM", coach: "Sarah K.", spots: 8,  emoji: "🧘", booked: false },
+          { name: "Strength & Lift", time: "6:00 PM",  coach: "James T.", spots: 12, emoji: "💪", booked: false },
         ].map((cls) => (
-          <div key={cls.name} className={`rounded-xl border p-3 flex items-center gap-2.5 ${cls.active ? "border-violet-500/50 bg-violet-500/10" : "border-white/10 bg-white/5"}`}>
-            <div className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 ${cls.active ? "bg-violet-500" : "bg-white/10"}`}>
-              <Dumbbell className="w-4 h-4 text-white" />
+          <div key={cls.name} className={`rounded-2xl border p-3 flex items-center gap-3 ${cls.booked ? "border-violet-500/40 bg-violet-500/10" : "border-white/8 bg-white/4"}`}>
+            <div className={`w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0 text-xl ${cls.booked ? "bg-violet-500" : "bg-white/8"}`}>
+              {cls.emoji}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-[10px] font-bold truncate">{cls.name}</p>
-              <p className="text-[8px] text-white/50">{cls.time} · {cls.coach} · {cls.spots} spots</p>
+              <p className="text-[11px] font-bold truncate">{cls.name}</p>
+              <p className="text-[8px] text-white/40">{cls.time} · {cls.coach}</p>
+              <p className={`text-[8px] font-semibold mt-0.5 ${cls.spots <= 3 ? "text-rose-400" : "text-white/30"}`}>{cls.spots} spots left</p>
             </div>
-            <button className={`text-[8px] font-bold px-2 py-1 rounded-lg ${cls.active ? "bg-violet-500 text-white" : "bg-white/10 text-white/60"}`}>
-              {cls.active ? "Booked ✓" : "Book"}
+            <button className={`text-[9px] font-bold px-3 py-1.5 rounded-xl flex-shrink-0 ${cls.booked ? "bg-violet-500 text-white" : "bg-white/10 text-white/60"}`}>
+              {cls.booked ? "Booked ✓" : "Book"}
             </button>
           </div>
         ))}
       </div>
+      <BottomNav dark tabs={[{ icon: "🏠", label: "Home" }, { icon: "📅", label: "Classes" }, { icon: "💪", label: "My Plan" }, { icon: "👤", label: "Profile" }]} active={1} />
     </div>
   );
 }
