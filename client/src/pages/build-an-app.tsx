@@ -8,6 +8,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ArrowRight, CheckCircle2, Zap, Clock, Smartphone, Globe, ShoppingCart, MessageSquare, Star, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import velvetTacoPhoto from "@assets/image_1774438446763.png";
+import appScreenshot1 from "@assets/image_1_1774540818998.png";
+import appScreenshot2 from "@assets/image_2_1774540819000.png";
+import appScreenshot3 from "@assets/image_3_1774540819000.png";
+import appScreenshot4 from "@assets/image_4_1774540819001.png";
+import appScreenshot5 from "@assets/image_5_1774540819001.png";
 import appLogo1 from "@assets/Tazikis_Logo-Blue_1774436706234.png";
 import appLogo2 from "@assets/image_1774437601572.png";
 import appLogo3 from "@assets/45066honeygrow-wordmark_black_R_1774437134740.png";
@@ -419,6 +424,36 @@ export default function BuildAnApp() {
               <BuildAppDemo />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* App Screenshots - What You Can Build */}
+      <section className="pt-20 pb-0 px-4 sm:px-8 bg-white overflow-hidden">
+        <div className="max-w-5xl mx-auto text-center mb-12">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-4">
+            What you can build
+          </h2>
+          <p className="text-gray-500 text-lg max-w-xl mx-auto">
+            These are examples of apps businesses build with Grunt — pick one to get started.
+          </p>
+        </div>
+
+        {/* Screenshots strip — rising from bottom, bottom 25% clipped */}
+        <div className="flex items-end justify-center gap-3 sm:gap-5 overflow-x-auto">
+          {[appScreenshot1, appScreenshot2, appScreenshot3, appScreenshot4, appScreenshot5].map((src, i) => (
+            <div
+              key={i}
+              className="flex-shrink-0 rounded-t-[28px] overflow-hidden shadow-xl"
+              style={{ width: 172, height: 390 }}
+            >
+              <img
+                src={src}
+                alt={`App screenshot ${i + 1}`}
+                className="w-full h-auto object-top block"
+                style={{ objectPosition: "top", height: 520 }}
+              />
+            </div>
+          ))}
         </div>
       </section>
 
