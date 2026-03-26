@@ -428,12 +428,12 @@ export default function BuildAnApp() {
       </section>
 
       {/* App Screenshots - What You Can Build */}
-      <section className="pt-20 pb-0 px-4 sm:px-8 bg-[#111111] overflow-hidden">
+      <section className="pt-20 pb-0 px-4 sm:px-8 bg-[#f8f6f1] overflow-hidden">
         <div className="max-w-5xl mx-auto text-center mb-12">
-          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-white mb-4">
+          <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-4">
             What you can build
           </h2>
-          <p className="text-white/60 text-lg max-w-xl mx-auto">
+          <p className="text-gray-500 text-lg max-w-xl mx-auto">
             These are examples of apps businesses build with Grunt — pick one to get started.
           </p>
         </div>
@@ -458,7 +458,7 @@ export default function BuildAnApp() {
       </section>
 
       {/* What You Can Build */}
-      <section className="py-16 sm:py-24 px-4 sm:px-8 bg-[#f8f6f1]">
+      <section className="py-16 sm:py-24 px-4 sm:px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Ideas to get started</p>
