@@ -35,7 +35,7 @@ export default function StudioDemo() {
   }, []);
 
   return (
-    <div className="bg-background h-full overflow-y-auto">
+    <div className="bg-background h-full overflow-hidden">
       <div className="mx-auto max-w-5xl px-4 py-6 sm:py-8 space-y-5 sm:space-y-7">
         <div className="flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-muted-foreground" />

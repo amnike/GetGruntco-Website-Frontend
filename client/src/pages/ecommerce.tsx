@@ -103,11 +103,9 @@ function HeroDashboardMockup() {
         </div>
       </div>
 
-      {/* Tab content — real demo components */}
+      {/* Tab content — real demo components, no scroll */}
       <div style={{ height: '440px', overflow: 'hidden' }} key={activeTab}>
-        <div style={{ height: '100%', overflowY: 'auto' }}>
-          <ActiveDemo />
-        </div>
+        <ActiveDemo />
       </div>
     </div>
   );

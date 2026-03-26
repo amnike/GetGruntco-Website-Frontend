@@ -19,7 +19,7 @@ export default function BuildAppDemo() {
   ], 40);
 
   return (
-    <div className="bg-background min-h-full overflow-y-auto">
+    <div className="bg-background h-full overflow-hidden">
       <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12 space-y-10 sm:space-y-16">
         <div className="text-center space-y-3 sm:space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs sm:text-sm font-medium">

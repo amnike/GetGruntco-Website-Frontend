@@ -14,7 +14,7 @@ export default function LogoWebsiteDemo() {
   }, [step, cycle]);
 
   return (
-    <div className="flex flex-col h-full overflow-auto p-4 sm:p-6 md:p-10">
+    <div className="flex flex-col h-full overflow-hidden p-4 sm:p-6 md:p-10">
       <div className="max-w-lg mx-auto w-full flex flex-col gap-4 sm:gap-6">
         <div className="text-center">
           <h1 className="text-lg sm:text-xl font-bold tracking-tight">Cacáo Noir</h1>

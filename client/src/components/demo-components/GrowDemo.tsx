@@ -24,7 +24,7 @@ export default function GrowDemo() {
   }, [activeIdx, cycle]);
 
   return (
-    <div className="flex flex-col h-full overflow-auto p-4 sm:p-6 md:p-10">
+    <div className="flex flex-col h-full overflow-hidden p-4 sm:p-6 md:p-10">
       <div className="max-w-4xl mx-auto w-full flex flex-col gap-5 sm:gap-8">
         <div>
           <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-1">Grunt</p>
