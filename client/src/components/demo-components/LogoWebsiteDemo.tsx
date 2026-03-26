@@ -1,89 +1,153 @@
 import { useState, useEffect } from "react";
+import { useTypingPlaceholder } from "./use-typing-placeholder";
+import { ArrowRight } from "lucide-react";
+import logo1 from "@assets/image_1774530143044.png";
+import logo2 from "@assets/image_1774530179454.png";
+import site1 from "@assets/image_1774530271320.png";
+import site2 from "@assets/image_1774530415639.png";
+
+const COLOR_PALETTES = [
+  { id: 1, colors: ["#4B0082", "#5B2D8E", "#FF00FF", "#E91E90"] },
+  { id: 2, colors: ["#E83428", "#000000", "#F6A43A", "#4F8CC3"] },
+];
+
+const STEP_LABELS = [
+  "Tell us what you need",
+  "Choose your brand colors",
+  "Choose your logo",
+  "Choose your website design",
+];
+
+const TIMINGS = [3500, 2500, 2500, 4000];
 
 export default function LogoWebsiteDemo() {
+  const typingPlaceholder = useTypingPlaceholder([
+    "A pizza restaurant with a funky, bold vibe",
+    "A premium skincare brand — clean and minimal",
+    "A local coffee shop with a cozy, warm feel",
+  ], 45);
+
   const [step, setStep] = useState(0);
   const [cycle, setCycle] = useState(0);
 
   useEffect(() => {
-    const timings = [2500, 2500, 2500, 4000];
     const t = setTimeout(() => {
       if (step < 3) setStep((s) => s + 1);
       else { setStep(0); setCycle((c) => c + 1); }
-    }, timings[step]);
+    }, TIMINGS[step]);
     return () => clearTimeout(t);
   }, [step, cycle]);
 
   return (
-    <div className="flex flex-col h-full overflow-hidden p-4 sm:p-6 md:p-10">
-      <div className="max-w-lg mx-auto w-full flex flex-col gap-4 sm:gap-6">
-        <div className="text-center">
-          <h1 className="text-lg sm:text-xl font-bold tracking-tight">Cacáo Noir</h1>
-          <p className="text-muted-foreground mt-1 text-sm">
-            {["Pick your brand name", "Confirm your colors", "Choose your logo", "Your website is ready"][step]}
-          </p>
-        </div>
+    <div className="flex flex-col h-full overflow-hidden p-4 sm:p-6">
+      <div className="max-w-lg mx-auto w-full flex flex-col gap-4">
+        {/* Progress */}
         <div className="flex gap-1">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className={`flex-1 h-1 rounded-full transition-all duration-500 ${i <= step ? "bg-primary" : "bg-muted"}`} />
           ))}
         </div>
-        <div className="rounded-xl border border-border bg-background p-4 sm:p-5 animate-in fade-in duration-300" key={`${step}-${cycle}`}>
+
+        <p className="text-xs font-medium text-muted-foreground">{STEP_LABELS[step]}</p>
+
+        <div className="rounded-xl border border-border bg-background p-4 animate-in fade-in duration-300" key={`${step}-${cycle}`}>
+
+          {/* Step 0: typing prompt */}
           {step === 0 && (
-            <div className="space-y-2">
-              <p className="text-sm text-muted-foreground mb-3">Choose a name for your brand</p>
-              {[
-                { n: "Cacáo Noir", d: "Dark, sophisticated, artisan", sel: true },
-                { n: "Truffle & Co", d: "Premium, crafted, luxurious", sel: false },
-                { n: "Velvet Bean", d: "Smooth, natural, elegant", sel: false },
-              ].map((opt) => (
-                <div key={opt.n} className={`rounded-lg p-3 border transition-all ${opt.sel ? "border-primary bg-primary/5 ring-2 ring-primary/20" : "border-border"}`}>
-                  <p className="text-sm font-semibold">{opt.n}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">{opt.d}</p>
+            <div className="space-y-3">
+              <p className="text-sm text-muted-foreground">Describe what you need in one sentence</p>
+              <div className="flex items-center gap-2 rounded-lg border bg-muted/30 px-3 py-2.5 border-border">
+                <div className="flex-1 text-sm text-foreground/70 truncate">
+                  {typingPlaceholder}
+                  <span className="inline-block w-[2px] h-[1.1em] bg-foreground/30 ml-0.5 align-text-bottom animate-pulse" />
                 </div>
-              ))}
+              </div>
+              <div className="flex justify-end">
+                <button className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground text-sm font-medium px-4 py-2 rounded-lg">
+                  Build it <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           )}
+
+          {/* Step 1: brand colors */}
           {step === 1 && (
-            <div>
-              <p className="text-sm text-muted-foreground mb-3">Your brand colors</p>
-              <div className="flex gap-2 mt-3">
-                {["#3d2b1f", "#c8956c", "#f5e6d3", "#1a1a1a", "#ffffff"].map((c) => (
-                  <div key={c} className={`w-9 h-9 sm:w-11 sm:h-11 rounded-lg border ${c === "#ffffff" ? "border-border" : "border-black/5"}`} style={{ backgroundColor: c }} />
-                ))}
-              </div>
-              <div className="mt-4">
-                <h4 className="text-sm font-semibold">Warm & Luxurious</h4>
-                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">Rich cocoa tones with golden accents — communicates premium craftsmanship</p>
-              </div>
-            </div>
-          )}
-          {step === 2 && (
-            <div>
-              <p className="text-sm text-muted-foreground mb-3">Choose your logo</p>
-              <div className="grid grid-cols-2 gap-2 sm:gap-3 mt-3">
-                {[
-                  { bg: "#3d2b1f", c: "#c8956c", sel: true },
-                  { bg: "#f5e6d3", c: "#3d2b1f", sel: false },
-                  { bg: "#1a1a1a", c: "#c8956c", sel: false },
-                  { bg: "#c8956c", c: "#fff", sel: false },
-                ].map((l, i) => (
-                  <div key={i} className={`aspect-square rounded-xl flex items-center justify-center text-2xl sm:text-3xl font-extrabold transition-all ${l.sel ? "ring-2 ring-primary ring-offset-2" : "border border-border"}`} style={{ backgroundColor: l.bg, color: l.c }}>
-                    CN
+            <div className="space-y-3">
+              <p className="text-sm text-muted-foreground">Pick a color palette for your brand</p>
+              <div className="space-y-2">
+                {COLOR_PALETTES.map((palette) => (
+                  <div
+                    key={palette.id}
+                    className={`flex items-center gap-3 rounded-lg p-3 border transition-all cursor-pointer ${
+                      palette.id === 1
+                        ? "border-primary bg-primary/5 ring-2 ring-primary/20"
+                        : "border-border"
+                    }`}
+                  >
+                    <div className="flex gap-1.5">
+                      {palette.colors.map((c) => (
+                        <div key={c} className="w-7 h-7 rounded-md border border-black/10 flex-shrink-0" style={{ backgroundColor: c }} />
+                      ))}
+                    </div>
+                    {palette.id === 1 && (
+                      <span className="ml-auto text-xs font-medium text-primary">Selected</span>
+                    )}
                   </div>
                 ))}
               </div>
             </div>
           )}
-          {step === 3 && (
-            <div>
-              <p className="text-sm text-muted-foreground mb-3">Your website is ready</p>
-              <div className="h-36 sm:h-44 rounded-xl flex flex-col items-center justify-center gap-2 px-4" style={{ background: "linear-gradient(135deg,#3d2b1f,#5c3d2e)" }}>
-                <h2 className="text-lg sm:text-xl font-bold text-white drop-shadow-md">Cacáo Noir</h2>
-                <p className="text-[11px] sm:text-xs text-white/80 text-center">Artisan chocolate, crafted for moments worth savoring</p>
+
+          {/* Step 2: logo selection */}
+          {step === 2 && (
+            <div className="space-y-3">
+              <p className="text-sm text-muted-foreground">Choose your logo</p>
+              <div className="grid grid-cols-2 gap-3">
+                {[
+                  { src: logo1, selected: true },
+                  { src: logo2, selected: false },
+                ].map((opt, i) => (
+                  <div
+                    key={i}
+                    className={`rounded-xl overflow-hidden border transition-all cursor-pointer ${
+                      opt.selected ? "ring-2 ring-primary border-primary" : "border-border"
+                    }`}
+                  >
+                    <div className="bg-white flex items-center justify-center p-3" style={{ aspectRatio: "4/3" }}>
+                      <img src={opt.src} alt={`Logo option ${i + 1}`} className="max-h-full max-w-full object-contain" />
+                    </div>
+                    {opt.selected && (
+                      <div className="bg-primary/10 text-primary text-center text-xs font-medium py-1">Selected</div>
+                    )}
+                  </div>
+                ))}
               </div>
-              <div className="flex gap-2 mt-3 justify-center">
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground">cacaonoir.com</span>
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-medium">Live</span>
+            </div>
+          )}
+
+          {/* Step 3: website selection */}
+          {step === 3 && (
+            <div className="space-y-3">
+              <p className="text-sm text-muted-foreground">Choose your website design</p>
+              <div className="grid grid-cols-2 gap-3">
+                {[
+                  { src: site1, selected: true },
+                  { src: site2, selected: false },
+                ].map((opt, i) => (
+                  <div
+                    key={i}
+                    className={`rounded-xl overflow-hidden border transition-all cursor-pointer ${
+                      opt.selected ? "ring-2 ring-primary border-primary" : "border-border"
+                    }`}
+                  >
+                    <div className="overflow-hidden" style={{ aspectRatio: "16/9" }}>
+                      <img src={opt.src} alt={`Website option ${i + 1}`} className="w-full h-full object-cover object-top" />
+                    </div>
+                    {opt.selected && (
+                      <div className="bg-primary/10 text-primary text-center text-xs font-medium py-1">Selected</div>
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
           )}
