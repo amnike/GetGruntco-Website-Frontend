@@ -12,209 +12,314 @@ const PROMPTS = [
 
 /* ─── app screens ─────────────────────────────────────────── */
 
-function BottomNav({ tabs, active, dark }: { tabs: { icon: string; label: string }[]; active: number; dark?: boolean }) {
-  return (
-    <div className={`flex border-t ${dark ? "border-white/10 bg-[#111]" : "border-gray-100 bg-white"}`}>
-      {tabs.map((t, i) => (
-        <div key={t.label} className="flex-1 flex flex-col items-center py-1.5 gap-0.5">
-          <span className={`text-base leading-none ${i === active ? (dark ? "opacity-100" : "opacity-100") : "opacity-30"}`}>{t.icon}</span>
-          <span className={`text-[7px] font-medium ${i === active ? (dark ? "text-amber-400" : "text-gray-900") : (dark ? "text-white/30" : "text-gray-400")}`}>{t.label}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
+/* Starbucks-inspired coffee loyalty app */
 function CoffeeAppScreen() {
+  const DOTS = [0, 16, 40, 60, 100]; /* % positions for 25 / 50 / 150 / 200 / 400 */
   return (
-    <div className="flex flex-col h-full bg-[#111] text-white">
+    <div className="flex flex-col h-full bg-white text-gray-900">
       {/* Header */}
-      <div className="px-4 pt-3 pb-4">
-        <p className="text-[9px] text-white/50 mb-0.5">Good morning ☀️</p>
-        <p className="text-base font-bold leading-tight">Sarah</p>
-        <div className="flex gap-3 mt-1.5">
-          <span className="text-[9px] text-white/50 border-b border-white/20 pb-0.5">Profile</span>
-          <span className="text-[9px] text-white/50 border-b border-white/20 pb-0.5">Inbox</span>
-        </div>
-      </div>
-      {/* Rewards section */}
-      <div className="mx-3 rounded-2xl bg-[#1c1c1e] border border-white/10 p-3 space-y-2">
-        <p className="text-[8px] font-bold tracking-widest text-white/40 uppercase">MelloRoast Rewards™</p>
-        <p className="text-[11px] font-bold text-amber-400">Gold Member</p>
+      <div className="px-3 pt-2.5 pb-1.5 flex items-start justify-between">
         <div>
-          <div className="flex items-baseline gap-1">
-            <p className="text-2xl font-black">342</p>
-            <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-            <p className="text-[10px] text-white/60 ml-1">→ 2 free drinks</p>
-          </div>
-          <div className="mt-2 h-1.5 rounded-full bg-white/10 overflow-hidden">
-            <div className="h-full w-[57%] rounded-full bg-gradient-to-r from-amber-400 to-orange-500" />
-          </div>
-          <div className="flex justify-between mt-1">
-            <p className="text-[8px] text-white/40">342 / 600 ★</p>
-            <p className="text-[8px] text-amber-400">258 more to Platinum</p>
+          <p className="text-[13px] font-bold leading-tight">Good morning, Sarah!</p>
+          <div className="flex gap-2.5 mt-1">
+            <span className="text-[8px] text-gray-500">✉ Inbox</span>
+            <span className="text-[8px] text-gray-500">📅 History</span>
           </div>
         </div>
-        <div className="flex gap-2">
-          <button className="border border-white/20 rounded-full px-3 py-1 text-[9px] font-medium">Reward ★</button>
-          <button className="border border-white/20 rounded-full px-3 py-1 text-[9px] font-medium">Member benefits</button>
+        <span className="text-gray-300 text-sm mt-0.5">⚙</span>
+      </div>
+
+      {/* Star balance */}
+      <div className="px-3 pb-1">
+        <div className="flex items-end justify-between">
+          <div className="flex items-baseline gap-0.5">
+            <span className="text-[26px] font-black leading-none">278</span>
+            <Star className="w-4 h-4 fill-amber-400 text-amber-400 mb-0.5" />
+          </div>
+          <span className="text-[7.5px] text-gray-400 mb-0.5">Rewards options ∨</span>
+        </div>
+        <p className="text-[7.5px] text-gray-400 -mt-0.5">Star balance</p>
+
+        {/* Track */}
+        <div className="relative mt-2 mb-1 h-3 flex items-center">
+          <div className="absolute inset-x-0 h-[2px] bg-gray-200 rounded-full" />
+          <div className="absolute left-0 h-[2px] w-[57%] bg-amber-400 rounded-full" />
+          {DOTS.map((pct, i) => (
+            <div key={i}
+              className={`absolute w-2 h-2 rounded-full border-2 ${i <= 3 ? "bg-amber-400 border-amber-400" : "bg-white border-gray-300"}`}
+              style={{ left: `${pct}%`, transform: "translateX(-50%)" }} />
+          ))}
+          {/* Current position — green marker */}
+          <div className="absolute w-3 h-3 rounded-full bg-[#00704A] border-2 border-white shadow-sm z-10"
+            style={{ left: "57%", transform: "translateX(-50%)" }} />
+        </div>
+        <div className="flex justify-between">
+          {["25", "50", "150", "200", "400"].map((n) => (
+            <span key={n} className="text-[6.5px] text-gray-400">{n}</span>
+          ))}
+        </div>
+
+        {/* Buttons */}
+        <div className="flex gap-2 mt-2">
+          <button className="border border-gray-800 rounded-full px-3 py-0.5 text-[8.5px] font-semibold">Details</button>
+          <button className="bg-gray-900 text-white rounded-full px-3 py-0.5 text-[8.5px] font-semibold">Redeem</button>
         </div>
       </div>
-      {/* Pay card */}
-      <div className="mx-3 mt-2 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 p-3 flex items-center justify-between">
-        <div>
-          <p className="text-[8px] text-amber-100 font-medium">App balance</p>
-          <p className="text-base font-black">$24.50</p>
+
+      {/* Promo card with real photo */}
+      <div className="mx-2.5 mt-1 rounded-2xl overflow-hidden relative flex-shrink-0" style={{ height: 68 }}>
+        <img
+          src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80"
+          className="absolute inset-0 w-full h-full object-cover"
+          alt="latte"
+        />
+        <div className="absolute inset-0 bg-[#1e3932]/80" />
+        <span className="absolute top-1.5 left-2 bg-[#00704A] text-white text-[6.5px] font-bold px-1.5 py-0.5 rounded-full">NEW</span>
+        <div className="absolute inset-0 flex flex-col justify-center pr-3 pl-20">
+          <p className="text-white text-[9px] font-black tracking-wider leading-tight uppercase">Ham, Cheddar</p>
+          <p className="text-white text-[9px] font-black tracking-wider leading-none uppercase">& Peppers</p>
+          <p className="text-white/60 text-[7px] uppercase tracking-wide mt-0.5">Sous Vide Egg Bites</p>
         </div>
-        <button className="bg-white/20 text-white border border-white/30 rounded-xl px-3 py-1.5 text-[9px] font-bold">Pay in store</button>
+        {/* Food photo on the left */}
+        <img
+          src="https://images.unsplash.com/photo-1484980972926-edee96e0960d?w=200&q=80"
+          className="absolute left-0 top-0 h-full w-20 object-cover"
+          alt="food"
+        />
       </div>
-      <div className="flex-1" />
-      <BottomNav dark tabs={[{ icon: "🏠", label: "Home" }, { icon: "💳", label: "Pay" }, { icon: "☕", label: "Order" }, { icon: "🎁", label: "Gift" }, { icon: "🏪", label: "Stores" }]} active={0} />
+
+      {/* Product blurb */}
+      <div className="px-3 pt-1.5 flex-1 min-h-0">
+        <p className="text-[9.5px] font-bold leading-tight">Ode to the Denver Omelette</p>
+        <p className="text-[7.5px] text-gray-400 mt-0.5 leading-relaxed line-clamp-2">Protein-packed Ham, Cheddar & Peppers sous vide egg bites, bursting with classic flavors.</p>
+        <div className="flex items-center gap-1.5 mt-1.5">
+          <button className="bg-[#00704A] text-white rounded-full px-2.5 py-0.5 text-[7.5px] font-semibold">Details</button>
+          <button className="border border-gray-200 text-gray-500 rounded-full px-2.5 py-0.5 text-[7.5px]">Messages</button>
+          <button className="ml-auto bg-[#00704A] text-white rounded-full px-3 py-1 text-[8px] font-bold whitespace-nowrap">Pay - $6.43</button>
+        </div>
+      </div>
+
+      {/* Bottom nav – green active */}
+      <div className="flex border-t border-gray-100 bg-white flex-shrink-0">
+        {[
+          { icon: "★", label: "Home", active: true },
+          { icon: "🃏", label: "Cards" },
+          { icon: "☕", label: "Order" },
+          { icon: "🎁", label: "Gift" },
+          { icon: "🏪", label: "Stores" },
+        ].map((t) => (
+          <div key={t.label} className="flex-1 flex flex-col items-center py-1 gap-0.5">
+            <span className={`text-[12px] leading-none ${t.active ? "text-[#00704A]" : "opacity-25"}`}>{t.icon}</span>
+            <span className={`text-[6.5px] ${t.active ? "text-[#00704A] font-semibold" : "text-gray-400"}`}>{t.label}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
+/* Circular food photo grid — like the Starbucks Food screen */
 function BakeryAppScreen() {
   return (
     <div className="flex flex-col h-full bg-white">
       {/* Header */}
-      <div className="px-4 pt-3 pb-2 border-b border-gray-100">
-        <div className="flex items-center gap-2 mb-0.5">
-          <span className="text-gray-400 text-sm">←</span>
-          <p className="text-base font-bold text-gray-900">Menu</p>
-        </div>
-        <div className="flex gap-3 overflow-x-hidden">
-          {["Featured", "Cakes", "Pastries", "Cookies"].map((c, i) => (
-            <span key={c} className={`text-[9px] font-semibold pb-1 whitespace-nowrap ${i === 0 ? "text-gray-900 border-b-2 border-gray-900" : "text-gray-400"}`}>{c}</span>
-          ))}
-        </div>
+      <div className="px-3 pt-2.5 pb-1 flex items-center gap-2 border-b border-gray-100">
+        <span className="text-gray-400 text-sm leading-none">‹</span>
+        <p className="text-[13px] font-bold text-gray-900">Food</p>
       </div>
-      {/* Product grid */}
-      <div className="flex-1 px-3 pt-2 overflow-hidden">
-        <div className="grid grid-cols-2 gap-2">
+
+      {/* 2×2 circular photo grid */}
+      <div className="flex-1 px-2 pt-3 overflow-hidden">
+        <div className="grid grid-cols-2 gap-x-2 gap-y-4">
           {[
-            { name: "Custom Cake",       price: "$45", emoji: "🎂", tag: "Popular" },
-            { name: "Butter Croissant",  price: "$4.50", emoji: "🥐", tag: "" },
-            { name: "Blueberry Muffin",  price: "$3.50", emoji: "🫐", tag: "New" },
-            { name: "Cinnamon Roll",     price: "$5.00", emoji: "🍥", tag: "" },
+            { name: "Plain Bagel",        img: "https://images.unsplash.com/photo-1509722747041-616f39b57569?w=200&q=80" },
+            { name: "Buttery Croissant",  img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&q=80" },
+            { name: "Blueberry Muffin",   img: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=200&q=80" },
+            { name: "Banana Walnut Muff", img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=200&q=80" },
           ].map((item) => (
-            <div key={item.name} className="rounded-2xl border border-gray-100 overflow-hidden bg-white shadow-sm">
-              <div className="bg-gray-50 h-16 flex items-center justify-center relative">
-                <span className="text-4xl">{item.emoji}</span>
-                {item.tag && <span className="absolute top-1.5 right-1.5 bg-gray-900 text-white text-[7px] font-bold px-1.5 py-0.5 rounded-full">{item.tag}</span>}
+            <div key={item.name} className="flex flex-col items-center gap-1.5">
+              <div className="w-[62px] h-[62px] rounded-full overflow-hidden bg-gray-100 shadow-sm">
+                <img src={item.img} className="w-full h-full object-cover" alt={item.name} />
               </div>
-              <div className="px-2 py-1.5">
-                <p className="text-[9px] font-semibold text-gray-900 leading-tight">{item.name}</p>
-                <p className="text-[9px] font-bold text-gray-600">{item.price}</p>
-              </div>
+              <p className="text-[8.5px] font-medium text-gray-800 text-center leading-tight">{item.name}</p>
             </div>
           ))}
         </div>
       </div>
-      <BottomNav tabs={[{ icon: "🏠", label: "Home" }, { icon: "🍽️", label: "Menu" }, { icon: "🛒", label: "Cart" }, { icon: "👤", label: "Account" }]} active={1} />
+
+      {/* Pickup bar */}
+      <div className="border-t border-gray-100 px-3 py-1.5 flex items-center justify-between">
+        <div>
+          <p className="text-[7px] text-gray-400">Pickup at</p>
+          <p className="text-[9px] font-semibold text-gray-900">The Metropolis ∨</p>
+        </div>
+      </div>
+
+      {/* Bottom nav */}
+      <div className="flex border-t border-gray-100 bg-white">
+        {[
+          { icon: "🏠", label: "Home" },
+          { icon: "💳", label: "Pay" },
+          { icon: "☕", label: "Order", active: true },
+          { icon: "🎁", label: "Gift" },
+        ].map((t) => (
+          <div key={t.label} className="flex-1 flex flex-col items-center py-1 gap-0.5">
+            <span className={`text-[12px] leading-none ${t.active ? "text-[#00704A]" : "opacity-25"}`}>{t.icon}</span>
+            <span className={`text-[6.5px] ${t.active ? "text-[#00704A] font-semibold" : "text-gray-400"}`}>{t.label}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
+/* Cleaning app with hero photo */
 function CleaningAppScreen() {
   return (
     <div className="flex flex-col h-full bg-white">
-      {/* Header */}
-      <div className="px-4 pt-3 pb-3">
-        <p className="text-[9px] text-gray-400 mb-0.5">New booking</p>
-        <p className="text-base font-bold text-gray-900">Book a Clean</p>
+      {/* Hero image */}
+      <div className="relative flex-shrink-0" style={{ height: 90 }}>
+        <img
+          src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=500&q=80"
+          className="w-full h-full object-cover"
+          alt="clean home"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+        <div className="absolute bottom-2 left-3">
+          <p className="text-white text-[12px] font-bold leading-tight">Book a Clean</p>
+          <p className="text-white/70 text-[8px]">Instant pricing · Same-day available</p>
+        </div>
       </div>
-      <div className="flex-1 px-3 space-y-2 overflow-hidden">
-        {/* Services */}
+
+      {/* Services */}
+      <div className="px-3 pt-2.5 space-y-2 flex-1 overflow-hidden">
+        <p className="text-[8px] font-bold text-gray-400 uppercase tracking-wider">Choose a service</p>
         <div className="grid grid-cols-2 gap-2">
           {[
-            { label: "Regular Clean", icon: "🧹", price: "$60", sub: "2–3 hrs", active: true },
-            { label: "Deep Clean",    icon: "✨", price: "$120", sub: "4–5 hrs", active: false },
+            { label: "Regular Clean", price: "$60",  sub: "2–3 hrs", active: true },
+            { label: "Deep Clean",    price: "$120", sub: "4–5 hrs", active: false },
           ].map((s) => (
-            <div key={s.label} className={`rounded-2xl p-3 border-2 ${s.active ? "border-gray-900 bg-gray-900 text-white" : "border-gray-100 bg-white"}`}>
-              <span className="text-2xl">{s.icon}</span>
-              <p className={`text-[9px] font-bold mt-1 ${s.active ? "text-white" : "text-gray-900"}`}>{s.label}</p>
-              <p className={`text-[10px] font-black ${s.active ? "text-white" : "text-gray-900"}`}>{s.price}</p>
-              <p className={`text-[8px] ${s.active ? "text-gray-300" : "text-gray-400"}`}>{s.sub}</p>
+            <div key={s.label} className={`rounded-2xl p-2.5 border-2 ${s.active ? "border-gray-900 bg-gray-900 text-white" : "border-gray-100 bg-white"}`}>
+              <p className={`text-[9px] font-bold ${s.active ? "text-white" : "text-gray-900"}`}>{s.label}</p>
+              <p className={`text-[13px] font-black leading-tight ${s.active ? "text-white" : "text-gray-900"}`}>{s.price}</p>
+              <p className={`text-[7.5px] ${s.active ? "text-gray-300" : "text-gray-400"}`}>{s.sub}</p>
             </div>
           ))}
         </div>
+
         {/* Details */}
         <div className="space-y-1.5">
           {[
             { icon: "📍", label: "Address", val: "123 Main St, Brooklyn" },
-            { icon: "📅", label: "Date & Time", val: "Tomorrow · 10:00 AM" },
+            { icon: "📅", label: "Date", val: "Tomorrow · 10:00 AM" },
           ].map((row) => (
-            <div key={row.label} className="flex items-center gap-2.5 bg-gray-50 rounded-xl px-3 py-2.5">
-              <span className="text-sm">{row.icon}</span>
+            <div key={row.label} className="flex items-center gap-2 bg-gray-50 rounded-xl px-2.5 py-2">
+              <span className="text-sm leading-none">{row.icon}</span>
               <div>
-                <p className="text-[8px] text-gray-400">{row.label}</p>
-                <p className="text-[10px] font-semibold text-gray-900">{row.val}</p>
+                <p className="text-[7px] text-gray-400">{row.label}</p>
+                <p className="text-[9px] font-semibold text-gray-900">{row.val}</p>
               </div>
             </div>
           ))}
         </div>
-        {/* Quote */}
-        <div className="bg-gray-900 rounded-2xl px-4 py-3 flex items-center justify-between">
+
+        {/* CTA */}
+        <div className="bg-gray-900 rounded-2xl px-3 py-2.5 flex items-center justify-between">
           <div>
-            <p className="text-[8px] text-gray-400">Your instant quote</p>
-            <p className="text-xl font-black text-white">$60.00</p>
+            <p className="text-[7.5px] text-gray-400">Your instant quote</p>
+            <p className="text-[18px] font-black text-white leading-tight">$60.00</p>
           </div>
-          <button className="bg-white text-gray-900 text-[10px] font-black px-4 py-2 rounded-xl">Book Now</button>
+          <button className="bg-white text-gray-900 text-[9px] font-black px-3 py-1.5 rounded-xl">Book Now</button>
         </div>
       </div>
-      <BottomNav tabs={[{ icon: "🏠", label: "Home" }, { icon: "📋", label: "Book" }, { icon: "🕐", label: "History" }, { icon: "👤", label: "Account" }]} active={1} />
+
+      {/* Bottom nav */}
+      <div className="flex border-t border-gray-100 bg-white">
+        {[
+          { icon: "🏠", label: "Home" },
+          { icon: "📋", label: "Book", active: true },
+          { icon: "🕐", label: "History" },
+          { icon: "👤", label: "Account" },
+        ].map((t) => (
+          <div key={t.label} className="flex-1 flex flex-col items-center py-1 gap-0.5">
+            <span className={`text-[12px] leading-none ${t.active ? "opacity-100" : "opacity-25"}`}>{t.icon}</span>
+            <span className={`text-[6.5px] ${t.active ? "text-gray-900 font-semibold" : "text-gray-400"}`}>{t.label}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
+/* Gym class booking with real photo thumbnails */
 function GymAppScreen() {
   return (
     <div className="flex flex-col h-full bg-[#0f0f13] text-white">
       {/* Header */}
-      <div className="px-4 pt-3 pb-3 bg-gradient-to-b from-violet-600/30 to-transparent">
-        <div className="flex justify-between items-start mb-2">
+      <div className="px-3 pt-2.5 pb-2">
+        <div className="flex items-start justify-between mb-2">
           <div>
-            <p className="text-[9px] text-violet-300">Wednesday · 3 classes booked</p>
-            <p className="text-base font-bold">Today's Classes</p>
+            <p className="text-[9px] text-violet-300 mb-0.5">Wednesday · Mar 26</p>
+            <p className="text-[13px] font-bold">Today's Classes</p>
           </div>
-          <div className="bg-violet-500/20 border border-violet-500/30 rounded-full px-2 py-0.5">
-            <p className="text-[8px] text-violet-300 font-bold">PRO</p>
+          <div className="bg-violet-500/20 border border-violet-400/30 rounded-full px-2 py-0.5 mt-0.5">
+            <p className="text-[7.5px] text-violet-300 font-bold">PRO</p>
           </div>
         </div>
         {/* Date strip */}
         <div className="flex gap-1">
-          {[{ d: "M", n: "12" }, { d: "T", n: "13" }, { d: "W", n: "14", active: true }, { d: "T", n: "15" }, { d: "F", n: "16" }].map((day) => (
-            <div key={day.n} className={`flex-1 rounded-xl py-1.5 flex flex-col items-center ${day.active ? "bg-violet-500" : "bg-white/5"}`}>
-              <p className={`text-[7px] ${day.active ? "text-violet-100" : "text-white/30"}`}>{day.d}</p>
-              <p className={`text-[10px] font-bold ${day.active ? "text-white" : "text-white/50"}`}>{day.n}</p>
+          {[{ d: "M", n: "23" }, { d: "T", n: "24" }, { d: "W", n: "25", a: true }, { d: "T", n: "26" }, { d: "F", n: "27" }].map((day) => (
+            <div key={day.n} className={`flex-1 rounded-xl py-1.5 flex flex-col items-center ${day.a ? "bg-violet-500" : "bg-white/5"}`}>
+              <p className={`text-[7px] ${day.a ? "text-violet-100" : "text-white/30"}`}>{day.d}</p>
+              <p className={`text-[9px] font-bold ${day.a ? "text-white" : "text-white/40"}`}>{day.n}</p>
             </div>
           ))}
         </div>
       </div>
-      {/* Classes */}
+
+      {/* Class cards with real photos */}
       <div className="flex-1 px-3 space-y-2 overflow-hidden">
         {[
-          { name: "HIIT Cardio",     time: "9:00 AM",  coach: "Mike R.",  spots: 3,  emoji: "🔥", booked: true },
-          { name: "Yoga Flow",       time: "11:30 AM", coach: "Sarah K.", spots: 8,  emoji: "🧘", booked: false },
-          { name: "Strength & Lift", time: "6:00 PM",  coach: "James T.", spots: 12, emoji: "💪", booked: false },
+          { name: "HIIT Cardio",     time: "9:00 AM",  coach: "Mike R.",  spots: 3,  booked: true,  img: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=120&q=80" },
+          { name: "Yoga Flow",       time: "11:30 AM", coach: "Sarah K.", spots: 8,  booked: false, img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=120&q=80" },
+          { name: "Strength & Lift", time: "6:00 PM",  coach: "James T.", spots: 12, booked: false, img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=120&q=80" },
         ].map((cls) => (
-          <div key={cls.name} className={`rounded-2xl border p-3 flex items-center gap-3 ${cls.booked ? "border-violet-500/40 bg-violet-500/10" : "border-white/8 bg-white/4"}`}>
-            <div className={`w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0 text-xl ${cls.booked ? "bg-violet-500" : "bg-white/8"}`}>
-              {cls.emoji}
+          <div key={cls.name} className={`rounded-2xl border flex items-center gap-0 overflow-hidden ${cls.booked ? "border-violet-500/40" : "border-white/10"}`}>
+            {/* Photo thumbnail */}
+            <div className="w-14 h-14 flex-shrink-0 relative">
+              <img src={cls.img} className="w-full h-full object-cover" alt={cls.name} />
+              <div className={`absolute inset-0 ${cls.booked ? "bg-violet-500/20" : "bg-black/20"}`} />
             </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-[11px] font-bold truncate">{cls.name}</p>
-              <p className="text-[8px] text-white/40">{cls.time} · {cls.coach}</p>
-              <p className={`text-[8px] font-semibold mt-0.5 ${cls.spots <= 3 ? "text-rose-400" : "text-white/30"}`}>{cls.spots} spots left</p>
+            {/* Info */}
+            <div className={`flex-1 min-w-0 px-2.5 py-2 ${cls.booked ? "bg-violet-500/10" : "bg-white/4"}`}>
+              <p className="text-[10px] font-bold truncate">{cls.name}</p>
+              <p className="text-[7.5px] text-white/40">{cls.time} · {cls.coach}</p>
+              <p className={`text-[7.5px] font-semibold mt-0.5 ${cls.spots <= 3 ? "text-rose-400" : "text-white/25"}`}>{cls.spots} spots left</p>
             </div>
-            <button className={`text-[9px] font-bold px-3 py-1.5 rounded-xl flex-shrink-0 ${cls.booked ? "bg-violet-500 text-white" : "bg-white/10 text-white/60"}`}>
-              {cls.booked ? "Booked ✓" : "Book"}
-            </button>
+            {/* Book btn */}
+            <div className={`px-2.5 flex-shrink-0 ${cls.booked ? "bg-violet-500/10" : "bg-white/4"}`}>
+              <button className={`text-[8px] font-bold px-2 py-1 rounded-lg ${cls.booked ? "bg-violet-500 text-white" : "bg-white/10 text-white/50"}`}>
+                {cls.booked ? "✓ Booked" : "Book"}
+              </button>
+            </div>
           </div>
         ))}
       </div>
-      <BottomNav dark tabs={[{ icon: "🏠", label: "Home" }, { icon: "📅", label: "Classes" }, { icon: "💪", label: "My Plan" }, { icon: "👤", label: "Profile" }]} active={1} />
+
+      {/* Bottom nav */}
+      <div className="flex border-t border-white/10 bg-[#111]">
+        {[
+          { icon: "🏠", label: "Home" },
+          { icon: "📅", label: "Classes", active: true },
+          { icon: "💪", label: "My Plan" },
+          { icon: "👤", label: "Profile" },
+        ].map((t) => (
+          <div key={t.label} className="flex-1 flex flex-col items-center py-1 gap-0.5">
+            <span className={`text-[12px] leading-none ${t.active ? "opacity-100" : "opacity-25"}`}>{t.icon}</span>
+            <span className={`text-[6.5px] ${t.active ? "text-violet-400 font-semibold" : "text-white/30"}`}>{t.label}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
