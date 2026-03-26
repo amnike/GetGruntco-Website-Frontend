@@ -419,11 +419,11 @@ function BuildingView({ prompt, cycleKey }: { prompt: typeof PROMPTS[0]; cycleKe
   );
 }
 
-/* ─── ready view ──────────────────────────────────────────── */
+/* ─── ready view — just the phone ────────────────────────── */
 function ReadyView({ prompt }: { prompt: typeof PROMPTS[0] }) {
   const AppScreen = PROMPT_SCREENS[prompt.app];
   return (
-    <div className="flex flex-col items-center gap-2 animate-in fade-in slide-in-from-bottom-3 duration-400">
+    <div className="flex flex-col items-center gap-3 animate-in fade-in slide-in-from-bottom-3 duration-400">
       <div className="relative">
         <PhoneFrame>
           <AppScreen />
@@ -435,25 +435,55 @@ function ReadyView({ prompt }: { prompt: typeof PROMPTS[0] }) {
         </div>
       </div>
       <div className="text-center">
-        <p className="text-sm font-bold text-foreground">Your app is ready! 🎉</p>
-        <p className="text-xs text-muted-foreground">Submit to both stores in one tap</p>
+        <p className="text-xs font-semibold text-foreground">{prompt.app} · {prompt.tagline}</p>
+        <p className="text-[10px] text-muted-foreground mt-0.5">Built in ~90 minutes</p>
       </div>
-      <div className="flex gap-2 w-full max-w-[180px]">
-        <div className="flex-1 flex items-center gap-1.5 rounded-xl bg-black text-white px-2 py-1.5 justify-center">
-          <SiAppstore className="w-3.5 h-3.5 flex-shrink-0" />
+    </div>
+  );
+}
+
+/* ─── launched view — full panel store screen ─────────────── */
+function LaunchedView({ prompt }: { prompt: typeof PROMPTS[0] }) {
+  return (
+    <div className="absolute inset-0 flex flex-col items-center justify-center px-6 gap-5 animate-in fade-in zoom-in-95 duration-500">
+      {/* Confetti / sparkle burst */}
+      <div className="relative flex items-center justify-center">
+        <div className={`w-24 h-24 rounded-full bg-gradient-to-br ${prompt.gradient} opacity-15 blur-xl absolute`} />
+        <div className="text-5xl leading-none animate-bounce">🎉</div>
+      </div>
+
+      {/* Headline */}
+      <div className="text-center space-y-1">
+        <p className="text-xl font-black text-foreground leading-tight">Your app is live!</p>
+        <p className="text-sm font-semibold text-muted-foreground">{prompt.app}</p>
+        <p className="text-xs text-muted-foreground">Now available on both stores</p>
+      </div>
+
+      {/* Store badges — big and proud */}
+      <div className="flex flex-col gap-2.5 w-full max-w-[220px]">
+        <div className="flex items-center gap-3 rounded-2xl bg-black text-white px-4 py-3">
+          <SiAppstore className="w-6 h-6 flex-shrink-0" />
           <div>
-            <p className="text-[7px] text-white/60 leading-none">Download on the</p>
-            <p className="text-[9px] font-bold leading-tight">App Store</p>
+            <p className="text-[9px] text-white/50 leading-none">Download on the</p>
+            <p className="text-sm font-bold leading-snug">App Store</p>
+          </div>
+          <div className="ml-auto">
+            <div className={`w-2 h-2 rounded-full bg-gradient-to-br ${prompt.gradient}`} />
           </div>
         </div>
-        <div className="flex-1 flex items-center gap-1.5 rounded-xl bg-black text-white px-2 py-1.5 justify-center">
-          <SiGoogleplay className="w-3 h-3 flex-shrink-0" />
+        <div className="flex items-center gap-3 rounded-2xl bg-black text-white px-4 py-3">
+          <SiGoogleplay className="w-5 h-5 flex-shrink-0" />
           <div>
-            <p className="text-[7px] text-white/60 leading-none">Get it on</p>
-            <p className="text-[9px] font-bold leading-tight">Google Play</p>
+            <p className="text-[9px] text-white/50 leading-none">Get it on</p>
+            <p className="text-sm font-bold leading-snug">Google Play</p>
+          </div>
+          <div className="ml-auto">
+            <div className={`w-2 h-2 rounded-full bg-gradient-to-br ${prompt.gradient}`} />
           </div>
         </div>
       </div>
+
+      <p className="text-[10px] text-muted-foreground/60">Grunt submitted both in one click</p>
     </div>
   );
 }
@@ -497,13 +527,14 @@ function useOneShotTyping(text: string, speed = 42, key = 0) {
 }
 
 /* ─── phases ──────────────────────────────────────────────── */
-type Phase = "typing" | "clicking" | "building" | "ready";
-const PHASE_ORDER: Phase[] = ["typing", "clicking", "building", "ready"];
+type Phase = "typing" | "clicking" | "building" | "ready" | "launched";
+const PHASE_ORDER: Phase[] = ["typing", "clicking", "building", "ready", "launched"];
 const PHASE_DURATIONS: Record<Phase, number> = {
   typing:   3200,
   clicking: 1300,
   building: 4000,
-  ready:    3400,
+  ready:    2800,
+  launched: 3000,
 };
 
 /* ─── main component ──────────────────────────────────────── */
@@ -547,13 +578,14 @@ export default function BuildAppDemo() {
     return () => clearTimeout(t);
   }, [phase, cycleKey]);
 
-  const showPhone = phase === "building" || phase === "ready";
+  const showPhone    = phase === "building" || phase === "ready";
+  const showLaunched = phase === "launched";
 
   return (
     <div className="bg-background h-full overflow-hidden relative">
 
       {/* ── INPUT VIEW ── */}
-      <div className={`absolute inset-0 flex flex-col items-center justify-center px-6 gap-6 transition-all duration-500 ${showPhone ? "opacity-0 pointer-events-none -translate-y-4" : "opacity-100"}`}>
+      <div className={`absolute inset-0 flex flex-col items-center justify-center px-6 gap-6 transition-all duration-500 ${showPhone || showLaunched ? "opacity-0 pointer-events-none -translate-y-4" : "opacity-100"}`}>
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-medium">
             <Zap className="w-3 h-3" />
@@ -599,12 +631,17 @@ export default function BuildAppDemo() {
         </div>
       </div>
 
-      {/* ── PHONE VIEW ── */}
+      {/* ── PHONE VIEW (building + ready) ── */}
       <div className={`absolute inset-0 flex flex-col items-center justify-center px-4 py-4 transition-all duration-500 ${showPhone ? "opacity-100" : "opacity-0 pointer-events-none translate-y-4"}`}>
         <div key={`${phase}-${cycleKey}`} className="w-full flex flex-col items-center gap-4">
           {phase === "building" && <BuildingView prompt={prompt} cycleKey={cycleKey} />}
           {phase === "ready"    && <ReadyView prompt={prompt} />}
         </div>
+      </div>
+
+      {/* ── LAUNCHED VIEW (its own full panel) ── */}
+      <div className={`absolute inset-0 transition-all duration-500 ${showLaunched ? "opacity-100" : "opacity-0 pointer-events-none scale-95"}`}>
+        {showLaunched && <LaunchedView key={`launched-${cycleKey}`} prompt={prompt} />}
       </div>
 
     </div>
