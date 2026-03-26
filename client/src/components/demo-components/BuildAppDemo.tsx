@@ -20,7 +20,7 @@ export default function BuildAppDemo() {
           </div>
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">Build Your App</h1>
           <p className="text-muted-foreground text-sm sm:text-lg max-w-lg mx-auto">
-            Describe what your business needs. Grunt will build it in 90 mins.
+            Describe what your business needs. Grunt will build it.
           </p>
         </div>
 
