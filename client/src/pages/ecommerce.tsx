@@ -967,7 +967,7 @@ export default function Ecommerce() {
                 </div>
               </div>
               <Button
-                onClick={() => window.location.href = '/market-research'}
+                onClick={() => window.open('https://app.getgrunt.co/', '_blank')}
                 className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-6"
               >
                 Find What To Sell
@@ -1018,7 +1018,7 @@ export default function Ecommerce() {
               </div>
               <div className="pt-2">
                 <Button
-                  onClick={() => window.location.href = '/increase-your-sales'}
+                  onClick={() => window.open('https://app.getgrunt.co/', '_blank')}
                   className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
                 >
                   Get More Sales
@@ -1072,7 +1072,7 @@ export default function Ecommerce() {
               </div>
               <div className="pt-2">
                 <Button
-                  onClick={() => window.location.href = '/studio'}
+                  onClick={() => window.open('https://app.getgrunt.co/', '_blank')}
                   className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
                 >
                   Build My Store
@@ -1155,7 +1155,7 @@ export default function Ecommerce() {
 
               <div className="pt-2">
                 <Button
-                  onClick={() => window.location.href = '/build-an-app'}
+                  onClick={() => window.open('https://app.getgrunt.co/', '_blank')}
                   className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
                 >
                   Build My App
