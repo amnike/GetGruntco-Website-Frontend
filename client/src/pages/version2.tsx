@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/navbar-general";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
+import MoreCustomersDemo from "@/components/demo-components/MoreCustomersDemo";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, Shield, Lock, Mail, MessageSquare, FileText, ShieldCheck } from "lucide-react";
 import { SiShopify, SiWoo, SiMagento, SiBigcommerce, SiSquarespace, SiWordpress, SiWhatsapp, SiMeta, SiInstagram, SiFacebook, SiTiktok, SiGoogle } from "react-icons/si";
@@ -595,15 +596,17 @@ export default function OptimizeConversions() {
         </div>
       </section>
 
-      {/* Live Behavior Analysis Mockup Section */}
+      {/* Live Demo Section — MoreCustomersDemo */}
       <section className="py-12 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div className="h-auto">
-              <BehaviorAnalysisMockup />
+            {/* Demo widget — needs a fixed height so h-full works inside */}
+            <div className="rounded-2xl border border-gray-200 shadow-sm overflow-hidden" style={{ height: 420 }}>
+              <MoreCustomersDemo />
             </div>
             <div className="space-y-5">
               <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">Get More Customers</p>
                 <h2 className="font-bold tracking-tight text-2xl md:text-3xl text-gray-900 mb-2">
                   Don't know why customers aren't buying?
                 </h2>
@@ -611,38 +614,30 @@ export default function OptimizeConversions() {
                   Grunt helps you understand why your visitors aren't buying — and fixes the issue. Unlike analytics tools that just show basic data and still leave you guessing.
                 </p>
               </div>
-              
+
               <div className="space-y-4">
                 <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">1</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Hover duration on price elements</p>
-                    <p className="text-gray-600 text-sm">8 seconds on price = price concern. 2 seconds = just scanning.</p>
+                    <p className="font-medium text-gray-900 text-sm">Connect your store in seconds</p>
+                    <p className="text-gray-600 text-sm">Works with Shopify, WooCommerce, or any platform. No code, no setup headaches.</p>
                   </div>
                 </div>
-                
                 <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs font-semibold">2</div>
                   <div>
-                    <p className="font-medium text-gray-900 text-sm">Scroll-to-review patterns</p>
-                    <p className="text-gray-600 text-sm">Jumping straight to reviews means they need social proof to justify the purchase.</p>
-                  </div>
-                </div>
-                
-                <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
-                  <div>
-                    <p className="font-medium text-gray-900 text-sm">Exit velocity tracking</p>
-                    <p className="text-gray-600 text-sm">A slow scroll-up means losing interest. A mouse shot to the top means a decision was made.</p>
+                    <p className="font-medium text-gray-900 text-sm">Increase your sales</p>
+                    <p className="text-gray-600 text-sm">Grunt helps you turn more visitors into paying customers within a single click.</p>
                   </div>
                 </div>
               </div>
+
               <div className="pt-2">
                 <Button
                   onClick={() => window.location.href = 'https://app.getgrunt.co/'}
                   className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
                 >
-                  Try FREE
+                  Get More Sales
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </div>
