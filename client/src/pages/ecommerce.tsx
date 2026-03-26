@@ -974,8 +974,8 @@ export default function Ecommerce() {
       <section className="py-12 px-8 bg-[#f8f6f1]">
         <div className="max-w-5xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div className="h-auto">
-              <SessionReplayWithReportMockup />
+            <div className="rounded-2xl border border-gray-200 shadow-sm overflow-hidden" style={{ height: 420 }}>
+              <MoreCustomersDemo />
             </div>
             <div className="space-y-5">
               <div>
