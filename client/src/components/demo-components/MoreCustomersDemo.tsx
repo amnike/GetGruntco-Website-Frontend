@@ -178,30 +178,25 @@ function RearrangingBrowser({ store, progress }: { store: typeof STORES[0]; prog
           <div className="w-1/2 h-2 bg-gray-200 rounded mb-2" />
 
           {/*
-            Measured block heights (px):
-              Reviews  = label(12) + stars(14) + bar(10) + stars(14) + bar(6) = 56px
-              Price+cart = price-row(20) + gap(6) + 2-bars(18) + gap(6) + cart(28) = 78px
-            Gap between blocks: 10px
-            ─────────────────────────────────────
-            BEFORE (not lifted):  price top=0 (0–78), reviews top=88 (88–144)
-            AFTER  (lifted):      reviews top=0 (0–56), price top=66 (66–144)
-            Container height: 148px
+            BEFORE: price top=0, reviews below at 130 (well below price+cart ~80px tall)
+            AFTER:  reviews top=0, price below at 116 (well below reviews ~88px tall)
+            Container: 220px so both states are fully visible
           */}
-          <div className="relative overflow-hidden" style={{ height: "148px" }}>
+          <div className="relative" style={{ height: "220px" }}>
 
-            {/* Price + desc + cart — starts top, drops to 66 */}
+            {/* Price + desc + cart — starts at top (0), drops to 116 */}
             <div
               className="absolute inset-x-0"
               style={{
-                top: reviewsLifted ? 66 : 0,
-                transition: "top 600ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                top: reviewsLifted ? 116 : 0,
+                transition: "top 550ms cubic-bezier(0.34, 1.56, 0.64, 1)",
               }}
             >
-              <div className="flex items-center gap-2 mb-1.5">
+              <div className="flex items-center gap-2 mb-2">
                 <span className="text-sm font-bold text-gray-900">{store.price}</span>
                 <div className="w-10 h-2 bg-gray-200 rounded" />
               </div>
-              <div className="space-y-1.5 mb-1.5">
+              <div className="space-y-2 mb-2">
                 <div className="w-full h-1.5 bg-gray-100 rounded" />
                 <div className="w-5/6 h-1.5 bg-gray-100 rounded" />
               </div>
@@ -213,20 +208,20 @@ function RearrangingBrowser({ store, progress }: { store: typeof STORES[0]; prog
               </div>
             </div>
 
-            {/* Customer Reviews — starts at 88, flies up to 0 */}
+            {/* Customer Reviews — starts at 130, flies up to 0 */}
             <div
               className="absolute inset-x-0"
               style={{
-                top: reviewsLifted ? 0 : 88,
-                transition: "top 600ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                top: reviewsLifted ? 0 : 130,
+                transition: "top 550ms cubic-bezier(0.34, 1.56, 0.64, 1)",
               }}
             >
-              <p className="text-[8px] font-semibold text-gray-400 tracking-widest uppercase mb-1">Customer Reviews</p>
-              <div className="flex gap-0.5 mb-1">
+              <p className="text-[8px] font-semibold text-gray-400 tracking-widest uppercase mb-2">Customer Reviews</p>
+              <div className="flex gap-0.5 mb-2">
                 {[...Array(5)].map((_, i) => <span key={i} className="text-[10px] text-amber-400">★</span>)}
               </div>
-              <div className="w-full h-1.5 bg-gray-100 rounded mb-1" />
-              <div className="flex gap-0.5 mb-1">
+              <div className="w-full h-1.5 bg-gray-100 rounded mb-2" />
+              <div className="flex gap-0.5 mb-2">
                 {[...Array(5)].map((_, i) => <span key={i} className="text-[10px] text-amber-400">★</span>)}
               </div>
               <div className="w-4/5 h-1.5 bg-gray-100 rounded" />
