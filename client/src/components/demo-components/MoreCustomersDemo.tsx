@@ -55,7 +55,25 @@ const PHASE_ORDER: Phase[] = [
   "scanning", "results", "fixing", "rearranging", "converted",
 ];
 
-/* ─── Cursor SVG ─────────────────────────────────────── */
+/* ─── Cursor + ClickRipple (mirrors StudioDemo pattern) ── */
+function CursorSVG() {
+  return (
+    <svg width="16" height="20" viewBox="0 0 18 22" fill="none">
+      <path d="M0 0L0 17L4.5 13L7.5 20L9.5 19L6.5 12L12 12Z"
+        fill="white" stroke="#111" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ClickRipple() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+      <div className="w-7 h-7 rounded-full border-2 border-pink-400 animate-ping opacity-60" />
+    </div>
+  );
+}
+
+/* Cursor kept for session-replay moving cursor */
 function Cursor({ className = "", style = {} }: { className?: string; style?: React.CSSProperties }) {
   return (
     <svg className={className} style={style} width="16" height="20" viewBox="0 0 18 22" fill="none">
@@ -360,12 +378,21 @@ export default function MoreCustomersDemo() {
   const [cursorY, setCursorY]   = useState(50);
   const [rearrangeProgress, setRearrangeProgress] = useState(0);
   const [cursorApproaching, setCursorApproaching] = useState(false);
-  const [cursorNearConnect, setCursorNearConnect] = useState(false);
+  /* Bento tile cursor */
+  const [bentoCursorX, setBentoCursorX] = useState(85);
+  const [bentoCursorY, setBentoCursorY] = useState(10);
+  const [bentoCursorVisible, setBentoCursorVisible] = useState(false);
+  const [bentoClicking, setBentoClicking] = useState(false);
+  /* Connect Store cursor */
+  const [connectCursorX, setConnectCursorX] = useState(85);
+  const [connectCursorY, setConnectCursorY] = useState(10);
+  const [connectCursorVisible, setConnectCursorVisible] = useState(false);
+  const [connectClicking, setConnectClicking] = useState(false);
   const typingRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const store = STORES[storeIdx];
 
-  /* Bento tile hover cycle */
+  /* Bento tile hover cycle (visual only — cursor movement is separate) */
   useEffect(() => {
     if (phase !== "bento") { setHoveredTile(-1); return; }
     let i = 0; let cancelled = false;
@@ -379,6 +406,44 @@ export default function MoreCustomersDemo() {
   }, [phase, cycleKey]);
 
   useEffect(() => { if (phase === "clicking_tile") setHoveredTile(0); }, [phase]);
+
+  /* ── Bento cursor: glides to "I need more sales" tile ── */
+  useEffect(() => {
+    if (phase !== "bento") return;
+    setBentoCursorX(85); setBentoCursorY(10);
+    setBentoCursorVisible(false); setBentoClicking(false);
+    const t1 = setTimeout(() => setBentoCursorVisible(true), 1800);
+    const t2 = setTimeout(() => { setBentoCursorX(30); setBentoCursorY(52); }, 2000);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [phase, cycleKey]);
+
+  /* ── clicking_tile: cursor stays, clicking fires ── */
+  useEffect(() => {
+    if (phase !== "clicking_tile") { setBentoClicking(false); return; }
+    setBentoCursorVisible(true);
+    setBentoCursorX(30); setBentoCursorY(52);
+    const t = setTimeout(() => setBentoClicking(true), 100);
+    return () => clearTimeout(t);
+  }, [phase, cycleKey]);
+
+  /* ── Connect Store cursor: appears after typing, glides to button ── */
+  useEffect(() => {
+    if (phase !== "input") return;
+    setConnectCursorX(85); setConnectCursorY(10);
+    setConnectCursorVisible(false); setConnectClicking(false);
+    const t1 = setTimeout(() => setConnectCursorVisible(true), 1400);
+    const t2 = setTimeout(() => { setConnectCursorX(50); setConnectCursorY(70); }, 1600);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [phase, cycleKey]);
+
+  /* ── clicking: cursor stays on button, clicking fires ── */
+  useEffect(() => {
+    if (phase !== "clicking") { setConnectClicking(false); return; }
+    setConnectCursorVisible(true);
+    setConnectCursorX(50); setConnectCursorY(70);
+    const t = setTimeout(() => setConnectClicking(true), 100);
+    return () => clearTimeout(t);
+  }, [phase, cycleKey]);
 
   /* Session replay cursor bounce */
   useEffect(() => {
@@ -399,15 +464,6 @@ export default function MoreCustomersDemo() {
   useEffect(() => {
     if (phase !== "results") { setCursorApproaching(false); return; }
     const t = setTimeout(() => setCursorApproaching(true), 1600);
-    return () => clearTimeout(t);
-  }, [phase, cycleKey]);
-
-  /* Cursor drift toward Connect Store button */
-  useEffect(() => {
-    if (phase !== "input" && phase !== "clicking") { setCursorNearConnect(false); return; }
-    if (phase === "clicking") { setCursorNearConnect(true); return; }
-    /* input phase: drift in after typing is mostly done (~1400ms) */
-    const t = setTimeout(() => setCursorNearConnect(true), 1400);
     return () => clearTimeout(t);
   }, [phase, cycleKey]);
 
@@ -489,28 +545,26 @@ export default function MoreCustomersDemo() {
               );
             })}
 
-            {/* Animated cursor — travels to "I need more sales" tile then clicks */}
-            <Cursor
-              className="absolute pointer-events-none drop-shadow-md z-20 transition-all"
-              style={{
-                /* tile-0 is col-span-2 at top of grid — target its centre-ish */
-                left: (phase === "clicking_tile" || (phase === "bento" && hoveredTile === 0)) ? "32%" : "80%",
-                top:  (phase === "clicking_tile" || (phase === "bento" && hoveredTile === 0)) ? "38%" : "85%",
-                transform: phase === "clicking_tile" ? "scale(0.85)" : "scale(1)",
-                transitionProperty: "left, top, transform",
-                transitionDuration: "500ms, 500ms, 80ms",
-                transitionTimingFunction: "cubic-bezier(0.4,0,0.2,1)",
-              }}
-            />
+            {/* Cursor — glides from top-right to tile centre, then clicks */}
+            {bentoCursorVisible && (
+              <div className="absolute pointer-events-none z-20"
+                style={{
+                  left: `${bentoCursorX}%`, top: `${bentoCursorY}%`,
+                  transition: "left 0.7s cubic-bezier(0.4,0,0.2,1), top 0.7s cubic-bezier(0.4,0,0.2,1)",
+                  transform: "translate(-50%,-50%)",
+                }}>
+                <div className={`transition-transform duration-75 ${bentoClicking ? "scale-75" : "scale-100"}`}>
+                  <CursorSVG />
+                </div>
+              </div>
+            )}
 
-            {/* Click ripple — pulses when clicking_tile */}
-            {phase === "clicking_tile" && (
-              <span
-                className="absolute z-10 pointer-events-none"
-                style={{ left: "calc(32% + 6px)", top: "calc(38% + 8px)", transform: "translate(-50%,-50%)" }}
-              >
-                <span className="block w-6 h-6 rounded-full bg-pink-400/40 animate-ping" />
-              </span>
+            {/* Click ripple on the tile */}
+            {bentoClicking && (
+              <div className="absolute pointer-events-none z-10"
+                style={{ left: `${bentoCursorX}%`, top: `${bentoCursorY}%`, transform: "translate(-50%,-50%)" }}>
+                <div className="w-8 h-8 rounded-full border-2 border-pink-400 animate-ping opacity-60" />
+              </div>
             )}
           </div>
         </div>
@@ -531,33 +585,25 @@ export default function MoreCustomersDemo() {
         </div>
         <div className="relative">
           <button
-            className={`px-7 py-3 bg-foreground text-background rounded-xl text-sm font-semibold transition-all duration-150 ${phase === "clicking" ? "scale-95 brightness-75" : ""}`}
+            className={`px-7 py-3 bg-foreground text-background rounded-xl text-sm font-semibold transition-all duration-150 ${connectClicking ? "scale-95 brightness-75" : ""}`}
           >
             Connect Store
           </button>
+          {connectClicking && <ClickRipple />}
         </div>
 
-        {/* Cursor drifts from bottom-right toward button, then clicks */}
-        <Cursor
-          className="absolute pointer-events-none drop-shadow-md z-20"
-          style={{
-            left: cursorNearConnect ? "calc(50% + 38px)" : "82%",
-            top:  cursorNearConnect ? "calc(50% + 58px)" : "88%",
-            transform: phase === "clicking" ? "scale(0.82)" : "scale(1)",
-            transitionProperty: "left, top, transform",
-            transitionDuration: cursorNearConnect ? "600ms, 600ms, 80ms" : "0ms, 0ms, 80ms",
-            transitionTimingFunction: "cubic-bezier(0.4,0,0.2,1)",
-          }}
-        />
-
-        {/* Click ripple on Connect Store */}
-        {phase === "clicking" && (
-          <span
-            className="absolute pointer-events-none z-10"
-            style={{ left: "calc(50% + 44px)", top: "calc(50% + 64px)", transform: "translate(-50%,-50%)" }}
-          >
-            <span className="block w-8 h-8 rounded-full bg-white/50 animate-ping" />
-          </span>
+        {/* Cursor — glides from top-right to button centre, then clicks */}
+        {connectCursorVisible && (
+          <div className="absolute pointer-events-none z-20"
+            style={{
+              left: `${connectCursorX}%`, top: `${connectCursorY}%`,
+              transition: "left 0.7s cubic-bezier(0.4,0,0.2,1), top 0.7s cubic-bezier(0.4,0,0.2,1)",
+              transform: "translate(-50%,-50%)",
+            }}>
+            <div className={`transition-transform duration-75 ${connectClicking ? "scale-75" : "scale-100"}`}>
+              <CursorSVG />
+            </div>
+          </div>
         )}
       </div>
 
