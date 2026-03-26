@@ -92,29 +92,13 @@ function GeneratingDots({ label }: { label: string }) {
 /* ─── insight card ────────────────────────────────────────── */
 function InsightCard() {
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 border border-amber-200 p-4 space-y-3 animate-in fade-in slide-in-from-bottom-2 duration-400">
-      <div className="flex items-start gap-3">
-        <div className="w-9 h-9 rounded-xl bg-amber-100 border border-amber-200 flex items-center justify-center flex-shrink-0">
-          <ChefHat className="w-4 h-4 text-amber-600" />
-        </div>
-        <div>
-          <p className="text-[11px] font-semibold text-amber-600 uppercase tracking-widest mb-1">We've got a plan</p>
-          <p className="text-sm font-semibold text-foreground leading-snug">
-            So you're good at making pizza.
-          </p>
-        </div>
+    <div className="rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 border border-amber-200 p-4 flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2 duration-400">
+      <div className="w-9 h-9 rounded-xl bg-amber-100 border border-amber-200 flex items-center justify-center flex-shrink-0">
+        <ChefHat className="w-4 h-4 text-amber-600" />
       </div>
-      <p className="text-sm text-muted-foreground leading-relaxed">
-        Let's turn that into a{" "}
-        <span className="font-semibold text-foreground">pizza catering business from home</span>
-        {" "}— we'll build your brand, website, and get your first customers.
-      </p>
-      <div className="flex flex-wrap gap-1.5">
-        {["Logo & Brand", "Website", "First 100 Customers"].map((tag) => (
-          <span key={tag} className="text-[10px] font-medium bg-amber-100 text-amber-700 border border-amber-200 rounded-full px-2.5 py-0.5">
-            {tag}
-          </span>
-        ))}
+      <div>
+        <p className="text-sm font-bold text-foreground leading-snug">Pizza catering from home.</p>
+        <p className="text-xs text-amber-700 mt-0.5">Logo → Website → First 100 customers</p>
       </div>
     </div>
   );
