@@ -39,7 +39,7 @@ export default function BuildAppDemo() {
           </div>
           <div className="flex justify-center pt-2">
             <button className="h-10 sm:h-12 px-6 sm:px-10 text-sm sm:text-base bg-gradient-to-r from-violet-500 to-indigo-600 text-white shadow-lg shadow-violet-500/25 rounded-xl inline-flex items-center gap-2 font-medium">
-              Next — Add Details <ArrowRight className="w-4 h-4 ml-1 sm:ml-2" />
+              Build My App <ArrowRight className="w-4 h-4 ml-1 sm:ml-2" />
             </button>
           </div>
         </div>
