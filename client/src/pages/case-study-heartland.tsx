@@ -65,7 +65,7 @@ export default function CaseStudyHeartland() {
 
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-blue-500/20 rounded-3xl blur-3xl -z-10"></div>
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={heartlandImage} 
                 alt="Heartland Dental Location" 
                 className="w-full rounded-2xl shadow-2xl"

@@ -38,7 +38,7 @@ export default function CaseStudyLululemon() {
       <section className="pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-gray-100 rounded-2xl p-12 flex items-center justify-center">
-            <img src={lululemonLogo} alt="Lululemon logo" className="h-12 object-contain" />
+            <img loading="lazy" decoding="async" src={lululemonLogo} alt="Lululemon logo" className="h-12 object-contain" />
           </div>
         </div>
       </section>

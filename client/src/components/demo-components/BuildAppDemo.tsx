@@ -69,7 +69,7 @@ function CoffeeAppScreen() {
 
       {/* Promo card with real photo */}
       <div className="mx-2.5 mt-1 rounded-2xl overflow-hidden relative flex-shrink-0" style={{ height: 68 }}>
-        <img
+        <img loading="lazy" decoding="async"
           src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80"
           className="absolute inset-0 w-full h-full object-cover"
           alt="latte"
@@ -82,7 +82,7 @@ function CoffeeAppScreen() {
           <p className="text-white/60 text-[7px] uppercase tracking-wide mt-0.5">Sous Vide Egg Bites</p>
         </div>
         {/* Food photo on the left */}
-        <img
+        <img loading="lazy" decoding="async"
           src="https://images.unsplash.com/photo-1484980972926-edee96e0960d?w=200&q=80"
           className="absolute left-0 top-0 h-full w-20 object-cover"
           alt="food"
@@ -140,7 +140,7 @@ function BakeryAppScreen() {
           ].map((item) => (
             <div key={item.name} className="flex flex-col items-center gap-1.5">
               <div className="w-[62px] h-[62px] rounded-full overflow-hidden bg-gray-100 shadow-sm">
-                <img src={item.img} className="w-full h-full object-cover" alt={item.name} />
+                <img loading="lazy" decoding="async" src={item.img} className="w-full h-full object-cover" alt={item.name} />
               </div>
               <p className="text-[8.5px] font-medium text-gray-800 text-center leading-tight">{item.name}</p>
             </div>
@@ -180,7 +180,7 @@ function CleaningAppScreen() {
     <div className="flex flex-col h-full bg-white">
       {/* Hero image */}
       <div className="relative flex-shrink-0" style={{ height: 90 }}>
-        <img
+        <img loading="lazy" decoding="async"
           src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=500&q=80"
           className="w-full h-full object-cover"
           alt="clean home"
@@ -288,7 +288,7 @@ function GymAppScreen() {
           <div key={cls.name} className={`rounded-2xl border flex items-center gap-0 overflow-hidden ${cls.booked ? "border-violet-500/40" : "border-white/10"}`}>
             {/* Photo thumbnail */}
             <div className="w-14 h-14 flex-shrink-0 relative">
-              <img src={cls.img} className="w-full h-full object-cover" alt={cls.name} />
+              <img loading="lazy" decoding="async" src={cls.img} className="w-full h-full object-cover" alt={cls.name} />
               <div className={`absolute inset-0 ${cls.booked ? "bg-violet-500/20" : "bg-black/20"}`} />
             </div>
             {/* Info */}
@@ -462,8 +462,8 @@ function LaunchedView({ prompt }: { prompt: typeof PROMPTS[0] }) {
 
       {/* Store badges — official images */}
       <div className="flex gap-2.5">
-        <img src={appStoreBadge} alt="Download on the App Store" className="h-10 w-auto rounded-lg" />
-        <img src={googlePlayBadge} alt="Get it on Google Play" className="h-10 w-auto rounded-lg" />
+        <img loading="lazy" decoding="async" src={appStoreBadge} alt="Download on the App Store" className="h-10 w-auto rounded-lg" />
+        <img loading="lazy" decoding="async" src={googlePlayBadge} alt="Get it on Google Play" className="h-10 w-auto rounded-lg" />
       </div>
 
       <p className="text-[10px] text-muted-foreground/60">Grunt submitted both in one click</p>

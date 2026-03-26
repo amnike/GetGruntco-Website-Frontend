@@ -35,7 +35,7 @@ export default function CaseStudySagicor() {
       <section className="pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="aspect-[16/9] rounded-2xl overflow-hidden">
-            <img 
+            <img loading="lazy" decoding="async" 
               src={sagicorImage} 
               alt="Sagicor Bank" 
               className="w-full h-full object-cover"

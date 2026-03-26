@@ -235,7 +235,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
         <div className="flex justify-between items-center py-4" dir="ltr">
           <div className="flex items-center space-x-2 sm:space-x-3">
             <Link href="/" className="flex items-center">
-              <img
+              <img loading="eager" decoding="async" fetchpriority="high"
                 src={brandMark}
                 alt="Grunt AI"
                 className="h-10 sm:h-12 w-[180px] sm:w-[220px] object-contain object-left"
@@ -316,7 +316,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
         <div className="md:hidden fixed inset-0 top-0 bg-white z-[100] overflow-y-auto">
           <div className="flex justify-between items-center px-4 sm:px-6 py-4 border-b border-gray-100">
             <Link href="/" className="flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
-              <img
+              <img loading="eager" decoding="async" fetchpriority="high"
                 src={brandMark}
                 alt="Grunt AI"
                 className="h-10 sm:h-12 w-[180px] sm:w-[220px] object-contain object-left"

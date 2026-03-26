@@ -46,7 +46,7 @@ const FacebookPixel = ({ pixelId }: FacebookPixelProps) => {
       if (!existingNoscript) {
         const noscriptImg = document.createElement('noscript');
         noscriptImg.setAttribute('data-facebook-pixel', 'true');
-        noscriptImg.innerHTML = `<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1" />`;
+        noscriptImg.innerHTML = `<img loading="lazy" decoding="async" height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1" />`;
         document.head.appendChild(noscriptImg);
       }
     }

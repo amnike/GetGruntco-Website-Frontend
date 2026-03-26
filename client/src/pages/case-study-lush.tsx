@@ -38,7 +38,7 @@ export default function CaseStudyLush() {
       <section className="pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-emerald-50 rounded-2xl p-12 flex items-center justify-center">
-            <img src={lushLogo} alt="Lush logo" className="h-16 object-contain opacity-80" />
+            <img loading="lazy" decoding="async" src={lushLogo} alt="Lush logo" className="h-16 object-contain opacity-80" />
           </div>
         </div>
       </section>

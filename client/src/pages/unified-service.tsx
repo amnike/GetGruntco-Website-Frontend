@@ -117,7 +117,7 @@ export default function UnifiedService() {
                       key={index}
                       className="flex-shrink-0 flex items-center justify-center opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 mx-6"
                     >
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={logo.image}
                         alt={logo.name}
                         className="h-6 sm:h-7 w-auto object-contain"
@@ -135,7 +135,7 @@ export default function UnifiedService() {
                       key={`duplicate-${index}`}
                       className="flex-shrink-0 flex items-center justify-center opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 mx-6"
                     >
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={logo.image}
                         alt={logo.name}
                         className="h-6 sm:h-7 w-auto object-contain"
@@ -643,7 +643,7 @@ export default function UnifiedService() {
               <div className="grid grid-cols-1 lg:grid-cols-2">
                 {/* Image/Visual Side */}
                 <div className="relative">
-                  <img 
+                  <img loading="lazy" decoding="async" 
                     src={digicelImage} 
                     alt="Digicel Business team" 
                     className="w-full h-full object-cover min-h-[400px]"

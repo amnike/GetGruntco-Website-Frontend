@@ -159,7 +159,7 @@ export default function CompareHotjarClarity() {
                       </th>
                       <th className="text-center py-4 px-4 text-xs font-medium text-emerald-700 uppercase tracking-wider bg-emerald-50/60">
                         <div className="flex flex-col items-center gap-1.5">
-                          <img src="/favicon.png" alt="Grunt" className="w-5 h-5" />
+                          <img loading="lazy" decoding="async" src="/favicon.png" alt="Grunt" className="w-5 h-5" />
                           <span className="font-semibold">Grunt</span>
                         </div>
                       </th>
@@ -219,7 +219,7 @@ export default function CompareHotjarClarity() {
                           : <X className="w-4 h-4 text-gray-300" />}
                       </div>
                       <div className="flex flex-col items-center gap-1 bg-emerald-50 rounded-lg py-2.5 px-2 border border-emerald-100">
-                        <img src="/favicon.png" alt="Grunt" className="w-4 h-4" />
+                        <img loading="lazy" decoding="async" src="/favicon.png" alt="Grunt" className="w-4 h-4" />
                         <span className="text-[10px] text-emerald-700 font-semibold">Grunt</span>
                         {row.grunt
                           ? <CheckCircle2 className="w-4 h-4 text-emerald-500" />
@@ -270,7 +270,7 @@ export default function CompareHotjarClarity() {
                       </div>
                       <div className="flex items-start gap-3 px-5 py-4 bg-emerald-50/40">
                         <div className="w-8 h-8 rounded-lg bg-emerald-100 border border-emerald-200 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <img src="/favicon.png" alt="Grunt" className="w-4 h-4" />
+                          <img loading="lazy" decoding="async" src="/favicon.png" alt="Grunt" className="w-4 h-4" />
                         </div>
                         <div>
                           <p className="text-xs font-semibold text-emerald-600 uppercase tracking-wider mb-1">Grunt</p>

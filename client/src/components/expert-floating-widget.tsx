@@ -23,19 +23,19 @@ export function ExpertFloatingWidget() {
         >
           {/* Overlapping headshots */}
           <div className="flex items-center flex-shrink-0" style={{ width: 92 }}>
-            <img
+            <img loading="lazy" decoding="async"
               src={rep1}
               alt="Expert"
               className="w-10 h-10 rounded-full object-cover border-2 border-white flex-shrink-0"
               style={{ zIndex: 3, position: "relative" }}
             />
-            <img
+            <img loading="lazy" decoding="async"
               src={fredo}
               alt="Expert"
               className="w-10 h-10 rounded-full object-cover border-2 border-white flex-shrink-0"
               style={{ zIndex: 2, position: "relative", marginLeft: -14 }}
             />
-            <img
+            <img loading="lazy" decoding="async"
               src={paulina}
               alt="Expert"
               className="w-10 h-10 rounded-full object-cover border-2 border-white flex-shrink-0"

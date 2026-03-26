@@ -466,7 +466,7 @@ function GruntDiagnosisMockup() {
   return (
     <div className="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-sm">
       <div className="flex items-center gap-2.5 mb-1">
-        <img src="/favicon.png" alt="" className="w-6 h-6" />
+        <img loading="lazy" decoding="async" src="/favicon.png" alt="" className="w-6 h-6" />
         <span className="text-sm font-bold text-gray-900">AI Diagnosis Report</span>
       </div>
       <p className="text-xs text-gray-500 mb-4 ml-[34px]">Here's what Grunt found</p>

@@ -155,7 +155,7 @@ export default function CaseStudies() {
               >
                 {/* Header */}
                 <div className="px-8 pt-8 pb-5 flex flex-col sm:flex-row sm:items-center gap-4">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={study.logo}
                     alt={study.name}
                     className="h-8 w-auto object-contain self-start sm:self-center flex-shrink-0 grayscale"

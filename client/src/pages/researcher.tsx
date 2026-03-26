@@ -268,7 +268,7 @@ function Examples() {
           <span className="text-[10px] text-gray-400 mx-auto">frankbody.com</span>
         </div>
         <div className="relative">
-          <img src={frankBodyImg} alt="Frank Body website" className="w-full block" draggable={false} />
+          <img loading="lazy" decoding="async" src={frankBodyImg} alt="Frank Body website" className="w-full block" draggable={false} />
           <div className="absolute bottom-0 left-0 right-0 bg-white/85 backdrop-blur-sm border-t border-gray-100/50 px-2.5 py-1 flex items-center gap-2">
             <p className="text-[8px] text-gray-400 whitespace-nowrap">Having trouble finding the right product?</p>
             <div className="flex gap-1">
@@ -350,7 +350,7 @@ function Resolution() {
             </div>
             <span className="text-[10px] text-gray-400 mx-auto">frankbody.com</span>
           </div>
-          <img src={shopByConcernImg} alt="Shop By Concern navigation added to Frank Body" className="w-full block" draggable={false} />
+          <img loading="lazy" decoding="async" src={shopByConcernImg} alt="Shop By Concern navigation added to Frank Body" className="w-full block" draggable={false} />
         </div>
       </div>
     </div>

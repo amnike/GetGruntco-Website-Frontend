@@ -522,12 +522,11 @@ function IntegrationCard({ integration }: { integration: Integration }) {
     >
       <div className={`w-10 h-10 ${!logoUrl || logoError ? integration.bgColor : 'bg-white border border-gray-100'} rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden`}>
         {logoUrl && !logoError ? (
-          <img
+          <img loading="lazy" decoding="async"
             src={logoUrl}
             alt={integration.name}
             className="w-7 h-7 object-contain"
             onError={() => setLogoError(true)}
-            loading="lazy"
           />
         ) : (
           integration.icon

@@ -38,7 +38,7 @@ export default function CaseStudyLuseta() {
       <section className="pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-purple-50 rounded-2xl p-12 flex items-center justify-center">
-            <img src={lusetaLogo} alt="Luseta Beauty logo" className="h-14 object-contain" />
+            <img loading="lazy" decoding="async" src={lusetaLogo} alt="Luseta Beauty logo" className="h-14 object-contain" />
           </div>
         </div>
       </section>

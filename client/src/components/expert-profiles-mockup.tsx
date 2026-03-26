@@ -241,7 +241,7 @@ export function ExpertProfilesMockup() {
                 animate={{ scale: selectedExperts.includes(i) ? 1.02 : 1 }}
               >
                 <div className="relative w-12 h-12 mx-auto mb-2">
-                  <img src={expert.src} alt={expert.name} className="w-full h-full rounded-full object-cover" />
+                  <img loading="lazy" decoding="async" src={expert.src} alt={expert.name} className="w-full h-full rounded-full object-cover" />
                   {selectedExperts.includes(i) && (
                     <motion.div
                       initial={{ scale: 0 }}

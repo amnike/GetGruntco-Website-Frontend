@@ -474,7 +474,7 @@ export default function Studio() {
                 <h3 className="relative z-10 font-semibold text-base text-gray-900 mb-1">Website + Logo</h3>
                 <p className="relative z-10 text-gray-500 text-sm mb-3">Grunt AI builds your branding, logo, and website — all within seconds.</p>
                 <div className="absolute bottom-0 right-0 w-[80%] translate-y-4 translate-x-4 z-0">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/website-preview.png"
                     alt="Professional website example"
                     className="w-full drop-shadow-2xl"

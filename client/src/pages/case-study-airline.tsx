@@ -156,7 +156,7 @@ export default function CaseStudyAirline() {
                       <div className="absolute top-2 right-2 bg-red-500 text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
                         Exhibit A
                       </div>
-                      <img 
+                      <img loading="lazy" decoding="async" 
                         src={evidenceDueDiligencePath}
                         alt="Email confirming visa eligibility from Egyptian Consulate"
                         className="w-full rounded opacity-95"
@@ -184,7 +184,7 @@ export default function CaseStudyAirline() {
                       <div className="absolute top-2 right-2 bg-red-500 text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
                         Exhibit B
                       </div>
-                      <img 
+                      <img loading="lazy" decoding="async" 
                         src={evidenceEmail2Path}
                         alt="Email evidence showing airline's outdated information response"
                         className="w-full rounded opacity-95"
@@ -212,7 +212,7 @@ export default function CaseStudyAirline() {
                       <div className="absolute top-2 right-2 bg-red-500 text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
                         Exhibit C
                       </div>
-                      <img 
+                      <img loading="lazy" decoding="async" 
                         src={evidenceEmailPath}
                         alt="Email response from visa verification company"
                         className="w-full rounded opacity-95"
@@ -240,7 +240,7 @@ export default function CaseStudyAirline() {
                       <div className="absolute top-2 right-2 bg-red-500 text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">
                         Exhibit D
                       </div>
-                      <img 
+                      <img loading="lazy" decoding="async" 
                         src={evidenceEmail3Path}
                         alt="Ticket closed without resolution"
                         className="w-full rounded opacity-95"

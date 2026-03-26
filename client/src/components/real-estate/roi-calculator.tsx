@@ -27,7 +27,7 @@ export function RealEstateROICalculator() {
           {/* Image side */}
           <div className="relative">
             <div className="aspect-[4/3] rounded-2xl overflow-hidden">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={sadlerTeamImage} 
                 alt="Sadler Real Estate Team" 
                 className="w-full h-full object-cover"

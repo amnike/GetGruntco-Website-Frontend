@@ -219,7 +219,7 @@ function VisitorStoryDemo() {
         <div className="flex flex-col bg-gray-50/50" style={{ height: 380 }}>
           <div className="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between bg-white">
             <div className="flex items-center gap-2">
-              <img src="/favicon.png" alt="" className="w-4 h-4" />
+              <img loading="lazy" decoding="async" src="/favicon.png" alt="" className="w-4 h-4" />
               <span className="text-xs font-semibold text-gray-900">Grunt</span>
               <span className="text-[9px] text-gray-400 font-mono bg-gray-100 px-1.5 py-0.5 rounded">Visitor #847</span>
             </div>

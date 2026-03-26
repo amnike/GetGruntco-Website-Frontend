@@ -38,7 +38,7 @@ export default function CaseStudyAritzia() {
       <section className="pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-amber-50 rounded-2xl p-12 flex items-center justify-center">
-            <img src={aritziaLogo} alt="Aritzia logo" className="h-12 object-contain" />
+            <img loading="lazy" decoding="async" src={aritziaLogo} alt="Aritzia logo" className="h-12 object-contain" />
           </div>
         </div>
       </section>

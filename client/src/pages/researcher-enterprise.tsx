@@ -20,7 +20,7 @@ function CameraViewMockup() {
         </div>
 
         <div className="relative rounded-xl overflow-hidden">
-          <img src={storeCameraImg} alt="AI-powered grocery store camera feed with detection overlays" className="w-full rounded-xl" />
+          <img loading="lazy" decoding="async" src={storeCameraImg} alt="AI-powered grocery store camera feed with detection overlays" className="w-full rounded-xl" />
 
           <div className="absolute top-[15%] left-[10%] w-[22%] h-[55%] border-2 border-emerald-400 rounded-md">
             <div className="absolute -top-5 left-0 bg-emerald-500 text-white text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded whitespace-nowrap">
@@ -132,7 +132,7 @@ export default function ResearcherEnterprise() {
                     <span className="text-[9px] text-gray-400">Last 7 days</span>
                   </div>
                   <div className="relative">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={heatmapContentImg}
                       alt=""
                       className="w-full block"
@@ -205,7 +205,7 @@ export default function ResearcherEnterprise() {
                   </div>
                 </div>
                 <div className="relative">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={journeyContentImg}
                     alt=""
                     className="w-full block"

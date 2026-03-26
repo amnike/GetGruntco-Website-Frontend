@@ -883,7 +883,7 @@ export default function Ecommerce() {
                   onMouseEnter={() => setHoveredHomeBrand(brand)}
                   onClick={() => setHoveredHomeBrand(hoveredHomeBrand?.name === brand.name ? null : brand)}
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={brand.logo}
                     alt={brand.name}
                     className="max-h-7 w-auto object-contain transition-all duration-200"
@@ -907,7 +907,7 @@ export default function Ecommerce() {
           {hoveredHomeBrand && (
             <div className="px-6 pb-6">
               <div className="max-w-2xl mx-auto bg-gray-50 border border-gray-100 rounded-2xl px-6 py-4 flex items-center gap-5">
-                <img
+                <img loading="lazy" decoding="async"
                   src={hoveredHomeBrand.logo}
                   alt={hoveredHomeBrand.name}
                   className="max-h-6 w-auto object-contain flex-shrink-0 grayscale"
@@ -1086,8 +1086,8 @@ export default function Ecommerce() {
                 {/* Scrolling website preview */}
                 <div className="overflow-hidden" style={{ height: 260, transform: "translateZ(0)", WebkitTransform: "translateZ(0)" }}>
                   <div className="animate-frank-scroll">
-                    <img src={frankBodyHero} alt="Frank Body hero" className="w-full block" draggable={false} />
-                    <img src={frankBodyProducts} alt="Frank Body products" className="w-full block" draggable={false} />
+                    <img loading="lazy" decoding="async" src={frankBodyHero} alt="Frank Body hero" className="w-full block" draggable={false} />
+                    <img loading="lazy" decoding="async" src={frankBodyProducts} alt="Frank Body products" className="w-full block" draggable={false} />
                   </div>
                 </div>
                 {/* Color palette strip — Frank Body brand */}

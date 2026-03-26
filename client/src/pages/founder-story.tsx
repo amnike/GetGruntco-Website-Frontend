@@ -31,7 +31,7 @@ export default function FounderStory() {
               </p>
             </div>
             <div className="lg:col-span-2 order-1 lg:order-2">
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={founderImage} 
                 alt="Nick - Founder & CEO"
                 className="w-40 h-40 sm:w-56 sm:h-56 lg:w-72 lg:h-72 object-cover rounded-2xl"

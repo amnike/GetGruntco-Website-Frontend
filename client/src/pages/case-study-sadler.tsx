@@ -37,7 +37,7 @@ export default function CaseStudySadler() {
       <section className="pb-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="aspect-[16/9] rounded-2xl overflow-hidden">
-            <img 
+            <img loading="lazy" decoding="async" 
               src={sadlerTeamImage} 
               alt="Sadler Real Estate Team" 
               className="w-full h-full object-cover"

@@ -368,7 +368,7 @@ export default function BuildAnApp() {
                 style={{ height: 52 }}
                 title={brand.name}
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={brand.logo}
                   alt={brand.name}
                   className="max-h-8 w-auto object-contain opacity-60 hover:opacity-100 transition-opacity grayscale hover:grayscale-0"
@@ -460,7 +460,7 @@ export default function BuildAnApp() {
                   className="flex-shrink-0 rounded-t-[28px] overflow-hidden shadow-xl"
                   style={{ width: 220 }}
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={src}
                     alt={`App screenshot ${i + 1}`}
                     className="w-full block h-auto"
@@ -582,7 +582,7 @@ export default function BuildAnApp() {
             {/* Photo */}
             <FadeIn className="relative">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-                <img
+                <img loading="lazy" decoding="async"
                   src={velvetTacoPhoto}
                   alt="Velvet Taco Nashville location"
                   className="w-full object-cover"
@@ -591,7 +591,7 @@ export default function BuildAnApp() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6">
                   <div className="flex items-center gap-3">
-                    <img src={appLogo6} alt="Velvet Taco" className="h-8 w-auto object-contain brightness-0 invert" />
+                    <img loading="lazy" decoding="async" src={appLogo6} alt="Velvet Taco" className="h-8 w-auto object-contain brightness-0 invert" />
                   </div>
                   <p className="text-white/70 text-xs mt-1">Nashville, TN — Division Street</p>
                 </div>

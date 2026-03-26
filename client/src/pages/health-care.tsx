@@ -105,7 +105,7 @@ export default function HealthCare() {
           <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
             <div className="grid lg:grid-cols-5 gap-0">
               <div className="lg:col-span-2 relative">
-                <img 
+                <img loading="lazy" decoding="async" 
                   src={heartlandImage} 
                   alt="Heartland Dental Location" 
                   className="w-full h-full object-cover min-h-[250px] lg:min-h-full"

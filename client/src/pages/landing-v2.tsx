@@ -148,35 +148,35 @@ export default function LandingV2() {
             <div className="flex animate-continuous-scroll">
               {/* First set of logos */}
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
-                <img
+                <img loading="lazy" decoding="async"
                   src={bLabanLogo}
                   alt="B.Laban Restaurant"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
-                <img
+                <img loading="lazy" decoding="async"
                   src={freshBurgerLogo}
                   alt="Fresh Burger"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
-                <img
+                <img loading="lazy" decoding="async"
                   src={papaJohnsLogo}
                   alt="Papa John's Pizza"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
-                <img
+                <img loading="lazy" decoding="async"
                   src={cinnambonLogo}
                   alt="Cinnabon"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
-                <img
+                <img loading="lazy" decoding="async"
                   src={broccarLogo}
                   alt="Broccar Restaurant"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
@@ -184,35 +184,35 @@ export default function LandingV2() {
               </div>
               {/* Duplicate set for seamless loop */}
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
-                <img
+                <img loading="lazy" decoding="async"
                   src={bLabanLogo}
                   alt="B.Laban Restaurant"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
-                <img
+                <img loading="lazy" decoding="async"
                   src={freshBurgerLogo}
                   alt="Fresh Burger"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
-                <img
+                <img loading="lazy" decoding="async"
                   src={papaJohnsLogo}
                   alt="Papa John's Pizza"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
-                <img
+                <img loading="lazy" decoding="async"
                   src={cinnambonLogo}
                   alt="Cinnabon"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
                 />
               </div>
               <div className="flex-shrink-0 flex items-center justify-center opacity-60 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300 mx-8 lg:mx-12">
-                <img
+                <img loading="lazy" decoding="async"
                   src={broccarLogo}
                   alt="Broccar Restaurant"
                   className="h-8 sm:h-10 lg:h-12 w-auto object-contain"

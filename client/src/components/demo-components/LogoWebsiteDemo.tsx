@@ -267,7 +267,7 @@ export default function LogoWebsiteDemo() {
                     >
                       {clicking && opt.idx === 0 && <ClickRipple />}
                       <div className="bg-white flex items-center justify-center p-3" style={{ aspectRatio: "4/3" }}>
-                        <img src={opt.src} alt={`Logo ${opt.idx + 1}`} className="max-h-full max-w-full object-contain" />
+                        <img loading="lazy" decoding="async" src={opt.src} alt={`Logo ${opt.idx + 1}`} className="max-h-full max-w-full object-contain" />
                       </div>
                       {isSelected && <div className="bg-primary/10 text-primary text-center text-xs font-medium py-1">Selected</div>}
                     </div>
@@ -293,7 +293,7 @@ export default function LogoWebsiteDemo() {
                     >
                       {clicking && opt.idx === 0 && <ClickRipple />}
                       <div className="overflow-hidden" style={{ aspectRatio: "16/9" }}>
-                        <img src={opt.src} alt={`Website ${opt.idx + 1}`} className="w-full h-full object-cover object-top" />
+                        <img loading="lazy" decoding="async" src={opt.src} alt={`Website ${opt.idx + 1}`} className="w-full h-full object-cover object-top" />
                       </div>
                       {isSelected && <div className="bg-primary/10 text-primary text-center text-xs font-medium py-1">Selected</div>}
                     </div>

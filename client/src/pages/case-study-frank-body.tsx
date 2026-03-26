@@ -37,7 +37,7 @@ export default function CaseStudyFrankBody() {
       <section className="pb-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="aspect-[16/9] rounded-2xl overflow-hidden">
-            <img
+            <img loading="lazy" decoding="async"
               src={frankBodyImage}
               alt="Frank Body products"
               className="w-full h-full object-cover object-bottom"
@@ -160,7 +160,7 @@ export default function CaseStudyFrankBody() {
                 <span className="text-[10px] text-gray-400 mx-auto">frankbody.com</span>
               </div>
               <div className="relative">
-                <img src={frankBodyImg} alt="Frank Body website" className="w-full block" draggable={false} />
+                <img loading="lazy" decoding="async" src={frankBodyImg} alt="Frank Body website" className="w-full block" draggable={false} />
                 <div className="absolute bottom-0 left-0 right-0 bg-white/85 backdrop-blur-sm border-t border-gray-100/50 px-2.5 py-1 flex items-center gap-2">
                   <p className="text-[8px] text-gray-400 whitespace-nowrap">Having trouble finding the right product?</p>
                   <div className="flex gap-1">
@@ -288,7 +288,7 @@ export default function CaseStudyFrankBody() {
                 </div>
                 <span className="text-[10px] text-gray-400 mx-auto">frankbody.com</span>
               </div>
-              <img src={shopByConcernImg} alt="Shop By Concern navigation added to Frank Body" className="w-full block" draggable={false} />
+              <img loading="lazy" decoding="async" src={shopByConcernImg} alt="Shop By Concern navigation added to Frank Body" className="w-full block" draggable={false} />
             </div>
           </div>
         </div>

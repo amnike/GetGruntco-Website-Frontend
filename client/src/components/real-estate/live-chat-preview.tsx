@@ -249,22 +249,22 @@ export function RealEstateLiveChatPreview({ onScrollToDemo }: RealEstateLiveChat
                           <div key={index} className="flex justify-end">
                             <div className="bg-primary rounded-lg p-3 max-w-sm">
                               <div className="grid grid-cols-2 gap-2">
-                                <img 
+                                <img loading="lazy" decoding="async" 
                                   src={propertyPhoto1} 
                                   alt="Property exterior with pool"
                                   className="w-full h-20 object-cover rounded"
                                 />
-                                <img 
+                                <img loading="lazy" decoding="async" 
                                   src={propertyPhoto2} 
                                   alt="Property exterior and patio"
                                   className="w-full h-20 object-cover rounded"
                                 />
-                                <img 
+                                <img loading="lazy" decoding="async" 
                                   src={propertyPhoto3} 
                                   alt="Modern living room"
                                   className="w-full h-20 object-cover rounded"
                                 />
-                                <img 
+                                <img loading="lazy" decoding="async" 
                                   src={propertyPhoto4} 
                                   alt="Modern kitchen"
                                   className="w-full h-20 object-cover rounded"

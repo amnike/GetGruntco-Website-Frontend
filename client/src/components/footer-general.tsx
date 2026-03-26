@@ -28,7 +28,7 @@ export function FooterGeneral({
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <div className="mb-4 sm:mb-6">
-              <img
+              <img loading="lazy" decoding="async"
                 src={footerLogo}
                 alt="Grunt - Conversion Intelligence"
                 className="h-10 sm:h-12 w-auto"

@@ -163,7 +163,7 @@ function LogoSelectStep({ cycle }: { cycle: number }) {
             <div key={idx} className={`relative rounded-xl overflow-hidden border transition-all duration-300 ${isSelected ? "ring-2 ring-primary border-primary" : "border-border"}`}>
               {clicking && idx === 0 && <ClickRipple />}
               <div className="bg-white flex items-center justify-center p-2" style={{ aspectRatio: "4/3" }}>
-                <img src={src} alt={`Logo ${idx + 1}`} className="max-h-full max-w-full object-contain" />
+                <img loading="lazy" decoding="async" src={src} alt={`Logo ${idx + 1}`} className="max-h-full max-w-full object-contain" />
               </div>
               {isSelected && <div className="bg-primary/10 text-primary text-center text-[10px] font-medium py-0.5">Selected ✓</div>}
             </div>
@@ -219,7 +219,7 @@ function WebsiteSelectStep({ cycle }: { cycle: number }) {
             <div key={idx} className={`relative rounded-xl overflow-hidden border transition-all duration-300 ${isSelected ? "ring-2 ring-primary border-primary" : "border-border"}`}>
               {clicking && idx === 0 && <ClickRipple />}
               <div className="overflow-hidden" style={{ aspectRatio: "16/9" }}>
-                <img src={src} alt={`Site ${idx + 1}`} className="w-full h-full object-cover object-top" />
+                <img loading="lazy" decoding="async" src={src} alt={`Site ${idx + 1}`} className="w-full h-full object-cover object-top" />
               </div>
               {isSelected && <div className="bg-primary/10 text-primary text-center text-[10px] font-medium py-0.5">Selected ✓</div>}
             </div>
