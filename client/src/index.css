@@ -336,8 +336,3 @@
   backface-visibility: hidden;
 }
 
-
-/* Image loading optimizations */
-img {
-  background-color: #f0ede8;
-}
