@@ -826,7 +826,7 @@ export default function Ecommerce() {
             </span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Grunt is an AI-powered platform designed to help you find an idea, start, build, and grow your business all in one place.
+            Grunt is an all-in-one platform designed to help you find an idea, start, build, and grow your business all in one place.
           </p>
           <div className="flex justify-center mb-10">
             <Button 
