@@ -365,6 +365,7 @@ export default function MoreCustomersDemo() {
   const [cursorY, setCursorY]   = useState(50);
   const [rearrangeProgress, setRearrangeProgress] = useState(0);
   const [cursorApproaching, setCursorApproaching] = useState(false);
+  const [cursorNearConnect, setCursorNearConnect] = useState(false);
   const typingRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const store = STORES[storeIdx];
@@ -403,6 +404,15 @@ export default function MoreCustomersDemo() {
   useEffect(() => {
     if (phase !== "results") { setCursorApproaching(false); return; }
     const t = setTimeout(() => setCursorApproaching(true), 1600);
+    return () => clearTimeout(t);
+  }, [phase, cycleKey]);
+
+  /* Cursor drift toward Connect Store button */
+  useEffect(() => {
+    if (phase !== "input" && phase !== "clicking") { setCursorNearConnect(false); return; }
+    if (phase === "clicking") { setCursorNearConnect(true); return; }
+    /* input phase: drift in after typing is mostly done (~1400ms) */
+    const t = setTimeout(() => setCursorNearConnect(true), 1400);
     return () => clearTimeout(t);
   }, [phase, cycleKey]);
 
@@ -524,11 +534,35 @@ export default function MoreCustomersDemo() {
           </div>
         </div>
         <div className="relative">
-          <button className={`px-7 py-3 bg-foreground text-background rounded-xl text-sm font-semibold transition-all duration-200 ${phase === "clicking" ? "scale-95 opacity-80" : ""}`}>
+          <button
+            className={`px-7 py-3 bg-foreground text-background rounded-xl text-sm font-semibold transition-all duration-150 ${phase === "clicking" ? "scale-95 brightness-75" : ""}`}
+          >
             Connect Store
           </button>
-          <Cursor className={`absolute -bottom-3 -right-4 transition-all duration-500 ${phase === "clicking" ? "opacity-100" : "opacity-0 translate-x-4 translate-y-4"}`} />
         </div>
+
+        {/* Cursor drifts from bottom-right toward button, then clicks */}
+        <Cursor
+          className="absolute pointer-events-none drop-shadow-md z-20"
+          style={{
+            left: cursorNearConnect ? "calc(50% + 38px)" : "82%",
+            top:  cursorNearConnect ? "calc(50% + 58px)" : "88%",
+            transform: phase === "clicking" ? "scale(0.82)" : "scale(1)",
+            transitionProperty: "left, top, transform",
+            transitionDuration: cursorNearConnect ? "600ms, 600ms, 80ms" : "0ms, 0ms, 80ms",
+            transitionTimingFunction: "cubic-bezier(0.4,0,0.2,1)",
+          }}
+        />
+
+        {/* Click ripple on Connect Store */}
+        {phase === "clicking" && (
+          <span
+            className="absolute pointer-events-none z-10"
+            style={{ left: "calc(50% + 44px)", top: "calc(50% + 64px)", transform: "translate(-50%,-50%)" }}
+          >
+            <span className="block w-8 h-8 rounded-full bg-white/50 animate-ping" />
+          </span>
+        )}
       </div>
 
       {/* ── SCANNING VIEW ── */}
