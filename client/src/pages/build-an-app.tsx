@@ -478,9 +478,9 @@ export default function BuildAnApp() {
           <div className="text-center mb-12">
             <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-2">Ideas to get started</p>
             <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">
-              What you can build
+              Start Building Today!
             </h2>
-            <p className="text-gray-500 text-lg max-w-xl mx-auto">These are examples of apps businesses you can build.</p>
+            <p className="text-gray-500 text-lg max-w-xl mx-auto">Let's build you something to help your business grow!</p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
