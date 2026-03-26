@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useTypingPlaceholder } from "./use-typing-placeholder";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, PartyPopper } from "lucide-react";
 import logo1 from "@assets/image_1774530143044.png";
 import logo2 from "@assets/image_1774530179454.png";
 import site1 from "@assets/image_1774530271320.png";
@@ -24,8 +24,9 @@ const GENERATING_LABELS: Record<number, string> = {
   2: "Generating Website Designs...",
 };
 
-const CONTENT_TIMINGS = [3500, 3000, 3000, 4000];
+const CONTENT_TIMINGS = [3500, 3000, 3000, 3000];
 const GENERATING_DURATION = 1400;
+const CONGRATS_DURATION = 3500;
 
 function CursorSVG() {
   return (
@@ -39,6 +40,27 @@ function ClickRipple() {
   return (
     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
       <div className="w-6 h-6 rounded-full border-2 border-primary animate-ping opacity-60" />
+    </div>
+  );
+}
+
+function CongratsScreen() {
+  return (
+    <div className="flex flex-col items-center justify-center gap-4 py-8 animate-in fade-in zoom-in-95 duration-500">
+      <div className="w-14 h-14 rounded-full bg-emerald-100 flex items-center justify-center">
+        <PartyPopper className="w-7 h-7 text-emerald-600" />
+      </div>
+      <div className="text-center space-y-1.5">
+        <p className="text-base font-bold text-foreground">Your website is live!</p>
+        <p className="text-sm text-muted-foreground">Visit it at</p>
+        <a className="text-sm font-semibold text-primary underline underline-offset-2">
+          mellowmushroom.com
+        </a>
+      </div>
+      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200">
+        <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+        <span className="text-xs font-medium text-emerald-700">Live now</span>
+      </div>
     </div>
   );
 }
@@ -68,7 +90,7 @@ export default function LogoWebsiteDemo() {
 
   const [step, setStep] = useState(0);
   const [cycle, setCycle] = useState(0);
-  const [phase, setPhase] = useState<"content" | "generating">("content");
+  const [phase, setPhase] = useState<"content" | "generating" | "congrats">("content");
   const [generatingLabel, setGeneratingLabel] = useState("");
 
   const [cursorX, setCursorX] = useState(85);
@@ -77,7 +99,7 @@ export default function LogoWebsiteDemo() {
   const [selected, setSelected] = useState(false);
   const [clicking, setClicking] = useState(false);
 
-  // Content phase timer → switch to generating
+  // Content phase timer → generating or congrats
   useEffect(() => {
     if (phase !== "content") return;
     const t = setTimeout(() => {
@@ -85,9 +107,7 @@ export default function LogoWebsiteDemo() {
         setGeneratingLabel(GENERATING_LABELS[step]);
         setPhase("generating");
       } else {
-        setStep(0);
-        setCycle((c) => c + 1);
-        setPhase("content");
+        setPhase("congrats");
       }
     }, CONTENT_TIMINGS[step]);
     return () => clearTimeout(t);
@@ -102,6 +122,17 @@ export default function LogoWebsiteDemo() {
     }, GENERATING_DURATION);
     return () => clearTimeout(t);
   }, [phase, step]);
+
+  // Congrats phase timer → loop back
+  useEffect(() => {
+    if (phase !== "congrats") return;
+    const t = setTimeout(() => {
+      setStep(0);
+      setCycle((c) => c + 1);
+      setPhase("content");
+    }, CONGRATS_DURATION);
+    return () => clearTimeout(t);
+  }, [phase]);
 
   // Cursor sequence for steps 1, 2, 3 (content phase only)
   useEffect(() => {
@@ -155,6 +186,9 @@ export default function LogoWebsiteDemo() {
         >
           {/* Generating overlay */}
           {phase === "generating" && <GeneratingScreen label={generatingLabel} />}
+
+          {/* Congrats screen */}
+          {phase === "congrats" && <CongratsScreen />}
 
           {/* Floating cursor — content phase only */}
           {phase === "content" && step > 0 && cursorVisible && (
