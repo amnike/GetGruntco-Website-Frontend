@@ -1,11 +1,31 @@
 import { useState, useEffect } from "react";
 import { Sparkles, ArrowRight, CheckCircle2, Circle, TrendingUp, Users, DollarSign, MousePointerClick } from "lucide-react";
 import { SiMeta } from "react-icons/si";
-import { useTypingPlaceholder } from "./use-typing-placeholder";
 import logo1 from "@assets/image_1774530143044.png";
 import logo2 from "@assets/image_1774530179454.png";
 import site1 from "@assets/image_1774530271320.png";
 import site2 from "@assets/image_1774530415639.png";
+
+function useOneShotTyping(text: string, speed = 45, cycle = 0) {
+  const [displayed, setDisplayed] = useState("");
+
+  useEffect(() => {
+    setDisplayed("");
+    let i = 0;
+    const tick = () => {
+      i++;
+      setDisplayed(text.slice(0, i));
+      if (i < text.length) {
+        setTimeout(tick, speed + Math.random() * 30);
+      }
+    };
+    const t = setTimeout(tick, speed);
+    return () => clearTimeout(t);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cycle]);
+
+  return displayed;
+}
 
 const AD_TASKS = [
   { icon: SiMeta,            title: "Run Meta Ad Campaign",          detail: "3 creatives ready — Carousel, Story, Reel", delay: 600 },
@@ -301,9 +321,9 @@ function ResultsScreen() {
 }
 
 export default function StudioDemo() {
-  const typingPlaceholder = useTypingPlaceholder(["a pizza shop in NY"], 45);
   const [phase, setPhase] = useState<Phase>("typing");
   const [cycle, setCycle] = useState(0);
+  const typingText = useOneShotTyping("a pizza shop in NY", 45, cycle);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -333,7 +353,7 @@ export default function StudioDemo() {
           <div className="flex items-center gap-2 rounded-lg border bg-background px-3 py-2 shadow-sm border-border">
             <Sparkles className="w-4 h-4 text-muted-foreground flex-shrink-0" />
             <div className="flex-1 text-sm text-muted-foreground/60 truncate">
-              {typingPlaceholder}
+              {typingText}
               <span className="inline-block w-[2px] h-[1.1em] bg-muted-foreground/30 ml-0.5 align-text-bottom animate-pulse" />
             </div>
             <button className="inline-flex items-center gap-1 bg-primary text-primary-foreground text-xs font-medium px-3 py-1.5 rounded-md whitespace-nowrap">
