@@ -1153,87 +1153,9 @@ export default function Ecommerce() {
               </div>
             </div>
 
-            {/* Build An App UI mockup */}
-            <div className="lg:order-1 min-w-0 overflow-hidden">
-              <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden flex" style={{ minHeight: 360 }}>
-                {/* Sidebar */}
-                <div className="w-36 flex-shrink-0 border-r border-gray-100 bg-gray-50 py-4 px-3 flex flex-col gap-1">
-                  <div className="flex items-center gap-1.5 mb-3">
-                    <div className="w-5 h-5 rounded-full bg-orange-400 flex items-center justify-center">
-                      <span className="text-white text-[8px] font-bold">G</span>
-                    </div>
-                    <span className="text-gray-800 text-[11px] font-bold">grunt</span>
-                  </div>
-                  <p className="text-[9px] text-gray-400 uppercase tracking-wider mb-1">Navigation</p>
-                  {["Home"].map((item) => (
-                    <div key={item} className="text-[10px] text-gray-500 py-0.5 px-1.5 rounded flex items-center gap-1">
-                      <div className="w-2 h-2 rounded-sm bg-gray-300"></div>
-                      {item}
-                    </div>
-                  ))}
-                  <p className="text-[9px] text-gray-400 uppercase tracking-wider mt-2 mb-1">Services</p>
-                  {["Start Your Business", "Market Research"].map((item) => (
-                    <div key={item} className="text-[10px] text-gray-500 py-0.5 px-1.5 rounded flex items-center gap-1">
-                      <div className="w-2 h-2 rounded-sm bg-gray-300"></div>
-                      {item}
-                    </div>
-                  ))}
-                  <div className="text-[10px] text-violet-700 font-semibold bg-violet-50 py-0.5 px-1.5 rounded flex items-center gap-1">
-                    <div className="w-2 h-2 rounded-sm bg-violet-400"></div>
-                    Build An App
-                  </div>
-                  <p className="text-[9px] text-gray-400 uppercase tracking-wider mt-2 mb-1">My Website</p>
-                  {["Your Website Activity", "Website Diagnosis"].map((item) => (
-                    <div key={item} className="text-[10px] text-gray-500 py-0.5 px-1.5 rounded flex items-center gap-1">
-                      <div className="w-2 h-2 rounded-sm bg-gray-300"></div>
-                      {item}
-                    </div>
-                  ))}
-                </div>
-
-                {/* Main content */}
-                <div className="flex-1 px-5 py-5 flex flex-col items-center text-center">
-                  {/* Badge */}
-                  <div className="inline-flex items-center gap-1.5 bg-violet-50 border border-violet-200 text-violet-700 text-[10px] font-medium px-3 py-1 rounded-full mb-3">
-                    <span>⚡</span> Launch your app in 90 mins
-                  </div>
-
-                  <h3 className="font-bold text-gray-900 text-lg leading-tight mb-1">Apps You Can Build</h3>
-                  <p className="text-gray-500 text-[11px] mb-4">Describe what your business needs. AI builds it for you.</p>
-
-                  {/* Input */}
-                  <div className="w-full mb-3">
-                    <p className="text-gray-700 text-[11px] font-medium mb-1.5">I want to build an app that</p>
-                    <div className="w-full border-b-2 border-violet-400 pb-1">
-                      <span className="typewriter-text text-gray-600 text-[11px]">lets tenants submit repair requests</span>
-                      <span className="typewriter-cursor"></span>
-                    </div>
-                  </div>
-
-                  <div className="w-full bg-violet-600 text-white text-[11px] font-semibold py-2 px-4 rounded-lg flex items-center justify-center gap-1 mb-4">
-                    Next — Add Details →
-                  </div>
-
-                  {/* App cards */}
-                  <div className="w-full text-left">
-                    <p className="text-[10px] font-semibold text-gray-700 mb-0.5">Apps You Can Build</p>
-                    <p className="text-[9px] text-gray-400 mb-2">Click any to get started</p>
-                    <div className="grid grid-cols-3 gap-2">
-                      {[
-                        { icon: "☕", label: "Loyalty Rewards", desc: "Stamp card & points", bg: "bg-orange-50" },
-                        { icon: "✂️", label: "Salon Waitlist", desc: "Join the queue by phone", bg: "bg-pink-50" },
-                        { icon: "📍", label: "Live Tracker", desc: "Real-time GPS location", bg: "bg-emerald-50" },
-                      ].map((app) => (
-                        <div key={app.label} className={`${app.bg} rounded-lg p-2`}>
-                          <div className="text-base mb-1">{app.icon}</div>
-                          <p className="text-[10px] font-semibold text-gray-800 leading-tight mb-0.5">{app.label}</p>
-                          <p className="text-[9px] text-gray-500 leading-tight">{app.desc}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+            {/* Build An App live demo */}
+            <div className="lg:order-1 rounded-2xl border border-gray-200 shadow-sm overflow-hidden" style={{ height: 420 }}>
+              <BuildAppDemo />
             </div>
           </div>
         </div>
