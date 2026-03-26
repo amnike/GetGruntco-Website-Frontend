@@ -1,5 +1,6 @@
 import { SpeakToExpertModal } from "@/components/speak-to-expert-modal";
 import { Navbar } from "@/components/navbar-general";
+import BuildAppDemo from "@/components/demo-components/BuildAppDemo";
 import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
@@ -417,8 +418,8 @@ export default function BuildAnApp() {
               </Button>
             </div>
 
-            <div className="min-w-0 overflow-hidden">
-              <AppBuilderMockup />
+            <div className="rounded-2xl border border-gray-200 shadow-sm overflow-hidden" style={{ height: 420 }}>
+              <BuildAppDemo />
             </div>
           </div>
         </div>
