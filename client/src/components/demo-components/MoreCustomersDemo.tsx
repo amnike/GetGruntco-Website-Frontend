@@ -84,7 +84,7 @@ function Cursor({ className = "", style = {} }: { className?: string; style?: Re
 }
 
 /* ─── Session Replay browser ─────────────────────────── */
-function SessionBrowser({ store, cursorY = 50 }: { store: typeof STORES[0]; cursorY?: number }) {
+function SessionBrowser({ store, scrollOffset = 0 }: { store: typeof STORES[0]; scrollOffset?: number }) {
   return (
     <div className="w-full bg-white rounded-t-xl overflow-hidden border border-b-0 border-gray-200 flex-shrink-0" style={{ height: "52%" }}>
       {/* chrome bar */}
@@ -103,10 +103,10 @@ function SessionBrowser({ store, cursorY = 50 }: { store: typeof STORES[0]; curs
         </div>
       </div>
 
-      {/* product wireframe */}
-      <div className="flex h-full">
+      {/* product wireframe — content scrolls slowly via translateY */}
+      <div className="flex h-full overflow-hidden">
         {/* left: product image placeholder */}
-        <div className="w-[38%] h-full bg-[#f0f0f0] flex items-center justify-center border-r border-gray-200">
+        <div className="w-[38%] h-full bg-[#f0f0f0] flex items-center justify-center border-r border-gray-200 flex-shrink-0">
           <div className="flex flex-col items-center gap-1.5 text-gray-300">
             <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
@@ -115,42 +115,45 @@ function SessionBrowser({ store, cursorY = 50 }: { store: typeof STORES[0]; curs
             <div className="w-12 h-1.5 bg-gray-200 rounded" />
           </div>
         </div>
-        {/* right: product details */}
+        {/* right: product details — shifts up to simulate customer scrolling */}
         <div className="flex-1 px-3 py-2.5 flex flex-col gap-1.5 relative overflow-hidden">
-          <div className="w-3/4 h-3 bg-gray-800 rounded" />
-          <div className="w-1/2 h-2 bg-gray-200 rounded" />
-          <div className="flex items-center gap-2">
-            <span className="text-base font-bold text-gray-900">{store.price}</span>
-            <div className="w-10 h-2 bg-gray-200 rounded" />
-          </div>
-          <div className="space-y-1">
-            <div className="w-full h-1.5 bg-gray-100 rounded" />
-            <div className="w-5/6 h-1.5 bg-gray-100 rounded" />
-            <div className="w-3/4 h-1.5 bg-gray-100 rounded" />
-          </div>
-          <div className="flex gap-1.5">
-            <div className="flex-1 h-6 bg-gray-900 rounded-lg flex items-center justify-center">
-              <span className="text-white text-[9px] font-semibold">Add to Cart</span>
+          <div
+            className="flex flex-col gap-1.5"
+            style={{
+              transform: `translateY(-${scrollOffset}px)`,
+              transition: "transform 0.6s linear",
+            }}
+          >
+            <div className="w-3/4 h-3 bg-gray-800 rounded" />
+            <div className="w-1/2 h-2 bg-gray-200 rounded" />
+            <div className="flex items-center gap-2">
+              <span className="text-base font-bold text-gray-900">{store.price}</span>
+              <div className="w-10 h-2 bg-gray-200 rounded" />
             </div>
-            <div className="w-6 h-6 border border-gray-200 rounded-lg flex items-center justify-center text-gray-400 text-[9px]">♡</div>
-          </div>
-          {/* reviews */}
-          <div className="mt-0.5">
-            <p className="text-[8px] font-semibold text-gray-400 tracking-widest uppercase mb-1">Customer Reviews</p>
-            <div className="flex gap-0.5 mb-0.5">
-              {[...Array(5)].map((_, i) => <span key={i} className={`text-[10px] ${i < 4 ? "text-amber-400" : "text-gray-300"}`}>★</span>)}
+            <div className="space-y-1">
+              <div className="w-full h-1.5 bg-gray-100 rounded" />
+              <div className="w-5/6 h-1.5 bg-gray-100 rounded" />
+              <div className="w-3/4 h-1.5 bg-gray-100 rounded" />
             </div>
-            <div className="w-full h-1.5 bg-gray-100 rounded mb-0.5" />
-            <div className="flex gap-0.5 mb-0.5">
-              {[...Array(5)].map((_, i) => <span key={i} className="text-[10px] text-amber-400">★</span>)}
+            <div className="flex gap-1.5">
+              <div className="flex-1 h-6 bg-gray-900 rounded-lg flex items-center justify-center">
+                <span className="text-white text-[9px] font-semibold">Add to Cart</span>
+              </div>
+              <div className="w-6 h-6 border border-gray-200 rounded-lg flex items-center justify-center text-gray-400 text-[9px]">♡</div>
             </div>
-            <div className="w-4/5 h-1.5 bg-gray-100 rounded" />
+            {/* reviews */}
+            <div className="mt-0.5">
+              <p className="text-[8px] font-semibold text-gray-400 tracking-widest uppercase mb-1">Customer Reviews</p>
+              <div className="flex gap-0.5 mb-0.5">
+                {[...Array(5)].map((_, i) => <span key={i} className={`text-[10px] ${i < 4 ? "text-amber-400" : "text-gray-300"}`}>★</span>)}
+              </div>
+              <div className="w-full h-1.5 bg-gray-100 rounded mb-0.5" />
+              <div className="flex gap-0.5 mb-0.5">
+                {[...Array(5)].map((_, i) => <span key={i} className="text-[10px] text-amber-400">★</span>)}
+              </div>
+              <div className="w-4/5 h-1.5 bg-gray-100 rounded" />
+            </div>
           </div>
-          {/* cursor */}
-          <Cursor
-            className="absolute pointer-events-none drop-shadow transition-all duration-700 ease-in-out"
-            style={{ left: "55%", top: `${cursorY}%` }}
-          />
         </div>
       </div>
     </div>
@@ -375,7 +378,7 @@ export default function MoreCustomersDemo() {
   const [cycleKey, setCycleKey] = useState(0);
   const [typed, setTyped]       = useState("");
   const [hoveredTile, setHoveredTile] = useState(-1);
-  const [cursorY, setCursorY]   = useState(50);
+  const [scrollOffset, setScrollOffset] = useState(0);
   const [rearrangeProgress, setRearrangeProgress] = useState(0);
   const [cursorApproaching, setCursorApproaching] = useState(false);
   /* Bento tile cursor */
@@ -445,19 +448,19 @@ export default function MoreCustomersDemo() {
     return () => clearTimeout(t);
   }, [phase, cycleKey]);
 
-  /* Session replay cursor bounce */
+  /* Slow page scroll — simulates customer browsing in session replay */
   useEffect(() => {
-    if (phase !== "results" && phase !== "fixing") { setCursorY(50); return; }
-    let y = 50; let dir = -1; let cancelled = false;
+    if (phase !== "results" && phase !== "fixing") { setScrollOffset(0); return; }
+    /* Animate from 0 → 28px over ~2.4 s in small steps for a smooth drift */
+    let offset = 0; let cancelled = false;
     function tick() {
       if (cancelled) return;
-      y = Math.max(30, Math.min(70, y + dir * 18));
-      if (y <= 30 || y >= 70) dir *= -1;
-      setCursorY(y);
-      setTimeout(tick, 750);
+      offset = Math.min(offset + 0.4, 28);
+      setScrollOffset(offset);
+      if (offset < 28) setTimeout(tick, 50);
     }
-    const t = setTimeout(tick, 400);
-    return () => { cancelled = true; clearTimeout(t); };
+    setTimeout(tick, 300);
+    return () => { cancelled = true; };
   }, [phase, cycleKey]);
 
   /* Cursor approach Fix It button */
@@ -624,7 +627,7 @@ export default function MoreCustomersDemo() {
 
       {/* ── REPORT VIEW (session replay top + 3-col report bottom) ── */}
       <div className={`absolute inset-0 flex flex-col px-3 pt-3 pb-2 transition-all duration-500 ${showReport ? "opacity-100" : "opacity-0 pointer-events-none translate-y-3"}`}>
-        <SessionBrowser key={`sb-${storeIdx}-${cycleKey}`} store={store} cursorY={cursorY} />
+        <SessionBrowser key={`sb-${storeIdx}-${cycleKey}`} store={store} scrollOffset={scrollOffset} />
         <ReportPanel
           store={store}
           showFixIt={true}
