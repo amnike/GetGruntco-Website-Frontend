@@ -416,8 +416,9 @@ export default function MoreCustomersDemo() {
     return () => clearTimeout(t);
   }, [phase, cycleKey]);
 
-  /* URL typing */
+  /* URL typing — only starts in "input" phase; "clicking" phase preserves the typed text */
   useEffect(() => {
+    if (phase === "clicking") return; // keep whatever is typed, don't restart
     if (phase !== "input") { setTyped(""); return; }
     setTyped(""); const url = store.url; let i = 0; let cancelled = false;
     function tick() {
