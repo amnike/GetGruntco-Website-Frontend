@@ -39,8 +39,6 @@ function ClickRipple() {
 export default function LogoWebsiteDemo() {
   const typingPlaceholder = useTypingPlaceholder([
     "A pizza restaurant with a funky, bold vibe",
-    "A premium skincare brand — clean and minimal",
-    "A local coffee shop with a cozy, warm feel",
   ], 45);
 
   const [step, setStep] = useState(0);
