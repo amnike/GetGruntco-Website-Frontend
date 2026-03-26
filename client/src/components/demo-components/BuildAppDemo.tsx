@@ -1,6 +1,7 @@
 import { useState, useEffect, type ReactNode } from "react";
 import { Zap, ArrowRight, Star, CheckCircle2 } from "lucide-react";
-import { SiAppstore, SiGoogleplay } from "react-icons/si";
+import appStoreBadge from "@assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917_1774536391457.png";
+import googlePlayBadge from "@assets/GetItOnGooglePlay_Badge_Web_color_English_1774536397646.png";
 
 /* ─── prompts ─────────────────────────────────────────────── */
 const PROMPTS = [
@@ -459,28 +460,10 @@ function LaunchedView({ prompt }: { prompt: typeof PROMPTS[0] }) {
         <p className="text-xs text-muted-foreground">Now available on both stores</p>
       </div>
 
-      {/* Store badges — big and proud */}
-      <div className="flex flex-col gap-2.5 w-full max-w-[220px]">
-        <div className="flex items-center gap-3 rounded-2xl bg-black text-white px-4 py-3">
-          <SiAppstore className="w-6 h-6 flex-shrink-0" />
-          <div>
-            <p className="text-[9px] text-white/50 leading-none">Download on the</p>
-            <p className="text-sm font-bold leading-snug">App Store</p>
-          </div>
-          <div className="ml-auto">
-            <div className={`w-2 h-2 rounded-full bg-gradient-to-br ${prompt.gradient}`} />
-          </div>
-        </div>
-        <div className="flex items-center gap-3 rounded-2xl bg-black text-white px-4 py-3">
-          <SiGoogleplay className="w-5 h-5 flex-shrink-0" />
-          <div>
-            <p className="text-[9px] text-white/50 leading-none">Get it on</p>
-            <p className="text-sm font-bold leading-snug">Google Play</p>
-          </div>
-          <div className="ml-auto">
-            <div className={`w-2 h-2 rounded-full bg-gradient-to-br ${prompt.gradient}`} />
-          </div>
-        </div>
+      {/* Store badges — official images */}
+      <div className="flex flex-col gap-3 w-full max-w-[210px]">
+        <img src={appStoreBadge} alt="Download on the App Store" className="w-full h-auto rounded-xl" />
+        <img src={googlePlayBadge} alt="Get it on Google Play" className="w-full h-auto rounded-xl" />
       </div>
 
       <p className="text-[10px] text-muted-foreground/60">Grunt submitted both in one click</p>
