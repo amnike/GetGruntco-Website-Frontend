@@ -1,5 +1,5 @@
 import { useState, useEffect, type ReactNode } from "react";
-import { Zap, ArrowRight, Star } from "lucide-react";
+import { Zap, ArrowRight, Star, CheckCircle2 } from "lucide-react";
 import { SiAppstore, SiGoogleplay } from "react-icons/si";
 
 /* ─── prompts ─────────────────────────────────────────────── */
@@ -222,36 +222,36 @@ function GymAppScreen() {
 /* ─── phone frame ─────────────────────────────────────────── */
 function PhoneFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="relative mx-auto bg-white rounded-[2.5rem] border-2 border-gray-200 shadow-xl overflow-hidden" style={{ width: 210, height: 420 }}>
+    <div className="relative mx-auto bg-white rounded-[2.5rem] border-2 border-gray-200 shadow-xl overflow-hidden" style={{ width: 180, height: 350 }}>
       {/* Status bar */}
-      <div className="flex items-center justify-between px-5 pt-3 pb-1">
-        <span className="text-[9px] font-semibold text-gray-900">9:41</span>
+      <div className="flex items-center justify-between px-4 pt-2.5 pb-0.5">
+        <span className="text-[8px] font-semibold text-gray-900">9:41</span>
         {/* Notch pill */}
-        <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-16 h-[5px] rounded-full bg-gray-200" />
+        <div className="absolute top-2 left-1/2 -translate-x-1/2 w-12 h-[4px] rounded-full bg-gray-200" />
         <div className="flex items-center gap-1">
           {/* Signal bars */}
           <div className="flex items-end gap-[2px]">
-            {[4, 6, 8, 10].map((h, i) => (
-              <div key={i} className="w-[3px] rounded-sm bg-gray-900" style={{ height: h }} />
+            {[3, 5, 7, 9].map((h, i) => (
+              <div key={i} className="w-[2.5px] rounded-sm bg-gray-900" style={{ height: h }} />
             ))}
           </div>
           {/* Wifi */}
-          <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+          <svg width="10" height="9" viewBox="0 0 12 10" fill="none">
             <path d="M6 8.5a1 1 0 100-2 1 1 0 000 2z" fill="#111"/>
             <path d="M2.5 5.5a5 5 0 017 0" stroke="#111" strokeWidth="1.5" strokeLinecap="round"/>
             <path d="M0.5 3.5a8 8 0 0111 0" stroke="#111" strokeWidth="1.5" strokeLinecap="round"/>
           </svg>
           {/* Battery */}
           <div className="flex items-center">
-            <div className="w-5 h-2.5 rounded-sm border border-gray-900 relative">
-              <div className="absolute inset-[1.5px] right-[1.5px] bg-gray-900 rounded-sm" />
+            <div className="w-4 h-2 rounded-sm border border-gray-900 relative">
+              <div className="absolute inset-[1px] right-[1px] bg-gray-900 rounded-sm" />
             </div>
-            <div className="w-[2px] h-1.5 bg-gray-900 rounded-r-sm -ml-[0.5px]" />
+            <div className="w-[2px] h-1 bg-gray-900 rounded-r-sm -ml-[0.5px]" />
           </div>
         </div>
       </div>
       {/* App content */}
-      <div className="absolute inset-0 top-[32px] overflow-hidden">
+      <div className="absolute inset-0 top-[26px] overflow-hidden">
         {children}
       </div>
     </div>
@@ -280,7 +280,7 @@ function BuildingView({ prompt, cycleKey }: { prompt: typeof PROMPTS[0]; cycleKe
   const AppScreen = PROMPT_SCREENS[prompt.app];
 
   return (
-    <div className="flex flex-col items-center gap-5 animate-in fade-in duration-300">
+    <div className="flex flex-col items-center gap-2.5 animate-in fade-in duration-300">
       <div className="relative">
         <PhoneFrame>
           <div className={`absolute inset-0 bg-gradient-to-br ${prompt.gradient} opacity-20 transition-opacity duration-500`} />
@@ -299,7 +299,7 @@ function BuildingView({ prompt, cycleKey }: { prompt: typeof PROMPTS[0]; cycleKe
         <div className={`absolute inset-0 rounded-[3rem] bg-gradient-to-br ${prompt.gradient} opacity-20 blur-2xl -z-10 scale-110`} />
       </div>
       {/* Progress */}
-      <div className="w-full max-w-[220px] space-y-2">
+      <div className="w-full max-w-[180px] space-y-1.5">
         <div className="flex justify-between items-center">
           <p className="text-xs font-semibold text-foreground">{prompt.app}</p>
           <p className="text-xs font-bold text-muted-foreground">{Math.round(progress)}%</p>
@@ -318,34 +318,34 @@ function BuildingView({ prompt, cycleKey }: { prompt: typeof PROMPTS[0]; cycleKe
 function ReadyView({ prompt }: { prompt: typeof PROMPTS[0] }) {
   const AppScreen = PROMPT_SCREENS[prompt.app];
   return (
-    <div className="flex flex-col items-center gap-4 animate-in fade-in slide-in-from-bottom-3 duration-400">
+    <div className="flex flex-col items-center gap-2 animate-in fade-in slide-in-from-bottom-3 duration-400">
       <div className="relative">
         <PhoneFrame>
           <AppScreen />
         </PhoneFrame>
         <div className={`absolute inset-0 rounded-[3rem] bg-gradient-to-br ${prompt.gradient} opacity-25 blur-2xl -z-10 scale-110`} />
         {/* Ready badge */}
-        <div className="absolute -top-2 -right-2 bg-emerald-500 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
-          <CheckCircle2 className="w-4 h-4 text-white" />
+        <div className="absolute -top-2 -right-2 bg-emerald-500 rounded-full w-7 h-7 flex items-center justify-center shadow-lg">
+          <CheckCircle2 className="w-3.5 h-3.5 text-white" />
         </div>
       </div>
       <div className="text-center">
         <p className="text-sm font-bold text-foreground">Your app is ready! 🎉</p>
-        <p className="text-xs text-muted-foreground mt-0.5">Submit to both stores in one tap</p>
+        <p className="text-xs text-muted-foreground">Submit to both stores in one tap</p>
       </div>
-      <div className="flex gap-2 w-full max-w-[220px]">
-        <div className="flex-1 flex items-center gap-1.5 rounded-xl bg-black text-white px-2.5 py-2 justify-center">
-          <SiAppstore className="w-4 h-4 flex-shrink-0" />
+      <div className="flex gap-2 w-full max-w-[180px]">
+        <div className="flex-1 flex items-center gap-1.5 rounded-xl bg-black text-white px-2 py-1.5 justify-center">
+          <SiAppstore className="w-3.5 h-3.5 flex-shrink-0" />
           <div>
             <p className="text-[7px] text-white/60 leading-none">Download on the</p>
-            <p className="text-[10px] font-bold leading-tight">App Store</p>
+            <p className="text-[9px] font-bold leading-tight">App Store</p>
           </div>
         </div>
-        <div className="flex-1 flex items-center gap-1.5 rounded-xl bg-black text-white px-2.5 py-2 justify-center">
-          <SiGoogleplay className="w-3.5 h-3.5 flex-shrink-0" />
+        <div className="flex-1 flex items-center gap-1.5 rounded-xl bg-black text-white px-2 py-1.5 justify-center">
+          <SiGoogleplay className="w-3 h-3 flex-shrink-0" />
           <div>
             <p className="text-[7px] text-white/60 leading-none">Get it on</p>
-            <p className="text-[10px] font-bold leading-tight">Google Play</p>
+            <p className="text-[9px] font-bold leading-tight">Google Play</p>
           </div>
         </div>
       </div>
