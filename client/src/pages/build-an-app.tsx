@@ -262,13 +262,10 @@ export default function BuildAnApp() {
   useSEO({ title: "Build a Mobile App Without a Developer | Grunt", description: "Launch a fully branded mobile app for your business in minutes. Grunt builds, hosts, and maintains it — no coding required.", keywords: "build mobile app AI, no code app builder, branded app, business app no developer", path: "/build-an-app" });
 
   function handleBrandClick(brand: AppBrand) {
-    const platform = detectPlatform();
-    if (brand.href && !brand.ios && !brand.android) {
-      window.open(brand.href, "_blank");
-    } else if (platform === "ios" && brand.ios) {
-      window.open(brand.ios, "_blank");
-    } else if (platform === "android" && brand.android) {
+    if (brand.android) {
       window.open(brand.android, "_blank");
+    } else if (brand.href) {
+      window.open(brand.href, "_blank");
     } else {
       setPickerBrand(brand);
     }
