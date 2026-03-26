@@ -438,22 +438,37 @@ export default function BuildAnApp() {
           </p>
         </div>
 
-        {/* Screenshots strip — rising from bottom, bottom 25% clipped */}
-        <div className="flex items-end justify-center gap-3 sm:gap-5 overflow-x-auto">
-          {[appScreenshot1, appScreenshot2, appScreenshot3, appScreenshot4, appScreenshot5].map((src, i) => (
-            <div
-              key={i}
-              className="flex-shrink-0 rounded-t-[28px] overflow-hidden shadow-xl"
-              style={{ width: 172, height: 390 }}
-            >
-              <img
-                src={src}
-                alt={`App screenshot ${i + 1}`}
-                className="w-full h-auto object-top block"
-                style={{ objectPosition: "top", height: 520 }}
-              />
-            </div>
-          ))}
+        {/* Screenshots marquee — continuous scroll left, bottom 25% clipped */}
+        <style>{`
+          @keyframes screenshot-scroll {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .screenshot-track {
+            display: flex;
+            width: max-content;
+            animation: screenshot-scroll 22s linear infinite;
+          }
+          .screenshot-track:hover { animation-play-state: paused; }
+        `}</style>
+        <div className="overflow-hidden" style={{ height: 390 }}>
+          <div className="screenshot-track gap-4 flex items-end">
+            {[0, 1].flatMap((group) =>
+              [appScreenshot1, appScreenshot2, appScreenshot3, appScreenshot4, appScreenshot5].map((src, i) => (
+                <div
+                  key={`${group}-${i}`}
+                  className="flex-shrink-0 rounded-t-[28px] overflow-hidden shadow-xl"
+                  style={{ width: 220 }}
+                >
+                  <img
+                    src={src}
+                    alt={`App screenshot ${i + 1}`}
+                    className="w-full block h-auto"
+                  />
+                </div>
+              ))
+            )}
+          </div>
         </div>
       </section>
 
