@@ -22,14 +22,6 @@ import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, S
 import { SiShopify, SiWoo, SiMagento, SiBigcommerce, SiSquarespace, SiWordpress, SiWhatsapp, SiMeta, SiInstagram, SiFacebook, SiTiktok, SiGoogle } from "react-icons/si";
 import { useState, useEffect, useRef } from "react";
 
-const DEMO_COMPONENTS: Record<string, () => JSX.Element> = {
-  "business-idea": StudioDemo,
-  "logo-website": LogoWebsiteDemo,
-  "ai-chat": BuildAppDemo,
-  "more-customers": GrowDemo,
-  "top-products": MarketResearchDemo,
-};
-
 function HeroDashboardMockup() {
   const [activeTab, setActiveTab] = useState("business-idea");
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -41,8 +33,6 @@ function HeroDashboardMockup() {
     { id: "more-customers", label: "More Customers" },
     { id: "top-products", label: "Top Selling Products" },
   ];
-
-  const ActiveDemo = DEMO_COMPONENTS[activeTab];
 
   return (
     <div className="rounded-t-2xl shadow-[0_8px_60px_rgba(0,0,0,0.15)] border border-gray-200 bg-white overflow-hidden">
@@ -105,7 +95,11 @@ function HeroDashboardMockup() {
 
       {/* Tab content — real demo components, no scroll */}
       <div style={{ height: '440px', overflow: 'hidden' }} key={activeTab}>
-        <ActiveDemo />
+        {activeTab === "business-idea" && <StudioDemo />}
+        {activeTab === "logo-website" && <LogoWebsiteDemo />}
+        {activeTab === "ai-chat" && <BuildAppDemo />}
+        {activeTab === "more-customers" && <GrowDemo />}
+        {activeTab === "top-products" && <MarketResearchDemo />}
       </div>
     </div>
   );

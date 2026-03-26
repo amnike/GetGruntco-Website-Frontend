@@ -6,7 +6,7 @@ export function useTypingPlaceholder(texts: string[], speed = 60) {
   const [typing, setTyping] = useState(true);
 
   useEffect(() => {
-    const full = texts[current];
+    const full = texts[current] ?? "";
     let timeout: ReturnType<typeof setTimeout>;
     if (typing) {
       if (text.length < full.length) {
