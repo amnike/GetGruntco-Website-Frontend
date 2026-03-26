@@ -14,14 +14,19 @@ function useOneShotTyping(text: string, speed = 45, cycle = 0) {
   const [displayed, setDisplayed] = useState("");
   useEffect(() => {
     setDisplayed("");
+    let cancelled = false;
     let i = 0;
     const tick = () => {
+      if (cancelled) return;
       i++;
       setDisplayed(text.slice(0, i));
       if (i < text.length) setTimeout(tick, speed + Math.random() * 30);
     };
     const t = setTimeout(tick, 400);
-    return () => clearTimeout(t);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cycle]);
   return displayed;
