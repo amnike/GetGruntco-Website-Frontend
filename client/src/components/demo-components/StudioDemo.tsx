@@ -92,13 +92,22 @@ function GeneratingDots({ label }: { label: string }) {
 /* ─── insight card ────────────────────────────────────────── */
 function InsightCard() {
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 border border-amber-200 p-4 flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2 duration-400">
-      <div className="w-9 h-9 rounded-xl bg-amber-100 border border-amber-200 flex items-center justify-center flex-shrink-0">
-        <ChefHat className="w-4 h-4 text-amber-600" />
-      </div>
+    <div className="space-y-3 animate-in fade-in slide-in-from-bottom-2 duration-400">
       <div>
-        <p className="text-sm font-bold text-foreground leading-snug">Pizza catering from home.</p>
-        <p className="text-xs text-amber-700 mt-0.5">Logo → Website → First 100 customers</p>
+        <p className="text-sm font-semibold text-foreground">So you like making pizza at home huh? 🍕</p>
+        <p className="text-xs text-muted-foreground mt-0.5">Here are some ideas to help you reach $5,000/month</p>
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-3">
+          <p className="text-lg mb-1">🍕</p>
+          <p className="text-xs font-semibold text-foreground leading-snug">Pizza Catering Business</p>
+          <p className="text-[10px] text-muted-foreground mt-0.5">Events, parties & offices</p>
+        </div>
+        <div className="rounded-xl border border-orange-200 bg-orange-50 p-3">
+          <p className="text-lg mb-1">👨‍🍳</p>
+          <p className="text-xs font-semibold text-foreground leading-snug">Pizza Making Classes</p>
+          <p className="text-[10px] text-muted-foreground mt-0.5">Teach locals online or at home</p>
+        </div>
       </div>
     </div>
   );
