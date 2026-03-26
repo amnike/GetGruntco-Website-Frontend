@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Zap, ArrowRight, Star, Coffee, Cake, CheckCircle2, Clock, Users, MapPin, Dumbbell, ChevronRight, Plus, Minus } from "lucide-react";
+import { useState, useEffect, type ReactNode } from "react";
+import { Zap, ArrowRight, Star, Coffee, CheckCircle2, Clock, Users, MapPin, Dumbbell, Plus, Minus } from "lucide-react";
 import { SiAppstore, SiGoogleplay } from "react-icons/si";
 
 /* ─── prompts ─────────────────────────────────────────────── */
@@ -205,37 +205,40 @@ function GymAppScreen() {
 }
 
 /* ─── phone frame ─────────────────────────────────────────── */
-function PhoneFrame({ children, gradient }: { children: React.ReactNode; gradient: string }) {
+function PhoneFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="relative mx-auto" style={{ width: 200, height: 400 }}>
-      {/* Outer frame */}
-      <div className="absolute inset-0 rounded-[3rem] bg-gradient-to-b from-gray-800 to-gray-900 shadow-2xl" />
-      {/* Inner bezel */}
-      <div className="absolute inset-[4px] rounded-[2.75rem] bg-gray-950 overflow-hidden">
-        {/* Status bar */}
-        <div className={`h-6 bg-gradient-to-r ${gradient} flex items-center justify-between px-4`}>
-          <span className="text-[7px] text-white font-semibold">9:41</span>
-          <div className="w-12 h-3 rounded-full bg-black/60 mx-auto absolute left-1/2 -translate-x-1/2" />
-          <div className="flex items-center gap-1">
-            <div className="flex gap-0.5">
-              {[3, 2.5, 2, 1.5].map((h, i) => (
-                <div key={i} className="w-[2px] bg-white rounded-sm" style={{ height: h * 2.5 }} />
-              ))}
+    <div className="relative mx-auto bg-white rounded-[2.5rem] border-2 border-gray-200 shadow-xl overflow-hidden" style={{ width: 210, height: 420 }}>
+      {/* Status bar */}
+      <div className="flex items-center justify-between px-5 pt-3 pb-1">
+        <span className="text-[9px] font-semibold text-gray-900">9:41</span>
+        {/* Notch pill */}
+        <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-16 h-[5px] rounded-full bg-gray-200" />
+        <div className="flex items-center gap-1">
+          {/* Signal bars */}
+          <div className="flex items-end gap-[2px]">
+            {[4, 6, 8, 10].map((h, i) => (
+              <div key={i} className="w-[3px] rounded-sm bg-gray-900" style={{ height: h }} />
+            ))}
+          </div>
+          {/* Wifi */}
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+            <path d="M6 8.5a1 1 0 100-2 1 1 0 000 2z" fill="#111"/>
+            <path d="M2.5 5.5a5 5 0 017 0" stroke="#111" strokeWidth="1.5" strokeLinecap="round"/>
+            <path d="M0.5 3.5a8 8 0 0111 0" stroke="#111" strokeWidth="1.5" strokeLinecap="round"/>
+          </svg>
+          {/* Battery */}
+          <div className="flex items-center">
+            <div className="w-5 h-2.5 rounded-sm border border-gray-900 relative">
+              <div className="absolute inset-[1.5px] right-[1.5px] bg-gray-900 rounded-sm" />
             </div>
-            <div className="w-3 h-1.5 rounded-sm border border-white/60 ml-0.5">
-              <div className="w-2 h-full bg-white rounded-sm" />
-            </div>
+            <div className="w-[2px] h-1.5 bg-gray-900 rounded-r-sm -ml-[0.5px]" />
           </div>
         </div>
-        {/* App content */}
-        <div className="absolute inset-0 top-6 overflow-hidden">
-          {children}
-        </div>
       </div>
-      {/* Side buttons */}
-      <div className="absolute -right-[3px] top-20 w-[3px] h-10 bg-gray-700 rounded-r-sm" />
-      <div className="absolute -left-[3px] top-16 w-[3px] h-7 bg-gray-700 rounded-l-sm" />
-      <div className="absolute -left-[3px] top-28 w-[3px] h-7 bg-gray-700 rounded-l-sm" />
+      {/* App content */}
+      <div className="absolute inset-0 top-[32px] overflow-hidden">
+        {children}
+      </div>
     </div>
   );
 }
@@ -264,8 +267,8 @@ function BuildingView({ prompt, cycleKey }: { prompt: typeof PROMPTS[0]; cycleKe
   return (
     <div className="flex flex-col items-center gap-5 animate-in fade-in duration-300">
       <div className="relative">
-        <PhoneFrame gradient={prompt.gradient}>
-          <div className={`absolute inset-0 bg-gradient-to-br ${prompt.gradient} opacity-${progress < 80 ? "30" : "0"} transition-opacity duration-500`} />
+        <PhoneFrame>
+          <div className={`absolute inset-0 bg-gradient-to-br ${prompt.gradient} opacity-20 transition-opacity duration-500`} />
           <div style={{ opacity: Math.min((progress - 20) / 30, 1), transition: "opacity 0.5s" }} className="h-full">
             <AppScreen />
           </div>
@@ -302,7 +305,7 @@ function ReadyView({ prompt }: { prompt: typeof PROMPTS[0] }) {
   return (
     <div className="flex flex-col items-center gap-4 animate-in fade-in slide-in-from-bottom-3 duration-400">
       <div className="relative">
-        <PhoneFrame gradient={prompt.gradient}>
+        <PhoneFrame>
           <AppScreen />
         </PhoneFrame>
         <div className={`absolute inset-0 rounded-[3rem] bg-gradient-to-br ${prompt.gradient} opacity-25 blur-2xl -z-10 scale-110`} />
