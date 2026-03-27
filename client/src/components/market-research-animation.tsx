@@ -261,9 +261,9 @@ export function MarketResearchAnimation() {
               <div className="w-4 h-4 rounded bg-gray-200 animate-pulse" />
               <div className="w-36 h-3 rounded bg-gray-200 animate-pulse" />
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {[0, 1, 2].map(i => (
-                <div key={i} className="rounded-xl border border-gray-100 overflow-hidden">
+                <div key={i} className={`rounded-xl border border-gray-100 overflow-hidden${i === 2 ? " hidden sm:block" : ""}`}>
                   <div className="h-28 bg-gray-200 animate-pulse" />
                   <div className="p-2.5 bg-white">
                     <div className="w-10 h-2 rounded bg-gray-200 animate-pulse mb-1.5" />
@@ -291,11 +291,11 @@ export function MarketResearchAnimation() {
                 <span className="text-[10px] text-gray-500 ml-1">6/6</span>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {RESULTS.map((item, i) => (
                 <div
                   key={i}
-                  className="rounded-xl border border-gray-200 overflow-hidden"
+                  className={`rounded-xl border border-gray-200 overflow-hidden${i === 2 ? " hidden sm:block" : ""}`}
                   style={{ animation: `mra-fadeInUp 0.35s ease-out ${i * 0.12}s both` }}
                 >
                   <div className="h-28 relative overflow-hidden bg-gray-100">
