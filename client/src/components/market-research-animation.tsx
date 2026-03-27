@@ -146,7 +146,7 @@ export function MarketResearchAnimation() {
   }, []);
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="relative rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm" style={{ height: 420 }}>
+      <div className="relative rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm" style={{ height: 520 }}>
         <div className="px-6 pt-6 pb-3">
           <div className="flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-4 py-2.5">
             <Search className="w-4 h-4 text-gray-400 shrink-0" />
@@ -256,21 +256,22 @@ export function MarketResearchAnimation() {
           </div>
         )}
         {phase === "skeleton" && (
-          <div className="px-5 pb-4" style={{ animation: "mra-fadeInUp 0.3s ease-out both" }}>
-            <div className="flex items-center gap-2 mb-3">
+          <div className="px-6 pb-5" style={{ animation: "mra-fadeInUp 0.3s ease-out both" }}>
+            <div className="flex items-center gap-2 mb-4">
               <div className="w-4 h-4 rounded bg-gray-200 animate-pulse" />
               <div className="w-36 h-3 rounded bg-gray-200 animate-pulse" />
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {[0, 1, 2].map(i => (
-                <div key={i} className={`rounded-xl border border-gray-100 overflow-hidden${i === 2 ? " hidden sm:block" : ""}`}>
-                  <div className="h-28 bg-gray-200 animate-pulse" />
-                  <div className="p-2.5 bg-white">
-                    <div className="w-10 h-2 rounded bg-gray-200 animate-pulse mb-1.5" />
-                    <div className="w-20 h-3 rounded bg-gray-200 animate-pulse mb-3" />
-                    <div className="space-y-1.5">
+                <div key={i} className={`rounded-2xl border border-gray-100 overflow-hidden${i === 2 ? " hidden sm:block" : ""}`}>
+                  <div className="h-36 bg-gray-200 animate-pulse" />
+                  <div className="p-3 bg-white">
+                    <div className="w-10 h-2 rounded bg-gray-200 animate-pulse mb-2" />
+                    <div className="w-20 h-3.5 rounded bg-gray-200 animate-pulse mb-3" />
+                    <div className="space-y-2">
                       <div className="w-full h-2 rounded bg-gray-200 animate-pulse" />
                       <div className="w-3/4 h-2 rounded bg-gray-200 animate-pulse" />
+                      <div className="w-2/3 h-2 rounded bg-gray-200 animate-pulse" />
                     </div>
                   </div>
                 </div>
@@ -279,10 +280,10 @@ export function MarketResearchAnimation() {
           </div>
         )}
         {phase === "results" && (
-          <div className="px-5 pb-4" style={{ animation: "mra-slideUpFade 0.4s ease-out both" }}>
-            <div className="flex items-center gap-2 mb-3">
+          <div className="px-6 pb-5" style={{ animation: "mra-slideUpFade 0.4s ease-out both" }}>
+            <div className="flex items-center gap-2 mb-4">
               <FileBarChart className="w-4 h-4 text-emerald-500" />
-              <span className="text-xs font-semibold text-emerald-600">Top Opportunities Found</span>
+              <span className="text-sm font-semibold text-emerald-600">Top Opportunities Found</span>
               <div className="flex items-center gap-1 ml-auto">
                 {PLATFORMS.map((p, i) => {
                   const PIco = p.icon;
@@ -291,14 +292,14 @@ export function MarketResearchAnimation() {
                 <span className="text-[10px] text-gray-500 ml-1">6/6</span>
               </div>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {RESULTS.map((item, i) => (
                 <div
                   key={i}
-                  className={`rounded-xl border border-gray-200 overflow-hidden${i === 2 ? " hidden sm:block" : ""}`}
+                  className={`rounded-2xl border border-gray-200 overflow-hidden${i === 2 ? " hidden sm:block" : ""}`}
                   style={{ animation: `mra-fadeInUp 0.35s ease-out ${i * 0.12}s both` }}
                 >
-                  <div className={`h-28 relative overflow-hidden ${"img" in item ? "bg-gray-100" : `bg-gradient-to-br ${(item as any).gradient}`}`}>
+                  <div className={`h-36 relative overflow-hidden ${"img" in item ? "bg-gray-100" : `bg-gradient-to-br ${(item as any).gradient}`}`}>
                     {"img" in item ? (
                       <img src={(item as any).img} alt={item.name} loading="eager" className="w-full h-full object-cover" />
                     ) : (
@@ -309,10 +310,10 @@ export function MarketResearchAnimation() {
                     )}
                     <span className="absolute top-2 right-2 text-[9px] font-semibold bg-emerald-500 text-white px-1.5 py-0.5 rounded-full shadow-sm">{item.demand}</span>
                   </div>
-                  <div className="p-2.5 bg-white">
-                    <p className="text-[10px] text-gray-400 mb-0.5">{item.category}</p>
-                    <p className="text-[11px] font-bold text-gray-900 mb-2 leading-tight">{item.name}</p>
-                    <div className="space-y-1">
+                  <div className="p-3 bg-white">
+                    <p className="text-[10px] text-gray-400 mb-1">{item.category}</p>
+                    <p className="text-xs font-bold text-gray-900 mb-2.5 leading-tight">{item.name}</p>
+                    <div className="space-y-1.5">
                       <div className="flex items-center justify-between">
                         <span className="text-[9px] text-gray-400">ROI</span>
                         <span className="text-[10px] font-bold text-emerald-600">{item.roi}</span>
@@ -334,7 +335,7 @@ export function MarketResearchAnimation() {
               href="https://app.getgrunt.co/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 flex items-center justify-center gap-1.5 w-full bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold py-2.5 rounded-xl transition-colors"
+              className="mt-4 flex items-center justify-center gap-1.5 w-full bg-gray-900 hover:bg-gray-800 text-white text-sm font-semibold py-3 rounded-xl transition-colors"
               style={{ animation: "mra-fadeInUp 0.4s ease-out 0.4s both" }}
             >
               Start selling <span aria-hidden>→</span>
