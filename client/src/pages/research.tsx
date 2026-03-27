@@ -54,7 +54,7 @@ function HeroPromptBox() {
         </div>
         <div className="flex items-center gap-2.5 px-4 py-3">
           <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
-          <p className="flex-1 text-sm text-gray-700 min-w-0 min-h-[1.25rem] overflow-hidden whitespace-nowrap">
+          <p className="flex-1 text-left text-sm text-gray-700 min-w-0 min-h-[1.25rem] overflow-hidden whitespace-nowrap">
             {displayed || "\u00A0"}
             <span className="inline-block w-px h-3.5 bg-gray-600 ml-px align-middle animate-pulse" />
           </p>
