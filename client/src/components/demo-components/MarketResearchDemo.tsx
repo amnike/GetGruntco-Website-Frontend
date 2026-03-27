@@ -5,6 +5,13 @@ import ledMaskImg from "@assets/image_1774623021759.png";
 import postureImg from "@assets/image_1774622982296.png";
 import blenderImg from "@assets/image_1774623054584.png";
 
+const COUNTRY_MAP: Record<string, { flag: string; label: string }> = {
+  EG: { flag: "🇪🇬", label: "Egypt" },
+  AE: { flag: "🇦🇪", label: "UAE" },
+  SA: { flag: "🇸🇦", label: "Saudi Arabia" },
+};
+const DEFAULT_COUNTRY = { flag: "🇺🇸", label: "United States" };
+
 const DEMO_PRODUCTS = [
   { name: "LED Face Mask", cat: "Beauty Tech", sell: 450, cost: 180, margin: 60, comp: "low", trend: true, img: ledMaskImg },
   { name: "Posture Corrector", cat: "Health & Wellness", sell: 380, cost: 120, margin: 68, comp: "medium", trend: true, img: postureImg },
@@ -35,6 +42,17 @@ export default function MarketResearchDemo() {
   const [showResults, setShowResults] = useState(false);
   const [loading, setLoading] = useState(false);
   const [showAll, setShowAll] = useState(false);
+  const [country, setCountry] = useState(DEFAULT_COUNTRY);
+
+  useEffect(() => {
+    fetch("https://ipapi.co/json/")
+      .then(r => r.json())
+      .then(d => {
+        const code = d?.country_code as string;
+        setCountry(COUNTRY_MAP[code] ?? DEFAULT_COUNTRY);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const s1 = setTimeout(() => setLoading(true), 4000);
@@ -79,7 +97,7 @@ export default function MarketResearchDemo() {
           </div>
           <div className="flex gap-2 sm:gap-3">
             <div className="flex-1 sm:flex-none sm:w-[140px] h-10 rounded-md border border-border bg-background text-sm flex items-center px-3">
-              🇪🇬 Egypt
+              {country.flag} {country.label}
             </div>
             <button className="h-10 px-4 sm:px-6 bg-primary text-primary-foreground text-sm font-medium rounded-md inline-flex items-center gap-1.5 whitespace-nowrap">
               <Search className="w-4 h-4" /> <span className="hidden sm:inline">Find Products</span><span className="sm:hidden">Find</span>
@@ -119,7 +137,7 @@ export default function MarketResearchDemo() {
       {showResults && (
         <>
           <p className="text-xs sm:text-sm text-muted-foreground">
-            Found <strong className="text-primary">24</strong> trending products in <strong className="text-primary">Egypt</strong>
+            Found <strong className="text-primary">24</strong> trending products in <strong className="text-primary">{country.label}</strong>
           </p>
           <div className="relative">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
