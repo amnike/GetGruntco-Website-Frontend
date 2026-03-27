@@ -55,20 +55,27 @@ function HeroPromptBox() {
     return () => clearTimeout(timer);
   }, []);
   return (
-    <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-3 shadow-sm w-full max-w-lg mx-auto mb-6">
-      <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
-      <p className="flex-1 text-sm text-gray-700 min-w-0 min-h-[1.25rem] overflow-hidden whitespace-nowrap">
-        {displayed || <span className="text-gray-400">Describe your business...</span>}
-        <span className="inline-block w-px h-3.5 bg-gray-600 ml-px align-middle animate-pulse" />
-      </p>
-      <button
-        onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
-        className="flex-shrink-0 flex items-center gap-1 bg-gray-900 hover:bg-gray-800 text-white rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors"
-      >
-        <Sparkles className="w-3 h-3" />
-        <span className="hidden sm:inline">Design It</span>
-        <span className="sm:hidden">Go</span>
-      </button>
+    <div className="w-full max-w-lg mx-auto mb-6">
+      <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+        <div className="px-4 pt-3 pb-2 border-b border-gray-100">
+          <p className="text-xs font-medium text-gray-400 uppercase tracking-wide">Describe your business</p>
+        </div>
+        <div className="flex items-center gap-2.5 px-4 py-3">
+          <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
+          <p className="flex-1 text-sm text-gray-700 min-w-0 min-h-[1.25rem] overflow-hidden whitespace-nowrap">
+            {displayed || "\u00A0"}
+            <span className="inline-block w-px h-3.5 bg-gray-600 ml-px align-middle animate-pulse" />
+          </p>
+          <button
+            onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
+            className="flex-shrink-0 flex items-center gap-1 bg-gray-900 hover:bg-gray-800 text-white rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors"
+          >
+            <Sparkles className="w-3 h-3" />
+            <span className="hidden sm:inline">Design It</span>
+            <span className="sm:hidden">Go</span>
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
