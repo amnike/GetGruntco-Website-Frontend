@@ -330,6 +330,15 @@ export function MarketResearchAnimation() {
                 </div>
               ))}
             </div>
+            <a
+              href="https://app.getgrunt.co/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 flex items-center justify-center gap-1.5 w-full bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold py-2.5 rounded-xl transition-colors"
+              style={{ animation: "mra-fadeInUp 0.4s ease-out 0.4s both" }}
+            >
+              Start selling <span aria-hidden>→</span>
+            </a>
           </div>
         )}
       </div>
