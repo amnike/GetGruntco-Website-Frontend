@@ -5,94 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { ArrowRight, TrendingUp, DollarSign, Globe, Zap, BarChart3, ShieldCheck, Target } from "lucide-react";
 import { MarketResearchAnimation } from "@/components/market-research-animation";
-import { useState, useEffect, useRef } from "react";
-
-const MARKET_RESEARCH_EXAMPLES = [
-  "Ideas that can make $10,000 a month",
-  "Products that can hit $100,000 a year",
-  "Low competition niches selling in the US right now",
-  "High margin items trending on TikTok",
-  "Physical products under $20 with 5x markup",
-  "Untapped niches with less than 50 sellers",
-  "What to sell to women aged 25–40 in the UK",
-  "Digital products with recurring income",
-];
-
-function HeroPromptBox() {
-  const [animText, setAnimText] = useState("");
-  const [userText, setUserText] = useState("");
-  const [focused, setFocused] = useState(false);
-  const r = useRef({ exIdx: 0, deleting: false, text: "" });
-  const handleSubmit = () => {
-    const params = new URLSearchParams({ source: "research" });
-    if (userText.trim()) params.set("prompt", userText.trim());
-    window.open(`https://app.getgrunt.co/?${params.toString()}`, "_blank");
-  };
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-    const tick = () => {
-      const s = r.current;
-      const target = MARKET_RESEARCH_EXAMPLES[s.exIdx];
-      if (!s.deleting) {
-        if (s.text.length < target.length) {
-          s.text = target.slice(0, s.text.length + 1);
-          setAnimText(s.text);
-          timer = setTimeout(tick, 52);
-        } else {
-          timer = setTimeout(() => { s.deleting = true; tick(); }, 2400);
-        }
-      } else {
-        if (s.text.length > 0) {
-          s.text = s.text.slice(0, -1);
-          setAnimText(s.text);
-          timer = setTimeout(tick, 30);
-        } else {
-          s.deleting = false;
-          s.exIdx = (s.exIdx + 1) % MARKET_RESEARCH_EXAMPLES.length;
-          timer = setTimeout(tick, 600);
-        }
-      }
-    };
-    timer = setTimeout(tick, 800);
-    return () => clearTimeout(timer);
-  }, []);
-  return (
-    <div className="w-full max-w-lg mx-auto mb-8">
-      <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
-        <div className="px-4 pt-3 pb-2 border-b border-gray-100">
-          <p className="text-xs font-medium text-gray-400 uppercase tracking-wide">What are you trying to sell?</p>
-        </div>
-        <div className="flex items-center gap-2.5 px-4 py-3 cursor-text" onClick={() => !focused && setFocused(true)}>
-          <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
-          {focused ? (
-            <input
-              autoFocus
-              type="text"
-              value={userText}
-              onChange={e => setUserText(e.target.value)}
-              onBlur={() => { setFocused(false); setUserText(""); }}
-              onKeyDown={e => e.key === "Enter" && handleSubmit()}
-              className="flex-1 text-left text-sm text-gray-700 min-w-0 bg-transparent outline-none"
-            />
-          ) : (
-            <p className="flex-1 text-left text-sm text-gray-700 min-w-0 min-h-[1.25rem] overflow-hidden whitespace-nowrap select-none">
-              {animText || "\u00A0"}
-              <span className="inline-block w-px h-3.5 bg-gray-600 ml-px align-middle animate-pulse" />
-            </p>
-          )}
-          <button
-            onClick={e => { e.stopPropagation(); handleSubmit(); }}
-            className="flex-shrink-0 flex items-center gap-1 bg-gray-900 hover:bg-gray-800 text-white rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors"
-          >
-            <Zap className="w-3 h-3" />
-            <span className="hidden sm:inline">Find Winners</span>
-            <span className="sm:hidden">Go</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 const benefits = [
   {
@@ -190,11 +102,18 @@ export default function MarketResearch() {
             Stop guessing what to sell.
           </h1>
           <p className="text-gray-400 italic text-lg mb-6">Find products that are already selling — before you spend a dime.</p>
-          <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
             Grunt scans Shopify, TikTok, Instagram, Facebook, Google, and ChatGPT to find trending products with real margins — so you stock winners, not guesses.
           </p>
-          <HeroPromptBox />
-          <div className="flex justify-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button
+              size="lg"
+              onClick={() => window.location.href = 'https://app.getgrunt.co/'}
+              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+            >
+              Try Market Research
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
             <Button
               size="lg"
               variant="outline"

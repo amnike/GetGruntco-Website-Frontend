@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Search, Loader2, FileBarChart } from "lucide-react";
 import { SiShopify, SiInstagram, SiTiktok, SiFacebook, SiGoogle, SiOpenai } from "react-icons/si";
 
-const SEARCH_TEXT = "trending skincare products Egypt";
+const SEARCH_TEXT = "Ideas that can make $10,000 a month";
 const PLATFORMS = [
   {
     icon: SiShopify, label: "Shopify", color: "text-green-600",
@@ -42,9 +42,9 @@ const PLATFORMS = [
   },
 ];
 const RESULTS = [
-  { name: "Vitamin C Serum 30ml", retail: "EGP 150", cost: "EGP 45", margin: "62%", profit: "EGP 105" },
-  { name: "Snail Mucin Moisturizer", retail: "EGP 130", cost: "EGP 60", margin: "55%", profit: "EGP 70" },
-  { name: "Retinol Night Cream", retail: "EGP 175", cost: "EGP 85", margin: "48%", profit: "EGP 90" },
+  { name: "LED Face Mask (At-Home Beauty)", retail: "$89", cost: "$18", margin: "80%", profit: "$71" },
+  { name: "Posture Corrector Wearable", retail: "$49", cost: "$11", margin: "78%", profit: "$38" },
+  { name: "Portable Blender Bottle", retail: "$39", cost: "$9", margin: "77%", profit: "$30" },
 ];
 
 export function MarketResearchAnimation() {
