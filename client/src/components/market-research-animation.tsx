@@ -304,19 +304,19 @@ export function MarketResearchAnimation() {
                   </div>
                   <div className="p-2.5 bg-white">
                     <p className="text-[10px] text-gray-400 mb-0.5">{item.category}</p>
-                    <p className="text-xs font-bold text-gray-900 mb-2 leading-tight">{item.name}</p>
-                    <div className="grid grid-cols-3 gap-1 text-center">
-                      <div>
-                        <p className="text-[8px] text-gray-400 uppercase tracking-wide">ROI</p>
-                        <p className="text-[10px] font-bold text-emerald-600">{item.roi}</p>
+                    <p className="text-[11px] font-bold text-gray-900 mb-2 leading-tight">{item.name}</p>
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[9px] text-gray-400">ROI</span>
+                        <span className="text-[10px] font-bold text-emerald-600">{item.roi}</span>
                       </div>
-                      <div>
-                        <p className="text-[8px] text-gray-400 uppercase tracking-wide">Margin</p>
-                        <p className="text-[10px] font-bold text-blue-600">{item.margin}</p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[9px] text-gray-400">Margin</span>
+                        <span className="text-[10px] font-bold text-blue-600">{item.margin}</span>
                       </div>
-                      <div>
-                        <p className="text-[8px] text-gray-400 uppercase tracking-wide">Sales</p>
-                        <p className="text-[10px] font-bold text-gray-700">{item.monthly}</p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[9px] text-gray-400">Avg sales</span>
+                        <span className="text-[10px] font-bold text-gray-700">{item.monthly}</span>
                       </div>
                     </div>
                   </div>
