@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { ArrowRight, TrendingUp, DollarSign, Globe, Zap, BarChart3, ShieldCheck, Target } from "lucide-react";
 import { MarketResearchAnimation } from "@/components/market-research-animation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const RESEARCH_EXAMPLES = [
   "men's skincare",
@@ -17,28 +17,35 @@ const RESEARCH_EXAMPLES = [
 
 function HeroPromptBox() {
   const [displayed, setDisplayed] = useState("");
-  const [exIdx, setExIdx] = useState(0);
-  const [deleting, setDeleting] = useState(false);
+  const r = useRef({ exIdx: 0, deleting: false, text: "" });
   useEffect(() => {
-    const current = RESEARCH_EXAMPLES[exIdx];
-    if (!deleting) {
-      if (displayed.length < current.length) {
-        const t = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 48);
-        return () => clearTimeout(t);
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const s = r.current;
+      const target = RESEARCH_EXAMPLES[s.exIdx];
+      if (!s.deleting) {
+        if (s.text.length < target.length) {
+          s.text = target.slice(0, s.text.length + 1);
+          setDisplayed(s.text);
+          timer = setTimeout(tick, 52);
+        } else {
+          timer = setTimeout(() => { s.deleting = true; tick(); }, 2400);
+        }
       } else {
-        const t = setTimeout(() => setDeleting(true), 1800);
-        return () => clearTimeout(t);
+        if (s.text.length > 0) {
+          s.text = s.text.slice(0, -1);
+          setDisplayed(s.text);
+          timer = setTimeout(tick, 30);
+        } else {
+          s.deleting = false;
+          s.exIdx = (s.exIdx + 1) % RESEARCH_EXAMPLES.length;
+          timer = setTimeout(tick, 600);
+        }
       }
-    } else {
-      if (displayed.length > 0) {
-        const t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 26);
-        return () => clearTimeout(t);
-      } else {
-        setDeleting(false);
-        setExIdx(i => (i + 1) % RESEARCH_EXAMPLES.length);
-      }
-    }
-  }, [displayed, deleting, exIdx]);
+    };
+    timer = setTimeout(tick, 800);
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-3 shadow-sm w-full max-w-lg mx-auto mb-8">
       <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
