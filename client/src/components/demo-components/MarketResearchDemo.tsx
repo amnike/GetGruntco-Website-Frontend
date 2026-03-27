@@ -3,6 +3,7 @@ import { Search, Clock, Flame, Bookmark, ShoppingBag } from "lucide-react";
 import { useTypingPlaceholder } from "./use-typing-placeholder";
 import ledMaskImg from "@assets/image_1774623021759.png";
 import postureImg from "@assets/image_1774622982296.png";
+import aiAdImg from "@assets/image_1774624260716.png";
 
 const COUNTRY_MAP: Record<string, { flag: string; label: string }> = {
   EG: { flag: "🇪🇬", label: "Egypt" },
@@ -13,7 +14,7 @@ const DEFAULT_COUNTRY = { flag: "🇺🇸", label: "United States" };
 
 const DEMO_PRODUCTS = [
   { name: "LED Face Mask", cat: "Product · Beauty Tech", sell: 450, cost: 180, margin: 60, comp: "low", trend: true, img: ledMaskImg },
-  { name: "AI Ad Creator", cat: "Service · Digital", sell: 750, cost: 45, margin: 94, comp: "low", trend: true, gradient: "from-violet-500 via-purple-600 to-indigo-700", emoji: "🎬" },
+  { name: "AI Ad Creator", cat: "Service · Digital", sell: 750, cost: 45, margin: 94, comp: "low", trend: true, img: aiAdImg },
   { name: "Posture Corrector", cat: "Product · Wellness", sell: 380, cost: 120, margin: 68, comp: "medium", trend: true, img: postureImg },
   { name: "Phone Camera Lens Kit", cat: "Tech", sell: 520, cost: 190, margin: 63, comp: "medium", trend: false, gradient: "from-blue-200 to-cyan-100" },
   { name: "Aroma Diffuser Mini", cat: "Home & Kitchen", sell: 340, cost: 95, margin: 72, comp: "low", trend: true, gradient: "from-amber-200 to-yellow-100" },

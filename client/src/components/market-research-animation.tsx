@@ -3,6 +3,7 @@ import { Search, Loader2, FileBarChart } from "lucide-react";
 import { SiShopify, SiInstagram, SiTiktok, SiFacebook, SiGoogle, SiOpenai } from "react-icons/si";
 import postureImg from "@assets/image_1774622982296.png";
 import ledMaskImg from "@assets/image_1774623021759.png";
+import aiAdImg from "@assets/image_1774624260716.png";
 
 const SEARCH_TEXT = "Ideas that can make $10,000 a month";
 const PLATFORMS = [
@@ -55,8 +56,7 @@ const RESULTS = [
     monthly: "3.2K/mo",
   },
   {
-    emoji: "🎬",
-    gradient: "from-violet-500 via-purple-600 to-indigo-700",
+    img: aiAdImg,
     name: "AI Ad Creator",
     category: "Service · Digital",
     demand: "🚀 Exploding",
