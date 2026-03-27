@@ -22,35 +22,51 @@ import appLogo6 from "@assets/logo-w-pink_1774437390919.png";
 import appLogo7 from "@assets/mellow_mushroom-logo_brandlogos.net_bhbtr_1774436994701.png";
 
 const BUILD_APP_EXAMPLES = [
-  "Loyalty rewards app for my café",
-  "Online booking system for my salon",
+  "Loyalty rewards for my café",
+  "Booking system for my salon",
   "Delivery tracker for my restaurant",
   "Customer portal for my gym",
   "Inventory manager for my store",
 ];
 
 function HeroPromptBox() {
-  const [value, setValue] = useState("");
-  const [phIndex, setPhIndex] = useState(0);
+  const [displayed, setDisplayed] = useState("");
+  const [exIdx, setExIdx] = useState(0);
+  const [deleting, setDeleting] = useState(false);
   useEffect(() => {
-    const t = setInterval(() => setPhIndex(i => (i + 1) % BUILD_APP_EXAMPLES.length), 3200);
-    return () => clearInterval(t);
-  }, []);
+    const current = BUILD_APP_EXAMPLES[exIdx];
+    if (!deleting) {
+      if (displayed.length < current.length) {
+        const t = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 48);
+        return () => clearTimeout(t);
+      } else {
+        const t = setTimeout(() => setDeleting(true), 1800);
+        return () => clearTimeout(t);
+      }
+    } else {
+      if (displayed.length > 0) {
+        const t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 26);
+        return () => clearTimeout(t);
+      } else {
+        setDeleting(false);
+        setExIdx(i => (i + 1) % BUILD_APP_EXAMPLES.length);
+      }
+    }
+  }, [displayed, deleting, exIdx]);
   return (
-    <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-3 shadow-sm max-w-lg mx-auto mb-8">
-      <input
-        type="text"
-        value={value}
-        onChange={e => setValue(e.target.value)}
-        placeholder={BUILD_APP_EXAMPLES[phIndex]}
-        onKeyDown={e => e.key === "Enter" && window.open("https://app.getgrunt.co/", "_blank")}
-        className="flex-1 text-sm text-gray-700 bg-transparent outline-none placeholder:text-gray-400 min-w-0"
-      />
+    <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-3 shadow-sm w-full max-w-lg mx-auto mb-8">
+      <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
+      <p className="flex-1 text-sm text-gray-700 min-w-0 min-h-[1.25rem] overflow-hidden whitespace-nowrap">
+        {displayed || <span className="text-gray-400">What app does your business need?</span>}
+        <span className="inline-block w-px h-3.5 bg-gray-600 ml-px align-middle animate-pulse" />
+      </p>
       <button
         onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
-        className="flex items-center gap-1.5 bg-gray-900 hover:bg-gray-800 text-white rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors"
+        className="flex-shrink-0 flex items-center gap-1 bg-gray-900 hover:bg-gray-800 text-white rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors"
       >
-        Build It
+        <Zap className="w-3 h-3" />
+        <span className="hidden sm:inline">Build It</span>
+        <span className="sm:hidden">Go</span>
       </button>
     </div>
   );
@@ -358,14 +374,7 @@ export default function BuildApp() {
             Describe what your business needs. Grunt builds the app in under 90 minutes — no code, no developers, no waiting.
           </p>
           <HeroPromptBox />
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button
-              onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
-              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8 py-3 text-base"
-            >
-              Build My App
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+          <div className="flex justify-center">
             <Button
               variant="outline"
               onClick={() => setShowModal(true)}

@@ -15,27 +15,43 @@ const STORE_EXAMPLES = [
 ];
 
 function HeroPromptBox() {
-  const [value, setValue] = useState("");
-  const [phIndex, setPhIndex] = useState(0);
+  const [displayed, setDisplayed] = useState("");
+  const [exIdx, setExIdx] = useState(0);
+  const [deleting, setDeleting] = useState(false);
   useEffect(() => {
-    const t = setInterval(() => setPhIndex(i => (i + 1) % STORE_EXAMPLES.length), 3200);
-    return () => clearInterval(t);
-  }, []);
+    const current = STORE_EXAMPLES[exIdx];
+    if (!deleting) {
+      if (displayed.length < current.length) {
+        const t = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 60);
+        return () => clearTimeout(t);
+      } else {
+        const t = setTimeout(() => setDeleting(true), 1800);
+        return () => clearTimeout(t);
+      }
+    } else {
+      if (displayed.length > 0) {
+        const t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 30);
+        return () => clearTimeout(t);
+      } else {
+        setDeleting(false);
+        setExIdx(i => (i + 1) % STORE_EXAMPLES.length);
+      }
+    }
+  }, [displayed, deleting, exIdx]);
   return (
-    <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-3 shadow-sm max-w-lg mx-auto mb-8">
-      <input
-        type="text"
-        value={value}
-        onChange={e => setValue(e.target.value)}
-        placeholder={STORE_EXAMPLES[phIndex]}
-        onKeyDown={e => e.key === "Enter" && window.open("https://app.getgrunt.co/", "_blank")}
-        className="flex-1 text-sm text-gray-700 bg-transparent outline-none placeholder:text-gray-400 min-w-0"
-      />
+    <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-3 shadow-sm w-full max-w-lg mx-auto mb-8">
+      <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
+      <p className="flex-1 text-sm text-gray-700 min-w-0 min-h-[1.25rem] overflow-hidden whitespace-nowrap">
+        {displayed || <span className="text-gray-400">Paste your store URL...</span>}
+        <span className="inline-block w-px h-3.5 bg-gray-600 ml-px align-middle animate-pulse" />
+      </p>
       <button
         onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
-        className="flex items-center gap-1.5 bg-gray-900 hover:bg-gray-800 text-white rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors"
+        className="flex-shrink-0 flex items-center gap-1 bg-gray-900 hover:bg-gray-800 text-white rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors"
       >
-        Analyze My Store
+        <Search className="w-3 h-3" />
+        <span className="hidden sm:inline">Analyze</span>
+        <span className="sm:hidden">Go</span>
       </button>
     </div>
   );
@@ -600,15 +616,7 @@ export default function Conversions() {
             You have analytics, heatmaps, session recordings — all the data in the world. But you're still guessing WHY visitors leave without buying. We built an AI agent that studies your store's visitors, finds what's stopping them, and fixes it so they convert.
           </p>
           <HeroPromptBox />
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <Button 
-              size="lg" 
-              onClick={() => window.location.href = 'https://app.getgrunt.co/'}
-              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
-            >
-              Fix My Store
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+          <div className="flex justify-center mb-8">
             <Button 
               size="lg" 
               variant="outline"
