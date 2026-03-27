@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Search, Loader2, FileBarChart, TrendingUp } from "lucide-react";
+import { Search, Loader2, FileBarChart } from "lucide-react";
 import { SiShopify, SiInstagram, SiTiktok, SiFacebook, SiGoogle, SiOpenai } from "react-icons/si";
 
 const SEARCH_TEXT = "Ideas that can make $10,000 a month";
@@ -47,8 +47,8 @@ const RESULTS = [
     emoji: "✨",
     name: "LED Face Mask",
     category: "Beauty Tech",
-    demand: "🔥 Viral right now",
-    demandColor: "text-orange-600 bg-orange-50 border-orange-200",
+    demand: "🔥 Viral",
+    gradient: "from-amber-200 to-yellow-100",
     roi: "3.9x",
     margin: "80%",
     monthly: "3.2K/mo",
@@ -57,8 +57,8 @@ const RESULTS = [
     emoji: "💪",
     name: "Posture Corrector",
     category: "Health & Wellness",
-    demand: "📈 Rising fast",
-    demandColor: "text-blue-600 bg-blue-50 border-blue-200",
+    demand: "📈 Rising",
+    gradient: "from-emerald-200 to-teal-100",
     roi: "3.5x",
     margin: "78%",
     monthly: "2.8K/mo",
@@ -67,8 +67,8 @@ const RESULTS = [
     emoji: "⚡",
     name: "Portable Blender",
     category: "Kitchen & Fitness",
-    demand: "🔥 High demand",
-    demandColor: "text-orange-600 bg-orange-50 border-orange-200",
+    demand: "🔥 Trending",
+    gradient: "from-sky-200 to-indigo-100",
     roi: "3.3x",
     margin: "77%",
     monthly: "4.1K/mo",
@@ -146,7 +146,7 @@ export function MarketResearchAnimation() {
   }, []);
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="relative rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm" style={{ minHeight: 380 }}>
+      <div className="relative rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm" style={{ height: 420 }}>
         <div className="px-6 pt-6 pb-3">
           <div className="flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-4 py-2.5">
             <Search className="w-4 h-4 text-gray-400 shrink-0" />
@@ -256,32 +256,22 @@ export function MarketResearchAnimation() {
           </div>
         )}
         {phase === "skeleton" && (
-          <div className="px-6 pb-5" style={{ animation: "mra-fadeInUp 0.3s ease-out both" }}>
+          <div className="px-5 pb-4" style={{ animation: "mra-fadeInUp 0.3s ease-out both" }}>
             <div className="flex items-center gap-2 mb-3">
               <div className="w-4 h-4 rounded bg-gray-200 animate-pulse" />
-              <div className="w-28 h-3.5 rounded bg-gray-200 animate-pulse" />
-              <div className="ml-auto w-16 h-3 rounded bg-gray-200 animate-pulse" />
+              <div className="w-36 h-3 rounded bg-gray-200 animate-pulse" />
             </div>
-            <div className="space-y-2.5">
+            <div className="grid grid-cols-3 gap-3">
               {[0, 1, 2].map(i => (
-                <div key={i} className="rounded-xl border border-gray-100 bg-gray-50 p-3.5" style={{ animationDelay: `${i * 0.08}s` }}>
-                  <div className="flex items-center justify-between mb-2.5">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-lg bg-gray-200 animate-pulse" />
-                      <div>
-                        <div className="w-28 h-3.5 rounded bg-gray-200 animate-pulse mb-1" />
-                        <div className="w-16 h-2.5 rounded bg-gray-200 animate-pulse" />
-                      </div>
+                <div key={i} className="rounded-xl border border-gray-100 overflow-hidden">
+                  <div className="h-28 bg-gray-200 animate-pulse" />
+                  <div className="p-2.5 bg-white">
+                    <div className="w-10 h-2 rounded bg-gray-200 animate-pulse mb-1.5" />
+                    <div className="w-20 h-3 rounded bg-gray-200 animate-pulse mb-3" />
+                    <div className="space-y-1.5">
+                      <div className="w-full h-2 rounded bg-gray-200 animate-pulse" />
+                      <div className="w-3/4 h-2 rounded bg-gray-200 animate-pulse" />
                     </div>
-                    <div className="w-20 h-5 rounded-full bg-gray-200 animate-pulse" />
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 mt-2">
-                    {[0, 1, 2].map(j => (
-                      <div key={j} className="rounded-lg bg-gray-200/70 p-2 animate-pulse">
-                        <div className="w-8 h-2 rounded bg-gray-300 mx-auto mb-1.5" />
-                        <div className="w-10 h-3.5 rounded bg-gray-300 mx-auto" />
-                      </div>
-                    ))}
                   </div>
                 </div>
               ))}
@@ -289,7 +279,7 @@ export function MarketResearchAnimation() {
           </div>
         )}
         {phase === "results" && (
-          <div className="px-6 pb-5" style={{ animation: "mra-slideUpFade 0.4s ease-out both" }}>
+          <div className="px-5 pb-4" style={{ animation: "mra-slideUpFade 0.4s ease-out both" }}>
             <div className="flex items-center gap-2 mb-3">
               <FileBarChart className="w-4 h-4 text-emerald-500" />
               <span className="text-xs font-semibold text-emerald-600">Top Opportunities Found</span>
@@ -301,42 +291,33 @@ export function MarketResearchAnimation() {
                 <span className="text-[10px] text-gray-500 ml-1">6/6</span>
               </div>
             </div>
-            <div className="space-y-2.5">
+            <div className="grid grid-cols-3 gap-3">
               {RESULTS.map((item, i) => (
                 <div
                   key={i}
-                  className="rounded-xl border border-gray-200 bg-white p-3.5 shadow-sm"
+                  className="rounded-xl border border-gray-200 overflow-hidden"
                   style={{ animation: `mra-fadeInUp 0.35s ease-out ${i * 0.12}s both` }}
                 >
-                  <div className="flex items-start justify-between mb-2.5">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-base shrink-0">
-                        {item.emoji}
+                  <div className={`h-28 bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center relative`}>
+                    <span className="absolute top-2 right-2 text-[9px] font-semibold bg-emerald-500 text-white px-1.5 py-0.5 rounded-full">{item.demand}</span>
+                    <span className="text-3xl">{item.emoji}</span>
+                  </div>
+                  <div className="p-2.5 bg-white">
+                    <p className="text-[10px] text-gray-400 mb-0.5">{item.category}</p>
+                    <p className="text-xs font-bold text-gray-900 mb-2 leading-tight">{item.name}</p>
+                    <div className="grid grid-cols-3 gap-1 text-center">
+                      <div>
+                        <p className="text-[8px] text-gray-400 uppercase tracking-wide">ROI</p>
+                        <p className="text-[10px] font-bold text-emerald-600">{item.roi}</p>
                       </div>
                       <div>
-                        <p className="text-xs font-bold text-gray-900 leading-tight">{item.name}</p>
-                        <p className="text-[10px] text-gray-400 mt-0.5">{item.category}</p>
+                        <p className="text-[8px] text-gray-400 uppercase tracking-wide">Margin</p>
+                        <p className="text-[10px] font-bold text-blue-600">{item.margin}</p>
                       </div>
-                    </div>
-                    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${item.demandColor} shrink-0`}>
-                      {item.demand}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-1.5 text-center">
-                      <p className="text-[9px] text-emerald-600 uppercase tracking-wide font-medium">ROI</p>
-                      <p className="text-xs font-bold text-emerald-700 tabular-nums mt-0.5">{item.roi}</p>
-                      <p className="text-[8px] text-emerald-500 mt-0.5">per $ in</p>
-                    </div>
-                    <div className="rounded-lg bg-blue-50 border border-blue-200 p-1.5 text-center">
-                      <p className="text-[9px] text-blue-600 uppercase tracking-wide font-medium">Margin</p>
-                      <p className="text-xs font-bold text-blue-700 tabular-nums mt-0.5">{item.margin}</p>
-                      <p className="text-[8px] text-blue-500 mt-0.5">profit/sale</p>
-                    </div>
-                    <div className="rounded-lg bg-gray-50 border border-gray-200 p-1.5 text-center">
-                      <p className="text-[9px] text-gray-500 uppercase tracking-wide font-medium">Sales</p>
-                      <p className="text-xs font-bold text-gray-700 tabular-nums mt-0.5">{item.monthly}</p>
-                      <p className="text-[8px] text-gray-400 mt-0.5">units sold</p>
+                      <div>
+                        <p className="text-[8px] text-gray-400 uppercase tracking-wide">Sales</p>
+                        <p className="text-[10px] font-bold text-gray-700">{item.monthly}</p>
+                      </div>
                     </div>
                   </div>
                 </div>
