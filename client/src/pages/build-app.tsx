@@ -34,6 +34,11 @@ function HeroPromptBox() {
   const [userText, setUserText] = useState("");
   const [focused, setFocused] = useState(false);
   const r = useRef({ exIdx: 0, deleting: false, text: "" });
+  const handleSubmit = () => {
+    const params = new URLSearchParams({ source: "build-app" });
+    if (userText.trim()) params.set("prompt", userText.trim());
+    window.open(`https://app.getgrunt.co/?${params.toString()}`, "_blank");
+  };
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     const tick = () => {
@@ -77,7 +82,7 @@ function HeroPromptBox() {
               value={userText}
               onChange={e => setUserText(e.target.value)}
               onBlur={() => { setFocused(false); setUserText(""); }}
-              onKeyDown={e => e.key === "Enter" && window.open("https://app.getgrunt.co/", "_blank")}
+              onKeyDown={e => e.key === "Enter" && handleSubmit()}
               className="flex-1 text-left text-sm text-gray-700 min-w-0 bg-transparent outline-none"
             />
           ) : (
@@ -87,7 +92,7 @@ function HeroPromptBox() {
             </p>
           )}
           <button
-            onClick={e => { e.stopPropagation(); window.open("https://app.getgrunt.co/", "_blank"); }}
+            onClick={e => { e.stopPropagation(); handleSubmit(); }}
             className="flex-shrink-0 flex items-center gap-1 bg-gray-900 hover:bg-gray-800 text-white rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors"
           >
             <Zap className="w-3 h-3" />
