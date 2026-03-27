@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import { Search, Clock, Flame, Bookmark, ShoppingBag } from "lucide-react";
 import { useTypingPlaceholder } from "./use-typing-placeholder";
+import ledMaskImg from "@assets/image_1774623021759.png";
+import postureImg from "@assets/image_1774622982296.png";
+import blenderImg from "@assets/image_1774623054584.png";
 
 const DEMO_PRODUCTS = [
-  { name: "Portable Blender Cup", cat: "Home & Kitchen", sell: 450, cost: 180, margin: 60, comp: "low", trend: true, gradient: "from-amber-200 to-yellow-100" },
-  { name: "LED Makeup Mirror", cat: "Beauty", sell: 380, cost: 120, margin: 68, comp: "medium", trend: true, gradient: "from-pink-200 to-rose-100" },
-  { name: "Resistance Bands Set", cat: "Fitness", sell: 250, cost: 65, margin: 74, comp: "low", trend: true, gradient: "from-emerald-200 to-teal-100" },
+  { name: "LED Face Mask", cat: "Beauty Tech", sell: 450, cost: 180, margin: 60, comp: "low", trend: true, img: ledMaskImg },
+  { name: "Posture Corrector", cat: "Health & Wellness", sell: 380, cost: 120, margin: 68, comp: "medium", trend: true, img: postureImg },
+  { name: "Portable Blender", cat: "Kitchen & Fitness", sell: 250, cost: 65, margin: 74, comp: "low", trend: true, img: blenderImg },
   { name: "Phone Camera Lens Kit", cat: "Tech", sell: 520, cost: 190, margin: 63, comp: "medium", trend: false, gradient: "from-blue-200 to-cyan-100" },
   { name: "Aroma Diffuser Mini", cat: "Home & Kitchen", sell: 340, cost: 95, margin: 72, comp: "low", trend: true, gradient: "from-amber-200 to-yellow-100" },
   { name: "Silicone Baby Plates", cat: "Kids", sell: 280, cost: 70, margin: 75, comp: "low", trend: true, gradient: "from-sky-200 to-indigo-100" },
@@ -106,10 +109,14 @@ export default function MarketResearchDemo() {
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
             {DEMO_PRODUCTS.map((p) => (
               <div key={p.name} className="group relative overflow-hidden transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 cursor-pointer border border-border/60 rounded-xl bg-background">
-                <div className={`relative h-24 sm:h-32 overflow-hidden bg-gradient-to-br ${p.gradient}`}>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <ShoppingBag className="w-6 h-6 sm:w-8 sm:h-8 text-foreground/10" />
-                  </div>
+                <div className={`relative h-24 sm:h-32 overflow-hidden ${"img" in p ? "bg-gray-100" : `bg-gradient-to-br ${(p as any).gradient}`}`}>
+                  {"img" in p ? (
+                    <img src={(p as any).img} alt={p.name} loading="eager" className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <ShoppingBag className="w-6 h-6 sm:w-8 sm:h-8 text-foreground/10" />
+                    </div>
+                  )}
                   {p.trend && (
                     <span className="absolute top-2 right-2 flex items-center gap-0.5 bg-emerald-500 text-white px-1.5 py-0.5 rounded-full text-[10px] font-semibold shadow-sm">
                       <Flame className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
