@@ -24,7 +24,9 @@ const LOGO_EXAMPLES = [
 ];
 
 function HeroPromptBox() {
-  const [displayed, setDisplayed] = useState("");
+  const [animText, setAnimText] = useState("");
+  const [userText, setUserText] = useState("");
+  const [focused, setFocused] = useState(false);
   const r = useRef({ exIdx: 0, deleting: false, text: "" });
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
@@ -34,7 +36,7 @@ function HeroPromptBox() {
       if (!s.deleting) {
         if (s.text.length < target.length) {
           s.text = target.slice(0, s.text.length + 1);
-          setDisplayed(s.text);
+          setAnimText(s.text);
           timer = setTimeout(tick, 52);
         } else {
           timer = setTimeout(() => { s.deleting = true; tick(); }, 2400);
@@ -42,7 +44,7 @@ function HeroPromptBox() {
       } else {
         if (s.text.length > 0) {
           s.text = s.text.slice(0, -1);
-          setDisplayed(s.text);
+          setAnimText(s.text);
           timer = setTimeout(tick, 30);
         } else {
           s.deleting = false;
@@ -60,14 +62,26 @@ function HeroPromptBox() {
         <div className="px-4 pt-3 pb-2 border-b border-gray-100">
           <p className="text-xs font-medium text-gray-400 uppercase tracking-wide">Describe your business</p>
         </div>
-        <div className="flex items-center gap-2.5 px-4 py-3">
+        <div className="flex items-center gap-2.5 px-4 py-3 cursor-text" onClick={() => !focused && setFocused(true)}>
           <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
-          <p className="flex-1 text-left text-sm text-gray-700 min-w-0 min-h-[1.25rem] overflow-hidden whitespace-nowrap">
-            {displayed || "\u00A0"}
-            <span className="inline-block w-px h-3.5 bg-gray-600 ml-px align-middle animate-pulse" />
-          </p>
+          {focused ? (
+            <input
+              autoFocus
+              type="text"
+              value={userText}
+              onChange={e => setUserText(e.target.value)}
+              onBlur={() => { setFocused(false); setUserText(""); }}
+              onKeyDown={e => e.key === "Enter" && window.open("https://app.getgrunt.co/", "_blank")}
+              className="flex-1 text-left text-sm text-gray-700 min-w-0 bg-transparent outline-none"
+            />
+          ) : (
+            <p className="flex-1 text-left text-sm text-gray-700 min-w-0 min-h-[1.25rem] overflow-hidden whitespace-nowrap select-none">
+              {animText || "\u00A0"}
+              <span className="inline-block w-px h-3.5 bg-gray-600 ml-px align-middle animate-pulse" />
+            </p>
+          )}
           <button
-            onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
+            onClick={e => { e.stopPropagation(); window.open("https://app.getgrunt.co/", "_blank"); }}
             className="flex-shrink-0 flex items-center gap-1 bg-gray-900 hover:bg-gray-800 text-white rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors"
           >
             <Sparkles className="w-3 h-3" />
