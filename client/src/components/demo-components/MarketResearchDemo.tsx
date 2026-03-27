@@ -34,6 +34,7 @@ export default function MarketResearchDemo() {
   ], 50);
   const [showResults, setShowResults] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     const s1 = setTimeout(() => setLoading(true), 4000);
@@ -88,9 +89,9 @@ export default function MarketResearchDemo() {
       </div>
 
       {loading && (
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="rounded-xl border border-border overflow-hidden bg-background">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className={`rounded-xl border border-border overflow-hidden bg-background${i >= 4 ? " hidden lg:block" : ""}`}>
               <div className="h-24 sm:h-32 bg-muted animate-pulse" />
               <div className="p-3 space-y-2">
                 <div className="h-3 w-3/4 bg-muted rounded animate-pulse" />
@@ -98,6 +99,20 @@ export default function MarketResearchDemo() {
               </div>
             </div>
           ))}
+          <div className="rounded-xl border border-border overflow-hidden bg-background hidden lg:block">
+            <div className="h-32 bg-muted animate-pulse" />
+            <div className="p-3 space-y-2">
+              <div className="h-3 w-3/4 bg-muted rounded animate-pulse" />
+              <div className="h-3 w-1/2 bg-muted rounded animate-pulse" />
+            </div>
+          </div>
+          <div className="rounded-xl border border-border overflow-hidden bg-background hidden lg:block">
+            <div className="h-32 bg-muted animate-pulse" />
+            <div className="p-3 space-y-2">
+              <div className="h-3 w-3/4 bg-muted rounded animate-pulse" />
+              <div className="h-3 w-1/2 bg-muted rounded animate-pulse" />
+            </div>
+          </div>
         </div>
       )}
 
@@ -106,8 +121,9 @@ export default function MarketResearchDemo() {
           <p className="text-xs sm:text-sm text-muted-foreground">
             Found <strong className="text-primary">24</strong> trending products in <strong className="text-primary">Egypt</strong>
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
-            {DEMO_PRODUCTS.map((p) => (
+          <div className="relative">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
+            {DEMO_PRODUCTS.slice(0, showAll ? DEMO_PRODUCTS.length : 4).map((p) => (
               <div key={p.name} className="group relative overflow-hidden transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 cursor-pointer border border-border/60 rounded-xl bg-background">
                 <div className={`relative h-24 sm:h-32 overflow-hidden ${"img" in p ? "bg-gray-100" : `bg-gradient-to-br ${(p as any).gradient}`}`}>
                   {"img" in p ? (
@@ -148,6 +164,20 @@ export default function MarketResearchDemo() {
                 </div>
               </div>
             ))}
+          </div>
+          {!showAll && (
+            <>
+              <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-background to-transparent pointer-events-none lg:hidden" />
+              <div className="flex justify-center pt-2 lg:hidden">
+                <button
+                  onClick={() => setShowAll(true)}
+                  className="relative z-10 text-xs font-semibold text-primary bg-background border border-border rounded-full px-4 py-1.5 shadow-sm hover:bg-muted transition-colors"
+                >
+                  Show more ↓
+                </button>
+              </div>
+            </>
+          )}
           </div>
         </>
       )}
