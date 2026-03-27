@@ -82,6 +82,10 @@ import Ecommerce from "@/pages/ecommerce";
 import HomeV2 from "@/pages/home-v2";
 import Version2 from "@/pages/version2";
 import MarketResearch from "@/pages/market-research";
+import Research from "@/pages/research";
+import BuildApp from "@/pages/build-app";
+import WebsiteLogo from "@/pages/website-logo";
+import Conversions from "@/pages/conversions";
 import NotFound from "@/pages/not-found";
 
 import ToolsPage from "@/pages/tools";
@@ -195,6 +199,10 @@ function Router() {
       <Route path="/product/sdr" component={ProductSDR} />
       <Route path="/ecommerce" component={Ecommerce} />
       <Route path="/market-research" component={MarketResearch} />
+      <Route path="/research" component={Research} />
+      <Route path="/build-app" component={BuildApp} />
+      <Route path="/website-logo" component={WebsiteLogo} />
+      <Route path="/conversions" component={Conversions} />
       <Route path="/why-grunt" component={WhyGrunt} />
       <Route path="/how-it-works" component={HowItWorks} />
       <Route path="/what-we-see" component={WhatWeSee} />
