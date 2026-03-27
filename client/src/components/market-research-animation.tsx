@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import { Search, Loader2, FileBarChart } from "lucide-react";
 import { SiShopify, SiInstagram, SiTiktok, SiFacebook, SiGoogle, SiOpenai } from "react-icons/si";
+import postureImg from "@assets/image_1774622982296.png";
+import ledMaskImg from "@assets/image_1774623021759.png";
+import blenderImg from "@assets/image_1774623054584.png";
 
 const SEARCH_TEXT = "Ideas that can make $10,000 a month";
 const PLATFORMS = [
@@ -44,31 +47,28 @@ const PLATFORMS = [
 
 const RESULTS = [
   {
-    emoji: "✨",
+    img: ledMaskImg,
     name: "LED Face Mask",
     category: "Beauty Tech",
     demand: "🔥 Viral",
-    gradient: "from-amber-200 to-yellow-100",
     roi: "3.9x",
     margin: "80%",
     monthly: "3.2K/mo",
   },
   {
-    emoji: "💪",
+    img: postureImg,
     name: "Posture Corrector",
     category: "Health & Wellness",
     demand: "📈 Rising",
-    gradient: "from-emerald-200 to-teal-100",
     roi: "3.5x",
     margin: "78%",
     monthly: "2.8K/mo",
   },
   {
-    emoji: "⚡",
+    img: blenderImg,
     name: "Portable Blender",
     category: "Kitchen & Fitness",
     demand: "🔥 Trending",
-    gradient: "from-sky-200 to-indigo-100",
     roi: "3.3x",
     margin: "77%",
     monthly: "4.1K/mo",
@@ -298,9 +298,9 @@ export function MarketResearchAnimation() {
                   className="rounded-xl border border-gray-200 overflow-hidden"
                   style={{ animation: `mra-fadeInUp 0.35s ease-out ${i * 0.12}s both` }}
                 >
-                  <div className={`h-28 bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center relative`}>
-                    <span className="absolute top-2 right-2 text-[9px] font-semibold bg-emerald-500 text-white px-1.5 py-0.5 rounded-full">{item.demand}</span>
-                    <span className="text-3xl">{item.emoji}</span>
+                  <div className="h-28 relative overflow-hidden bg-gray-100">
+                    <img src={item.img} alt={item.name} loading="eager" className="w-full h-full object-cover" />
+                    <span className="absolute top-2 right-2 text-[9px] font-semibold bg-emerald-500 text-white px-1.5 py-0.5 rounded-full shadow-sm">{item.demand}</span>
                   </div>
                   <div className="p-2.5 bg-white">
                     <p className="text-[10px] text-gray-400 mb-0.5">{item.category}</p>
