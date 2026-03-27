@@ -8,11 +8,14 @@ import { MarketResearchAnimation } from "@/components/market-research-animation"
 import { useState, useEffect, useRef } from "react";
 
 const RESEARCH_EXAMPLES = [
-  "men's skincare",
-  "home gym equipment",
-  "pet accessories",
-  "wireless earbuds",
-  "kitchen gadgets",
+  "Services that generate $10,000 a month",
+  "Products that can make $100,000 a year",
+  "Low competition products selling in New York",
+  "High margin items trending on TikTok right now",
+  "Physical products under $20 with 5x markup",
+  "Digital products with recurring income",
+  "What to sell to women aged 25–40 in the UK",
+  "Untapped niches with less than 50 sellers",
 ];
 
 function HeroPromptBox() {
