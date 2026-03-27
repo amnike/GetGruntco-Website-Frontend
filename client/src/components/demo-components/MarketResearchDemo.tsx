@@ -3,7 +3,6 @@ import { Search, Clock, Flame, Bookmark, ShoppingBag } from "lucide-react";
 import { useTypingPlaceholder } from "./use-typing-placeholder";
 import ledMaskImg from "@assets/image_1774623021759.png";
 import postureImg from "@assets/image_1774622982296.png";
-import blenderImg from "@assets/image_1774623054584.png";
 
 const COUNTRY_MAP: Record<string, { flag: string; label: string }> = {
   EG: { flag: "🇪🇬", label: "Egypt" },
@@ -13,9 +12,9 @@ const COUNTRY_MAP: Record<string, { flag: string; label: string }> = {
 const DEFAULT_COUNTRY = { flag: "🇺🇸", label: "United States" };
 
 const DEMO_PRODUCTS = [
-  { name: "LED Face Mask", cat: "Beauty Tech", sell: 450, cost: 180, margin: 60, comp: "low", trend: true, img: ledMaskImg },
-  { name: "Posture Corrector", cat: "Health & Wellness", sell: 380, cost: 120, margin: 68, comp: "medium", trend: true, img: postureImg },
-  { name: "Portable Blender", cat: "Kitchen & Fitness", sell: 250, cost: 65, margin: 74, comp: "low", trend: true, img: blenderImg },
+  { name: "LED Face Mask", cat: "Product · Beauty Tech", sell: 450, cost: 180, margin: 60, comp: "low", trend: true, img: ledMaskImg },
+  { name: "AI Ad Creator", cat: "Service · Digital", sell: 750, cost: 45, margin: 94, comp: "low", trend: true, gradient: "from-violet-500 via-purple-600 to-indigo-700", emoji: "🎬" },
+  { name: "Posture Corrector", cat: "Product · Wellness", sell: 380, cost: 120, margin: 68, comp: "medium", trend: true, img: postureImg },
   { name: "Phone Camera Lens Kit", cat: "Tech", sell: 520, cost: 190, margin: 63, comp: "medium", trend: false, gradient: "from-blue-200 to-cyan-100" },
   { name: "Aroma Diffuser Mini", cat: "Home & Kitchen", sell: 340, cost: 95, margin: 72, comp: "low", trend: true, gradient: "from-amber-200 to-yellow-100" },
   { name: "Silicone Baby Plates", cat: "Kids", sell: 280, cost: 70, margin: 75, comp: "low", trend: true, gradient: "from-sky-200 to-indigo-100" },
@@ -146,6 +145,11 @@ export default function MarketResearchDemo() {
                 <div className={`relative h-24 sm:h-32 overflow-hidden ${"img" in p ? "bg-gray-100" : `bg-gradient-to-br ${(p as any).gradient}`}`}>
                   {"img" in p ? (
                     <img src={(p as any).img} alt={p.name} loading="eager" className="w-full h-full object-cover" />
+                  ) : "emoji" in p ? (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-1">
+                      <span className="text-4xl sm:text-5xl">{(p as any).emoji}</span>
+                      <span className="text-[9px] sm:text-[10px] font-semibold text-white/70 uppercase tracking-widest">Service</span>
+                    </div>
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center">
                       <ShoppingBag className="w-6 h-6 sm:w-8 sm:h-8 text-foreground/10" />

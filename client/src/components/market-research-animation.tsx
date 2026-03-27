@@ -3,7 +3,6 @@ import { Search, Loader2, FileBarChart } from "lucide-react";
 import { SiShopify, SiInstagram, SiTiktok, SiFacebook, SiGoogle, SiOpenai } from "react-icons/si";
 import postureImg from "@assets/image_1774622982296.png";
 import ledMaskImg from "@assets/image_1774623021759.png";
-import blenderImg from "@assets/image_1774623054584.png";
 
 const SEARCH_TEXT = "Ideas that can make $10,000 a month";
 const PLATFORMS = [
@@ -49,29 +48,30 @@ const RESULTS = [
   {
     img: ledMaskImg,
     name: "LED Face Mask",
-    category: "Beauty Tech",
+    category: "Product · Beauty Tech",
     demand: "🔥 Viral",
     roi: "3.9x",
     margin: "80%",
     monthly: "3.2K/mo",
   },
   {
+    emoji: "🎬",
+    gradient: "from-violet-500 via-purple-600 to-indigo-700",
+    name: "AI Ad Creator",
+    category: "Service · Digital",
+    demand: "🚀 Exploding",
+    roi: "8.4x",
+    margin: "94%",
+    monthly: "$750/client",
+  },
+  {
     img: postureImg,
     name: "Posture Corrector",
-    category: "Health & Wellness",
+    category: "Product · Wellness",
     demand: "📈 Rising",
     roi: "3.5x",
     margin: "78%",
     monthly: "2.8K/mo",
-  },
-  {
-    img: blenderImg,
-    name: "Portable Blender",
-    category: "Kitchen & Fitness",
-    demand: "🔥 Trending",
-    roi: "3.3x",
-    margin: "77%",
-    monthly: "4.1K/mo",
   },
 ];
 
@@ -298,8 +298,15 @@ export function MarketResearchAnimation() {
                   className={`rounded-xl border border-gray-200 overflow-hidden${i === 2 ? " hidden sm:block" : ""}`}
                   style={{ animation: `mra-fadeInUp 0.35s ease-out ${i * 0.12}s both` }}
                 >
-                  <div className="h-28 relative overflow-hidden bg-gray-100">
-                    <img src={item.img} alt={item.name} loading="eager" className="w-full h-full object-cover" />
+                  <div className={`h-28 relative overflow-hidden ${"img" in item ? "bg-gray-100" : `bg-gradient-to-br ${(item as any).gradient}`}`}>
+                    {"img" in item ? (
+                      <img src={(item as any).img} alt={item.name} loading="eager" className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-1">
+                        <span className="text-4xl">{(item as any).emoji}</span>
+                        <span className="text-[10px] font-semibold text-white/80 uppercase tracking-widest">Service</span>
+                      </div>
+                    )}
                     <span className="absolute top-2 right-2 text-[9px] font-semibold bg-emerald-500 text-white px-1.5 py-0.5 rounded-full shadow-sm">{item.demand}</span>
                   </div>
                   <div className="p-2.5 bg-white">
