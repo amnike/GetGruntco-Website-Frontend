@@ -689,8 +689,7 @@ export default function Conversions() {
               <div className="flex items-center gap-3">
                 <img src={matchaProductImg} alt="Mojo Matcha" className="w-10 h-10 rounded-full object-cover border border-gray-200" />
                 <div>
-                  <p className="text-sm font-semibold text-gray-900">Sara G.</p>
-                  <p className="text-xs text-gray-400">Founder, Mojo Matcha</p>
+                  <p className="text-sm font-semibold text-gray-900">Founders of Mojo Matcha</p>
                 </div>
               </div>
             </div>

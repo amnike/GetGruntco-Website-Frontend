@@ -228,13 +228,12 @@ export default function Research() {
                 Got laid off. Found an idea on Grunt. Now making $9K a month.
               </h3>
               <p className="text-gray-500 text-sm leading-relaxed mb-6">
-                Sara had no business experience and no product idea. She searched "what to sell in 2025" on Grunt, spotted ceremonial matcha trending across TikTok and Shopify, validated the margins, and launched Mojo Matcha — all within a week.
+                No business experience. No product idea. They searched "what to sell in 2025" on Grunt, spotted ceremonial matcha trending across TikTok and Shopify, validated the margins, and launched Mojo Matcha — all within a week.
               </p>
               <div className="flex items-center gap-3">
                 <img src={matchaProductImg} alt="Mojo Matcha" className="w-10 h-10 rounded-full object-cover border border-gray-200" />
                 <div>
-                  <p className="text-sm font-semibold text-gray-900">Sara G.</p>
-                  <p className="text-xs text-gray-400">Founder, Mojo Matcha</p>
+                  <p className="text-sm font-semibold text-gray-900">Founders of Mojo Matcha</p>
                 </div>
               </div>
             </div>
