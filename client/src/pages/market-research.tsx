@@ -287,7 +287,7 @@ export default function MarketResearch() {
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
             <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Why Grunt</p>
-            <h2 className="text-3xl font-bold text-gray-900">Not just another trends tool.</h2>
+            <h2 className="text-3xl font-bold text-gray-900">ChatGPT will give you a list.<br />Grunt shows you what's actually selling.</h2>
           </div>
           <div className="overflow-hidden rounded-2xl border border-gray-200">
             <table className="w-full text-sm">
@@ -295,17 +295,17 @@ export default function MarketResearch() {
                 <tr className="border-b border-gray-200">
                   <th className="text-left p-5 font-medium text-gray-400 w-1/2"></th>
                   <th className="p-5 font-semibold text-gray-900 text-center bg-amber-50 border-x border-amber-100">Grunt</th>
-                  <th className="p-5 font-medium text-gray-400 text-center">Google Trends / Reddit</th>
+                  <th className="p-5 font-medium text-gray-400 text-center">ChatGPT</th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  "Shows real demand — not just search volume",
-                  "Reveals actual margins before you commit",
-                  "Spots trends before they peak",
-                  "Covers TikTok, Amazon, Etsy — in one place",
-                  "No hours of tab-switching required",
-                  "Built for sellers, not data scientists",
+                  "Pulls live sales data — not hallucinated ideas",
+                  "Shows you the margin, not just the product name",
+                  "Finds what's trending before everyone else jumps on it",
+                  "Tells you which platform to sell on and why",
+                  "Gives you a product you can sell today",
+                  "Backed by real numbers from TikTok, Amazon, and Etsy",
                 ].map((feature, i) => (
                   <tr key={i} className="border-b border-gray-100 last:border-0">
                     <td className="p-5 text-gray-700">{feature}</td>
