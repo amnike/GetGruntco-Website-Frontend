@@ -205,7 +205,7 @@ const FEATURES = [
   { icon: ShoppingBag,title: "Mobile Pre-Orders",  line: "More orders per hour. No extra staff. Higher average spend." },
   { icon: Star,       title: "Loyalty Points",     line: "A regular who visits 3x a week spends $780 a year. Points keep them choosing you." },
   { icon: Bell,       title: "Push Rewards",       line: "Fill your slowest hour with a single offer. You control who gets it." },
-  { icon: Smartphone, title: "Promote",  line: "Send a mobile notification to every customer — new drink, seasonal offer, or flash deal. One tap." },
+  { icon: Smartphone, title: "Promote Products",  line: "Send a mobile notification to every customer — new drink, seasonal offer, or flash deal. One tap." },
 ];
 
 const FAQ_ITEMS = [
