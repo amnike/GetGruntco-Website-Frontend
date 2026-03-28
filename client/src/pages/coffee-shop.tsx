@@ -336,7 +336,7 @@ export default function CoffeeShop() {
       {/* Dark pricing */}
       <section className="py-20 sm:py-28 px-4 sm:px-8 bg-[#111111]">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-sm font-semibold text-orange-400 mb-4 tracking-wide">Coffee Shop App Plan</p>
+          <p className="text-sm font-semibold text-orange-400 mb-4 tracking-wide">Before vs After</p>
           <h2 className="font-bold tracking-tight text-4xl sm:text-5xl text-white leading-tight mb-4">
             Skip the developer.<br /><span className="text-orange-400">$99 a month.</span>
           </h2>
