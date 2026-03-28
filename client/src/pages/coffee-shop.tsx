@@ -140,7 +140,7 @@ export default function CoffeeShop() {
             </div>
           </div>
           <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-5">
-            Your café.
+            Your cafe.
             <span className="block text-orange-500">Needs an app</span>
           </h1>
           <p className="text-lg text-gray-500 mb-8 max-w-xl mx-auto">
@@ -157,7 +157,7 @@ export default function CoffeeShop() {
       <section className="py-20 px-4 sm:px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">Why your café needs an app.</h2>
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">Why your cafe needs an app.</h2>
             <p className="text-gray-500 text-lg">Each feature built to make you more money.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
