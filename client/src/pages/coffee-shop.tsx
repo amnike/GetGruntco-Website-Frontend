@@ -15,7 +15,7 @@ import appScreenshot5 from "@assets/image_5_1774540819001.png";
 
 const PROMPTS = [
   "Loyalty rewards for my cafe",
-  "Preloaded wallet for regulars",
+  "Preloaded wallet for customers",
   "Mobile pre-orders for my coffee shop",
   "Digital gift cards for my cafe",
   "Push rewards on slow days",
@@ -208,7 +208,7 @@ export default function CoffeeShop() {
             </div>
             <div className="rounded-2xl border border-gray-200 shadow-sm overflow-hidden" style={{ height: 420 }}>
               <BuildAppDemo prompts={[
-                { text: "rewards loyal coffee shop regulars",  app: "MelloRoast",  tagline: "Loyalty Rewards App",  gradient: "from-amber-500 to-orange-500" },
+                { text: "rewards loyal coffee shop customers", app: "MelloRoast",  tagline: "Loyalty Rewards App",  gradient: "from-amber-500 to-orange-500" },
                 { text: "lets my cafe take mobile orders",      app: "Sweet & Co.", tagline: "Mobile Order App",     gradient: "from-pink-500 to-rose-600" },
                 { text: "lets customers preload funds and order ahead", app: "BrewPass",  tagline: "Mobile Order App",   gradient: "from-amber-400 to-yellow-500" },
                 { text: "sends push rewards on my slow days",  app: "CafeBoost",  tagline: "Push Rewards App",     gradient: "from-orange-500 to-red-500" },
@@ -301,7 +301,7 @@ export default function CoffeeShop() {
       <section className="py-20 px-4 sm:px-8 bg-white">
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-4">
-            Your regulars deserve better than a stamp card.
+            Your customers deserve better than a stamp card.
           </h2>
           <p className="text-gray-500 text-lg mb-8">Live in 90 minutes. $99/mo. No contract.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
