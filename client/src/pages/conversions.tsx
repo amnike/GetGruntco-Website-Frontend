@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import MoreCustomersDemo from "@/components/demo-components/MoreCustomersDemo";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { ArrowRight, MousePointerClick, Eye, Brain, TrendingUp, AlertTriangle, Search, BarChart3, ShoppingCart, Clock, DollarSign, Target, Bot, CheckCircle2, Code2, Zap, Wrench, Shield, Lock, Mail, MessageSquare, FileText, ShieldCheck } from "lucide-react";
+import matchaProductImg from "@assets/image_1774697916010.png";
+import shopifyDashImg from "@assets/Google_Chrome_2026-03-27_19.12.55_1774697494067.png";
 import { SiShopify, SiWoo, SiMagento, SiBigcommerce, SiSquarespace, SiWordpress, SiWhatsapp, SiMeta, SiInstagram, SiFacebook, SiTiktok, SiGoogle } from "react-icons/si";
 import { useState, useEffect, useRef } from "react";
 
@@ -667,6 +669,38 @@ export default function Conversions() {
               <span className="text-gray-500 font-medium">WooCommerce</span>
               <span className="text-gray-500 font-medium">BigCommerce</span>
               <span className="text-gray-500 font-medium">Magento</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Social proof */}
+      <section className="py-10 px-8 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <div className="rounded-2xl border border-gray-200 overflow-hidden shadow-sm grid md:grid-cols-2">
+            <div className="p-8 flex flex-col justify-center">
+              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 mb-4">Real result</p>
+              <h3 className="text-xl md:text-2xl font-bold text-gray-900 leading-snug mb-4">
+                Mojo Matcha went from $130 to $9,260 in monthly sales — in 60 days.
+              </h3>
+              <p className="text-gray-500 text-sm leading-relaxed mb-6">
+                Grunt analyzed their store, found three pages where customers were dropping off, and gave them a clear fix for each one. They updated the pages that week. Two months later their Shopify revenue had grown 70x.
+              </p>
+              <div className="flex items-center gap-3">
+                <img src={matchaProductImg} alt="Mojo Matcha" className="w-10 h-10 rounded-full object-cover border border-gray-200" />
+                <div>
+                  <p className="text-sm font-semibold text-gray-900">Sara G.</p>
+                  <p className="text-xs text-gray-400">Founder, Mojo Matcha</p>
+                </div>
+              </div>
+            </div>
+            <div className="relative bg-gray-50 grid grid-rows-2 gap-0">
+              <div className="overflow-hidden">
+                <img src={matchaProductImg} alt="Mojo Matcha product" className="w-full h-full object-cover" />
+              </div>
+              <div className="overflow-hidden border-t border-gray-200">
+                <img src={shopifyDashImg} alt="Shopify dashboard showing $9,260 in sales" className="w-full h-full object-cover object-top" />
+              </div>
             </div>
           </div>
         </div>
