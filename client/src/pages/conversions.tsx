@@ -675,32 +675,15 @@ export default function Conversions() {
       </section>
 
       {/* Social proof */}
-      <section className="py-10 px-8 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <div className="rounded-2xl border border-gray-200 overflow-hidden shadow-sm grid md:grid-cols-2">
-            <div className="p-8 flex flex-col justify-center">
-              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 mb-4">Real result</p>
-              <h3 className="text-xl md:text-2xl font-bold text-gray-900 leading-snug mb-4">
-                Mojo Matcha went from $130 to $9,260 in monthly sales — in 60 days.
-              </h3>
-              <p className="text-gray-500 text-sm leading-relaxed mb-6">
-                Grunt analyzed their store, found three pages where customers were dropping off, and gave them a clear fix for each one. They updated the pages that week. Two months later their Shopify revenue had grown 70x.
-              </p>
-              <div className="flex items-center gap-3">
-                <img src={matchaProductImg} alt="Mojo Matcha" className="w-10 h-10 rounded-full object-cover border border-gray-200" />
-                <div>
-                  <p className="text-sm font-semibold text-gray-900">Founders of Mojo Matcha</p>
-                </div>
-              </div>
+      <section className="py-6 px-8 bg-white">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex items-center gap-4 rounded-2xl border border-gray-200 bg-gray-50/60 px-5 py-4">
+            <img src={matchaProductImg} alt="Mojo Matcha" className="w-11 h-11 rounded-full object-cover shrink-0 border border-gray-200" />
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-semibold text-gray-900">$130 → $9,260/month in 60 days.</p>
+              <p className="text-xs text-gray-500 mt-0.5">Grunt found their drop-off pages. They fixed them. Revenue grew 70x. — Founders of Mojo Matcha</p>
             </div>
-            <div className="relative bg-gray-50 grid grid-rows-2 gap-0">
-              <div className="overflow-hidden">
-                <img src={matchaProductImg} alt="Mojo Matcha product" className="w-full h-full object-cover" />
-              </div>
-              <div className="overflow-hidden border-t border-gray-200">
-                <img src={shopifyDashImg} alt="Shopify dashboard showing $9,260 in sales" className="w-full h-full object-cover object-top" />
-              </div>
-            </div>
+            <img src={shopifyDashImg} alt="Shopify $9,260" className="w-20 h-12 rounded-lg object-cover object-top shrink-0 border border-gray-200" />
           </div>
         </div>
       </section>
