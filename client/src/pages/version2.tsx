@@ -606,7 +606,7 @@ export default function OptimizeConversions() {
             <div className="flex-1 p-8 flex flex-col justify-center">
               <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 mb-3">Customer Success</p>
               <h3 className="text-2xl font-bold text-gray-900 leading-snug mb-3">How Mojo Matcha went from $130 to $9,260/month in sales — in 60 days.</h3>
-              <p className="text-gray-500 text-base leading-relaxed mb-6">Grunt identified the drop-off pages. They made the fixes. Revenue grew 70x.</p>
+              <p className="text-gray-500 text-base leading-relaxed mb-6">Their product page buried the price, their cart had no trust signals, and checkout had a step nobody finished. Grunt caught all three. They fixed it over a weekend — and went from $130 to $9,260 the following month.</p>
               <a href="/case-studies" className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-900 hover:text-gray-600 transition-colors">Read the full case study <span aria-hidden>→</span></a>
             </div>
           </div>
