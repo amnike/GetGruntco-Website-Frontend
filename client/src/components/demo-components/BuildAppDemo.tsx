@@ -487,6 +487,8 @@ const PROMPT_SCREENS: Record<string, () => JSX.Element> = {
   "Sweet & Co.": BakeryAppScreen,
   "CleanPro":    CleaningAppScreen,
   "FitZone":     GymAppScreen,
+  "BrewPass":    CoffeeAppScreen,
+  "CafeBoost":   CoffeeAppScreen,
 };
 
 /* ─── typing hook ─────────────────────────────────────────── */
