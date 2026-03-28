@@ -111,7 +111,7 @@ const FEATURES = [
 
 const FAQ_ITEMS = [
   { q: "Do I need to know how to code?", a: "No. Describe what you want and Grunt builds it. Most coffee shop apps go live the same day." },
-  { q: "How do customers access it?", a: "A link — no download, no app store. Put it on a QR code at the counter and they're in instantly." },
+  { q: "How do customers access it?", a: "Your app is listed on the App Store and Google Play — customers download it just like any other app." },
   { q: "Does it handle real payments?", a: "Yes. Preloaded funds, gift cards, and orders all go through Stripe — same as Amazon and Shopify." },
   { q: "How much does it cost?", a: "$99/mo flat. No setup fee, no commission on sales, no contract. Cancel anytime." },
   { q: "Can I send offers to customers?", a: "Yes. Push rewards, double-points days, or any offer — directly to your customers from a simple dashboard." },
@@ -185,7 +185,7 @@ export default function CoffeeShop() {
               <div className="space-y-4">
                 {[
                   "Your logo, your colours, your name",
-                  "No app store — customers get a link",
+                  "Listed on the App Store and Google Play",
                   "Payments built in via Stripe",
                   "WhatsApp order notifications",
                   "Cancel anytime",
