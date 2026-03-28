@@ -521,12 +521,15 @@ const PHASE_DURATIONS: Record<Phase, number> = {
 };
 
 /* ─── main component ──────────────────────────────────────── */
-export default function BuildAppDemo() {
+type PromptItem = { text: string; app: string; tagline: string; gradient: string };
+
+export default function BuildAppDemo({ prompts: customPrompts }: { prompts?: PromptItem[] } = {}) {
+  const activePrompts = customPrompts ?? PROMPTS;
   const [phase, setPhase]       = useState<Phase>("typing");
   const [promptIdx, setPromptIdx] = useState(0);
   const [cycleKey, setCycleKey] = useState(0);
 
-  const prompt = PROMPTS[promptIdx];
+  const prompt = activePrompts[promptIdx % activePrompts.length];
   const typingText = useOneShotTyping(prompt.text, 42, cycleKey);
 
   const [cursorX, setCursorX] = useState(50);
@@ -553,7 +556,7 @@ export default function BuildAppDemo() {
       if (idx < PHASE_ORDER.length - 1) {
         setPhase(PHASE_ORDER[idx + 1]);
       } else {
-        setPromptIdx((p) => (p + 1) % PROMPTS.length);
+        setPromptIdx((p) => (p + 1) % activePrompts.length);
         setCycleKey((k) => k + 1);
         setPhase("typing");
       }
