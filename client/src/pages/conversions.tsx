@@ -678,15 +678,12 @@ export default function Conversions() {
       <section className="py-10 px-8 bg-white">
         <div className="max-w-4xl mx-auto">
           <div className="rounded-2xl border border-gray-200 overflow-hidden flex min-h-[200px]">
-            <img src={matchaProductImg} alt="Mojo Matcha" className="w-52 object-cover shrink-0 hidden sm:block" style={{ objectPosition: "center" }} />
+            <img src={shopifyDashImg} alt="Shopify $9,260" className="w-56 object-cover object-top shrink-0 hidden sm:block" />
             <div className="flex-1 p-8 flex flex-col justify-center">
               <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 mb-3">Real result</p>
               <p className="text-4xl font-black text-gray-900 leading-none mb-3">$130 → $9,260/mo.</p>
               <p className="text-gray-500 text-base leading-relaxed mb-6">In 60 days. Grunt identified the drop-off pages, they made the fixes, and revenue grew 70x.</p>
-              <div className="flex items-center gap-4">
-                <p className="text-sm font-medium text-gray-400">— Founders of Mojo Matcha</p>
-                <img src={shopifyDashImg} alt="Shopify $9,260" className="w-28 h-16 rounded-xl object-cover object-top border border-gray-200 ml-auto hidden md:block" />
-              </div>
+              <p className="text-sm font-medium text-gray-400">— Founders of Mojo Matcha</p>
             </div>
           </div>
         </div>
