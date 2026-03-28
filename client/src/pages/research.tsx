@@ -219,16 +219,19 @@ export default function Research() {
       </section>
 
       {/* Social proof */}
-      <section className="py-8 px-8 bg-white">
-        <div className="max-w-3xl mx-auto">
-          <div className="flex items-center gap-5 rounded-2xl border border-gray-200 bg-gray-50/60 px-6 py-5">
-            <img src={matchaProductImg} alt="Mojo Matcha" className="w-16 h-16 rounded-xl object-cover shrink-0 border border-gray-200" />
-            <div className="flex-1 min-w-0">
-              <p className="text-base font-bold text-gray-900 leading-snug">Laid off → $9K/month.</p>
-              <p className="text-sm text-gray-500 mt-1">Found matcha on Grunt, launched Mojo Matcha in under a week.</p>
-              <p className="text-xs text-gray-400 mt-1.5 font-medium">— Founders of Mojo Matcha</p>
+      <section className="py-10 px-8 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <div className="rounded-2xl border border-gray-200 overflow-hidden flex min-h-[200px]">
+            <img src={matchaProductImg} alt="Mojo Matcha" className="w-52 object-cover shrink-0 hidden sm:block" style={{ objectPosition: "center" }} />
+            <div className="flex-1 p-8 flex flex-col justify-center">
+              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 mb-3">Real result</p>
+              <p className="text-4xl font-black text-gray-900 leading-none mb-3">$9K/month.</p>
+              <p className="text-gray-500 text-base leading-relaxed mb-6">Laid off with no idea what to sell. Found matcha trending on Grunt, launched Mojo Matcha within a week.</p>
+              <div className="flex items-center gap-4">
+                <p className="text-sm font-medium text-gray-400">— Founders of Mojo Matcha</p>
+                <img src={shopifyDashImg} alt="Shopify $9,260" className="w-28 h-16 rounded-xl object-cover object-top border border-gray-200 ml-auto hidden md:block" />
+              </div>
             </div>
-            <img src={shopifyDashImg} alt="Shopify $9,260" className="w-28 h-16 rounded-xl object-cover object-top shrink-0 border border-gray-200 hidden sm:block" />
           </div>
         </div>
       </section>
