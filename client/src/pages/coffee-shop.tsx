@@ -153,6 +153,27 @@ export default function CoffeeShop() {
         </div>
       </section>
 
+      {/* Feature cards — short */}
+      <section className="py-20 px-4 sm:px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">Why your café needs an app.</h2>
+            <p className="text-gray-500 text-lg">Each feature built to make you more money.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {FEATURES.map((f) => (
+              <div key={f.title} className="bg-[#f8f6f1] rounded-[20px] p-6">
+                <div className="w-10 h-10 rounded-xl bg-gray-900 flex items-center justify-center mb-4">
+                  <f.icon className="w-5 h-5 text-white" />
+                </div>
+                <p className="font-semibold text-gray-900 mb-1">{f.title}</p>
+                <p className="text-sm text-gray-500">{f.line}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Mockup + bullets */}
       <section className="py-16 px-4 sm:px-8 bg-white">
         <div className="max-w-5xl mx-auto">
@@ -209,27 +230,6 @@ export default function CoffeeShop() {
                 </div>
               ))
             )}
-          </div>
-        </div>
-      </section>
-
-      {/* Feature cards — short */}
-      <section className="py-20 px-4 sm:px-8 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">Everything in one app.</h2>
-            <p className="text-gray-500 text-lg">Each feature built to make you more money.</p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {FEATURES.map((f) => (
-              <div key={f.title} className="bg-[#f8f6f1] rounded-[20px] p-6">
-                <div className="w-10 h-10 rounded-xl bg-gray-900 flex items-center justify-center mb-4">
-                  <f.icon className="w-5 h-5 text-white" />
-                </div>
-                <p className="font-semibold text-gray-900 mb-1">{f.title}</p>
-                <p className="text-sm text-gray-500">{f.line}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
