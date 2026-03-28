@@ -14,10 +14,10 @@ import appScreenshot4 from "@assets/image_4_1774540819001.png";
 import appScreenshot5 from "@assets/image_5_1774540819001.png";
 
 const PROMPTS = [
-  "Loyalty rewards for my café",
+  "Loyalty rewards for my cafe",
   "Preloaded wallet for regulars",
   "Mobile pre-orders for my coffee shop",
-  "Digital gift cards for my café",
+  "Digital gift cards for my cafe",
   "Push rewards on slow days",
 ];
 
@@ -66,7 +66,7 @@ function HeroPromptBox() {
     <div className="w-full max-w-lg mx-auto mb-8">
       <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
         <div className="px-4 pt-3 pb-2 border-b border-gray-100">
-          <p className="text-xs font-medium text-gray-400 uppercase tracking-wide">What does your coffee shop need?</p>
+          <p className="text-xs font-medium text-gray-400 uppercase tracking-wide">Get an app for your store</p>
         </div>
         <div className="flex items-center gap-2.5 px-4 py-3 cursor-text" onClick={() => !focused && setFocused(true)}>
           <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
