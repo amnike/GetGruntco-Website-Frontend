@@ -102,7 +102,7 @@ function HeroPromptBox() {
 
 const FEATURES = [
   { icon: Wallet,     title: "Preloaded Funds",   line: "Customers pay you before they walk in — money in your pocket before they've ordered." },
-  { icon: Gift,       title: "Gift Cards",         line: "Your regulars share your cafe with their friends and family — every gift card is word of mouth, paid for." },
+  { icon: Gift,       title: "Gift Cards",         line: "Every gift card bought for a friend or family member brings a brand new customer to your cafe." },
   { icon: ShoppingBag,title: "Mobile Pre-Orders",  line: "More orders per hour. No extra staff. Higher average spend." },
   { icon: Star,       title: "Loyalty Points",     line: "Give your loyal customers points to keep them coming back." },
   { icon: Bell,       title: "Push Rewards",       line: "Fill your slowest hour with a single offer. You control who gets it." },
