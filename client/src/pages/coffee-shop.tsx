@@ -144,7 +144,7 @@ export default function CoffeeShop() {
             <span className="block text-orange-500">Needs an app</span>
           </h1>
           <p className="text-lg text-gray-500 mb-8 max-w-xl mx-auto">
-            Cafés with their own app average $500k in extra revenue from mobile orders alone. Yours could be live in 90 minutes.
+            Cafes with their own app earns over $500k in extra revenue from mobile orders alone.
           </p>
           <HeroPromptBox />
           <Button variant="outline" onClick={() => setShowModal(true)} className="rounded-full px-8 border-gray-300">
