@@ -1,5 +1,6 @@
 import { SpeakToExpertModal } from "@/components/speak-to-expert-modal";
 import { Navbar } from "@/components/navbar-general";
+import BuildAppDemo from "@/components/demo-components/BuildAppDemo";
 import { useSEO } from "@/hooks/use-seo";
 import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
@@ -98,106 +99,6 @@ function HeroPromptBox() {
   );
 }
 
-function AppBuilderMockup() {
-  const prompts = [
-    "loyalty rewards for my café",
-    "preloaded wallet for my regulars",
-    "mobile pre-orders for pickup",
-    "digital gift cards customers can buy",
-    "push rewards on my slow days",
-  ];
-  const [promptIdx, setPromptIdx] = useState(0);
-  const [displayed, setDisplayed] = useState("");
-  const [phase, setPhase] = useState<"typing" | "pause" | "erasing">("typing");
-
-  useEffect(() => {
-    const target = prompts[promptIdx];
-    let timeout: ReturnType<typeof setTimeout>;
-    if (phase === "typing") {
-      if (displayed.length < target.length) {
-        timeout = setTimeout(() => setDisplayed(target.slice(0, displayed.length + 1)), 45);
-      } else {
-        timeout = setTimeout(() => setPhase("pause"), 1800);
-      }
-    } else if (phase === "pause") {
-      timeout = setTimeout(() => setPhase("erasing"), 500);
-    } else {
-      if (displayed.length > 0) {
-        timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 22);
-      } else {
-        setPromptIdx((i) => (i + 1) % prompts.length);
-        setPhase("typing");
-      }
-    }
-    return () => clearTimeout(timeout);
-  }, [displayed, phase, promptIdx]);
-
-  const steps = [
-    { step: "Loyalty stamp & points system", done: true },
-    { step: "Preloaded wallet + Stripe payments", done: true },
-    { step: "Mobile ordering flow", done: true },
-    { step: "Push notifications & rewards", done: false },
-  ];
-
-  return (
-    <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden flex" style={{ minHeight: 380 }}>
-      <div className="w-36 flex-shrink-0 border-r border-gray-100 bg-gray-50 py-4 px-3 flex flex-col gap-1">
-        <div className="flex items-center gap-1.5 mb-3">
-          <div className="w-5 h-5 rounded-full bg-orange-400 flex items-center justify-center">
-            <span className="text-white text-[8px] font-bold">G</span>
-          </div>
-          <span className="text-gray-800 text-[11px] font-bold">grunt</span>
-        </div>
-        <p className="text-[9px] text-gray-400 uppercase tracking-wider mb-1">My App</p>
-        {["Home", "Order"].map((item) => (
-          <div key={item} className="text-[10px] text-gray-500 py-0.5 px-1.5 rounded flex items-center gap-1">
-            <div className="w-2 h-2 rounded-sm bg-gray-300" />
-            {item}
-          </div>
-        ))}
-        <div className="text-[10px] text-orange-700 font-semibold bg-orange-50 py-0.5 px-1.5 rounded flex items-center gap-1">
-          <div className="w-2 h-2 rounded-sm bg-orange-400" />
-          ☕ Coffee Shop
-        </div>
-        <p className="text-[9px] text-gray-400 uppercase tracking-wider mt-2 mb-1">Features</p>
-        {["Loyalty", "Gift Cards", "Wallet"].map((item) => (
-          <div key={item} className="text-[10px] text-gray-500 py-0.5 px-1.5 rounded flex items-center gap-1">
-            <div className="w-2 h-2 rounded-sm bg-gray-300" />
-            {item}
-          </div>
-        ))}
-      </div>
-
-      <div className="flex-1 px-5 py-5 flex flex-col">
-        <div className="inline-flex items-center gap-1.5 bg-orange-50 border border-orange-200 text-orange-700 text-[10px] font-medium px-3 py-1 rounded-full mb-3 self-start">
-          <span>☕</span> Building your coffee shop app
-        </div>
-
-        <p className="text-gray-700 text-[11px] font-medium mb-1.5">I need an app that has</p>
-        <div className="w-full border-b-2 border-orange-400 pb-1 mb-3 flex items-center gap-0.5" style={{ minHeight: 22 }}>
-          <span className="text-gray-700 text-[11px]">{displayed}</span>
-          <span className="inline-block w-0.5 h-3.5 bg-orange-500 animate-pulse ml-0.5" />
-        </div>
-
-        <div className="w-full bg-orange-500 text-white text-[11px] font-semibold py-2 px-4 rounded-lg flex items-center justify-center gap-1 mb-4">
-          Next — Add Details →
-        </div>
-
-        <div className="space-y-1.5">
-          {steps.map((item) => (
-            <div key={item.step} className="bg-gray-50 rounded-lg border border-gray-100 p-2.5 flex items-center gap-2.5">
-              <div className={`w-4 h-4 rounded-full flex-shrink-0 flex items-center justify-center ${item.done ? "bg-emerald-500" : "bg-gray-200"}`}>
-                {item.done && <span className="text-white text-[8px]">✓</span>}
-              </div>
-              <p className={`text-[10px] flex-1 ${item.done ? "text-gray-700" : "text-gray-400"}`}>{item.step}</p>
-              {!item.done && <span className="text-[9px] text-blue-500">Building...</span>}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 const FEATURES = [
   { icon: Wallet,     title: "Preloaded Funds",   line: "Customers pay you before they walk in. You keep any unused balance." },
@@ -285,7 +186,7 @@ export default function CoffeeShop() {
               </Button>
             </div>
             <div className="rounded-2xl border border-gray-200 shadow-sm overflow-hidden" style={{ height: 420 }}>
-              <AppBuilderMockup />
+              <BuildAppDemo />
             </div>
           </div>
         </div>
