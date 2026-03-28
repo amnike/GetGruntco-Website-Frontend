@@ -599,15 +599,16 @@ export default function OptimizeConversions() {
       </section>
 
       {/* Social proof */}
-      <section className="py-6 px-8 bg-white">
+      <section className="py-8 px-8 bg-white">
         <div className="max-w-3xl mx-auto">
-          <div className="flex items-center gap-4 rounded-2xl border border-gray-200 bg-gray-50/60 px-5 py-4">
-            <img src={matchaProductImg} alt="Mojo Matcha" className="w-11 h-11 rounded-full object-cover shrink-0 border border-gray-200" />
+          <div className="flex items-center gap-5 rounded-2xl border border-gray-200 bg-gray-50/60 px-6 py-5">
+            <img src={matchaProductImg} alt="Mojo Matcha" className="w-16 h-16 rounded-xl object-cover shrink-0 border border-gray-200" />
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-gray-900">$130 → $9,260/month in 60 days.</p>
-              <p className="text-xs text-gray-500 mt-0.5">Grunt found their drop-off pages. They fixed them. Revenue grew 70x. — Founders of Mojo Matcha</p>
+              <p className="text-base font-bold text-gray-900 leading-snug">$130 → $9,260/month in 60 days.</p>
+              <p className="text-sm text-gray-500 mt-1">Grunt found their drop-off pages. They fixed them. Revenue grew 70x.</p>
+              <p className="text-xs text-gray-400 mt-1.5 font-medium">— Founders of Mojo Matcha</p>
             </div>
-            <img src={shopifyDashImg} alt="Shopify $9,260" className="w-20 h-12 rounded-lg object-cover object-top shrink-0 border border-gray-200" />
+            <img src={shopifyDashImg} alt="Shopify $9,260" className="w-28 h-16 rounded-xl object-cover object-top shrink-0 border border-gray-200 hidden sm:block" />
           </div>
         </div>
       </section>
