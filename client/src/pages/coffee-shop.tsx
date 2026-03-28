@@ -239,8 +239,8 @@ export default function CoffeeShop() {
             </div>
           </div>
           <h1 className="font-bold tracking-tight text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-5">
-            Give your regulars
-            <span className="block text-orange-500">their own app.</span>
+            Your café.
+            <span className="block text-orange-500">Your own app.</span>
           </h1>
           <p className="text-lg text-gray-500 mb-8 max-w-xl mx-auto">
             Loyalty. Gift cards. Mobile orders. Preloaded funds. Rewards. Live in 90 minutes — $99/mo.
