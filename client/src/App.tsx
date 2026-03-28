@@ -85,6 +85,7 @@ import MarketResearch from "@/pages/market-research";
 import Research from "@/pages/research";
 import BuildApp from "@/pages/build-app";
 import CoffeeShop from "@/pages/coffee-shop";
+import CoffeeShopAr from "@/pages/coffee-shop-ar";
 import WebsiteLogo from "@/pages/website-logo";
 import Conversions from "@/pages/conversions";
 import NotFound from "@/pages/not-found";
@@ -203,6 +204,7 @@ function Router() {
       <Route path="/research" component={Research} />
       <Route path="/build-app" component={BuildApp} />
       <Route path="/coffee-shop" component={CoffeeShop} />
+      <Route path="/coffee-shop-ar" component={CoffeeShopAr} />
       <Route path="/website-logo" component={WebsiteLogo} />
       <Route path="/conversions" component={Conversions} />
       <Route path="/why-grunt" component={WhyGrunt} />
