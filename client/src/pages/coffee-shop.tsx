@@ -209,7 +209,7 @@ export default function CoffeeShop() {
             <div className="rounded-2xl border border-gray-200 shadow-sm overflow-hidden" style={{ height: 420 }}>
               <BuildAppDemo prompts={[
                 { text: "rewards loyal coffee shop regulars",  app: "MelloRoast",  tagline: "Loyalty Rewards App",  gradient: "from-amber-500 to-orange-500" },
-                { text: "lets my bakery take custom orders",   app: "Sweet & Co.", tagline: "Custom Order App",     gradient: "from-pink-500 to-rose-600" },
+                { text: "lets my cafe take mobile orders",      app: "Sweet & Co.", tagline: "Mobile Order App",     gradient: "from-pink-500 to-rose-600" },
                 { text: "lets customers preload funds and order ahead", app: "BrewPass",  tagline: "Mobile Order App",   gradient: "from-amber-400 to-yellow-500" },
                 { text: "sends push rewards on my slow days",  app: "CafeBoost",  tagline: "Push Rewards App",     gradient: "from-orange-500 to-red-500" },
               ]} />
