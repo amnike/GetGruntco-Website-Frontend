@@ -286,8 +286,12 @@ export default function MarketResearch() {
       <section className="py-20 px-8 bg-white">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
-            <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Why Grunt</p>
-            <h2 className="text-3xl font-bold text-gray-900">ChatGPT will give you a list.<br />Grunt shows you what's actually selling.</h2>
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-500 mb-3">Why not just use ChatGPT?</p>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              ChatGPT gives you ideas.<br />
+              <span style={{ color: "#F97316" }}>Grunt shows you what's selling.</span>
+            </h2>
+            <p className="text-gray-500 text-base max-w-md mx-auto">ChatGPT is a great assistant. But it can't check live sales data, real margins, or what's actually trending. Grunt can.</p>
           </div>
           <div className="overflow-hidden rounded-2xl border border-gray-200">
             <table className="w-full text-sm">
