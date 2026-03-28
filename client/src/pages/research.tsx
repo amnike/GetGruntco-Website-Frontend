@@ -221,8 +221,8 @@ export default function Research() {
       {/* Social proof */}
       <section className="py-10 px-8 bg-white">
         <div className="max-w-4xl mx-auto">
-          <div className="rounded-2xl border border-gray-200 overflow-hidden flex min-h-[200px]">
-            <img src={shopifyDashImg} alt="Shopify $9,260" className="w-56 object-cover object-top shrink-0 hidden sm:block" />
+          <div className="rounded-2xl border border-gray-200 overflow-hidden flex flex-col sm:flex-row min-h-[200px]">
+            <img src={shopifyDashImg} alt="Shopify $9,260" className="w-full h-44 sm:w-56 sm:h-auto object-cover object-top shrink-0" />
             <div className="flex-1 p-8 flex flex-col justify-center">
               <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 mb-3">Real result</p>
               <h3 className="text-2xl font-bold text-gray-900 leading-snug mb-3">How Mojo Matcha found their winning product on Grunt and hit $9K/month after getting laid off.</h3>
