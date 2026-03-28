@@ -1102,6 +1102,47 @@ export default function OptimizeConversions() {
         </div>
       </section>
 
+      {/* Us vs Them */}
+      <section className="py-20 px-8 bg-white">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-10">
+            <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">Why Grunt</p>
+            <h2 className="text-3xl font-bold text-gray-900">Not just another analytics tool.</h2>
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-gray-200">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-gray-200">
+                  <th className="text-left p-5 font-medium text-gray-400 w-1/2"></th>
+                  <th className="p-5 font-semibold text-gray-900 text-center bg-amber-50 border-x border-amber-100">Grunt</th>
+                  <th className="p-5 font-medium text-gray-400 text-center">Analytics Tools</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  "Tells you exactly why visitors are leaving",
+                  "Gives you specific, actionable fixes",
+                  "Spots hesitation, re-reads, and rage clicks",
+                  "No data analyst required",
+                  "Sends a diagnosis — not a dashboard",
+                  "Monitors your store around the clock",
+                ].map((feature, i) => (
+                  <tr key={i} className="border-b border-gray-100 last:border-0">
+                    <td className="p-5 text-gray-700">{feature}</td>
+                    <td className="p-5 text-center bg-amber-50 border-x border-amber-100">
+                      <span className="text-emerald-500 font-bold text-base">✓</span>
+                    </td>
+                    <td className="p-5 text-center">
+                      <span className="text-gray-300 font-bold text-base">✗</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20 px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-3xl mx-auto text-center">
