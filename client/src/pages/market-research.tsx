@@ -144,9 +144,9 @@ export default function MarketResearch() {
             <img src={shopifyDashImg} alt="Shopify $9,260" className="w-56 object-cover object-top shrink-0 hidden sm:block" />
             <div className="flex-1 p-8 flex flex-col justify-center">
               <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 mb-3">Real result</p>
-              <p className="text-4xl font-black text-gray-900 leading-none mb-3">$9K/month.</p>
-              <p className="text-gray-500 text-base leading-relaxed mb-6">Laid off with no idea what to sell. Found matcha trending on Grunt, launched Mojo Matcha within a week.</p>
-              <p className="text-sm font-medium text-gray-400">— Founders of Mojo Matcha</p>
+              <h3 className="text-2xl font-bold text-gray-900 leading-snug mb-3">How Mojo Matcha found their winning product on Grunt and hit $9K/month after getting laid off.</h3>
+              <p className="text-gray-500 text-base leading-relaxed mb-6">No business plan. No product idea. Just one search on Grunt — and they were selling within a week.</p>
+              <a href="/case-studies" className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-900 hover:text-gray-600 transition-colors">Read the full case study <span aria-hidden>→</span></a>
             </div>
           </div>
         </div>
