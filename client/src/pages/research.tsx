@@ -381,12 +381,12 @@ export default function Research() {
               </thead>
               <tbody>
                 {[
-                  "Pulls live sales data — not hallucinated ideas",
-                  "Shows you the margin, not just the product name",
-                  "Finds what's trending before everyone else jumps on it",
-                  "Tells you which platform to sell on and why",
-                  "Gives you a product you can sell today",
-                  "Backed by real numbers from TikTok, Amazon, and Etsy",
+                  "Shows you what people are actually buying right now",
+                  "Tells you how much profit you'd make before you spend anything",
+                  "Finds products you can start selling with no upfront stock",
+                  "Spots what's blowing up before everyone else catches on",
+                  "Helps you create ads to start selling straight away",
+                  "Works for complete beginners — no experience needed",
                 ].map((feature, i) => (
                   <tr key={i} className="border-b border-gray-100 last:border-0">
                     <td className="p-5 text-gray-700">{feature}</td>
