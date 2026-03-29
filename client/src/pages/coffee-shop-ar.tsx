@@ -113,7 +113,7 @@ const FAQ_ITEMS_AR = [
   { q: "هل أحتاج إلى معرفة البرمجة؟", a: "لا. صف ما تريد وسيبنيه Grunt. معظم تطبيقات محلات القهوة تكون جاهزة في نفس اليوم." },
   { q: "كيف يصل العملاء إلى التطبيق؟", a: "تطبيقك مدرج في App Store و Google Play — يقوم العملاء بتنزيله تماماً مثل أي تطبيق آخر." },
   { q: "هل يتعامل مع المدفوعات الحقيقية؟", a: "نعم. تمر جميع المدفوعات عبر نقاط البيع ومعالج الدفع الخاص بك — نتكامل مع ما تستخدمه بالفعل." },
-  { q: "كم يكلف؟", a: "٩٩ دولار شهرياً بسعر ثابت. بدون رسوم إعداد، بدون عمولة على المبيعات، بدون عقد. إلغاء في أي وقت." },
+  { q: "كم يكلف؟", a: "99 دولار شهرياً بسعر ثابت. بدون رسوم إعداد، بدون عمولة على المبيعات، بدون عقد. إلغاء في أي وقت." },
   { q: "هل يمكنني إرسال عروض للعملاء؟", a: "نعم. مكافآت فورية، أيام مضاعفة النقاط، أو أي عرض — مباشرة إلى عملائك من لوحة تحكم بسيطة." },
 ];
 
@@ -144,7 +144,7 @@ export default function CoffeeShopAr() {
             <span className="block text-orange-500">يحتاج تطبيق</span>
           </h1>
           <p className="text-lg text-gray-500 mb-8 max-w-xl mx-auto">
-            المطاعم التي لديها تطبيق خاص بها تحقق أكثر من ٥٠٠,٠٠٠ دولار إيرادات إضافية من الطلبات عبر الموبايل.
+            المطاعم التي لديها تطبيق خاص بها تحقق أكثر من 500,000 دولار إيرادات إضافية من الطلبات عبر الموبايل.
           </p>
           <HeroPromptBoxAr />
           <Button variant="outline" onClick={() => setShowModal(true)} className="rounded-full px-8 border-gray-300">
@@ -180,7 +180,7 @@ export default function CoffeeShopAr() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <h2 className="font-bold text-3xl md:text-4xl text-gray-900">
-                مصمم لمتجرك.<br />جاهز خلال ٩٠ دقيقة.
+                مصمم لمتجرك.<br />جاهز خلال 90 دقيقة.
               </h2>
               <div className="space-y-4">
                 {[
@@ -243,7 +243,7 @@ export default function CoffeeShopAr() {
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-sm font-semibold text-orange-400 mb-4 tracking-wide">قبل وبعد</p>
           <h2 className="font-bold text-4xl sm:text-5xl text-white leading-tight mb-4">
-            تخطّ المطوّر.<br /><span className="text-orange-400">٩٩ دولار شهرياً.</span>
+            تخطّ المطوّر.<br /><span className="text-orange-400">99 دولار شهرياً.</span>
           </h2>
           <p className="text-gray-400 text-lg mb-10">بدون رسوم إعداد. بدون عمولة. إلغاء في أي وقت.</p>
 
@@ -258,8 +258,8 @@ export default function CoffeeShopAr() {
               </div>
             </div>
             {[
-              { label: "التكلفة",              dev: "١٠,٠٠٠ – ٥٠,٠٠٠ دولار+",  grunt: "٩٩ دولار/شهر" },
-              { label: "وقت الإطلاق",         dev: "٣ – ٦ أشهر",              grunt: "٩٠ دقيقة" },
+              { label: "التكلفة",              dev: "10,000 – 50,000 دولار+",  grunt: "99 دولار/شهر" },
+              { label: "وقت الإطلاق",         dev: "3 – 6 أشهر",              grunt: "90 دقيقة" },
               { label: "التحديثات",           dev: "ادفع وانتظر",              grunt: "اطلب متى تريد" },
               { label: "نشر على المتاجر",     dev: "أنت المسؤول",              grunt: "نتولى عنك" },
               { label: "الصيانة",             dev: "تكلفة شهرية إضافية",      grunt: "مشمولة" },
@@ -277,7 +277,7 @@ export default function CoffeeShopAr() {
             onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
             className="bg-white text-gray-900 hover:bg-gray-100 rounded-full px-10 py-3 text-base font-semibold"
           >
-            ابدأ الآن — ٩٩ دولار/شهر
+            ابدأ الآن — 99 دولار/شهر
             <ArrowLeft className="mr-2 h-4 w-4" />
           </Button>
         </div>
@@ -304,7 +304,7 @@ export default function CoffeeShopAr() {
           <h2 className="font-bold text-3xl md:text-4xl text-gray-900 mb-4">
             عملاؤك يستحقون أفضل من بطاقة الطوابع.
           </h2>
-          <p className="text-gray-500 text-lg mb-8">جاهز خلال ٩٠ دقيقة. ٩٩ دولار/شهر. بدون عقد.</p>
+          <p className="text-gray-500 text-lg mb-8">جاهز خلال 90 دقيقة. 99 دولار/شهر. بدون عقد.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button onClick={() => window.open("https://app.getgrunt.co/", "_blank")} className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8 py-3 text-base">
               احصل على تطبيق مطعمك

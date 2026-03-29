@@ -340,12 +340,11 @@ function GymAppScreen() {
 
 /* ─── phone frame ─────────────────────────────────────────── */
 function PhoneFrame({ children }: { children: ReactNode }) {
-  const locale = useContext(LocaleCtx);
   return (
     <div className="relative mx-auto bg-white rounded-[22px] border-[2.5px] border-gray-300 shadow-xl overflow-hidden" style={{ width: 180, height: 350 }}>
       {/* Status bar */}
       <div className="flex items-center justify-between px-4 pt-2.5 pb-0.5">
-        <span className="text-[8px] font-semibold text-gray-900">{locale === "ar" ? toEAr("9:41") : "9:41"}</span>
+        <span className="text-[8px] font-semibold text-gray-900">9:41</span>
         {/* Notch pill */}
         <div className="absolute top-2 left-1/2 -translate-x-1/2 w-12 h-[4px] rounded-full bg-gray-200" />
         <div className="flex items-center gap-1">
@@ -455,7 +454,7 @@ function ReadyView({ prompt }: { prompt: typeof PROMPTS[0] }) {
       </div>
       <div className="text-center">
         <p className="text-xs font-semibold text-foreground">{prompt.app} · {prompt.tagline}</p>
-        <p className="text-[10px] text-muted-foreground mt-0.5">{locale === "ar" ? "جاهز خلال ٩٠ دقيقة" : "Built in ~90 minutes"}</p>
+        <p className="text-[10px] text-muted-foreground mt-0.5">{locale === "ar" ? "جاهز خلال 90 دقيقة" : "Built in ~90 minutes"}</p>
       </div>
     </div>
   );
@@ -599,7 +598,7 @@ export default function BuildAppDemo({ prompts: customPrompts, locale = "en" }: 
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-medium">
             <Zap className="w-3 h-3" />
-            {ar ? "جاهز خلال ٩٠ دقيقة" : "Built in ~90 minutes"}
+            {ar ? "جاهز خلال 90 دقيقة" : "Built in ~90 minutes"}
           </div>
           <h1 className="text-2xl font-bold tracking-tight">{ar ? "ابنِ تطبيقك" : "Build Your App"}</h1>
           <p className="text-muted-foreground text-sm">{ar ? "صف ما يحتاجه مشروعك. Grunt سيبنيه." : "Describe what your business needs. Grunt will build it."}</p>
