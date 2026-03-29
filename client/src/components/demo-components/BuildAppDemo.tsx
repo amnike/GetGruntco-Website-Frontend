@@ -2,6 +2,8 @@ import { useState, useEffect, type ReactNode, createContext, useContext } from "
 import { Zap, ArrowRight, Star, CheckCircle2 } from "lucide-react";
 import appStoreBadge from "@assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917_1774536391457.png";
 import googlePlayBadge from "@assets/GetItOnGooglePlay_Badge_Web_color_English_1774536397646.png";
+import appStoreBadgeAr from "@assets/Download_on_the_App_Store_Badge_AR_RGB_blk_102417_1774758526730.png";
+import googlePlayBadgeAr from "@assets/GetItOnGooglePlay_Badge_Web_color_Arabic-Saudi-Arabia_1774758538267.png";
 
 /* ─── locale context ──────────────────────────────────────── */
 const LocaleCtx = createContext<"en" | "ar">("en");
@@ -475,8 +477,8 @@ function LaunchedView({ prompt }: { prompt: typeof PROMPTS[0] }) {
 
       {/* Store badges — official images */}
       <div className="flex gap-2.5">
-        <img loading="lazy" decoding="async" src={appStoreBadge} alt="Download on the App Store" className="h-10 w-auto rounded-lg" />
-        <img loading="lazy" decoding="async" src={googlePlayBadge} alt="Get it on Google Play" className="h-10 w-auto rounded-lg" />
+        <img loading="lazy" decoding="async" src={ar ? appStoreBadgeAr : appStoreBadge} alt="Download on the App Store" className="h-10 w-auto rounded-lg" />
+        <img loading="lazy" decoding="async" src={ar ? googlePlayBadgeAr : googlePlayBadge} alt="Get it on Google Play" className="h-10 w-auto rounded-lg" />
       </div>
 
       <p className="text-[10px] text-muted-foreground/60">{ar ? "Grunt أرسله بنقرة واحدة" : "Grunt submitted both in one click"}</p>
