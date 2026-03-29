@@ -253,7 +253,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How much does it cost?",
-    a: "The mobile app plan is $99/mo — your app built, hosted, and live. Cancel anytime.",
+    a: "The mobile app plan is $99/mo — your app built, hosted, and live.",
   },
   {
     q: "Can I connect payments?",
@@ -633,7 +633,6 @@ export default function BuildAnApp() {
               { label: "Cost",            dev: "$5,000 – $50k+",     grunt: "$99/mo" },
               { label: "Time to launch",  dev: "3 – 6 months",       grunt: "90 minutes" },
               { label: "Making changes",  dev: "Pay & wait",         grunt: "Request anytime" },
-              { label: "Commitment",      dev: "Locked in contract",  grunt: "Cancel anytime" },
             ].map(({ label, dev, grunt }, i) => (
               <div key={label} className={`grid grid-cols-3 ${i < 3 ? "border-b border-white/10" : ""}`}>
                 <div className="py-4 px-5 text-left">
