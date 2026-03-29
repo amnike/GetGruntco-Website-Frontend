@@ -142,16 +142,16 @@ function BakeryAppScreen() {
       <div className="flex-1 px-2 pt-3 overflow-hidden">
         <div className="grid grid-cols-2 gap-x-2 gap-y-4">
           {[
-            { name: "Plain Bagel",        img: "https://images.unsplash.com/photo-1509722747041-616f39b57569?w=200&q=80" },
-            { name: "Buttery Croissant",  img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&q=80" },
-            { name: "Blueberry Muffin",   img: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=200&q=80" },
-            { name: "Banana Walnut Muff", img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=200&q=80" },
+            { en: "Plain Bagel",        ar: "خبز البيغل",       img: "https://images.unsplash.com/photo-1509722747041-616f39b57569?w=200&q=80" },
+            { en: "Buttery Croissant",  ar: "كرواسان بالزبدة",  img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&q=80" },
+            { en: "Blueberry Muffin",   ar: "مافن التوت",        img: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=200&q=80" },
+            { en: "Banana Walnut Muff", ar: "مافن الموز",        img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=200&q=80" },
           ].map((item) => (
-            <div key={item.name} className="flex flex-col items-center gap-1.5">
+            <div key={item.en} className="flex flex-col items-center gap-1.5">
               <div className="w-[62px] h-[62px] rounded-full overflow-hidden bg-gray-100 shadow-sm">
-                <img loading="lazy" decoding="async" src={item.img} className="w-full h-full object-cover" alt={item.name} />
+                <img loading="lazy" decoding="async" src={item.img} className="w-full h-full object-cover" alt={item.en} />
               </div>
-              <p className="text-[8.5px] font-medium text-gray-800 text-center leading-tight">{item.name}</p>
+              <p className="text-[8.5px] font-medium text-gray-800 text-center leading-tight">{ar ? item.ar : item.en}</p>
             </div>
           ))}
         </div>
