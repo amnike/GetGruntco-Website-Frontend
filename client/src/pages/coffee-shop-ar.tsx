@@ -207,10 +207,10 @@ export default function CoffeeShopAr() {
               </Button>
             </div>
             <div className="rounded-2xl border border-gray-200 shadow-sm overflow-hidden" style={{ height: 420 }}>
-              <BuildAppDemo prompts={[
-                { text: "rewards loyal coffee shop customers", app: "MelloRoast",  tagline: "Loyalty Rewards App",  gradient: "from-amber-500 to-orange-500" },
-                { text: "lets my cafe take mobile orders",      app: "Sweet & Co.", tagline: "Mobile Order App",     gradient: "from-pink-500 to-rose-600" },
-                { text: "sends push rewards on my slow days",  app: "CafeBoost",  tagline: "Push Rewards App",     gradient: "from-orange-500 to-red-500" },
+              <BuildAppDemo locale="ar" prompts={[
+                { text: "يكافئ عملاء القهوة الأوفياء",    app: "MelloRoast",  tagline: "تطبيق مكافآت الولاء",  gradient: "from-amber-500 to-orange-500" },
+                { text: "يسمح لمقهاي باستقبال الطلبات",   app: "Sweet & Co.", tagline: "تطبيق الطلبات المسبقة", gradient: "from-pink-500 to-rose-600" },
+                { text: "يرسل مكافآت في أبطأ ساعاتنا",   app: "CafeBoost",  tagline: "تطبيق المكافآت الفورية", gradient: "from-orange-500 to-red-500" },
               ]} />
             </div>
           </div>
@@ -258,12 +258,14 @@ export default function CoffeeShopAr() {
               </div>
             </div>
             {[
-              { label: "التكلفة",        dev: "10,000 – 50,000 دولار+",  grunt: "99 دولار/شهر" },
-              { label: "وقت الإطلاق",   dev: "3 – 6 أشهر",              grunt: "90 دقيقة" },
-              { label: "التحديثات",     dev: "ادفع وانتظر",              grunt: "اطلب متى تريد" },
-              { label: "الالتزام",      dev: "مقيّد",                    grunt: "إلغاء في أي وقت" },
+              { label: "التكلفة",              dev: "10,000 – 50,000 دولار+",  grunt: "99 دولار/شهر" },
+              { label: "وقت الإطلاق",         dev: "3 – 6 أشهر",              grunt: "90 دقيقة" },
+              { label: "التحديثات",           dev: "ادفع وانتظر",              grunt: "اطلب متى تريد" },
+              { label: "نشر على المتاجر",     dev: "أنت المسؤول",              grunt: "نتولى عنك" },
+              { label: "الصيانة",             dev: "تكلفة شهرية إضافية",      grunt: "مشمولة" },
+              { label: "المهارات التقنية",    dev: "عالية",                    grunt: "لا شيء" },
             ].map(({ label, dev, grunt }, i) => (
-              <div key={label} className={`grid grid-cols-3 ${i < 3 ? "border-b border-white/10" : ""}`}>
+              <div key={label} className={`grid grid-cols-3 ${i < 5 ? "border-b border-white/10" : ""}`}>
                 <div className="py-4 px-5"><p className="text-gray-400 text-sm">{label}</p></div>
                 <div className="py-4 px-5 text-center border-r border-white/10"><p className="text-red-400 text-sm font-medium">{dev}</p></div>
                 <div className="py-4 px-5 text-center border-r border-white/10 bg-white/5"><p className="text-emerald-400 text-sm font-semibold">{grunt}</p></div>

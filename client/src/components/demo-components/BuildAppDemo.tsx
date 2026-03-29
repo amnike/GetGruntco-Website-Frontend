@@ -1,7 +1,10 @@
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, type ReactNode, createContext, useContext } from "react";
 import { Zap, ArrowRight, Star, CheckCircle2 } from "lucide-react";
 import appStoreBadge from "@assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917_1774536391457.png";
 import googlePlayBadge from "@assets/GetItOnGooglePlay_Badge_Web_color_English_1774536397646.png";
+
+/* ─── locale context ──────────────────────────────────────── */
+const LocaleCtx = createContext<"en" | "ar">("en");
 
 /* ─── prompts ─────────────────────────────────────────────── */
 const PROMPTS = [
@@ -15,16 +18,18 @@ const PROMPTS = [
 
 /* Starbucks-inspired coffee loyalty app */
 function CoffeeAppScreen() {
+  const locale = useContext(LocaleCtx);
+  const ar = locale === "ar";
   const DOTS = [0, 16, 40, 60, 100]; /* % positions for 25 / 50 / 150 / 200 / 400 */
   return (
-    <div className="flex flex-col h-full bg-white text-gray-900">
+    <div className="flex flex-col h-full bg-white text-gray-900" dir={ar ? "rtl" : "ltr"}>
       {/* Header */}
       <div className="px-3 pt-2.5 pb-1.5 flex items-start justify-between">
         <div>
-          <p className="text-[13px] font-bold leading-tight">Good morning, Sarah!</p>
+          <p className="text-[13px] font-bold leading-tight">{ar ? "مرحباً، فاطمة!" : "Good morning, Sarah!"}</p>
           <div className="flex gap-2.5 mt-1">
-            <span className="text-[8px] text-gray-500">✉ Inbox</span>
-            <span className="text-[8px] text-gray-500">📅 History</span>
+            <span className="text-[8px] text-gray-500">{ar ? "✉ البريد" : "✉ Inbox"}</span>
+            <span className="text-[8px] text-gray-500">{ar ? "📅 السجل" : "📅 History"}</span>
           </div>
         </div>
         <span className="text-gray-300 text-sm mt-0.5">⚙</span>
@@ -37,9 +42,9 @@ function CoffeeAppScreen() {
             <span className="text-[26px] font-black leading-none">278</span>
             <Star className="w-4 h-4 fill-amber-400 text-amber-400 mb-0.5" />
           </div>
-          <span className="text-[7.5px] text-gray-400 mb-0.5">Rewards options ∨</span>
+          <span className="text-[7.5px] text-gray-400 mb-0.5">{ar ? "خيارات المكافآت ∨" : "Rewards options ∨"}</span>
         </div>
-        <p className="text-[7.5px] text-gray-400 -mt-0.5">Star balance</p>
+        <p className="text-[7.5px] text-gray-400 -mt-0.5">{ar ? "رصيد النجوم" : "Star balance"}</p>
 
         {/* Track */}
         <div className="relative mt-2 mb-1 h-3 flex items-center">
@@ -62,8 +67,8 @@ function CoffeeAppScreen() {
 
         {/* Buttons */}
         <div className="flex gap-2 mt-2">
-          <button className="border border-gray-800 rounded-full px-3 py-0.5 text-[8.5px] font-semibold">Details</button>
-          <button className="bg-gray-900 text-white rounded-full px-3 py-0.5 text-[8.5px] font-semibold">Redeem</button>
+          <button className="border border-gray-800 rounded-full px-3 py-0.5 text-[8.5px] font-semibold">{ar ? "التفاصيل" : "Details"}</button>
+          <button className="bg-gray-900 text-white rounded-full px-3 py-0.5 text-[8.5px] font-semibold">{ar ? "استبدال" : "Redeem"}</button>
         </div>
       </div>
 
@@ -94,20 +99,20 @@ function CoffeeAppScreen() {
         <p className="text-[9.5px] font-bold leading-tight">Ode to the Denver Omelette</p>
         <p className="text-[7.5px] text-gray-400 mt-0.5 leading-relaxed line-clamp-2">Protein-packed Ham, Cheddar & Peppers sous vide egg bites, bursting with classic flavors.</p>
         <div className="flex items-center gap-1.5 mt-1.5">
-          <button className="bg-[#00704A] text-white rounded-full px-2.5 py-0.5 text-[7.5px] font-semibold">Details</button>
-          <button className="border border-gray-200 text-gray-500 rounded-full px-2.5 py-0.5 text-[7.5px]">Messages</button>
-          <button className="ml-auto bg-[#00704A] text-white rounded-full px-3 py-1 text-[8px] font-bold whitespace-nowrap">Pay - $6.43</button>
+          <button className="bg-[#00704A] text-white rounded-full px-2.5 py-0.5 text-[7.5px] font-semibold">{ar ? "التفاصيل" : "Details"}</button>
+          <button className="border border-gray-200 text-gray-500 rounded-full px-2.5 py-0.5 text-[7.5px]">{ar ? "الرسائل" : "Messages"}</button>
+          <button className="ml-auto bg-[#00704A] text-white rounded-full px-3 py-1 text-[8px] font-bold whitespace-nowrap">{ar ? "دفع - 24 ر.س" : "Pay - $6.43"}</button>
         </div>
       </div>
 
       {/* Bottom nav – green active */}
       <div className="flex border-t border-gray-100 bg-white flex-shrink-0">
         {[
-          { icon: "★", label: "Home", active: true },
-          { icon: "🃏", label: "Cards" },
-          { icon: "☕", label: "Order" },
-          { icon: "🎁", label: "Gift" },
-          { icon: "🏪", label: "Stores" },
+          { icon: "★", label: ar ? "الرئيسية" : "Home", active: true },
+          { icon: "🃏", label: ar ? "البطاقات" : "Cards" },
+          { icon: "☕", label: ar ? "الطلبات" : "Order" },
+          { icon: "🎁", label: ar ? "الهدايا" : "Gift" },
+          { icon: "🏪", label: ar ? "الفروع" : "Stores" },
         ].map((t) => (
           <div key={t.label} className="flex-1 flex flex-col items-center py-1 gap-0.5">
             <span className={`text-[12px] leading-none ${t.active ? "text-[#00704A]" : "opacity-25"}`}>{t.icon}</span>
@@ -121,12 +126,14 @@ function CoffeeAppScreen() {
 
 /* Circular food photo grid — like the Starbucks Food screen */
 function BakeryAppScreen() {
+  const locale = useContext(LocaleCtx);
+  const ar = locale === "ar";
   return (
-    <div className="flex flex-col h-full bg-white">
+    <div className="flex flex-col h-full bg-white" dir={ar ? "rtl" : "ltr"}>
       {/* Header */}
       <div className="px-3 pt-2.5 pb-1 flex items-center gap-2 border-b border-gray-100">
         <span className="text-gray-400 text-sm leading-none">‹</span>
-        <p className="text-[13px] font-bold text-gray-900">Food</p>
+        <p className="text-[13px] font-bold text-gray-900">{ar ? "الطعام" : "Food"}</p>
       </div>
 
       {/* 2×2 circular photo grid */}
@@ -151,18 +158,18 @@ function BakeryAppScreen() {
       {/* Pickup bar */}
       <div className="border-t border-gray-100 px-3 py-1.5 flex items-center justify-between">
         <div>
-          <p className="text-[7px] text-gray-400">Pickup at</p>
-          <p className="text-[9px] font-semibold text-gray-900">The Metropolis ∨</p>
+          <p className="text-[7px] text-gray-400">{ar ? "الاستلام من" : "Pickup at"}</p>
+          <p className="text-[9px] font-semibold text-gray-900">{ar ? "فرع المدينة ∨" : "The Metropolis ∨"}</p>
         </div>
       </div>
 
       {/* Bottom nav */}
       <div className="flex border-t border-gray-100 bg-white">
         {[
-          { icon: "🏠", label: "Home" },
-          { icon: "💳", label: "Pay" },
-          { icon: "☕", label: "Order", active: true },
-          { icon: "🎁", label: "Gift" },
+          { icon: "🏠", label: ar ? "الرئيسية" : "Home" },
+          { icon: "💳", label: ar ? "الدفع" : "Pay" },
+          { icon: "☕", label: ar ? "الطلبات" : "Order", active: true },
+          { icon: "🎁", label: ar ? "الهدايا" : "Gift" },
         ].map((t) => (
           <div key={t.label} className="flex-1 flex flex-col items-center py-1 gap-0.5">
             <span className={`text-[12px] leading-none ${t.active ? "text-[#00704A]" : "opacity-25"}`}>{t.icon}</span>
@@ -366,8 +373,11 @@ function PhoneFrame({ children }: { children: ReactNode }) {
 
 /* ─── building overlay ────────────────────────────────────── */
 function BuildingView({ prompt, cycleKey }: { prompt: typeof PROMPTS[0]; cycleKey: number }) {
+  const locale = useContext(LocaleCtx);
   const [progress, setProgress] = useState(0);
-  const steps = ["Designing screens...", "Wiring up database...", "Adding push alerts...", "Testing on device...", "Packaging app..."];
+  const steps = locale === "ar"
+    ? ["تصميم الشاشات...", "ربط قاعدة البيانات...", "إضافة الإشعارات...", "الاختبار على الجهاز...", "تجميع التطبيق..."]
+    : ["Designing screens...", "Wiring up database...", "Adding push alerts...", "Testing on device...", "Packaging app..."];
   const [stepIdx, setStepIdx] = useState(0);
 
   useEffect(() => {
@@ -422,6 +432,7 @@ function BuildingView({ prompt, cycleKey }: { prompt: typeof PROMPTS[0]; cycleKe
 
 /* ─── ready view — just the phone ────────────────────────── */
 function ReadyView({ prompt }: { prompt: typeof PROMPTS[0] }) {
+  const locale = useContext(LocaleCtx);
   const AppScreen = PROMPT_SCREENS[prompt.app];
   return (
     <div className="flex flex-col items-center gap-3 animate-in fade-in slide-in-from-bottom-3 duration-400">
@@ -437,7 +448,7 @@ function ReadyView({ prompt }: { prompt: typeof PROMPTS[0] }) {
       </div>
       <div className="text-center">
         <p className="text-xs font-semibold text-foreground">{prompt.app} · {prompt.tagline}</p>
-        <p className="text-[10px] text-muted-foreground mt-0.5">Built in ~90 minutes</p>
+        <p className="text-[10px] text-muted-foreground mt-0.5">{locale === "ar" ? "جاهز خلال 90 دقيقة" : "Built in ~90 minutes"}</p>
       </div>
     </div>
   );
@@ -445,8 +456,10 @@ function ReadyView({ prompt }: { prompt: typeof PROMPTS[0] }) {
 
 /* ─── launched view — full panel store screen ─────────────── */
 function LaunchedView({ prompt }: { prompt: typeof PROMPTS[0] }) {
+  const locale = useContext(LocaleCtx);
+  const ar = locale === "ar";
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center px-6 gap-5 animate-in fade-in zoom-in-95 duration-500">
+    <div className="absolute inset-0 flex flex-col items-center justify-center px-6 gap-5 animate-in fade-in zoom-in-95 duration-500" dir={ar ? "rtl" : "ltr"}>
       {/* Confetti / sparkle burst */}
       <div className="relative flex items-center justify-center">
         <div className={`w-24 h-24 rounded-full bg-gradient-to-br ${prompt.gradient} opacity-15 blur-xl absolute`} />
@@ -455,9 +468,9 @@ function LaunchedView({ prompt }: { prompt: typeof PROMPTS[0] }) {
 
       {/* Headline */}
       <div className="text-center space-y-1">
-        <p className="text-xl font-black text-foreground leading-tight">Your app is live!</p>
+        <p className="text-xl font-black text-foreground leading-tight">{ar ? "تطبيقك أصبح مباشراً!" : "Your app is live!"}</p>
         <p className="text-sm font-semibold text-muted-foreground">{prompt.app}</p>
-        <p className="text-xs text-muted-foreground">Now available on both stores</p>
+        <p className="text-xs text-muted-foreground">{ar ? "متاح الآن على كلا المتجرين" : "Now available on both stores"}</p>
       </div>
 
       {/* Store badges — official images */}
@@ -466,7 +479,7 @@ function LaunchedView({ prompt }: { prompt: typeof PROMPTS[0] }) {
         <img loading="lazy" decoding="async" src={googlePlayBadge} alt="Get it on Google Play" className="h-10 w-auto rounded-lg" />
       </div>
 
-      <p className="text-[10px] text-muted-foreground/60">Grunt submitted both in one click</p>
+      <p className="text-[10px] text-muted-foreground/60">{ar ? "Grunt أرسله بنقرة واحدة" : "Grunt submitted both in one click"}</p>
     </div>
   );
 }
@@ -525,7 +538,7 @@ const PHASE_DURATIONS: Record<Phase, number> = {
 /* ─── main component ──────────────────────────────────────── */
 type PromptItem = { text: string; app: string; tagline: string; gradient: string };
 
-export default function BuildAppDemo({ prompts: customPrompts }: { prompts?: PromptItem[] } = {}) {
+export default function BuildAppDemo({ prompts: customPrompts, locale = "en" }: { prompts?: PromptItem[]; locale?: "en" | "ar" } = {}) {
   const activePrompts = customPrompts ?? PROMPTS;
   const [phase, setPhase]       = useState<Phase>("typing");
   const [promptIdx, setPromptIdx] = useState(0);
@@ -569,23 +582,25 @@ export default function BuildAppDemo({ prompts: customPrompts }: { prompts?: Pro
   const showPhone    = phase === "building" || phase === "ready";
   const showLaunched = phase === "launched";
 
+  const ar = locale === "ar";
   return (
-    <div className="bg-background h-full overflow-hidden relative">
+    <LocaleCtx.Provider value={locale}>
+    <div className="bg-background h-full overflow-hidden relative" dir={ar ? "rtl" : "ltr"}>
 
       {/* ── INPUT VIEW ── */}
       <div className={`absolute inset-0 flex flex-col items-center justify-center px-6 gap-6 transition-all duration-500 ${showPhone || showLaunched ? "opacity-0 pointer-events-none -translate-y-4" : "opacity-100"}`}>
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-medium">
             <Zap className="w-3 h-3" />
-            Built in ~90 minutes
+            {ar ? "جاهز خلال 90 دقيقة" : "Built in ~90 minutes"}
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">Build Your App</h1>
-          <p className="text-muted-foreground text-sm">Describe what your business needs. Grunt will build it.</p>
+          <h1 className="text-2xl font-bold tracking-tight">{ar ? "ابنِ تطبيقك" : "Build Your App"}</h1>
+          <p className="text-muted-foreground text-sm">{ar ? "صف ما يحتاجه مشروعك. Grunt سيبنيه." : "Describe what your business needs. Grunt will build it."}</p>
         </div>
 
         <div className="w-full max-w-xs space-y-3 relative">
           <div className="text-center">
-            <p className="text-sm font-medium text-foreground mb-3">I want to build an app that</p>
+            <p className="text-sm font-medium text-foreground mb-3">{ar ? "أريد بناء تطبيق يقوم بـ" : "I want to build an app that"}</p>
             <div className="relative pb-3">
               <p className="text-base font-semibold text-center text-muted-foreground min-h-[1.5rem]">
                 {typingText}
@@ -613,7 +628,7 @@ export default function BuildAppDemo({ prompts: customPrompts }: { prompts?: Pro
 
           <div className="flex justify-center">
             <button className={`h-11 px-8 text-sm bg-gradient-to-r ${prompt.gradient} text-white shadow-lg rounded-xl inline-flex items-center gap-2 font-semibold transition-transform duration-75 ${clicking ? "scale-95" : "scale-100"}`}>
-              Build My App <ArrowRight className="w-4 h-4" />
+              {ar ? "ابنِ تطبيقي" : "Build My App"} <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -633,5 +648,6 @@ export default function BuildAppDemo({ prompts: customPrompts }: { prompts?: Pro
       </div>
 
     </div>
+    </LocaleCtx.Provider>
   );
 }
