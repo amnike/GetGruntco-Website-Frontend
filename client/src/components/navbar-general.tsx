@@ -293,6 +293,10 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
               />
             </div>
 
+            <Link href="/pricing" className="text-gray-700 hover:text-gray-900 font-medium">
+              Pricing
+            </Link>
+
             {/* Use Cases */}
             <div ref={useCasesRef} className="relative" onMouseEnter={openUseCases} onMouseLeave={closeUseCases}>
               <button className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium">
@@ -315,10 +319,6 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 </div>
               )}
             </div>
-
-            <Link href="/pricing" className="text-gray-700 hover:text-gray-900 font-medium">
-              Pricing
-            </Link>
 
             <Link href="/case-studies" className="text-gray-700 hover:text-gray-900 font-medium">
               Customer Stories
