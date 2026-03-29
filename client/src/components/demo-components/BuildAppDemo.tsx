@@ -82,11 +82,11 @@ function CoffeeAppScreen() {
           alt="latte"
         />
         <div className="absolute inset-0 bg-[#1e3932]/80" />
-        <span className="absolute top-1.5 left-2 bg-[#00704A] text-white text-[6.5px] font-bold px-1.5 py-0.5 rounded-full">NEW</span>
+        <span className="absolute top-1.5 left-2 bg-[#00704A] text-white text-[6.5px] font-bold px-1.5 py-0.5 rounded-full">{ar ? "جديد" : "NEW"}</span>
         <div className="absolute inset-0 flex flex-col justify-center pr-3 pl-20">
-          <p className="text-white text-[9px] font-black tracking-wider leading-tight uppercase">Ham, Cheddar</p>
-          <p className="text-white text-[9px] font-black tracking-wider leading-none uppercase">& Peppers</p>
-          <p className="text-white/60 text-[7px] uppercase tracking-wide mt-0.5">Sous Vide Egg Bites</p>
+          <p className="text-white text-[9px] font-black tracking-wider leading-tight uppercase">{ar ? "لحم وشيدر" : "Ham, Cheddar"}</p>
+          <p className="text-white text-[9px] font-black tracking-wider leading-none uppercase">{ar ? "وفلفل حار" : "& Peppers"}</p>
+          <p className="text-white/60 text-[7px] uppercase tracking-wide mt-0.5">{ar ? "بيض سو فيد" : "Sous Vide Egg Bites"}</p>
         </div>
         {/* Food photo on the left */}
         <img loading="lazy" decoding="async"
@@ -98,8 +98,8 @@ function CoffeeAppScreen() {
 
       {/* Product blurb */}
       <div className="px-3 pt-1.5 flex-1 min-h-0">
-        <p className="text-[9.5px] font-bold leading-tight">Ode to the Denver Omelette</p>
-        <p className="text-[7.5px] text-gray-400 mt-0.5 leading-relaxed line-clamp-2">Protein-packed Ham, Cheddar & Peppers sous vide egg bites, bursting with classic flavors.</p>
+        <p className="text-[9.5px] font-bold leading-tight">{ar ? "عجة بالشيدر والفلفل" : "Ode to the Denver Omelette"}</p>
+        <p className="text-[7.5px] text-gray-400 mt-0.5 leading-relaxed line-clamp-2">{ar ? "بيض سو فيد بالشيدر والفلفل، غني بالبروتين ونكهات لا تُقاوم." : "Protein-packed Ham, Cheddar & Peppers sous vide egg bites, bursting with classic flavors."}</p>
         <div className="flex items-center gap-1.5 mt-1.5">
           <button className="bg-[#00704A] text-white rounded-full px-2.5 py-0.5 text-[7.5px] font-semibold">{ar ? "التفاصيل" : "Details"}</button>
           <button className="border border-gray-200 text-gray-500 rounded-full px-2.5 py-0.5 text-[7.5px]">{ar ? "الرسائل" : "Messages"}</button>
