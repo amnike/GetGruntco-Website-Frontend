@@ -300,14 +300,17 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 <ChevronDown className={`w-4 h-4 transition-transform ${isUseCasesOpen ? 'rotate-180' : ''}`} />
               </button>
               {isUseCasesOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-72">
-                  <div className="p-4 space-y-0.5">
-                    {useCasesItems.map((item) => (
-                      <Link key={item.href} href={item.href} onClick={() => setIsUseCasesOpen(false)} className="block rounded-lg px-3 py-2.5 hover:bg-gray-50 group transition-colors">
-                        <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.label}</span>
-                        <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
-                      </Link>
-                    ))}
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-[520px]">
+                  <div className="p-5">
+                    <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-3">Industries</p>
+                    <div className="grid grid-cols-2 gap-1">
+                      {useCasesItems.map((item) => (
+                        <Link key={item.href} href={item.href} onClick={() => setIsUseCasesOpen(false)} className="block rounded-lg px-3 py-2.5 hover:bg-gray-50 group transition-colors">
+                          <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.label}</span>
+                          <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}
