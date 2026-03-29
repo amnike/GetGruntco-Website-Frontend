@@ -142,17 +142,13 @@ export default function GetSales() {
             You only pay after we deliver 5 appointment calls to your calendar.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <div className="flex justify-center">
             <a href="#apply">
               <Button className="bg-[#f7732a] hover:bg-[#e8621a] text-white rounded-full px-8 py-3 text-base font-semibold">
                 Get my free calls
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </a>
-            <div className="flex items-center justify-center gap-2 text-sm text-gray-500">
-              <CheckCircle2 className="w-4 h-4 text-green-500" />
-              No credit card · No contract · Cancel anytime
-            </div>
           </div>
         </div>
       </section>
