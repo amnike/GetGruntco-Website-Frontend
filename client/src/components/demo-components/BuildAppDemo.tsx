@@ -8,6 +8,10 @@ import googlePlayBadgeAr from "@assets/GetItOnGooglePlay_Badge_Web_color_Arabic-
 /* ─── locale context ──────────────────────────────────────── */
 const LocaleCtx = createContext<"en" | "ar">("en");
 
+/* convert 0-9 digits to Eastern Arabic numerals ٠١٢٣٤٥٦٧٨٩ */
+const toEAr = (s: string | number) =>
+  String(s).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]);
+
 /* ─── prompts ─────────────────────────────────────────────── */
 const PROMPTS = [
   { text: "rewards loyal coffee shop regulars",  app: "MelloRoast",   tagline: "Loyalty Rewards App",   gradient: "from-amber-500 to-orange-500" },
@@ -41,7 +45,7 @@ function CoffeeAppScreen() {
       <div className="px-3 pb-1">
         <div className="flex items-end justify-between">
           <div className="flex items-baseline gap-0.5">
-            <span className="text-[26px] font-black leading-none">278</span>
+            <span className="text-[26px] font-black leading-none">{ar ? toEAr("278") : "278"}</span>
             <Star className="w-4 h-4 fill-amber-400 text-amber-400 mb-0.5" />
           </div>
           <span className="text-[7.5px] text-gray-400 mb-0.5">{ar ? "خيارات المكافآت ∨" : "Rewards options ∨"}</span>
@@ -63,7 +67,7 @@ function CoffeeAppScreen() {
         </div>
         <div className="flex justify-between">
           {["25", "50", "150", "200", "400"].map((n) => (
-            <span key={n} className="text-[6.5px] text-gray-400">{n}</span>
+            <span key={n} className="text-[6.5px] text-gray-400">{ar ? toEAr(n) : n}</span>
           ))}
         </div>
 
@@ -103,7 +107,7 @@ function CoffeeAppScreen() {
         <div className="flex items-center gap-1.5 mt-1.5">
           <button className="bg-[#00704A] text-white rounded-full px-2.5 py-0.5 text-[7.5px] font-semibold">{ar ? "التفاصيل" : "Details"}</button>
           <button className="border border-gray-200 text-gray-500 rounded-full px-2.5 py-0.5 text-[7.5px]">{ar ? "الرسائل" : "Messages"}</button>
-          <button className="ml-auto bg-[#00704A] text-white rounded-full px-3 py-1 text-[8px] font-bold whitespace-nowrap">{ar ? "دفع - 24 ر.س" : "Pay - $6.43"}</button>
+          <button className="ml-auto bg-[#00704A] text-white rounded-full px-3 py-1 text-[8px] font-bold whitespace-nowrap">{ar ? `دفع - ${toEAr("24")} ر.س` : "Pay - $6.43"}</button>
         </div>
       </div>
 
@@ -336,11 +340,12 @@ function GymAppScreen() {
 
 /* ─── phone frame ─────────────────────────────────────────── */
 function PhoneFrame({ children }: { children: ReactNode }) {
+  const locale = useContext(LocaleCtx);
   return (
     <div className="relative mx-auto bg-white rounded-[22px] border-[2.5px] border-gray-300 shadow-xl overflow-hidden" style={{ width: 180, height: 350 }}>
       {/* Status bar */}
       <div className="flex items-center justify-between px-4 pt-2.5 pb-0.5">
-        <span className="text-[8px] font-semibold text-gray-900">9:41</span>
+        <span className="text-[8px] font-semibold text-gray-900">{locale === "ar" ? toEAr("9:41") : "9:41"}</span>
         {/* Notch pill */}
         <div className="absolute top-2 left-1/2 -translate-x-1/2 w-12 h-[4px] rounded-full bg-gray-200" />
         <div className="flex items-center gap-1">
@@ -420,7 +425,7 @@ function BuildingView({ prompt, cycleKey }: { prompt: typeof PROMPTS[0]; cycleKe
       <div className="w-full max-w-[180px] space-y-1.5">
         <div className="flex justify-between items-center">
           <p className="text-xs font-semibold text-foreground">{prompt.app}</p>
-          <p className="text-xs font-bold text-muted-foreground">{Math.round(progress)}%</p>
+          <p className="text-xs font-bold text-muted-foreground">{locale === "ar" ? toEAr(Math.round(progress)) + "٪" : `${Math.round(progress)}%`}</p>
         </div>
         <div className="h-1.5 rounded-full bg-muted overflow-hidden">
           <div className={`h-full rounded-full bg-gradient-to-r ${prompt.gradient} transition-all duration-[70ms]`}
