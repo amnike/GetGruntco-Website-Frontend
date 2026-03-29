@@ -630,11 +630,14 @@ export default function BuildAnApp() {
               </div>
             </div>
             {[
-              { label: "Cost",            dev: "$5,000 – $50k+",     grunt: "$99/mo" },
-              { label: "Time to launch",  dev: "3 – 6 months",       grunt: "90 minutes" },
-              { label: "Making changes",  dev: "Pay & wait",         grunt: "Request anytime" },
+              { label: "Cost",                 dev: "$5,000 – $50k+",       grunt: "$99/mo" },
+              { label: "Time to launch",       dev: "3 – 6 months",         grunt: "90 minutes" },
+              { label: "Making changes",       dev: "Pay & wait",           grunt: "Request anytime" },
+              { label: "App Store publishing", dev: "You figure it out",     grunt: "We handle it" },
+              { label: "Maintenance",          dev: "Extra monthly cost",    grunt: "Included" },
+              { label: "Tech skills needed",   dev: "High",                  grunt: "None" },
             ].map(({ label, dev, grunt }, i) => (
-              <div key={label} className={`grid grid-cols-3 ${i < 3 ? "border-b border-white/10" : ""}`}>
+              <div key={label} className={`grid grid-cols-3 ${i < 5 ? "border-b border-white/10" : ""}`}>
                 <div className="py-4 px-5 text-left">
                   <p className="text-gray-400 text-sm">{label}</p>
                 </div>
