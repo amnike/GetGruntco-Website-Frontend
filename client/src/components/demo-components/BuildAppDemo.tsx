@@ -455,7 +455,7 @@ function ReadyView({ prompt }: { prompt: typeof PROMPTS[0] }) {
       </div>
       <div className="text-center">
         <p className="text-xs font-semibold text-foreground">{prompt.app} · {prompt.tagline}</p>
-        <p className="text-[10px] text-muted-foreground mt-0.5">{locale === "ar" ? "جاهز خلال 90 دقيقة" : "Built in ~90 minutes"}</p>
+        <p className="text-[10px] text-muted-foreground mt-0.5">{locale === "ar" ? "جاهز خلال ٩٠ دقيقة" : "Built in ~90 minutes"}</p>
       </div>
     </div>
   );
@@ -599,7 +599,7 @@ export default function BuildAppDemo({ prompts: customPrompts, locale = "en" }: 
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-medium">
             <Zap className="w-3 h-3" />
-            {ar ? "جاهز خلال 90 دقيقة" : "Built in ~90 minutes"}
+            {ar ? "جاهز خلال ٩٠ دقيقة" : "Built in ~90 minutes"}
           </div>
           <h1 className="text-2xl font-bold tracking-tight">{ar ? "ابنِ تطبيقك" : "Build Your App"}</h1>
           <p className="text-muted-foreground text-sm">{ar ? "صف ما يحتاجه مشروعك. Grunt سيبنيه." : "Describe what your business needs. Grunt will build it."}</p>
