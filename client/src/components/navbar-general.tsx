@@ -17,7 +17,7 @@ type LeftItem = { id: string; label: string; href: string; desc: string };
 const startBusinessItems: LeftItem[] = [
   { id: "start-new", label: "Start New Business", href: "/studio", desc: "Get a logo, website, and growth plan — from one prompt" },
   { id: "sb-market-research", label: "Find Money Making Ideas", href: "/market-research", desc: "Find trending products with real margins before anyone else" },
-  { id: "sb-build-app", label: "Build An App", href: "/build-an-app", desc: "Design a website + app for less than $20" },
+  { id: "sb-build-app", label: "Build An App", href: "/build-an-app", desc: "Design a website + app for less than $99" },
   { id: "sb-logo-website", label: "Get Logo Or Website", href: "/get-logo-website", desc: "Generate your brand, logo, and website in seconds" },
 ];
 
@@ -53,7 +53,7 @@ const startBusinessPanelLabels: Record<string, string> = {
 
 const growBusinessItems: LeftItem[] = [
   { id: "gb-increase-sales", label: "Increase Your Sales", href: "/optimize-conversions", desc: "See how Grunt turns visitors into paying customers" },
-  { id: "gb-build-app", label: "Build An App", href: "/build-an-app", desc: "Build a mobile app for less than $20" },
+  { id: "gb-build-app", label: "Build An App", href: "/build-an-app", desc: "Build a mobile app for less than $99" },
   { id: "gb-sales-assistant", label: "24/7 Sales Assistant", href: "/researcher", desc: "AI that talks to visitors and helps sell your product 24/7" },
   { id: "gb-whatsapp", label: "WhatsApp Sales", href: "/product/sales", desc: "Close deals and follow up on WhatsApp — automatically" },
   { id: "gb-stores", label: "For Physical Stores", href: "/researcher/enterprise", desc: "Deploy Grunt in your storefront to understand customers" },

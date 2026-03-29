@@ -211,19 +211,19 @@ const helpCategories: HelpCategory[] = [
       {
         id: "app-2",
         title: "How much does it cost to build an app?",
-        subtitle: "Less than $20. Not a typo.",
+        subtitle: "Less than $99/month. No developer needed.",
         readTime: "1 min",
         content: [
           {
             type: "text",
-            body: "Traditional mobile app development costs $10,000–$80,000 and takes months. Grunt builds your app for less than $20 — and it's live within 90 minutes."
+            body: "Traditional mobile app development costs $10,000–$80,000 and takes months. Grunt builds your app for $99/month — and it's live within 90 minutes."
           },
           {
             type: "tips",
             tips: [
               { label: "Traditional developer", body: "$10,000–$80,000 upfront + months of waiting." },
               { label: "No-code tools", body: "$50–$200/month, but you still have to build it yourself." },
-              { label: "Grunt Build An App", body: "Less than $20. Built for you. Live today." }
+              { label: "Grunt Build An App", body: "$99/month. Built for you. Live today." }
             ]
           }
         ]

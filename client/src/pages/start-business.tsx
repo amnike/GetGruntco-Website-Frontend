@@ -22,7 +22,7 @@ const links = [
   {
     icon: Smartphone,
     label: "Build An App",
-    desc: "Design a custom website and app for your business for less than $20 — no coding needed.",
+    desc: "Design a custom website and app for your business for less than $99 — no coding needed.",
     href: "/build-an-app",
     cta: "Build my app",
   },
