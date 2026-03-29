@@ -204,7 +204,7 @@ function Router() {
       <Route path="/research" component={Research} />
       <Route path="/build-app" component={BuildApp} />
       <Route path="/coffee-shop" component={CoffeeShop} />
-      <Route path="/coffee-shop-ar" component={CoffeeShopAr} />
+      <Route path="/ar/coffee-shop" component={CoffeeShopAr} />
       <Route path="/website-logo" component={WebsiteLogo} />
       <Route path="/conversions" component={Conversions} />
       <Route path="/why-grunt" component={WhyGrunt} />
