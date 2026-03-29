@@ -69,13 +69,7 @@ function HeroPromptBoxAr() {
           <p className="text-xs font-medium text-gray-400 uppercase tracking-wide">احصل على تطبيق لمتجرك</p>
         </div>
         <div className="flex items-center gap-2.5 px-4 py-3 cursor-text" onClick={() => !focused && setFocused(true)}>
-          <button
-            onClick={e => { e.stopPropagation(); handleSubmit(); }}
-            className="flex-shrink-0 flex items-center gap-1 bg-gray-900 hover:bg-gray-800 text-white rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors"
-          >
-            <Zap className="w-3 h-3" />
-            ابنه
-          </button>
+          <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
           {focused ? (
             <input
               autoFocus
@@ -90,10 +84,16 @@ function HeroPromptBoxAr() {
           ) : (
             <p className="flex-1 text-right text-sm text-gray-700 min-w-0 min-h-[1.25rem] overflow-hidden whitespace-nowrap select-none" dir="rtl">
               {animText || "\u00A0"}
-              <span className="inline-block w-px h-3.5 bg-gray-600 mr-px align-middle animate-pulse" />
+              <span className="inline-block w-px h-3.5 bg-gray-600 ml-px align-middle animate-pulse" />
             </p>
           )}
-          <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0" />
+          <button
+            onClick={e => { e.stopPropagation(); handleSubmit(); }}
+            className="flex-shrink-0 flex items-center gap-1 bg-gray-900 hover:bg-gray-800 text-white rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors"
+          >
+            ابنه
+            <Zap className="w-3 h-3" />
+          </button>
         </div>
       </div>
     </div>
