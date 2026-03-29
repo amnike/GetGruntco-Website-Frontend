@@ -295,7 +295,7 @@ export function NavbarAr({ onScrollToDemo, onScrollToPricing, onScrollToIntegrat
             <Button
               onClick={() => window.location.href = "https://app.getgrunt.co/"}
               size="sm"
-              className="bg-primary hover:bg-primary/90 text-white font-semibold px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl"
+              className="bg-[#f7732a] hover:bg-[#e8621a] text-white font-semibold px-3 py-2 sm:px-4 sm:py-2 text-sm sm:text-base rounded-xl"
             >
               جرّب مجاناً
             </Button>
@@ -389,7 +389,7 @@ export function NavbarAr({ onScrollToDemo, onScrollToPricing, onScrollToIntegrat
               </button>
               <Button
                 onClick={() => { window.location.href = "https://app.getgrunt.co/"; setIsMobileMenuOpen(false); }}
-                className="w-full py-3.5 h-auto text-center font-semibold bg-primary hover:bg-primary/90 text-white rounded-xl"
+                className="w-full py-3.5 h-auto text-center font-semibold bg-[#f7732a] hover:bg-[#e8621a] text-white rounded-xl"
               >
                 جرّب مجاناً
               </Button>
