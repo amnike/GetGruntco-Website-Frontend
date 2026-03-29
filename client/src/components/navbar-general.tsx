@@ -298,7 +298,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             </Link>
 
             {/* Use Cases */}
-            <div ref={useCasesRef} className="relative" onMouseEnter={openUseCases} onMouseLeave={closeUseCases}>
+            <div ref={useCasesRef} className="relative hidden" onMouseEnter={openUseCases} onMouseLeave={closeUseCases}>
               <button className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium">
                 Use Cases
                 <ChevronDown className={`w-4 h-4 transition-transform ${isUseCasesOpen ? 'rotate-180' : ''}`} />
@@ -403,7 +403,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
             </div>
 
             {/* Use Cases */}
-            <div className="border-b border-gray-100">
+            <div className="border-b border-gray-100 hidden">
               <button onClick={() => setIsMobileUseCasesOpen(!isMobileUseCasesOpen)} className="flex items-center justify-between w-full py-4">
                 <div className="text-left">
                   <span className="text-2xl font-semibold text-gray-900">Use Cases</span>
