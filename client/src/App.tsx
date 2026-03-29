@@ -141,6 +141,8 @@ import GrowBusiness from "@/pages/grow-business";
 import ForAgencies from "@/pages/for-agencies";
 import WebsiteDifference from "@/pages/website-difference";
 import GetLogoWebsite from "@/pages/get-logo-website";
+import Restaurants from "@/pages/restaurants";
+import Salons from "@/pages/salons";
 
 function Router() {
   return (
@@ -152,7 +154,8 @@ function Router() {
       <Route path="/home-v2" component={HomeV2} />
       <Route path="/old-home" component={General} />
       <Route path="/dental" component={Landing} />
-      <Route path="/restaurants" component={LandingV2} />
+      <Route path="/restaurants" component={Restaurants} />
+      <Route path="/salons" component={Salons} />
       <Route path="/real-estate" component={RealEstate} />
       <Route path="/help-center" component={HelpCenter} />
       <Route path="/checkout" component={Checkout} />

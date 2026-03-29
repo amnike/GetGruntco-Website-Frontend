@@ -91,6 +91,14 @@ const growBusinessPanelLabels: Record<string, string> = {
   "gb-stores":          "Have a physical store?",
 };
 
+const useCasesItems: PanelItem[] = [
+  { href: "/coffee-shop", label: "Coffee Shops", desc: "Loyalty apps, preloaded wallets, and mobile ordering for cafes" },
+  { href: "/restaurants", label: "Restaurants", desc: "Fill more seats, reduce no-shows, and bring customers back" },
+  { href: "/ecommerce", label: "E-Commerce Stores", desc: "Find money-making products and grow your online store" },
+  { href: "/salons", label: "Salons & Beauty", desc: "Stay fully booked with WhatsApp bookings and loyalty rewards" },
+  { href: "/real-estate", label: "Real Estate", desc: "AI sales assistant to capture and close more leads" },
+];
+
 const agencyLinks: PanelItem[] = [
   { href: "/agencies/close-deals", label: "Close Deals", desc: "CRM for WhatsApp — sell your services and close more deals 24/7" },
   { href: "/agencies/whatsapp-sales", label: "WhatsApp Sales", desc: "Build and deploy WhatsApp sales agents for your clients in seconds" },
@@ -194,14 +202,18 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
   const startRef = useRef<HTMLDivElement>(null);
   const growRef = useRef<HTMLDivElement>(null);
   const agenciesRef = useRef<HTMLDivElement>(null);
+  const useCasesRef = useRef<HTMLDivElement>(null);
 
   const startTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const growTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const agenciesTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const useCasesTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [isStartOpen, setIsStartOpen] = useState(false);
   const [isGrowOpen, setIsGrowOpen] = useState(false);
   const [isAgenciesOpen, setIsAgenciesOpen] = useState(false);
+  const [isUseCasesOpen, setIsUseCasesOpen] = useState(false);
+  const [isMobileUseCasesOpen, setIsMobileUseCasesOpen] = useState(false);
 
   const [startPanel, setStartPanel] = useState("start-new");
   const [growPanel, setGrowPanel] = useState("gb-increase-sales");
@@ -212,6 +224,8 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
   const closeGrow = () => { growTimer.current = setTimeout(() => { setIsGrowOpen(false); setGrowPanel("gb-increase-sales"); }, 150); };
   const openAgencies = () => { if (agenciesTimer.current) clearTimeout(agenciesTimer.current); setIsAgenciesOpen(true); };
   const closeAgencies = () => { agenciesTimer.current = setTimeout(() => setIsAgenciesOpen(false), 150); };
+  const openUseCases = () => { if (useCasesTimer.current) clearTimeout(useCasesTimer.current); setIsUseCasesOpen(true); };
+  const closeUseCases = () => { useCasesTimer.current = setTimeout(() => setIsUseCasesOpen(false), 150); };
 
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
@@ -223,6 +237,7 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
       if (startRef.current && !startRef.current.contains(e.target as Node)) { setIsStartOpen(false); setStartPanel("start-new"); }
       if (growRef.current && !growRef.current.contains(e.target as Node)) { setIsGrowOpen(false); setGrowPanel("gb-increase-sales"); }
       if (agenciesRef.current && !agenciesRef.current.contains(e.target as Node)) setIsAgenciesOpen(false);
+      if (useCasesRef.current && !useCasesRef.current.contains(e.target as Node)) setIsUseCasesOpen(false);
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
@@ -276,6 +291,26 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 setActivePanel={setGrowPanel}
                 onClose={() => setIsGrowOpen(false)}
               />
+            </div>
+
+            {/* Use Cases */}
+            <div ref={useCasesRef} className="relative" onMouseEnter={openUseCases} onMouseLeave={closeUseCases}>
+              <button className="flex items-center gap-1 text-gray-700 hover:text-gray-900 font-medium">
+                Use Cases
+                <ChevronDown className={`w-4 h-4 transition-transform ${isUseCasesOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {isUseCasesOpen && (
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-xl shadow-lg border border-gray-100 z-50 w-72">
+                  <div className="p-4 space-y-0.5">
+                    {useCasesItems.map((item) => (
+                      <Link key={item.href} href={item.href} onClick={() => setIsUseCasesOpen(false)} className="block rounded-lg px-3 py-2.5 hover:bg-gray-50 group transition-colors">
+                        <span className="block text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">{item.label}</span>
+                        <span className="block text-xs text-gray-500 mt-0.5">{item.desc}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             <Link href="/pricing" className="text-gray-700 hover:text-gray-900 font-medium">
@@ -359,6 +394,24 @@ export function Navbar({ onScrollToDemo, onScrollToPricing, onScrollToIntegratio
                 <div className="pb-4 pl-4 space-y-1">
                   {growBusinessItems.map((item) => (
                     <MobileLink key={item.id} item={item} onClose={() => setIsMobileMenuOpen(false)} />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Use Cases */}
+            <div className="border-b border-gray-100">
+              <button onClick={() => setIsMobileUseCasesOpen(!isMobileUseCasesOpen)} className="flex items-center justify-between w-full py-4">
+                <div className="text-left">
+                  <span className="text-2xl font-semibold text-gray-900">Use Cases</span>
+                  <p className="text-sm text-gray-500 mt-0.5">See Grunt in action by industry</p>
+                </div>
+                <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform flex-shrink-0 ml-3 ${isMobileUseCasesOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {isMobileUseCasesOpen && (
+                <div className="pb-4 pl-4 space-y-1">
+                  {useCasesItems.map((item) => (
+                    <MobileLink key={item.href} item={item} onClose={() => setIsMobileMenuOpen(false)} />
                   ))}
                 </div>
               )}
