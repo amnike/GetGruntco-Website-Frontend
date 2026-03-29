@@ -134,12 +134,12 @@ export default function GetSales() {
           </div>
 
           <h1 className="font-bold text-5xl sm:text-6xl lg:text-7xl text-gray-900 leading-[1.05] mb-6 tracking-tight">
-            Your first 5 sales calls.
-            <span className="block text-orange-500">Free.</span>
+            Get Guaranteed
+            <span className="block text-orange-500">Sales Appointments</span>
           </h1>
 
           <p className="text-xl text-gray-500 mb-10 max-w-xl mx-auto leading-relaxed">
-            A dedicated sales person handles all the outreach, qualification, and booking. You only pay after we deliver 5 qualified calls to your calendar.
+            You only pay after we deliver 5 appointment calls to your calendar.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
