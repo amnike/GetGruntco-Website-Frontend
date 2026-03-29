@@ -129,7 +129,7 @@ export default function GetSales() {
           <div className="mb-6 flex justify-center">
             <div className="inline-flex items-center gap-2 bg-gray-900 text-white px-4 py-1.5 rounded-full text-xs font-medium tracking-wide">
               <Zap className="w-3.5 h-3.5 text-orange-400" />
-              Commission-only sales — you pay nothing upfront
+              Struggling with sales?
             </div>
           </div>
 
