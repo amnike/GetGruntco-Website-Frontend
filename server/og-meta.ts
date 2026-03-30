@@ -48,12 +48,12 @@ const PAGE_META: Record<string, PageMeta> = {
   "/build-an-app": {
     title: "Build a Mobile App Without Code | Grunt",
     description: "Turn your business idea into a real mobile app — no coding required. Grunt builds your app in days, not months.",
-    image: `${BASE_URL}/og-build-an-app.png`,
+    image: `${BASE_URL}/og-build-an-app-2.png`,
   },
   "/build-app": {
     title: "Build a Mobile App Without Code | Grunt",
     description: "Turn your business idea into a real mobile app — no coding required. Grunt builds your app in days, not months.",
-    image: `${BASE_URL}/og-build-an-app.png`,
+    image: `${BASE_URL}/og-build-an-app-2.png`,
   },
   "/ecommerce": {
     title: "WhatsApp Store Manager for E-Commerce | Grunt",
@@ -102,6 +102,21 @@ const PAGE_META: Record<string, PageMeta> = {
   "/for-agencies": {
     title: "White-Label AI Platform for Agencies | Grunt",
     description: "Resell Grunt's AI tools under your own brand. Set your own pricing and keep 100% of the margin.",
+  },
+  "/optimize-conversions": {
+    title: "Stop Losing Visitors Who Don't Buy | Grunt",
+    description: "Grunt's AI studies why visitors leave your store without buying — then fixes it automatically. Works with Shopify, WooCommerce, BigCommerce, and Magento.",
+    image: `${BASE_URL}/og-optimize-conversions.png`,
+  },
+  "/researcher": {
+    title: "AI That Talks to Your Customers For You | Grunt",
+    description: "Grunt Researcher quietly asks the right questions at the right moment — so you always know what's stopping visitors from buying.",
+    image: `${BASE_URL}/og-researcher.png`,
+  },
+  "/product/sales": {
+    title: "Turn Objections Into Opportunities | Grunt",
+    description: "When customers say it's too expensive or I need to think about it, Grunt knows exactly how to respond. AI-powered follow-ups that close deals.",
+    image: `${BASE_URL}/og-product-sales.png`,
   },
 };
 
