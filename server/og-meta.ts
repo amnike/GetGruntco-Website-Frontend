@@ -14,10 +14,12 @@ const PAGE_META: Record<string, PageMeta> = {
   "/": {
     title: "Grunt — AI Super App to Start & Grow Your Business",
     description: "Market research, website builder, AI sales chat, WhatsApp automation, and mobile apps — all in one platform for $19.99/month.",
+    image: `${BASE_URL}/og-home.png`,
   },
   "/create-ads": {
     title: "Get Winning Ads That Convert | Grunt",
     description: "Get AI-generated video ads similar to top-performing brands. Proven hooks, copy, and formats — ready to launch in minutes.",
+    image: `${BASE_URL}/og-create-ads.png`,
   },
   "/get-sales": {
     title: "AI Sales Agent That Closes Deals 24/7 | Grunt",
@@ -26,26 +28,32 @@ const PAGE_META: Record<string, PageMeta> = {
   "/research": {
     title: "AI Market Research in Minutes | Grunt",
     description: "Stop guessing. Grunt researches your market, competitors, and customers in seconds — so you can build a business people actually want.",
+    image: `${BASE_URL}/og-market-research.png`,
   },
   "/market-research": {
     title: "AI Market Research in Minutes | Grunt",
     description: "Stop guessing. Grunt researches your market, competitors, and customers in seconds — so you can build a business people actually want.",
+    image: `${BASE_URL}/og-market-research.png`,
   },
   "/website-logo": {
     title: "AI Logo & Website Builder | Grunt",
     description: "Get a professional logo and website built by AI in minutes — no designer needed. Looks like it cost thousands, built for less.",
+    image: `${BASE_URL}/og-get-logo-website.png`,
   },
   "/get-logo-website": {
     title: "AI Logo & Website Builder | Grunt",
     description: "Get a professional logo and website built by AI in minutes — no designer needed. Looks like it cost thousands, built for less.",
+    image: `${BASE_URL}/og-get-logo-website.png`,
   },
   "/build-an-app": {
     title: "Build a Mobile App Without Code | Grunt",
     description: "Turn your business idea into a real mobile app — no coding required. Grunt builds your app in days, not months.",
+    image: `${BASE_URL}/og-build-an-app.png`,
   },
   "/build-app": {
     title: "Build a Mobile App Without Code | Grunt",
     description: "Turn your business idea into a real mobile app — no coding required. Grunt builds your app in days, not months.",
+    image: `${BASE_URL}/og-build-an-app.png`,
   },
   "/ecommerce": {
     title: "WhatsApp Store Manager for E-Commerce | Grunt",
