@@ -145,7 +145,7 @@ export default function CreateAds() {
           .ads-track {
             display: flex;
             width: max-content;
-            animation: ads-scroll 28s linear infinite;
+            animation: ads-scroll 80s linear infinite;
             align-items: flex-end;
           }
           .ads-track:hover { animation-play-state: paused; }
