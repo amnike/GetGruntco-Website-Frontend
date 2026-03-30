@@ -3,7 +3,7 @@ import { FooterGeneral } from "@/components/footer-general";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/use-seo";
 import { ArrowRight, CheckCircle2, Zap } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import frankBodyLogo from "@assets/frank-body-logo-black-cmyk_1771389838353.png";
 import appLogo1 from "@assets/Tazikis_Logo-Blue_1774436706234.png";
@@ -152,22 +152,6 @@ export default function CreateAds() {
     path: "/create-ads",
   });
 
-  const [hoveredBrand, setHoveredBrand] = useState<typeof HOME_BRANDS[0] | null>(null);
-  const brandSectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const handleOutsideClick = (e: MouseEvent | TouchEvent) => {
-      if (brandSectionRef.current && !brandSectionRef.current.contains(e.target as Node)) {
-        setHoveredBrand(null);
-      }
-    };
-    document.addEventListener("mousedown", handleOutsideClick);
-    document.addEventListener("touchstart", handleOutsideClick);
-    return () => {
-      document.removeEventListener("mousedown", handleOutsideClick);
-      document.removeEventListener("touchstart", handleOutsideClick);
-    };
-  }, []);
 
   return (
     <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: "#f8f6f1" }}>
@@ -238,10 +222,8 @@ export default function CreateAds() {
 
       {/* ── Supporting 15,000+ Brands + Logo Marquee ──────────── */}
       <section
-        ref={brandSectionRef}
         className="bg-white"
         style={{ borderTop: "1px solid #e5e7eb", borderBottom: "1px solid #e5e7eb" }}
-        onMouseLeave={() => setHoveredBrand(null)}
       >
         <div className="py-8">
           <p className="text-[11px] text-gray-400 text-center mb-5 uppercase tracking-widest font-semibold">
@@ -261,65 +243,25 @@ export default function CreateAds() {
                 animation: home-marquee 35s linear infinite;
               }
             `}</style>
-            <div
-              className="home-marquee-track"
-              style={{ animationPlayState: hoveredBrand ? "paused" : "running" }}
-            >
+            <div className="home-marquee-track">
               {[...HOME_BRANDS, ...HOME_BRANDS].map((brand, i) => (
-                <button
+                <div
                   key={i}
-                  className="flex-shrink-0 mx-10 flex items-center justify-center focus:outline-none"
+                  className="flex-shrink-0 mx-10 flex items-center justify-center"
                   style={{ height: 44 }}
-                  onMouseEnter={() => setHoveredBrand(brand)}
-                  onClick={() => setHoveredBrand(hoveredBrand?.name === brand.name ? null : brand)}
                 >
                   <img
                     loading="lazy"
                     decoding="async"
                     src={brand.logo}
                     alt={brand.name}
-                    className="max-h-7 w-auto object-contain transition-all duration-200"
-                    style={{
-                      maxWidth: 100,
-                      opacity: hoveredBrand ? (hoveredBrand.name === brand.name ? 1 : 0.2) : 0.5,
-                      filter: hoveredBrand?.name === brand.name ? "none" : "grayscale(100%)",
-                    }}
+                    className="max-h-7 w-auto object-contain"
+                    style={{ maxWidth: 100, opacity: 0.45, filter: "grayscale(100%)" }}
                   />
-                </button>
+                </div>
               ))}
             </div>
           </div>
-        </div>
-
-        {/* Case study slide-down */}
-        <div
-          className="overflow-hidden transition-all duration-300 ease-in-out"
-          style={{ maxHeight: hoveredBrand ? 110 : 0, opacity: hoveredBrand ? 1 : 0 }}
-        >
-          {hoveredBrand && (
-            <div className="px-6 pb-6">
-              <div className="max-w-2xl mx-auto bg-gray-50 border border-gray-100 rounded-2xl px-6 py-4 flex items-center gap-5">
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src={hoveredBrand.logo}
-                  alt={hoveredBrand.name}
-                  className="max-h-6 w-auto object-contain flex-shrink-0 grayscale"
-                  style={{ maxWidth: 72 }}
-                />
-                <div className="flex-1 min-w-0 space-y-1">
-                  <p className="text-xs text-gray-500 leading-snug">
-                    <span className="font-semibold text-red-500">Problem · </span>
-                    {hoveredBrand.problem}
-                  </p>
-                  <p className="text-xs text-gray-700 leading-snug">
-                    <span className="font-semibold text-emerald-600">Result · </span>
-                    {hoveredBrand.result}
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
