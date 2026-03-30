@@ -79,35 +79,26 @@ function AdVideoCard({ poster, src, label, spend, sales, roas }: {
           <div>Sales: <span style={{ fontWeight: 900, color: "#16a34a" }}>{sales}</span></div>
           <div style={{ fontSize: 11, color: "#7c3aed", fontWeight: 800 }}>ROAS {roas} 🔥</div>
         </div>
-        {/* Sketchy curved arrow SVG */}
+        {/* Hand-drawn curved arrow */}
         <svg
-          width="58" height="44"
-          viewBox="0 0 58 44"
+          width="72" height="38"
+          viewBox="0 0 72 38"
           fill="none"
-          style={{ display: "block", marginTop: 2, marginLeft: 20 }}
+          style={{ display: "block", marginTop: 4, marginLeft: 8 }}
         >
+          {/* Smooth single-stroke curve from text bottom-left → right toward video */}
           <path
-            d="M 4 4 C 10 10, 28 16, 38 34"
+            d="M 6 4 C 14 2, 44 6, 64 24"
             stroke="#c0392b"
-            strokeWidth="2.2"
+            strokeWidth="2"
             strokeLinecap="round"
             fill="none"
-            strokeDasharray="none"
-            style={{ filter: "url(#sketch)" }}
           />
+          {/* Arrowhead — two short strokes fanning out */}
           <path
-            d="M 4 5 C 11 12, 29 17, 39 35"
+            d="M 52 16 L 64 24 L 55 32"
             stroke="#c0392b"
-            strokeWidth="1"
-            strokeLinecap="round"
-            fill="none"
-            opacity="0.3"
-          />
-          {/* Arrowhead */}
-          <path
-            d="M 28 36 L 39 36 L 36 44"
-            stroke="#c0392b"
-            strokeWidth="2.2"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
             fill="none"
