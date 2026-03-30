@@ -59,53 +59,7 @@ function AdVideoCard({ poster, src, label, spend, sales, roas }: {
   }, []);
 
   return (
-    <div className="flex-shrink-0 relative" style={{ width: 220, paddingTop: 96 }}>
-      {/* Sketch annotation */}
-      <div
-        className="absolute left-1 top-0 select-none pointer-events-none"
-        style={{ transform: "rotate(-3deg)", transformOrigin: "left top" }}
-      >
-        <div style={{
-          fontFamily: "'Segoe UI', system-ui, sans-serif",
-          fontStyle: "italic",
-          fontWeight: 700,
-          fontSize: 13,
-          lineHeight: 1.45,
-          color: "#c0392b",
-          textShadow: "0 0 0 transparent",
-          letterSpacing: "-0.01em",
-        }}>
-          <div>Spend: <span style={{ fontWeight: 900 }}>{spend}</span></div>
-          <div>Sales: <span style={{ fontWeight: 900, color: "#16a34a" }}>{sales}</span></div>
-          <div style={{ fontSize: 11, color: "#7c3aed", fontWeight: 800 }}>ROAS {roas} 🔥</div>
-        </div>
-        {/* Hand-drawn curved arrow — points downward into the video */}
-        <svg
-          width="36" height="44"
-          viewBox="0 0 36 44"
-          fill="none"
-          style={{ display: "block", marginTop: 2, marginLeft: 14 }}
-        >
-          {/* Gentle S-curve going down */}
-          <path
-            d="M 22 2 C 28 10, 10 22, 18 40"
-            stroke="#c0392b"
-            strokeWidth="2"
-            strokeLinecap="round"
-            fill="none"
-          />
-          {/* Arrowhead pointing down, tangent to curve end */}
-          <path
-            d="M 10 32 L 18 42 L 26 32"
-            stroke="#c0392b"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            fill="none"
-          />
-        </svg>
-      </div>
-
+    <div className="flex-shrink-0" style={{ width: 220 }}>
       {/* Video */}
       <div className="rounded-t-[28px] overflow-hidden shadow-xl">
         <video
@@ -119,6 +73,51 @@ function AdVideoCard({ poster, src, label, spend, sales, roas }: {
           className="w-full block h-auto"
           style={{ aspectRatio: "9/16" }}
         />
+      </div>
+
+      {/* Sketch annotation below */}
+      <div
+        className="select-none pointer-events-none pt-2 pl-2"
+        style={{ transform: "rotate(-2deg)", transformOrigin: "left top" }}
+      >
+        {/* Arrow pointing UP into the video */}
+        <svg
+          width="36" height="40"
+          viewBox="0 0 36 40"
+          fill="none"
+          style={{ display: "block", marginLeft: 16, marginBottom: 2 }}
+        >
+          {/* Gentle S-curve going upward */}
+          <path
+            d="M 14 38 C 8 28, 26 16, 18 2"
+            stroke="#c0392b"
+            strokeWidth="2"
+            strokeLinecap="round"
+            fill="none"
+          />
+          {/* Arrowhead pointing up */}
+          <path
+            d="M 10 10 L 18 0 L 26 10"
+            stroke="#c0392b"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+        </svg>
+        <div style={{
+          fontFamily: "'Segoe UI', system-ui, sans-serif",
+          fontStyle: "italic",
+          fontWeight: 700,
+          fontSize: 13,
+          lineHeight: 1.5,
+          color: "#c0392b",
+          letterSpacing: "-0.01em",
+        }}>
+          <div>Spend: <span style={{ fontWeight: 900 }}>{spend}</span></div>
+          <div>Sales: <span style={{ fontWeight: 900, color: "#16a34a" }}>{sales}</span></div>
+          <div style={{ fontSize: 11, color: "#7c3aed", fontWeight: 800 }}>ROAS {roas} 🔥</div>
+        </div>
       </div>
     </div>
   );
