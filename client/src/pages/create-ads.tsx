@@ -61,7 +61,7 @@ function AdVideoCard({ poster, src, label, spend, sales, roas }: {
   return (
     <div className="flex-shrink-0" style={{ width: 220 }}>
       {/* Video */}
-      <div className="rounded-t-[8px] overflow-hidden shadow-xl relative">
+      <div className="rounded-[8px] overflow-hidden shadow-xl relative">
         <video
           ref={videoRef}
           poster={poster}
