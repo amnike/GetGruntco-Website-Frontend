@@ -326,19 +326,145 @@ export default function CreateAds() {
         </div>
       </section>
 
-      {/* ── Dark CTA ──────────────────────────────────────────── */}
-      <section className="py-20 sm:py-28 px-4 sm:px-8 bg-[#111111]">
+      {/* ── Comparison Table ──────────────────────────────────── */}
+      <section className="py-20 px-4 sm:px-8" style={{ backgroundColor: "#111111" }}>
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-14">
+            <p className="text-orange-400 text-xs font-semibold uppercase tracking-widest mb-3">Why Grunt beats the alternatives</p>
+            <h2 className="font-bold text-3xl sm:text-4xl text-white leading-tight mb-4">
+              Most brands waste thousands<br className="hidden sm:block" /> before getting it right.
+            </h2>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              Creating a high-converting ad isn't just about visuals. It's about knowing the hook structure, the psychology, the proven formats — things that take agencies years to master and cost you a fortune.
+            </p>
+          </div>
+
+          {/* Table */}
+          <div className="overflow-x-auto rounded-2xl border border-white/10">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-white/10">
+                  <th className="text-left py-4 px-5 text-gray-500 font-medium w-[34%]"></th>
+                  <th className="py-4 px-5 text-center text-gray-400 font-semibold w-[22%]">
+                    <div className="text-xs uppercase tracking-wider mb-1 text-gray-500">Option 1</div>
+                    Production Agency
+                  </th>
+                  <th className="py-4 px-5 text-center text-gray-400 font-semibold w-[22%]">
+                    <div className="text-xs uppercase tracking-wider mb-1 text-gray-500">Option 2</div>
+                    DIY AI Tools
+                  </th>
+                  <th className="py-4 px-5 text-center w-[22%]" style={{ background: "rgba(247,115,42,0.12)" }}>
+                    <div className="text-xs uppercase tracking-wider mb-1 text-orange-400 font-bold">Best Choice</div>
+                    <span className="text-white font-bold">Grunt AI</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  {
+                    label: "Cost per campaign",
+                    agency: "$10,000–$50,000+",
+                    diy: "$50–$300/mo",
+                    grunt: "Included in plan",
+                    agencyBad: true,
+                    gruntGood: true,
+                  },
+                  {
+                    label: "Time to first ad",
+                    agency: "4–8 weeks",
+                    diy: "Days to weeks of trial & error",
+                    grunt: "Minutes",
+                    agencyBad: true,
+                    diyBad: true,
+                    gruntGood: true,
+                  },
+                  {
+                    label: "Ad strategy knowledge needed",
+                    agency: "None (but briefs take time)",
+                    diy: "A lot — hooks, structure, copy",
+                    grunt: "Zero — we handle it",
+                    diyBad: true,
+                    gruntGood: true,
+                  },
+                  {
+                    label: "Proven winning formats",
+                    agency: "Maybe",
+                    diy: "❌ You have to figure it out",
+                    grunt: "✅ Built-in",
+                    diyBad: true,
+                    gruntGood: true,
+                  },
+                  {
+                    label: "Hook + copy included",
+                    agency: "✅ But costs extra",
+                    diy: "❌ You write it yourself",
+                    grunt: "✅ Fully generated",
+                    agencyBad: true,
+                    diyBad: true,
+                    gruntGood: true,
+                  },
+                  {
+                    label: "Risk of wasting ad budget",
+                    agency: "High — no performance guarantee",
+                    diy: "Very high — learning curve is expensive",
+                    grunt: "Low — start with what works",
+                    agencyBad: true,
+                    diyBad: true,
+                    gruntGood: true,
+                  },
+                  {
+                    label: "Ready to launch",
+                    agency: "After revisions and approvals",
+                    diy: "After you figure everything out",
+                    grunt: "Right now",
+                    agencyBad: true,
+                    diyBad: true,
+                    gruntGood: true,
+                  },
+                ].map((row, i) => (
+                  <tr
+                    key={i}
+                    className="border-b border-white/5 last:border-0"
+                    style={{ background: i % 2 === 0 ? "rgba(255,255,255,0.02)" : "transparent" }}
+                  >
+                    <td className="py-4 px-5 text-gray-300 font-medium">{row.label}</td>
+                    <td className={`py-4 px-5 text-center text-sm ${row.agencyBad ? "text-red-400" : "text-gray-400"}`}>
+                      {row.agency}
+                    </td>
+                    <td className={`py-4 px-5 text-center text-sm ${row.diyBad ? "text-red-400" : "text-gray-400"}`}>
+                      {row.diy}
+                    </td>
+                    <td
+                      className="py-4 px-5 text-center text-sm font-semibold text-green-400"
+                      style={{ background: "rgba(247,115,42,0.07)" }}
+                    >
+                      {row.grunt}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="text-center text-gray-500 text-xs mt-6">
+            * Production agency estimates based on average US market rates for UGC + video ad production.
+          </p>
+        </div>
+      </section>
+
+      {/* ── CTA ───────────────────────────────────────────────── */}
+      <section className="py-20 sm:py-28 px-4 sm:px-8" style={{ backgroundColor: "#f8f6f1" }}>
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="font-bold text-4xl sm:text-5xl text-white leading-tight mb-4">
+          <h2 className="font-bold text-4xl sm:text-5xl text-gray-900 leading-tight mb-4">
             Your competitors are already<br />
-            <span className="text-orange-400">running winning ads.</span>
+            <span className="text-orange-500">running winning ads.</span>
           </h2>
-          <p className="text-gray-400 text-lg mb-10">
+          <p className="text-gray-500 text-lg mb-10">
             Get creatives that convert — built around your brand, ready to go live today.
           </p>
           <Button
             onClick={() => window.open("https://app.getgrunt.co/", "_blank")}
-            className="bg-white text-gray-900 hover:bg-gray-100 rounded-full px-10 py-3 text-base font-semibold"
+            className="bg-[#f7732a] hover:bg-[#e8621a] text-white rounded-full px-10 py-3 text-base font-semibold"
           >
             Create my ads now
             <ArrowRight className="ml-2 h-4 w-4" />
