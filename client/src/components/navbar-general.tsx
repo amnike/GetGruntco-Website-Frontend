@@ -19,6 +19,7 @@ const startBusinessItems: LeftItem[] = [
   { id: "sb-market-research", label: "Find Money Making Ideas", href: "/market-research", desc: "Find trending products with real margins before anyone else" },
   { id: "sb-build-app", label: "Build An App", href: "/build-an-app", desc: "Design a website + app for less than $99" },
   { id: "sb-logo-website", label: "Get Logo Or Website", href: "/get-logo-website", desc: "Generate your brand, logo, and website in seconds" },
+  { id: "sb-create-ads", label: "Create Winning Ads", href: "/create-ads", desc: "Get high-converting ad creatives ready to launch in minutes" },
 ];
 
 const startBusinessPanels: Record<string, PanelItem[]> = {
@@ -42,6 +43,10 @@ const startBusinessPanels: Record<string, PanelItem[]> = {
     { href: "/website-difference", label: "The Difference", desc: "Why Grunt beats Shopify and WooCommerce." },
     { href: "https://app.getgrunt.co/", label: "Get Started Free", desc: "No credit card required", external: true },
   ],
+  "sb-create-ads": [
+    { href: "/create-ads", label: "How It Works", desc: "See how Grunt builds winning ad creatives for your brand" },
+    { href: "https://app.getgrunt.co/", label: "Create My Ads Free", desc: "No experience needed — ready in minutes", external: true },
+  ],
 };
 
 const startBusinessPanelLabels: Record<string, string> = {
@@ -49,6 +54,7 @@ const startBusinessPanelLabels: Record<string, string> = {
   "sb-market-research": "Not sure what to sell?",
   "sb-build-app":       "Need a mobile app?",
   "sb-logo-website":    "Need a brand?",
+  "sb-create-ads":      "Ready to run ads?",
 };
 
 const growBusinessItems: LeftItem[] = [
@@ -57,6 +63,7 @@ const growBusinessItems: LeftItem[] = [
   { id: "gb-sales-assistant", label: "24/7 Sales Assistant", href: "/researcher", desc: "AI that talks to visitors and helps sell your product 24/7" },
   { id: "gb-whatsapp", label: "WhatsApp Sales", href: "/product/sales", desc: "Close deals and follow up on WhatsApp — automatically" },
   { id: "gb-stores", label: "For Physical Stores", href: "/researcher/enterprise", desc: "Deploy Grunt in your storefront to understand customers" },
+  { id: "gb-create-ads", label: "Create Winning Ads", href: "/create-ads", desc: "Get high-converting ad creatives ready to launch in minutes" },
 ];
 
 const growBusinessPanels: Record<string, PanelItem[]> = {
@@ -81,6 +88,10 @@ const growBusinessPanels: Record<string, PanelItem[]> = {
     { href: "/researcher/enterprise", label: "Enterprise Solution", desc: "Deploy Grunt in your storefront" },
     { href: "https://calendly.com/nick-getgrunt/schedule-demo", label: "Speak to an expert", desc: "Talk to our team about your retail needs", external: true },
   ],
+  "gb-create-ads": [
+    { href: "/create-ads", label: "How It Works", desc: "See how Grunt builds winning ad creatives for your brand" },
+    { href: "https://app.getgrunt.co/", label: "Create My Ads Free", desc: "No experience needed — ready in minutes", external: true },
+  ],
 };
 
 const growBusinessPanelLabels: Record<string, string> = {
@@ -89,6 +100,7 @@ const growBusinessPanelLabels: Record<string, string> = {
   "gb-sales-assistant": "Never miss a lead",
   "gb-whatsapp":        "Close more deals",
   "gb-stores":          "Have a physical store?",
+  "gb-create-ads":      "Ready to run ads?",
 };
 
 const useCasesItems: PanelItem[] = [
