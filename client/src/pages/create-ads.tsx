@@ -151,10 +151,12 @@ export default function CreateAds() {
           .ads-track:hover { animation-play-state: paused; }
         `}</style>
         <div className="overflow-hidden" style={{ height: 420 }}>
-          <div className="ads-track gap-4">
-            {[0, 1].flatMap((g) =>
+          <div className="ads-track">
+            {[0, 1, 2, 3, 4, 5].flatMap((g) =>
               AD_VIDEOS.map((v, i) => (
-                <AdVideoCard key={`${g}-${i}`} {...v} />
+                <div key={`${g}-${i}`} className="flex-shrink-0 mx-3">
+                  <AdVideoCard {...v} />
+                </div>
               ))
             )}
           </div>
