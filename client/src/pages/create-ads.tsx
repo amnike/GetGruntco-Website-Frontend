@@ -24,10 +24,10 @@ import dhgatePoster    from "@assets/DHGate_1774862895303.avif";
 import dhgateVideo     from "@assets/DHGate_1774862895305.mp4";
 
 const AD_VIDEOS = [
-  { poster: handCreamPoster, src: handCreamVideo,  label: "Skincare" },
-  { poster: glassesPoster,   src: glassesVideo,    label: "Eyewear" },
-  { poster: luggagePoster,   src: luggageVideo,    label: "Travel" },
-  { poster: dhgatePoster,    src: dhgateVideo,     label: "Marketplace" },
+  { poster: handCreamPoster, src: handCreamVideo,  label: "Skincare",    spend: "$210",  sales: "$6,840",  roas: "32.5x" },
+  { poster: glassesPoster,   src: glassesVideo,    label: "Eyewear",     spend: "$340",  sales: "$11,220", roas: "33x"   },
+  { poster: luggagePoster,   src: luggageVideo,    label: "Travel",      spend: "$480",  sales: "$18,600", roas: "38.7x" },
+  { poster: dhgatePoster,    src: dhgateVideo,     label: "Marketplace", spend: "$155",  sales: "$4,960",  roas: "32x"   },
 ];
 
 const HOME_BRANDS = [
@@ -41,7 +41,10 @@ const HOME_BRANDS = [
   { logo: appLogo7,      name: "Mellow Mushroom",  problem: "Low review count in new markets was killing Google rankings.",    result: "Automated post-visit messages doubled Google reviews in 30 days." },
 ];
 
-function AdVideoCard({ poster, src, label }: { poster: string; src: string; label: string }) {
+function AdVideoCard({ poster, src, label, spend, sales, roas }: {
+  poster: string; src: string; label: string;
+  spend: string; sales: string; roas: string;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -56,18 +59,76 @@ function AdVideoCard({ poster, src, label }: { poster: string; src: string; labe
   }, []);
 
   return (
-    <div className="flex-shrink-0 rounded-t-[28px] overflow-hidden shadow-xl" style={{ width: 220 }}>
-      <video
-        ref={videoRef}
-        poster={poster}
-        src={src}
-        muted
-        loop
-        playsInline
-        preload="none"
-        className="w-full block h-auto"
-        style={{ aspectRatio: "9/16" }}
-      />
+    <div className="flex-shrink-0 relative" style={{ width: 220, paddingTop: 96 }}>
+      {/* Sketch annotation */}
+      <div
+        className="absolute left-1 top-0 select-none pointer-events-none"
+        style={{ transform: "rotate(-3deg)", transformOrigin: "left top" }}
+      >
+        <div style={{
+          fontFamily: "'Segoe UI', system-ui, sans-serif",
+          fontStyle: "italic",
+          fontWeight: 700,
+          fontSize: 13,
+          lineHeight: 1.45,
+          color: "#c0392b",
+          textShadow: "0 0 0 transparent",
+          letterSpacing: "-0.01em",
+        }}>
+          <div>Spend: <span style={{ fontWeight: 900 }}>{spend}</span></div>
+          <div>Sales: <span style={{ fontWeight: 900, color: "#16a34a" }}>{sales}</span></div>
+          <div style={{ fontSize: 11, color: "#7c3aed", fontWeight: 800 }}>ROAS {roas} 🔥</div>
+        </div>
+        {/* Sketchy curved arrow SVG */}
+        <svg
+          width="58" height="44"
+          viewBox="0 0 58 44"
+          fill="none"
+          style={{ display: "block", marginTop: 2, marginLeft: 20 }}
+        >
+          <path
+            d="M 4 4 C 10 10, 28 16, 38 34"
+            stroke="#c0392b"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            fill="none"
+            strokeDasharray="none"
+            style={{ filter: "url(#sketch)" }}
+          />
+          <path
+            d="M 4 5 C 11 12, 29 17, 39 35"
+            stroke="#c0392b"
+            strokeWidth="1"
+            strokeLinecap="round"
+            fill="none"
+            opacity="0.3"
+          />
+          {/* Arrowhead */}
+          <path
+            d="M 28 36 L 39 36 L 36 44"
+            stroke="#c0392b"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+        </svg>
+      </div>
+
+      {/* Video */}
+      <div className="rounded-t-[28px] overflow-hidden shadow-xl">
+        <video
+          ref={videoRef}
+          poster={poster}
+          src={src}
+          muted
+          loop
+          playsInline
+          preload="none"
+          className="w-full block h-auto"
+          style={{ aspectRatio: "9/16" }}
+        />
+      </div>
     </div>
   );
 }
@@ -150,7 +211,7 @@ export default function CreateAds() {
           }
           .ads-track:hover { animation-play-state: paused; }
         `}</style>
-        <div className="overflow-hidden" style={{ height: 420 }}>
+        <div className="overflow-hidden" style={{ height: 530 }}>
           <div className="ads-track">
             {[0, 1, 2, 3, 4, 5].flatMap((g) =>
               AD_VIDEOS.map((v, i) => (
