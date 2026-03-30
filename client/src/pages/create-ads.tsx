@@ -79,24 +79,24 @@ function AdVideoCard({ poster, src, label, spend, sales, roas }: {
           <div>Sales: <span style={{ fontWeight: 900, color: "#16a34a" }}>{sales}</span></div>
           <div style={{ fontSize: 11, color: "#7c3aed", fontWeight: 800 }}>ROAS {roas} 🔥</div>
         </div>
-        {/* Hand-drawn curved arrow */}
+        {/* Hand-drawn curved arrow — points downward into the video */}
         <svg
-          width="72" height="38"
-          viewBox="0 0 72 38"
+          width="36" height="44"
+          viewBox="0 0 36 44"
           fill="none"
-          style={{ display: "block", marginTop: 4, marginLeft: 8 }}
+          style={{ display: "block", marginTop: 2, marginLeft: 14 }}
         >
-          {/* Smooth single-stroke curve */}
+          {/* Gentle S-curve going down */}
           <path
-            d="M 6 4 C 14 2, 44 6, 64 24"
+            d="M 22 2 C 28 10, 10 22, 18 40"
             stroke="#c0392b"
             strokeWidth="2"
             strokeLinecap="round"
             fill="none"
           />
-          {/* Arrowhead — lines tangent to curve end direction (vec ≈ 0.74, 0.67) */}
+          {/* Arrowhead pointing down, tangent to curve end */}
           <path
-            d="M 59 14 L 64 24 L 54 22"
+            d="M 10 32 L 18 42 L 26 32"
             stroke="#c0392b"
             strokeWidth="2"
             strokeLinecap="round"
