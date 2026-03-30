@@ -114,7 +114,7 @@ function AdVideoCard({ poster, src, label, spend, sales, roas }: {
           color: "#c0392b",
           letterSpacing: "-0.01em",
         }}>
-          <div>Spend: <span style={{ fontWeight: 900 }}>{spend}</span></div>
+          <div>Ad Spend: <span style={{ fontWeight: 900 }}>{spend}</span></div>
           <div>Sales: <span style={{ fontWeight: 900, color: "#16a34a" }}>{sales}</span></div>
           <div style={{ fontSize: 11, color: "#7c3aed", fontWeight: 800 }}>ROAS {roas} 🔥</div>
         </div>
