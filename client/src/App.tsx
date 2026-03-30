@@ -144,6 +144,7 @@ import GetLogoWebsite from "@/pages/get-logo-website";
 import Restaurants from "@/pages/restaurants";
 import Salons from "@/pages/salons";
 import GetSales from "@/pages/get-sales";
+import CreateAds from "@/pages/create-ads";
 
 function Router() {
   return (
@@ -158,6 +159,7 @@ function Router() {
       <Route path="/restaurants" component={Restaurants} />
       <Route path="/salons" component={Salons} />
       <Route path="/get-sales" component={GetSales} />
+      <Route path="/create-ads" component={CreateAds} />
       <Route path="/real-estate" component={RealEstate} />
       <Route path="/help-center" component={HelpCenter} />
       <Route path="/checkout" component={Checkout} />
