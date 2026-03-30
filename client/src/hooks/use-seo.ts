@@ -8,6 +8,7 @@ interface SEOProps {
   description: string;
   keywords?: string;
   path?: string;
+  ogImage?: string;
   jsonLd?: object | object[];
 }
 
@@ -46,9 +47,10 @@ function setJsonLd(data: object | object[]) {
   });
 }
 
-export function useSEO({ title, description, keywords, path, jsonLd }: SEOProps) {
+export function useSEO({ title, description, keywords, path, ogImage, jsonLd }: SEOProps) {
   useEffect(() => {
     const canonicalUrl = path ? `${BASE_URL}${path}` : BASE_URL;
+    const image = ogImage ? `${BASE_URL}${ogImage}` : DEFAULT_IMAGE;
 
     document.title = title;
 
@@ -60,13 +62,13 @@ export function useSEO({ title, description, keywords, path, jsonLd }: SEOProps)
     setMeta("og:description", description, true);
     setMeta("og:type", "website", true);
     setMeta("og:url", canonicalUrl, true);
-    setMeta("og:image", DEFAULT_IMAGE, true);
+    setMeta("og:image", image, true);
     setMeta("og:site_name", "Grunt", true);
 
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", title);
     setMeta("twitter:description", description);
-    setMeta("twitter:image", DEFAULT_IMAGE);
+    setMeta("twitter:image", image);
 
     setLink("canonical", canonicalUrl);
 

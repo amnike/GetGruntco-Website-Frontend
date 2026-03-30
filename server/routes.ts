@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import Stripe from "stripe";
+import { registerOgMiddleware } from "./og-meta";
 import { demoScenarios, leads, users, pricingPlans, insertLeadSchema, insertDemoScenarioSchema, insertJobApplicationSchema, type DemoScenario, type Lead } from "@shared/schema";
 import { z } from "zod";
 import { db } from "./db";
@@ -32,7 +33,8 @@ if (process.env.FACEBOOK_ACCESS_TOKEN && process.env.FACEBOOK_PIXEL_ID) {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  
+  registerOgMiddleware(app);
+
   // Get demo scenarios (inbound only - outbound uses live API)
   app.get("/api/demo-scenarios", async (req, res) => {
     try {

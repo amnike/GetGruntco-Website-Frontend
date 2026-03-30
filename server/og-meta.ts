@@ -1,0 +1,193 @@
+import fs from "fs";
+import path from "path";
+
+const BASE_URL = "https://getgrunt.co";
+const DEFAULT_IMAGE = `${BASE_URL}/website-preview.png`;
+
+interface PageMeta {
+  title: string;
+  description: string;
+  image?: string;
+}
+
+const PAGE_META: Record<string, PageMeta> = {
+  "/": {
+    title: "Grunt — AI Super App to Start & Grow Your Business",
+    description: "Market research, website builder, AI sales chat, WhatsApp automation, and mobile apps — all in one platform for $19.99/month.",
+  },
+  "/create-ads": {
+    title: "Get Winning Ads That Convert | Grunt",
+    description: "Get AI-generated video ads similar to top-performing brands. Proven hooks, copy, and formats — ready to launch in minutes.",
+  },
+  "/get-sales": {
+    title: "AI Sales Agent That Closes Deals 24/7 | Grunt",
+    description: "Never miss a lead again. Grunt's AI sales agent replies instantly on WhatsApp, qualifies leads, and books appointments — while you sleep.",
+  },
+  "/research": {
+    title: "AI Market Research in Minutes | Grunt",
+    description: "Stop guessing. Grunt researches your market, competitors, and customers in seconds — so you can build a business people actually want.",
+  },
+  "/market-research": {
+    title: "AI Market Research in Minutes | Grunt",
+    description: "Stop guessing. Grunt researches your market, competitors, and customers in seconds — so you can build a business people actually want.",
+  },
+  "/website-logo": {
+    title: "AI Logo & Website Builder | Grunt",
+    description: "Get a professional logo and website built by AI in minutes — no designer needed. Looks like it cost thousands, built for less.",
+  },
+  "/get-logo-website": {
+    title: "AI Logo & Website Builder | Grunt",
+    description: "Get a professional logo and website built by AI in minutes — no designer needed. Looks like it cost thousands, built for less.",
+  },
+  "/build-an-app": {
+    title: "Build a Mobile App Without Code | Grunt",
+    description: "Turn your business idea into a real mobile app — no coding required. Grunt builds your app in days, not months.",
+  },
+  "/build-app": {
+    title: "Build a Mobile App Without Code | Grunt",
+    description: "Turn your business idea into a real mobile app — no coding required. Grunt builds your app in days, not months.",
+  },
+  "/ecommerce": {
+    title: "WhatsApp Store Manager for E-Commerce | Grunt",
+    description: "Sell more on WhatsApp. Grunt's AI manages your store, answers questions, takes orders, and follows up — 24/7 on autopilot.",
+  },
+  "/studio": {
+    title: "AI Social Media Content Studio | Grunt",
+    description: "Never run out of content. Grunt creates scroll-stopping posts, captions, and videos for your brand — every single day.",
+  },
+  "/real-estate": {
+    title: "AI Sales Agent for Real Estate | Grunt",
+    description: "Follow up with every lead instantly. Grunt's AI qualifies buyers, books viewings, and keeps your pipeline full — automatically.",
+  },
+  "/conversions": {
+    title: "Turn Website Visitors Into Paying Customers | Grunt",
+    description: "Your website is getting traffic. Grunt's AI converts those visitors into leads and sales with intelligent chat — no human needed.",
+  },
+  "/dental": {
+    title: "AI Sales Agent for Dental Clinics | Grunt",
+    description: "Fill your appointment book automatically. Grunt's AI handles patient inquiries, bookings, and follow-ups for your dental clinic.",
+  },
+  "/restaurants": {
+    title: "AI Sales Agent for Restaurants | Grunt",
+    description: "More reservations, more orders. Grunt's AI handles WhatsApp inquiries, takes reservations, and promotes your daily specials — automatically.",
+  },
+  "/salons": {
+    title: "AI Booking Assistant for Salons | Grunt",
+    description: "Never miss a booking again. Grunt's AI handles appointment requests, reminders, and promotions for your salon — 24/7.",
+  },
+  "/coffee-shop": {
+    title: "AI Assistant for Coffee Shops | Grunt",
+    description: "Keep regulars coming back. Grunt's AI handles orders, loyalty, and promotions for your coffee shop — on WhatsApp.",
+  },
+  "/grow-business": {
+    title: "Grow Your Business with AI | Grunt",
+    description: "Grunt gives you the AI tools that big companies pay millions for — at a price that works for small businesses.",
+  },
+  "/start-business": {
+    title: "Start Your Business with AI | Grunt",
+    description: "From idea to launch in days. Grunt's AI helps you research, plan, and build a business that actually makes money.",
+  },
+  "/pricing": {
+    title: "Simple, Transparent Pricing | Grunt",
+    description: "One low monthly price. All the AI tools you need to start and grow your business. No hidden fees, no long contracts.",
+  },
+  "/for-agencies": {
+    title: "White-Label AI Platform for Agencies | Grunt",
+    description: "Resell Grunt's AI tools under your own brand. Set your own pricing and keep 100% of the margin.",
+  },
+};
+
+function injectOgTags(html: string, meta: PageMeta, url: string): string {
+  const image = meta.image || DEFAULT_IMAGE;
+  const canonicalUrl = `${BASE_URL}${url}`;
+
+  return html
+    .replace(
+      /(<meta\s+name="description"\s+content=")[^"]*(")/,
+      `$1${escapeHtml(meta.description)}$2`
+    )
+    .replace(
+      /(<meta\s+property="og:title"\s+content=")[^"]*(")/,
+      `$1${escapeHtml(meta.title)}$2`
+    )
+    .replace(
+      /(<meta\s+property="og:description"\s+content=")[^"]*(")/,
+      `$1${escapeHtml(meta.description)}$2`
+    )
+    .replace(
+      /(<meta\s+property="og:url"\s+content=")[^"]*(")/,
+      `$1${escapeHtml(canonicalUrl)}$2`
+    )
+    .replace(
+      /(<meta\s+property="og:image"\s+content=")[^"]*(")/,
+      `$1${escapeHtml(image)}$2`
+    )
+    .replace(
+      /(<meta\s+name="twitter:title"\s+content=")[^"]*(")/,
+      `$1${escapeHtml(meta.title)}$2`
+    )
+    .replace(
+      /(<meta\s+name="twitter:description"\s+content=")[^"]*(")/,
+      `$1${escapeHtml(meta.description)}$2`
+    )
+    .replace(
+      /(<meta\s+name="twitter:image"\s+content=")[^"]*(")/,
+      `$1${escapeHtml(image)}$2`
+    )
+    .replace(
+      /(<link\s+rel="canonical"\s+href=")[^"]*(")/,
+      `$1${escapeHtml(canonicalUrl)}$2`
+    )
+    .replace(
+      /(<title>)[^<]*(<\/title>)/,
+      `$1${escapeHtml(meta.title)}$2`
+    );
+}
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function getTemplatePath(): string {
+  const isProd = process.env.NODE_ENV === "production";
+  if (isProd) {
+    return path.resolve(import.meta.dirname, "public", "index.html");
+  }
+  return path.resolve(import.meta.dirname, "..", "client", "index.html");
+}
+
+const BOT_UA = /whatsapp|facebookexternalhit|twitterbot|linkedinbot|slackbot|telegrambot|discordbot|googlebot|bingbot|yandexbot|applebot|duckduckbot|sogou|baiduspider|rogerbot|semrushbot|ahrefsbot/i;
+
+function isBot(userAgent: string): boolean {
+  return BOT_UA.test(userAgent);
+}
+
+export function servePageWithOg(pagePath: string): (req: any, res: any, next: any) => void {
+  return (req, res, next) => {
+    const ua = req.headers["user-agent"] || "";
+    if (!isBot(ua)) return next();
+
+    const meta = PAGE_META[pagePath];
+    if (!meta) return next();
+
+    try {
+      const templatePath = getTemplatePath();
+      if (!fs.existsSync(templatePath)) return next();
+      const html = fs.readFileSync(templatePath, "utf-8");
+      const injected = injectOgTags(html, meta, pagePath);
+      res.status(200).set({ "Content-Type": "text/html" }).end(injected);
+    } catch {
+      next();
+    }
+  };
+}
+
+export function registerOgMiddleware(app: any) {
+  for (const pagePath of Object.keys(PAGE_META)) {
+    app.get(pagePath, servePageWithOg(pagePath));
+  }
+}
