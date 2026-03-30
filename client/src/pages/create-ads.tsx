@@ -22,12 +22,21 @@ import luggagePoster   from "@assets/luggage_1774862874628.avif";
 import luggageVideo    from "@assets/luggage_1774862874630.mp4";
 import dhgatePoster    from "@assets/DHGate_1774862895303.avif";
 import dhgateVideo     from "@assets/DHGate_1774862895305.mp4";
+import denimPoster     from "@assets/denim_1774877071372.avif";
+import denimVideo      from "@assets/denim_1774877071373.mp4";
+import newDropPoster   from "@assets/NEW_DROP_1774877071373.avif";
+import newDropVideo    from "@assets/NEW_DROP_1774877071374.mp4";
+import pillsPoster     from "@assets/pills_1774877071374.avif";
+import pillsVideo      from "@assets/pills_1774877071374.mp4";
 
 const AD_VIDEOS = [
   { poster: handCreamPoster, src: handCreamVideo,  label: "Skincare",    spend: "$210",  sales: "$6,840",  roas: "32.5x" },
   { poster: glassesPoster,   src: glassesVideo,    label: "Eyewear",     spend: "$340",  sales: "$11,220", roas: "33x"   },
   { poster: luggagePoster,   src: luggageVideo,    label: "Travel",      spend: "$480",  sales: "$18,600", roas: "38.7x" },
   { poster: dhgatePoster,    src: dhgateVideo,     label: "Marketplace", spend: "$155",  sales: "$4,960",  roas: "32x"   },
+  { poster: denimPoster,     src: denimVideo,      label: "Fashion",     spend: "$290",  sales: "$9,570",  roas: "33x"   },
+  { poster: newDropPoster,   src: newDropVideo,    label: "New Drop",    spend: "$195",  sales: "$7,410",  roas: "38x"   },
+  { poster: pillsPoster,     src: pillsVideo,      label: "Wellness",    spend: "$175",  sales: "$5,950",  roas: "34x"   },
 ];
 
 const HOME_BRANDS = [
