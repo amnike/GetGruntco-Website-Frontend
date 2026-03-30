@@ -86,7 +86,7 @@ function AdVideoCard({ poster, src, label, spend, sales, roas }: {
           fill="none"
           style={{ display: "block", marginTop: 4, marginLeft: 8 }}
         >
-          {/* Smooth single-stroke curve from text bottom-left → right toward video */}
+          {/* Smooth single-stroke curve */}
           <path
             d="M 6 4 C 14 2, 44 6, 64 24"
             stroke="#c0392b"
@@ -94,9 +94,9 @@ function AdVideoCard({ poster, src, label, spend, sales, roas }: {
             strokeLinecap="round"
             fill="none"
           />
-          {/* Arrowhead — two short strokes fanning out */}
+          {/* Arrowhead — lines tangent to curve end direction (vec ≈ 0.74, 0.67) */}
           <path
-            d="M 52 16 L 64 24 L 55 32"
+            d="M 59 14 L 64 24 L 54 22"
             stroke="#c0392b"
             strokeWidth="2"
             strokeLinecap="round"
