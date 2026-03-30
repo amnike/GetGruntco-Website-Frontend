@@ -84,8 +84,14 @@ const PAGE_META: Record<string, PageMeta> = {
     description: "Never miss a booking again. Grunt's AI handles appointment requests, reminders, and promotions for your salon — 24/7.",
   },
   "/coffee-shop": {
-    title: "AI Assistant for Coffee Shops | Grunt",
-    description: "Keep regulars coming back. Grunt's AI handles orders, loyalty, and promotions for your coffee shop — on WhatsApp.",
+    title: "Your Cafe Needs an App | Grunt",
+    description: "Cafes with their own app earn over $500k in extra revenue from mobile orders alone. Grunt builds yours in under 90 minutes.",
+    image: `${BASE_URL}/og-coffee-shop.png`,
+  },
+  "/ar/coffee-shop": {
+    title: "مطعمك يحتاج تطبيق | Grunt",
+    description: "المطاعم التي لديها تطبيق خاص بها تحقق أكثر من 500,000 دولار إيرادات إضافية من الطلبات عبر الموبايل.",
+    image: `${BASE_URL}/og-ar-coffee-shop.png`,
   },
   "/grow-business": {
     title: "Grow Your Business with AI | Grunt",
@@ -96,8 +102,9 @@ const PAGE_META: Record<string, PageMeta> = {
     description: "From idea to launch in days. Grunt's AI helps you research, plan, and build a business that actually makes money.",
   },
   "/pricing": {
-    title: "Simple, Transparent Pricing | Grunt",
-    description: "One low monthly price. All the AI tools you need to start and grow your business. No hidden fees, no long contracts.",
+    title: "Simple Pricing. No Surprises | Grunt",
+    description: "Start free, upgrade when you're ready. Only pay for what your business actually needs. Free, Pro, and Max plans available.",
+    image: `${BASE_URL}/og-pricing.png`,
   },
   "/for-agencies": {
     title: "White-Label AI Platform for Agencies | Grunt",
