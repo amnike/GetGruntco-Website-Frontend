@@ -364,9 +364,10 @@ export default function CreateAds() {
                   {
                     label: "Cost per campaign",
                     agency: "$10,000–$50,000+",
-                    diy: "$50–$300/mo",
-                    grunt: "Included in plan",
+                    diy: "$1,000s Getting It Right",
+                    grunt: "Affordable Packages",
                     agencyBad: true,
+                    diyBad: true,
                     gruntGood: true,
                   },
                   {
@@ -399,6 +400,15 @@ export default function CreateAds() {
                     agency: "✅ But costs extra",
                     diy: "❌ You write it yourself",
                     grunt: "✅ Fully generated",
+                    agencyBad: true,
+                    diyBad: true,
+                    gruntGood: true,
+                  },
+                  {
+                    label: "Looks real to viewers?",
+                    agency: "Yes, but costs a fortune",
+                    diy: "❌ Obviously AI-generated",
+                    grunt: "✅ Real-looking UGC style",
                     agencyBad: true,
                     diyBad: true,
                     gruntGood: true,
