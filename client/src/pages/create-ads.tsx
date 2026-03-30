@@ -61,7 +61,7 @@ function AdVideoCard({ poster, src, label, spend, sales, roas }: {
   return (
     <div className="flex-shrink-0" style={{ width: 220 }}>
       {/* Video */}
-      <div className="rounded-t-[8px] overflow-hidden shadow-xl">
+      <div className="rounded-t-[8px] overflow-hidden shadow-xl relative">
         <video
           ref={videoRef}
           poster={poster}
@@ -73,6 +73,19 @@ function AdVideoCard({ poster, src, label, spend, sales, roas }: {
           className="w-full block h-auto"
           style={{ aspectRatio: "9/16" }}
         />
+        {/* AI Generated badge */}
+        <div
+          className="absolute top-2 left-2 px-2 py-0.5 rounded text-white select-none"
+          style={{
+            fontSize: 9,
+            fontWeight: 700,
+            letterSpacing: "0.08em",
+            background: "rgba(90, 80, 160, 0.82)",
+            backdropFilter: "blur(4px)",
+          }}
+        >
+          AI GENERATED
+        </div>
       </div>
 
       {/* Sketch annotation below */}
