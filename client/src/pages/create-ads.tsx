@@ -30,13 +30,13 @@ import pillsPoster     from "@assets/pills_1774877071374.avif";
 import pillsVideo      from "@assets/pills_1774877071374.mp4";
 
 const AD_VIDEOS = [
-  { poster: handCreamPoster, src: handCreamVideo,  label: "Skincare",    spend: "$4,200",   sales: "$37,800",   roas: "9x"  },
-  { poster: glassesPoster,   src: glassesVideo,    label: "Eyewear",     spend: "$340",     sales: "$3,740",    roas: "11x" },
-  { poster: luggagePoster,   src: luggageVideo,    label: "Travel",      spend: "$18,500",  sales: "$222,000",  roas: "12x" },
-  { poster: dhgatePoster,    src: dhgateVideo,     label: "Marketplace", spend: "$1,200",   sales: "$8,400",    roas: "7x"  },
-  { poster: denimPoster,     src: denimVideo,      label: "Fashion",     spend: "$6,800",   sales: "$61,200",   roas: "9x"  },
-  { poster: newDropPoster,   src: newDropVideo,    label: "New Drop",    spend: "$195",     sales: "$2,925",    roas: "15x" },
-  { poster: pillsPoster,     src: pillsVideo,      label: "Wellness",    spend: "$3,100",   sales: "$24,800",   roas: "8x"  },
+  { poster: handCreamPoster, src: handCreamVideo,  label: "Skincare",    spend: "$4,200",   sales: "$21,000",  roas: "5x" },
+  { poster: glassesPoster,   src: glassesVideo,    label: "Eyewear",     spend: "$340",     sales: "$2,040",   roas: "6x" },
+  { poster: luggagePoster,   src: luggageVideo,    label: "Travel",      spend: "$18,500",  sales: "$74,000",  roas: "4x" },
+  { poster: dhgatePoster,    src: dhgateVideo,     label: "Marketplace", spend: "$1,200",   sales: "$3,600",   roas: "3x" },
+  { poster: denimPoster,     src: denimVideo,      label: "Fashion",     spend: "$6,800",   sales: "$40,800",  roas: "6x" },
+  { poster: newDropPoster,   src: newDropVideo,    label: "New Drop",    spend: "$195",     sales: "$1,365",   roas: "7x" },
+  { poster: pillsPoster,     src: pillsVideo,      label: "Wellness",    spend: "$3,100",   sales: "$12,400",  roas: "4x" },
 ];
 
 const HOME_BRANDS = [
