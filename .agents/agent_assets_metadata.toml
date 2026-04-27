@@ -36,3 +36,75 @@ id = "_M-VB8G29BR31eb5Ha3pS"
 uri = "file://attached_assets/stock_images/factory_floor_2.jpg"
 type = "image"
 title = "manufacturing factory production line machinery"
+
+[[outputs]]
+id = "wGQCYi3p_BT48AJjELC-R"
+uri = "file://attached_assets/stock_images/control_room_1.jpg"
+type = "image"
+title = "industrial control room operators monitoring screens power plant"
+
+[[outputs]]
+id = "sUwIJbNomAAKx51mqZNt2"
+uri = "file://attached_assets/stock_images/control_room_2.jpg"
+type = "image"
+title = "industrial control room operators monitoring screens power plant"
+
+[[outputs]]
+id = "2D4qNkLj6UjgY2nrYUGSN"
+uri = "file://attached_assets/stock_images/control_room_3.jpg"
+type = "image"
+title = "industrial control room operators monitoring screens power plant"
+
+[[outputs]]
+id = "9w59KM4NoSZW34bPrOWkB"
+uri = "file://attached_assets/stock_images/refinery_1.jpg"
+type = "image"
+title = "oil refinery petrochemical plant pipes towers industrial complex"
+
+[[outputs]]
+id = "9tt3uZa9uImHr5-oo3_2G"
+uri = "file://attached_assets/stock_images/refinery_2.jpg"
+type = "image"
+title = "oil refinery petrochemical plant pipes towers industrial complex"
+
+[[outputs]]
+id = "pGZsQVJ7P1jMTgQMi3ZMh"
+uri = "file://attached_assets/stock_images/refinery_3.jpg"
+type = "image"
+title = "oil refinery petrochemical plant pipes towers industrial complex"
+
+[[outputs]]
+id = "_Bi9Ew7OfEXTvBaavzDoX"
+uri = "file://attached_assets/stock_images/steel_mill_1.jpg"
+type = "image"
+title = "steel mill heavy industry molten metal pouring foundry"
+
+[[outputs]]
+id = "K68eF2RLoKKUIa-IGHIZb"
+uri = "file://attached_assets/stock_images/steel_mill_2.jpg"
+type = "image"
+title = "steel mill heavy industry molten metal pouring foundry"
+
+[[outputs]]
+id = "VikmbIbeEH8YrDt1Rqp69"
+uri = "file://attached_assets/stock_images/steel_mill_3.jpg"
+type = "image"
+title = "steel mill heavy industry molten metal pouring foundry"
+
+[[outputs]]
+id = "ZqP7nlHpHD2gba_H4jGDf"
+uri = "file://attached_assets/stock_images/industrial_pipes_1.jpg"
+type = "image"
+title = "heavy industrial pipework refinery infrastructure pipeline plant"
+
+[[outputs]]
+id = "Thwul-brJZ2ZIJsVyzPpT"
+uri = "file://attached_assets/stock_images/industrial_pipes_2.jpg"
+type = "image"
+title = "heavy industrial pipework refinery infrastructure pipeline plant"
+
+[[outputs]]
+id = "iV8JmS0wDlONGKm5kFbOb"
+uri = "file://attached_assets/stock_images/industrial_pipes_3.jpg"
+type = "image"
+title = "heavy industrial pipework refinery infrastructure pipeline plant"

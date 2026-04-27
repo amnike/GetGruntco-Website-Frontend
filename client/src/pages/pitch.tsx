@@ -8,10 +8,9 @@ import logoOdoo   from "@assets/image_1777252292012.png";
 import logoOracle from "@assets/image_1777252303648.png";
 import logoSage   from "@assets/image_1777252323960.png";
 import logoEpicor from "@assets/image_1777252348931.png";
-import imgWelder       from "@assets/stock_images/welder_sparks_1.jpg";
-import imgFactoryFloor from "@assets/stock_images/factory_floor_1.jpg";
-import imgEngineer     from "@assets/stock_images/engineer_tablet.jpg";
-import imgWarehouse    from "@assets/stock_images/warehouse_inventory.jpg";
+import imgRefinery   from "@assets/stock_images/refinery_2.jpg";
+import imgSteelMill  from "@assets/stock_images/steel_mill_3.jpg";
+import imgControlRoom from "@assets/stock_images/control_room_1.jpg";
 
 const ERP_LOGOS = [
   { src: logoSap,    name: "SAP" },
@@ -152,8 +151,8 @@ export default function Pitch() {
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
           <div className="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] md:aspect-auto md:h-[440px]">
             <img
-              src={imgWelder}
-              alt="Welder working on a metal fabrication with sparks flying"
+              src={imgRefinery}
+              alt="Petrochemical refinery towers and process infrastructure under blue sky"
               className="w-full h-full object-cover"
               draggable={false}
             />
@@ -205,8 +204,8 @@ export default function Pitch() {
           </div>
           <div className="md:order-2 rounded-3xl overflow-hidden shadow-xl aspect-[4/3] md:aspect-auto md:h-[480px]">
             <img
-              src={imgFactoryFloor}
-              alt="Manufacturing factory floor with production line machinery"
+              src={imgSteelMill}
+              alt="Steel mill blast furnace and heavy industrial pipework"
               className="w-full h-full object-cover"
               draggable={false}
             />
@@ -288,8 +287,8 @@ export default function Pitch() {
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
           <div className="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] md:aspect-auto md:h-[460px]">
             <img
-              src={imgEngineer}
-              alt="Industrial engineer holding a tablet inspecting equipment on the plant floor"
+              src={imgControlRoom}
+              alt="Industrial plant control room with operator consoles and instrumentation panels"
               className="w-full h-full object-cover"
               draggable={false}
             />
