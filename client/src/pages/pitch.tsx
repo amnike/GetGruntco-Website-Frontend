@@ -13,6 +13,7 @@ import imgSteelMill  from "@assets/stock_images/steel_mill_3.jpg";
 import imgControlRoom from "@assets/stock_images/control_room_1.jpg";
 import imgFeatureIntake from "@assets/emailsent_1777292640733.png";
 import imgFeatureClarify from "@assets/requesting_1777292699459.png";
+import imgFeatureFollowUp from "@assets/response_1777292733085.png";
 
 const ERP_LOGOS = [
   { src: logoSap,    name: "SAP" },
@@ -361,6 +362,46 @@ export default function Pitch() {
                 <span>Auto-escalates via Teams or WhatsApp if the requester hasn't replied.</span>
               </li>
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Feature 03: Requester engagement (text LEFT, phone image RIGHT) ── */}
+      <section className="bg-white py-20 md:py-24 px-6 sm:px-8" style={{ borderTop: "1px solid #e5e7eb" }}>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
+          <div className="md:order-1">
+            <p className="text-[11px] text-orange-500 uppercase tracking-widest font-semibold mb-4">FEATURE 03 — REQUESTER ENGAGEMENT</p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+              Reaches the requester
+              <span className="block text-orange-500">on the channel they actually use.</span>
+            </h2>
+            <p className="text-lg text-gray-600 leading-relaxed mb-6">
+              Once approved, the clarification goes out as a plain-language conversation — not a portal link, not a form. Grunt confirms its interpretation back to the requester before relaying the answer to Planning, so nothing is misread on the way through.
+            </p>
+            <ul className="space-y-3 text-base text-gray-700">
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                <span>Sends through WhatsApp, Teams, Slack, or email — wherever the requester replies.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                <span>Conversational interaction — no forms, no logins, no new apps to install.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                <span>Confirms its interpretation back before relaying the decision downstream.</span>
+              </li>
+            </ul>
+          </div>
+          <div className="md:order-2 flex justify-center">
+            <div className="rounded-[2.25rem] overflow-hidden shadow-2xl border-[10px] border-gray-900 bg-gray-900 max-w-[280px]">
+              <img
+                src={imgFeatureFollowUp}
+                alt="WhatsApp conversation between Grunt and the maintenance shift lead clarifying whether all 18 brackets are needed at once or if the first 4 can be handed over early"
+                className="w-full h-auto block"
+                draggable={false}
+              />
+            </div>
           </div>
         </div>
       </section>
