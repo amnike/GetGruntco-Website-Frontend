@@ -439,12 +439,12 @@ export default function EditorialRhythm() {
       {/* Navbar Placeholder (Not imported per instructions, just simple header if needed, but instructions say DO NOT import Navbar, so I will skip or create a basic inline one) */}
       <header className="p-6 sm:px-8 flex justify-between items-center absolute top-0 w-full">
         <div className="font-serif text-2xl font-bold tracking-tight text-gray-900">Grunt.</div>
-        <Button 
+        <button 
           onClick={() => window.location.href = 'https://app.getgrunt.co/sign-up'}
           className="bg-gray-900 text-white rounded-full px-5 py-2 text-sm font-medium hover:bg-gray-800 transition-colors hidden sm:block"
         >
           Get Started
-        </Button>
+        </button>
       </header>
 
       {/* Hero Section */}
