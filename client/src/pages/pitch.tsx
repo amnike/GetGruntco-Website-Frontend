@@ -1,7 +1,8 @@
 import { useSEO } from "@/hooks/use-seo";
 import { NavbarPitch } from "@/components/navbar-pitch";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Clock, DollarSign, TrendingUp, Mail, Phone, Globe, Cpu, ClipboardCheck, Boxes, Wrench, MessageSquare, FileText, ShieldCheck } from "lucide-react";
+import { ArrowRight, Mail, Phone, Globe, Cpu, ClipboardCheck, Boxes, Wrench, MessageSquare, FileText } from "lucide-react";
+import demoVideo from "@assets/WhatsApp_Video_2026-04-22_at_3.28.31_PM_1777251520621.mp4";
 
 const ORANGE_UNDERLINE = (
   <svg
@@ -30,32 +31,25 @@ const ORANGE_UNDERLINE = (
 );
 
 const STAKEHOLDERS = [
-  { icon: ClipboardCheck, label: "Planning Teams", desc: "Builds work order packages from a single request — in seconds." },
-  { icon: FileText,       label: "Document Control", desc: "Bird's-eye view of every package, every approval, every status." },
-  { icon: Boxes,          label: "Inventory",        desc: "Auto-checks stock the moment a package is built. Flags shortages early." },
-  { icon: Wrench,         label: "Engineering & Production", desc: "Routine approvals automated. Engineers focus on work that matters." },
+  { icon: ClipboardCheck, label: "Planning",        desc: "Builds the work order package from a single request — in seconds, not days." },
+  { icon: FileText,       label: "Document Control", desc: "Bird's-eye view of every package, every approval, every status — in one place." },
+  { icon: Boxes,          label: "Inventory",        desc: "Checks stock the moment a package is built. Flags shortages before execution starts." },
+  { icon: Wrench,         label: "Engineering & Production", desc: "Routine approvals run on autopilot. Engineers stop stamping and get back to engineering." },
 ];
 
 const HOW_IT_WORKS = [
-  { n: "01", title: "Listens for new work order requests",    desc: "Detects requests across email, Slack, Teams, and WhatsApp the moment they arrive." },
-  { n: "02", title: "Reads and understands each request",     desc: "Trained on hundreds of real work orders — knows exactly what to look for." },
-  { n: "03", title: "Requests missing information instantly", desc: "Reaches out on the team's preferred channel — no chasing, no delays." },
-  { n: "04", title: "Builds the full package in seconds",     desc: "Accurately compiles approvals, signatures, and supporting docs end-to-end." },
-  { n: "05", title: "Routes to engineering for approval",     desc: "Routine approvals can be fully automated. Exceptions go to the right person." },
-  { n: "06", title: "Checks inventory and flags shortages",   desc: "Alerts the team of missing stock before execution starts — not after." },
-];
-
-const FUNDING_USE = [
-  "Sales efforts in Saudi Arabia",
-  "Training & onboarding for new partners",
-  "Building new products to upsell",
-  "Customer support & enhancements",
+  { n: "01", title: "Listens for new requests",         desc: "Picks up work order requests the moment they land in email, Slack, Teams, or WhatsApp." },
+  { n: "02", title: "Reads and understands them",       desc: "Trained on real industrial work orders — knows exactly what a complete package looks like." },
+  { n: "03", title: "Asks for what's missing",          desc: "Reaches out to the right person on the channel they already use. No chasing, no follow-ups from your team." },
+  { n: "04", title: "Builds the full package",          desc: "Compiles approvals, signatures, and supporting docs end-to-end. Accurate. In seconds." },
+  { n: "05", title: "Routes to the right approver",     desc: "Routine approvals can run automatically. Exceptions go straight to the person who needs to see them." },
+  { n: "06", title: "Checks inventory before execution", desc: "Verifies stock the moment the package is ready. Your team finds out about shortages before the floor does." },
 ];
 
 export default function Pitch() {
   useSEO({
     title: "Grunt — Agentic Work Orders for Industries",
-    description: "Streamlining productivity and boosting profitability for industries. Grunt's agentic co-worker manages work orders end-to-end — saving teams 60+ hours per week.",
+    description: "An agentic co-worker that manages work orders end-to-end — so your planning, document control, inventory, and engineering teams stop waiting on paper and get back to building.",
     path: "/",
   });
 
@@ -64,15 +58,12 @@ export default function Pitch() {
       <NavbarPitch />
 
       {/* ── Hero ──────────────────────────────────────────────── */}
-      <section className="pt-32 pb-20 px-6 sm:px-8">
+      <section className="pt-32 pb-0 px-6 sm:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          {/* Badge */}
           <div className="flex items-center justify-center mb-6">
             <div className="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-1.5 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-semibold text-gray-700">LIVE</span>
-              <span className="text-gray-300">·</span>
-              <span className="text-xs text-gray-500">4 manufacturing leaders · $260K in active contracts</span>
+              <span className="text-xs font-semibold text-gray-700">For Industrial Operations</span>
             </div>
           </div>
 
@@ -85,7 +76,7 @@ export default function Pitch() {
           </h1>
 
           <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Streamlining productivity and boosting profitability for the industries that build the world.
+            An AI co-worker that handles work order packages from request to approval — so your planning, engineering, and inventory teams stop waiting on paper and get back to building.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-14">
@@ -95,26 +86,47 @@ export default function Pitch() {
               className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
               data-track="pitch-talk-cta"
             >
-              Let's Talk
+              Book a Demo
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
             <span className="text-sm text-gray-500">or call <span className="font-semibold text-gray-900">+1 416 904 7796</span></span>
           </div>
+        </div>
 
-          {/* Stat strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
-            {[
-              { stat: "$70B", label: "lost annually to manual processes" },
-              { stat: "60hrs", label: "saved per team per week" },
-              { stat: "$10M", label: "annual recovery for partners" },
-              { stat: "$25B", label: "deployed yearly to replace legacy software" },
-            ].map((s, i) => (
-              <div key={i} className="bg-white border border-gray-200 rounded-2xl px-4 py-5">
-                <div className="text-2xl md:text-3xl font-bold text-gray-900">{s.stat}</div>
-                <div className="text-[11px] uppercase tracking-wider text-gray-500 mt-1 leading-tight">{s.label}</div>
+        {/* Demo video — software window mockup rising from bottom */}
+        <div className="max-w-4xl mx-auto relative" style={{ height: '500px' }}>
+          <div className="rounded-t-2xl shadow-[0_8px_60px_rgba(0,0,0,0.15)] border border-gray-200 bg-white overflow-hidden">
+            {/* Window chrome */}
+            <div className="px-4 py-3 flex items-center gap-3 border-b border-gray-100 bg-white">
+              <div className="flex gap-1.5 flex-shrink-0">
+                <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
+                <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
+                <div className="w-3 h-3 rounded-full bg-[#28c840]" />
               </div>
-            ))}
+              <div className="flex-1 flex justify-center">
+                <div className="bg-gray-100 rounded-md px-3 py-1 text-[11px] text-gray-500 font-medium max-w-xs truncate">
+                  app.getgrunt.co — Work Order Co-Worker
+                </div>
+              </div>
+              <span className="w-12 flex-shrink-0" />
+            </div>
+            {/* Video */}
+            <div className="bg-black" style={{ height: 440 }}>
+              <video
+                src={demoVideo}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                className="w-full h-full object-cover"
+              />
+            </div>
           </div>
+          <div
+            className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
+            style={{ background: "linear-gradient(to top, #f8f6f1 10%, transparent)" }}
+          />
         </div>
       </section>
 
@@ -123,17 +135,24 @@ export default function Pitch() {
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-4">THE PROBLEM</p>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-            Most manufacturing delays start in the
-            <span className="text-orange-500"> work order workflow.</span>
+            Your floor is waiting on a
+            <span className="text-orange-500"> piece of paper.</span>
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-12 leading-relaxed">
-            Execution teams wait days for paper-based packages, signatures, and stamps from document control, quality, engineering, inventory, and production — before work can even start.
+            Every day, your execution teams sit idle waiting for stamps, signatures, and approvals to move between document control, quality, engineering, inventory, and production — before a single tool gets picked up.
           </p>
-          <div className="bg-gray-50 border border-gray-200 rounded-2xl p-6 md:p-8 max-w-2xl mx-auto">
-            <div className="text-5xl md:text-6xl font-bold text-gray-900 mb-2">50+</div>
-            <p className="text-sm md:text-base text-gray-600">
-              Even a small factory processes <span className="font-semibold text-gray-900">50+ work order packages every single day</span> — each requiring multiple manual approvals.
-            </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
+            {[
+              { title: "Requests pile up",   desc: "Work order requests sit in inboxes and chat threads — incomplete, unread, untouched." },
+              { title: "Approvals stall",    desc: "Engineers and document controllers spend their day stamping packages instead of doing real work." },
+              { title: "Execution slips",    desc: "By the time the package is ready, the inventory is missing, the team is on another job, and the day is gone." },
+            ].map((p, i) => (
+              <div key={i} className="bg-gray-50 border border-gray-200 rounded-2xl p-5">
+                <h3 className="font-bold text-gray-900 mb-2">{p.title}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">{p.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -148,7 +167,7 @@ export default function Pitch() {
               <span className="block text-orange-500">gets it done.</span>
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              Grunt manages and approves work orders end-to-end — replacing the manual handoffs across every team involved.
+              Grunt sits inside your existing tools and runs work orders end-to-end — so every team gets time back for the work they were actually hired to do.
             </p>
           </div>
 
@@ -164,13 +183,6 @@ export default function Pitch() {
                 </div>
               </div>
             ))}
-          </div>
-
-          <div className="mt-10 flex justify-center">
-            <div className="inline-flex items-center gap-3 bg-white border border-gray-200 rounded-full px-5 py-2.5 shadow-sm">
-              <Cpu className="w-4 h-4 text-gray-500" />
-              <span className="text-sm text-gray-700">Runs on any device, in the cloud — alongside existing systems via APIs and computer-use.</span>
-            </div>
           </div>
         </div>
       </section>
@@ -214,119 +226,63 @@ export default function Pitch() {
         </div>
       </section>
 
-      {/* ── Traction & Impact ─────────────────────────────────── */}
+      {/* ── Works With What You Already Have ──────────────────── */}
       <section className="py-20 px-6 sm:px-8" style={{ backgroundColor: "#f8f6f1" }}>
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-14">
-            <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-4">WHERE WE ARE</p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-              Live, deployed, and
-              <span className="text-orange-500"> generating real results.</span>
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              Pilot projects underway with 4 Canadian manufacturing leaders — multi-year contracts worth over <span className="font-semibold text-gray-900">$260,000</span> at full rollout.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
-            <div className="bg-gray-900 text-white rounded-2xl p-8">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
-                  <Clock className="w-5 h-5 text-amber-300" />
-                </div>
-                <p className="text-xs uppercase tracking-widest text-white/60 font-semibold">Time Saved</p>
-              </div>
-              <div className="text-5xl font-bold mb-2">60 hrs<span className="text-2xl text-white/60">/week</span></div>
-              <p className="text-sm text-white/70 leading-relaxed">
-                Industrial teams using Grunt save 60 hours per week on average — eliminated from manual approvals and chasing.
-              </p>
-            </div>
-            <div className="bg-emerald-500 text-white rounded-2xl p-8">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
-                  <DollarSign className="w-5 h-5 text-white" />
-                </div>
-                <p className="text-xs uppercase tracking-widest text-white/80 font-semibold">Annual Earnings Recovered</p>
-              </div>
-              <div className="text-5xl font-bold mb-2">$10M<span className="text-2xl text-white/70">/yr</span></div>
-              <p className="text-sm text-white/90 leading-relaxed">
-                Partners expect to recover $10 million annually through faster execution and improved planning accuracy.
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6">
-            <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-orange-50 flex items-center justify-center">
-              <TrendingUp className="w-7 h-7 text-orange-500" />
+        <div className="max-w-4xl mx-auto">
+          <div className="bg-white border border-gray-200 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
+            <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-orange-50 flex items-center justify-center">
+              <Cpu className="w-8 h-8 text-orange-500" />
             </div>
             <div className="flex-1 text-center md:text-left">
-              <p className="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-1">MARKET SIZE</p>
-              <p className="text-base md:text-lg text-gray-700 leading-relaxed">
-                We're not building a flashy consumer app. We're building for an industry that already deploys
-                <span className="font-bold text-gray-900"> $25 billion annually </span>
-                to replace outdated software. <span className="text-orange-500 font-semibold">This is our wedge into it.</span>
+              <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-3">Built for the way you already work</p>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3 leading-tight">
+                Works with your existing systems.
+              </h2>
+              <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                Grunt connects through APIs and computer-use technology — no rip-and-replace, no migration project. Or use Grunt ERP for a more affordable end-to-end solution.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── The Ask ───────────────────────────────────────────── */}
-      <section className="bg-white py-20 px-6 sm:px-8" style={{ borderTop: "1px solid #e5e7eb", borderBottom: "1px solid #e5e7eb" }}>
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-4">OUR REQUEST</p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-              Seeking
-              <span className="text-orange-500"> $200K seed </span>
-              to expand into Saudi Arabia.
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              Our product is built and ready. We're targeting <span className="font-semibold text-gray-900">10 mid-sized industrial companies in Saudi Arabia by the end of 2026</span>.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-10 max-w-2xl mx-auto">
-            {FUNDING_USE.map((item, i) => (
-              <div key={i} className="bg-gray-50 border border-gray-200 rounded-xl px-5 py-4 flex items-center gap-3">
-                <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0" />
-                <span className="text-sm font-medium text-gray-800">{item}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-center max-w-2xl mx-auto">
-            <ShieldCheck className="w-6 h-6 text-amber-600 mx-auto mb-2" />
-            <p className="text-sm md:text-base text-gray-800 leading-relaxed">
-              <span className="font-semibold">More importantly</span> — we're looking for partners with access to industries.
-            </p>
           </div>
         </div>
       </section>
 
       {/* ── Contact CTA ───────────────────────────────────────── */}
-      <section className="py-24 px-6 sm:px-8" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-24 px-6 sm:px-8 bg-white" style={{ borderTop: "1px solid #e5e7eb" }}>
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-            We'd love to
+            See it run on
             <span className="block relative text-orange-500 pb-4">
-              talk.
+              your work orders.
               {ORANGE_UNDERLINE}
             </span>
           </h2>
+          <p className="text-lg text-gray-600 mb-10 max-w-xl mx-auto leading-relaxed">
+            Book a 20-minute walkthrough. We'll show you Grunt running on a real package — start to finish.
+          </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12 max-w-2xl mx-auto">
-            <a href="tel:+14169047796" className="bg-white border border-gray-200 rounded-2xl p-5 hover:border-orange-300 transition-colors group">
+          <div className="flex justify-center mb-12">
+            <Button
+              size="lg"
+              onClick={() => window.location.href = "mailto:nick@getgrunt.co"}
+              className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8"
+            >
+              Book a Demo
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
+            <a href="tel:+14169047796" className="bg-gray-50 border border-gray-200 rounded-2xl p-5 hover:border-orange-300 transition-colors group">
               <Phone className="w-5 h-5 text-orange-500 mx-auto mb-2 group-hover:scale-110 transition-transform" />
               <p className="text-[11px] uppercase tracking-widest text-gray-400 font-semibold mb-1">Call</p>
               <p className="text-sm font-semibold text-gray-900">+1 416 904 7796</p>
             </a>
-            <a href="mailto:nick@getgrunt.co" className="bg-white border border-gray-200 rounded-2xl p-5 hover:border-orange-300 transition-colors group">
+            <a href="mailto:nick@getgrunt.co" className="bg-gray-50 border border-gray-200 rounded-2xl p-5 hover:border-orange-300 transition-colors group">
               <Mail className="w-5 h-5 text-orange-500 mx-auto mb-2 group-hover:scale-110 transition-transform" />
               <p className="text-[11px] uppercase tracking-widest text-gray-400 font-semibold mb-1">Email</p>
               <p className="text-sm font-semibold text-gray-900">nick@getgrunt.co</p>
             </a>
-            <div className="bg-white border border-gray-200 rounded-2xl p-5">
+            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5">
               <Globe className="w-5 h-5 text-orange-500 mx-auto mb-2" />
               <p className="text-[11px] uppercase tracking-widest text-gray-400 font-semibold mb-1">Web</p>
               <p className="text-sm font-semibold text-gray-900">getgrunt.co</p>
@@ -335,7 +291,7 @@ export default function Pitch() {
         </div>
       </section>
 
-      <footer className="bg-white border-t border-gray-200 py-8 px-6 sm:px-8">
+      <footer className="bg-[#f8f6f1] border-t border-gray-200 py-8 px-6 sm:px-8">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
           <p>© {new Date().getFullYear()} Grunt. All rights reserved.</p>
           <p>Agentic Work Orders for Industries</p>
