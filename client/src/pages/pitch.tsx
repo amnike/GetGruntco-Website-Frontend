@@ -3,6 +3,19 @@ import { NavbarPitch } from "@/components/navbar-pitch";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Mail, Phone, Globe, Cpu, ClipboardCheck, Boxes, Wrench, MessageSquare, FileText } from "lucide-react";
 import demoVideo from "@assets/WhatsApp_Video_2026-04-22_at_3.28.31_PM_1777251520621.mp4";
+import logoSap    from "@assets/image_1777252235903.png";
+import logoOdoo   from "@assets/image_1777252292012.png";
+import logoOracle from "@assets/image_1777252303648.png";
+import logoSage   from "@assets/image_1777252323960.png";
+import logoEpicor from "@assets/image_1777252348931.png";
+
+const ERP_LOGOS = [
+  { src: logoSap,    name: "SAP" },
+  { src: logoOracle, name: "Oracle" },
+  { src: logoOdoo,   name: "Odoo" },
+  { src: logoSage,   name: "Sage" },
+  { src: logoEpicor, name: "Epicor" },
+];
 
 const ORANGE_UNDERLINE = (
   <svg
@@ -228,19 +241,39 @@ export default function Pitch() {
 
       {/* ── Works With What You Already Have ──────────────────── */}
       <section className="py-20 px-6 sm:px-8" style={{ backgroundColor: "#f8f6f1" }}>
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-white border border-gray-200 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
-            <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-orange-50 flex items-center justify-center">
-              <Cpu className="w-8 h-8 text-orange-500" />
+        <div className="max-w-5xl mx-auto">
+          <div className="bg-white border border-gray-200 rounded-3xl p-8 md:p-12">
+            <div className="flex flex-col md:flex-row items-center gap-8 mb-10">
+              <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-orange-50 flex items-center justify-center">
+                <Cpu className="w-8 h-8 text-orange-500" />
+              </div>
+              <div className="flex-1 text-center md:text-left">
+                <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-3">Built for the way you already work</p>
+                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3 leading-tight">
+                  Works with your existing systems.
+                </h2>
+                <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+                  Grunt connects through APIs and computer-use technology — no rip-and-replace, no migration project. Or use Grunt ERP for a more affordable end-to-end solution.
+                </p>
+              </div>
             </div>
-            <div className="flex-1 text-center md:text-left">
-              <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-3">Built for the way you already work</p>
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3 leading-tight">
-                Works with your existing systems.
-              </h2>
-              <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                Grunt connects through APIs and computer-use technology — no rip-and-replace, no migration project. Or use Grunt ERP for a more affordable end-to-end solution.
+
+            {/* ERP logo strip */}
+            <div className="border-t border-gray-100 pt-8">
+              <p className="text-[11px] text-gray-400 text-center uppercase tracking-widest font-semibold mb-6">
+                Plays nicely with the ERPs your team already uses
               </p>
+              <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 md:gap-x-14">
+                {ERP_LOGOS.map(({ src, name }) => (
+                  <img
+                    key={name}
+                    src={src}
+                    alt={name}
+                    className="h-7 md:h-8 w-auto object-contain opacity-60 hover:opacity-100 transition-opacity grayscale hover:grayscale-0"
+                    draggable={false}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
