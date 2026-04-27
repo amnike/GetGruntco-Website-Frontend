@@ -28,6 +28,8 @@ function ScrollToTop() {
   
   return null;
 }
+// ── PITCH MODE (temporary) ── REVERT: delete this import + the Pitch route below, then uncomment the original `<Route path="/" component={Ecommerce} />` line
+import Pitch from "@/pages/pitch";
 import Landing from "@/pages/landing";
 import LandingV2 from "@/pages/landing-v2";
 import RealEstate from "@/pages/real-estate";
@@ -149,7 +151,9 @@ import CreateAds from "@/pages/create-ads";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Ecommerce} />
+      {/* ── PITCH MODE: original line below is benched, remove `Pitch` route + restore Ecommerce route to revert ── */}
+      <Route path="/" component={Pitch} />
+      {/* <Route path="/" component={Ecommerce} /> */}
       <Route path="/optimize-conversions" component={Version2} />
       <Route path="/stop-losing-sales" component={Version2} />
       <Route path="/version2" component={Version2} />
