@@ -301,20 +301,20 @@ export default function Pitch() {
               <span className="block text-orange-500">work order intake channels.</span>
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-6">
-              Grunt connects directly to the inboxes and channels your maintenance and operations teams already use. The moment a request lands — by email, Slack, Teams, or WhatsApp — Grunt detects it, parses the contents, and begins compiling the work order package.
+              Connects to the inboxes and channels your teams already use. Detects requests the moment they land.
             </p>
             <ul className="space-y-3 text-base text-gray-700">
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>No new portal for your requesters to learn or adopt.</span>
+                <span>Email, Slack, Teams, or WhatsApp.</span>
               </li>
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>No standard request format to enforce upstream.</span>
+                <span>No new portal. No new format.</span>
               </li>
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>Inbox monitoring runs 24/7 — across shifts, weekends, and turnarounds.</span>
+                <span>Monitored 24/7 — shifts, weekends, turnarounds.</span>
               </li>
             </ul>
           </div>
@@ -347,20 +347,20 @@ export default function Pitch() {
               <span className="block text-orange-500">without involving your team.</span>
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-6">
-              When an incoming request is missing scope, sequencing, or release decisions, Grunt drafts a precise clarification question, routes it to the requester on the channel they already use, and waits for the response — keeping your planners and engineers out of the back-and-forth.
+              Spots missing scope or sequencing. Drafts the question. Your team approves before it sends.
             </p>
             <ul className="space-y-3 text-base text-gray-700">
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>Detects missing scope, materials, routing, or release sequencing.</span>
+                <span>Flags missing scope, materials, or sequencing.</span>
               </li>
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>Drafts the clarification question — your team approves before it sends.</span>
+                <span>Human approval before any outbound message.</span>
               </li>
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>Auto-escalates via Teams or WhatsApp if the requester hasn't replied.</span>
+                <span>Auto-escalates if the requester goes quiet.</span>
               </li>
             </ul>
           </div>
@@ -377,20 +377,20 @@ export default function Pitch() {
               <span className="block text-orange-500">on the channel they actually use.</span>
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-6">
-              Once approved, the clarification goes out as a plain-language conversation — not a portal link, not a form. Grunt confirms its interpretation back to the requester before relaying the answer to Planning, so nothing is misread on the way through.
+              A plain-language conversation. No portal, no form. Grunt confirms what it heard before relaying.
             </p>
             <ul className="space-y-3 text-base text-gray-700">
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>Sends through WhatsApp, Teams, Slack, or email — wherever the requester replies.</span>
+                <span>WhatsApp, Teams, Slack, or email.</span>
               </li>
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>Conversational interaction — no forms, no logins, no new apps to install.</span>
+                <span>No new app to install or log into.</span>
               </li>
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>Confirms its interpretation back before relaying the decision downstream.</span>
+                <span>Confirms intent before sending downstream.</span>
               </li>
             </ul>
           </div>
@@ -425,20 +425,20 @@ export default function Pitch() {
               <span className="block text-orange-500">in seconds, not hours.</span>
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-6">
-              Once the data is gathered, Grunt populates the ERP fields, attaches the right drawings and BOM, drafts the operations route, and assembles the full package — work that typically consumes a planner's morning, completed in seconds and ready for engineering review.
+              ERP fields populated. Drawings and BOM attached. Operations route drafted. Ready for engineering review.
             </p>
             <ul className="space-y-3 text-base text-gray-700">
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>Populates ERP header fields — planner group, work center, asset, dates, priority.</span>
+                <span>Header fields, dates, asset, priority.</span>
               </li>
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>Attaches the correct drawing revision, BOM, and supporting planning inputs.</span>
+                <span>Correct drawing revision and BOM attached.</span>
               </li>
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>Drafts the first-pass operations route — ready for engineering validation.</span>
+                <span>First-pass operations route drafted.</span>
               </li>
             </ul>
           </div>
