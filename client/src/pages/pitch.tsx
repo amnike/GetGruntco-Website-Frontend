@@ -8,9 +8,9 @@ import logoOdoo   from "@assets/image_1777252292012.png";
 import logoOracle from "@assets/image_1777252303648.png";
 import logoSage   from "@assets/image_1777252323960.png";
 import logoEpicor from "@assets/image_1777252348931.png";
-import imgRefinery   from "@assets/stock_images/refinery_2.jpg";
-import imgSteelMill  from "@assets/stock_images/steel_mill_3.jpg";
-import imgControlRoom from "@assets/stock_images/control_room_1.jpg";
+import imgIndustryLine from "@assets/image_(1)_1777292993082.png";
+import imgIndustryFloor from "@assets/image_(2)_1777292990543.png";
+import imgIndustryTeam from "@assets/image_1777292996318.png";
 import imgFeatureIntake from "@assets/emailsent_1777292640733.png";
 import imgFeatureClarify from "@assets/requesting_1777292699459.png";
 import imgFeatureFollowUp from "@assets/response_1777292733085.png";
@@ -155,8 +155,8 @@ export default function Pitch() {
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
           <div className="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] md:aspect-auto md:h-[440px]">
             <img
-              src={imgRefinery}
-              alt="Petrochemical refinery towers and process infrastructure under blue sky"
+              src={imgIndustryLine}
+              alt="Industrial packaging line with multiple operators in safety vests inspecting product on a conveyor"
               className="w-full h-full object-cover"
               draggable={false}
             />
@@ -208,8 +208,8 @@ export default function Pitch() {
           </div>
           <div className="md:order-2 rounded-3xl overflow-hidden shadow-xl aspect-[4/3] md:aspect-auto md:h-[480px]">
             <img
-              src={imgSteelMill}
-              alt="Steel mill blast furnace and heavy industrial pipework"
+              src={imgIndustryFloor}
+              alt="Warehouse operations worker in hard hat and safety vest reviewing a laptop with paperwork on the desk"
               className="w-full h-full object-cover"
               draggable={false}
             />
@@ -450,8 +450,8 @@ export default function Pitch() {
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
           <div className="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] md:aspect-auto md:h-[460px]">
             <img
-              src={imgControlRoom}
-              alt="Industrial plant control room with operator consoles and instrumentation panels"
+              src={imgIndustryTeam}
+              alt="Two industrial engineers in hard hats and safety vests collaborating at a machine with a laptop"
               className="w-full h-full object-cover"
               draggable={false}
             />
