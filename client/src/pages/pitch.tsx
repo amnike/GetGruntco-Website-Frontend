@@ -11,6 +11,7 @@ import logoEpicor from "@assets/image_1777252348931.png";
 import imgRefinery   from "@assets/stock_images/refinery_2.jpg";
 import imgSteelMill  from "@assets/stock_images/steel_mill_3.jpg";
 import imgControlRoom from "@assets/stock_images/control_room_1.jpg";
+import imgFeatureIntake from "@assets/emailsent_1777292640733.png";
 
 const ERP_LOGOS = [
   { src: logoSap,    name: "SAP" },
@@ -278,6 +279,49 @@ export default function Pitch() {
             <span className="inline-flex items-center gap-1.5 bg-gray-50 border border-gray-200 rounded-full px-3 py-1.5">
               <MessageSquare className="w-3.5 h-3.5" /> WhatsApp
             </span>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════
+           FEATURES — side-by-side product detail sections.
+           Pattern: alternate text/image sides between features.
+         ══════════════════════════════════════════════════════════ */}
+
+      {/* ── Feature 01: Live intake monitoring (image RIGHT, text LEFT) ── */}
+      <section className="bg-white py-20 md:py-24 px-6 sm:px-8" style={{ borderTop: "1px solid #e5e7eb" }}>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
+          <div className="md:order-1">
+            <p className="text-[11px] text-orange-500 uppercase tracking-widest font-semibold mb-4">FEATURE 01 — INTAKE</p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+              Continuous monitoring of your
+              <span className="block text-orange-500">work order intake channels.</span>
+            </h2>
+            <p className="text-lg text-gray-600 leading-relaxed mb-6">
+              Grunt connects directly to the inboxes and channels your maintenance and operations teams already use. The moment a request lands — by email, Slack, Teams, or WhatsApp — Grunt detects it, parses the contents, and begins compiling the work order package.
+            </p>
+            <ul className="space-y-3 text-base text-gray-700">
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                <span>No new portal for your requesters to learn or adopt.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                <span>No standard request format to enforce upstream.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                <span>Inbox monitoring runs 24/7 — across shifts, weekends, and turnarounds.</span>
+              </li>
+            </ul>
+          </div>
+          <div className="md:order-2 rounded-2xl overflow-hidden shadow-2xl border border-gray-200 bg-gray-100">
+            <img
+              src={imgFeatureIntake}
+              alt="Grunt agent panel showing 'Waiting for intake' status while a maintenance work order request email arrives in the connected inbox"
+              className="w-full h-auto block"
+              draggable={false}
+            />
           </div>
         </div>
       </section>
