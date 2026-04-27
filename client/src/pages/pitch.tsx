@@ -48,25 +48,25 @@ const ORANGE_UNDERLINE = (
 );
 
 const STAKEHOLDERS = [
-  { icon: ClipboardCheck, label: "Planning",        desc: "Builds the work order package from a single request — in seconds, not days." },
-  { icon: FileText,       label: "Document Control", desc: "Bird's-eye view of every package, every approval, every status — in one place." },
-  { icon: Boxes,          label: "Inventory",        desc: "Checks stock the moment a package is built. Flags shortages before execution starts." },
-  { icon: Wrench,         label: "Engineering & Production", desc: "Routine approvals run on autopilot. Engineers stop stamping and get back to engineering." },
+  { icon: ClipboardCheck, label: "Planning",        desc: "Generates complete, approval-ready work order packages from a single intake request." },
+  { icon: FileText,       label: "Document Control", desc: "Centralized visibility into every package, approval status, and revision across the organization." },
+  { icon: Boxes,          label: "Inventory",        desc: "Validates material and parts availability at package build — flagging shortages before execution." },
+  { icon: Wrench,         label: "Engineering & Production", desc: "Routes routine approvals automatically per policy. Engineers retain full control over exceptions and high-criticality items." },
 ];
 
 const HOW_IT_WORKS = [
-  { n: "01", title: "Listens for new requests",         desc: "Picks up work order requests the moment they land in email, Slack, Teams, or WhatsApp." },
-  { n: "02", title: "Reads and understands them",       desc: "Trained on real industrial work orders — knows exactly what a complete package looks like." },
-  { n: "03", title: "Asks for what's missing",          desc: "Reaches out to the right person on the channel they already use. No chasing, no follow-ups from your team." },
-  { n: "04", title: "Builds the full package",          desc: "Compiles approvals, signatures, and supporting docs end-to-end. Accurate. In seconds." },
-  { n: "05", title: "Routes to the right approver",     desc: "Routine approvals can run automatically. Exceptions go straight to the person who needs to see them." },
-  { n: "06", title: "Checks inventory before execution", desc: "Verifies stock the moment the package is ready. Your team finds out about shortages before the floor does." },
+  { n: "01", title: "Detects new requests",            desc: "Captures incoming work order requests across email, Slack, Teams, and WhatsApp — no portal change required." },
+  { n: "02", title: "Parses and validates",            desc: "Trained on industrial work order standards. Identifies missing scope, materials, routing, and reference documentation." },
+  { n: "03", title: "Resolves missing information",    desc: "Engages the request originator on their existing channel to gather missing inputs — without involving your operations team." },
+  { n: "04", title: "Compiles the package",            desc: "Generates the complete work order package, including supporting documentation, approvals routing, and references." },
+  { n: "05", title: "Routes for approval",             desc: "Executes routine approvals per defined policy. Escalates exceptions and high-criticality items to the appropriate role." },
+  { n: "06", title: "Validates inventory",             desc: "Confirms material and parts availability before package release — surfacing shortages prior to crew mobilization." },
 ];
 
 export default function Pitch() {
   useSEO({
     title: "Grunt — Agentic Work Orders for Industries",
-    description: "An agentic co-worker that manages work orders end-to-end — so your planning, document control, inventory, and engineering teams stop waiting on paper and get back to building.",
+    description: "An agentic system for industrial work order operations — automating intake, validation, approval routing, and inventory checks across planning, document control, engineering, and production.",
     path: "/",
   });
 
@@ -93,7 +93,7 @@ export default function Pitch() {
           </h1>
 
           <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-            An AI co-worker that handles work order packages from request to approval — so your planning, engineering, and inventory teams stop waiting on paper and get back to building.
+            An agentic system that processes work order packages end-to-end — request, validation, approval, and inventory check — across planning, document control, engineering, and production.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-14">
@@ -159,16 +159,16 @@ export default function Pitch() {
             />
           </div>
           <div>
-            <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-4">For the world that builds the world</p>
+            <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-4">PURPOSE-BUILT FOR INDUSTRY</p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-              Built for the people who
-              <span className="block text-orange-500">actually make things.</span>
+              Designed for industrial
+              <span className="block text-orange-500">work order operations.</span>
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-6">
-              Manufacturing. Energy. Heavy industry. The teams who keep the world running shouldn't be stuck shuffling paperwork between desks.
+              Manufacturing, energy, EPC, and MRO environments — operations where work order throughput directly determines plant output and asset uptime.
             </p>
             <p className="text-base text-gray-500 leading-relaxed">
-              Grunt is purpose-built for industrial operations — trained on real work orders, designed to live inside the tools your teams already use.
+              Grunt is trained on industrial work order standards and integrates with the systems your operations team already runs.
             </p>
           </div>
         </div>
@@ -180,18 +180,18 @@ export default function Pitch() {
           <div className="md:order-1">
             <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-4">THE PROBLEM</p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-              Your floor is waiting on a
-              <span className="text-orange-500"> piece of paper.</span>
+              Manual approval cycles are the
+              <span className="text-orange-500"> primary source of execution delay.</span>
             </h2>
             <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-              Every day, execution teams sit idle waiting for stamps, signatures, and approvals to move between document control, quality, engineering, inventory, and production — before a single tool gets picked up.
+              In most industrial environments, the constraint isn't the work front — it's the approval workflow upstream of it. Packages move between planning, document control, quality, engineering, and inventory through email, paper, and signatures. Crews stand by while documentation circulates.
             </p>
 
             <div className="space-y-4">
               {[
-                { title: "Requests pile up",   desc: "Work order requests sit in inboxes and chat threads — incomplete, unread, untouched." },
-                { title: "Approvals stall",    desc: "Engineers and document controllers spend their day stamping packages instead of doing real work." },
-                { title: "Execution slips",    desc: "By the time the package is ready, the inventory is missing, the team is on another job, and the day is gone." },
+                { title: "Incomplete requests",   desc: "Work order requests arrive missing scope, materials, or routing — triggering rework before planning starts." },
+                { title: "Approval cycle time",    desc: "Engineers and document controllers spend a meaningful share of their week on routine approvals that add review time, not technical value." },
+                { title: "Execution delay",    desc: "Inventory shortages, stale data, and missing approvals surface only after a crew is mobilized — driving avoidable downtime." },
               ].map((p, i) => (
                 <div key={i} className="flex gap-3">
                   <div className="flex-shrink-0 w-1.5 rounded-full bg-orange-500" />
@@ -220,11 +220,11 @@ export default function Pitch() {
           <div className="text-center mb-14">
             <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-4">THE SOLUTION</p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-              An agentic co-worker that
-              <span className="block text-orange-500">gets it done.</span>
+              Work order automation,
+              <span className="block text-orange-500">end-to-end.</span>
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              Grunt sits inside your existing tools and runs work orders end-to-end — so every team gets time back for the work they were actually hired to do.
+              Grunt operates inside your existing systems and runs the full work order workflow — from intake through approval — across every team in the chain.
             </p>
           </div>
 
@@ -250,8 +250,8 @@ export default function Pitch() {
           <div className="text-center mb-14">
             <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-4">HOW IT WORKS</p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-              From request to approved package
-              <span className="block text-orange-500">in seconds.</span>
+              From intake to approved package —
+              <span className="block text-orange-500">measured in seconds.</span>
             </h2>
           </div>
 
@@ -266,7 +266,7 @@ export default function Pitch() {
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-xs text-gray-500">
-            <span className="uppercase tracking-widest font-semibold text-gray-400">Listens across</span>
+            <span className="uppercase tracking-widest font-semibold text-gray-400">Operates across</span>
             <span className="inline-flex items-center gap-1.5 bg-gray-50 border border-gray-200 rounded-full px-3 py-1.5">
               <Mail className="w-3.5 h-3.5" /> Email
             </span>
@@ -295,26 +295,26 @@ export default function Pitch() {
             />
           </div>
           <div>
-            <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-4">What changes for your team</p>
+            <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-4">OPERATIONAL IMPACT</p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-              Engineers stop stamping.
-              <span className="block text-orange-500">Crews stop waiting.</span>
+              Reduce cycle time.
+              <span className="block text-orange-500">Recover engineering capacity.</span>
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed mb-8">
-              Your planners, document controllers, and engineers get back the hours they used to lose to admin. Crews show up to packages that are already approved, with inventory already confirmed.
+              Planning, document control, and engineering teams recover the hours previously absorbed by routine review. Crews receive packages that are complete, approved, and inventory-validated — reducing standby time at the work front.
             </p>
             <ul className="space-y-3 text-base text-gray-700">
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>Packages built and routed in seconds, not days.</span>
+                <span>Package preparation cycle time reduced from days to seconds.</span>
               </li>
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>Missing info chased automatically — without your team lifting a finger.</span>
+                <span>Missing-information follow-up handled by the system, not your operations team.</span>
               </li>
               <li className="flex gap-3">
                 <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span>Inventory shortages caught before they become floor delays.</span>
+                <span>Inventory shortages identified at package build — not at the tool crib.</span>
               </li>
             </ul>
           </div>
@@ -330,12 +330,12 @@ export default function Pitch() {
                 <Cpu className="w-8 h-8 text-orange-500" />
               </div>
               <div className="flex-1 text-center md:text-left">
-                <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-3">Built for the way you already work</p>
+                <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-3">DEPLOYMENT</p>
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3 leading-tight">
-                  Works with your existing systems.
+                  Integrates with your existing systems.
                 </h2>
                 <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-                  Grunt connects through APIs and computer-use technology — no rip-and-replace, no migration project. Or use Grunt ERP for a more affordable end-to-end solution.
+                  Grunt connects via APIs and computer-use technology — deployable alongside your current ERP, CMMS, and document control platforms with no migration project. Grunt ERP is available as an integrated alternative for lighter-weight environments.
                 </p>
               </div>
             </div>
@@ -343,7 +343,7 @@ export default function Pitch() {
             {/* ERP logo strip */}
             <div className="border-t border-gray-100 pt-8">
               <p className="text-[11px] text-gray-400 text-center uppercase tracking-widest font-semibold mb-6">
-                Plays nicely with the ERPs your team already uses
+                Deployed alongside the ERPs your operations team already runs
               </p>
               <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 md:gap-x-14">
                 {ERP_LOGOS.map(({ src, name }) => (
@@ -365,14 +365,14 @@ export default function Pitch() {
       <section className="py-24 px-6 sm:px-8 bg-white" style={{ borderTop: "1px solid #e5e7eb" }}>
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-            See it run on
+            Run a walkthrough on
             <span className="block relative text-orange-500 pb-4">
               your work orders.
               {ORANGE_UNDERLINE}
             </span>
           </h2>
           <p className="text-lg text-gray-600 mb-10 max-w-xl mx-auto leading-relaxed">
-            Book a 20-minute walkthrough. We'll show you Grunt running on a real package — start to finish.
+            Schedule a 20-minute working session. We'll process a representative work order from your environment — intake through approval.
           </p>
 
           <div className="flex justify-center mb-12">
