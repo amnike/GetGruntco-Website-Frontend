@@ -8,6 +8,10 @@ import logoOdoo   from "@assets/image_1777252292012.png";
 import logoOracle from "@assets/image_1777252303648.png";
 import logoSage   from "@assets/image_1777252323960.png";
 import logoEpicor from "@assets/image_1777252348931.png";
+import imgWelder       from "@assets/stock_images/welder_sparks_1.jpg";
+import imgFactoryFloor from "@assets/stock_images/factory_floor_1.jpg";
+import imgEngineer     from "@assets/stock_images/engineer_tablet.jpg";
+import imgWarehouse    from "@assets/stock_images/warehouse_inventory.jpg";
 
 const ERP_LOGOS = [
   { src: logoSap,    name: "SAP" },
@@ -143,29 +147,69 @@ export default function Pitch() {
         </div>
       </section>
 
-      {/* ── The Problem ───────────────────────────────────────── */}
-      <section className="bg-white py-20 px-6 sm:px-8" style={{ borderTop: "1px solid #e5e7eb", borderBottom: "1px solid #e5e7eb" }}>
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-4">THE PROBLEM</p>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-            Your floor is waiting on a
-            <span className="text-orange-500"> piece of paper.</span>
-          </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-12 leading-relaxed">
-            Every day, your execution teams sit idle waiting for stamps, signatures, and approvals to move between document control, quality, engineering, inventory, and production — before a single tool gets picked up.
-          </p>
+      {/* ── Industrial intro split: image LEFT, text RIGHT ───── */}
+      <section className="bg-white py-20 md:py-24 px-6 sm:px-8" style={{ borderTop: "1px solid #e5e7eb" }}>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
+          <div className="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] md:aspect-auto md:h-[440px]">
+            <img
+              src={imgWelder}
+              alt="Welder working on a metal fabrication with sparks flying"
+              className="w-full h-full object-cover"
+              draggable={false}
+            />
+          </div>
+          <div>
+            <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-4">For the world that builds the world</p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+              Built for the people who
+              <span className="block text-orange-500">actually make things.</span>
+            </h2>
+            <p className="text-lg text-gray-600 leading-relaxed mb-6">
+              Manufacturing. Energy. Heavy industry. The teams who keep the world running shouldn't be stuck shuffling paperwork between desks.
+            </p>
+            <p className="text-base text-gray-500 leading-relaxed">
+              Grunt is purpose-built for industrial operations — trained on real work orders, designed to live inside the tools your teams already use.
+            </p>
+          </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
-            {[
-              { title: "Requests pile up",   desc: "Work order requests sit in inboxes and chat threads — incomplete, unread, untouched." },
-              { title: "Approvals stall",    desc: "Engineers and document controllers spend their day stamping packages instead of doing real work." },
-              { title: "Execution slips",    desc: "By the time the package is ready, the inventory is missing, the team is on another job, and the day is gone." },
-            ].map((p, i) => (
-              <div key={i} className="bg-gray-50 border border-gray-200 rounded-2xl p-5">
-                <h3 className="font-bold text-gray-900 mb-2">{p.title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{p.desc}</p>
-              </div>
-            ))}
+      {/* ── The Problem: image RIGHT, text LEFT ───────────────── */}
+      <section className="py-20 md:py-24 px-6 sm:px-8" style={{ backgroundColor: "#f8f6f1", borderTop: "1px solid #e5e7eb", borderBottom: "1px solid #e5e7eb" }}>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
+          <div className="md:order-1">
+            <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-4">THE PROBLEM</p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+              Your floor is waiting on a
+              <span className="text-orange-500"> piece of paper.</span>
+            </h2>
+            <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+              Every day, execution teams sit idle waiting for stamps, signatures, and approvals to move between document control, quality, engineering, inventory, and production — before a single tool gets picked up.
+            </p>
+
+            <div className="space-y-4">
+              {[
+                { title: "Requests pile up",   desc: "Work order requests sit in inboxes and chat threads — incomplete, unread, untouched." },
+                { title: "Approvals stall",    desc: "Engineers and document controllers spend their day stamping packages instead of doing real work." },
+                { title: "Execution slips",    desc: "By the time the package is ready, the inventory is missing, the team is on another job, and the day is gone." },
+              ].map((p, i) => (
+                <div key={i} className="flex gap-3">
+                  <div className="flex-shrink-0 w-1.5 rounded-full bg-orange-500" />
+                  <div>
+                    <h3 className="font-bold text-gray-900 mb-1">{p.title}</h3>
+                    <p className="text-sm text-gray-600 leading-relaxed">{p.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="md:order-2 rounded-3xl overflow-hidden shadow-xl aspect-[4/3] md:aspect-auto md:h-[480px]">
+            <img
+              src={imgFactoryFloor}
+              alt="Manufacturing factory floor with production line machinery"
+              className="w-full h-full object-cover"
+              draggable={false}
+            />
           </div>
         </div>
       </section>
@@ -239,8 +283,46 @@ export default function Pitch() {
         </div>
       </section>
 
+      {/* ── Impact split: image LEFT, text RIGHT ──────────────── */}
+      <section className="py-20 md:py-24 px-6 sm:px-8" style={{ backgroundColor: "#f8f6f1" }}>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
+          <div className="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] md:aspect-auto md:h-[460px]">
+            <img
+              src={imgEngineer}
+              alt="Industrial engineer holding a tablet inspecting equipment on the plant floor"
+              className="w-full h-full object-cover"
+              draggable={false}
+            />
+          </div>
+          <div>
+            <p className="text-[11px] text-gray-400 uppercase tracking-widest font-semibold mb-4">What changes for your team</p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+              Engineers stop stamping.
+              <span className="block text-orange-500">Crews stop waiting.</span>
+            </h2>
+            <p className="text-lg text-gray-600 leading-relaxed mb-8">
+              Your planners, document controllers, and engineers get back the hours they used to lose to admin. Crews show up to packages that are already approved, with inventory already confirmed.
+            </p>
+            <ul className="space-y-3 text-base text-gray-700">
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                <span>Packages built and routed in seconds, not days.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                <span>Missing info chased automatically — without your team lifting a finger.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                <span>Inventory shortages caught before they become floor delays.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* ── Works With What You Already Have ──────────────────── */}
-      <section className="py-20 px-6 sm:px-8" style={{ backgroundColor: "#f8f6f1" }}>
+      <section className="py-20 px-6 sm:px-8 bg-white" style={{ borderTop: "1px solid #e5e7eb" }}>
         <div className="max-w-5xl mx-auto">
           <div className="bg-white border border-gray-200 rounded-3xl p-8 md:p-12">
             <div className="flex flex-col md:flex-row items-center gap-8 mb-10">

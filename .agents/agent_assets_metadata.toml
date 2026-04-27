@@ -1,0 +1,38 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "9oWFF3LLQvChLufiAuMq7"
+uri = "file://attached_assets/stock_images/engineer_tablet.jpg"
+type = "image"
+title = "industrial engineer worker holding tablet inspecting equipment in plant, hard hat, professional"
+
+[[outputs]]
+id = "RQVo3J0jW9TFKBc_cKIP_"
+uri = "file://attached_assets/stock_images/warehouse_inventory.jpg"
+type = "image"
+title = "industrial warehouse with parts and inventory shelves, forklift, well-organized, professional"
+
+[[outputs]]
+id = "hb2gvDFpNQjQP1KA4LK2J"
+uri = "file://attached_assets/stock_images/welder_sparks_1.jpg"
+type = "image"
+title = "welder with sparks flying, industrial welding"
+
+[[outputs]]
+id = "vbICkuVNXBaXqED_LTnWf"
+uri = "file://attached_assets/stock_images/welder_sparks_2.jpg"
+type = "image"
+title = "welder with sparks flying, industrial welding"
+
+[[outputs]]
+id = "76GzkfQ3d_lbVo6SVVEIu"
+uri = "file://attached_assets/stock_images/factory_floor_1.jpg"
+type = "image"
+title = "manufacturing factory production line machinery"
+
+[[outputs]]
+id = "_M-VB8G29BR31eb5Ha3pS"
+uri = "file://attached_assets/stock_images/factory_floor_2.jpg"
+type = "image"
+title = "manufacturing factory production line machinery"
