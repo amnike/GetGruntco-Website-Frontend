@@ -14,6 +14,7 @@ import imgControlRoom from "@assets/stock_images/control_room_1.jpg";
 import imgFeatureIntake from "@assets/emailsent_1777292640733.png";
 import imgFeatureClarify from "@assets/requesting_1777292699459.png";
 import imgFeatureFollowUp from "@assets/response_1777292733085.png";
+import imgFeatureAssemble from "@assets/fills_out_1777292773621.png";
 
 const ERP_LOGOS = [
   { src: logoSap,    name: "SAP" },
@@ -402,6 +403,44 @@ export default function Pitch() {
                 draggable={false}
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Feature 04: Package assembly (image LEFT, text RIGHT) ── */}
+      <section className="bg-white py-20 md:py-24 px-6 sm:px-8" style={{ borderTop: "1px solid #e5e7eb" }}>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
+          <div className="rounded-2xl overflow-hidden shadow-2xl border border-gray-200 bg-gray-100">
+            <img
+              src={imgFeatureAssemble}
+              alt="SAP Create Corrective Maintenance screen with header fields auto-populated by Grunt while a side panel checklist shows analyzing, attaching, autofilling, drafting, and sending steps completing in sequence"
+              className="w-full h-auto block"
+              draggable={false}
+            />
+          </div>
+          <div>
+            <p className="text-[11px] text-orange-500 uppercase tracking-widest font-semibold mb-4">FEATURE 04 — PACKAGE ASSEMBLY</p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+              Builds the complete work order
+              <span className="block text-orange-500">in seconds, not hours.</span>
+            </h2>
+            <p className="text-lg text-gray-600 leading-relaxed mb-6">
+              Once the data is gathered, Grunt populates the ERP fields, attaches the right drawings and BOM, drafts the operations route, and assembles the full package — work that typically consumes a planner's morning, completed in seconds and ready for engineering review.
+            </p>
+            <ul className="space-y-3 text-base text-gray-700">
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                <span>Populates ERP header fields — planner group, work center, asset, dates, priority.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                <span>Attaches the correct drawing revision, BOM, and supporting planning inputs.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="flex-shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-orange-500" />
+                <span>Drafts the first-pass operations route — ready for engineering validation.</span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
