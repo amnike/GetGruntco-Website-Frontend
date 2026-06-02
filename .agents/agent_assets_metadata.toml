@@ -114,3 +114,9 @@ id = "l0Z1UA-wfJ_fpmU3eVMmD"
 uri = "file://ORDER_DESIGN_GUIDE.md"
 type = "text"
 title = "ORDER_DESIGN_GUIDE.md — Download"
+
+[[outputs]]
+id = "X5TWf4cDmW5LZ6OarHkac"
+uri = "file://APP_PREVIEW_DEMO_CODE.md"
+type = "text"
+title = "AppPreviewDemo — full drop-in code + instructions"
