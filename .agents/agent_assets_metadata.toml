@@ -108,3 +108,9 @@ id = "iV8JmS0wDlONGKm5kFbOb"
 uri = "file://attached_assets/stock_images/industrial_pipes_3.jpg"
 type = "image"
 title = "heavy industrial pipework refinery infrastructure pipeline plant"
+
+[[outputs]]
+id = "l0Z1UA-wfJ_fpmU3eVMmD"
+uri = "file://ORDER_DESIGN_GUIDE.md"
+type = "text"
+title = "Order Landing Page — Complete Design Guide"
