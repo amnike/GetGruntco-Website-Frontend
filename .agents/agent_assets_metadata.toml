@@ -120,3 +120,9 @@ id = "X5TWf4cDmW5LZ6OarHkac"
 uri = "file://APP_PREVIEW_DEMO_CODE.md"
 type = "text"
 title = "AppPreviewDemo — FULL end-to-end demo (all 4 apps, 5 phases)"
+
+[[outputs]]
+id = "y0c1weyJGCTaOBDzfzwQP"
+uri = "file://attached_assets/image_1774438446763.png"
+type = "image"
+title = "Velvet Taco Nashville photo"
