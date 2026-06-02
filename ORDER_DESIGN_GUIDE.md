@@ -1,4 +1,5 @@
 # Order Landing Page — Complete Design & Branding Guide
+> Sections: Colors · Typography · Spacing · Components · Border Radius · Shadows · Icons · Animation · Section Blueprints · Nav/Footer · Page Wrapper · SEO · Responsive · **Visual Weight & Cleanliness** · What NOT to Do
 > Route: `/build-app` | Stack: React 18 + TypeScript + Tailwind CSS + shadcn/ui
 
 ---
@@ -423,7 +424,151 @@ Key responsive patterns:
 
 ---
 
-## 15. What NOT to Do
+## 15. Visual Weight & Layout Cleanliness
+
+This is the most important section for getting the page to feel right. The Order page should feel **light, confident, and airy** — not dense, corporate, or heavy. Every decision below serves that goal.
+
+---
+
+### 15.1 Whitespace Is the Design
+
+Generous vertical space is the single biggest reason the page doesn't feel clunky. Never compress sections to fit more content — use space to let each idea breathe.
+
+| What | Rule |
+|---|---|
+| Between sections | `py-20 sm:py-24` minimum. Hero uses `pt-32` to clear the fixed navbar comfortably. |
+| Between heading and body | Always `mb-4` or `mb-6` — never `mb-2` for large headings |
+| Between body and CTA | `mb-8` minimum |
+| Between bullet list items | `space-y-3` — not tighter |
+| Between feature cards | `gap-4` — not `gap-2` or `gap-3` |
+| Inside cards | `p-5` (feature cards) or `p-8` (visual panels) — never less |
+| Inside FAQ items | `py-5` on trigger, `pb-5` on content |
+
+**Rule:** If something looks tight, add space. Never remove space to fit more in.
+
+---
+
+### 15.2 Text Weight Hierarchy
+
+The page uses only 3 font weights. Do not introduce others.
+
+| Weight | Tailwind | Used for |
+|---|---|---|
+| **Bold** | `font-bold` | H1, H2 section headings only |
+| **Semibold** | `font-semibold` | Card titles, button labels, eyebrow labels, stat labels |
+| **Regular** (default) | `font-normal` | All body copy, bullets, FAQ answers, footnotes |
+| **Medium** | `font-medium` | FAQ questions, badge pills |
+
+**Rule:** Body copy is always `font-normal`. Never bold a paragraph or description text. The contrast between `font-bold` headings and `font-normal` body is what creates the clean editorial feel.
+
+---
+
+### 15.3 Color Restraint (The 3-Color Rule)
+
+On any given section, use at most 3 colors:
+1. The background (cream or white)
+2. `text-gray-900` for headings / labels
+3. `text-gray-500` or `text-gray-600` for body
+
+Orange (`text-orange-500`) appears **only** as:
+- The accent line in H1
+- Icon fills
+- CheckCircle2 bullets
+- CTA button backgrounds
+- Section eyebrow text
+
+It never appears as body text, card backgrounds, or section backgrounds (except the `bg-orange-50` icon container tint).
+
+**Rule:** If you're using orange in 4+ places on one section, you're overdoing it.
+
+---
+
+### 15.4 Card Weight — Keep Cards Light
+
+Cards feel heavy when they have too much border, shadow, or padding variation. The rules:
+
+- Feature cards: `border border-gray-100` (very faint, 1px) + no shadow at rest — `hover:shadow-md` only on hover
+- Visual panel containers: `border border-gray-100` only — no shadow
+- Inner rows inside visual panels: `border border-gray-100` — same treatment, never shadow
+- Background colors inside cards: `bg-white` or `bg-gray-50` — never darker
+- Do not stack multiple border colors on the same card
+
+**Rule:** Cards should almost disappear into the page at rest. The content inside them is what matters.
+
+---
+
+### 15.5 Element Sizing — Don't Oversize
+
+Everything has a "right" size. Bigger is not better here.
+
+| Element | Max size | Why |
+|---|---|---|
+| Icon containers | `w-10 h-10` | Larger makes cards feel clunky |
+| Icons inside containers | `w-5 h-5` | Proportional to the 40px container |
+| Feature card padding | `p-5` | Enough breathing room, not wasteful |
+| Pricing number | `text-5xl sm:text-6xl` | Large but not novelty-sized |
+| Badge pill | `px-4 py-1.5 text-xs` | Compact — not a banner |
+| CTA buttons | `px-8 py-3 text-base` | Substantial but not oversized |
+| Progress bars in mockups | `h-2` | Thin = elegant |
+
+---
+
+### 15.6 Text Line Length
+
+Never let paragraphs stretch full-width. Long lines break readability and make the page look cheap.
+
+| Context | Max width |
+|---|---|
+| Hero subtitle | `max-w-2xl mx-auto` |
+| Section body (centered) | `max-w-xl mx-auto` |
+| Pricing section | `max-w-2xl mx-auto` |
+| FAQ | `max-w-2xl mx-auto` |
+| Two-column body text | Naturally constrained by `lg:grid-cols-2` — no extra cap needed |
+
+---
+
+### 15.7 Section Background Alternation = Visual Rhythm
+
+The cream/white/cream/white pattern is not random — it signals a new topic to the reader without needing a divider line or border. Never use two adjacent sections with the same background. The only exception is the dark final CTA which acts as a hard stop.
+
+```
+cream → white → cream → white → cream → white → cream → white → near-black
+```
+
+Never add `border-t` or `divider` lines between sections. The background color change is the divider.
+
+---
+
+### 15.8 Two-Column Sections — Balance Rules
+
+The `lg:grid-cols-2 gap-12` layout works because both columns feel equal weight. To preserve this:
+
+- Text column: H2 + 1 paragraph + 4-item bullet list. No more.
+- Visual column: 1 panel with 3–4 inner rows. No more.
+- `gap-12` — never reduce this gap. The space between columns is part of the design.
+- `items-center` — always vertically center the two columns
+
+If the text column is getting too long, cut copy — don't shrink the visual column to compensate.
+
+---
+
+### 15.9 The "One Thing Per Section" Rule
+
+Each section communicates exactly one idea:
+- Pricing → how much it costs
+- Features → the full list of what's included
+- Loyalty → customer retention tools
+- Delivery → delivery integration
+- Order Mgmt → all the channels you can receive orders from
+- Branch/Driver → the staff-facing apps
+- FAQ → objections and questions
+- CTA → convert
+
+Never combine two pitches in one section. Never add a second H2 to a section. If you have more to say, make a new section.
+
+---
+
+## 16. What NOT to Do
 
 - Do not use `text-primary` / `bg-primary` (resolves to green — wrong for Order)
 - Do not use purple/violet as accent (old "Build An App" palette)
