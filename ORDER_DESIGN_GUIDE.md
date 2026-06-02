@@ -424,7 +424,199 @@ Key responsive patterns:
 
 ---
 
-## 15. Visual Weight & Layout Cleanliness
+## 15. Anti-Bulkiness — The Compact Page Rules
+
+This section documents the exact differences between the live Grunt page (compact, clean) and what the OpenCode Agent tends to produce (bulky, oversized). Every item here comes from a direct visual comparison.
+
+---
+
+### 15.0 The Root Problem
+
+The agent defaults to "bigger = better". It upscales text, pads inputs, adds visible container boxes, and increases spacing between elements. The result looks like a puffed-up version of the real thing. The fix is to go **consistently smaller** at every level.
+
+---
+
+### 15.1 Hero Section — Exact Vertical Spacing
+
+These gaps are tight on purpose. Do not increase them.
+
+```
+navbar (fixed, ~64px tall)
+↓ pt-32 (128px top padding on hero section)
+
+[badge pill]
+↓ mb-6
+
+[H1 — 2 lines]
+↓ mb-6
+
+[subtitle paragraph]
+↓ mb-8
+
+[button row]
+↓ mb-8 (or just the natural section pb)
+
+[trust line — small gray text]
+↓ pb-16 (section bottom)
+```
+
+**Never use `mb-10` or `mb-12` between hero elements.** The live page uses `mb-6` heading → subtitle and `mb-8` subtitle → buttons. That's it.
+
+---
+
+### 15.2 Badge Pill — Keep It Small
+
+```jsx
+<div className="inline-flex items-center gap-2 bg-gray-900 text-white px-4 py-1.5 rounded-full text-xs font-medium tracking-wide shadow-sm">
+  <Zap className="w-3 h-3 text-orange-400" />
+  For Restaurants & Stores
+</div>
+```
+
+- `py-1.5` — NOT `py-2` or `py-2.5`
+- `text-xs` — NOT `text-sm`
+- Icon: `w-3 h-3` — NOT `w-4 h-4`
+- `px-4` — NOT `px-5` or `px-6`
+
+**Mistake the agent makes:** Uses `py-2 text-sm` which makes the pill look like a button.
+
+---
+
+### 15.3 Hero Buttons — Size & Gap
+
+```jsx
+<div className="flex flex-col sm:flex-row gap-3 justify-center">
+  <Button className="bg-gray-900 hover:bg-gray-800 text-white rounded-full px-8 py-3 text-base">
+    Subscribe Now <ArrowRight className="ml-2 h-4 w-4" />
+  </Button>
+  <Button variant="outline" className="rounded-full px-8 py-3 text-base border-gray-300">
+    Speak to an expert
+  </Button>
+</div>
+```
+
+- Gap between buttons: `gap-3` — NOT `gap-4`
+- `px-8 py-3` — standard, don't upsize to `px-10 py-4`
+- `text-base` on buttons — correct. The agent sometimes uses `text-lg`
+- `rounded-full` on both buttons — but the submit modal button is `rounded-xl` (different context)
+
+---
+
+### 15.4 Logo Marquee — NO Visible Box
+
+This is the clearest visual difference between the live page and the agent's version.
+
+**✅ Correct — logos float directly on the background:**
+```jsx
+<div style={{ backgroundColor: "#f8f6f1" }} className="pb-12">
+  <p className="text-xs text-gray-400 text-center mb-5 uppercase tracking-widest font-medium">
+    Apps already built with Grunt
+  </p>
+  <div className="max-w-3xl mx-auto relative overflow-hidden rounded-2xl">
+    {/* fade edges */}
+    <div className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none"
+      style={{ background: "linear-gradient(to right, #f8f6f1, transparent)" }} />
+    <div className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none"
+      style={{ background: "linear-gradient(to left, #f8f6f1, transparent)" }} />
+    {/* scrolling logos */}
+    <div className="app-marquee-track">...</div>
+  </div>
+</div>
+```
+
+**❌ What the agent does wrong:**
+- Wraps logos in a `bg-white border border-gray-200 rounded-2xl` card → creates a visible white box
+- Adds `shadow-sm` to the container → makes it even heavier
+- Removes the gradient fade edges → logos hard-cut at the edges instead of fading out
+
+**Rules:**
+- No `bg-white` wrapper around the marquee
+- No `border` on the marquee container
+- No `shadow` on the marquee container
+- Gradient fades on both sides are **required** for the soft fade effect
+- Label text: `text-xs uppercase tracking-widest text-gray-400` — very muted, not a heading
+
+---
+
+### 15.5 Body Text — Never Upsize
+
+| Element | ✅ Correct | ❌ Agent tends to use |
+|---|---|---|
+| Hero subtitle | `text-lg md:text-xl` | `text-xl md:text-2xl` |
+| Section body | `text-lg text-gray-500` | `text-xl` or `text-base text-gray-700` |
+| Card description | `text-sm text-gray-500` | `text-base text-gray-600` |
+| Label above input | `text-xs font-medium` | `text-sm font-medium` |
+| Trust/footnote line | `text-sm text-gray-400` | `text-base text-gray-500` |
+
+The agent consistently goes one step up the type scale. Go one step **down** from whatever feels natural.
+
+---
+
+### 15.6 Section Headings — Weight Only, No Extra Size
+
+```jsx
+<h2 className="font-bold tracking-tight text-3xl md:text-4xl text-gray-900 mb-3">
+  Everything you need.
+</h2>
+<p className="text-gray-500 text-lg">All included in your Basic Plan.</p>
+```
+
+- `mb-3` between H2 and subtitle — NOT `mb-4` or `mb-6`
+- `mb-12` between the heading block and the content below it (grid, etc.)
+- `text-3xl md:text-4xl` — the agent sometimes bumps this to `text-4xl md:text-5xl`
+
+---
+
+### 15.7 Internal Card Spacing — Stay Compact
+
+Feature card internal layout:
+```jsx
+<div className="bg-white rounded-[20px] p-5 border border-gray-100">
+  <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center mb-3">
+    <Icon className="w-5 h-5 text-orange-500" />
+  </div>
+  <p className="font-semibold text-gray-900 mb-1">{title}</p>
+  <p className="text-sm text-gray-500">{desc}</p>
+</div>
+```
+
+| Element | ✅ Correct | ❌ Agent tends to use |
+|---|---|---|
+| Card padding | `p-5` | `p-6` or `p-8` |
+| Icon container | `w-10 h-10 mb-3` | `w-12 h-12 mb-4` |
+| Title → desc gap | `mb-1` | `mb-2` |
+| Card grid gap | `gap-4` | `gap-6` |
+
+---
+
+### 15.8 Two-Column Section Gaps
+
+```jsx
+<div className="grid lg:grid-cols-2 gap-12 items-center">
+```
+
+`gap-12` — this is the exact gap. The agent uses `gap-16` or `gap-20` which makes the two columns float apart.
+
+---
+
+### 15.9 Overall Page "Density" Check
+
+Before finishing any page, do a density audit:
+
+1. **Badge pill** — should look like a small tag, not a button
+2. **H1** — big and bold but not enormous. `text-4xl md:text-5xl lg:text-6xl` is the max
+3. **Subtitle** — clearly subordinate to H1. `text-lg` max
+4. **Button row** — buttons fit in one line on desktop. If they're wrapping, they're too big
+5. **Logo section** — no visible container, just logos on the background
+6. **Section headings** — `text-3xl md:text-4xl` max. Not the same size as H1
+7. **Feature cards** — 3 per row on desktop, look grid-like not card-wall-like
+8. **Bullet lists** — `space-y-3`, each line is one short sentence
+9. **Visual panels** — inner rows are `p-3` or `p-4`, not `p-6`
+10. **FAQ** — questions fit on one line on desktop. If wrapping, font is too big
+
+---
+
+## 16. Visual Weight & Layout Cleanliness
 
 This is the most important section for getting the page to feel right. The Order page should feel **light, confident, and airy** — not dense, corporate, or heavy. Every decision below serves that goal.
 
