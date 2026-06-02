@@ -568,7 +568,277 @@ Never combine two pitches in one section. Never add a second H2 to a section. If
 
 ---
 
-## 16. What NOT to Do
+## 16. Speak To Expert Modal — Exact Spec
+
+This modal is the most commonly mis-built component. The agent's version was too large in every dimension. Use these exact values.
+
+---
+
+### Visual Diff: What Went Wrong
+
+| Property | ❌ Agent's version | ✅ Correct |
+|---|---|---|
+| Title font size | ~`text-2xl` or larger | `text-xl` |
+| Input padding | Tall, oversized | `px-3 py-2.5` |
+| Input font size | `text-base` | `text-sm` |
+| Option buttons | Large, `text-sm`+ | `text-xs`, compact |
+| Name + Email layout | Stacked full-width | **Side-by-side** `grid-cols-2` |
+| Submit button shape | `rounded-full` | `rounded-xl` |
+| Submit button text size | `text-base` | `text-sm` |
+| Max width | Too wide | `max-w-lg` (512px) |
+
+---
+
+### Modal Shell
+
+```jsx
+<div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
+  <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+```
+
+- `max-w-lg` — 512px wide, never wider
+- `rounded-2xl` — not `rounded-3xl`, not `rounded-xl`
+- `p-4` on the outer wrapper = breathing room on small screens
+
+---
+
+### Modal Header (status bar)
+
+```jsx
+<div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-gray-100">
+  <div className="flex items-center gap-2">
+    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+    <span className="text-xs font-medium text-gray-500">
+      {expertCount} expert{expertCount !== 1 ? "s" : ""} available to assist you
+    </span>
+  </div>
+  <button className="text-gray-400 hover:text-gray-600 transition-colors">
+    <X className="w-4 h-4" />
+  </button>
+</div>
+```
+
+- Status dot: `w-2 h-2 bg-emerald-400 animate-pulse` — small, not `w-3 h-3`
+- Status text: `text-xs font-medium text-gray-500`
+- Close icon: `w-4 h-4` — not `w-5 h-5`
+- Header padding: `px-6 pt-5 pb-4` with `border-b border-gray-100`
+
+---
+
+### Form Body Padding
+
+```jsx
+<div className="px-6 py-6">
+```
+
+`px-6 py-6` — consistent all sides. Not `p-8`, not `px-8`.
+
+---
+
+### Title & Subtitle
+
+```jsx
+<h2 className="font-bold text-xl text-gray-900 mb-1">
+  Let's get you set up right.
+</h2>
+<p className="text-sm text-gray-500 mb-6">
+  A few quick questions so we can make the most of your time.
+</p>
+```
+
+- Title: `text-xl font-bold` — **NOT** `text-2xl` or larger
+- Subtitle: `text-sm text-gray-500 mb-6`
+- Gap between title and subtitle: `mb-1` (tight intentionally)
+- Gap after subtitle before fields: `mb-6`
+
+---
+
+### Field Gap
+
+```jsx
+<div className="flex flex-col gap-4">
+```
+
+`gap-4` between all field groups — not `gap-5` or `gap-6`.
+
+---
+
+### Name + Email Row — SIDE BY SIDE
+
+```jsx
+<div className="grid grid-cols-2 gap-3">
+  <div>
+    <label className="text-xs font-medium text-gray-600 block mb-1">Your name</label>
+    <input
+      placeholder="Nick"
+      className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+    />
+  </div>
+  <div>
+    <label className="text-xs font-medium text-gray-600 block mb-1">Email</label>
+    <input
+      placeholder="nick@example.com"
+      className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+    />
+  </div>
+</div>
+```
+
+**Critical:** Name and Email are in a `grid grid-cols-2 gap-3` — they sit side-by-side. The agent stacked them full-width. Do not do that.
+
+Input spec:
+- `rounded-xl` (not `rounded-lg`, not `rounded-2xl`)
+- `px-3 py-2.5` — not taller
+- `text-sm` — not `text-base`
+- `border border-gray-200`
+- Focus: `focus:ring-2 focus:ring-gray-900 focus:border-transparent`
+
+---
+
+### Business Type Input (full width)
+
+```jsx
+<label className="text-xs font-medium text-gray-600 block mb-1">
+  What kind of business do you run?
+</label>
+<input
+  placeholder="e.g. dental clinic, clothing brand, real estate agency…"
+  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+/>
+```
+
+Same input spec as above — `text-sm`, `py-2.5`, `rounded-xl`.
+
+---
+
+### Label Style (all labels)
+
+```jsx
+<label className="text-xs font-medium text-gray-600 block mb-1">
+```
+
+- Always `text-xs` — never `text-sm`
+- `font-medium text-gray-600`
+- `mb-1` before inputs, `mb-2` before button groups
+
+---
+
+### Website Option Buttons (3 across)
+
+```jsx
+<div className="grid grid-cols-3 gap-2">
+  {["No", "Yes, outdated", "Yes, it's fine"].map(opt => (
+    <button
+      className="rounded-xl px-3 py-2.5 text-xs font-medium border border-gray-200 text-gray-600 hover:border-gray-400 transition-all"
+    >
+      {opt}
+    </button>
+  ))}
+</div>
+```
+
+Selected state:
+```jsx
+className="rounded-xl px-3 py-2.5 text-xs font-medium border bg-gray-900 text-white border-gray-900"
+```
+
+Key values:
+- `text-xs` — not `text-sm`
+- `py-2.5` — not `py-3`
+- `rounded-xl` — not `rounded-full`
+- `gap-2` between buttons — not `gap-3`
+- `grid-cols-3` — all 3 options in one row
+
+---
+
+### Goal Option Buttons (2×2 grid)
+
+```jsx
+<div className="grid grid-cols-2 gap-2">
+  {["Get online", "Grow my sales", "Rebrand", "Launch something new"].map(opt => (
+    <button
+      className="rounded-xl px-3 py-2.5 text-xs font-medium border border-gray-200 text-gray-600 hover:border-gray-400 transition-all text-left"
+    >
+      {opt}
+    </button>
+  ))}
+</div>
+```
+
+Same sizing as website buttons. `text-left` alignment.
+
+---
+
+### Submit Button
+
+```jsx
+<button className="w-full mt-6 rounded-xl py-3 text-sm font-semibold flex items-center justify-center gap-2 bg-gray-900 text-white hover:bg-gray-800 transition-all">
+  Speak To Expert <ChevronRight className="w-4 h-4" />
+</button>
+```
+
+- `rounded-xl` — **NOT** `rounded-full` (this is the most visible difference)
+- `py-3` — not taller
+- `text-sm font-semibold` — not `text-base`
+- `mt-6` gap above it
+- Icon: `ChevronRight w-4 h-4` — not `ArrowRight`
+- Full width: `w-full`
+
+---
+
+### Error States
+
+```jsx
+{/* Input with error */}
+className="... border-red-400 bg-red-50"
+
+{/* Error message */}
+<p className="text-[10px] text-red-500 mt-1">{error}</p>
+```
+
+- Error text: `text-[10px]` — smaller than anything else in the modal
+- Error border: `border-red-400 bg-red-50`
+- Button group error: `border-red-300` on unselected options
+
+---
+
+### Mobile Step Indicator (mobile only)
+
+```jsx
+<div className="flex items-center gap-1.5 mb-5">
+  <div className="h-1.5 rounded-full w-6 bg-gray-900" />  {/* active */}
+  <div className="h-1.5 rounded-full w-3 bg-gray-300" />  {/* inactive */}
+</div>
+```
+
+- Active pill: `w-6 h-1.5 bg-gray-900`
+- Inactive pill: `w-3 h-1.5 bg-gray-300`
+- This only appears on mobile (`isMobile` flag, `< 640px`)
+- On desktop: all fields show at once, no step indicator
+
+---
+
+### Full Size Summary
+
+| Part | Key classes |
+|---|---|
+| Modal container | `max-w-lg rounded-2xl` |
+| Header | `px-6 pt-5 pb-4 border-b border-gray-100` |
+| Body | `px-6 py-6` |
+| Title | `text-xl font-bold text-gray-900` |
+| Subtitle | `text-sm text-gray-500` |
+| Labels | `text-xs font-medium text-gray-600` |
+| Inputs | `rounded-xl px-3 py-2.5 text-sm border-gray-200` |
+| Name + Email | `grid grid-cols-2 gap-3` (side by side) |
+| Option buttons | `rounded-xl px-3 py-2.5 text-xs` |
+| Field groups | `gap-4` between them |
+| Submit button | `rounded-xl py-3 text-sm font-semibold w-full` |
+| Error text | `text-[10px] text-red-500` |
+
+---
+
+## 17. What NOT to Do
 
 - Do not use `text-primary` / `bg-primary` (resolves to green — wrong for Order)
 - Do not use purple/violet as accent (old "Build An App" palette)
