@@ -622,7 +622,7 @@ This is the most important section for getting the page to feel right. The Order
 
 ---
 
-### 15.1 Whitespace Is the Design
+### 16.1 Whitespace Is the Design
 
 Generous vertical space is the single biggest reason the page doesn't feel clunky. Never compress sections to fit more content — use space to let each idea breathe.
 
@@ -640,7 +640,7 @@ Generous vertical space is the single biggest reason the page doesn't feel clunk
 
 ---
 
-### 15.2 Text Weight Hierarchy
+### 16.2 Text Weight Hierarchy
 
 The page uses only 3 font weights. Do not introduce others.
 
@@ -655,7 +655,7 @@ The page uses only 3 font weights. Do not introduce others.
 
 ---
 
-### 15.3 Color Restraint (The 3-Color Rule)
+### 16.3 Color Restraint (The 3-Color Rule)
 
 On any given section, use at most 3 colors:
 1. The background (cream or white)
@@ -675,7 +675,7 @@ It never appears as body text, card backgrounds, or section backgrounds (except 
 
 ---
 
-### 15.4 Card Weight — Keep Cards Light
+### 16.4 Card Weight — Keep Cards Light
 
 Cards feel heavy when they have too much border, shadow, or padding variation. The rules:
 
@@ -689,7 +689,7 @@ Cards feel heavy when they have too much border, shadow, or padding variation. T
 
 ---
 
-### 15.5 Element Sizing — Don't Oversize
+### 16.5 Element Sizing — Don't Oversize
 
 Everything has a "right" size. Bigger is not better here.
 
@@ -705,7 +705,7 @@ Everything has a "right" size. Bigger is not better here.
 
 ---
 
-### 15.6 Text Line Length
+### 16.6 Text Line Length
 
 Never let paragraphs stretch full-width. Long lines break readability and make the page look cheap.
 
@@ -719,7 +719,7 @@ Never let paragraphs stretch full-width. Long lines break readability and make t
 
 ---
 
-### 15.7 Section Background Alternation = Visual Rhythm
+### 16.7 Section Background Alternation = Visual Rhythm
 
 The cream/white/cream/white pattern is not random — it signals a new topic to the reader without needing a divider line or border. Never use two adjacent sections with the same background. The only exception is the dark final CTA which acts as a hard stop.
 
@@ -731,7 +731,7 @@ Never add `border-t` or `divider` lines between sections. The background color c
 
 ---
 
-### 15.8 Two-Column Sections — Balance Rules
+### 16.8 Two-Column Sections — Balance Rules
 
 The `lg:grid-cols-2 gap-12` layout works because both columns feel equal weight. To preserve this:
 
@@ -744,7 +744,7 @@ If the text column is getting too long, cut copy — don't shrink the visual col
 
 ---
 
-### 15.9 The "One Thing Per Section" Rule
+### 16.9 The "One Thing Per Section" Rule
 
 Each section communicates exactly one idea:
 - Pricing → how much it costs
@@ -760,7 +760,7 @@ Never combine two pitches in one section. Never add a second H2 to a section. If
 
 ---
 
-## 16. Speak To Expert Modal — Exact Spec
+## 17. Speak To Expert Modal — Exact Spec
 
 This modal is the most commonly mis-built component. The agent's version was too large in every dimension. Use these exact values.
 
@@ -1030,7 +1030,7 @@ className="... border-red-400 bg-red-50"
 
 ---
 
-## 17. What NOT to Do
+## 18. What NOT to Do
 
 - Do not use `text-primary` / `bg-primary` (resolves to green — wrong for Order)
 - Do not use purple/violet as accent (old "Build An App" palette)
@@ -1040,3 +1040,171 @@ className="... border-red-400 bg-red-50"
 - Do not use Stripe, WhatsApp, or developer-focused copy — this is a restaurant management SaaS page
 - Do not show USD — all pricing is SAR
 - Do not use `style={{ backgroundColor: ... }}` for anything except the exact cream `#f8f6f1` (inline style is acceptable for this one value since it's not a Tailwind preset)
+
+---
+
+## 19. Mobile Heading Typography — Exact Spec
+
+> **This is the section to read for headings on mobile.** Every heading's font, size in px, weight, line-height, letter-spacing, and color — at the mobile breakpoint (`<640px`).
+
+### 19.1 The Font (applies to ALL headings)
+
+| Property | Value |
+|---|---|
+| **Font family** | The default sans-serif stack — `ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif` |
+| **Tailwind class** | `font-sans` (this is the default — you do not need to add it) |
+| **Font name to state** | There is **no custom heading font**. Headings use the device's native system UI font (San Francisco on iOS/Mac, Roboto on Android, Segoe UI on Windows). |
+| **Do NOT use** | `font-serif` / Playfair Display. Playfair is loaded in `index.html` but is **only** for decorative pull-quotes, never headings on this page. |
+
+**Why system font:** it renders instantly (no web-font load), looks native on every device, and keeps the page feeling fast and clean. Do not import Inter, Poppins, etc.
+
+### 19.2 Every Heading on Mobile (`<640px`)
+
+Tailwind's base font sizes resolve to these exact pixel values. On mobile, only the **base** (non-prefixed) class applies — `md:` and `lg:` prefixes do NOT kick in until ≥768px / ≥1024px.
+
+| Heading | Mobile class (active part) | Font size | Line height | Weight | Letter-spacing | Color |
+|---|---|---|---|---|---|---|
+| **H1 — hero headline** | `text-4xl` | **36px** (2.25rem) | **40px** (`leading-tight` overrides to ~1.1) | `font-bold` = **700** | `tracking-tight` = **-0.025em** | `text-gray-900` (#111827); accent word `text-orange-500` (#f97316) |
+| **H2 — section heading** | `text-3xl` | **30px** (1.875rem) | **36px** → `leading-tight` ~1.1 | `font-bold` = **700** | `tracking-tight` = **-0.025em** | `text-gray-900` |
+| **Section eyebrow** (small label above H2) | `text-sm` | **14px** (0.875rem) | 20px | `font-semibold` = **600** | `tracking-widest` = **0.1em** + `uppercase` | `text-orange-500` |
+| **H3 — card/feature title** | `text-base` | **16px** (1rem) | 24px | `font-semibold` = **600** | normal (0) | `text-gray-900` |
+| **Price number** | `text-5xl` | **48px** (3rem) | 48px (`leading-none` ~1) | `font-bold` = **700** | `tracking-tight` | `text-gray-900` |
+
+> Full responsive ramp for reference: H1 is `text-4xl md:text-5xl lg:text-6xl` → **36px mobile → 48px tablet → 60px desktop**. H2 is `text-3xl md:text-4xl` → **30px mobile → 36px tablet+**. Price is `text-5xl sm:text-6xl` → **48px mobile → 60px ≥640px**.
+
+### 19.3 Exact Mobile Heading Markup
+
+```jsx
+{/* H1 — hero. On mobile this renders at 36px / 700 / -0.025em */}
+<h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-gray-900">
+  Run your whole store from{" "}
+  <span className="text-orange-500">one app.</span>
+</h1>
+
+{/* Section eyebrow — 14px / 600 / uppercase / 0.1em / orange */}
+<p className="text-sm font-semibold uppercase tracking-widest text-orange-500 mb-4">
+  Everything included
+</p>
+
+{/* H2 — section heading. On mobile this renders at 30px / 700 / -0.025em */}
+<h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight text-gray-900">
+  Everything you need to run the floor.
+</h2>
+```
+
+### 19.4 Mobile Heading Rules
+
+- **Never** bump mobile H1 above `text-4xl` (36px). Bigger overflows narrow phones and forces ugly 3-line wraps.
+- H1 should wrap to **max 2 lines** on a 375px-wide phone. If it wraps to 3, the copy is too long — shorten it, don't shrink the font.
+- Keep `leading-tight` on both H1 and H2 so multi-line headings stay compact on mobile.
+- `tracking-tight` (-0.025em) on H1/H2 only. Body text stays at normal tracking.
+- Accent color is applied to **one** word/phrase via a `<span className="text-orange-500">`, never the whole heading.
+- Center-align hero H1 on mobile (`text-center`); section H2s can be left- or center-aligned but be consistent.
+
+---
+
+## 20. Logo Slider (Brand Marquee) — Exact Spec
+
+> **This is the "logos already built with" auto-scrolling strip.** Self-contained, infinite horizontal scroll, with fade edges and NO visible container box.
+
+### 20.1 How It Works
+
+- Two copies of the logo array are rendered back-to-back (`[...BRANDS, ...BRANDS]`).
+- The track scrolls left from `translateX(0)` to `translateX(-50%)` — at exactly -50% the second copy sits where the first started, so the loop is **seamless** (no jump).
+- Speed: **40s linear infinite**. Pauses on hover.
+- Left + right **gradient fade overlays** make logos fade out softly at both edges (instead of hard-cutting).
+- Logos are **grayscale at 60% opacity**, going full-color at 100% opacity on hover.
+- **No background, no border, no shadow** on the container — the logos float directly on the cream background.
+
+### 20.2 Exact Specs Table
+
+| Property | Value |
+|---|---|
+| Section background | `#f8f6f1` (cream), `pb-12` bottom padding |
+| Label text | `text-xs text-gray-400 uppercase tracking-widest font-medium`, centered, `mb-5` |
+| Track container | `max-w-3xl mx-auto relative overflow-hidden rounded-2xl` — **no bg, no border** |
+| Fade edge width | `w-16` (64px) on each side, `z-10 pointer-events-none` |
+| Left fade gradient | `linear-gradient(to right, #f8f6f1, transparent)` |
+| Right fade gradient | `linear-gradient(to left, #f8f6f1, transparent)` |
+| Animation | `app-marquee 40s linear infinite`, `translateX(0)` → `translateX(-50%)` |
+| Hover behavior | `animation-play-state: paused` |
+| Each logo button | `flex-shrink-0 mx-6 sm:mx-10`, `height: 52px` |
+| Logo image | `max-h-8 w-auto object-contain`, `maxWidth: 120px` |
+| Logo color state | `opacity-60 grayscale` → `hover:opacity-100 hover:grayscale-0` with `transition-opacity` |
+
+### 20.3 Full Drop-in Code
+
+```jsx
+{/* ── LOGO SLIDER / BRAND MARQUEE ── */}
+<div style={{ backgroundColor: "#f8f6f1" }} className="pb-12">
+  <p className="text-xs text-gray-400 text-center mb-5 uppercase tracking-widest font-medium">
+    Trusted by leading stores
+  </p>
+
+  <div className="max-w-3xl mx-auto relative overflow-hidden rounded-2xl">
+    {/* fade edges — REQUIRED for the soft fade-out look */}
+    <div
+      className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none"
+      style={{ background: "linear-gradient(to right, #f8f6f1, transparent)" }}
+    />
+    <div
+      className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none"
+      style={{ background: "linear-gradient(to left, #f8f6f1, transparent)" }}
+    />
+
+    {/* scoped keyframes so it needs no Tailwind plugin */}
+    <style>{`
+      @keyframes app-marquee {
+        0%   { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .app-marquee-track {
+        display: flex;
+        width: max-content;
+        animation: app-marquee 40s linear infinite;
+      }
+      .app-marquee-track:hover { animation-play-state: paused; }
+    `}</style>
+
+    {/* render the brands TWICE for a seamless loop */}
+    <div className="app-marquee-track">
+      {[...BRANDS, ...BRANDS].map((brand, i) => (
+        <div
+          key={i}
+          className="flex-shrink-0 mx-6 sm:mx-10 flex items-center justify-center"
+          style={{ height: 52 }}
+          title={brand.name}
+        >
+          <img
+            loading="eager"
+            decoding="async"
+            src={brand.logo}
+            alt={brand.name}
+            className="max-h-8 w-auto object-contain opacity-60 hover:opacity-100 transition-opacity grayscale hover:grayscale-0"
+            style={{ maxWidth: 120 }}
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+```
+
+Where `BRANDS` is an array like:
+```js
+const BRANDS = [
+  { name: "Brand One", logo: brandOneLogo },
+  { name: "Brand Two", logo: brandTwoLogo },
+  { name: "Brand Three", logo: brandThreeLogo },
+  // ...as many as you like
+];
+```
+
+### 20.4 Logo Slider Rules (anti-bulkiness)
+
+- **No `bg-white` / `border` / `shadow` on the track container** — the #1 mistake. Logos float on the cream background.
+- Fade edges on **both** sides are required. Without them, logos hard-cut at the edges and look unfinished.
+- Always render the array **twice** — a single copy makes the loop visibly jump.
+- Keep logos `grayscale` + `opacity-60` so they're subtle and don't compete with the headline.
+- `max-h-8` (32px) caps logo height — logos should look uniform, not huge.
+- Mobile: `mx-6` (24px gap) keeps it tight on phones; `sm:mx-10` (40px) widens on larger screens. The slider is naturally responsive — no breakpoint changes needed.
